@@ -12,7 +12,7 @@ return [
     | any other location as required by the application or its packages.
     */
 
-    'name' => 'Laravel',
+    'name' => 'Livingbeyond',
 
     /*
     |--------------------------------------------------------------------------
@@ -165,6 +165,13 @@ return [
 
         Tymon\JWTAuth\Providers\JWTAuthServiceProvider::class,
 
+        Czone\Contact\ContactServiceProvider::class,
+        Czone\Users\UsersServiceProvider::class,
+        Czone\TokenAuth\TokenAuthServiceProvider::class,
+
+        Collective\Html\HtmlServiceProvider::class,
+
+
         /*
          * Package Service Providers...
          */
@@ -231,6 +238,9 @@ return [
 
         'JWTAuth'   => Tymon\JWTAuth\Facades\JWTAuth::class,
         'JWTFactory' => Tymon\JWTAuth\Facades\JWTFactory::class,
+
+        'Form' => Collective\Html\FormFacade::class,
+        'Html' => Collective\Html\HtmlFacade::class,
 
     ],
 

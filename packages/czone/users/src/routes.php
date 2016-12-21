@@ -1,0 +1,29 @@
+<?php
+Route::group(['middleware' => ['web']], function () {
+
+
+    Route::get('login', ['as' => 'login', 'uses' => 'czone\users\controllers\LoginController@index']);
+    Route::get('logout', ['as' => 'logout', 'uses' => 'czone\users\controllers\LoginController@logout']);
+    Route::post('login', ['as' => 'login', 'uses' => 'czone\users\controllers\LoginController@login']);
+    Route::get('registration', ['as' => 'registration', 'uses' => 'czone\users\controllers\SignUpController@index']);
+    Route::post('registration', ['as' => 'registration.store', 'uses' => 'czone\users\controllers\SignUpController@store']);
+    Route::get('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'czone\users\controllers\UsersController@forgotPassword']);
+    Route::post('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'czone\users\controllers\UsersController@sendResetLinkEmail']);
+    Route::get('password/reset/{token?}', ['as' => 'user.restPassword', 'uses' => 'czone\users\controllers\ResetPasswordController@showResetForm']);
+    Route::post('password/reset/{token?}', ['as' => 'user.restPassword.store', 'uses' => 'czone\users\controllers\ResetPasswordController@reset']);
+
+    Route::group(['middleware' => ['auth']], function () {
+
+        Route::get('welcome', ['as' => 'welcome', 'uses' => 'czone\users\controllers\WelcomeController@getAction']);
+
+        Route::group(['prefix' => 'admin'], function () {
+
+            Route::get('users', ['as' => 'users.list', 'uses' => 'czone\users\controllers\UsersController@index']);
+
+
+        });
+
+
+    });
+
+});

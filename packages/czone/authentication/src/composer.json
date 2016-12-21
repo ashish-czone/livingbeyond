@@ -1,0 +1,15 @@
+{
+    "name": "czone/authentication",
+    "description": "Demo package to verify user permissions and roles module",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Pramod Kumar",
+            "email": "pramod.kumar@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+
+    }
+}

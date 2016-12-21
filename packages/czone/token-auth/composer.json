@@ -1,0 +1,13 @@
+{
+    "name": "czone/token-auth",
+    "description": "Demo package to create authentication toke",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Pramod Kumar",
+            "email": "pramod.kumar@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}
