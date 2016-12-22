@@ -1,4 +1,4 @@
-@extends('users::layouts.default')
+@extends('layouts.default')
 @section('content')
 
 <!-- Main Content -->

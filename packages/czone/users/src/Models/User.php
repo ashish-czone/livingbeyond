@@ -18,13 +18,16 @@ class User extends Eloquent implements Authenticatable
 
     protected $fillable = ['email', 'name', 'password', 'created_at'];
 
+    protected $hidden = [
+        'password', 'remember_token',
+    ];
 
     public static $validationRules = [
 
         'name'  => 'required',
         'email' => 'required|email|unique:users',
         'password'  => 'required|min:5',
-        'confirm_password'  => 'required|same:password',
+       // 'confirm_password'  => 'required|same:password',
     ];
 
 
@@ -35,7 +38,7 @@ class User extends Eloquent implements Authenticatable
         'email.required' => "Please enter 'Email'.",
         'name.required' => "Please enter 'Name'.",
         'password.required' => "Please enter 'Password'.",
-        'confirm_password.required' => "Please enter 'Confirm Password'.",
+       // 'confirm_password.required' => "Please enter 'Confirm Password'.",
     ];
 
 

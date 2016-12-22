@@ -20,3 +20,6 @@ return [
     'hosts' => [],
 ];
 
+
+
+define('CALLED_VIA_API', true);

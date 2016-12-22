@@ -4,10 +4,10 @@ namespace Czone\TokenAuth\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Czone\Users\Models\User;
 use AppHttpRequests;
 use JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;
-use App\User;
 
 class AuthenticateController extends Controller
 {
@@ -31,11 +31,12 @@ class AuthenticateController extends Controller
     public function authenticate(Request $request)
     {
         $credentials = $request->only('email', 'password');
+        //dd($credentials);
 
         try {
             // verify the credentials and create a token for the user
             if (! $token = JWTAuth::attempt($credentials)) {
-                return response()->json(['error' => 'invalid_credentials'], 401);
+                return response()->json(['error' => 'invalid_credentials']);
             }
         } catch (JWTException $e) {
             // something went wrong
