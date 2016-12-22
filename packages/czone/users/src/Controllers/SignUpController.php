@@ -7,8 +7,20 @@ use Czone\Users\Models\User;
 use Validator;
 use Response;
 use DB;
+use AppHttpRequests;
+use JWTAuth;
+
+
 class SignUpController extends Controller
 {
+    public function __construct()
+    {
+        // Apply the jwt.auth middleware to all methods in this controller
+        // except for the authenticate method. We don't want to prevent
+        // the user from retrieving their token if they don't already have it
+       // $this->middleware('jwt.auth', ['except' => ['authenticate']]);
+    }
+
 
     public function index()
     {
@@ -18,33 +30,37 @@ class SignUpController extends Controller
     {
 
         $request = Request::all();
-        $request['email'] = strtolower($request['email']);
-        $request['created_at'] = date('Y-m-d H:i:s');
         $validator = Validator::make($request, User::$validationRules, User::$validationMessages);
 
-        $request['password'] = \Hash::make($request['password']);
-
-        $messages = [];
+        $results = [];
 
             if ($validator->passes()) {
+
+                $credentials = ['email' => $request['email'], 'password' => $request['password']];
+
+                $request['email'] = strtolower(@$request['email']);
+                $request['password'] = \Hash::make(@$request['password']);
+                $request['created_at'] = date('Y-m-d H:i:s');
 
                 $success = User::create($request);
                 if($success)
                 {
                     $redirect_url = route('login');
+                    $token = JWTAuth::attempt($credentials);
 
-                    $messages['success'] = ['success' => true, 'redirect_url' => $redirect_url];
+                    $results = ['status' => 'success', 'token' => @$token, 'redirect_url' => $redirect_url];
                 }
 
             }
             else
             {
-                $messages['errors'] = $validator->errors()->all();
-
-             }
+                $results = ['status' => 'error', 'details' => $validator->errors()];
 
 
-        return Response::json($messages);
+            }
+
+
+        return Response::json($results);
 
     }
 

@@ -1,4 +1,4 @@
-@extends('users::layouts.default')
+@extends('layouts.default')
 @section('content')
 <script>
     $(function() {
@@ -64,7 +64,5 @@
                 <button type="submit" class="btn btn-success js-registration">Submit</button>
                 <a href="{{route('user.forgotPassword')}}">Forgot Password</a>
                 <?php echo Form::close() ?>
-
-            </div>
 
 @stop

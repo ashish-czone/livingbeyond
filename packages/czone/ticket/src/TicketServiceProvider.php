@@ -1,10 +1,10 @@
 <?php
 
-namespace Czone\Contact;;
+namespace Czone\Ticket;;
 
 use Illuminate\Support\ServiceProvider;
 
-class ContactServiceProvider extends ServiceProvider
+class TicketServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap the application services.
@@ -13,7 +13,7 @@ class ContactServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->loadViewsFrom(__DIR__.'/views', 'contact');
+        $this->loadViewsFrom(__DIR__.'/views', 'ticket');
 
       /*  $this->publishes([
             __DIR__.'/views' => base_path('resources/views/czone/contact'),
@@ -41,6 +41,6 @@ class ContactServiceProvider extends ServiceProvider
     public function register()
     {
         include __DIR__.'/routes.php';
-        $this->app->make('Czone\Contact\Controllers\ContactController');
+        $this->app->make('Czone\Ticket\Controllers\TicketController');
     }
 }

@@ -1,7 +1,4 @@
-@extends('users::layouts.default')
-@section('content')
-
-<!-- Main Content -->
+@extends('layouts.default')
 @section('content')
 
 <div class="panel-body">

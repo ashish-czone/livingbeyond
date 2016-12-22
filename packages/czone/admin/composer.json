@@ -1,6 +1,6 @@
 {
-    "name": "czone/contact",
-    "description": "Demo package to create contact module",
+    "name": "czone/admin",
+    "description": "Package to create Admin Panel",
     "type": "library",
     "authors": [
         {

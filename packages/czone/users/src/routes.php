@@ -12,6 +12,22 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('password/reset/{token?}', ['as' => 'user.restPassword', 'uses' => 'czone\users\controllers\ResetPasswordController@showResetForm']);
     Route::post('password/reset/{token?}', ['as' => 'user.restPassword.store', 'uses' => 'czone\users\controllers\ResetPasswordController@reset']);
 
+
+
+    Route::group(['prefix' => 'api', 'middleware' => ['cors', 'apiRequest']], function()
+    {
+
+        Route::get('registration', ['as' => 'api.registration', 'uses' => 'czone\users\controllers\SignUpController@index']);
+        Route::post('registration', ['as' => 'api.registration.store', 'uses' => 'czone\users\controllers\SignUpController@store']);
+        Route::get('user/forgot_password', ['as' => 'api.user.forgotPassword', 'uses' => 'czone\users\controllers\UsersController@forgotPassword']);
+        Route::post('user/forgot_password', ['as' => 'api.user.forgotPassword', 'uses' => 'czone\users\controllers\UsersController@sendResetLinkEmail']);
+        Route::get('password/reset/{token?}', ['as' => 'api.user.restPassword', 'uses' => 'czone\users\controllers\ResetPasswordController@showResetForm']);
+        Route::post('password/reset/{token?}', ['as' => 'api.user.restPassword.store', 'uses' => 'czone\users\controllers\ResetPasswordController@reset']);
+
+
+    });
+
+
     Route::group(['middleware' => ['auth']], function () {
 
         Route::get('welcome', ['as' => 'welcome', 'uses' => 'czone\users\controllers\WelcomeController@getAction']);

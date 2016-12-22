@@ -1,4 +1,4 @@
-@extends('users::layouts.default')
+@extends('layouts.default')
 @section('content')
 <script>
     $(function() {
@@ -10,27 +10,38 @@
             $(this).ajaxSubmit({
                 success: function (data) {
 
-                    if (data.success) {
+                    if (data.status == 'success') {
 
-                        window.location = data.success.redirect_url
+                        //window.location = data.redirect_url
                     }
+                    if (data.status == 'error') {
 
-                    if(data.errors)
-                    {
                         $('.js-registration').attr('disabled', false).text('Sign Up');
 
-                        //  var errors = $.parseJSON(data.errors);
+                        //var errors = $.parseJSON(data.details);
+                        var errors = data.details;
 
                         var errorString = '';
-                        $.each(data.errors, function( key, value) {
+                        $.each(errors, function( key, value) {
                             errorString += '<li>' + value + '</li>';
                         });
                         errorString = '<ul>'+errorString+'</ul>';
                         $('#someDivToDisplayErrors').html(errorString).show();
                     }
+
                 },
                 error: function(data){
 
+                    $('.js-registration').attr('disabled', false).text('Sign Up');
+
+                    var errors = $.parseJSON(data.responseText);
+
+                    var errorString = '';
+                    $.each(errors.details, function( key, value) {
+                        errorString += '<li>' + value + '</li>';
+                    });
+                    errorString = '<ul>'+errorString+'</ul>';
+                    $('#someDivToDisplayErrors').html(errorString).show();
 
                 }
 

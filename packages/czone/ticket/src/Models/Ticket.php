@@ -1,10 +1,10 @@
 <?php
 
-namespace Czone\Contact\Models;
+namespace Czone\Ticket\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Contact extends Model
+class Ticket extends Model
 {
     protected $table = 'contacts';
     protected $primaryKey = 'contact_id';

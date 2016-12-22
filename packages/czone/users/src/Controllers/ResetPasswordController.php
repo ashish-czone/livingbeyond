@@ -99,7 +99,7 @@ class ResetPasswordController extends Controller
             'remember_token' => Str::random(60),
         ])->save();
 
-       // $this->guard()->login($user);
+        $this->guard()->login($user);
     }
 
     /**
@@ -110,8 +110,9 @@ class ResetPasswordController extends Controller
      */
     protected function sendResetResponse($response)
     {
-        return redirect($this->redirectPath())
+       return redirect($this->redirectPath())
             ->with('status', trans($response));
+
     }
 
     /**

@@ -3,7 +3,7 @@
 namespace Czone\Users\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Password;
-use Request;
+use Illuminate\Http\Request;
 use Czone\Users\Models\User;
 use Validator;
 use Response;
@@ -22,10 +22,13 @@ class UsersController extends Controller
         return view('users::users.forgot_password');
     }
 
-    public function sendResetLinkEmail()
+    public function sendResetLinkEmail(Request $request)
     {
 
-        $request = Request::all();
+
+        $request = $request->all();
+
+
         $validator = Validator::make($request, User::$validationForgotPasswordRules, User::$validationForgotPasswordMessages);
         if ($validator->passes()) {
 
@@ -40,15 +43,38 @@ class UsersController extends Controller
             );
 
             if ($response === Password::RESET_LINK_SENT) {
-                return back()->with('status', trans($response));
+
+
+                if(defined('CALLED_VIA_API')) {
+
+                    $results=   ['status' => 'success', 'details' => trans($response)];
+                    return Response::json($results);
+
+                }else
+                {
+
+                    return back()->with('status', trans($response));
+
+                }
             }
 
             // If an error was returned by the password broker, we will get this message
             // translated so we can notify a user of the problem. We'll redirect back
             // to where the users came from so they can attempt this process again.
-            return back()->withErrors(
-                ['email' => trans($response)]
-            );
+
+            if(defined('CALLED_VIA_API')) {
+
+                $results=   ['status' => 'error', 'details' => trans($response)];
+                return Response::json($results);
+            }
+            else
+            {
+                return back()->withErrors(
+                    ['email' => trans($response)]
+                );
+            }
+
+
         }else
         {
 

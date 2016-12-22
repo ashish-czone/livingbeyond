@@ -20,7 +20,6 @@ class LoginController extends Controller
     public function login()
     {
         $request = Request::all();
-        $messages = [];
         $validator = Validator::make($request, User::$validationLoginRules, User::$validationLoginMessages);
         if ($validator->passes()) {
 
