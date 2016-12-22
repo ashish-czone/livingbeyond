@@ -89,7 +89,6 @@ class UsersController extends Controller
                 return redirect()->back()->withErrors($validator);
             }
 
-
         }
 
 
