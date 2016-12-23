@@ -12,7 +12,7 @@ return [
 
     'countryCode' => '+91',
 
-    'gateway' => 'Log',                     // Replace with the name of appropriate gateway
+    'gateway' => 'msg91',                     // Replace with the name of appropriate gateway
 
 
     'view'    => 'File',
@@ -66,6 +66,10 @@ return [
             ],
         ],
         'add_code' => true,                 // Append country code to the mobile numbers
+    ],
+
+    'msg91' => [
+        'applicationKey' => 'WJOLSOKOMhea2y-H_QLU9hmHvi5ls5PqvcAK9I3T1oYmr-88uDKDTOpvJsSFyJzy66cS-E3cQnTobyg7TW7Ef7b9rGU6OadtrBIApiLMmFU0U_wBnz1AjOcjMay1VbI7jqTfU10EZkYz0kTib0acnw==',
     ],
 
     /*
