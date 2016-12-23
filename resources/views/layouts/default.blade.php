@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,6 +50,7 @@ $user_details = \Auth::user();
                         <a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a>
                     <?php }?>
                 <?php }else{?>
+                    <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
 
                     <a href="<?php echo route('logout');?>" style="font-weight: bold">LOGOUT</a>
 

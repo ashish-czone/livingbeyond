@@ -3,7 +3,9 @@
 
  <!--<h1><small>Welocme</small></h1>
 -->
-<p><a href="<?php echo route('users.list');?>">Admin Part</a></p>
-<p><a href="<?php echo route('users.list');?>">User Part</a></p>
+<div style="height: 200px">
 
+This is  page show only user after the user login.
+
+</div>
 @stop

@@ -12,7 +12,7 @@
 
                     if (data.status == 'success') {
 
-                        //window.location = data.redirect_url
+                        window.location = data.redirect_url
                     }
                     if (data.status == 'error') {
 
@@ -66,11 +66,15 @@
 
                 </div>
 
+
                 <div class="form-group">
                     <input class="form-control" id="" name="email" placeholder="Email *" type="text">
 
                 </div>
+                <div class="form-group">
+                    <input class="form-control" maxlength="100" name="mobile" placeholder="Mobile" type="text">
 
+                </div>
 
                 <div class="form-group">
                     <input class="form-control" id="" name="password" placeholder="Password *" type="password">

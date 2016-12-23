@@ -27,7 +27,6 @@ class LoginController extends Controller
             if ($user->login($request)) {
 
                 $redirect_url = route('welcome');
-
                 $messages['success'] = ['success' => true, 'redirect_url' => $redirect_url];
             }
             else

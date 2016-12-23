@@ -45,10 +45,11 @@ class SignUpController extends Controller
                 $success = User::create($request);
                 if($success)
                 {
-                    $redirect_url = route('login');
+                    $redirect_url = route('welcome');
                     $token = JWTAuth::attempt($credentials);
-
-                    $results = ['status' => 'success', 'token' => @$token, 'redirect_url' => $redirect_url];
+                    $login = \Auth::loginUsingId($success->id, false);
+                    $user_details = (@$login)?\Auth::User():'';
+                    $results = ['status' => 'success', 'token' => @$token, 'redirect_url' => $redirect_url, 'user_details' => $user_details];
                 }
 
             }

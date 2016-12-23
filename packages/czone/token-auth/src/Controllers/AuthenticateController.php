@@ -35,15 +35,21 @@ class AuthenticateController extends Controller
 
         try {
             // verify the credentials and create a token for the user
+
             if (! $token = JWTAuth::attempt($credentials)) {
+
+               $user = JWTAuth::parseToken()->authenticate();
+
                 return response()->json(['error' => 'invalid_credentials']);
             }
         } catch (JWTException $e) {
             // something went wrong
-            return response()->json(['error' => 'could_not_create_token'], 500);
+            return response()->json(['error' => 'could_not_create_token']);
         }
 
         // if no errors are encountered we can return a JWT
-        return response()->json(compact('token'));
+
+        $user_details = JWTAuth::authenticate($token);
+        return response()->json(['token' => $token, 'user_details' => @$user_details]);
     }
 }
