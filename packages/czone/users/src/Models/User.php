@@ -13,10 +13,10 @@ class User extends Eloquent implements Authenticatable
 
 
     protected $table = 'users';
-    protected $primaryKey = 'user_id';
+    protected $primaryKey = 'id';
     public $timestamps = false;
 
-    protected $fillable = ['email', 'name', 'password', 'created_at'];
+    protected $fillable = ['email', 'name', 'mobile', 'password', 'created_at'];
 
     protected $hidden = [
         'password', 'remember_token',
@@ -65,7 +65,17 @@ class User extends Eloquent implements Authenticatable
         'email.required' => "Please enter 'Email'.",
     ];
 
+    public static $validationChangePasswordRules = [
 
+        'current_password' => 'required',
+        'password'  => 'required|confirmed|min:5',
+    ];
+
+    public static $validationChangePasswordMessages = [
+
+        'current_password.required' => "Please enter 'Current Password'.",
+        'password.required' => "Please enter 'New Password'.",
+    ];
 
     public function login(array $data) {
         $login = $this->prelogin($data);
