@@ -63,6 +63,8 @@
                 margin-bottom: 30px;
             }
         </style>
+
+        <script src="<?php echo asset('js/app.js');?>" type="application/javascript"></script>
     </head>
     <body>
         <div class="flex-center position-ref full-height">

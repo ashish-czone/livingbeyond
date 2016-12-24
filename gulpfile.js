@@ -13,7 +13,25 @@ require('laravel-elixir-vue-2');
  |
  */
 
-elixir(mix => {
+/*elixir(mix => {
     mix.sass('app.scss')
        .webpack('app.js');
+});*/
+
+elixir(function (mix) {
+
+    mix.sass('app.scss')
+        .webpack('app.js')
+
+});
+
+
+
+elixir.config.assetsPath = 'resources/assets/admin';
+
+
+elixir(function (mix) {
+
+    mix.sass('admin/app.scss','public/admin/css/app.css');
+    mix.webpack('admin/app.js','public/admin/js/app.js');
 });

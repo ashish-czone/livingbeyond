@@ -12,5 +12,13 @@ Route::group(['middleware' => ['web']], function () {
     });
 
 
+    Route::group(['prefix' => 'admin'], function()
+    {
+        Route::get('contact', ['as' => 'admin.ticket', 'uses' =>'czone\ticket\controllers\admin\TicketController@index']);
+
+    });
+
+
+
 
 });
