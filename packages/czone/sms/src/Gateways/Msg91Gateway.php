@@ -1,6 +1,6 @@
 <?php namespace Czone\Sms\Gateways;
 
-use Softon\Sms\Gateways\SmsGatewayInterface;
+use Czone\Sms\Gateways\SmsGatewayInterface;
 use Config;
 
 class Msg91Gateway implements SmsGatewayInterface {

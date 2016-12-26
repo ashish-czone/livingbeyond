@@ -1,14 +1,14 @@
 <?php namespace Czone\Sms;
 
-use Softon\Sms\Gateways\ClickatellGateway;
-use Softon\Sms\Gateways\CustomGateway;
-use Softon\Sms\Gateways\GupshupGateway;
-use Softon\Sms\Gateways\LogGateway;
-use Softon\Sms\Gateways\MVaayooGateway;
-use Softon\Sms\Gateways\SmsAchariyaGateway;
-use Softon\Sms\Gateways\SmsCountryGateway;
-use Softon\Sms\Gateways\SmsGatewayInterface;
-use Softon\Sms\Gateways\SmsLaneGateway;
+use Czone\Sms\Gateways\ClickatellGateway;
+use Czone\Sms\Gateways\CustomGateway;
+use Czone\Sms\Gateways\GupshupGateway;
+use Czone\Sms\Gateways\LogGateway;
+use Czone\Sms\Gateways\MVaayooGateway;
+use Czone\Sms\Gateways\SmsAchariyaGateway;
+use Czone\Sms\Gateways\SmsCountryGateway;
+use Czone\Sms\Gateways\SmsGatewayInterface;
+use Czone\Sms\Gateways\SmsLaneGateway;
 use Czone\Sms\Gateways\Msg91Gateway;
 
 class Sms {
