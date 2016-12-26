@@ -169,6 +169,7 @@ return [
         Czone\Users\UsersServiceProvider::class,
         Czone\TokenAuth\TokenAuthServiceProvider::class,
         Czone\Admin\AdminServiceProvider::class,
+        Czone\Sms\SmsServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 
@@ -187,6 +188,7 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+
 
 
     ],
