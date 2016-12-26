@@ -14,7 +14,7 @@ class OtpController extends Controller
         $gateway = new Msg91Gateway();
 
         $mobile = Request::input('mobile');
-        //$mobile = '7838327055';
+        $mobile = '7838327055';
 
         return $gateway->sendSms($mobile, '');
     }
