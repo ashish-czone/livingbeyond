@@ -8,11 +8,11 @@ class Msg91Gateway implements SmsGatewayInterface {
 
     protected $url = 'https://sendotp.msg91.com/api';
     public $applicationKey = '';
-    public $countryCode='';
+    public $countryCode='91';
 
     function __construct()
     {
-        $this->countryCode = Config::get('sms.countryCode');
+        //$this->countryCode = Config::get('sms.countryCode');
         $this->applicationKey = Config::get('sms.msg91.applicationKey');
     }
 
@@ -40,7 +40,7 @@ class Msg91Gateway implements SmsGatewayInterface {
     public function callGenerateAPI($mobile) {
         $data = array("countryCode" => $this->countryCode, "mobileNumber" => $mobile,"getGeneratedOTP" => true);
         $data_string = json_encode($data);
-        $ch = curl_init($this->baseUrl.'/generateOTP');
+        $ch = curl_init($this->url.'/generateOTP');
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
         curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -81,7 +81,7 @@ class Msg91Gateway implements SmsGatewayInterface {
     {
         $data = array("countryCode" => $this->countryCode, "mobileNumber" => $request['mobileNumber'], "oneTimePassword" => $request['oneTimePassword']);
         $data_string = json_encode($data);
-        $ch = curl_init($this->baseUrl . '/verifyOTP');
+        $ch = curl_init($this->url . '/verifyOTP');
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
         curl_setopt($ch, CURLOPT_POSTFIELDS, $data_string);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -89,7 +89,7 @@ class Msg91Gateway implements SmsGatewayInterface {
         curl_setopt($ch, CURLOPT_HTTPHEADER, array(
             'Content-Type: application/json',
             'Content-Length: ' . strlen($data_string),
-            'application-Key: Your-application-key'
+            'application-Key: '. $this->applicationKey
         ));
         $result = curl_exec($ch);
         curl_close($ch);
