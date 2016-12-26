@@ -1,2 +1,2 @@
-require('./jquery.form');
+//require('./jquery.form');
 require('./custom');
