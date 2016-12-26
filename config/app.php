@@ -170,6 +170,7 @@ return [
         Czone\Users\UsersServiceProvider::class,
         Czone\TokenAuth\TokenAuthServiceProvider::class,
         Czone\Admin\AdminServiceProvider::class,
+        Czone\Sms\SmsServiceProvider::class,
         Czone\FrontEnd\FrontEndServiceProvider::class,
         Czone\Core\CoreServiceProvider::class,
 

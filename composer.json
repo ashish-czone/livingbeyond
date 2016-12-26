@@ -29,6 +29,8 @@
             "Czone\\Users\\": "packages/czone/users/src",
             "Czone\\TokenAuth\\": "packages/czone/token-auth/src",
             "Czone\\Admin\\": "packages/czone/admin/src",
+            "Czone\\Sms\\": "packages/czone/sms/src"
+            "Czone\\Admin\\": "packages/czone/admin/src",
             "Czone\\Core\\": "packages/czone/core/src",
             "Czone\\FrontEnd\\": "packages/czone/frontend/src"
         }
