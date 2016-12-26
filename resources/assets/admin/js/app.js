@@ -21,5 +21,5 @@ const app = new Vue({
 */
 
 
-require('../../../../packages/czone/core/js/main');
-//require('../../../../packages/czone/ticket/src/public/js/main');
+require('../../../../packages/czone/core/src/public/js/main');
+require('../../../../packages/czone/admin/src/public/js/main');

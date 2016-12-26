@@ -166,9 +166,12 @@ return [
         Tymon\JWTAuth\Providers\JWTAuthServiceProvider::class,
 
         Czone\Ticket\TicketServiceProvider::class,
+        Czone\Authentication\AuthenticationServiceProvider::class,
         Czone\Users\UsersServiceProvider::class,
         Czone\TokenAuth\TokenAuthServiceProvider::class,
         Czone\Admin\AdminServiceProvider::class,
+        Czone\FrontEnd\FrontEndServiceProvider::class,
+        Czone\Core\CoreServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 

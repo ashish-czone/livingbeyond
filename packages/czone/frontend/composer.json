@@ -1,0 +1,13 @@
+{
+    "name": "czone/frontend",
+    "description": "Package Contains all common frontend files",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Pramod Kumar",
+            "email": "pramod.kumar@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}

@@ -1,0 +1,57 @@
+/**
+ * Created by admin1 on 26/12/16.
+ */
+
+$(function() {
+
+    $("form.ajax-form").on("submit", function () {
+
+        var _this = $(this);
+
+             _this.find('.js-submit').attr('disabled', true).text('Loading..');
+
+            _this.ajaxSubmit({
+                success: function (data) {
+
+                    if (data.status == 'success') {
+
+                        _this[0].reset();
+                        _this.find('.js-error').removeClass('alert alert-danger');
+                        _this.find('.js-error').addClass('alert alert-success').html(data.message).show();
+                        _this.find('.js-submit').attr('disabled', false).text('Submit');
+                    }
+                    if (data.status == 'error') {
+                        _this.find('.js-submit').attr('disabled', false).text('Submit');
+
+                        //var errors = $.parseJSON(data.details);
+                        var errors = data.details;
+
+                        var errorString = '';
+                        $.each(errors, function (key, value) {
+                            errorString += '<li>' + value + '</li>';
+                        });
+                        errorString = '<ul>' + errorString + '</ul>';
+                        _this.find('.js-error').html(errorString).show();
+                    }
+
+                },
+                error: function (data) {
+
+                    var errors = $.parseJSON(data.responseText);
+
+                    var errorString = '';
+                    $.each(errors.details, function (key, value) {
+                        errorString += '<li>' + value + '</li>';
+                    });
+                    errorString = '<ul>' + errorString + '</ul>';
+                    _this.find('.js-error').removeClass('alert alert-success');
+                    _this.find('.js-error').addClass('alert alert-danger').html(errorString).show();
+                    _this.find('.js-submit').attr('disabled', false).text('Submit');
+                }
+
+            });
+            return false;
+
+    })
+
+});

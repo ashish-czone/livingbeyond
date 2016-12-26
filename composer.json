@@ -24,10 +24,13 @@
         ],
         "psr-4": {
             "App\\": "app/",
+            "Czone\\Authentication\\": "packages/czone/authentication/src",
             "Czone\\Ticket\\": "packages/czone/ticket/src",
             "Czone\\Users\\": "packages/czone/users/src",
             "Czone\\TokenAuth\\": "packages/czone/token-auth/src",
-            "Czone\\Admin\\": "packages/czone/admin/src"
+            "Czone\\Admin\\": "packages/czone/admin/src",
+            "Czone\\Core\\": "packages/czone/core/src",
+            "Czone\\FrontEnd\\": "packages/czone/frontend/src"
         }
     },
     "autoload-dev": {

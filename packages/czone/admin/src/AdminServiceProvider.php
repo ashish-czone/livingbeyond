@@ -24,6 +24,6 @@ class AdminServiceProvider extends ServiceProvider
     public function register()
     {
         include __DIR__.'/routes.php';
-        $this->app->make('Czone\Admin\Controllers\LoginController');
+      //  $this->app->make('Czone\Admin\Controllers\LoginController');
     }
 }

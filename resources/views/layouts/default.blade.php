@@ -4,18 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Laravel Roles</title>
+    <title>Livingbeyond</title>
 
     <!-- SET: FAVICON -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
     <!-- END: FAVICON -->
-
-    <!-- SET: STYLESHEET -->
-    <link href="<?php echo asset('core/css/bootstrap.min.css');?>" rel="stylesheet" type="text/css">
-
-
-    <script src="<?php echo asset('core/js/jquery-1.9.1.min.js');?>"></script>
-    <script type="text/javascript" src="<?php echo asset('core/js/jquery.form.js');?>"></script>
+    <link rel="stylesheet" href="<?php echo asset('css/app.css');?>">
+    <!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
+    <script src="http://malsup.github.com/jquery.form.js"></script>-->
+    <script type="text/javascript" src="<?php echo asset('js/app.js');?>"></script>
 
 
 </head>
