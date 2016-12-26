@@ -1,23 +1,20 @@
 <?php
 
-namespace Czone\Ticket\Controllers;
+namespace Czone\Sms\Controllers;
 
 use App\Http\Controllers\Controller;
-//use Czone\Sms\Gateways\Msg91Gateway;
-use Softon\Sms\Gateways\GupshupGateway;
+use Czone\Sms\Gateways\Msg91Gateway;
 use Request;
 
-session_start();
 class OtpController extends Controller
 {
     public function sendOtp(){
 
-        //$gateway = new Msg91Gateway();
-        $gateway = new GupshupGateway();
+        $gateway = new Msg91Gateway();
         //$mobile = Request::input('mobile');
 
         $mobile = '8744030206';
-        dd('sfsdfsd');
+        dd('test');
 
         $res = $gateway->sendSms($mobile, '');
     }

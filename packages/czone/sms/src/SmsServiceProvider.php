@@ -1,6 +1,6 @@
 <?php namespace Czone\Sms;
 
-use Illuminate\Support\Facades\Config;
+use Config;
 use Illuminate\Support\ServiceProvider;
 
 class SmsServiceProvider extends ServiceProvider {
@@ -20,6 +20,8 @@ class SmsServiceProvider extends ServiceProvider {
     public function register()
     {
         include __DIR__.'/routes.php';
+        $this->app->make('Czone\Sms\Controllers\OtpController');
+
         $gateway = Config::get('sms.gateway');
         $view    = Config::get('sms.view');
         $this->app->bind('sms', '\Softon\Sms\Sms');

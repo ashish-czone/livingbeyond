@@ -28,7 +28,8 @@
             "Czone\\Ticket\\": "packages/czone/ticket/src",
             "Czone\\Users\\": "packages/czone/users/src",
             "Czone\\TokenAuth\\": "packages/czone/token-auth/src",
-            "Czone\\Admin\\": "packages/czone/admin/src"
+            "Czone\\Admin\\": "packages/czone/admin/src",
+            "Czone\\Sms\\": "packages/czone/sms/src"
         }
     },
     "autoload-dev": {
