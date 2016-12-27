@@ -20,6 +20,7 @@ class LoginController extends Controller
     public function login()
     {
         $request = Request::all();
+        $results = [];
         $validator = Validator::make($request, User::$validationLoginRules, User::$validationLoginMessages);
         if ($validator->passes()) {
 
@@ -27,21 +28,21 @@ class LoginController extends Controller
             if ($user->login($request)) {
 
                 $redirect_url = route('welcome');
-                $messages['success'] = ['success' => true, 'redirect_url' => $redirect_url];
+                $results = ['status' => 'success', 'redirect_url' => $redirect_url];
+
             }
             else
             {
-                $messages['errors'] = ["Invalid 'Password'."];
+                $results = ['status' => 'error', 'details' => ["Invalid 'Password'."]];
             }
         }
         else
         {
-
-            $messages['errors'] = $validator->errors()->all();
+            $results = ['status' => 'error', 'details' => $validator->errors()->all()];
 
         }
 
-        return Response::json($messages);
+        return Response::json($results);
 
     }
     public function logout()

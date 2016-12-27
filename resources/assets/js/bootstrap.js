@@ -8,7 +8,6 @@ window._ = require('lodash');
  */
 
 window.$ = window.jQuery = require('jquery');
-require('jquery-form');
 require('../../../node_modules/jquery-form/jquery.form.js');
 require('bootstrap-sass');
 

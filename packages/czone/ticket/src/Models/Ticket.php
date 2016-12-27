@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ticket extends Model
 {
-    protected $table = 'contacts';
-    protected $primaryKey = 'contact_id';
+    protected $table = 'ticket';
+    protected $primaryKey = 'ticket_id';
     public $timestamps = false;
 
     protected $fillable = ['name', 'email', 'message', 'created_at', 'updated_at'];

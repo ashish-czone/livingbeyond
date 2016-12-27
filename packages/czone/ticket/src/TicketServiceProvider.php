@@ -34,6 +34,7 @@ class TicketServiceProvider extends ServiceProvider
 
     }
 
+
     /**
      * Register the application services.
      *

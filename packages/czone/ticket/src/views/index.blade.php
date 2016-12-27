@@ -1,7 +1,7 @@
 @extends('layouts.default')
 @section('content')
                 <div class="back-image"></div>
-                <h1><small>CONTACT US</small></h1>
+                <h1><small>Generate Ticket</small></h1>
                 <?php echo Form::open(['route' => 'ticket.store', 'class' => 'ajax-form']) ?>
                 <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
 

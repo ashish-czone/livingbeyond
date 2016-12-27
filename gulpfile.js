@@ -23,13 +23,18 @@ elixir(function (mix) {
 
     mix.sass('app.scss')
         .webpack('app.js')
+        .copy('packages/czone/ticket/src/public/images', 'public/images/ticket')
+        .copy('packages/czone/ticket/src/public/admin/images', 'public/admin/images/ticket')
+
+
+        //---------- migrations ---------------------------
+        .copy('packages/czone/ticket/src/migrations', 'database/migrations')
 
 });
 
 
 
 elixir.config.assetsPath = 'resources/assets/admin';
-
 
 elixir(function (mix) {
 

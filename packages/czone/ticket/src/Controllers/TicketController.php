@@ -34,7 +34,7 @@ class TicketController extends Controller
                 $success = Ticket::create($request);
                 if($success)
                 {
-                    $results = ['status' => 'success', 'message' => 'Thanks for contact us.'];
+                    $results = ['status' => 'success', 'message' => 'Thanks for submit ticket.'];
                 }
 
             }

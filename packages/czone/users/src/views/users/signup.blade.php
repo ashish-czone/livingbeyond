@@ -2,7 +2,7 @@
 @section('content')
 
                 <h1><small>USER REGISTRATION</small></h1>
-                <?php echo Form::open(['route' => 'registration.store','class' => 'ajax-form']) ?>
+                <?php echo Form::open(['route' => 'registration.store', 'class' => 'ajax-form']) ?>
 <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
 
 <br>
