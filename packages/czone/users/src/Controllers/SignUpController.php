@@ -47,19 +47,14 @@ class SignUpController extends Controller
 
             $success = User::create($request);
             if ($success) {
-                /*$redirect_url = route('welcome');
+                //$redirect_url = route('welcome');
                // Generate Auth token for API
                $token = JWTAuth::attempt($credentials);
-               // Below line for User Login after the signup
-               $login = \Auth::loginUsingId($success->id, false);
-               // Below line for get User details and send to API
-               $user_details = (@$login) ? \Auth::User() : '';
-
-              $results = ['status' => 'success', 'token' => @$token, 'redirect_url' => $redirect_url, 'user_details' => $user_details];*/
 
                 $smsGateway = new Msg91Gateway();
                 $response = json_decode($smsGateway->sendSms($request['mobile'], 'otp'));
-                $results = ['message' => $response['message']];
+                $user = ['id' => $success->id, 'mobile' => $request['mobile']];
+                $results = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message, 'token' => $token];
             }
 
         } else {
