@@ -4,11 +4,13 @@ namespace Czone\Notifications;
 
 class NotificationEventRegistry  {
 
-    public function addEvent(AbstractNotificationEvents $event){
+    static $_events = [];
 
+    public static function addEvent(AbstractNotificationEvent $event){
+        self::$_events[] = $event;
     }
 
-    public function getEvents(){
-
+    public static function getEvents(){
+        return self::$_events;
     }
 }

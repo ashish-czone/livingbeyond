@@ -2,9 +2,9 @@
 
 namespace Czone\Notifications;
 
-abstract class AbstractNotificationEvents implements NotificationEventInterface
+abstract class AbstractNotificationEvent implements NotificationEventInterface
 {
-    protected $_events = [];
+
     protected $_name;
 
     /**
