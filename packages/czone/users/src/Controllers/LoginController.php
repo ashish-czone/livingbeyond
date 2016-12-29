@@ -26,6 +26,10 @@ class LoginController extends Controller
             $user = new User();
             if ($user->login($request)) {
 
+                $user->id = \Auth::id();
+                $user->last_logged_in = date('Y-m-d H:i:s');
+                $user->save();
+
                 $redirect_url = route('welcome');
                 $messages['success'] = ['success' => true, 'redirect_url' => $redirect_url];
             }

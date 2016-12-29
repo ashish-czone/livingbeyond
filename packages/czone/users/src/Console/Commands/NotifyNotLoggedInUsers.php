@@ -1,15 +1,35 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: ashish
- * Date: 28/12/16
- * Time: 4:25 PM
- */
-class NotifyNotLoggedInUsers extends \Illuminate\Console\Command
+namespace Czone\Users\Console\Commands;
+
+use Illuminate\Console\Command;
+use Czone\Users\Events\NotLoggedInEvent;
+use DB;
+
+class NotifyNotLoggedInUsers extends Command
 {
 
+    /**
+     * The console command name.
+     *e
+     * @var string
+     */
+
+    /*
+        php artisan fetch-fb-place-id --limit=10 --batch=2
+    */
+
+    protected $signature = 'notifyNotLoggedInUsers';
+
+    protected $description = 'Notifying not logged in useres';
+
     public function handle(){
-        event(new \Czone\Users\Events\NotLoggedInEvent($users, ['duration' => 15]));
+
+        $users = DB::table('users')
+            ->select('id', 'name', 'email')
+            ->get()
+            ;
+
+        event(new NotLoggedInEvent($users, ['duration' => 15]));
     }
 }

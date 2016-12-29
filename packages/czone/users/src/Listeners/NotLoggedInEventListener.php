@@ -1,11 +1,8 @@
 <?php
 
-/**
- * Created by PhpStorm.
- * User: ashish
- * Date: 28/12/16
- * Time: 4:27 PM
- */
+namespace Czone\Users\Listeners;
+
+
 class NotLoggedInEventListener
 {
 

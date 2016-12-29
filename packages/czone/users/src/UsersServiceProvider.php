@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Users;;
+namespace Czone\Users;
 
 use Czone\Notifications\NotificationEventRegistry;
 use Czone\Users\Events\NotLoggedInEvent;
@@ -28,8 +28,8 @@ class UsersServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadViewsFrom(__DIR__.'/views', 'users');
-        $event = new NotLoggedInEvent(10);
-        NotificationEventRegistry::addEvent($event);
+        $event = new NotLoggedInEvent(10, []);
+        //NotificationEventRegistry::addEvent($event);
 
 /*
         $this->publishes([
