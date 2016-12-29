@@ -16,7 +16,7 @@ class NotifyNotLoggedInUsers extends Command
      */
 
     /*
-        php artisan fetch-fb-place-id --limit=10 --batch=2
+        php artisan notifyNotLoggedInUsers
     */
 
     protected $signature = 'notifyNotLoggedInUsers';
@@ -25,11 +25,14 @@ class NotifyNotLoggedInUsers extends Command
 
     public function handle(){
 
+        $duration = 15;
+        $days = date('Y-m-d H:i:s', strtotime("-$duration days"));
         $users = DB::table('users')
             ->select('id', 'name', 'email')
+            //->where('last_logged_in', '<', $days)
             ->get()
             ;
 
-        event(new NotLoggedInEvent($users, ['duration' => 15]));
+        event(new NotLoggedInEvent($users, ['duration' => $duration, 'event' => 'not_logged_in', 'type' => 'email']));
     }
 }

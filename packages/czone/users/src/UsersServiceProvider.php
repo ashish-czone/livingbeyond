@@ -4,21 +4,11 @@ namespace Czone\Users;
 
 use Czone\Notifications\NotificationEventRegistry;
 use Czone\Users\Events\NotLoggedInEvent;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
 class UsersServiceProvider extends ServiceProvider
 {
-
-    /**
-     * The event listener mappings for the application.
-     *
-     * @var array
-     */
-    protected $listen = [
-        'Czone\Users\Events\NotLoggedInEvent' => [
-            'Czone\Users\Listeners\NotLoggedInEventListener',
-        ],
-    ];
 
     /**
      * Bootstrap the application services.
@@ -28,7 +18,10 @@ class UsersServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadViewsFrom(__DIR__.'/views', 'users');
-        $event = new NotLoggedInEvent(10, []);
+        Event::listen(\Czone\Users\Events\NotLoggedInEvent::class,
+            \Czone\Users\Listeners\NotLoggedInEventListener::class
+            );
+        //$event = new NotLoggedInEvent(10, []);
         //NotificationEventRegistry::addEvent($event);
 
 /*
