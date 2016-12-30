@@ -11,10 +11,11 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('ticket', ['as' => 'api.ticket.store', 'uses' => 'czone\ticket\controllers\TicketController@store']);
     });
 
-
-    Route::group(['prefix' => 'admin'], function()
+    Route::group(['prefix' => 'admin', ['middleware' => 'adminAuth']], function()
     {
+
         Route::get('ticket', ['as' => 'admin.ticket', 'uses' =>'czone\ticket\controllers\admin\TicketController@index']);
+        Route::get('ticket/delete/{ticket_id?}', ['as' => 'admin.ticket.delete', 'uses' =>'czone\ticket\controllers\admin\TicketController@destroy']);
 
     });
 

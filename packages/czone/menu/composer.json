@@ -1,0 +1,13 @@
+{
+    "name": "czone/menu",
+    "description": "Package to create menu items",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Pramod Kumar",
+            "email": "pramod.kumar@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}

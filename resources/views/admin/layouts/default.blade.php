@@ -46,8 +46,19 @@
     <div class="control-sidebar-bg"></div>
 </div>
 <!-- ./wrapper -->
-<script type="text/javascript" src="<?php echo asset('admin/js/app.js');?>
-"></script>
-
+<script type="text/javascript" src="<?php echo asset('admin/js/app.js');?>"></script>
+<script>
+    $(function () {
+        $("#example1").DataTable();
+        $('#example2').DataTable({
+            "paging": true,
+            "lengthChange": false,
+            "searching": false,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false
+        });
+    });
+</script>
 </body>
 </html>

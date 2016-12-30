@@ -28,7 +28,7 @@ elixir(function (mix) {
 
 
         //---------- migrations ---------------------------
-        .copy('packages/czone/ticket/src/migrations', 'database/migrations')
+      //  .copy('packages/czone/ticket/src/migrations', 'database/migrations')
 
 });
 

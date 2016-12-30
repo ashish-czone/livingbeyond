@@ -31,11 +31,9 @@ Route::group(['middleware' => ['web']], function () {
     Route::group(['middleware' => ['auth']], function () {
 
         Route::get('welcome', ['as' => 'welcome', 'uses' => 'czone\users\controllers\WelcomeController@getAction']);
-
-
-            Route::get('users', ['as' => 'users.list', 'uses' => 'czone\users\controllers\UsersController@index']);
-            Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'czone\users\controllers\UsersController@changePassword']);
-            Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'czone\users\controllers\UsersController@storeChangePassword']);
+        Route::get('users', ['as' => 'users.list', 'uses' => 'czone\users\controllers\UsersController@index']);
+        Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'czone\users\controllers\UsersController@changePassword']);
+        Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'czone\users\controllers\UsersController@storeChangePassword']);
 
 
 

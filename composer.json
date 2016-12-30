@@ -31,7 +31,8 @@
             "Czone\\Sms\\": "packages/czone/sms/src",
             "Czone\\Admin\\": "packages/czone/admin/src",
             "Czone\\Core\\": "packages/czone/core/src",
-            "Czone\\FrontEnd\\": "packages/czone/frontend/src"
+            "Czone\\FrontEnd\\": "packages/czone/frontend/src",
+            "Czone\\Menu\\": "packages/czone/menu/src"
         }
     },
     "autoload-dev": {

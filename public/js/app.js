@@ -12793,7 +12793,7 @@ $(function() {
 
                         _this[0].reset();
                         _this.find('.js-error').removeClass('alert alert-danger');
-                        _this.find('.js-error').addClass('alert alert-success').html(data.message).show();
+                        _this.find('.js-error').addClass('alert alert-success').html(data.details).show();
                         _this.find('.js-submit').attr('disabled', false).text('Submit');
                     }
 

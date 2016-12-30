@@ -3,6 +3,8 @@
 namespace Czone\Ticket;;
 
 use Illuminate\Support\ServiceProvider;
+use Czone\Menu\Models\Menu;
+
 
 class TicketServiceProvider extends ServiceProvider
 {
@@ -32,6 +34,9 @@ class TicketServiceProvider extends ServiceProvider
             __DIR__.'/js' => public_path('js'),
         ], 'public');*/
 
+        $menu_items = self::menu();
+        Menu::addItems($menu_items);
+
     }
 
 
@@ -45,5 +50,28 @@ class TicketServiceProvider extends ServiceProvider
         include __DIR__.'/routes.php';
         $this->app->make('Czone\Ticket\Controllers\TicketController');
         $this->app->make('Czone\Ticket\Controllers\Admin\TicketController');
+    }
+
+    protected function menu()
+    {
+
+
+
+        $menu_array = array(
+
+            array(
+                'title' => 'Manage Ticket',
+                'route_alias' => 'admin.ticket',
+                'route_url' => route('admin.ticket'),
+                'icon' => 'fa-table',
+                'children' => array(
+
+                ),
+            ),
+
+        );
+
+
+        return $menu_array;
     }
 }

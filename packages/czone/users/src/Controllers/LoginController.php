@@ -49,7 +49,8 @@ class LoginController extends Controller
     {
 
         Auth::logout();
-        return Redirect::route('login');
+        $results = ['status' => 'success', 'details' => 'Successfully logout.'];
+        return Response::json($results);
     }
 
 }
