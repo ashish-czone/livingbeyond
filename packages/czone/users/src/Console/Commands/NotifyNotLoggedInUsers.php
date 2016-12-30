@@ -21,7 +21,7 @@ class NotifyNotLoggedInUsers extends Command
 
     protected $signature = 'notifyNotLoggedInUsers';
 
-    protected $description = 'Notifying not logged in useres';
+    protected $description = 'Notifying not logged in users';
 
     public function handle(){
 

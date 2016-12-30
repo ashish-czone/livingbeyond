@@ -21,6 +21,10 @@ class UsersServiceProvider extends ServiceProvider
         Event::listen(\Czone\Users\Events\NotLoggedInEvent::class,
             \Czone\Users\Listeners\NotLoggedInEventListener::class
             );
+
+        Event::listen(\Czone\Users\Events\BirthdayReminderEvent::class,
+            \Czone\Users\Listeners\BirthdayReminderEventListener::class
+            );
         //$event = new NotLoggedInEvent(10, []);
         //NotificationEventRegistry::addEvent($event);
 
