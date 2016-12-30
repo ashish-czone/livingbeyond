@@ -3,6 +3,7 @@ Route::group(['middleware' => ['web']], function () {
 
 
     Route::get('login', ['as' => 'login', 'uses' => 'czone\users\controllers\LoginController@index']);
+    Route::get('logout', ['as' => 'logout', 'uses' => 'czone\users\controllers\LoginController@logout']);
     Route::post('login', ['as' => 'login', 'uses' => 'czone\users\controllers\LoginController@login']);
     Route::get('registration', ['as' => 'registration', 'uses' => 'czone\users\controllers\SignUpController@index']);
     Route::post('registration', ['as' => 'registration.store', 'uses' => 'czone\users\controllers\SignUpController@store']);
@@ -59,6 +60,7 @@ Route::group(['middleware' => ['web']], function () {
     Route::group(['prefix' => 'api', 'middleware' => ['cors']], function()
     {
 
+        Route::post('logout', ['as' => 'api.logout', 'uses' => 'czone\users\controllers\LoginController@logout']);
         Route::get('registration', ['as' => 'api.registration', 'uses' => 'czone\users\controllers\SignUpController@index']);
         Route::post('registration', ['as' => 'api.registration.store', 'uses' => 'czone\users\controllers\SignUpController@store']);
         Route::get('user/forgot_password', ['as' => 'api.user.forgotPassword', 'uses' => 'czone\users\controllers\UsersController@forgotPassword']);
@@ -70,6 +72,18 @@ Route::group(['middleware' => ['web']], function () {
     });
 
 
+    Route::group(['middleware' => ['auth']], function () {
 
+        Route::get('welcome', ['as' => 'welcome', 'uses' => 'czone\users\controllers\WelcomeController@getAction']);
+
+
+            Route::get('users', ['as' => 'users.list', 'uses' => 'czone\users\controllers\UsersController@index']);
+            Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'czone\users\controllers\UsersController@changePassword']);
+            Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'czone\users\controllers\UsersController@storeChangePassword']);
+
+
+
+
+    });
 
 });
