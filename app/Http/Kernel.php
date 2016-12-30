@@ -57,6 +57,8 @@ class Kernel extends HttpKernel
         'jwt.refresh' => \Tymon\JWTAuth\Middleware\RefreshToken::class,
          'apiRequest' => 'App\Http\Middleware\ApiRequest',
 
+        'adminAuth' => \Czone\Admin\Middleware\AdminAuthenticate::class,
+
 
     ];
 }

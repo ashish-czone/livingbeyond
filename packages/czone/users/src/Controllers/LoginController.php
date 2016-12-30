@@ -14,7 +14,7 @@ class LoginController extends Controller
 
     public function index()
     {
-        return view('users::users.login');
+        return view('users::login');
     }
 
     public function login()
@@ -49,7 +49,8 @@ class LoginController extends Controller
     {
 
         Auth::logout();
-        return Redirect::route('login');
+        $results = ['status' => 'success', 'details' => 'Successfully logout.'];
+        return Response::json($results);
     }
 
 }

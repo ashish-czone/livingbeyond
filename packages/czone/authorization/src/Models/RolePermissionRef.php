@@ -9,7 +9,7 @@ class RolePermissionRef extends Model
     protected $table = 'authorization_role_permission';
     protected $primaryKey = 'role_permission_id';
     public $timestamps = false;
-    protected $fillable = ['role_id', 'permission_id','created_at', 'updated_at'];
+   // protected $fillable = ['role_id', 'permission_id','created_at', 'updated_at'];
 
 
     public static $validationRules = [

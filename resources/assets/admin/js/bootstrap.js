@@ -10,6 +10,10 @@ window._ = require('lodash');
 window.$ = window.jQuery = require('jquery');
 require('bootstrap-sass');
 require('../../../../node_modules/jquery-form/jquery.form');
+require('../../../../node_modules/datatables/media/js/jquery.dataTables.min');
+require('../../../../node_modules/datatables/media/js/jquery.dataTables');
+require('../../../../node_modules/datatables-bootstrap/js/dataTables.bootstrap');
+require('../../../../node_modules/datatables-bootstrap/js/dataTables.bootstrap.min');
 
 /**
  * Vue is a modern JavaScript library for building interactive web interfaces

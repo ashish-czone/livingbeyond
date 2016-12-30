@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Admin;;
+namespace Czone\Admin;
 
 use Illuminate\Support\ServiceProvider;
 

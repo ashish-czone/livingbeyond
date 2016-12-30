@@ -26,7 +26,7 @@ class SignUpController extends Controller
 
     public function index()
     {
-        return view('users::users.signup');
+        return view('users::signup');
     }
 
     public function store()

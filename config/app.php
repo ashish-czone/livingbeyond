@@ -173,6 +173,7 @@ return [
         Czone\Sms\SmsServiceProvider::class,
         Czone\FrontEnd\FrontEndServiceProvider::class,
         Czone\Core\CoreServiceProvider::class,
+        Czone\Menu\MenuServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 

@@ -16,7 +16,7 @@ class ResetPasswordController extends Controller
 {
     public function showResetForm(Request $request, $token = null)
     {
-        return view('users::users.password_reset')->with(
+        return view('users::password_reset')->with(
             ['token' => $token, 'email' => $request->email]
         );
     }

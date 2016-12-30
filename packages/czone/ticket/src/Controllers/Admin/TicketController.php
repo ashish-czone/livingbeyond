@@ -8,13 +8,39 @@ use Czone\Ticket\Models\Ticket;
 use Validator;
 use Response;
 use DB;
+use Redirect;
+use Session;
 
 class TicketController extends Controller
 {
 
     public function index()
     {
-        return view('ticket::admin.index');
+        $tickets = $this->ticketList();
+        return view('ticket::admin.index', compact('tickets'));
+    }
+
+    public function ticketList()
+    {
+        $tickets = Ticket::all()
+            ->sortByDesc('ticket_id');
+        return $tickets;
+    }
+    protected function destroy($ticket_id)
+    {
+
+        $ticket = Ticket::findOrFail($ticket_id);
+        $success = $ticket->delete();
+
+        if($success)
+        {
+           // $tickets = $this->ticketList();
+           // echo view('ticket::admin.lists', compact('tickets'));
+            Session::flash('message', 'Ticket successfully deleted!');
+            return Redirect::back();
+        }
+
+
     }
 
 

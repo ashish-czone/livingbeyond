@@ -25,10 +25,11 @@ elixir(function (mix) {
         .webpack('app.js')
         .copy('packages/czone/ticket/src/public/images', 'public/images/ticket')
         .copy('packages/czone/ticket/src/public/admin/images', 'public/admin/images/ticket')
+        .copy('packages/czone/users/src/public/admin/images', 'public/admin/images/users')
 
 
         //---------- migrations ---------------------------
-        .copy('packages/czone/ticket/src/migrations', 'database/migrations')
+      //  .copy('packages/czone/ticket/src/migrations', 'database/migrations')
 
 });
 
