@@ -1,0 +1,46 @@
+<?php
+namespace Czone\Users\Events;
+/**
+ * Created by PhpStorm.
+ * User: ashish
+ * Date: 27/12/16
+ * Time: 11:48 AM
+ */
+class NotLoggedInEvent
+{
+
+    /**
+     * Users who did not login during the specified time
+     * @var
+     */
+    protected $_users;
+
+    /**
+     * Duration since when the users did not login
+     * @var
+     */
+    protected $_data;
+
+
+    public function __construct($users, array $data)
+    {
+        $this->_data = $data;
+        $this->_users = $users;
+    }
+
+    public function getUsers(){
+        return $this->_users;
+    }
+
+    public function setTemplate($alias){
+        $this->_data['template'] = $alias;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getData()
+    {
+        return $this->_data;
+    }
+}

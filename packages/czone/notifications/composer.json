@@ -1,0 +1,13 @@
+{
+    "name": "czone/notifications",
+    "description": "package to create notification module",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Imtiyaz Ahmad",
+            "email": "imtiyaz.ahmad@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}
