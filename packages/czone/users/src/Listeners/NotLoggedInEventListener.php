@@ -2,6 +2,7 @@
 
 namespace Czone\Users\Listeners;
 
+use Czone\Notifications\Notification;
 use Czone\Users\Events\NotLoggedInEvent;
 
 class NotLoggedInEventListener
@@ -10,6 +11,6 @@ class NotLoggedInEventListener
     public function handle(NotLoggedInEvent $event){
 
 
-        //Notification::send($event->getUsers(), $event->getData());
+        Notification::send($event->getUsers(), $event->getData());
     }
 }

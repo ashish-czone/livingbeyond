@@ -2,12 +2,13 @@
 
 namespace Czone\Notifications;
 
+use Czone\Sms\Gateways\Msg91Gateway;
 use DB;
 use Mail;
 
 class Notification {
 
-    public function send($users, $data){
+    public static function send($users, $data){
 
         $template = DB::table('notification_templates')
             ->leftJoin('notification_events', 'notification_events.event_id', '=', 'notification_templates.event_id')
@@ -16,6 +17,24 @@ class Notification {
             ->first()
             ;
 
-        dd($template);
+
+        if($data['type'] == 'sms'){
+            $smsGateway = new Msg91Gateway();
+            $message = 'This is a test message';
+            foreach($users as $user){
+                $smsGateway->sendMessage($user->mobile, $message);
+            }
+        }
+
+        if($data['type'] == 'sms'){
+            foreach($users as $user){
+                Mail::raw($template->body, function ($message) use ($template, $user) {
+                    $message->subject($template->subject);
+                    $message->to($user->email);
+                });
+            }
+        }
+
+
     }
 }

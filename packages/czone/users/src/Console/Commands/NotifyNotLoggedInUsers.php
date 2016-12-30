@@ -28,11 +28,12 @@ class NotifyNotLoggedInUsers extends Command
         $duration = 15;
         $days = date('Y-m-d H:i:s', strtotime("-$duration days"));
         $users = DB::table('users')
-            ->select('id', 'name', 'email')
+            ->select('id', 'name', 'email', 'mobile')
             //->where('last_logged_in', '<', $days)
+            ->whereNotNull('last_logged_in')
             ->get()
             ;
 
-        event(new NotLoggedInEvent($users, ['duration' => $duration, 'event' => 'not_logged_in', 'type' => 'email']));
+        event(new NotLoggedInEvent($users, ['duration' => $duration, 'event' => 'not_logged_in', 'type' => 'sms']));
     }
 }
