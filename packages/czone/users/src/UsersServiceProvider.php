@@ -51,6 +51,11 @@ class UsersServiceProvider extends ServiceProvider
         $this->app->make('Czone\Users\Controllers\WelcomeController');
         $this->app->make('Czone\Users\Controllers\UsersController');
         $this->app->make('Czone\Users\Controllers\ResetPasswordController');
-        //$this->app->make('Czone\Users\Config\user.php');
+
+
+        $this->app->make('Czone\Users\Controllers\Admin\LoginController');
+        $this->app->make('Czone\Users\Controllers\Admin\SignUpController');
+        $this->app->make('Czone\Users\Controllers\Admin\DashboardController');
+
     }
 }

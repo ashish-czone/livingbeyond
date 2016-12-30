@@ -24,3 +24,4 @@ const app = new Vue({
 require('../../../../packages/czone/core/src/public/js/main');
 require('../../../../packages/czone/admin/src/public/js/main');
 require('../../../../packages/czone/authorization/src/public/js/main');
+require('../../../../packages/czone/users/src/public/admin/js/main');

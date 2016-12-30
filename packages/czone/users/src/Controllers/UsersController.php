@@ -17,12 +17,12 @@ class UsersController extends Controller
     public function index()
     {
         $users = User::all();
-        return view('users::users.list', compact('users'));
+        return view('users::list', compact('users'));
     }
 
     protected function forgotPassword()
     {
-        return view('users::users.forgot_password');
+        return view('users::forgot_password');
     }
 
     public function sendResetLinkEmail()
@@ -36,9 +36,7 @@ class UsersController extends Controller
             // to send the link, we will examine the response then see the message we
             // need to show to the user. Finally, we'll send out a proper response.
             $userCredentials['email'] = $request['email'];
-            $response = $this->broker()->sendResetLink(
-                $userCredentials
-            );
+            $response = User::createResetPasswordLind($userCredentials);
 
             if ($response === Password::RESET_LINK_SENT) {
 
@@ -63,15 +61,11 @@ class UsersController extends Controller
 
     }
 
-    public function broker()
-    {
-        return Password::broker();
-    }
 
     protected function changePassword()
     {
 
-        return view('users::users.change_password');
+        return view('users::change_password');
     }
 
     protected function storeChangePassword()

@@ -14,7 +14,7 @@ class LoginController extends Controller
 
     public function index()
     {
-        return view('users::users.login');
+        return view('users::login');
     }
 
     public function login()

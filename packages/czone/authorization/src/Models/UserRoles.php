@@ -3,6 +3,9 @@
 namespace Czone\Authorization\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Session;
+use DB;
+
 
 class UserRoles extends Model
 {
@@ -28,5 +31,26 @@ class UserRoles extends Model
 
     ];
 
+
+    public static function isAdmin()
+    {
+        $isAdmin = session()->get('Admin');
+        $id = \Auth::id();
+        $adminUser = DB::table('authorization_user_role AS AUR')
+            ->select('U.email')
+            ->leftJoin('users AS U', 'U.id', '=', 'AUR.user_id')
+            ->leftJoin('authorization_role AS AR', 'AR.role_id', '=', 'AUR.role_id')
+            ->where('AR.alias', '=', 'admin')
+            ->where('U.id', '=', $id)
+            ->first();
+
+        if(@$adminUser && $isAdmin)
+        {
+
+            return true;
+        }
+
+        return false;
+    }
 
 }

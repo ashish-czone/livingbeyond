@@ -1,7 +1,7 @@
 <?php
 Route::group(['middleware' => ['web']], function () {
 
-    Route::group(['prefix' => 'admin'], function () {
+    Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('roles', ['as' => 'role.list', 'uses' => 'czone\authorization\controllers\admin\RoleController@roleList']);
         Route::get('role/create/{role_id?}', ['as' => 'role.create', 'uses' => 'czone\authorization\controllers\admin\RoleController@create']);
         Route::post('role/create/{role_id?}', ['as' => 'role.store', 'uses' => 'czone\authorization\controllers\admin\RoleController@store']);

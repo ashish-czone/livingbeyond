@@ -18,7 +18,7 @@ class WelcomeController extends Controller
     
 
    //        dd(\Auth::user());
-        return view('users::users.welcome');
+        return view('users::welcome');
     }
 
 }

@@ -4,12 +4,16 @@ namespace Czone\Users\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Auth\Passwords\CanResetPassword;
+use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Auth\Authenticatable as AuthenticableTrait;
 use Eloquent;
 
-class User extends Eloquent implements Authenticatable
+
+class User extends Eloquent implements Authenticatable,CanResetPasswordContract
 {
-    use AuthenticableTrait;
+    use AuthenticableTrait,CanResetPassword, Notifiable;
 
 
     protected $table = 'users';
@@ -102,6 +106,36 @@ class User extends Eloquent implements Authenticatable
     {
         \Auth::loginUsingId($result->id, false);
         return true;
+    }
+
+    public static function createResetPasswordLind($userCredentials)
+    {
+
+
+            $response = self::broker()->sendResetLink(
+                $userCredentials
+            );
+
+            if ($response === \Password::RESET_LINK_SENT) {
+
+                $results = ['status' => 'success', 'details' => trans($response)];
+
+            } else {
+                // If an error was returned by the password broker, we will get this message
+                // translated so we can notify a user of the problem. We'll redirect back
+                // to where the users came from so they can attempt this process again.
+                $results = ['status' => 'error', 'details' => [trans($response)]];
+
+            }
+
+            return $results;
+
+    }
+
+
+    public static function broker()
+    {
+        return \Password::broker();
     }
 
 
