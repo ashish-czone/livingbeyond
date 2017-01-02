@@ -26,6 +26,13 @@ class TicketController extends Controller
             ->sortByDesc('ticket_id');
         return $tickets;
     }
+
+    public function lists()
+    {
+         $tickets = $this->ticketList();
+        return view('ticket::admin.lists', compact('tickets'));
+
+    }
     protected function destroy($ticket_id)
     {
 

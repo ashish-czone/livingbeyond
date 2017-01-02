@@ -56,11 +56,10 @@ class TicketServiceProvider extends ServiceProvider
     {
 
 
-
         $menu_array = array(
 
             array(
-                'title' => 'Manage Ticket',
+                'title' => 'Manage Tickets',
                 'route_alias' => 'admin.ticket',
                 'route_url' => route('admin.ticket'),
                 'icon' => 'fa-table',

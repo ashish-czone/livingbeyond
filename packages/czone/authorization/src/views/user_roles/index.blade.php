@@ -12,8 +12,8 @@
 <section class="content">
 
     <div class="box">
-        <div class="box-header with-border">
-            <h3 class="box-title">User Roles</h3>
+      <!--  <div class="box-header with-border">-->
+        <!--    <h3 class="box-title">User Roles</h3>-->
 
             @if($errors->any())
             <div class="alert alert-danger" style="font-size: 13px;">
@@ -23,7 +23,7 @@
             </div>
             @endif
 
-        </div>
+  <!--      </div>-->
 
         <!-- /.box-header -->
         <div class="box-body">
