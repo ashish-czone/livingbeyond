@@ -170,15 +170,15 @@ class ResetPasswordController extends Controller
         return property_exists($this, 'redirectTo') ? $this->redirectTo : '/login';
     }
 
-    public function sendForgotPasswordOtp(){
+    public function sendForgotPasswordOtp(Request $request){
 
-        $email = Request::input('email');
+        $email = $request->json('email');
         $user = DB::table('users')
             ->select('id', 'mobile')
             ->where('email', $email)
             ->first()
             ;
-        if(!$user->isEmpty()){
+        if($user){
             $smsGateway = new Msg91Gateway();
             $response = json_decode($smsGateway->sendSms($user->mobile, 'otp'));
             $result = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message];

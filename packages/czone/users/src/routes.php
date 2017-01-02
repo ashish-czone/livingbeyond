@@ -67,7 +67,7 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('user/forgot_password', ['as' => 'api.user.forgotPassword', 'uses' => 'czone\users\controllers\UsersController@sendResetLinkEmail']);
         Route::get('password/reset/{token?}', ['as' => 'api.user.restPassword', 'uses' => 'czone\users\controllers\ResetPasswordController@showResetForm']);
         Route::post('password/reset/{token?}', ['as' => 'api.user.restPassword.store', 'uses' => 'czone\users\controllers\ResetPasswordController@reset']);
-
+        Route::post('forgot-password', ['as' => 'api.forgotPassword', 'uses' => 'czone\users\controllers\ResetPasswordController@sendForgotPasswordOtp']);
 
     });
 
