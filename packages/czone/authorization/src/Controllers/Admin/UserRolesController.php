@@ -18,7 +18,7 @@ class UserRolesController extends Controller
     public function UserRolesList()
     {
         $user_roles =  DB::table('authorization_user_role')
-            ->select('users.name',  'authorization_role.title AS role_title', 'authorization_user_role.user_role_id')
+            ->select('users.name', 'users.email', 'authorization_role.title AS role_title', 'authorization_user_role.user_role_id')
             ->leftJoin('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
             ->leftJoin('users', 'users.id', '=', 'authorization_user_role.user_id')
             ->get();
@@ -39,6 +39,15 @@ class UserRolesController extends Controller
 
 
         if ($validator->passes()) {
+
+            $user_role =  DB::table('authorization_user_role AS AUR')
+                ->where ('AUR.role_id', '=', $request['role_id'])
+                ->where ('AUR.user_id', '=', $request['user_id'])
+                ->count();
+            if($user_role)
+            {
+                return redirect()->back()->withErrors('Role Permission successfully added!');
+            }
 
             $success = UserRoles::create($request);
             if($success)

@@ -66,6 +66,7 @@
                     <th style="width: 10px">#</th>
                     <th>Role</th>
                     <th>User Name</th>
+                    <th>Email</th>
                     <th style="width: 40px">Delete</th>
                 </tr>
                 <?php $cnt = 1;
@@ -75,7 +76,8 @@
                     <tr>
                         <th scope="row">{{$cnt++}}</th>
                         <td align="left">{{ucwords(@$data->role_title)}}</td>
-                        <td align="left"><?php echo @$data->name?></td>
+                        <td align="left">{{ucwords(@$data->name)}}</td>
+                        <td align="left"><?php echo @$data->email?></td>
                         <td><a onclick="return confirm('Are U sure Delete')" href="<?php echo route('userRoles.delete', @$data->user_role_id);?>">Delete</a></td>
 
                     </tr>
