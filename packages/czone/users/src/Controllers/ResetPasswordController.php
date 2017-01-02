@@ -3,6 +3,7 @@
 namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
+use Czone\Sms\Gateways\Msg91Gateway;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Http\Request;
 use Validator;
@@ -167,5 +168,23 @@ class ResetPasswordController extends Controller
     public function redirectPath()
     {
         return property_exists($this, 'redirectTo') ? $this->redirectTo : '/login';
+    }
+
+    public function sendForgotPasswordOtp(){
+
+        $email = Request::input('email');
+        $user = DB::table('users')
+            ->select('id', 'mobile')
+            ->where('email', $email)
+            ->first()
+            ;
+        if(!$user->isEmpty()){
+            $smsGateway = new Msg91Gateway();
+            $response = json_decode($smsGateway->sendSms($user->mobile, 'otp'));
+            $result = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message];
+        }else{
+            $result = ['status' => 'error'];
+        }
+        return $result;
     }
 }
