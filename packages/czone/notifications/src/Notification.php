@@ -52,7 +52,7 @@ class Notification {
 
     public static function replacePlaceholders($string, $params) {
         foreach ($params as $key => $val) {
-            $string = preg_replace('/{' . $key . '}/', $val, $string);
+            $string = preg_replace_callback('/{*}/', $val, $string);
         }
         return $string;
     }

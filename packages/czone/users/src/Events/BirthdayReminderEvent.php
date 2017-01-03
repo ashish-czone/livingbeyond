@@ -26,7 +26,7 @@ class BirthdayReminderEvent
      * Placeholders used in the template
      * @var
      */
-    protected $_placeholders = ['User:name'];
+    protected $_placeholders = [];
 
 
     public function __construct($users, array $data)

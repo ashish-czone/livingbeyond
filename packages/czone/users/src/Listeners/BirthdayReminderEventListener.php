@@ -14,9 +14,10 @@ class BirthdayReminderEventListener
         $data = $event->getData();
 
         foreach($users as $user){
-            $data['params'][$user->id]['User:name'] = $user->name;
+            $data = array_merge($user->getNotifiableData(), $data);
+            Notification::send($user, $data);
         }
 
-        Notification::send($users, $data);
+
     }
 }
