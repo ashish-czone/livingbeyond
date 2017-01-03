@@ -1,0 +1,26 @@
+<?php
+
+namespace Czone\Notifications\Controllers;
+
+use App\Http\Controllers\Controller;
+use Request;
+use Response;
+use DB;
+
+class NotificationController extends Controller
+{
+    public function getNotifications(){
+
+        $userId = \Auth::id();
+        if($userId){
+            $notifications = DB::table('notifications')
+                ->select('notifications.data', 'notification_events.name')
+                ->join('notification_events', 'notification_events.event_id', '=', 'notifications.event_id')
+                ->where('notifications.user_id', $userId)
+                ->get()
+                ;
+            return Response::json(compact('notifications'));
+        }
+
+    }
+}

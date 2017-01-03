@@ -19,5 +19,7 @@ class NotificationServiceProvider extends ServiceProvider {
     public function register()
     {
 
+        include __DIR__.'/routes.php';
+        $this->app->make('Czone\Notifications\Controllers\NotificationController');
     }
 }
