@@ -11,7 +11,7 @@ class NotificationController extends Controller
 {
     public function getNotifications(){
 
-        $userId = \Auth::id();
+        $userId = Request::input('id');
         if($userId){
             $notifications = DB::table('notifications')
                 ->select('notifications.data', 'notification_events.name')

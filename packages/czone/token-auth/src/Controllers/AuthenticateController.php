@@ -57,6 +57,6 @@ class AuthenticateController extends Controller
             ->update(['last_logged_in' => date('Y-m-d H:i:s')])
             ;
 
-        return response()->json(['token' => $token, 'user_details' => @$user_details]);
+        return response()->json(['token' => $token, 'user' => @$user_details]);
     }
 }
