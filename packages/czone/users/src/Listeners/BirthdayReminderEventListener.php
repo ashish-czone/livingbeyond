@@ -10,7 +10,13 @@ class BirthdayReminderEventListener
 
     public function handle(BirthdayReminderEvent $event){
 
+        $users = $event->getUsers();
+        $data = $event->getData();
 
-        Notification::send($event->getUsers(), $event->getData());
+        foreach($users as $user){
+            $data['params'][$user->id]['User:name'] = $user->name;
+        }
+
+        Notification::send($users, $data);
     }
 }
