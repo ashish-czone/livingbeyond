@@ -15,11 +15,9 @@ Route::group(['middleware' => ['web']], function () {
     {
 
         Route::get('ticket', ['as' => 'admin.ticket', 'uses' =>'czone\ticket\controllers\admin\TicketController@index']);
+        Route::get('ticket/lists', ['as' => 'admin.ticket.lists', 'uses' =>'czone\ticket\controllers\admin\TicketController@lists']);
         Route::get('ticket/delete/{ticket_id?}', ['as' => 'admin.ticket.delete', 'uses' =>'czone\ticket\controllers\admin\TicketController@destroy']);
 
     });
-
-
-
 
 });

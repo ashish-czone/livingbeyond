@@ -17,14 +17,14 @@
 
             <div class="box">
                 <div class="box-header">
-                    <h3 class="box-title">Tickets</h3>
+                  <!--  <h3 class="box-title">Tickets</h3>-->
                     @if(Session::has('message'))
                     <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
                     @endif
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body">
-                    <table id="example1" class="table table-bordered table-striped">
+                    <table id="ticketList" class="table table-bordered table-striped">
                         <thead>
                         <tr>
                             <th style="width: 10px">#</th>

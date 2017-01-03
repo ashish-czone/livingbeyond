@@ -14,12 +14,12 @@
     <?php echo Form::open(['route' => array('rolePermission.store'), 'class' => 'ajax-form']) ?>
 
     <div class="box">
-        <div class="box-header with-border">
-            <h3 class="box-title">User Roles</h3>
+        <!--<div class="box-header with-border">
+            <h3 class="box-title">User Roles</h3>-->
 
             <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
 
-        </div>
+     <!--   </div>-->
 
         <!-- /.box-header -->
         <div class="box-body">

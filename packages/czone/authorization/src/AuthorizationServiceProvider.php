@@ -61,7 +61,7 @@ class AuthorizationServiceProvider extends ServiceProvider
         $menu_array = array(
 
             array(
-                'title' => 'Manage Authorization',
+                'title' => 'Manage Roles',
                 'route_alias' => 'role.list',
                 'route_url' => '#',
                 'icon' => 'fa-cog',

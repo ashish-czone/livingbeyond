@@ -14,7 +14,7 @@
 
     <div class="box">
         <div class="box-header with-border">
-            <h3 class="box-title">Permissions</h3>
+       <!--     <h3 class="box-title">Permissions</h3>-->
             <a href="<?php echo route('permission.create');?>"><button type="button" class="btn btn-primary btn-flat" style="float: right">Add New</button></a>
 
         </div>
