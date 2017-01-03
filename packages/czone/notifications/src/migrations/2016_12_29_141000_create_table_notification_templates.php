@@ -15,7 +15,7 @@ class CreateTableNotificationTemplates extends Migration
         Schema::create('notification_templates', function ($table) {
             $table->increments('template_id');
             $table->integer('event_id');
-            $table->string('type');
+            $table->string('channel');
             $table->string('subject')->nullable();
             $table->text('body');
         });

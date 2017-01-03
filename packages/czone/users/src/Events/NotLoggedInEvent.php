@@ -21,10 +21,17 @@ class NotLoggedInEvent
      */
     protected $_data;
 
+    /**
+     * Channels notification to send
+     * @var
+     */
+    protected $_channels = ['sms', 'email'];
+
 
     public function __construct($users, array $data)
     {
         $this->_data = $data;
+        $this->_data['channels'] = $this->_channels;
         $this->_users = $users;
     }
 

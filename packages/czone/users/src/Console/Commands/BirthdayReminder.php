@@ -23,7 +23,6 @@ class BirthdayReminder extends Command{
             ->whereRaw("DATE_FORMAT(date_of_birth,'%m-%d') = DATE_FORMAT(NOW(),'%m-%d')")
             ->get()
         ;
-
-        event(new BirthdayReminderEvent($users, ['event' => 'birthday_reminder', 'type' => 'sms']));
+        event(new BirthdayReminderEvent($users, ['event' => 'birthday_reminder']));
     }
 }

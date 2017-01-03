@@ -16,10 +16,23 @@ class BirthdayReminderEvent
      */
     protected $_data;
 
+    /**
+     * Channels birthday reminder to send
+     * @var
+     */
+    protected $_channels = ['sms', 'email'];
+
+    /**
+     * Placeholders used in the template
+     * @var
+     */
+    protected $_placeholders = ['User:name'];
+
 
     public function __construct($users, array $data)
     {
         $this->_data = $data;
+        $this->_data['channels'] = $this->_channels;
         $this->_users = $users;
     }
 
