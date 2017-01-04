@@ -32,7 +32,7 @@ class BirthdayReminderEvent
     public function __construct($users, array $data)
     {
         $this->_data = $data;
-        $this->_data['channels'] = $this->_channels;
+        //$this->_data['channels'] = $this->_channels;
         $this->_users = $users;
     }
 
@@ -42,6 +42,10 @@ class BirthdayReminderEvent
 
     public function setTemplate($alias){
         $this->_data['template'] = $alias;
+    }
+
+    public function getChannels(){
+        return $this->_channels;
     }
 
     /**

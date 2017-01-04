@@ -4,6 +4,7 @@ namespace Czone\Users\Listeners;
 
 use Czone\Notifications\Notification;
 use Czone\Users\Events\BirthdayReminderEvent;
+use Czone\Users\Models\User;
 
 class BirthdayReminderEventListener
 {
@@ -12,10 +13,12 @@ class BirthdayReminderEventListener
 
         $users = $event->getUsers();
         $data = $event->getData();
+        $channels = $event->getChannels();
 
         foreach($users as $user){
-            $data = array_merge($user->getNotifiableData(), $data);
-            Notification::send($user, $data);
+            $placeholders = User::getPlaceholders();
+            $data = array_merge(['placeholders' => $placeholders], $data);
+            Notification::send($user, $data, $channels);
         }
 
 

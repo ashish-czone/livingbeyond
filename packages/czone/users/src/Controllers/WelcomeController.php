@@ -15,7 +15,7 @@ class WelcomeController extends Controller
 
 
     public function getAction(){
-    
+
 
    //        dd(\Auth::user());
         return view('users::welcome');

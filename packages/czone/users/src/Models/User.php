@@ -8,10 +8,11 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Auth\Authenticatable as AuthenticableTrait;
+use Czone\Notifications\NotifiableInterface;
 use Eloquent;
 
 
-class User extends Eloquent implements Authenticatable,CanResetPasswordContract
+class User extends Eloquent implements Authenticatable,CanResetPasswordContract,NotifiableInterface
 {
     use AuthenticableTrait,CanResetPassword, Notifiable;
 
@@ -34,7 +35,13 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
        // 'confirm_password'  => 'required|same:password',
     ];
 
-
+    protected static $_placeholders = [
+        'User:id',
+        'User:name',
+        'User:email',
+        'User:mobile',
+        'User:date_of_birth'
+    ];
 
     public static $validationMessages = [
 
@@ -138,5 +145,9 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
         return \Password::broker();
     }
 
+    public static function getPlaceholders(){
+
+        return static::$_placeholders;
+    }
 
 }
