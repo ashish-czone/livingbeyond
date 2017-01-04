@@ -1,5 +1,7 @@
-const elixir = require('laravel-elixir');
+//-- disable annoying notification popup during gulp execution
+process.env.DISABLE_NOTIFIER = true;
 
+const elixir = require('laravel-elixir');
 require('laravel-elixir-vue-2');
 
 /*
@@ -19,26 +21,25 @@ require('laravel-elixir-vue-2');
        .webpack('app.js');
 });*/
 
+
+/*
+ Note:  do not break elixir calls into multiple as it will lead to breaking webpack.
+ */
 elixir(function (mix) {
 
-    mix.sass('app.scss')
-        .webpack('app.js')
-        .copy('packages/czone/ticket/src/public/images', 'public/images/ticket')
-        .copy('packages/czone/ticket/src/public/admin/images', 'public/admin/images/ticket')
-        .copy('packages/czone/users/src/public/admin/images', 'public/admin/images/users')
+   // mix.sass('app.scss');
+    mix.webpack('app.js');
+   // mix.copy('packages/czone/ticket/src/public/images', 'public/images/ticket');
+   // mix.copy('packages/czone/ticket/src/public/admin/images', 'public/admin/images/ticket');
+   // mix.copy('packages/czone/users/src/public/admin/images', 'public/admin/images/users');
 
+
+   // elixir.config.assetsPath = 'resources/assets/admin';
+
+   // mix.sass('app.scss','public/admin/css/app.css');
+   // mix.webpack('app.js','public/admin/js/app.js');
 
         //---------- migrations ---------------------------
       //  .copy('packages/czone/ticket/src/migrations', 'database/migrations')
 
-});
-
-
-
-elixir.config.assetsPath = 'resources/assets/admin';
-
-elixir(function (mix) {
-
-    mix.sass('app.scss','public/admin/css/app.css');
-    mix.webpack('app.js','public/admin/js/app.js');
 });

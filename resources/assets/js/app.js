@@ -12,13 +12,12 @@ require('./bootstrap');
  * the application, or feel free to tweak this setup for your needs.
  */
 
-/*
-Vue.component('example', require('./components/Example.vue'));
 
-const app = new Vue({
-    el: '#app'
-});
-*/
 
 require('../../../packages/czone/core/src/public/js/main');
 require('../../../packages/czone/frontend/src/public/js/main');
+
+
+
+Vue.component('example', require('./components/Example.vue'));
+require('../demo/js/vue');
