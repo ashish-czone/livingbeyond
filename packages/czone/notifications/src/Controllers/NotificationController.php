@@ -3,12 +3,22 @@
 namespace Czone\Notifications\Controllers;
 
 use App\Http\Controllers\Controller;
+use JWTAuth;
 use Request;
 use Response;
 use DB;
 
 class NotificationController extends Controller
 {
+
+    public function __construct()
+    {
+        // Apply the jwt.auth middleware to all methods in this controller
+
+        $this->middleware('jwt.auth');
+    }
+
+
     public function getNotifications(){
 
         $userId = Request::input('id');
