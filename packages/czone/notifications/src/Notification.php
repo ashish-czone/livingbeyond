@@ -2,6 +2,7 @@
 
 namespace Czone\Notifications;
 
+use Czone\Notifications\Models\NotificationLog;
 use Czone\Sms\Gateways\Msg91Gateway;
 use DB;
 use Mail;
@@ -14,6 +15,8 @@ class Notification {
         $templates = static::getTemplate($data, $channels);
 
         foreach($templates as $template){
+
+            static::saveNotificationLogs($user, $template);
 
             switch ($template->channel) {
                 case 'email':
@@ -30,12 +33,7 @@ class Notification {
                     $smsGateway->sendMessage($user->mobile, $body);
                     break;
                 case 'database':
-                    $notification = new NotificationModel();
-                    $notification->event_id = $template->event_id;
-                    $notification->user_id = $user->id;
-                    $notification->data = json_encode($user);
-                    $notification->created_at = date('Y-m-d H:i:s');
-                    $notification->save();
+                    static::saveNotifications($user, $template);
                     break;
             }
         }
@@ -61,12 +59,31 @@ class Notification {
     protected static function getTemplate($data, $channels){
 
         $templates = DB::table('notification_templates')
-            ->select('notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
+            ->select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
             ->leftJoin('notification_events', 'notification_events.event_id', '=', 'notification_templates.event_id')
             ->where('notification_events.alias', $data['event'])
             ->whereIn('notification_templates.channel', $channels)
             ->get()
         ;
         return $templates;
+    }
+
+    protected static function saveNotifications($user, $template){
+
+        $notification = new NotificationModel();
+        $notification->event_id = $template->event_id;
+        $notification->user_id = $user->id;
+        $notification->data = json_encode($user);
+        $notification->created_at = date('Y-m-d H:i:s');
+        $notification->save();
+    }
+
+    protected static function saveNotificationLogs($user, $template){
+
+        $notificationLogs = new NotificationLog();
+        $notificationLogs->template_id = $template->template_id;
+        $notificationLogs->user_id = $user->id;
+        $notificationLogs->created_at = date('Y-m-d H:i:s');
+        $notificationLogs->save();
     }
 }
