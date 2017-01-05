@@ -14,11 +14,12 @@ class BirthdayReminderEventListener
         $users = $event->getUsers();
         $data = $event->getData();
         $channels = $event->getChannels();
+        $alias = $event->getAlias();
 
         foreach($users as $user){
             $placeholders = $user->getPlaceholders();
             $data = array_merge($placeholders, $data);
-            Notification::send($user, $data, $channels);
+            Notification::send($user, $data, $channels, $alias);
         }
 
 

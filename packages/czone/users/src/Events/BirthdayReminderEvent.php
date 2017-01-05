@@ -28,6 +28,8 @@ class BirthdayReminderEvent
      */
     protected $_placeholders = [];
 
+    protected $alias = 'birthday_reminder';
+
 
     public function __construct($users, array $data)
     {
@@ -53,5 +55,10 @@ class BirthdayReminderEvent
     public function getData()
     {
         return $this->_data;
+    }
+
+    public function getAlias()
+    {
+        return $this->alias;
     }
 }

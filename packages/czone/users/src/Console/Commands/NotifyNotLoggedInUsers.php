@@ -29,8 +29,8 @@ class NotifyNotLoggedInUsers extends Command
         $duration = 15;
         $days = date('Y-m-d H:i:s', strtotime("-$duration days"));
         $users = User::select('id', 'name', 'email', 'mobile')
-            ->where('last_logged_in', '<', $days)
-            //->whereNotNull('last_logged_in')
+            //->where('last_logged_in', '<', $days)
+            ->whereNotNull('last_logged_in')
             ->get()
             ;
 

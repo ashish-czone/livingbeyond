@@ -12,9 +12,9 @@ class Notification {
 
     private static $templates = [];
 
-    public static function send($user, $data, $channels){
+    public static function send($user, $data, $channels, $alias){
 
-        $templates = static::getTemplate($data, $channels);
+        $templates = static::getTemplate($alias, $channels);
 
         foreach($templates as $template){
 
@@ -32,7 +32,7 @@ class Notification {
                 case 'sms':
                     $smsGateway = new Msg91Gateway();
                     $message = $template->body;
-                    $body = self::replacePlaceholders($message, $data);
+                    $body = self::replacePlaceholders($message, $data);dd($body);
                     $smsGateway->sendMessage($user->mobile, $body);
                     break;
                 case 'database':
@@ -51,20 +51,20 @@ class Notification {
         return $message;
     }
 
-    protected static function getTemplate($data, $channels){
+    protected static function getTemplate($alias, $channels){
 
-        if(isset(static::$templates[$data['event']])){
-            return static::$templates[$data['event']];
+        if(isset(static::$templates[$alias])){
+            return static::$templates[$alias];
         }
 
         $templates = DB::table('notification_templates')
             ->select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
             ->leftJoin('notification_events', 'notification_events.event_id', '=', 'notification_templates.event_id')
-            ->where('notification_events.alias', $data['event'])
+            ->where('notification_events.alias', $alias)
             ->whereIn('notification_templates.channel', $channels)
             ->get()
         ;
-        return static::$templates[$data['event']] = $templates;
+        return static::$templates[$alias] = $templates;
     }
 
     protected static function saveNotifications($user, $template){

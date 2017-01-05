@@ -35,7 +35,6 @@ class NotLoggedInEvent
     public function __construct($users, array $data)
     {
         $this->_data = $data;
-        $this->_data['channels'] = $this->_channels;
         $this->_users = $users;
     }
 
@@ -47,11 +46,20 @@ class NotLoggedInEvent
         $this->_data['template'] = $alias;
     }
 
+    public function getChannels(){
+        return $this->_channels;
+    }
+
     /**
      * @return mixed
      */
     public function getData()
     {
         return $this->_data;
+    }
+
+    public function getAlias()
+    {
+        return $this->alias;
     }
 }
