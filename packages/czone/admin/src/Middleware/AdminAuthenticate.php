@@ -29,7 +29,7 @@ class AdminAuthenticate {
     {
 
 
-        if (Auth::check() && UserRoles::isAdmin())
+        if (Auth::check() && session()->get('Admin'))
         {
             return $next($request);
         }
