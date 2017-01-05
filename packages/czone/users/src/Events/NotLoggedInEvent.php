@@ -15,6 +15,9 @@ class NotLoggedInEvent
      */
     protected $_users;
 
+    const DATA_DURATION = "Event.duration";
+
+
     /**
      * Duration since when the users did not login
      * @var
