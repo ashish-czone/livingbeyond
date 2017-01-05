@@ -3,5 +3,5 @@ namespace Czone\Notifications;
 
 interface NotifiableInterface {
 
-    public static function getPlaceholders();
+    public function getPlaceholders();
 }

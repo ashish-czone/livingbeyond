@@ -16,8 +16,8 @@ class BirthdayReminderEventListener
         $channels = $event->getChannels();
 
         foreach($users as $user){
-            $placeholders = User::getPlaceholders();
-            $data = array_merge(['placeholders' => $placeholders], $data);
+            $placeholders = $user->getPlaceholders();
+            $data = array_merge($placeholders, $data);
             Notification::send($user, $data, $channels);
         }
 

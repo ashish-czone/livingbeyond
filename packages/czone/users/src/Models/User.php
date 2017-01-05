@@ -145,9 +145,15 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
         return \Password::broker();
     }
 
-    public static function getPlaceholders(){
+    public function getPlaceholders(){
 
-        return static::$_placeholders;
+        return [
+            'User:id' => $this->user_id,
+            'User:name' => $this->user_id,
+            'User:email' => $this->user_id,
+            'User:mobile' => $this->user_id,
+            'User:date_of_birth' => $this->user_id
+        ];
     }
 
 }

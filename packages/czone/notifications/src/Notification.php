@@ -29,7 +29,7 @@ class Notification {
                     $smsGateway = new Msg91Gateway();
                     $message = $template->body;
                     $placeholders = $data['placeholders'];
-                    $body = self::replacePlaceholders($message, $placeholders, $user);
+                    $body = self::replacePlaceholders($message, $data);
                     $smsGateway->sendMessage($user->mobile, $body);
                     break;
                 case 'database':
@@ -40,12 +40,12 @@ class Notification {
 
     }
 
-    public static function replacePlaceholders($message, $placeholders, $user) {
-        /*foreach ($params as $key => $val) {
+    public static function replacePlaceholders($message, $data) {
+        foreach ($data as $key => $val) {
             $string = preg_replace_callback('/{*}/', function($matches){
                 return ;
             }, $message);
-        }*/
+        }
 
         preg_match_all('/:(.*?)\}/', $message, $matches);
 
