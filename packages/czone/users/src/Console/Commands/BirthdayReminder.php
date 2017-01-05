@@ -3,6 +3,7 @@
 namespace Czone\Users\Console\Commands;
 
 use Czone\Users\Events\BirthdayReminderEvent;
+use Czone\Users\Models\User;
 use Illuminate\Console\Command;
 use DB;
 
@@ -18,9 +19,9 @@ class BirthdayReminder extends Command{
 
     public function handle(){
 
-        $users = DB::table('users')
-            ->select('id', 'name', 'email', 'mobile')
-            ->whereRaw("DATE_FORMAT(date_of_birth,'%m-%d') = DATE_FORMAT(NOW(),'%m-%d')")
+        $users = User::select('id', 'name', 'email', 'mobile')
+            //->whereRaw("DATE_FORMAT(date_of_birth,'%m-%d') = DATE_FORMAT(NOW(),'%m-%d')")
+            ->whereNotNull('last_logged_in')
             ->get()
         ;
         event(new BirthdayReminderEvent($users, ['event' => 'birthday_reminder']));

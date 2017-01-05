@@ -10,6 +10,8 @@ use Czone\Notifications\Models\Notification as NotificationModel;
 
 class Notification {
 
+    private static $templates = [];
+
     public static function send($user, $data, $channels){
 
         $templates = static::getTemplate($data, $channels);
@@ -20,7 +22,9 @@ class Notification {
 
             switch ($template->channel) {
                 case 'email':
-                    Mail::raw($template->body, function ($message) use ($template, $user) {
+                    $message = $template->body;
+                    $body = self::replacePlaceholders($message, $data);
+                    Mail::raw($body, function ($message) use ($template, $user) {
                         $message->subject($template->subject);
                         $message->to($user->email);
                     });
@@ -28,7 +32,6 @@ class Notification {
                 case 'sms':
                     $smsGateway = new Msg91Gateway();
                     $message = $template->body;
-                    $placeholders = $data['placeholders'];
                     $body = self::replacePlaceholders($message, $data);
                     $smsGateway->sendMessage($user->mobile, $body);
                     break;
@@ -41,22 +44,18 @@ class Notification {
     }
 
     public static function replacePlaceholders($message, $data) {
+
         foreach ($data as $key => $val) {
-            $string = preg_replace_callback('/{*}/', function($matches){
-                return ;
-            }, $message);
+            $message = preg_replace('/{' . $key . '}/', $val, $message);
         }
-
-        preg_match_all('/:(.*?)\}/', $message, $matches);
-
-        foreach($matches[1] as $match){
-            $string = preg_replace('/{User:' . $match . '}/', $user->$match, $message);
-        }
-
-        return $string;
+        return $message;
     }
 
     protected static function getTemplate($data, $channels){
+
+        if(isset(static::$templates[$data['event']])){
+            return static::$templates[$data['event']];
+        }
 
         $templates = DB::table('notification_templates')
             ->select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
@@ -65,7 +64,7 @@ class Notification {
             ->whereIn('notification_templates.channel', $channels)
             ->get()
         ;
-        return $templates;
+        return static::$templates[$data['event']] = $templates;
     }
 
     protected static function saveNotifications($user, $template){

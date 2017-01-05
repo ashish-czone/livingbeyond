@@ -35,14 +35,6 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
        // 'confirm_password'  => 'required|same:password',
     ];
 
-    protected static $_placeholders = [
-        'User:id',
-        'User:name',
-        'User:email',
-        'User:mobile',
-        'User:date_of_birth'
-    ];
-
     public static $validationMessages = [
 
 
@@ -148,11 +140,11 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
     public function getPlaceholders(){
 
         return [
-            'User:id' => $this->user_id,
-            'User:name' => $this->user_id,
-            'User:email' => $this->user_id,
-            'User:mobile' => $this->user_id,
-            'User:date_of_birth' => $this->user_id
+            'User:id' => $this->id,
+            'User:name' => $this->name,
+            'User:email' => $this->email,
+            'User:mobile' => $this->mobile,
+            'User:date_of_birth' => $this->date_of_birth
         ];
     }
 
