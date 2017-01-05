@@ -36,3 +36,39 @@ const app_2 = new Vue({
     }
 });
 
+
+const app_3 = new Vue({
+    el:'#app-3',
+    data:{
+        data_2: 'data 1 value'
+    },
+    methods:{
+
+    }
+});
+
+
+const app_4 = new Vue({
+    el:'#app-4',
+    data:{
+        message: ''
+    },
+    methods:{
+
+    }
+});
+
+
+
+const app_5 = new Vue({
+    el:'#app-form',
+    data:{
+        message: ''
+    },
+    methods:{
+
+    }
+});
+
+
+

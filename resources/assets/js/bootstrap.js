@@ -19,6 +19,17 @@ require('bootstrap-sass');
 
 window.Vue = require('vue');
 require('vue-resource');
+const config = {
+    errorBagName: 'vErrors', // change if property conflicts.
+    fieldsBagName: 'fields',
+    delay: 0,
+    locale: 'en',
+    dictionary: null,
+    strict: true
+};
+
+Vue.use(require('vee-validate'), config);
+
 
 /**
  * We'll register a HTTP interceptor to attach the "CSRF" header to each of

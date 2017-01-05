@@ -19,6 +19,10 @@ Route::get('/', function () {
 Route::group(['prefix' => 'test'], function()
 {
     Route::get('vue', 'UnitTestController@showVue');
+    Route::get('create-post', 'UnitTestController@create');
+   // Route::post('vue-form', 'UnitTestController@save');
+
+    Route::post('create-post', 'UnitTestController@save');
 });
 
 

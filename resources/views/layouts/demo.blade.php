@@ -82,4 +82,9 @@
 </div>
 <script type="application/javascript" src="<?php echo asset('js/app.js'); ?>"></script>
 </body>
+<script>
+    window.Laravel = <?php echo json_encode([
+        'csrfToken' => csrf_token(),
+    ]); ?>
+</script>
 </html>
