@@ -8,6 +8,11 @@
                     <div class="panel-body">
                         I'm an example component!
                     </div>
+                    <h5>Create an instance of the todo-item component</h5>
+                    <ol>
+                        <!-- Create an instance of the todo-item component -->
+                        <todo-item></todo-item>
+                    </ol>
                 </div>
             </div>
         </div>
@@ -15,9 +20,9 @@
 </template>
 
 <script>
-    export default {
+   /* export default {
         mounted() {
             console.log('Component ready.')
         }
-    }
+    }*/
 </script>
