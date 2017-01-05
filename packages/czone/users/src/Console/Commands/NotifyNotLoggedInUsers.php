@@ -34,6 +34,8 @@ class NotifyNotLoggedInUsers extends Command
             ->get()
             ;
 
-        event(new NotLoggedInEvent($users, ['duration' => $duration, 'event' => 'not_logged_in']));
+        event(new NotLoggedInEvent($users, [
+            NotLoggedInEvent::DATA_DURATION => $duration
+        ]));
     }
 }

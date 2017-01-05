@@ -17,6 +17,7 @@ class NotLoggedInEvent
 
     const DATA_DURATION = "Event.duration";
 
+    protected $alias = 'not_logged_in';
 
     /**
      * Duration since when the users did not login
