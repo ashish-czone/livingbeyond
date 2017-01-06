@@ -14,7 +14,6 @@ class TicketController extends Controller
 
     public function index()
     {
-
         return view('ticket::index');
     }
 
@@ -23,27 +22,24 @@ class TicketController extends Controller
 
         $request = Request::all();
         $request['email'] = strtolower(@$request['email']);
-         $request['created_at'] = date('Y-m-d H:i:s');
+        $request['created_at'] = date('Y-m-d H:i:s');
 
         $validator = Validator::make($request, Ticket::$validationRules, Ticket::$validationMessages);
 
-        $results = [];
+        if ($validator->passes()) {
 
-            if ($validator->passes()) {
-
-                $success = Ticket::create($request);
-                if($success)
-                {
-                    $results = ['status' => 'success', 'details' => 'Thanks for submit ticket.'];
-                }
-
-            }
-            else
-            {
-                $results = ['status' => 'error', 'details' => $validator->errors()];
+            try{
+                Ticket::create($request);
+                $response = ['status' => 'success', 'message' => 'Thanks for submit ticket.'];
+            }catch (Exception $e){
+                $response = ['status' => 'failure', 'message' => $e->getMessage()];
             }
 
-        return Response::json($results);
+        }else{
+            $response = ['status' => 'failure', 'message' => $validator->errors()];
+        }
+
+        return Response::json($response);
     }
 
 }

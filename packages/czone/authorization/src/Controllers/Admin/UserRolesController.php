@@ -33,9 +33,7 @@ class UserRolesController extends Controller
         $request = Request::all();
         $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
 
-
         if ($validator->passes()) {
-
             try{
                 $user_role =  DB::table('authorization_user_role as aur')
                     ->where ('aur.role_id', '=', $request['role_id'])
@@ -45,25 +43,18 @@ class UserRolesController extends Controller
                 {
                     return redirect()->back()->withErrors('Role Permission successfully added!');
                 }
+                UserRole::create($request);
+                Session::flash('flash_message', 'Role Permission successfully added!');
+                return redirect()->back();
 
-                $success = UserRole::create($request);
-                if($success)
-                {
-
-                    Session::flash('flash_message', 'Role Permission successfully added!');
-                    return redirect()->back();
-
-                }
             }catch (Exception $e){
-                $response = ['status' => 'failure', 'message' => $e->getMessage()];
+                return redirect()->back()->withErrors($e->getMessage());
             }
-
         }
         else
         {
             return redirect()->back()->withErrors($validator);
         }
-
     }
 
     public function destroy($id)

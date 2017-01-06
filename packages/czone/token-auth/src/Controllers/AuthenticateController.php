@@ -32,14 +32,13 @@ class AuthenticateController extends Controller
     public function authenticate(Request $request)
     {
         $credentials = $request->only('email', 'password');
-        //dd($credentials);
 
         try {
             // verify the credentials and create a token for the user
 
             if (! $token = JWTAuth::attempt($credentials)) {
 
-               $user = JWTAuth::parseToken()->authenticate();
+               //$user = JWTAuth::parseToken()->authenticate();
 
                 return response()->json(['error' => 'invalid_credentials']);
             }

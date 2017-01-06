@@ -20,29 +20,29 @@ class LoginController extends Controller
     public function login()
     {
         $request = Request::all();
-        $results = [];
         $validator = Validator::make($request, User::$validationLoginRules, User::$validationLoginMessages);
         if ($validator->passes()) {
 
-            $user = new User();
-            if ($user->login($request)) {
+            try{
+                $user = new User();
+                if ($user->login($request)){
 
-                $redirect_url = route('welcome');
-                $results = ['status' => 'success', 'redirect_url' => $redirect_url];
-
-            }
-            else
-            {
-                $results = ['status' => 'error', 'details' => ["Invalid 'Password'."]];
+                    $redirect_url = route('welcome');
+                    $response = ['status' => 'success', 'redirect_url' => $redirect_url];
+                }else{
+                    $response = ['status' => 'failure', 'message' => ["Invalid 'Password'."]];
+                }
+            }catch (Exception $e){
+                $response = ['status' => 'failure', 'message' => $e->getMessage()];
             }
         }
         else
         {
-            $results = ['status' => 'error', 'details' => $validator->errors()->all()];
+            $response = ['status' => 'failure', 'message' => $validator->errors()->all()];
 
         }
 
-        return Response::json($results);
+        return Response::json($response);
 
     }
     public function logout()

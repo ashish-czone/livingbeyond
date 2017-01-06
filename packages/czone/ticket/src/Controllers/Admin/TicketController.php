@@ -29,7 +29,7 @@ class TicketController extends Controller
 
     public function lists()
     {
-         $tickets = $this->ticketList();
+        $tickets = $this->ticketList();
         return view('ticket::admin.lists', compact('tickets'));
 
     }
@@ -37,17 +37,15 @@ class TicketController extends Controller
     {
 
         $ticket = Ticket::findOrFail($ticket_id);
-        $success = $ticket->delete();
-
-        if($success)
-        {
-           // $tickets = $this->ticketList();
-           // echo view('ticket::admin.lists', compact('tickets'));
-            Session::flash('message', 'Ticket successfully deleted!');
-            return Redirect::back();
+        try{
+            $ticket->delete();
+            $message = 'Ticket successfully deleted!';
+        }catch (Exception $e){
+            $message = $e->getMessage();
         }
 
-
+        Session::flash('message', $message);
+        return Redirect::back();
     }
 
 
