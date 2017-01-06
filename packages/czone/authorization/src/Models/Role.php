@@ -8,7 +8,6 @@ class Role extends Model
 {
     protected $table = 'authorization_role';
     protected $primaryKey = 'role_id';
-    public $timestamps = false;
     protected $fillable = ['title', 'alias', 'created_at', 'updated_at'];
 
     public static $validationRules = [

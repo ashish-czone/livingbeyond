@@ -53,5 +53,24 @@ $(function () {
 
     }
 
+    $('.delete-authorization').click(function(){
+        if(confirm('Are U sure Delete')){
+            var url = $(this).data('url');
+            $.ajax({
+                url: url,
+                type: 'get',
+                success: function (data) {
+                    if(data.status == 'success')
+                    {
+                        window.location = data.redirect_url
+                        return true;
+                    }else if (data.failure == 'error') {
+
+                    }
+                }
+            });
+        }
+    })
+
 
 })

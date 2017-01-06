@@ -31,11 +31,11 @@ $(function() {
 
 
 
-                    if (data.status == 'error') {
+                    if (data.status == 'failure') {
                         _this.find('.js-submit').attr('disabled', false).text('Submit');
 
                         //var errors = $.parseJSON(data.details);
-                        var errors = data.details;
+                        var errors = data.message;
 
                         var errorString = '';
                         $.each(errors, function (key, value) {

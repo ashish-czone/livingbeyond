@@ -4,7 +4,6 @@ namespace Czone\Notifications;
 
 use Czone\Notifications\Models\NotificationLog;
 use Czone\Sms\Gateways\Msg91Gateway;
-use Czone\Sms\Gateways\SmsGatewayInterface;
 use DB;
 use Mail;
 use Czone\Notifications\Models\Notification as NotificationModel;
@@ -12,12 +11,6 @@ use Czone\Notifications\Models\Notification as NotificationModel;
 class Notification {
 
     private static $templates = [];
-    protected static $_smsGateway;
-
-    public function __construct(SmsGatewayInterface $smsGateway){
-
-        static::$_smsGateway = $smsGateway;
-    }
 
     public static function send($user, $data, $channels, $alias){
 
@@ -30,19 +23,17 @@ class Notification {
             switch ($template->channel) {
                 case 'email':
                     $message = $template->body;
-                    $body = self::replacePlaceholders($message, $data);
+                    $body = self::replacePlaceholders($message, $data);dd($body);
                     Mail::raw($body, function ($message) use ($template, $user) {
                         $message->subject($template->subject);
                         $message->to($user->email);
                     });
                     break;
                 case 'sms':
+                    $smsGateway = new Msg91Gateway();
                     $message = $template->body;
-                    $body = self::replacePlaceholders($message, $data);dd($body);
-                    static::$_smsGateway->sendSms($user->mobile, $body);
-                    break;
-                case 'otp':
-                    static::$_smsGateway->sendOtp($user->mobile);
+                    $body = self::replacePlaceholders($message, $data);
+                    $smsGateway->sendSms($user->mobile, $body);
                     break;
                 case 'database':
                     static::saveNotifications($user, $template);

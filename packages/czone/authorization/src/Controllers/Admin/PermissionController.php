@@ -19,21 +19,24 @@ class PermissionController extends Controller
     public function permissionList()
     {
         $permissions = DB::table('authorization_permission')
-                        ->select('authorization_permission.permission_id', 'authorization_permission.title AS permission_title','PG.title AS permission_g_title')
-                        ->leftJoin('authorization_permission_group AS PG', 'PG.group_id', '=', 'authorization_permission.group_id')
+                        ->select('authorization_permission.permission_id', 'authorization_permission.title as permission_title','pg.title as permission_g_title')
+                        ->leftJoin('authorization_permission_group as pg', 'pg.group_id', '=', 'authorization_permission.group_id')
                         ->get();
 
         return view('authorization::permissions.index', compact('permissions'));
     }
 
-    public function create($id = Null)
+    public function create()
     {
-        if(isset($id))
-        {
-            $defaults = Permission::findOrFail($id);
-        }
         $permission_groups = PermissionGroup::all();
 
+        return view('authorization::permissions.create', compact('defaults', 'permission_groups'));
+    }
+
+    public function edit($id){
+
+        $defaults = Permission::findOrFail($id);
+        $permission_groups = PermissionGroup::all();
         return view('authorization::permissions.create', compact('defaults', 'permission_groups'));
     }
 
@@ -43,13 +46,10 @@ class PermissionController extends Controller
         if($id)
         {
             $permission = Permission::findOrFail($id);
-
         }
-        $request['alias'] = $this->slugifyString($request['title']);
+        $request['alias'] = str_slug($request['title'], '_');
        // $request['created_by'] = \Auth::id();
         $validator = Validator::make($request, Permission::$validationRules, Permission::$validationMessages);
-
-        $response = [];
 
         if ($validator->passes()) {
 
@@ -61,23 +61,19 @@ class PermissionController extends Controller
                 else{
                     Permission::create($request);
                 }
-
                 $redirect_url = route('permission.list');
-
                 $response = ['status' => 'success', 'redirect_url' => $redirect_url];
-            }
-            catch (Exception $e){
-                $response = ['status' => 'success', 'message' => $e->getMessage()];
-            }
 
+            }catch (Exception $e){
+                $response = ['status' => 'failure', 'message' => $e->getMessage()];
+            }
 
         }
         else
         {
-            $response = ['status' => 'error', 'message' => $validator->errors()];
+            $response = ['status' => 'failure', 'message' => $validator->errors()];
 
         }
-
 
         return Response::json($response);
     }
@@ -85,44 +81,19 @@ class PermissionController extends Controller
     public function destroy($id)
     {
 
-            $permission = Permission::findOrFail($id);
-            $success = $permission->delete();
+        $permission = Permission::findOrFail($id);
 
-            if($success)
-            {
+        try{
+            $permission->delete();
+            $redirect_url = route('permission.list');
+            $response = ['status' => 'success', 'redirect_url' => $redirect_url];
 
-                return redirect()->route('permission.list');
-            }
-
-
-    }
-
-    public static function slugifyString($text)
-    {
-        // replace " ' " by space
-
-        $text = str_replace("'", '', $text);
-
-        // replace non letter or digits by _
-        $text = preg_replace('~[^\\pL\d]+~u', '_', $text);
-
-        // trim
-        $text = trim($text, '-');
-
-        // transliterate
-        $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
-
-        // lowercase
-        $text = strtolower($text);
-
-        // remove unwanted characters
-        $text = preg_replace('~[^-\w]+~', '', $text);
-
-        if (empty($text)) {
-            return 'n-a';
+        }catch (Exception $e){
+            $response = ['status' => 'failure', 'message' => $e->getMessage()];
         }
 
-        return $text;
+        return Response::json($response);
+
     }
 
 

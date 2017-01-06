@@ -7,11 +7,10 @@ use Illuminate\Support\Facades\Session;
 use DB;
 
 
-class UserRoles extends Model
+class UserRole extends Model
 {
     protected $table = 'authorization_user_role';
     protected $primaryKey = 'user_role_id';
-    public $timestamps = false;
     protected $fillable = ['role_id', 'user_id','created_at', 'updated_at'];
 
 

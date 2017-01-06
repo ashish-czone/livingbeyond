@@ -37,8 +37,8 @@
                         <th scope="row">{{$cnt++}}</th>
                         <td align="left"><?php echo @$data->permission_title?></td>
                         <td align="left"><?php echo @$data->permission_g_title?></td>
-                        <td><a href="<?php echo route('permission.create', @$data->permission_id);?>">Edit</a></td>
-                        <td><a onclick="return confirm('Are U sure Delete')" href="<?php echo route('permission.delete', @$data->permission_id);?>">Delete</a></td>
+                        <td><a href="<?php echo route('permission.edit', ['id' => $data->permission_id]);?>">Edit</a></td>
+                        <td><a href="" data-url="<?php echo route('permission.delete', @$data->permission_id);?>" class="delete-authorization">Delete</a></td>
 
                     </tr>
                 <?php } ?>

@@ -7,7 +7,6 @@ use Request;
 use Validator;
 use Response;
 use DB;
-use Czone\Authorization\Models\Role;
 
 class AuthorizationController extends Controller
 {

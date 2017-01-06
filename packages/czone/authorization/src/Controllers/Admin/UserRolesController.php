@@ -4,7 +4,7 @@ namespace Czone\Authorization\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Authorization\Models\Role;
-use Czone\Authorization\Models\UserRoles;
+use Czone\Authorization\Models\UserRole;
 use Czone\Users\Models\User;
 use Request;
 use Validator;
@@ -35,7 +35,7 @@ class UserRolesController extends Controller
             $request['created_at'] = date('Y-m-d H:i:s');
 
        // $request['created_by'] = \Auth::id();
-        $validator = Validator::make($request, UserRoles::$validationRules, UserRoles::$validationMessages);
+        $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
 
 
         if ($validator->passes()) {
@@ -49,7 +49,7 @@ class UserRolesController extends Controller
                 return redirect()->back()->withErrors('Role Permission successfully added!');
             }
 
-            $success = UserRoles::create($request);
+            $success = UserRole::create($request);
             if($success)
             {
 
@@ -69,7 +69,7 @@ class UserRolesController extends Controller
     {
         if(@$id)
         {
-            $rolePermission = UserRoles::findOrFail($id);
+            $rolePermission = UserRole::findOrFail($id);
             $success = $rolePermission->delete();
 
             if($success)

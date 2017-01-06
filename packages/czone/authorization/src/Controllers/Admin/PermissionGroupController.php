@@ -18,104 +18,67 @@ class PermissionGroupController extends Controller
         return view('authorization::permission_groups.index', compact('permissions_groups'));
     }
 
-    public function create($id = Null)
+    public function create()
     {
-        if(@$id)
-        {
-            $defaults = PermissionGroup::find($id);
-        }
         return view('authorization::permission_groups.create', compact('defaults'));
     }
+
+    public function edit($id){
+
+        $defaults = PermissionGroup::find($id);
+        return view('authorization::permission_groups.create', compact('defaults'));
+    }
+
     public function store($id = Null)
     {
         $request = Request::all();
         if($id)
         {
-            $request['updated_at'] = date('Y-m-d H:i:s');
             $permission = PermissionGroup::findOrFail($id);
-
         }
-        else
-        {
-            $request['created_at'] = date('Y-m-d H:i:s');
 
-        }
        // $request['created_by'] = \Auth::id();
         $validator = Validator::make($request, PermissionGroup::$validationRules, PermissionGroup::$validationMessages);
 
-        $results = [];
-
         if ($validator->passes()) {
-
-            if($id)
-            {
-                $success =  $permission->fill($request)->save();
-            }
-            else{
-                $success = PermissionGroup::create($request);
-            }
-
-            if($success)
-            {
+            try{
+                if($id)
+                {
+                    $permission->fill($request)->save();
+                }
+                else{
+                    PermissionGroup::create($request);
+                }
                 $redirect_url = route('permissionGroup.list');
+                $response = ['status' => 'success', 'redirect_url' => $redirect_url];
 
-                $results = ['status' => 'success', 'redirect_url' => $redirect_url];
+            }catch (Exception $e){
+                $response = ['status' => 'failure', 'message' => $e->getMessage()];
             }
-
         }
         else
         {
-            $results = ['status' => 'error', 'details' => $validator->errors()];
-
+            $response = ['status' => 'failure', 'message' => $validator->errors()];
         }
 
 
-        return Response::json($results);
+        return Response::json($response);
     }
 
     public function destroy($id)
     {
-        if(@$id)
-        {
-            $permission = PermissionGroup::findOrFail($id);
-            $success = $permission->delete();
+        $permission = PermissionGroup::findOrFail($id);
 
-            if($success)
-            {
+        try{
+            $permission->delete();
+            $redirect_url = route('permissionGroup.list');
+            $response = ['status' => 'success', 'redirect_url' => $redirect_url];
 
-                return redirect()->route('permissionGroup.list');
-            }
-
+        }catch (Exception $e){
+            $response = ['status' => 'failure', 'message' => $e->getMessage()];
         }
 
-    }
-
-    public static function slugifyString($text)
-    {
-        // replace " ' " by space
-
-        $text = str_replace("'", '', $text);
-
-        // replace non letter or digits by _
-        $text = preg_replace('~[^\\pL\d]+~u', '_', $text);
-
-        // trim
-        $text = trim($text, '-');
-
-        // transliterate
-        $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
-
-        // lowercase
-        $text = strtolower($text);
-
-        // remove unwanted characters
-        $text = preg_replace('~[^-\w]+~', '', $text);
-
-        if (empty($text)) {
-            return 'n-a';
-        }
-
-        return $text;
+        return Response::json($response);
     }
 
 

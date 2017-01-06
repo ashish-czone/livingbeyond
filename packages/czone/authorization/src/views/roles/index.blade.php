@@ -13,7 +13,7 @@
     <div class="box">
         <div class="box-header with-border">
 <!--            <h3 class="box-title">Roles</h3>
--->            <a href="<?php echo route('role.create',['']);?>"><button type="button" class="btn btn-primary btn-flat" style="float: right">Add New</button></a>
+-->            <a href="<?php echo route('role.create');?>"><button type="button" class="btn btn-primary btn-flat" style="float: right">Add New</button></a>
 
         </div>
 
@@ -33,7 +33,7 @@
                     <tr>
                         <td>{{@$cnt++}}</td>
                         <td align="left">{{ucwords(@$data->title)}}</td>
-                        <td><a href="<?php echo route('role.create', $data['role_id']); ?>">Update</a></td>
+                        <td><a href="<?php echo route('role.edit', ['id' => $data['role_id']]); ?>">Update</a></td>
                         <td><a onclick="return confirm('Are U sure Delete')" href="<?php echo route('role.delete', $data['role_id']); ?>">Delete</a></td>
 
                     </tr>

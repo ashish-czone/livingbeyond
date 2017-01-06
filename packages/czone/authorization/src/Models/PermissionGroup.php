@@ -8,8 +8,6 @@ class PermissionGroup extends Model
 {
     protected $table = 'authorization_permission_group';
     protected $primaryKey = 'group_id';
-    public $timestamps = false;
-
 
     protected $fillable = ['title','created_at', 'updated_at'];
 

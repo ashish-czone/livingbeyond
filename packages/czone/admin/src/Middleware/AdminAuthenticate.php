@@ -1,7 +1,7 @@
 <?php namespace Czone\Admin\Middleware;
 
 use Closure;
-use Czone\Authorization\Models\UserRoles;
+use Czone\Authorization\Models\UserRole;
 use Illuminate\Contracts\Auth\Guard;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Auth;

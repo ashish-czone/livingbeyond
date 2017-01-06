@@ -34,8 +34,8 @@
                     <tr>
                         <td>{{@$cnt++}}</td>
                         <td align="left">{{ucwords(@$data->title)}}</td>
-                        <td><a href="<?php echo route('permissionGroup.create', $data['group_id']); ?>">Update</a></td>
-                        <td><a onclick="return confirm('Are U sure Delete')" href="<?php echo route('permissionGroup.delete', $data['group_id']); ?>">Delete</a></td>
+                        <td><a href="<?php echo route('permissionGroup.edit', ['id' => $data['group_id']]); ?>">Update</a></td>
+                        <td><a href="" data-url="<?php echo route('permissionGroup.delete', $data['group_id']); ?>" class="delete-authorization">Delete</a></td>
 
                     </tr>
                 <?php } ?>
