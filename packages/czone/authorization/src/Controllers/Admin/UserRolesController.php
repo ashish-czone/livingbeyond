@@ -18,7 +18,7 @@ class UserRolesController extends Controller
     public function UserRolesList()
     {
         $user_roles =  DB::table('authorization_user_role')
-            ->select('users.name', 'users.email', 'authorization_role.title AS role_title', 'authorization_user_role.user_role_id')
+            ->select('users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_user_role.user_role_id')
             ->leftJoin('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
             ->leftJoin('users', 'users.id', '=', 'authorization_user_role.user_id')
             ->get();
@@ -31,32 +31,33 @@ class UserRolesController extends Controller
     public function store()
     {
         $request = Request::all();
-
-            $request['created_at'] = date('Y-m-d H:i:s');
-
-       // $request['created_by'] = \Auth::id();
         $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
 
 
         if ($validator->passes()) {
 
-            $user_role =  DB::table('authorization_user_role AS AUR')
-                ->where ('AUR.role_id', '=', $request['role_id'])
-                ->where ('AUR.user_id', '=', $request['user_id'])
-                ->count();
-            if($user_role)
-            {
-                return redirect()->back()->withErrors('Role Permission successfully added!');
+            try{
+                $user_role =  DB::table('authorization_user_role as aur')
+                    ->where ('aur.role_id', '=', $request['role_id'])
+                    ->where ('aur.user_id', '=', $request['user_id'])
+                    ->count();
+                if($user_role)
+                {
+                    return redirect()->back()->withErrors('Role Permission successfully added!');
+                }
+
+                $success = UserRole::create($request);
+                if($success)
+                {
+
+                    Session::flash('flash_message', 'Role Permission successfully added!');
+                    return redirect()->back();
+
+                }
+            }catch (Exception $e){
+                $response = ['status' => 'failure', 'message' => $e->getMessage()];
             }
 
-            $success = UserRole::create($request);
-            if($success)
-            {
-
-                Session::flash('flash_message', 'Role Permission successfully added!');
-                return redirect()->back();
-
-            }
         }
         else
         {
@@ -67,49 +68,21 @@ class UserRolesController extends Controller
 
     public function destroy($id)
     {
-        if(@$id)
-        {
-            $rolePermission = UserRole::findOrFail($id);
-            $success = $rolePermission->delete();
 
-            if($success)
-            {
+        $rolePermission = UserRole::findOrFail($id);
 
-                return redirect()->back();
-            }
+        try{
+            $rolePermission->delete();
+            $redirect_url = route('userRoles.list');
+            $response = ['status' => 'success', 'redirect_url' => $redirect_url];
 
+        }catch (Exception $e){
+            $response = ['status' => 'failure', 'message' => $e->getMessage()];
         }
 
+        return Response::json($response);
+
     }
-
-    public static function slugifyString($text)
-    {
-        // replace " ' " by space
-
-        $text = str_replace("'", '', $text);
-
-        // replace non letter or digits by _
-        $text = preg_replace('~[^\\pL\d]+~u', '_', $text);
-
-        // trim
-        $text = trim($text, '-');
-
-        // transliterate
-        $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
-
-        // lowercase
-        $text = strtolower($text);
-
-        // remove unwanted characters
-        $text = preg_replace('~[^-\w]+~', '', $text);
-
-        if (empty($text)) {
-            return 'n-a';
-        }
-
-        return $text;
-    }
-
 
 
 }
