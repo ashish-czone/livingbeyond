@@ -42,13 +42,7 @@ class PermissionController extends Controller
         $request = Request::all();
         if($id)
         {
-            $request['updated_at'] = date('Y-m-d H:i:s');
             $permission = Permission::findOrFail($id);
-
-        }
-        else
-        {
-            $request['created_at'] = date('Y-m-d H:i:s');
 
         }
         $request['alias'] = $this->slugifyString($request['title']);
