@@ -5,6 +5,8 @@ namespace Czone\Authorization\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Czone\Authorization\Models\Permission;
 use Czone\Authorization\Models\PermissionGroup;
+use League\Flysystem\Exception;
+use Prophecy\Util\StringUtil;
 use Request;
 use Validator;
 use Response;
@@ -26,66 +28,63 @@ class PermissionController extends Controller
 
     public function create($id = Null)
     {
-        if(@$id)
+        if(isset($id))
         {
-            $defaults = Permission::find($id);
+            $defaults = Permission::findOrFail($id);
         }
         $permission_groups = PermissionGroup::all();
 
         return view('authorization::permissions.create', compact('defaults', 'permission_groups'));
     }
+
     public function store($id = Null)
     {
         $request = Request::all();
         if($id)
         {
-            $request['updated_at'] = date('Y-m-d H:i:s');
             $permission = Permission::findOrFail($id);
-
-        }
-        else
-        {
-            $request['created_at'] = date('Y-m-d H:i:s');
 
         }
         $request['alias'] = $this->slugifyString($request['title']);
        // $request['created_by'] = \Auth::id();
         $validator = Validator::make($request, Permission::$validationRules, Permission::$validationMessages);
 
-        $results = [];
+        $response = [];
 
         if ($validator->passes()) {
 
-            if($id)
-            {
-                $success =  $permission->fill($request)->save();
-            }
-            else{
-                $success = Permission::create($request);
-            }
+            try{
+                if($id)
+                {
+                    $permission->fill($request)->save();
+                }
+                else{
+                    Permission::create($request);
+                }
 
-            if($success)
-            {
                 $redirect_url = route('permission.list');
 
-                $results = ['status' => 'success', 'redirect_url' => $redirect_url];
+                $response = ['status' => 'success', 'redirect_url' => $redirect_url];
             }
+            catch (Exception $e){
+                $response = ['status' => 'success', 'message' => $e->getMessage()];
+            }
+
 
         }
         else
         {
-            $results = ['status' => 'error', 'details' => $validator->errors()];
+            $response = ['status' => 'error', 'message' => $validator->errors()];
 
         }
 
 
-        return Response::json($results);
+        return Response::json($response);
     }
 
     public function destroy($id)
     {
-        if(@$id)
-        {
+
             $permission = Permission::findOrFail($id);
             $success = $permission->delete();
 
@@ -95,7 +94,6 @@ class PermissionController extends Controller
                 return redirect()->route('permission.list');
             }
 
-        }
 
     }
 

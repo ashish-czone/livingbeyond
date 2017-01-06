@@ -12,7 +12,7 @@
 <section class="content">
 
     <div class="box box-default ">
-        <?php echo Form::open(['route' => array('permission.store',@$defaults['permission_id']), 'class' => 'ajax-form']) ?>
+        <?php echo Form::open(['route' => array('permission.store', @$defaults['permission_id']), 'class' => 'ajax-form']) ?>
         <div class="box box-primary ">
             <div class="box-header with-border">
                 <h3 class="box-title">Permission</h3>
