@@ -23,7 +23,7 @@ class Msg91Gateway implements SmsGatewayInterface {
         return $this->url;
     }
 
-    public function sendMessage($mobile, $message){
+    public function sendSms($mobile, $message){
 
         $this->url = 'https://control.msg91.com/api/sendhttp.php';
         //Sender ID,While using route4 sender id should be 6 characters long.
@@ -68,7 +68,7 @@ class Msg91Gateway implements SmsGatewayInterface {
         return $output;
     }
 
-    public function sendSms($mobile,$message){
+    public function sendOtp($mobile){
         //call generateOTP API
         $response  = $this->callGenerateAPI($mobile);
         $response = json_decode($response,true);
