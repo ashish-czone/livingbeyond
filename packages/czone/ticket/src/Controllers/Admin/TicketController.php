@@ -27,13 +27,8 @@ class TicketController extends Controller
         return $tickets;
     }
 
-    public function lists()
-    {
-        $tickets = $this->ticketList();
-        return view('ticket::admin.lists', compact('tickets'));
 
-    }
-    protected function destroy($ticket_id)
+    public function destroy($ticket_id)
     {
 
         $ticket = Ticket::findOrFail($ticket_id);
