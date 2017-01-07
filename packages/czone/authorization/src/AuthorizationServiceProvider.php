@@ -1,7 +1,6 @@
 <?php
 
 namespace Czone\Authorization;
-;
 
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;
@@ -15,24 +14,12 @@ class AuthorizationServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $this->app->router->group(['namespace' => 'Czone\Authorization\Controllers'],
+            function(){
+                require __DIR__.'/routes.php';
+            });
+
         $this->loadViewsFrom(__DIR__ . '/views', 'authorization');
-
-
-        /*
-                $this->publishes([
-                    __DIR__.'/views' => base_path('resources/views/czone/contact_us'),
-                ]);
-
-                $this->publishes([
-                    __DIR__.'/css' => public_path('css'),
-                ], 'public');
-                $this->publishes([
-                    __DIR__.'/js' => public_path('js'),
-                ], 'public');*/
-
-        /*  $this->publishes([
-              __DIR__ . '/migrations' => $this->app->databasePath() . '/migrations'
-          ], 'migrations');*/
 
         $menu_items = self::menu();
         Menu::addItems($menu_items);
@@ -46,13 +33,7 @@ class AuthorizationServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        include __DIR__ . '/routes.php';
-        $this->app->make('Czone\Authorization\Controllers\Admin\AuthorizationController');
-        $this->app->make('Czone\Authorization\Controllers\Admin\RoleController');
-        $this->app->make('Czone\Authorization\Controllers\Admin\PermissionController');
-        $this->app->make('Czone\Authorization\Controllers\Admin\PermissionGroupController');
-        $this->app->make('Czone\Authorization\Controllers\Admin\RolePermissionController');
-        $this->app->make('Czone\Authorization\Controllers\Admin\UserRolesController');
+
     }
 
     protected function menu()

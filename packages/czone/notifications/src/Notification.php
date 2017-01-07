@@ -3,7 +3,6 @@
 namespace Czone\Notifications;
 
 use Czone\Notifications\Models\NotificationLog;
-use Czone\Sms\Gateways\Msg91Gateway;
 use Czone\Sms\Gateways\SmsGatewayInterface;
 use DB;
 use Mail;
@@ -20,41 +19,41 @@ class Notification {
         $this->_smsGateway = $smsGateway;
     }
 
-    public static function send($user, $data, $channels, $alias){
 
-        $templates = static::getTemplate($alias, $channels);
+    public function send($user, $data, $channels, $alias){
+
+        $templates = $this->getTemplate($alias, $channels);
 
         foreach($templates as $template){
 
-            static::saveNotificationLogs($user, $template);
+            $this->saveNotificationLogs($user, $template);
 
             switch ($template->channel) {
                 case 'email':
                     $message = $template->body;
-                    $body = self::replacePlaceholders($message, $data);
+                    $body = $this->replacePlaceholders($message, $data);
                     Mail::raw($body, function ($message) use ($template, $user) {
                         $message->subject($template->subject);
                         $message->to($user->email);
                     });
                     break;
                 case 'sms':
-                    $smsGateway = new Msg91Gateway();
                     $message = $template->body;
-                    $body = self::replacePlaceholders($message, $data);
-                    $smsGateway->sendSms($user->mobile, $body);
+                    $body = $this->replacePlaceholders($message, $data);
+                    $this->_smsGateway->sendSms($user->mobile, $body);
                     break;
                 case 'otp':
-
+                    $this->_smsGateway->sendOtp($user->mobile);
                     break;
                 case 'database':
-                    static::saveNotifications($user, $template);
+                    $this->saveNotifications($user, $template);
                     break;
             }
         }
 
     }
 
-    public static function replacePlaceholders($message, $data) {
+    public function replacePlaceholders($message, $data) {
 
         foreach ($data as $key => $val) {
             $message = preg_replace('/{' . $key . '}/', $val, $message);
@@ -62,7 +61,7 @@ class Notification {
         return $message;
     }
 
-    protected static function getTemplate($alias, $channels){
+    protected function getTemplate($alias, $channels){
 
         if(isset(static::$templates[$alias])){
             return static::$templates[$alias];
@@ -78,7 +77,7 @@ class Notification {
         return static::$templates[$alias] = $templates;
     }
 
-    protected static function saveNotifications($user, $template){
+    protected function saveNotifications($user, $template){
 
         $notification = new NotificationModel();
         $notification->event_id = $template->event_id;
@@ -88,7 +87,7 @@ class Notification {
         $notification->save();
     }
 
-    protected static function saveNotificationLogs($user, $template){
+    protected function saveNotificationLogs($user, $template){
 
         $notificationLogs = new NotificationLog();
         $notificationLogs->template_id = $template->template_id;

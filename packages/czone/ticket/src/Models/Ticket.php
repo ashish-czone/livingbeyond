@@ -12,19 +12,13 @@ class Ticket extends Model
 
     protected $fillable = ['name', 'email', 'message', 'created_at', 'updated_at'];
 
-
     public static $validationRules = [
-
         'name' => 'required',
         'email' => 'required|email',
         'message'  => 'required',
-
     ];
 
-
-
     public static $validationMessages = [
-
         'name.required' => "Please enter 'Name'.",
         'email.required' => "Please enter 'Email'.",
         'message.required' => "Please enter 'Message'.",

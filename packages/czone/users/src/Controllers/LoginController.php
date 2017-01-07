@@ -12,6 +12,18 @@ use Redirect;
 class LoginController extends Controller
 {
 
+    public $validationLoginRules = [
+
+        'email' => 'required|email',
+        'password'  => 'required|min:5',
+    ];
+
+    public $validationLoginMessages = [
+
+        'email.required' => "Please enter 'Email'.",
+        'password.required' => "Please enter 'Password'.",
+    ];
+
     public function index()
     {
         return view('users::login');
@@ -20,7 +32,7 @@ class LoginController extends Controller
     public function login()
     {
         $request = Request::all();
-        $validator = Validator::make($request, User::$validationLoginRules, User::$validationLoginMessages);
+        $validator = Validator::make($request, $this->validationLoginRules, $this->validationLoginMessages);
         if ($validator->passes()) {
 
             try{

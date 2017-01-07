@@ -14,6 +14,28 @@ use Auth;
 class UsersController extends Controller
 {
 
+    public $validationForgotPasswordRules = [
+
+        'email' => 'required|email',
+    ];
+
+    public $validationForgotPasswordMessages = [
+
+        'email.required' => "Please enter 'Email'.",
+    ];
+
+    public $validationChangePasswordRules = [
+
+        'current_password' => 'required',
+        'password'  => 'required|confirmed|min:5',
+    ];
+
+    public $validationChangePasswordMessages = [
+
+        'current_password.required' => "Please enter 'Current Password'.",
+        'password.required' => "Please enter 'New Password'.",
+    ];
+
     public function index()
     {
         $users = User::all();
@@ -29,7 +51,7 @@ class UsersController extends Controller
     {
 
         $request = Request::all();
-        $validator = Validator::make($request, User::$validationForgotPasswordRules, User::$validationForgotPasswordMessages);
+        $validator = Validator::make($request, $this->validationForgotPasswordRules, $this->validationForgotPasswordMessages);
         if ($validator->passes()) {
 
             // We will send the password reset link to this user. Once we have attempted
@@ -72,7 +94,7 @@ class UsersController extends Controller
     {
         $results = [];
         $request = Request::all();
-        $validator = Validator::make($request, User::$validationChangePasswordRules, User::$validationChangePasswordMessages);
+        $validator = Validator::make($request, $this->validationChangePasswordRules, $this->validationChangePasswordMessages);
         if ($validator->passes()) {
 
             $current_password = Auth::User()->password;

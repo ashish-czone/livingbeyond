@@ -6,12 +6,10 @@ use App\Http\Controllers\Controller;
 use Czone\Authorization\Models\Permission;
 use Czone\Authorization\Models\PermissionGroup;
 use League\Flysystem\Exception;
-use Prophecy\Util\StringUtil;
 use Request;
 use Validator;
 use Response;
 use DB;
-use Czone\Authorization\Models\Role;
 
 class PermissionController extends Controller
 {
@@ -19,7 +17,7 @@ class PermissionController extends Controller
     public function permissionList()
     {
         $permissions = DB::table('authorization_permission')
-                        ->select('authorization_permission.permission_id', 'authorization_permission.title as permission_title','pg.title as permission_g_title')
+                        ->select('authorization_permission.permission_id', 'authorization_permission.title as permission_title','pg.title as permission_group_title')
                         ->leftJoin('authorization_permission_group as pg', 'pg.group_id', '=', 'authorization_permission.group_id')
                         ->get();
 

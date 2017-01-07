@@ -19,19 +19,26 @@ class SmsServiceProvider extends ServiceProvider {
      */
     public function register()
     {
-        include __DIR__.'/routes.php';
-        $this->app->make('Czone\Sms\Controllers\OtpController');
+        $this->mergeConfigFrom(
+            __DIR__.'/config/sms.php', 'sms'
+        );
 
         $gateway = Config::get('sms.gateway');
         $view    = Config::get('sms.view');
         $this->app->bind('sms', '\Czone\Sms\Sms');
 
-        $this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\\'.$gateway.'Gateway');
+        $this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\\'.ucfirst($gateway).'Gateway');
         $this->app->bind('\Czone\Sms\SmsViewInterface','\Czone\Sms\Sms'.$view.'View');
     }
 
 
     public function boot(){
+
+        $this->app->router->group(['namespace' => 'Czone\Sms\Controllers'],
+            function(){
+                require __DIR__.'/routes.php';
+            });
+
         $this->publishes([
             __DIR__.'/views/sms' => base_path('resources/views/sms'),
             __DIR__.'/config/config.php' => base_path('config/sms.php'),

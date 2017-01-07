@@ -14,6 +14,18 @@ use Illuminate\Support\Facades\Session;
 class LoginController extends Controller
 {
 
+    public $validationLoginRules = [
+
+        'email' => 'required|email',
+        'password'  => 'required|min:5',
+    ];
+
+    public $validationLoginMessages = [
+
+        'email.required' => "Please enter 'Email'.",
+        'password.required' => "Please enter 'Password'.",
+    ];
+
     public function index()
     {
         return view('users::admin.login');
@@ -23,7 +35,7 @@ class LoginController extends Controller
     {
         $request = Request::all();
         $results = [];
-        $validator = Validator::make($request, User::$validationLoginRules, User::$validationLoginMessages);
+        $validator = Validator::make($request, $this->validationLoginRules, $this->validationLoginMessages);
         if ($validator->passes()) {
 
             $email = $request['email'];
@@ -74,5 +86,7 @@ class LoginController extends Controller
         return redirect()->route('admin.login');
 
     }
+
+
 
 }

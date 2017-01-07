@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Core;;
+namespace Czone\Core;
 
 use Illuminate\Support\ServiceProvider;
 
@@ -13,7 +13,10 @@ class CoreServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-
+        $this->app->router->group(['namespace' => 'Czone\Core\Controllers'],
+            function(){
+                require __DIR__.'/routes.php';
+            });
     }
 
     /**
@@ -23,7 +26,6 @@ class CoreServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        include __DIR__.'/routes.php';
-       // $this->app->make('Czone\Core\Controllers\LoginController');
+
     }
 }

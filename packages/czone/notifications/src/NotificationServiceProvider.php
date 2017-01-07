@@ -13,6 +13,20 @@ class NotificationServiceProvider extends ServiceProvider {
     protected $defer = false;
 
     /**
+     * Bootstrap the application services.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+
+        $this->app->router->group(['namespace' => 'Czone\Notifications\Controllers'],
+            function(){
+                require __DIR__.'/routes.php';
+            });
+    }
+
+    /**
      * Register the service provider.
      *
      * @return void
@@ -20,7 +34,5 @@ class NotificationServiceProvider extends ServiceProvider {
     public function register()
     {
 
-        include __DIR__.'/routes.php';
-        $this->app->make('Czone\Notifications\Controllers\NotificationController');
     }
 }

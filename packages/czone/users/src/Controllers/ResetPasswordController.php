@@ -3,7 +3,7 @@
 namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
-use Czone\Sms\Gateways\Msg91Gateway;
+use Czone\Sms\Gateways\SmsGatewayInterface;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Http\Request;
 use Validator;
@@ -15,6 +15,14 @@ use Illuminate\Support\Facades\Auth;
 
 class ResetPasswordController extends Controller
 {
+
+    protected  $_smsGateway;
+
+    public function __construct(SmsGatewayInterface $smsGateway){
+
+        $this->_smsGateway = $smsGateway;
+    }
+
     public function showResetForm(Request $request, $token = null)
     {
         return view('users::password_reset')->with(
@@ -179,8 +187,7 @@ class ResetPasswordController extends Controller
             ->first()
             ;
         if($user){
-            $smsGateway = new Msg91Gateway();
-            $response = json_decode($smsGateway->sendSms($user->mobile, 'otp'));
+            $response = json_decode($this->_smsGateway->sendOtp($user->mobile));
             $result = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message];
         }else{
             $result = ['status' => 'error'];

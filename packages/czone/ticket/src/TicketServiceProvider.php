@@ -15,24 +15,13 @@ class TicketServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $this->app->router->group(['namespace' => 'Czone\Ticket\Controllers'],
+            function(){
+                require __DIR__.'/routes.php';
+            });
+
         $this->loadViewsFrom(__DIR__.'/views', 'ticket');
         $this->loadViewsFrom(__DIR__.'/admin/views', 'ticket');
-
-      /*  $this->publishes([
-            __DIR__.'/views' => base_path('resources/views/czone/contact'),
-        ]);*/
-
-       /* $this->publishes([
-            __DIR__ . '/migrations' => $this->app->databasePath() . '/migrations'
-        ], 'migrations');
-
-
-        $this->publishes([
-            __DIR__.'/css' => public_path('css'),
-        ], 'public');
-        $this->publishes([
-            __DIR__.'/js' => public_path('js'),
-        ], 'public');*/
 
         $menu_items = self::menu();
         Menu::addItems($menu_items);
@@ -47,9 +36,7 @@ class TicketServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        include __DIR__.'/routes.php';
-        $this->app->make('Czone\Ticket\Controllers\TicketController');
-        $this->app->make('Czone\Ticket\Controllers\Admin\TicketController');
+
     }
 
     protected function menu()

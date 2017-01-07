@@ -13,7 +13,10 @@ class AdminServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-
+        $this->app->router->group(['namespace' => 'Czone\Admin\Controllers'],
+            function(){
+                require __DIR__.'/routes.php';
+            });
     }
 
     /**
@@ -23,7 +26,6 @@ class AdminServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        include __DIR__.'/routes.php';
-      //  $this->app->make('Czone\Admin\Controllers\LoginController');
+
     }
 }

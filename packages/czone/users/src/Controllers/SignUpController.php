@@ -4,6 +4,7 @@ namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Sms\Gateways\Msg91Gateway;
+use Czone\Users\Events\SignUpSendOtpEvent;
 use Request;
 use Czone\Users\Models\User;
 use Validator;
@@ -53,10 +54,12 @@ class SignUpController extends Controller
                // Generate Auth token for API
                $token = JWTAuth::attempt($credentials);
 
-                $smsGateway = new Msg91Gateway();
+                /*$smsGateway = new Msg91Gateway();
                 $response = json_decode($smsGateway->sendSms($request['mobile'], 'otp'));
+                $results = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message, 'token' => $token];*/
+                event(new SignUpSendOtpEvent($request, []));
                 $user = ['id' => $success->id, 'mobile' => $request['mobile']];
-                $results = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message, 'token' => $token];
+                $results = ['status' => 'success', 'user' => $user, 'token' => $token];
             }
 
         } else {

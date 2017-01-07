@@ -32,7 +32,6 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
         'name'  => 'required',
         'email' => 'required|email|unique:users',
         'password'  => 'required|min:5',
-       // 'confirm_password'  => 'required|same:password',
     ];
 
     public static $validationMessages = [
@@ -41,43 +40,6 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
         'email.required' => "Please enter 'Email'.",
         'name.required' => "Please enter 'Name'.",
         'password.required' => "Please enter 'Password'.",
-       // 'confirm_password.required' => "Please enter 'Confirm Password'.",
-    ];
-
-
-    public static $validationLoginRules = [
-
-        'email' => 'required|email',
-        'password'  => 'required|min:5',
-    ];
-
-    public static $validationLoginMessages = [
-
-        'email.required' => "Please enter 'Email'.",
-        'password.required' => "Please enter 'Password'.",
-    ];
-
-
-    public static $validationForgotPasswordRules = [
-
-        'email' => 'required|email',
-    ];
-
-    public static $validationForgotPasswordMessages = [
-
-        'email.required' => "Please enter 'Email'.",
-    ];
-
-    public static $validationChangePasswordRules = [
-
-        'current_password' => 'required',
-        'password'  => 'required|confirmed|min:5',
-    ];
-
-    public static $validationChangePasswordMessages = [
-
-        'current_password.required' => "Please enter 'Current Password'.",
-        'password.required' => "Please enter 'New Password'.",
     ];
 
     public function login(array $data) {

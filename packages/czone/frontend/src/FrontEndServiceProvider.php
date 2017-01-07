@@ -13,7 +13,10 @@ class FrontEndServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-
+        $this->app->router->group(['namespace' => 'Czone\FrontEnd\Controllers'],
+            function(){
+                require __DIR__.'/routes.php';
+            });
     }
 
     /**
@@ -23,7 +26,6 @@ class FrontEndServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        include __DIR__.'/routes.php';
-        //$this->app->make('Czone\Admin\Controllers\LoginController');
+
     }
 }

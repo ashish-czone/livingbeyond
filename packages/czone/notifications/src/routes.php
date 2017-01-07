@@ -3,6 +3,6 @@
 Route::group(['prefix' => 'api', 'middleware' => ['cors']], function()
 {
 
-    Route::post('notifications', ['as' => 'api.notifications', 'uses' => 'Czone\Notifications\Controllers\NotificationController@getNotifications']);
+    Route::post('notifications', ['as' => 'api.notifications', 'uses' => 'NotificationController@getNotifications']);
 
 });

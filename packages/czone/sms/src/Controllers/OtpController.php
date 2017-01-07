@@ -4,31 +4,34 @@ namespace Czone\Sms\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Sms\Gateways\Msg91Gateway;
+use Czone\Sms\Gateways\SmsGatewayInterface;
 use Request;
 use Response;
 use JWTAuth;
 
 class OtpController extends Controller
 {
+    protected  $_smsGateway;
+
+    public function __construct(SmsGatewayInterface $smsGateway){
+
+        $this->_smsGateway = $smsGateway;
+    }
+
     public function sendOtp(){
 
-        $gateway = new Msg91Gateway();
-
         $mobile = Request::input('mobile');
-
-        return $gateway->sendSms($mobile, '');
+        return $this->_smsGateway->sendOtp($mobile);
     }
 
     public function verifyOtp(){
-
-        $gateway = new Msg91Gateway();
 
         $mobile = Request::input('mobile');
         $code = Request::input('code');
         $id = Request::input('id');
 
         $data = ['mobileNumber' => $mobile, 'oneTimePassword' => $code];
-        $response = json_decode($gateway->verifyBySendOtp($data));
+        $response = json_decode($this->_smsGateway->verifyBySendOtp($data));
 
         if($response->message == 'NUMBER VERIFIED SUCCESSFULLY'){
 
@@ -39,7 +42,6 @@ class OtpController extends Controller
 
             $response = ['status' => 'success', 'user' => $user_details];
         }
-
 
         return response()->json($response);
     }

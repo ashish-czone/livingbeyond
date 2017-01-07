@@ -7,6 +7,11 @@ use Czone\Users\Events\NotLoggedInEvent;
 
 class SignUpSendOtpEventListener
 {
+    protected $_notification;
+
+    public function __construct(Notification $notification){
+        $this->_notification = $notification;
+    }
 
     public function handle(NotLoggedInEvent $event){
 
@@ -16,7 +21,7 @@ class SignUpSendOtpEventListener
         $alias = $event->getAlias();
 
         foreach($users as $user){
-            Notification::send($user, $data, $channels, $alias);
+            $this->_notification->send($user, $data, $channels, $alias);
         }
 
     }
