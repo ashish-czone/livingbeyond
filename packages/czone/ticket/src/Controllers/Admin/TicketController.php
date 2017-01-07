@@ -24,8 +24,12 @@ class TicketController extends Controller
 
     public function index()
     {
-        $tickets = $this->_ticketService->getTickets();
-        return view('ticket::admin.index', compact('tickets'));
+        $userId = \Auth::id();
+        if($this->_ticketService->canViewTickets($userId)){
+            $tickets = $this->_ticketService->getTickets(\Auth::id(), []);
+            return view('ticket::admin.index', compact('tickets'));
+        }
+
     }
 
     public function ticketList()
