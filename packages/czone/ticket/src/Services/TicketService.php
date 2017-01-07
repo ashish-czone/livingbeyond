@@ -1,6 +1,7 @@
 <?php
 
 namespace Czone\Ticket\Services;
+use Czone\Authorization\Services\AuthorizationService;
 
 /**
  * Created by PhpStorm.
@@ -10,6 +11,14 @@ namespace Czone\Ticket\Services;
  */
 class TicketService
 {
+
+    protected $_authorizationService;
+
+    public function __construct(AuthorizationService $authorizationService)
+    {
+        $this->_authorizationService = $authorizationService;
+    }
+
     public function canAddTicket(){
 
     }
@@ -18,8 +27,17 @@ class TicketService
 
     }
 
-    public function canDeleteTicket($userId){
+    protected function isTicketOwner($userId, $ticketId){
 
+    }
+
+    public function canDeleteTicket($userId, $ticketId){
+        if($this->_authorizationService->hasPermission($userId, 'tickets.can_delete_ticket') ||
+            ($this->_authorizationService->hasPermission($userId, 'tickets.can_delete_own_ticket') && $this->isTicketOwner($userId, $ticketId))){
+            return true;
+        }else{
+            return false;
+        }
     }
 
     public function deleteTicket($ticketId){
