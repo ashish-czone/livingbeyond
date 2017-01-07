@@ -29,12 +29,16 @@ class NotLoggedInEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['sms', 'email'];
+    protected $_channels = ['sms', 'email', 'log'];
+
+    protected $_logTemplate = '{User:name} not logged in for the last {Event.duration} days';
 
 
     public function __construct($users, array $data)
     {
         $this->_data = $data;
+        $this->_data['logTemplate'] = $this->_logTemplate;
+
         $this->_users = $users;
     }
 

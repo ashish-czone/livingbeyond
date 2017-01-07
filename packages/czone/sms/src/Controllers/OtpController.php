@@ -3,11 +3,9 @@
 namespace Czone\Sms\Controllers;
 
 use App\Http\Controllers\Controller;
-use Czone\Sms\Gateways\Msg91Gateway;
 use Czone\Sms\Gateways\SmsGatewayInterface;
 use Request;
 use Response;
-use JWTAuth;
 
 class OtpController extends Controller
 {

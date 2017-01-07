@@ -1,6 +1,6 @@
 {
     "name": "czone/authorization",
-    "description": "Demo package to verify user permissions and roles module",
+    "description": "Authorization package to verify user permissions and roles module",
     "type": "library",
     "authors": [
         {
@@ -10,6 +10,6 @@
     ],
     "minimum-stability": "dev",
     "require": {
-
+        "czone/users": "1.0.0"
     }
 }

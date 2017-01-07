@@ -3,7 +3,6 @@
 namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
-use Czone\Sms\Gateways\Msg91Gateway;
 use Czone\Users\Events\SignUpSendOtpEvent;
 use Request;
 use Czone\Users\Models\User;

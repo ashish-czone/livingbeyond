@@ -1,6 +1,6 @@
 {
     "name": "czone/token-auth",
-    "description": "Demo package to create authentication toke",
+    "description": "Token Auth package to create token based authentication",
     "type": "library",
     "authors": [
         {
@@ -9,5 +9,8 @@
         }
     ],
     "minimum-stability": "dev",
-    "require": {}
+    "require": {
+        "czone/users": "1.0.0",
+        "tymon/jwt-auth": "^0.5.9"
+    }
 }

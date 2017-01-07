@@ -1,6 +1,6 @@
 {
     "name": "czone/users",
-    "description": "Demo package to create user module",
+    "description": "User package to create user module",
     "type": "library",
     "authors": [
         {
@@ -10,6 +10,8 @@
     ],
     "minimum-stability": "dev",
     "require": {
-
+        "czone/sms": "1.0.0",
+        "czone/notifications": "1.0.0",
+        "tymon/jwt-auth": "^0.5.9"
     }
 }
