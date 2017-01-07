@@ -1,5 +1,7 @@
 <?php
 
+namespace Czone\Ticket\Services;
+
 /**
  * Created by PhpStorm.
  * User: ashish
@@ -8,8 +10,15 @@
  */
 class TicketService
 {
+    public function canAddTicket(){
+
+    }
 
     public function addTicket(array $ticket){
+
+    }
+
+    public function canDeleteTicket($userId){
 
     }
 
@@ -17,7 +26,15 @@ class TicketService
 
     }
 
+    public function canCloseTicket($userId){
+
+    }
+
     public function closeTicket($ticketId){
+
+    }
+
+    public function canViewTickets($userId){
 
     }
 

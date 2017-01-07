@@ -3,6 +3,7 @@
 namespace Czone\Ticket\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Czone\Ticket\Services\TicketService;
 use Request;
 use Czone\Ticket\Models\Ticket;
 use Validator;
@@ -14,9 +15,16 @@ use Session;
 class TicketController extends Controller
 {
 
+    protected $_ticketService;
+
+    public function __construct(TicketService $ticketService)
+    {
+        $this->_ticketService = $ticketService;
+    }
+
     public function index()
     {
-        $tickets = $this->ticketList();
+        $tickets = $this->_ticketService->getTickets();
         return view('ticket::admin.index', compact('tickets'));
     }
 
