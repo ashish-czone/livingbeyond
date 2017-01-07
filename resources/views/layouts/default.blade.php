@@ -47,7 +47,7 @@ $user_details = \Auth::user();
                         <a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a>
                     <?php }?>
                 <?php }else{?>
-                    <a href="<?php echo route('api.notifications');?>" style="font-weight: bold">Change Password</a></br>
+                    <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
 
                     <a href="<?php echo route('logout');?>" style="font-weight: bold">LOGOUT</a>
 
