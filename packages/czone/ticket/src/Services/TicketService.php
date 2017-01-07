@@ -2,6 +2,7 @@
 
 namespace Czone\Ticket\Services;
 use Czone\Authorization\Services\AuthorizationService;
+use Czone\Ticket\Models\Ticket;
 
 /**
  * Created by PhpStorm.
@@ -54,9 +55,13 @@ class TicketService
 
     public function canViewTickets($userId){
 
+        return $this->_authorizationService->hasPermission($userId, 'tickets.can_view_ticket');
     }
 
     public function getTickets(array $criteria){
 
+        $tickets = Ticket::all()
+           ;
+        return $tickets;
     }
 }

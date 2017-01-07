@@ -26,7 +26,7 @@ class TicketController extends Controller
     {
         $userId = \Auth::id();
         if($this->_ticketService->canViewTickets($userId)){
-            $tickets = $this->_ticketService->getTickets(\Auth::id(), []);
+            $tickets = $this->_ticketService->getTickets([]);
             return view('ticket::admin.index', compact('tickets'));
         }
 
