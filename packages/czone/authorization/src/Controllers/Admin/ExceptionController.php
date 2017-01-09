@@ -7,7 +7,7 @@ use DB;
 
 class ExceptionController extends Controller
 {
-    public function index($message = null){
+    public function index($message){
 
         return view('authorization::exception.authorization_exception', compact('message'));
     }

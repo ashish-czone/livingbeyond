@@ -175,6 +175,7 @@ return [
         Czone\Core\CoreServiceProvider::class,
         Czone\Menu\MenuServiceProvider::class,
         Czone\Notifications\NotificationServiceProvider::class,
+        Czone\Media\MediaServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 
