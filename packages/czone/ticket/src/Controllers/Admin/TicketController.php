@@ -4,6 +4,7 @@ namespace Czone\Ticket\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Ticket\Services\TicketService;
+use Illuminate\Auth\Access\AuthorizationException;
 use Request;
 use Czone\Ticket\Models\Ticket;
 use Validator;
@@ -28,6 +29,8 @@ class TicketController extends Controller
         if($this->_ticketService->canViewTickets($userId)){
             $tickets = $this->_ticketService->getTickets([]);
             return view('ticket::admin.index', compact('tickets'));
+        }else{
+            throw new AuthorizationException('You are not authorized');
         }
     }
 

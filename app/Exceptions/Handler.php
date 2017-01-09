@@ -5,6 +5,7 @@ namespace App\Exceptions;
 use Exception;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Redirect;
 
 class Handler extends ExceptionHandler
 {
@@ -44,6 +45,17 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
+        if ($exception instanceof \Illuminate\Auth\Access\AuthorizationException)
+        {
+            if ($request->ajax())
+            {
+                return response()->json(['message' => $exception->getMessage()]);
+            }
+            else
+            {
+                return redirect()->route('unauthorized.index', ['message' => $exception->getMessage()]);
+            }
+        }
         return parent::render($request, $exception);
     }
 

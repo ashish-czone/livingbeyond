@@ -33,6 +33,8 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('user_roles/create/{id?}', ['as' => 'userRoles.create', 'uses' => 'Admin\UserRolesController@create']);
         Route::post('user_roles/create/{id?}', ['as' => 'userRoles.store', 'uses' => 'Admin\UserRolesController@store']);
         Route::get('user_roles/delete/{id}', ['as' => 'userRoles.delete', 'uses' => 'Admin\UserRolesController@destroy']);
+
+        Route::get('unauthorized/{message?}', ['as' => 'unauthorized.index', 'uses' => 'Admin\ExceptionController@index']);
     });
 
 });
