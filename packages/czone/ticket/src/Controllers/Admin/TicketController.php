@@ -35,7 +35,7 @@ class TicketController extends Controller
     {
         $userId = \Auth::id();
         if($this->_ticketService->canDeleteTicket($userId, $ticket_id)){
-            $message = $this->_ticketService->deleteTicket([]);
+            $message = $this->_ticketService->deleteTicket($ticket_id);
             Session::flash('message', $message);
         }
 
