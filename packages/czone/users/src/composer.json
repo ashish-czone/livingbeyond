@@ -12,6 +12,7 @@
     "require": {
         "czone/sms": "1.0.0",
         "czone/notifications": "1.0.0",
+        "czone/menu": "1.0.0",
         "tymon/jwt-auth": "^0.5.9"
     }
 }

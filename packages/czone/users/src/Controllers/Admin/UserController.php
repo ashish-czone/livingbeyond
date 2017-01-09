@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Authorization\Controllers\Admin;
+namespace Czone\Users\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Authorization\Models\Role;
@@ -12,12 +12,12 @@ use Response;
 use DB;
 use Session;
 
-class UserRolesController extends Controller
-{
 
+class UserController extends Controller
+{
     public function UserRolesList()
     {
-        $user_roles =  DB::table('authorization_user_role')
+        $users =  DB::table('authorization_user_role')
             ->select('users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_user_role.user_role_id')
             ->leftJoin('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
             ->leftJoin('users', 'users.id', '=', 'authorization_user_role.user_id')
@@ -25,7 +25,7 @@ class UserRolesController extends Controller
         $roles = Role::all();
         $users = User::all();
 
-        return view('authorization::user_roles.index', compact('user_roles', 'roles', 'users'));
+        return view('users::admin.list', compact('users', 'roles', 'users'));
     }
 
     public function store()
@@ -74,6 +74,4 @@ class UserRolesController extends Controller
         return Response::json($response);
 
     }
-
-
 }

@@ -53,11 +53,6 @@ class AuthorizationServiceProvider extends ServiceProvider
                         'route_alias' => 'role.list',
                         'route_url' => route('role.list')),
                     array(
-                        'title' => 'User Roles',
-                        'icon' => '',
-                        'route_alias' => 'userRoles.list',
-                        'route_url' => route('userRoles.list')),
-                    array(
                         'title' => 'Groups',
                         'icon' => '',
                         'route_alias' => 'permissionGroup.list',

@@ -2,8 +2,8 @@
 
 namespace Czone\Users;
 
+use Czone\Menu\Models\Menu;
 use Czone\Notifications\NotificationEventRegistry;
-use Czone\Users\Events\NotLoggedInEvent;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
@@ -36,6 +36,8 @@ class UsersServiceProvider extends ServiceProvider
             \Czone\Users\Listeners\SignUpSendOtpEventListener::class
             );
 
+        $menu_items = self::menu();
+        Menu::addItems($menu_items);
     }
 
     /**
@@ -50,5 +52,20 @@ class UsersServiceProvider extends ServiceProvider
             __DIR__.'/config/user.php', 'user'
         );
 
+    }
+
+    protected function menu()
+    {
+        $menu_array = array(
+            array(
+                'title' => 'Manage Users',
+                'route_alias' => 'userRoles.list',
+                'route_url' => route('userRoles.list'),
+                'icon' => 'fa-table',
+                'children' => array(
+                ),
+            ),
+        );
+        return $menu_array;
     }
 }

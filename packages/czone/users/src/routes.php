@@ -44,12 +44,15 @@ Route::group(['middleware' => ['web']], function () {
 
             Route::get('logout', ['as' => 'admin.logout', 'uses' => 'Admin\LoginController@logout']);
             Route::get('dashboard', ['as' => 'dashboard', 'uses' => 'Admin\DashboardController@getAction']);
-            Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
+            //Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
             Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
             Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@storeChangePassword']);
 
 
-
+            Route::get('users', ['as' => 'userRoles.list', 'uses' => 'Admin\UserController@UserRolesList']);
+            Route::get('user/create/{id?}', ['as' => 'userRoles.create', 'uses' => 'Admin\UserController@create']);
+            Route::post('user/create/{id?}', ['as' => 'userRoles.store', 'uses' => 'Admin\UserController@store']);
+            Route::get('user/delete/{id}', ['as' => 'userRoles.delete', 'uses' => 'Admin\UserController@destroy']);
 
         });
 

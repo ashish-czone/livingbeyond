@@ -10,6 +10,7 @@
     ],
     "minimum-stability": "dev",
     "require": {
-        "czone/users": "1.0.0"
+        "czone/users": "1.0.0",
+        "czone/menu": "1.0.0"
     }
 }

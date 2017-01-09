@@ -28,12 +28,6 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('role_permissions/create/{id?}', ['as' => 'rolePermission.store', 'uses' => 'Admin\RolePermissionController@store']);
         Route::get('role_permissions/delete/{id}', ['as' => 'rolePermission.delete', 'uses' => 'Admin\RolePermissionController@destroy']);
 
-
-        Route::get('user_roles', ['as' => 'userRoles.list', 'uses' => 'Admin\UserRolesController@UserRolesList']);
-        Route::get('user_roles/create/{id?}', ['as' => 'userRoles.create', 'uses' => 'Admin\UserRolesController@create']);
-        Route::post('user_roles/create/{id?}', ['as' => 'userRoles.store', 'uses' => 'Admin\UserRolesController@store']);
-        Route::get('user_roles/delete/{id}', ['as' => 'userRoles.delete', 'uses' => 'Admin\UserRolesController@destroy']);
-
         Route::get('unauthorized/{message}', ['as' => 'unauthorized.index', 'uses' => 'Admin\ExceptionController@index']);
     });
 

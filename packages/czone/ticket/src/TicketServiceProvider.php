@@ -41,23 +41,16 @@ class TicketServiceProvider extends ServiceProvider
 
     protected function menu()
     {
-
-
         $menu_array = array(
-
             array(
                 'title' => 'Manage Tickets',
                 'route_alias' => 'admin.ticket',
                 'route_url' => route('admin.ticket'),
                 'icon' => 'fa-table',
                 'children' => array(
-
                 ),
             ),
-
         );
-
-
         return $menu_array;
     }
 }

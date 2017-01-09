@@ -34,17 +34,16 @@ class LoginController extends Controller
     public function login()
     {
         $request = Request::all();
-        $results = [];
         $validator = Validator::make($request, $this->validationLoginRules, $this->validationLoginMessages);
         if ($validator->passes()) {
 
             $email = $request['email'];
-            $adminUser = DB::table('authorization_user_role AS AUR')
-                ->select('U.email')
-                ->leftJoin('users AS U', 'U.id', '=', 'AUR.user_id')
-                ->leftJoin('authorization_role AS AR', 'AR.role_id', '=', 'AUR.role_id')
+            $adminUser = DB::table('authorization_user_role as aur')
+                ->select('u.email')
+                ->leftJoin('users as u', 'u.id', '=', 'aur.user_id')
+                ->leftJoin('authorization_role as AR', 'AR.role_id', '=', 'aur.role_id')
                 ->where('AR.alias', '=', 'admin')
-                ->where('U.email', '=', $email)
+                ->where('u.email', '=', $email)
                 ->first();
             if(@$adminUser)
             {
