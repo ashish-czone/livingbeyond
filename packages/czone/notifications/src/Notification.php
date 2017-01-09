@@ -2,6 +2,7 @@
 
 namespace Czone\Notifications;
 
+use Czone\Notifications\Models\EventLog;
 use Czone\Notifications\Models\NotificationLog;
 use Czone\Sms\Gateways\SmsGatewayInterface;
 use DB;
@@ -21,6 +22,10 @@ class Notification {
 
 
     public function send($user, $data, $channels, $alias){
+
+        if(in_array('log', $channels)){
+            $this->storeEventLog($user, $data, $alias);
+        }
 
         $templates = $this->getTemplate($alias, $channels);
 
@@ -94,5 +99,22 @@ class Notification {
         $notificationLogs->user_id = $user->id;
         $notificationLogs->created_at = date('Y-m-d H:i:s');
         $notificationLogs->save();
+    }
+
+    protected function storeEventLog($user, $data, $alias){
+
+        $eventId = DB::table('notification_events')
+            ->select('event_id')
+            ->where('alias', $alias)
+            ->value('event_id')
+            ;
+        $message = $this->replacePlaceholders($data['logTemplate'], $data);
+
+        $eventLog = new EventLog();
+        $eventLog->event_id = $eventId;
+        $eventLog->user_id = $user->id;
+        $eventLog->message = $message;
+        $eventLog->created_at = date('Y-m-d H:i:s');
+        $eventLog->save();
     }
 }

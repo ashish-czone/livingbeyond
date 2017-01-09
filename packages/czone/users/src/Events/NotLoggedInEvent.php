@@ -29,7 +29,7 @@ class NotLoggedInEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['sms', 'email', 'log'];
+    protected $_channels = ['email', 'log'];
 
     protected $_logTemplate = '{User:name} not logged in for the last {Event.duration} days';
 
