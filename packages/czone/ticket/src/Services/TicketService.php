@@ -43,6 +43,14 @@ class TicketService
 
     public function deleteTicket($ticketId){
 
+        $ticket = Ticket::findOrFail($ticketId);
+        try{
+            $ticket->delete();
+            $message = 'Ticket successfully deleted!';
+        }catch (Exception $e){
+            $message = $e->getMessage();
+        }
+        return $message;
     }
 
     public function canCloseTicket($userId){

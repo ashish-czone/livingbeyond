@@ -29,29 +29,16 @@ class TicketController extends Controller
             $tickets = $this->_ticketService->getTickets([]);
             return view('ticket::admin.index', compact('tickets'));
         }
-
     }
-
-    public function ticketList()
-    {
-        $tickets = Ticket::all()
-            ->sortByDesc('ticket_id');
-        return $tickets;
-    }
-
 
     public function destroy($ticket_id)
     {
-
-        $ticket = Ticket::findOrFail($ticket_id);
-        try{
-            $ticket->delete();
-            $message = 'Ticket successfully deleted!';
-        }catch (Exception $e){
-            $message = $e->getMessage();
+        $userId = \Auth::id();
+        if($this->_ticketService->canDeleteTicket($userId, $ticket_id)){
+            $message = $this->_ticketService->deleteTicket([]);
+            Session::flash('message', $message);
         }
 
-        Session::flash('message', $message);
         return Redirect::back();
     }
 
