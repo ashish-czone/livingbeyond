@@ -26,7 +26,6 @@ class UserController extends Controller
     public function index()
     {
         $userId = \Auth::id();
-
         if($this->_userService->canViewTickets($userId)){
             $users = $this->_userService->getUsers([]);
             return view('users::admin.list', compact('users'));
@@ -78,13 +77,12 @@ class UserController extends Controller
 
     public function destroy($id)
     {
-
         $userId = \Auth::id();
         if($this->_userService->canDeleteUser($userId, $id)){
-            $message = $this->_userService->deleteUser($id);
-            Session::flash('message', $message);
+            $response = $this->_userService->deleteUser($id);
+        }else{
+            $response = ['success' => 0, 'message' => 'You are not authorized.'];
         }
-
-        return Redirect::back();
+        return response()->json($response);
     }
 }

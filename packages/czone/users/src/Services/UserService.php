@@ -28,10 +28,9 @@ class UserService{
 
     public function getUsers(array $criteria){
 
-        $query =  DB::table('authorization_user_role')
-            ->select('users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_user_role.user_role_id')
-            ->leftJoin('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
-            ->leftJoin('users', 'users.id', '=', 'authorization_user_role.user_id')
+        $query = User::select('users.id', 'users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_user_role.user_role_id')
+            ->join('authorization_user_role', 'users.id', '=', 'authorization_user_role.user_id')
+            ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
             ;
 
         $result = $query->get()
@@ -61,10 +60,12 @@ class UserService{
         try{
             $user->delete();
             $message = 'User successfully deleted!';
+            $success = 1;
         }catch (Exception $e){
             $message = $e->getMessage();
+            $success = 0;
         }
-        return $message;
+        return ['success' => $success, 'message' =>$message];
     }
 
     public function canEditUser($userId, $toBeDeletedUserId){

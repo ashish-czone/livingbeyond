@@ -11,19 +11,8 @@
 <!-- Main content -->
 <section class="content">
 
-    <div class="box">
-        <!--  <div class="box-header with-border">-->
-        <!--    <h3 class="box-title">User Roles</h3>-->
-
-        @if($errors->any())
-            <div class="alert alert-danger" style="font-size: 13px;">
-                @foreach($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-            @endif
-
-                    <!--      </div>-->
+    <div class="box" id="users-grid">
+        <div v-if="errorMsg" class="alert alert-danger" style="font-size: 13px;"><p>@{{ errorMsg }}</p></div>
 
             <!-- /.box-header -->
             <div class="box-body">
@@ -31,27 +20,27 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th style="width: 10px">#</th>
-                        <th>Role</th>
+                        <th>Role </th>
                         <th>User Name</th>
                         <th>Email</th>
                         <th style="width: 40px">Update</th>
                         <th style="width: 40px">Delete</th>
                     </tr>
-                    <?php $cnt = 1;
-                    foreach ($users as $data){
-                    ?>
 
-                    <tr>
-                        <th scope="row">{{$cnt++}}</th>
-                        <td align="left">{{ucwords(@$data->role_title)}}</td>
-                        <td align="left">{{ucwords(@$data->name)}}</td>
-                        <td align="left"><?php echo @$data->email?></td>
-                        <td><a href="<?php echo route('permissionGroup.edit', ['id' => @$data->user_role_id]); ?>">Update</a></td>
-                        <td><a href="<?php echo route('userRoles.delete', @$data->user_role_id);?>">Delete</a></td>
+                    <tr v-for="(user, index) in users">
+
+
+                        <td>@{{user.role_title}}</td>
+                        <td>@{{user.name}}</td>
+                        <td>@{{user.email}}</td>
+                        <td>
+                            <a href="#" @click.prevent="deleteUser(user.delete_url, index)">Update</a>
+                        </td>
+                        <td>
+                            <a href="#" @click.prevent="deleteUser(user.delete_url, index)">Delete</a>
+                        </td>
 
                     </tr>
-                    <?php }?>
                     </tbody>
                 </table>
             </div>
@@ -59,4 +48,30 @@
     </div>
 
 </section>
+@stop
+
+@section('script')
+    <script>
+
+        new Vue({
+            el: '#users-grid',
+            data: {
+                users: {!! $users !!},
+                errorMsg: ''
+        },
+            methods: {
+                deleteUser: function (url, index) {
+                    console.log(url);
+                    this.$http.post(url, {}, function (data) {
+                        if(data.success){
+                            this.users.splice(index, 1);
+                        }else{
+                            this.errorMsg = data.message;
+                        }
+
+                    })
+                }
+            }
+        })
+    </script>
 @stop

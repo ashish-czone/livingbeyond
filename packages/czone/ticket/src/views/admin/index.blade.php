@@ -16,7 +16,7 @@
             <!-- /.box -->
 
             <div class="box" id="tickets-grid">
-                
+
                 <div class="box-header">
                   <!--  <h3 class="box-title">Tickets</h3>-->
                     @if(Session::has('message'))

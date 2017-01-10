@@ -21,6 +21,8 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
     protected $primaryKey = 'id';
     public $timestamps = false;
 
+    protected $appends = ['delete_url'];
+
     protected $fillable = ['email', 'name', 'mobile', 'password', 'created_at'];
 
     protected $hidden = [
@@ -41,6 +43,12 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
         'name.required' => "Please enter 'Name'.",
         'password.required' => "Please enter 'Password'.",
     ];
+
+    public function getDeleteUrlAttribute(){
+        return route('admin.user.delete', $this->id);
+    }
+
+
 
     public function login(array $data) {
         $login = $this->prelogin($data);
