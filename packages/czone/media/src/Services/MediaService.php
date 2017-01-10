@@ -23,7 +23,7 @@ class MediaService{
         $media->created_by = $data['created_by'];
         $media->file_path = $path;
         $media->meta_data = $metaData;
-        $media->save();
+        return $media->save();
     }
 
     public function getFiles($data, $collection){

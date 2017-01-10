@@ -15,7 +15,8 @@
 
             <!-- /.box -->
 
-            <div class="box">
+            <div class="box" id="tickets-grid">
+                
                 <div class="box-header">
                   <!--  <h3 class="box-title">Tickets</h3>-->
                     @if(Session::has('message'))
@@ -27,7 +28,6 @@
                     <table id="ticketList" class="table table-bordered table-striped">
                         <thead>
                         <tr>
-                            <th style="width: 10px">#</th>
                             <th>Name</th>
                             <th>Email</th>
                             <th>Message</th>
@@ -36,8 +36,17 @@
                         </tr>
                         </thead>
                         <tbody>
-                       <?php echo view('ticket::admin.lists', compact('tickets'));?>
-                        </tfoot>
+
+
+                        <tr v-for="(ticket, index) in tickets">
+                            <td>@{{ticket.name}}</td>
+                            <td>@{{ticket.email}}</td>
+                            <td>@{{ticket.message}}</td>
+                            <td align="center">
+                                <a href="#" @click.prevent="deleteTicket(ticket.edit_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                            </td>
+                        </tr>
+
                     </table>
                 </div>
                 <!-- /.box-body -->
@@ -47,5 +56,29 @@
         <!-- /.col -->
     </div>
 </section>
+@stop
 
+@section('script')
+<script>
+
+    new Vue({
+        el: '#tickets-grid',
+        data: {
+            tickets: {!! $tickets !!}
+        },
+        methods: {
+            deleteTicket: function (url, index) {
+
+                this.$http.post(url, {}, function (data) {
+                    if(data.success){
+                        this.tickets.splice(index, 1);
+                    }else{
+                        //Show appropriate message in layout
+                    }
+
+                })
+            }
+        }
+    })
+</script>
 @stop

@@ -12,11 +12,9 @@ require('./bootstrap');
  * the application, or feel free to tweak this setup for your needs.
  */
 
-
-
 require('../../../packages/czone/core/src/public/js/main');
 require('../../../packages/czone/frontend/src/public/js/main');
-
+require('../../../packages/czone/ticket/src/public/js/main');
 
 
 
@@ -26,7 +24,3 @@ Vue.component('todo-item', {
 })
 Vue.component('FormError', require('./components/FormError.vue'));
 Vue.component('example', require('./components/Example.vue'));
-
-
-//require('../demo/js/vue');
-require('../demo/js/form-vue');

@@ -10294,148 +10294,24 @@ return jQuery;
 /* 1 */
 /***/ function(module, exports) {
 
-var g;
-
-// This works in non-strict mode
-g = (function() { return this; })();
-
-try {
-	// This works if eval is allowed (see CSP)
-	g = g || Function("return this")() || (1,eval)("this");
-} catch(e) {
-	// This works if the window reference is available
-	if(typeof window === "object")
-		g = window;
-}
-
-// g can still be undefined, but nothing to do about it...
-// We return undefined, instead of nothing here, so it's
-// easier to handle this case. if(!global) { ...}
-
-module.exports = g;
+//require('./jquery-1.9.1.min');
 
 
 /***/ },
 /* 2 */
-/***/ function(module, exports) {
+/***/ function(module, exports, __webpack_require__) {
 
-//require('./jquery-1.9.1.min');
-
+//require('./jquery.form');
+__webpack_require__(10);
 
 /***/ },
 /* 3 */
 /***/ function(module, exports, __webpack_require__) {
 
-//require('./jquery.form');
 __webpack_require__(11);
 
 /***/ },
 /* 4 */
-/***/ function(module, exports) {
-
-/**
- * Created by admin1 on 4/1/17.
- */
-
-// tell Vue to use the vue-resource plugin
-
-
-// get csrf token
-//Vue.http.headers.common['X-CSRF-TOKEN'] = document.querySelector('#token').getAttribute('value');
-
-
-//Vue.use(VeeValidate, config);
-
-// instantiate a new Vue instance
-new Vue({
-    // mount Vue to .container
-    el: '#app-form',
-
-    // define components
-    /* components: {
-     FormError,
-     },*/
-
-    data: {
-        post: {
-            title: '',
-            body: '',
-            email: '',
-        },
-
-        submitted: false,
-
-        // array to hold form errors
-        errors: [],
-    },
-
-    methods: {
-        createPost: function createPost(e) {
-
-            // Validate All returns a promise and provides the validation result.
-            this.$validator.validateAll();
-            if (this.vErrors.any()) {
-                return;
-            }
-
-
-            var post = this.post;
-
-            this.$http.post('create-post', post).then(function(response) {
-                // form submission successful, reset post data and set submitted to true
-                this.post = {
-                    title: '',
-                    body: '',
-                    email: '',
-                };
-
-                // clear previous form errors
-               // this.$set('errors', '');
-
-                this.$set(this, 'errors', response.data);
-               // this.submitted = true;
-
-                alert('Form Submitted!');
-
-            }, function (response) {
-                // form submission failed, pass form  errors to errors array
-                this.$set(this, 'errors', response.data);
-            });
-        }
-    }
-});
-
-
-/*
-new Vue({
-    el: '#app-form',
-    data() {
-        return {
-            email: '',
-            name: '',
-            phone: '',
-            url: '',
-        };
-    },
-    methods: {
-        validateBeforeSubmit(e) {
-            // Validate All returns a promise and provides the validation result.
-            this.$validator.validateAll();
-            if (this.vErrors.any()) {
-                e.preventDefault();
-                return;
-            }
-
-            e.preventDefault();
-            alert('Form Submitted!');
-        }
-    }
-});
-*/
-
-
-/***/ },
-/* 5 */
 /***/ function(module, exports, __webpack_require__) {
 
 
@@ -10449,7 +10325,7 @@ window._ = __webpack_require__(13);
 
 window.$ = window.jQuery = __webpack_require__(0);
 __webpack_require__(12);
-__webpack_require__(8);
+__webpack_require__(7);
 
 /**
  * Vue is a modern JavaScript library for building interactive web interfaces
@@ -10497,14 +10373,14 @@ Vue.http.interceptors.push(function (request, next) {
 
 
 /***/ },
-/* 6 */
+/* 5 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __vue_exports__, __vue_options__
 var __vue_styles__ = {}
 
 /* script */
-__vue_exports__ = __webpack_require__(9)
+__vue_exports__ = __webpack_require__(8)
 
 /* template */
 var __vue_template__ = __webpack_require__(16)
@@ -10519,36 +10395,23 @@ __vue_options__ = __vue_exports__ = __vue_exports__.default
 if (typeof __vue_options__ === "function") {
   __vue_options__ = __vue_options__.options
 }
-__vue_options__.__file = "/var/www/html/czone_projects/livingbeyond/resources/assets/js/components/Example.vue"
+__vue_options__.__file = "/var/www/html/livingbeyond/resources/assets/js/components/Example.vue"
 __vue_options__.render = __vue_template__.render
 __vue_options__.staticRenderFns = __vue_template__.staticRenderFns
-
-/* hot reload */
-if (false) {(function () {
-  var hotAPI = require("vue-hot-reload-api")
-  hotAPI.install(require("vue"), false)
-  if (!hotAPI.compatible) return
-  module.hot.accept()
-  if (!module.hot.data) {
-    hotAPI.createRecord("data-v-7314acec", __vue_options__)
-  } else {
-    hotAPI.reload("data-v-7314acec", __vue_options__)
-  }
-})()}
 if (__vue_options__.functional) {console.error("[vue-loader] Example.vue: functional components are not supported and should be defined in plain js files using render functions.")}
 
 module.exports = __vue_exports__
 
 
 /***/ },
-/* 7 */
+/* 6 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __vue_exports__, __vue_options__
 var __vue_styles__ = {}
 
 /* script */
-__vue_exports__ = __webpack_require__(10)
+__vue_exports__ = __webpack_require__(9)
 
 /* template */
 var __vue_template__ = __webpack_require__(15)
@@ -10563,29 +10426,16 @@ __vue_options__ = __vue_exports__ = __vue_exports__.default
 if (typeof __vue_options__ === "function") {
   __vue_options__ = __vue_options__.options
 }
-__vue_options__.__file = "/var/www/html/czone_projects/livingbeyond/resources/assets/js/components/FormError.vue"
+__vue_options__.__file = "/var/www/html/livingbeyond/resources/assets/js/components/FormError.vue"
 __vue_options__.render = __vue_template__.render
 __vue_options__.staticRenderFns = __vue_template__.staticRenderFns
-
-/* hot reload */
-if (false) {(function () {
-  var hotAPI = require("vue-hot-reload-api")
-  hotAPI.install(require("vue"), false)
-  if (!hotAPI.compatible) return
-  module.hot.accept()
-  if (!module.hot.data) {
-    hotAPI.createRecord("data-v-323198c4", __vue_options__)
-  } else {
-    hotAPI.reload("data-v-323198c4", __vue_options__)
-  }
-})()}
 if (__vue_options__.functional) {console.error("[vue-loader] FormError.vue: functional components are not supported and should be defined in plain js files using render functions.")}
 
 module.exports = __vue_exports__
 
 
 /***/ },
-/* 8 */
+/* 7 */
 /***/ function(module, exports) {
 
 /*!
@@ -12968,7 +12818,7 @@ if (typeof jQuery === 'undefined') {
 
 
 /***/ },
-/* 9 */
+/* 8 */
 /***/ function(module, exports) {
 
 //
@@ -13001,7 +12851,7 @@ if (typeof jQuery === 'undefined') {
 
 
 /***/ },
-/* 10 */
+/* 9 */
 /***/ function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -13019,7 +12869,7 @@ if (typeof jQuery === 'undefined') {
 
 
 /***/ },
-/* 11 */
+/* 10 */
 /***/ function(module, exports) {
 
 /**
@@ -13088,6 +12938,30 @@ $(function() {
 
     })
 
+});
+
+
+/***/ },
+/* 11 */
+/***/ function(module, exports) {
+
+var grid = new Vue({
+    el: '#tickets-grid',
+    data: {
+        tickets:[]
+    },
+    methods:{
+        myFunction: function () {
+            this.tmp_variable = this.tmp_variable.split('').reverse().join('')
+        },
+        addTodos: function () {
+            this.todos.push( { text: 'New Todo - '+ new Date() });
+        },
+        removeTodos: function () {
+            this.todos.splice(-1,1);
+        }
+
+    }
 });
 
 
@@ -14379,7 +14253,7 @@ function log() {
 /* 13 */
 /***/ function(module, exports, __webpack_require__) {
 
-/* WEBPACK VAR INJECTION */(function(global, module) {var __WEBPACK_AMD_DEFINE_RESULT__;/**
+/* WEBPACK VAR INJECTION */(function(module) {var __WEBPACK_AMD_DEFINE_RESULT__;/**
  * @license
  * Lodash <https://lodash.com/>
  * Copyright JS Foundation and other contributors <https://js.foundation/>
@@ -31445,7 +31319,7 @@ function log() {
   }
 }.call(this));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(1), __webpack_require__(19)(module)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(19)(module)))
 
 /***/ },
 /* 14 */
@@ -34976,23 +34850,17 @@ var install = function install(Vue) {
 
 /***/ },
 /* 15 */
-/***/ function(module, exports, __webpack_require__) {
+/***/ function(module, exports) {
 
 module.exports={render:function (){var _vm=this;var _h=_vm.$createElement;var _c=_vm._c;
   return _c('span', {
     staticClass: "help-block"
   }, [_vm._v("\n    // "), _vm._v(" "), _vm._t("default")], true)
 },staticRenderFns: []}
-if (false) {
-  module.hot.accept()
-  if (module.hot.data) {
-     require("vue-hot-reload-api").rerender("data-v-323198c4", module.exports)
-  }
-}
 
 /***/ },
 /* 16 */
-/***/ function(module, exports, __webpack_require__) {
+/***/ function(module, exports) {
 
 module.exports={render:function (){var _vm=this;var _h=_vm.$createElement;var _c=_vm._c;
   return _c('div', {
@@ -35009,12 +34877,6 @@ module.exports={render:function (){var _vm=this;var _h=_vm.$createElement;var _c
     staticClass: "panel-body"
   }, [_vm._v("\n                    I'm an example component!\n                ")]), _vm._v(" "), _c('h5', [_vm._v("Create an instance of the todo-item component")]), _vm._v(" "), _c('ol', [_c('todo-item')])])])])])
 },staticRenderFns: []}
-if (false) {
-  module.hot.accept()
-  if (module.hot.data) {
-     require("vue-hot-reload-api").rerender("data-v-7314acec", module.exports)
-  }
-}
 
 /***/ },
 /* 17 */
@@ -36544,7 +36406,7 @@ module.exports = plugin;
 /* 18 */
 /***/ function(module, exports, __webpack_require__) {
 
-/* WEBPACK VAR INJECTION */(function(global) {/*!
+/*!
  * Vue.js v2.1.6
  * (c) 2014-2016 Evan You
  * Released under the MIT License.
@@ -44871,7 +44733,6 @@ return Vue$3;
 
 })));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(1)))
 
 /***/ },
 /* 19 */
@@ -44909,7 +44770,7 @@ module.exports = function(module) {
  * include Vue and Vue Resource. This gives a great starting point for
  * building robust, powerful web applications using Vue and Laravel.
  */
-__webpack_require__(5);
+__webpack_require__(4);
 
 /**
  * Next, we will create a fresh Vue application instance and attach it to
@@ -44917,11 +44778,9 @@ __webpack_require__(5);
  * the application, or feel free to tweak this setup for your needs.
  */
 
-
-
+__webpack_require__(1);
 __webpack_require__(2);
 __webpack_require__(3);
-
 
 
 
@@ -44929,12 +44788,9 @@ __webpack_require__(3);
 Vue.component('todo-item', {
     template: '<li>This is a todo</li>'
 })
-Vue.component('FormError', __webpack_require__(7));
-Vue.component('example', __webpack_require__(6));
+Vue.component('FormError', __webpack_require__(6));
+Vue.component('example', __webpack_require__(5));
 
-
-//require('../demo/js/vue');
-__webpack_require__(4);
 
 /***/ }
 /******/ ]);
