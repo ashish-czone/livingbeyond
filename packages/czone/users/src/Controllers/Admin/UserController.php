@@ -3,29 +3,48 @@
 namespace Czone\Users\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Czone\Authorization\Models\Role;
 use Czone\Authorization\Models\UserRole;
-use Czone\Users\Models\User;
+use Czone\Users\Services\UserService;
+use Illuminate\Auth\Access\AuthorizationException;
 use Request;
 use Validator;
 use Response;
 use DB;
 use Session;
+use Redirect;
 
 
 class UserController extends Controller
 {
-    public function UserRolesList()
-    {
-        $users =  DB::table('authorization_user_role')
-            ->select('users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_user_role.user_role_id')
-            ->leftJoin('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
-            ->leftJoin('users', 'users.id', '=', 'authorization_user_role.user_id')
-            ->get();
-        $roles = Role::all();
-        $users = User::all();
+    protected $_userService;
 
-        return view('users::admin.list', compact('users', 'roles', 'users'));
+    public function __construct(UserService $userService)
+    {
+        $this->_userService = $userService;
+    }
+
+    public function index()
+    {
+        $userId = \Auth::id();
+
+        if($this->_userService->canViewTickets($userId)){
+            $users = $this->_userService->getUsers([]);
+            return view('users::admin.list', compact('users'));
+        }else{
+            throw new AuthorizationException('You are not authorized');
+        }
+    }
+
+    public function edit($id){
+
+        $userId = \Auth::id();
+
+        if($this->_userService->canEditUser($userId)){
+            $user = $this->_userService->getUserById($id);
+            return view('users::admin.create', compact('user'));
+        }else{
+            throw new AuthorizationException('You are not authorized');
+        }
     }
 
     public function store()
@@ -60,18 +79,12 @@ class UserController extends Controller
     public function destroy($id)
     {
 
-        $rolePermission = UserRole::findOrFail($id);
-
-        try{
-            $rolePermission->delete();
-            $redirect_url = route('userRoles.list');
-            $response = ['status' => 'success', 'redirect_url' => $redirect_url];
-
-        }catch (Exception $e){
-            $response = ['status' => 'failure', 'message' => $e->getMessage()];
+        $userId = \Auth::id();
+        if($this->_userService->canDeleteUser($userId, $id)){
+            $message = $this->_userService->deleteUser($id);
+            Session::flash('message', $message);
         }
 
-        return Response::json($response);
-
+        return Redirect::back();
     }
 }

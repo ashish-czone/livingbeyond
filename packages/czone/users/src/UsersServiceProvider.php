@@ -65,6 +65,14 @@ class UsersServiceProvider extends ServiceProvider
                 'children' => array(
                 ),
             ),
+            array(
+                'title' => 'Log Out',
+                'route_alias' => 'admin.logout',
+                'route_url' => route('admin.logout'),
+                'icon' => 'fa-table',
+                'children' => array(
+                ),
+            ),
         );
         return $menu_array;
     }

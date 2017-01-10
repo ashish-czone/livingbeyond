@@ -79,7 +79,6 @@ class LoginController extends Controller
     }
     public function logout()
     {
-       // dd('dd  ');
         Session::flush();
         Auth::logout();
         return redirect()->route('admin.login');

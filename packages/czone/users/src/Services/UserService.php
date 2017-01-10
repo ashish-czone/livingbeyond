@@ -2,6 +2,10 @@
 
 namespace Czone\Users\Services;
 
+use Czone\Authorization\Services\AuthorizationService;
+use Czone\Users\Models\User;
+use DB;
+
 class UserService{
 
     const MEDIA_COLLECTION_IMAGE = 1;
@@ -9,4 +13,62 @@ class UserService{
     const MEDIA_COLLECTION_ATTACHMENT = 3;
 
     const UPLOADED_TYPE = 'users';
+
+    protected $_authorizationService;
+
+    public function __construct(AuthorizationService $authorizationService){
+
+        $this->_authorizationService = $authorizationService;
+    }
+
+    public function canViewTickets($userId){
+
+        return $this->_authorizationService->hasPermission($userId, 'users.can_view_user');
+    }
+
+    public function getUsers(array $criteria){
+
+        $query =  DB::table('authorization_user_role')
+            ->select('users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_user_role.user_role_id')
+            ->leftJoin('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
+            ->leftJoin('users', 'users.id', '=', 'authorization_user_role.user_id')
+            ;
+
+        $result = $query->get()
+            ;
+
+        return $result;
+
+    }
+
+    public function getUserById($userId){
+
+        return DB::table('users')
+            ->select('id', 'name', 'email', 'mobile', 'date_of_birth')
+            ->where('id', $userId)
+            ->first()
+            ;
+    }
+
+    public function canDeleteUser($userId, $toBeDeletedUserId){
+
+        return $this->_authorizationService->hasPermission($userId, 'users.can_delete_user');
+    }
+
+    public function deleteUser($userId){
+
+        $user = User::findOrFail($userId);
+        try{
+            $user->delete();
+            $message = 'User successfully deleted!';
+        }catch (Exception $e){
+            $message = $e->getMessage();
+        }
+        return $message;
+    }
+
+    public function canEditUser($userId, $toBeDeletedUserId){
+
+        return $this->_authorizationService->hasPermission($userId, 'users.can_edit_user');
+    }
 }
