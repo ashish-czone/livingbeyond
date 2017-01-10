@@ -10,6 +10,9 @@ class Ticket extends Model
     protected $primaryKey = 'ticket_id';
     public $timestamps = false;
 
+    protected $appends = ['edit_url'];
+
+
     protected $fillable = ['name', 'email', 'message', 'created_at', 'updated_at'];
 
     public static $validationRules = [
@@ -24,4 +27,7 @@ class Ticket extends Model
         'message.required' => "Please enter 'Message'.",
     ];
 
+    public function getEditUrlAttribute(){
+        return route('admin.ticket.delete', $this->ticket_id);
+    }
 }
