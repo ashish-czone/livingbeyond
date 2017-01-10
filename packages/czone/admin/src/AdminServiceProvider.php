@@ -17,6 +17,7 @@ class AdminServiceProvider extends ServiceProvider
             function(){
                 require __DIR__.'/routes.php';
             });
+        $this->loadViewsFrom(__DIR__.'/views', 'admin');
     }
 
     /**
