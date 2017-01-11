@@ -3,7 +3,6 @@
 namespace Czone\Users\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Czone\Authorization\Models\UserRole;
 use Czone\Users\Models\User;
 use Czone\Users\Services\UserService;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -48,53 +47,41 @@ class UserController extends Controller
         }
     }
 
-    public function store($id = null)
-    {
-        $request = Request::all();
-        $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
-
-        if ($validator->passes()) {
-            try{
-                $user_role =  DB::table('authorization_user_role as aur')
-                    ->where ('aur.role_id', '=', $request['role_id'])
-                    ->where ('aur.user_id', '=', $request['user_id'])
-                    ->count();
-                if($user_role)
-                {
-                    return redirect()->back()->withErrors('Role Permission successfully added!');
-                }
-                UserRole::create($request);
-                Session::flash('flash_message', 'Role Permission successfully added!');
-                return redirect()->back();
-
-            }catch (Exception $e){
-                return redirect()->back()->withErrors($e->getMessage());
-            }
-        }
-        else
-        {
-            return redirect()->back()->withErrors($validator);
-        }
-    }
-
-    public function update($id){
+    public function store($id = null){
 
         $userId = \Auth::id();
         $request = Request::all();
 
-        if($this->_userService->canEditUser($userId, $id)){
-
-            $validator = Validator::make($request, User::$validationRules, User::$validationMessages);
+        if($id){
+            $validator = Validator::make($request, ['name'  => 'required'], User::$validationMessages);
 
             if ($validator->passes()) {
-                $response = $this->_userService->updateUser($request, $id);
+                if($this->_userService->canEditUser($userId, $id)){
+                    $response = $this->_userService->updateUser($request, $id);
+                }else{
+                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
+                }
+
             }else{
                 $response = ['success' => 0, 'message' => $validator];
             }
         }else{
-            $response = ['success' => 0, 'message' => 'You are not authorized.'];
+            $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
+
+            if ($validator->passes()) {
+                if($this->_userService->canAddUser($userId, $id)){
+                    $response = $this->_userService->addUser($request, $id);
+                }else{
+                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
+                }
+
+            }else{
+                $response = ['success' => 0, 'message' => $validator];
+            }
         }
+
         return response()->json($response);
+
 
     }
 
