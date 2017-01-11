@@ -17,6 +17,8 @@ class FrontEndServiceProvider extends ServiceProvider
             function(){
                 require __DIR__.'/routes.php';
             });
+
+        $this->loadViewsFrom(__DIR__.'/views', 'frontend');
     }
 
     /**

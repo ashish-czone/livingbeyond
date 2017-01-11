@@ -4,6 +4,7 @@ namespace Czone\Users\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Authorization\Models\UserRole;
+use Czone\Users\Models\User;
 use Czone\Users\Services\UserService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Request;
@@ -38,15 +39,16 @@ class UserController extends Controller
 
         $userId = \Auth::id();
 
-        if($this->_userService->canEditUser($userId)){
+        if($this->_userService->canEditUser($userId, $id)){
             $user = $this->_userService->getUserById($id);
-            return view('users::admin.create', compact('user'));
+            //return view('users::admin.create', compact('user'));
+            return response()->json(['user' => $user]);
         }else{
             throw new AuthorizationException('You are not authorized');
         }
     }
 
-    public function store()
+    public function store($id = null)
     {
         $request = Request::all();
         $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
@@ -73,6 +75,27 @@ class UserController extends Controller
         {
             return redirect()->back()->withErrors($validator);
         }
+    }
+
+    public function update($id){
+
+        $userId = \Auth::id();
+        $request = Request::all();
+
+        if($this->_userService->canEditUser($userId, $id)){
+
+            $validator = Validator::make($request, User::$validationRules, User::$validationMessages);
+
+            if ($validator->passes()) {
+                $response = $this->_userService->updateUser($request, $id);
+            }else{
+                $response = ['success' => 0, 'message' => $validator];
+            }
+        }else{
+            $response = ['success' => 0, 'message' => 'You are not authorized.'];
+        }
+        return response()->json($response);
+
     }
 
     public function destroy($id)

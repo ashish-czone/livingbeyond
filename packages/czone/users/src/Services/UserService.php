@@ -72,4 +72,22 @@ class UserService{
 
         return $this->_authorizationService->hasPermission($userId, 'users.can_edit_user');
     }
+
+    public function updateUser($user, $id){
+
+        try{
+            $userRef = new User();
+            $userRef->id = $id;
+            $userRef->name = $user->name;
+            $userRef->email = $user->email;
+            $userRef->mobile = $user->mobile;
+            $userRef->date_of_birth = $user->date_of_birth;
+            $userRef->save();
+
+            return ['success' => 0, 'message' => 'Role Permission successfully added!'];
+
+        }catch (Exception $e){
+            return ['success' => 0, 'message' => $e->getMessage()];
+        }
+    }
 }

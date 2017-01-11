@@ -1,4 +1,4 @@
-@extends('layouts.default')
+@extends('frontend::layouts.default')
 @section('content')
 
  <!--<h1><small>Welocme</small></h1>

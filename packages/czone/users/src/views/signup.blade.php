@@ -1,4 +1,4 @@
-@extends('layouts.default')
+@extends('frontend::layouts.default')
 @section('content')
 
                 <h1><small>USER REGISTRATION</small></h1>

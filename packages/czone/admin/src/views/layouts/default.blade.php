@@ -17,20 +17,20 @@
     <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
     <script>
-        window.Laravel = {{json_encode([
+        window.Laravel = <?php echo json_encode([
                 'csrfToken' => csrf_token(),
-        ]);}}
+        ]); ?>
     </script>
 </head>
 <body class="hold-transition skin-blue sidebar-mini">
 <!-- Site wrapper -->
 <div class="wrapper">
 
-    <?php echo view("admin/elements.header"); ?>
+    <?php echo view("admin::elements.header"); ?>
     <!-- =============================================== -->
 
     <!-- Left side column. contains the sidebar -->
-    <?php echo view("admin/elements.left_nav"); ?>
+    <?php echo view("admin::elements.left_nav"); ?>
 
     <!-- =============================================== -->
 
@@ -40,7 +40,7 @@
 
     </div>
     <!-- /.content-wrapper -->
-    <?php echo view("admin/elements.footer"); ?>
+    <?php echo view("admin::elements.footer"); ?>
 
 
     <!-- Control Sidebar -->

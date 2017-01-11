@@ -1,4 +1,4 @@
-@extends('users::layouts.default')
+@extends('frontend::layouts.default')
 @section('content')
 <!--<div>
     <p style="margin-top: -30px;margin-left: 308px;"><a href="<?php /*echo route('customer.create');*/?>" class="btn-success">Add New</a></p>

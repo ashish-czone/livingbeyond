@@ -1,4 +1,4 @@
-@extends('layouts.default')
+@extends('frontend::layouts.default')
 @section('content')
 <script>
     $(function() {
