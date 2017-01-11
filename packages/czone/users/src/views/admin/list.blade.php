@@ -79,7 +79,7 @@
             </div>
 
         <!-- use the modal component, pass in the prop -->
-        <modal v-if="showModal" @close="showModal = false" :user.sync="user">
+        <modal v-if="showModal" @close="showModal = false">
         <!--
           you can use custom content here to overwrite
           default content
@@ -130,25 +130,10 @@
 @section('script')
 
     <script>
-        var Events = new Vue({});
 
         // register modal component
         Vue.component('modal', {
-            props: ['user'],
-            template: '#modal-template',
-            mounted: function(){
-                Events.$on('opened', () => {
-                    console.log('listeneed');
-                });
-            },
-            methods:{
-                onSubmitted:() => {
-                    Events.$emit('submitted');
-                },
-                updateUser:() => {
-                    console.log('submitted'. this.user);
-                }
-            }
+            template: '#modal-template'
         })
 
         new Vue({
@@ -157,13 +142,7 @@
                 users: {!! $users !!},
                 errorMsg: '',
                 showModal: false,
-                user: ''
-            },
-            mounted: function(){
-                Events.$on('submitted', () => {
-                    console.log('listeneed');
-                    this.showModal = false;
-                });
+                user: {}
             },
             methods: {
                 deleteUser: function (url, index) {
@@ -188,11 +167,8 @@
                     });
 
                 },
-                onSubmitted: function(){
-                    console.log('submitted');
-                },
-                updateUser:() => {
-                    console.log('submitted'. this.user);
+                updateUser(){
+                    console.log(this.user.name);
                 }
             }
         })
