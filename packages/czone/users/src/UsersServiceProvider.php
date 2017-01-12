@@ -59,8 +59,16 @@ class UsersServiceProvider extends ServiceProvider
         $menu_array = array(
             array(
                 'title' => 'Manage Users',
-                'route_alias' => 'userRoles.list',
-                'route_url' => route('userRoles.list'),
+                'route_alias' => 'admin.user.index',
+                'route_url' => route('admin.user.index'),
+                'icon' => 'fa-table',
+                'children' => array(
+                ),
+            ),
+            array(
+                'title' => 'Manage Customers',
+                'route_alias' => 'admin.user.index',
+                'route_url' => route('admin.user.index', ['type' => 'customer']),
                 'icon' => 'fa-table',
                 'children' => array(
                 ),

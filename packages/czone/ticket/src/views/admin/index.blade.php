@@ -76,7 +76,7 @@
                             <td>@{{ticket.email}}</td>
                             <td>@{{ticket.message}}</td>
                             <td align="center">
-                                <a href="#" @click.prevent="deleteTicket(ticket.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+
                                 <a href="#" @click.prevent="showConfirmation(ticket.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>

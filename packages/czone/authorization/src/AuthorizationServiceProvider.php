@@ -43,6 +43,12 @@ class AuthorizationServiceProvider extends ServiceProvider
 
             array(
                 'title' => 'Manage Roles',
+                'icon' => '',
+                'route_alias' => 'role.list',
+                'route_url' => route('role.list'),
+                'children' => array(
+    )
+                /*'title' => 'Manage Roles',
                 'route_alias' => 'role.list',
                 'route_url' => '#',
                 'icon' => 'fa-cog',
@@ -68,7 +74,7 @@ class AuthorizationServiceProvider extends ServiceProvider
                         'route_alias' => 'rolePermission.list',
                         'route_url' => route('rolePermission.list')),
 
-                ),
+                ),*/
             ),
 
         );

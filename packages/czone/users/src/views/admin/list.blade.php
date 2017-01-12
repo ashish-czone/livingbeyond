@@ -38,6 +38,7 @@
 <section class="content-header">
     <h1>
         Manage Users
+
     </h1>
 </section>
 
@@ -53,7 +54,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Role </th>
+                        <th v-if="!type">Role </th>
                         <th>User Name</th>
                         <th>Email</th>
                         <th style="width: 40px">Update</th>
@@ -63,7 +64,7 @@
                     <tr v-for="(user, index) in users">
 
 
-                        <td>@{{user.role_title}}</td>
+                        <td v-if="!type">@{{user.role_title}}</td>
                         <td>@{{user.name}}</td>
                         <td>@{{user.email}}</td>
                         <td>
@@ -117,6 +118,7 @@
                     </p>
                 </div>
 
+                <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
                 <button type="submit" class="btn btn-primary"> Submit</button>
             </form>
         </div>
@@ -140,6 +142,7 @@
             el: '#users-grid',
             data: {
                 users: {!! $users !!},
+                type: '{!! $type !!}',
                 showModal: false,
                 user: {},
                 saveUrl: '',

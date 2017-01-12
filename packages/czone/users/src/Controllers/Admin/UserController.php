@@ -23,12 +23,16 @@ class UserController extends Controller
         $this->_userService = $userService;
     }
 
-    public function index()
+    public function index($type = null)
     {
         $userId = \Auth::id();
         if($this->_userService->canViewTickets($userId)){
-            $users = $this->_userService->getUsers([]);
-            return view('users::admin.list', compact('users'));
+            if($type){
+                $users = $this->_userService->getCustomers([]);
+            }else{
+                $users = $this->_userService->getUsers([]);
+            }
+            return view('users::admin.list', compact('users', 'type'));
         }else{
             throw new AuthorizationException('You are not authorized');
         }
@@ -57,7 +61,7 @@ class UserController extends Controller
 
             if ($validator->passes()) {
                 if($this->_userService->canEditUser($userId, $id)){
-                    $response = $this->_userService->updateUser($request, $id);
+                    $response = $this->_userService->editUser($id, $request);
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
@@ -70,7 +74,7 @@ class UserController extends Controller
 
             if ($validator->passes()) {
                 if($this->_userService->canAddUser($userId, $id)){
-                    $response = $this->_userService->addUser($request, $id);
+                    $response = $this->_userService->addUser($request);
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }

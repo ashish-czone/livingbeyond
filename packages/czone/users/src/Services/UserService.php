@@ -44,6 +44,23 @@ class UserService{
 
     }
 
+    public function getCustomers(array $criteria){
+
+        $query = User::select('users.id', 'users.name', 'users.email')
+            ->whereNotExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('authorization_user_role')
+                    ->whereRaw('authorization_user_role.user_id = users.id');
+            })
+            ;
+
+        $result = $query->get()
+        ;
+
+        return $result;
+
+    }
+
     public function getUserById($userId){
 
         return DB::table('users')
@@ -77,7 +94,7 @@ class UserService{
         return $this->_authorizationService->hasPermission($userId, 'users.can_edit_user');
     }
 
-    public function updateUser($user, $id){
+    public function editUser($id, $user){
 
         try{
             DB::table('users')
