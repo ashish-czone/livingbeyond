@@ -38,11 +38,12 @@ class TicketController extends Controller
     {
         $userId = \Auth::id();
         if($this->_ticketService->canDeleteTicket($userId, $ticket_id)){
-            $message = $this->_ticketService->deleteTicket($ticket_id);
-            Session::flash('message', $message);
+            $response = $this->_ticketService->deleteTicket($ticket_id);
+        }else{
+            $response = ['success' => 0, 'message' => 'You are not authorized'];
         }
 
-        return Redirect::back();
+        return $response;
     }
 
 

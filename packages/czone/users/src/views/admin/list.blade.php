@@ -45,7 +45,7 @@
 <section class="content">
 
     <div class="box" id="users-grid">
-        <div v-if="errorMsg" class="alert alert-danger" style="font-size: 13px;"><p>@{{ errorMsg }}</p></div>
+        <div v-if="errors.length" class="alert alert-danger" style="font-size: 13px;"><p>@{{ errors }}</p></div>
 
             <!-- /.box-header -->
             <div class="box-body">
@@ -67,7 +67,7 @@
                         <td>@{{user.name}}</td>
                         <td>@{{user.email}}</td>
                         <td>
-                            <a @click="editUser(user.edit_url, index)">Update</a>
+                            <a @click="editUser(user.edit_url, user.save_url, index)">Update</a>
                         </td>
                         <td>
                             <a @click.prevent="deleteUser(user.delete_url, index)">Delete</a>
@@ -99,7 +99,7 @@
                 <div class="form-group">
                     <label>Email</label>
                     <p class="control has-icon has-icon-right">
-                        <input type="text" name="title" class="form-control" v-model="user.email" value="">
+                        <input type="text" name="title" class="form-control" v-model="user.email" value="" readonly>
                     </p>
                 </div>
 
@@ -140,9 +140,12 @@
             el: '#users-grid',
             data: {
                 users: {!! $users !!},
-                errorMsg: '',
                 showModal: false,
-                user: {}
+                user: {},
+                saveUrl: '',
+                index: '',
+                // array to hold form errors
+                errors: [],
             },
             methods: {
                 deleteUser: function (url, index) {
@@ -151,13 +154,16 @@
                         if(data.success){
                             this.users.splice(index, 1);
                         }else{
-                            this.errorMsg = data.message;
+                            this.errors = data.message;
                         }
 
                     })
                 },
-                editUser: function(url, index){
+                editUser: function(url, save_url, index){
                     let user = this.users[index];
+                    this.saveUrl = save_url;
+                    this.index = index;
+
                     this.$http.get(url).then((response) => {
                         this.showModal = true;
                         this.user = response.body.user;
@@ -168,7 +174,20 @@
 
                 },
                 updateUser(){
-                    console.log(this.user.name);
+                    console.log(this.user);
+                    this.$http.post(this.saveUrl, this.user).then((response) => {
+                        if(response.body.success){
+                            this.showModal = false;
+                            this.users[this.index] = response.body.user[0];
+                        }else{
+                            this.errors = response.body.message;
+                        }
+
+                    }, (response) => {
+                        // error callback
+                        this.$set(this, 'errors', response.data);
+                    });
+
                 }
             }
         })

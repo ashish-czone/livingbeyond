@@ -16,7 +16,7 @@ Route::group(['middleware' => ['web']], function () {
 
         Route::get('ticket', ['as' => 'admin.ticket', 'uses' =>'Admin\TicketController@index']);
         Route::get('ticket/lists', ['as' => 'admin.ticket.lists', 'uses' =>'Admin\TicketController@lists']);
-        Route::get('ticket/delete/{ticket_id?}', ['as' => 'admin.ticket.delete', 'uses' =>'Admin\TicketController@destroy']);
+        Route::post('ticket/delete/{ticket_id}', ['as' => 'admin.ticket.delete', 'uses' =>'Admin\TicketController@destroy']);
 
     });
 

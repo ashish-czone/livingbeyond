@@ -33,6 +33,10 @@ class UserService{
             ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
             ;
 
+        if(isset($criteria['id'])){
+            $query->where('users.id', $criteria['id']);
+        }
+
         $result = $query->get()
             ;
 
@@ -76,18 +80,26 @@ class UserService{
     public function updateUser($user, $id){
 
         try{
-            $userRef = new User();
-            $userRef->id = $id;
-            $userRef->name = $user->name;
-            $userRef->email = $user->email;
-            $userRef->mobile = $user->mobile;
-            $userRef->date_of_birth = $user->date_of_birth;
-            $userRef->save();
+            DB::table('users')
+                ->where('id', $id)
+                ->update(['name' => $user['name'], 'email' => $user['email'], 'mobile' => $user['mobile'], 'date_of_birth' => $user['date_of_birth']]);
 
-            return ['success' => 0, 'message' => 'Role Permission successfully added!'];
+            $user = $this->getUsers(['id' => $id]);
+            return ['success' => 1, 'message' => 'User successfully updated!', 'user' => $user];
 
         }catch (Exception $e){
             return ['success' => 0, 'message' => $e->getMessage()];
         }
+    }
+
+    public function addUser($user){
+
+        try{
+            User::create($user);
+            $result = ['success' => 1, 'user' => $user];
+        }catch (Exception $e){
+            $result = ['success' => 0, 'message' => $e->getMessage()];
+        }
+        return $result;
     }
 }

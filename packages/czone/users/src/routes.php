@@ -51,7 +51,7 @@ Route::group(['middleware' => ['web']], function () {
 
             Route::get('users', ['as' => 'userRoles.list', 'uses' => 'Admin\UserController@index']);
             Route::get('user/{id}/edit', ['as' => 'admin.user.edit', 'uses' => 'Admin\UserController@edit']);
-            Route::post('user/create', ['as' => 'admin.user.store', 'uses' => 'Admin\UserController@store']);
+            Route::post('user/create/{id?}', ['as' => 'admin.user.store', 'uses' => 'Admin\UserController@store']);
             Route::post('user/{id}', ['as' => 'admin.user.update', 'uses' => 'Admin\UserController@update']);
             Route::get('user/delete/{id}', ['as' => 'admin.user.delete', 'uses' => 'Admin\UserController@destroy']);
 
