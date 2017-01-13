@@ -4,6 +4,7 @@ namespace Czone\Notifications\Services;
 
 use Czone\Authorization\Services\AuthorizationService;
 use Czone\Notifications\Models\NotificationTemplate;
+use DB;
 
 class TemplateService{
 
@@ -43,5 +44,16 @@ class TemplateService{
 
     public function editTemplate($templateId, $template){
 
+        try{
+            DB::table('notification_templates')
+                ->where('template_id', $templateId)
+                ->update(['subject' => $template['subject'], 'body' => $template['body']]);
+
+            $template = $this->getTemplateById($templateId);
+            return ['success' => 1, 'template' => $template];
+
+        }catch (Exception $e){
+            return ['success' => 0, 'message' => $e->getMessage()];
+        }
     }
 }

@@ -21,4 +21,15 @@ class NotificationTemplate extends Model
     public function getSaveUrlAttribute(){
         return route('admin.template.store', $this->template_id);
     }
+
+    public static $validationRules = [
+
+        'body'  => 'required'
+    ];
+
+    public static $validationMessages = [
+
+
+        'body.required' => "Please enter 'Body'."
+    ];
 }

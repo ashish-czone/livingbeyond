@@ -57,13 +57,7 @@
                         <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
                     @endif
                 </div>
-                <textarea
-                        class="form-control"
-                        id="editor"
-                        rows="10"
-                        placeholder="Content"
-                        v-tinymce-editor="">
-                                </textarea>
+
                 <!-- /.box-header -->
                 <div class="box-body">
                     <table id="ticketList" class="table table-bordered table-striped">
@@ -85,7 +79,7 @@
                             <td>@{{template.subject}}</td>
                             <td>
 
-                                <a href="#" @click.prevent="editTemplate(template.edit_url, template.save_url)">Update</a>
+                                <a href="#" @click.prevent="editTemplate(template.edit_url, template.save_url, index)">Update</a>
                             </td>
                         </tr>
 
@@ -115,7 +109,7 @@
                         <div class="form-group">
                             <label>Body</label>
                             <p class="control has-icon has-icon-right">
-
+                            <textarea class="" rows="5" placeholder="Content"  v-model="template.body" style="width: 100%"></textarea>
                             </p>
                         </div>
 
@@ -139,39 +133,6 @@
 @section('script')
     <script>
 
-        // tinymce directive
-        Vue.directive('tinymce-editor',{
-            twoWay: true,
-            bind: function() {
-                var self = this;
-                tinymce.init({
-                    selector: '#editor',
-                    setup: function(editor) {
-
-                        // init tinymce
-                        editor.on('init', function() {
-                            tinymce.get('editor').setContent(self.value);
-                        });
-
-                        // when typing keyup event
-                        editor.on('keyup', function() {
-
-                            // get new value
-                            var new_value = tinymce.get('editor').getContent(self.value);
-
-                            // set model value
-                            self.set(new_value)
-                        });
-                    }
-                });
-            },
-            update: function(newVal, oldVal) {
-                // set val and trigger event
-                $(this.el).val(newVal).trigger('keyup');
-            }
-
-        })
-
         Vue.component('modal', {
             template: '#modal-template'
         })
@@ -189,13 +150,13 @@
             methods: {
                 updateTemplate: function () {
 
-                    this.$http.post(this.deleteUrl, {}).then(function (response) {
+                    this.$http.post(this.saveUrl, this.template).then(function (response) {
                         if(response.body.success){
-                            this.tickets.splice(this.index, 1);
+                            this.showModal = false;
+                            this.templates[this.index] = response.body.template;
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }
-                        this.showModal = false;
 
                     }, (response) => {
                         // error callback
@@ -203,18 +164,17 @@
                     });
                 },
 
-                editTemplate: function(edit_url, save_url){
+                editTemplate: function(edit_url, save_url, index){
 
                     this.$http.get(edit_url).then((response) => {
                         if(response.body.success){
                             this.showModal = true;
+                            this.index = index;
                             this.saveUrl = save_url;
                             this.template = response.body.template;
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }
-
-
                     }, (response) => {
                         // error callback
                         this.$set(this, 'errors', response.data);

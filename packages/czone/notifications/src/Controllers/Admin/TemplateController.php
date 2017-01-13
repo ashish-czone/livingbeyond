@@ -3,8 +3,11 @@
 namespace Czone\Notifications\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Czone\Notifications\Models\NotificationTemplate;
 use Czone\Notifications\Services\TemplateService;
 use Illuminate\Auth\Access\AuthorizationException;
+use Request;
+use Validator;
 
 class TemplateController extends Controller
 {
@@ -36,6 +39,29 @@ class TemplateController extends Controller
         }else{
             return response()->json(['success' => 0, 'message' => 'You are not authorized']);
         }
+    }
+
+    public function store($id = null){
+
+        $userId = \Auth::id();
+        $request = Request::all();
+
+        if($id){
+            $validator = Validator::make($request, NotificationTemplate::$validationRules, NotificationTemplate::$validationMessages);
+
+            if ($validator->passes()) {
+                if($this->_templateService->canEditTemplate($userId, $id)){
+                    $response = $this->_templateService->editTemplate($id, $request);
+                }else{
+                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
+                }
+
+            }else{
+                $response = ['success' => 0, 'message' => $validator];
+            }
+        }
+
+        return response()->json($response);
     }
 
 }
