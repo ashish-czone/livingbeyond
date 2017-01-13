@@ -42,6 +42,8 @@ class EventNotification extends Notification
      */
     public function toMail($notifiable)
     {
+        $template = $this->getTemplate($this->_event->getAlias());
+
         return (new MailMessage)
                 ->subject($this->_event->getAlias())
                 ->line($this->getTemplate($this->_event->getAlias()))
