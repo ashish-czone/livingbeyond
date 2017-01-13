@@ -115,7 +115,7 @@
             </form>
 
             <div v-if="this.deleteUrl">
-                Are you sure want to delete this ticket.
+                Are you sure want to delete this role.
 
                 <div>
                     <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
