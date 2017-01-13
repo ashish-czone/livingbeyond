@@ -10,6 +10,7 @@ window._ = require('lodash');
 window.$ = window.jQuery = require('jquery');
 require('../../../node_modules/jquery-form/jquery.form.js');
 require('bootstrap-sass');
+require('../../../node_modules/tinymce/tinymce.min.js');
 
 /**
  * Vue is a modern JavaScript library for building interactive web interfaces
