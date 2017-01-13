@@ -1,12 +1,14 @@
 <?php
 namespace Czone\Users\Events;
+use Czone\Notifications\AbstractEvent;
+
 /**
  * Created by PhpStorm.
  * User: ashish
  * Date: 27/12/16
  * Time: 11:48 AM
  */
-class NotLoggedInEvent
+class NotLoggedInEvent extends AbstractEvent
 {
 
     /**
@@ -31,14 +33,14 @@ class NotLoggedInEvent
      */
     protected $_channels = ['email', 'log'];
 
-    protected $_logTemplate = '{User:name} not logged in for the last {Event.duration} days';
+    protected $_templates = [
+        'log' => '{User:name} not logged in for the last {Event.duration} days'
+    ];
 
 
     public function __construct($users, array $data)
     {
         $this->_data = $data;
-        $this->_data['logTemplate'] = $this->_logTemplate;
-
         $this->_users = $users;
     }
 
@@ -46,9 +48,6 @@ class NotLoggedInEvent
         return $this->_users;
     }
 
-    public function setTemplate($alias){
-        $this->_data['template'] = $alias;
-    }
 
     public function getChannels(){
         return $this->_channels;
@@ -60,6 +59,12 @@ class NotLoggedInEvent
     public function getData()
     {
         return $this->_data;
+    }
+
+    public function getDataKeys(){
+        return [
+            \self::DATA_DURATION
+        ];
     }
 
     public function getAlias()
