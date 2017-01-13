@@ -21,20 +21,16 @@ class Notification {
     }
 
 
+
     public function send($user, $data, $channels, $alias){
 
-        if(in_array('log', $channels)){
-            $this->storeEventLog($user, $data, $alias);
-        }
 
-        $templates = $this->getTemplate($alias, $channels);
+        foreach($channels as $channel){
 
-        foreach($templates as $template){
 
-            $this->saveNotificationLogs($user, $template);
-
-            switch ($template->channel) {
+            switch ($channel) {
                 case 'email':
+                    $template = $this->getTemplate($alias);
                     $message = $template->body;
                     $body = $this->replacePlaceholders($message, $data);
                     Mail::raw($body, function ($message) use ($template, $user) {
@@ -43,6 +39,7 @@ class Notification {
                     });
                     break;
                 case 'sms':
+                    $template = $this->getTemplate($alias);
                     $message = $template->body;
                     $body = $this->replacePlaceholders($message, $data);
                     $this->_smsGateway->sendSms($user->mobile, $body);
@@ -51,8 +48,10 @@ class Notification {
                     $this->_smsGateway->sendOtp($user->mobile);
                     break;
                 case 'database':
-                    $this->saveNotifications($user, $template);
+                    $this->saveNotification($user, $data['template']);
                     break;
+                case 'log':
+                    $this->saveNotificationLog($user, $data['template']);
             }
         }
 
@@ -66,7 +65,7 @@ class Notification {
         return $message;
     }
 
-    protected function getTemplate($alias, $channels){
+    protected function getTemplate($alias){
 
         if(isset(static::$templates[$alias])){
             return static::$templates[$alias];
@@ -76,13 +75,12 @@ class Notification {
             ->select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
             ->leftJoin('notification_events', 'notification_events.event_id', '=', 'notification_templates.event_id')
             ->where('notification_events.alias', $alias)
-            ->whereIn('notification_templates.channel', $channels)
             ->get()
         ;
         return static::$templates[$alias] = $templates;
     }
 
-    protected function saveNotifications($user, $template){
+    protected function saveNotification($user, $template){
 
         $notification = new NotificationModel();
         $notification->event_id = $template->event_id;
@@ -92,7 +90,7 @@ class Notification {
         $notification->save();
     }
 
-    protected function saveNotificationLogs($user, $template){
+    protected function saveNotificationLog($user, $template){
 
         $notificationLogs = new NotificationLog();
         $notificationLogs->template_id = $template->template_id;
@@ -101,20 +99,5 @@ class Notification {
         $notificationLogs->save();
     }
 
-    protected function storeEventLog($user, $data, $alias){
 
-        $eventId = DB::table('notification_events')
-            ->select('event_id')
-            ->where('alias', $alias)
-            ->value('event_id')
-            ;
-        $message = $this->replacePlaceholders($data['logTemplate'], $data);
-
-        $eventLog = new EventLog();
-        $eventLog->event_id = $eventId;
-        $eventLog->user_id = $user->id;
-        $eventLog->message = $message;
-        $eventLog->created_at = date('Y-m-d H:i:s');
-        $eventLog->save();
-    }
 }
