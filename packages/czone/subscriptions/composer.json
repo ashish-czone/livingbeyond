@@ -1,0 +1,13 @@
+{
+    "name": "czone/subscriptions",
+    "description": "czone subscription module",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Sk Singh",
+            "email": "sushi.kanta@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev"
+
+}

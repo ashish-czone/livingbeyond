@@ -34,7 +34,8 @@
             "Czone\\FrontEnd\\": "packages/czone/frontend/src",
             "Czone\\Notifications\\": "packages/czone/notifications/src",
             "Czone\\Menu\\": "packages/czone/menu/src",
-            "Czone\\Media\\": "packages/czone/media/src"
+          "Czone\\Media\\": "packages/czone/media/src",
+          "Czone\\Subscriptions\\": "packages/czone/subscriptions/src"
         }
     },
     "autoload-dev": {

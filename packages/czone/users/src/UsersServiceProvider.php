@@ -61,7 +61,7 @@ class UsersServiceProvider extends ServiceProvider
                 'title' => 'Manage Users',
                 'route_alias' => 'userRoles.list',
                 'route_url' => route('userRoles.list'),
-                'icon' => 'fa-table',
+                'icon' => 'fa-users',
                 'children' => array(
                 ),
             ),
@@ -69,7 +69,7 @@ class UsersServiceProvider extends ServiceProvider
                 'title' => 'Log Out',
                 'route_alias' => 'admin.logout',
                 'route_url' => route('admin.logout'),
-                'icon' => 'fa-table',
+                'icon' => 'fa-power-off',
                 'children' => array(
                 ),
             ),

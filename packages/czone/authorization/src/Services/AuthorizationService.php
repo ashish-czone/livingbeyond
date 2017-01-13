@@ -16,7 +16,7 @@ class AuthorizationService
             ->where('authorization_user_role.user_id', $userId)
             ->where('authorization_permission.alias', $permission)
             ;
-//dd($query->toSql());
+            dd($query->toSql());
         $result = $query->first();
 
         return $result;
