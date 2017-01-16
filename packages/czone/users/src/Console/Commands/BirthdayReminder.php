@@ -24,6 +24,10 @@ class BirthdayReminder extends Command{
             ->whereNotNull('last_logged_in')
             ->get()
         ;
-        event(new BirthdayReminderEvent($users, []));
+
+        foreach($users as $user){
+
+            event(new BirthdayReminderEvent($user, []));
+        }
     }
 }

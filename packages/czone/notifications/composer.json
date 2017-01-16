@@ -10,6 +10,7 @@
     ],
     "minimum-stability": "dev",
     "require": {
-        "tymon/jwt-auth": "^0.5.9"
+        "tymon/jwt-auth": "^0.5.9",
+        "czone/menu": "1.0.0"
     }
 }

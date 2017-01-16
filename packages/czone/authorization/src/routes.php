@@ -3,12 +3,12 @@ Route::group(['middleware' => ['web']], function () {
 
     Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('roles', ['as' => 'role.list', 'uses' => 'Admin\RoleController@roleList']);
-        Route::get('role/create', ['as' => 'role.create', 'uses' => 'Admin\RoleController@create']);
-        Route::post('role/create/{role_id?}', ['as' => 'role.store', 'uses' => 'Admin\RoleController@store']);
-        Route::get('role/delete/{role_id}', ['as' => 'role.delete', 'uses' => 'Admin\RoleController@destroy']);
-        Route::get('role/{id}/edit', ['as' => 'role.edit', 'uses' => 'Admin\RoleController@edit']);
+        Route::get('role/create', ['as' => 'admin.role.create', 'uses' => 'Admin\RoleController@create']);
+        Route::post('role/create/{role_id?}', ['as' => 'admin.role.store', 'uses' => 'Admin\RoleController@store']);
+        Route::post('role/delete/{role_id}', ['as' => 'admin.role.delete', 'uses' => 'Admin\RoleController@destroy']);
+        Route::get('role/{id}/edit', ['as' => 'admin.role.edit', 'uses' => 'Admin\RoleController@edit']);
 
-        Route::get('permissions', ['as' => 'permission.list', 'uses' => 'Admin\PermissionController@permissionList']);
+        /*Route::get('permissions', ['as' => 'permission.list', 'uses' => 'Admin\PermissionController@permissionList']);
         Route::get('permission/create', ['as' => 'permission.create', 'uses' => 'Admin\PermissionController@create']);
         Route::post('permission/create/{id?}', ['as' => 'permission.store', 'uses' => 'Admin\PermissionController@store']);
         Route::get('permission/delete/{id}', ['as' => 'permission.delete', 'uses' => 'Admin\PermissionController@destroy']);
@@ -26,7 +26,7 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('role_permissions', ['as' => 'rolePermissions', 'uses' => 'Admin\RolePermissionController@rolePermissionList']);
         Route::get('role_permissions/create/{id?}', ['as' => 'rolePermission.create', 'uses' => 'Admin\RolePermissionController@create']);
         Route::post('role_permissions/create/{id?}', ['as' => 'rolePermission.store', 'uses' => 'Admin\RolePermissionController@store']);
-        Route::get('role_permissions/delete/{id}', ['as' => 'rolePermission.delete', 'uses' => 'Admin\RolePermissionController@destroy']);
+        Route::get('role_permissions/delete/{id}', ['as' => 'rolePermission.delete', 'uses' => 'Admin\RolePermissionController@destroy']);*/
 
         Route::get('unauthorized/{message}', ['as' => 'unauthorized.index', 'uses' => 'Admin\ExceptionController@index']);
     });

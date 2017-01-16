@@ -38,6 +38,7 @@
 <section class="content-header">
     <h1>
         Manage Users
+
     </h1>
 </section>
 
@@ -53,7 +54,7 @@
                 <table class="table table-bordered">
                     <tbody>
                     <tr>
-                        <th>Role </th>
+                        <th v-if="!type">Role </th>
                         <th>User Name</th>
                         <th>Email</th>
                         <th style="width: 40px">Update</th>
@@ -63,14 +64,14 @@
                     <tr v-for="(user, index) in users">
 
 
-                        <td>@{{user.role_title}}</td>
+                        <td v-if="!type">@{{user.role_title}}</td>
                         <td>@{{user.name}}</td>
                         <td>@{{user.email}}</td>
                         <td>
                             <a @click="editUser(user.edit_url, user.save_url, index)">Update</a>
                         </td>
                         <td>
-                            <a @click.prevent="deleteUser(user.delete_url, index)">Delete</a>
+                            <a @click.prevent="deleteConfirmation(user.delete_url, index)">Delete</a>
                         </td>
 
                     </tr>
@@ -84,10 +85,10 @@
           you can use custom content here to overwrite
           default content
         -->
-        <h3 slot="header">Edit User</h3>
+        <h3 slot="header">@{{ modalTitle }}</h3>
 
         <div slot="body">
-            <form method="POST" @submit.prevent="updateUser">
+            <form method="POST" @submit.prevent="updateUser" v-if="!this.deleteUrl">
 
                 <div class="form-group">
                     <label>Name</label>
@@ -117,8 +118,18 @@
                     </p>
                 </div>
 
+                <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
                 <button type="submit" class="btn btn-primary"> Submit</button>
             </form>
+
+            <div v-if="this.deleteUrl">
+                Are you sure want to delete this user.
+
+                <div>
+                    <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
+                    <button class="btn btn-primary" @click.prevent="deleteUser"> Ok</button>
+                </div>
+            </div>
         </div>
         </modal>
 
@@ -140,29 +151,36 @@
             el: '#users-grid',
             data: {
                 users: {!! $users !!},
+                type: '{!! $type !!}',
                 showModal: false,
                 user: {},
                 saveUrl: '',
+                deleteUrl: '',
                 index: '',
                 // array to hold form errors
                 errors: [],
+                modalTitle: ''
             },
             methods: {
-                deleteUser: function (url, index) {
-                    console.log(url);
-                    this.$http.post(url, {}, function (data) {
-                        if(data.success){
-                            this.users.splice(index, 1);
+                deleteUser: function () {
+                    this.$http.post(this.deleteUrl, {}).then( (response) => {
+                        if(response.body.success){
+                            this.showModal = false;
+                            this.users.splice(this.index, 1);
                         }else{
-                            this.errors = data.message;
+                            this.$set(this, 'errors', response.data);
                         }
 
+                    }, (response) => {
+                        // error callback
+                        this.$set(this, 'errors', response.body.message);
                     })
                 },
                 editUser: function(url, save_url, index){
                     let user = this.users[index];
                     this.saveUrl = save_url;
                     this.index = index;
+                    this.modalTitle = 'Edit User';
 
                     this.$http.get(url).then((response) => {
                         this.showModal = true;
@@ -180,7 +198,7 @@
                             this.showModal = false;
                             this.users[this.index] = response.body.user[0];
                         }else{
-                            this.errors = response.body.message;
+                            this.$set(this, 'errors', response.body.message);
                         }
 
                     }, (response) => {
@@ -188,6 +206,12 @@
                         this.$set(this, 'errors', response.data);
                     });
 
+                },
+                deleteConfirmation: function(url, index){
+                    this.deleteUrl = url;
+                    this.index = index;
+                    this.showModal = true;
+                    this.modalTitle = 'Delete User';
                 }
             }
         })

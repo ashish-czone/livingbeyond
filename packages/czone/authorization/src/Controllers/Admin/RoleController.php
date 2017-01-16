@@ -3,6 +3,8 @@
 namespace Czone\Authorization\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Czone\Authorization\Services\AuthorizationService;
+use Illuminate\Auth\Access\AuthorizationException;
 use Request;
 use Validator;
 use Response;
@@ -12,6 +14,13 @@ use Czone\Authorization\Models\Role;
 class RoleController extends Controller
 {
 
+    protected $_authorizationService;
+
+    public function __construct(AuthorizationService $authorizationService)
+    {
+        $this->_authorizationService = $authorizationService;
+    }
+
     public function roleList()
     {
         $roles = Role::all();
@@ -20,65 +29,81 @@ class RoleController extends Controller
 
     public function create()
     {
-        return view('authorization::roles.create', compact('defaults'));
+        $userId = \Auth::id();
+
+        if($this->_authorizationService->canAddRole($userId)){
+
+            $permissions = $this->_authorizationService->getPermissions([]);
+            $groups = $this->_authorizationService->getGroups();
+            return response()->json(['success' => 1, 'permissions' => $permissions, 'groups' => $groups]);
+
+        }else{
+            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
+        }
     }
 
     public function edit($id){
 
-        $defaults = Role::find($id);
-        return view('authorization::roles.create', compact('defaults'));
+        $userId = \Auth::id();
+
+        if($this->_authorizationService->canEditRole($userId, $id)){
+
+            $role = $this->_authorizationService->getRoleById($id);
+            $rolePermission = $this->_authorizationService->getRolePermissions($id)->keys()->all();
+            $permissions = $this->_authorizationService->getPermissions([]);
+            $groups = $this->_authorizationService->getGroups();
+
+            return response()->json(['success' => 1, 'role' => $role, 'rolePermission' => $rolePermission, 'permissions' => $permissions, 'groups' => $groups]);
+        }else{
+            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
+        }
     }
 
     public function store($id = Null)
     {
+        $userId = \Auth::id();
         $request = Request::all();
-        if($id)
-        {
-            $role= Role::findOrFail($id);
-        }
 
-        $request['alias'] = str_slug($request['title'], '_');
-       // $request['created_by'] = \Auth::id();
-        $validator = Validator::make($request, Role::$validationRules, Role::$validationMessages);
+        $validationRules = Role::$validationRules;
+        if($id){
+            $validationRules = ['title'  => 'required'];
+        }
+        $validator = Validator::make($request, $validationRules, Role::$validationMessages);
 
         if ($validator->passes()) {
+            $request['alias'] = str_slug($request['title'], '_');
 
-            try{
-                if($id)
-                {
-                    $role->fill($request)->save();
+            if($id){
+                if($this->_authorizationService->canEditRole($userId, $id)){
+                    $response = $this->_authorizationService->editRole($id, $request);
+                    $response['action'] = 'edit';
+                }else{
+                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
-                else{
-                    Role::create($request);
-                }
-                $redirect_url = route('role.list');
-                $response = ['status' => 'success', 'redirect_url' => $redirect_url];
 
-            }catch (Exception $e){
-                $response = ['status' => 'failure', 'message' => $e->getMessage()];
+            }else{
+                if($this->_authorizationService->canAddRole($userId, $id)){
+                    $response = $this->_authorizationService->addRole($request, $id);
+                    $response['action'] = 'add';
+                }else{
+                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
+                }
             }
-        }
-        else
-        {
-            $response = ['status' => 'failure', 'message' => $validator->errors()];
-
+        }else{
+            $response = ['success' => 0, 'message' => $validator];
         }
         return Response::json($response);
     }
 
     public function destroy($id)
     {
-        $role = Role::findOrFail($id);
-        try{
-            $role->delete();
-            $redirect_url = route('role.list');
-            $response = ['status' => 'success', 'redirect_url' => $redirect_url];
-
-        }catch (Exception $e){
-            $response = ['status' => 'failure', 'message' => $e->getMessage()];
+        $userId = \Auth::id();
+        if($this->_authorizationService->canDeleteRole($userId, $id)){
+            $response = $this->_authorizationService->deleteRole($id);
+        }else{
+            $response = ['success' => 0, 'message' => 'You are not authorized.'];
         }
-
-        return Response::json($response);
+        return response()->json($response);
     }
 
 }

@@ -1,6 +1,7 @@
 <?php
 
 namespace Czone\Notifications;
+use Czone\Menu\Models\Menu;
 use Illuminate\Support\ServiceProvider;
 
 class NotificationServiceProvider extends ServiceProvider {
@@ -24,6 +25,11 @@ class NotificationServiceProvider extends ServiceProvider {
             function(){
                 require __DIR__.'/routes.php';
             });
+
+        $menu_items = self::menu();
+        Menu::addItems($menu_items);
+
+        $this->loadViewsFrom(__DIR__.'/views', 'templates');
     }
 
     /**
@@ -33,6 +39,23 @@ class NotificationServiceProvider extends ServiceProvider {
      */
     public function register()
     {
+        $this->mergeConfigFrom(
+            __DIR__.'/config/services.php', 'services'
+        );
+    }
 
+    protected function menu()
+    {
+        $menu_array = array(
+            array(
+                'title' => 'Manage Templates',
+                'route_alias' => 'admin.templates',
+                'route_url' => route('admin.templates'),
+                'icon' => 'fa-table',
+                'children' => array(
+                ),
+            ),
+        );
+        return $menu_array;
     }
 }

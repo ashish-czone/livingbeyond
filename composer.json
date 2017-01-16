@@ -9,7 +9,9 @@
         "laravel/framework": "5.3.*",
         "tymon/jwt-auth": "^0.5.9",
         "barryvdh/laravel-cors": "^0.8.2",
-        "laravelcollective/html": "^5.2.0"
+        "laravelcollective/html": "^5.2.0",
+        "nexmo/client": "@beta",
+        "nexmo/laravel": "1.0.0-beta3"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",

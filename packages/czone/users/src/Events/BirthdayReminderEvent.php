@@ -1,7 +1,9 @@
 <?php
 namespace Czone\Users\Events;
 
-class BirthdayReminderEvent
+use Czone\Notifications\AbstractEvent;
+
+class BirthdayReminderEvent extends AbstractEvent
 {
 
     /**
@@ -9,6 +11,8 @@ class BirthdayReminderEvent
      * @var
      */
     protected $_users;
+
+    const ALIAS = 'birthday_reminder';
 
     /**
      * Data related to birthday reminder
@@ -20,29 +24,16 @@ class BirthdayReminderEvent
      * Channels birthday reminder to send
      * @var
      */
-    protected $_channels = ['sms', 'email'];
-
-    /**
-     * Placeholders used in the template
-     * @var
-     */
-    protected $_placeholders = [];
-
-    protected $alias = 'birthday_reminder';
-
+    protected $_channels = ['nexmo', 'database'];
 
     public function __construct($users, array $data)
     {
-        $this->_data = $data;
+        $this->_data = array_merge(['alias' => self::ALIAS], $data);
         $this->_users = $users;
     }
 
     public function getUsers(){
         return $this->_users;
-    }
-
-    public function setTemplate($alias){
-        $this->_data['template'] = $alias;
     }
 
     public function getChannels(){
@@ -57,8 +48,12 @@ class BirthdayReminderEvent
         return $this->_data;
     }
 
-    public function getAlias()
+    public function setData($data)
     {
-        return $this->alias;
+        return $this->_data = $data;
+    }
+
+    public function getAlias(){
+        return self::ALIAS;
     }
 }
