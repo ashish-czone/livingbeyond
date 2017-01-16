@@ -19,7 +19,7 @@ class NotLoggedInEvent extends AbstractEvent
 
     const DATA_DURATION = "Event.duration";
 
-    protected $alias = 'not_logged_in';
+    const ALIAS = 'not_logged_in';
 
     /**
      * Duration since when the users did not login
@@ -31,7 +31,7 @@ class NotLoggedInEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['email', 'log'];
+    protected $_channels = ['nexmo', 'database'];
 
     protected $_templates = [
         'log' => '{User:name} not logged in for the last {Event.duration} days'
@@ -40,7 +40,7 @@ class NotLoggedInEvent extends AbstractEvent
 
     public function __construct($users, array $data)
     {
-        $this->_data = $data;
+        $this->_data = array_merge(['alias' => self::ALIAS], $data);
         $this->_users = $users;
     }
 
@@ -61,14 +61,20 @@ class NotLoggedInEvent extends AbstractEvent
         return $this->_data;
     }
 
+    public function setData($data)
+    {
+        return $this->_data = $data;
+    }
+
     public function getDataKeys(){
         return [
-            \self::DATA_DURATION
+            self::DATA_DURATION
         ];
     }
 
-    public function getAlias()
-    {
-        return $this->alias;
+    public function getAlias(){
+        return self::ALIAS;
     }
+
+
 }

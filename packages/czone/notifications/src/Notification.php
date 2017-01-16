@@ -4,8 +4,8 @@ namespace Czone\Notifications;
 
 use Czone\Notifications\Models\EventLog;
 use Czone\Notifications\Models\NotificationLog;
+use Czone\Notifications\Models\NotificationTemplate;
 use Czone\Sms\Gateways\SmsGatewayInterface;
-use DB;
 use Mail;
 use Czone\Notifications\Models\Notification as NotificationModel;
 
@@ -71,8 +71,7 @@ class Notification {
             return static::$templates[$alias];
         }
 
-        $templates = DB::table('notification_templates')
-            ->select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
+        $templates = NotificationTemplate::select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
             ->leftJoin('notification_events', 'notification_events.event_id', '=', 'notification_templates.event_id')
             ->where('notification_events.alias', $alias)
             ->get()

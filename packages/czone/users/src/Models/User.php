@@ -125,4 +125,15 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
         ];
     }
 
+    /**
+     * Route notifications for the Nexmo channel.
+     *
+     * @return string
+     */
+
+    public function routeNotificationForNexmo()
+    {
+        return $this->mobile;
+    }
+
 }

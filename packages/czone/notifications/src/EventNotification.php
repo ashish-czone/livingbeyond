@@ -2,6 +2,7 @@
 
 namespace Czone\Notifications;
 
+use Czone\Notifications\Models\NotificationTemplate;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\NexmoMessage;
 use Illuminate\Notifications\Notification;
@@ -13,6 +14,8 @@ class EventNotification extends Notification
     use Queueable;
 
     protected $_event;
+
+    static $templates = [];
     /**
      * Create a new notification instance.
      *
@@ -42,25 +45,27 @@ class EventNotification extends Notification
      */
     public function toMail($notifiable)
     {
-        $template = $this->getTemplate($this->_event->getAlias());
+        $template = $this->getTemplate($this->_event->getAlias(), 'email');
+        $data = $this->_event->getData();
+        $message = $this->replacePlaceholders($template->body, $data);
 
         return (new MailMessage)
-                ->subject($this->_event->getAlias())
-                ->line($this->getTemplate($this->_event->getAlias()))
+                ->subject($template->subject)
+                ->line($message)
             ;
     }
 
-    protected function getTemplate($alias){
+    protected function getTemplate($alias, $channel){
 
         if(isset(static::$templates[$alias])){
             return static::$templates[$alias];
         }
 
-        $templates = DB::table('notification_templates')
-            ->select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
+        $templates = NotificationTemplate::select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
             ->leftJoin('notification_events', 'notification_events.event_id', '=', 'notification_templates.event_id')
             ->where('notification_events.alias', $alias)
-            ->get()
+            ->where('notification_templates.channel', $channel)
+            ->first()
         ;
         return static::$templates[$alias] = $templates;
     }
@@ -84,7 +89,20 @@ class EventNotification extends Notification
      */
     public function toNexmo($notifiable)
     {
+        $template = $this->getTemplate($this->_event->getAlias(), 'sms');
+        $data = $this->_event->getData();
+        $message = $this->replacePlaceholders($template->body, $data);
+
         return (new NexmoMessage())
-            ->content('Your SMS message content');
+            ->content($message);
     }
-}
+
+    protected function replacePlaceholders($message, $data) {
+
+        foreach ($data as $key => $val) {
+            $message = preg_replace('/{' . $key . '}/', $val, $message);
+        }
+        return $message;
+    }
+
+    }
