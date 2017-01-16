@@ -18,8 +18,6 @@ class Role extends Model
 
     ];
 
-
-
     public static $validationMessages = [
 
         'title.required' => "Please enter 'Name'.",

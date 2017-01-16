@@ -59,14 +59,14 @@ class SubscriptionServiceProvider extends ServiceProvider {
                     array(
                         'title' => 'Subscription Types',
                         'icon' => 'fa-sliders',
-                        'route_alias' => 'subscription.types',
-                        'route_url' => route('subscription.types')
+                        'route_alias' => 'admin.subscription.types',
+                        'route_url' => route('admin.subscription.types')
                     ),
                     array(
                         'title' => 'User Subscriptions',
                         'icon' => 'fa-users',
-                        'route_alias' => 'subscription.types',
-                        'route_url' => route('subscription.types')
+                        'route_alias' => 'admin.subscription.types',
+                        'route_url' => route('admin.subscription.types')
                     ),
 
                 ),

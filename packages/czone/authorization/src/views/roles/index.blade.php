@@ -53,8 +53,6 @@
                 </tr>
 
                 <tr v-for="(role, index) in roles">
-
-
                     <td>@{{role.title}}</td>
                     <td>
                         <a @click="editRole(role.edit_url, role.update_url, index)">Update</a>
@@ -62,7 +60,6 @@
                     <td>
                         <a @click.prevent="deleteConfirmation(role.delete_url, index)">Delete</a>
                     </td>
-
                 </tr>
                 </tbody>
             </table>
@@ -143,7 +140,7 @@
     new Vue({
         el: '#roles-grid',
         data: {
-            roles: {!! $roles !!},
+            roles: {!! $roles or '' !!},
             showModal: false,
             role: {},
             groups: {},

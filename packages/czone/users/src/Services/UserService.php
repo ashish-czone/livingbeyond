@@ -33,10 +33,6 @@ class UserService{
             ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
             ;
 
-        if(isset($criteria['id'])){
-            $query->where('users.id', $criteria['id']);
-        }
-
         $result = $query->get()
             ;
 

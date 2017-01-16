@@ -20,6 +20,7 @@ class CreateTableSubscriptionTypes extends Migration
             $table->integer('duration');
             $table->decimal('amount', 9, 2)->nullable();
             $table->integer('created_by');
+            $table->timestamps();
         });
     }
 

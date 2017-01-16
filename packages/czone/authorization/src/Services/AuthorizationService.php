@@ -2,24 +2,23 @@
 
 namespace Czone\Authorization\Services;
 
+use Czone\Authorization\Models\Permission;
 use Czone\Authorization\Models\PermissionGroup;
 use Czone\Authorization\Models\Role;
 use Czone\Authorization\Models\RolePermissionRef;
-use DB;
+use Czone\Authorization\Models\UserRole;
 
 class AuthorizationService
 {
 
     public function hasPermission($userId, $permission){
 
-        $query =  DB::table('authorization_user_role')
-            ->select('user_role_id')
+        $query =  UserRole::select('user_role_id')
             ->join('authorization_role_permission', 'authorization_role_permission.role_id', '=', 'authorization_user_role.role_id')
             ->join('authorization_permission', 'authorization_permission.permission_id', '=', 'authorization_role_permission.permission_id')
             ->where('authorization_user_role.user_id', $userId)
             ->where('authorization_permission.alias', $permission)
             ;
-            dd($query->toSql());
         $result = $query->first();
 //dd($result);
         return $result;
@@ -60,8 +59,7 @@ class AuthorizationService
 
     public function getRolePermissions($id){
 
-        $query = DB::table('authorization_role_permission')
-            ->select('permission_id')
+        $query = RolePermissionRef::select('permission_id')
             ->where('role_id', '=',$id)
             ;
 
@@ -71,8 +69,7 @@ class AuthorizationService
 
     public function getPermissions(array $criteria){
 
-        $query = DB::table('authorization_permission')
-            ->select('authorization_permission.permission_id', 'authorization_permission.title as permission','pg.group_id', 'pg.title as group')
+        $query = Permission::select('authorization_permission.permission_id', 'authorization_permission.title as permission','pg.group_id', 'pg.title as group')
             ->leftJoin('authorization_permission_group as pg', 'pg.group_id', '=', 'authorization_permission.group_id')
             ;
         $permissions = $query->get()->groupBy('group_id');
@@ -110,8 +107,7 @@ class AuthorizationService
 
         try{
             $roleRef = Role::findOrFail($roleId);
-            DB::table('authorization_role')
-                ->where('role_id', $roleId)
+            Role::where('role_id', $roleId)
                 ->update(['title' => $role['title'], 'alias' => $role['alias']]);
 
             $rolePermission = $role['rolePermission'];

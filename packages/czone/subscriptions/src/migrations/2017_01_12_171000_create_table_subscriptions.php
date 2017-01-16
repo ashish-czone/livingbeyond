@@ -7,7 +7,7 @@ class CreateTableSubscriptions extends Migration
 {
     /**
      * Running the migration without publishing
-     * php artisan migrate --path="packages/czone/subscriptions/src/migrations"
+     * php artisan migrate --path=packages/czone/subscriptions/src/migrations
      *
      */
     public function up()
@@ -20,6 +20,7 @@ class CreateTableSubscriptions extends Migration
             $table->dateTime('expiring_at')->nullable();
             $table->text('remarks')->nullable();
             $table->integer('created_by');
+            $table->timestamps();
         });
     }
 
