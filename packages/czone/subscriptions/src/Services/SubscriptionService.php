@@ -82,7 +82,7 @@ class SubscriptionService
         return $result;
     }
 
-    public function canDeleteSubscriptionType($user_id, $subscriptionTypeId){
+    public function canDeleteSubscriptionType(int $user_id, int $subscriptionTypeId){
 
         return $this->_authorizationService->hasPermission($user_id, SubscriptionType::PERMISSION_CAN_DELETE_SUBSCRIPTION_TYPES);
     }

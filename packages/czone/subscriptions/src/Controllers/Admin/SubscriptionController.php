@@ -92,6 +92,7 @@ class SubscriptionController extends Controller
     }
 
     public function destroy($id){
+
         $userId = \Auth::id();
         if($this->_subscriptionService->canDeleteRole($userId, $id)){
             $response = $this->_subscriptionService->deleteRole($id);

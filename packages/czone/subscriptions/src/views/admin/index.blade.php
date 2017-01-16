@@ -140,7 +140,7 @@
 
                             <div>
                                 <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
-                                <button class="btn btn-primary" @click.prevent="deleteRole"> Ok</button>
+                                <button class="btn btn-primary" @click.prevent="deleteSubscription"> Ok</button>
                             </div>
                         </div>
                     </div>
@@ -237,7 +237,7 @@
 
             },
 
-            deleteTicket: function () {
+            deleteSubscription: function () {
 
                 this.$http.post(this.deleteUrl, {}).then(function (response) {
                     if(response.body.success){
@@ -253,7 +253,7 @@
                 });
             },
 
-            showConfirmation: function(url, index){
+            deleteConfirmation: function(url, index){
                 this.deleteUrl = url;
                 this.index = index;
                 this.showModal = true;
