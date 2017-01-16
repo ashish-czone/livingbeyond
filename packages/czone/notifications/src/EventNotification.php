@@ -105,4 +105,4 @@ class EventNotification extends Notification
         return $message;
     }
 
-    }
+}
