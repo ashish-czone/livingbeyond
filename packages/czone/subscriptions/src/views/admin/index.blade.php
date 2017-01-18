@@ -1,9 +1,9 @@
 @extends('admin::layouts.default')
 @section('content')
-<!-- Content Header (Page header) -->
+        <!-- Content Header (Page header) -->
 <section class="content-header">
     <h1>
-       Subscription Types
+        Subscription Types
     </h1>
 </section>
 
@@ -40,13 +40,13 @@
 
             <!-- /.box -->
 
-            <div class="box" id="subscription-Types-grid">
+            <div class="box" id="subscriptions-grid">
 
                 <div class="box-header">
                     <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createSubscription()">Add New</button>
 
                     @if(Session::has('message'))
-                    <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
+                        <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
                     @endif
                 </div>
                 <!-- /.box-header -->
@@ -54,35 +54,33 @@
                     <table id="ticketList" class="table table-bordered table-striped">
                         <thead>
                         <tr>
-                            <th>Title</th>
-                            <th>Description</th>
-                            <th>Duration Type</th>
-                            <th>Duration</th>
-                            <th>Amount</th>
+                            <th>Email</th>
+                            <th>Subscription Type</th>
+                            <th>Starts From</th>
+                            <th>Expires At</th>
                             <th>Update</th>
                             <th>Delete</th>
                         </tr>
                         </thead>
                         <tbody>
 
-                        <tr v-for="(subscriptionType, index) in subscriptionTypes">
-                            <td>@{{subscriptionType.title}}</td>
-                            <td>@{{subscriptionType.description}}</td>
-                            <td>@{{subscriptionType.duration_type}}</td>
-                            <td>@{{subscriptionType.duration}}</td>
-                            <td>@{{subscriptionType.amount}}</td>
+                        <tr v-for="(subscription, index) in subscriptions">
+                            <td>@{{subscription.email}}</td>
+                            <td>@{{subscription.title}}</td>
+                            <td>@{{subscription.starting_from}}</td>
+                            <td>@{{subscription.expiring_at}}</td>
                             <td align="center">
 
-                                <a href="#" @click.prevent="editSubscription(subscriptionType.edit_url, subscriptionType.update_url, index)">Update</a>
+                                <a href="#" @click.prevent="editSubscription(subscription.edit_url, subscription.update_url, index)">Update</a>
                             </td>
                             <td align="center">
 
-                                <a href="#" @click.prevent="deleteConfirmation(subscriptionType.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a href="#" @click.prevent="deleteConfirmation(subscription.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
-                        <tr v-if="subscriptionTypes == ''">
-                            <td colspan="6" align="center">No Subscription Type found.</td>
+                        <tr v-if="subscriptions == ''">
+                            <td colspan="6" align="center">No Subscriptions found.</td>
                         </tr>
 
 
@@ -97,37 +95,37 @@
                         <form method="POST" @submit.prevent="saveSubscription" v-if="!this.deleteUrl">
 
                             <div class="form-group">
-                                <label>Title</label>
+                                <label>Email</label>
                                 <p class="control has-icon has-icon-right">
-                                    <input type="text" name="title" class="form-control" v-model="subscriptionType.title" value="">
+                                    <input type="text" name="user_id" class="form-control" v-model="subscription.user_id" value="">
                                 </p>
                             </div>
 
                             <div class="form-group">
-                                <label>Description</label>
+                                <label>Subscription</label>
                                 <p class="control has-icon has-icon-right">
-                                    <input type="text" name="title" class="form-control" v-model="subscriptionType.description" value="">
+                                    <input type="text" name="	subscription_type_id" class="form-control" v-model="subscription.	subscription_type_id" value="">
                                 </p>
                             </div>
 
                             <div class="form-group">
-                                <label>Duration Type</label>
+                                <label>Starting From</label>
                                 <p class="control has-icon has-icon-right">
-                                    <input type="text" name="title" class="form-control" v-model="subscriptionType.duration_type" value="">
+                                    <input type="text" name="starting_from" class="form-control" v-model="subscription.starting_from" value="">
                                 </p>
                             </div>
 
                             <div class="form-group">
-                                <label>Duration</label>
+                                <label>Expiring At</label>
                                 <p class="control has-icon has-icon-right">
-                                    <input type="text" name="title" class="form-control" v-model="subscriptionType.duration" value="">
+                                    <input type="text" name="	expiring_at" class="form-control" v-model="subscription.	expiring_at" value="">
                                 </p>
                             </div>
 
                             <div class="form-group">
-                                <label>Amount</label>
+                                <label>Remarks</label>
                                 <p class="control has-icon has-icon-right">
-                                    <input type="text" name="title" class="form-control" v-model="subscriptionType.amount" value="">
+                                    <textarea class="" rows="5" placeholder="Remarks"  v-model="subscription.remarks" style="width: 100%"></textarea>
                                 </p>
                             </div>
 
@@ -136,7 +134,7 @@
                         </form>
 
                         <div v-if="this.deleteUrl">
-                            Are you sure want to delete this subscription type.
+                            Are you sure want to delete this subscription.
 
                             <div>
                                 <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
@@ -155,110 +153,111 @@
 @stop
 
 @section('script')
-<script>
+    <script>
 
-    Vue.component('modal', {
-        template: '#modal-template'
-    })
+        Vue.component('modal', {
+            template: '#modal-template'
+        })
 
-    new Vue({
-        el: '#subscription-Types-grid',
-        data: {
-            subscriptionTypes: {!! $subscription_types or '' !!},
-            saveUrl: '{!! $saveUrl !!}',
-            errors: [],
-            showModal: false,
-            deleteUrl: '',
-            updateUrl: '',
-            index: '',
-            modalTitle: '',
-            subscriptionType: {}
-        },
-        methods: {
-            createSubscription: function(){
-
-                this.$http.get(this.saveUrl, {}).then(function (response) {
-                    if(response.body.success){
-                        this.showModal = true;
-                        this.modalTitle = 'Add Subscription Type';
-                        this.subscriptionType = {};
-                    }else{
-                        this.$set(this, 'errors', response.body.message);
-                    }
-
-                }, (response) => {
-                    // error callback
-                    this.$set(this, 'errors', response.data);
-                });
+        new Vue({
+            el: '#subscriptions-grid',
+            data: {
+                subscriptions: {!! $subscriptions or '' !!},
+                saveUrl: '{!! $saveUrl !!}',
+                errors: [],
+                showModal: false,
+                deleteUrl: '',
+                updateUrl: '',
+                index: '',
+                modalTitle: '',
+                subscription: {}
             },
-            saveSubscription: function(){
-                if(this.subscriptionType.subscription_type_id){
-                    var url = this.updateUrl;
-                }else{
-                    var url = this.saveUrl;
-                }
+            methods: {
+                createSubscription: function(){
 
-                this.$http.post(url, this.subscriptionType).then((response) => {
-                    if(response.body.success){
-                        this.showModal = false;
-                        if(this.subscriptionType.subscription_type_id){
-                            this.subscriptionTypes[this.index] = response.body.subscriptionType;
+                    this.$http.get(this.saveUrl, {}).then(function (response) {
+                        if(response.body.success){
+                            this.showModal = true;
+                            this.modalTitle = 'Add Subscription';
+                            this.subscription = {};
                         }else{
-                            this.subscriptionTypes.push(response.body.subscriptionType);
+                            this.$set(this, 'errors', response.body.message);
                         }
 
+                    }, (response) => {
+                        // error callback
+                        this.$set(this, 'errors', response.data);
+                    });
+                },
+                saveSubscription: function(){
+                    if(this.subscription.subscription_id){
+                        var url = this.updateUrl;
                     }else{
-                        this.$set(this, 'errors', response.body.message);
+                        var url = this.saveUrl;
                     }
 
-                }, (response) => {
-                    // error callback
-                    this.$set(this, 'errors', response.data);
-                });
-            },
-            editSubscription: function(url, update_url, index){
-                this.updateUrl = update_url;
-                this.index = index;
+                    this.$http.post(url, this.subscription).then((response) => {
+                        if(response.body.success){
+                            this.showModal = false;
+                            if(this.subscription.subscription_id){
+                                this.subscriptions[this.index] = response.body.subscription;
+                            }else{
+                                this.subscriptions.push(response.body.subscription);
+                            }
 
-                this.$http.get(url).then((response) => {
-                    if(response.body.success){
-                        this.modalTitle = 'Edit Subscription';
-                        this.deleteUrl = '';
-                        this.showModal = true;
-                        this.subscriptionType = response.body.subscriptionType;
-                    }else{
-                        this.$set(this, 'errors', response.body.message);
-                    }
+                        }else{
+                            this.$set(this, 'errors', response.body.message);
+                        }
 
-                }, (response) => {
-                    // error callback
-                    this.$set(this, 'errors', response.data);
-                });
+                    }, (response) => {
+                        // error callback
+                        this.$set(this, 'errors', response.data);
+                    });
+                },
+                editSubscription: function(url, update_url, index){
+                    this.updateUrl = update_url;
+                    this.index = index;
 
-            },
+                    this.$http.get(url).then((response) => {
+                        if(response.body.success){
+                            this.modalTitle = 'Edit Subscription';
+                            this.deleteUrl = '';
+                            this.showModal = true;
+                            this.subscription = response.body.subscription;
+                        }else{
+                            this.$set(this, 'errors', response.body.message);
+                        }
 
-            deleteSubscription: function () {
+                    }, (response) => {
+                        // error callback
+                        this.$set(this, 'errors', response.data);
+                    });
 
-                this.$http.post(this.deleteUrl, {}).then(function (response) {
-                    if(response.body.success){
-                        this.subscriptionTypes.splice(this.index, 1);
-                    }else{
-                        this.$set(this, 'errors', response.body.message);
-                    }
-                    this.showModal = false;
+                },
 
-                }, (response) => {
-                    // error callback
-                    this.$set(this, 'errors', response.data);
-                });
-            },
+                deleteSubscription: function () {
 
-            deleteConfirmation: function(url, index){
-                this.deleteUrl = url;
-                this.index = index;
-                this.showModal = true;
+                    this.$http.post(this.deleteUrl, {}).then(function (response) {
+                        if(response.body.success){
+                            this.subscriptions.splice(this.index, 1);
+                        }else{
+                            this.$set(this, 'errors', response.body.message);
+                        }
+                        this.showModal = false;
+
+                    }, (response) => {
+                        // error callback
+                        this.$set(this, 'errors', response.data);
+                    });
+                },
+
+                deleteConfirmation: function(url, index){
+                    this.modalTitle = 'Delete Subscription';
+                    this.deleteUrl = url;
+                    this.index = index;
+                    this.showModal = true;
+                }
             }
-        }
-    })
-</script>
+        })
+    </script>
 @stop

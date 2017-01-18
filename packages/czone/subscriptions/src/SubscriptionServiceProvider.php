@@ -57,17 +57,17 @@ class SubscriptionServiceProvider extends ServiceProvider {
                 'icon' => 'fa-balance-scale',
                 'children' => array(
                     array(
-                        'title' => 'Subscription Types',
-                        'icon' => 'fa-sliders',
-                        'route_alias' => 'admin.subscriptionType.index',
-                        'route_url' => route('admin.subscriptionType.index')
-                    ),
-                    array(
                         'title' => 'User Subscriptions',
                         'icon' => 'fa-users',
                         'route_alias' => 'admin.subscription.index',
                         'route_url' => route('admin.subscription.index')
                     ),
+                    array(
+                        'title' => 'Subscription Types',
+                        'icon' => 'fa-sliders',
+                        'route_alias' => 'admin.subscriptionType.index',
+                        'route_url' => route('admin.subscriptionType.index')
+                    )
 
                 ),
             ),

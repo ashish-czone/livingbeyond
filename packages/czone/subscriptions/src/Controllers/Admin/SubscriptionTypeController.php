@@ -26,7 +26,7 @@ class SubscriptionTypeController extends Controller
         if($this->_subscriptionTypeService->canViewSubscriptionTypes($user_id)){
             $subscription_types = $this->_subscriptionTypeService->getSubscriptionTypes([]);
             $saveUrl = route('admin.subscriptionType.create');
-            return view('subscriptions::admin.index', compact('subscription_types', 'saveUrl'));
+            return view('subscriptions::admin.subscription_types', compact('subscription_types', 'saveUrl'));
         }else{
             throw new AuthorizationException('You are not authorized');
         }
