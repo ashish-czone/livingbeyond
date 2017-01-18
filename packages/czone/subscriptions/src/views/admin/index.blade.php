@@ -241,7 +241,7 @@
 
                 this.$http.post(this.deleteUrl, {}).then(function (response) {
                     if(response.body.success){
-                        this.tickets.splice(this.index, 1);
+                        this.subscriptionTypes.splice(this.index, 1);
                     }else{
                         this.$set(this, 'errors', response.body.message);
                     }

@@ -7,6 +7,8 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('subscription-types/create/{subscription_type_id?}', ['as' => 'admin.subscription.store', 'uses' => 'Admin\SubscriptionController@store']);
         Route::post('subscription-types/delete/{subscription_type_id}', ['as' => 'admin.subscription.delete', 'uses' => 'Admin\SubscriptionController@destroy']);
         Route::get('subscription-types/{subscription_type_id}/edit', ['as' => 'admin.subscription.edit', 'uses' => 'Admin\SubscriptionController@edit']);
+
+
     });
 
 });

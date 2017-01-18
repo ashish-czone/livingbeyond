@@ -4,7 +4,7 @@ namespace Czone\Subscriptions\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Subscriptions\Models\SubscriptionType;
-use Czone\Subscriptions\Services\SubscriptionService;
+use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Request;
 use Validator;
@@ -12,19 +12,19 @@ use Response;
 
 class SubscriptionController extends Controller
 {
-    protected $_subscriptionService;
+    protected $_subscriptionTypeService;
 
-    public function __construct(SubscriptionService $subscriptionService)
+    public function __construct(SubscriptionTypeService $subscriptionTypeService)
     {
-        $this->_subscriptionService = $subscriptionService;
+        $this->_subscriptionTypeService = $subscriptionTypeService;
     }
 
 
     public function showTypes()
     {
         $user_id = \Auth::id();
-        if($this->_subscriptionService->canViewSubscriptionTypes($user_id)){
-            $subscription_types = $this->_subscriptionService->getSubscriptionTypes([]);
+        if($this->_subscriptionTypeService->canViewSubscriptionTypes($user_id)){
+            $subscription_types = $this->_subscriptionTypeService->getSubscriptionTypes([]);
             $saveUrl = route('admin.subscription.create');
             return view('subscriptions::admin.index', compact('subscription_types', 'saveUrl'));
         }else{
@@ -35,7 +35,7 @@ class SubscriptionController extends Controller
     public function create(){
 
         $user_id = \Auth::id();
-        if($this->_subscriptionService->canAddSubscriptionType($user_id)){
+        if($this->_subscriptionTypeService->canAddSubscriptionType($user_id)){
             return response()->json(['success' => 1]);
         }else{
             return response()->json(['success' => 0, 'message' => 'You are not authorized']);
@@ -55,17 +55,17 @@ class SubscriptionController extends Controller
         if ($validator->passes()) {
 
             if($id){
-                if($this->_subscriptionService->canEditSubscriptionType($userId, $id)){
-                    $response = $this->_subscriptionService->editSubscriptionType($id, $request);
+                if($this->_subscriptionTypeService->canEditSubscriptionType($userId, $id)){
+                    $response = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
                     $response['action'] = 'edit';
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
 
             }else{
-                if($this->_subscriptionService->canAddSubscriptionType($userId, $id)){
+                if($this->_subscriptionTypeService->canAddSubscriptionType($userId, $id)){
                     $request['created_by'] = $userId;
-                    $response = $this->_subscriptionService->addSubscriptionType($request);
+                    $response = $this->_subscriptionTypeService->addSubscriptionType($request);
                     $response['action'] = 'add';
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
@@ -81,9 +81,9 @@ class SubscriptionController extends Controller
 
         $userId = \Auth::id();
 
-        if($this->_subscriptionService->canEditSubscriptionType($userId, $id)){
+        if($this->_subscriptionTypeService->canEditSubscriptionType($userId, $id)){
 
-            $subscriptionType = $this->_subscriptionService->getSubscriptionTypeById($id);
+            $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($id);
 
             return response()->json(['success' => 1, 'subscriptionType' => $subscriptionType]);
         }else{
@@ -94,8 +94,8 @@ class SubscriptionController extends Controller
     public function destroy($id){
 
         $userId = \Auth::id();
-        if($this->_subscriptionService->canDeleteRole($userId, $id)){
-            $response = $this->_subscriptionService->deleteRole($id);
+        if($this->_subscriptionTypeService->canDeleteSubscriptionType($userId, $id)){
+            $response = $this->_subscriptionTypeService->deleteSubscriptionType($id);
         }else{
             $response = ['success' => 0, 'message' => 'You are not authorized.'];
         }
