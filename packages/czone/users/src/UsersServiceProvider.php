@@ -77,7 +77,7 @@ class UsersServiceProvider extends ServiceProvider
                 'title' => 'Log Out',
                 'route_alias' => 'admin.logout',
                 'route_url' => route('admin.logout'),
-                'icon' => 'fa-table',
+                'icon' => 'fa-power-off',
                 'children' => array(
                 ),
             ),

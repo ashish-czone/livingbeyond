@@ -83,7 +83,7 @@ class RoleController extends Controller
 
             }else{
                 if($this->_authorizationService->canAddRole($userId, $id)){
-                    $response = $this->_authorizationService->addRole($request, $id);
+                    $response = $this->_authorizationService->addRole($request);
                     $response['action'] = 'add';
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];

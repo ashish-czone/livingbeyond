@@ -46,7 +46,7 @@ class TicketServiceProvider extends ServiceProvider
                 'title' => 'Manage Tickets',
                 'route_alias' => 'admin.ticket',
                 'route_url' => route('admin.ticket'),
-                'icon' => 'fa-table',
+                'icon' => 'fa-sticky-note-o',
                 'children' => array(
                 ),
             ),
