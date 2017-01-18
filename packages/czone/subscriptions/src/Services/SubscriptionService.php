@@ -13,6 +13,11 @@ class SubscriptionService{
         $this->_authorizationService = $authorizationService;
     }
 
+    public function canViewSubscriptions($user_id){
+
+        return $this->_authorizationService->hasPermission($user_id, Subscription::PERMISSION_CAN_VIEW_SUBSCRIPTIONS);
+    }
+
     public function getSubscriptions(array $criteria = []){
 
         $query = Subscription::select('subscriptions.subscription_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'subscription_types.title')

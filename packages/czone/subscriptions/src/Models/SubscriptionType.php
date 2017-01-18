@@ -35,23 +35,23 @@ class SubscriptionType extends Model
     ];
 
     public function getDeleteUrlAttribute(){
-        return route('admin.subscription.delete', $this->subscription_type_id);
+        return route('admin.subscriptionType.delete', $this->subscription_type_id);
     }
 
     public function getEditUrlAttribute(){
-        return route('admin.subscription.edit', $this->subscription_type_id);
+        return route('admin.subscriptionType.edit', $this->subscription_type_id);
     }
 
     public function getSaveUrlAttribute(){
-        return route('admin.subscription.store');
+        return route('admin.subscriptionType.store');
     }
 
     public function getCreateUrlAttribute(){
-        return route('admin.subscription.create');
+        return route('admin.subscriptionType.create');
     }
 
     public function getUpdateUrlAttribute(){
-        return route('admin.subscription.store', ['subscription_type_id' => $this->subscription_type_id, 'XDEBUG_SESSION_START' => 1]);
+        return route('admin.subscriptionType.store', ['subscription_type_id' => $this->subscription_type_id, 'XDEBUG_SESSION_START' => 1]);
     }
 
 }
