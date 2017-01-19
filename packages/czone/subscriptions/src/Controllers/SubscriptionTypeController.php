@@ -9,7 +9,7 @@ use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Request;
 use Validator;
 
-class SubscriptionController extends Controller{
+class SubscriptionTypeController extends Controller{
 
     protected $_subscriptionTypeService;
     protected $_orderService;

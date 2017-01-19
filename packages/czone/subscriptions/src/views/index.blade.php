@@ -1,6 +1,6 @@
 @extends('frontend::layouts.default')
 @section('content')
-    <?php echo Form::open(['route' => 'subscription.store']) ?>
+    <?php echo Form::open(['route' => 'order.store']) ?>
     <table class="table table-bordered">
         <thead>
         <tr>
