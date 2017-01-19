@@ -1,6 +1,15 @@
 <?php
 Route::group(['middleware' => ['web']], function () {
 
+    Route::group(['middleware' => ['auth']], function () {
+
+        Route::get('subscriptions', ['as' => 'subscriptions.create', 'uses' => 'SubscriptionController@index']);
+
+        Route::post('subscriptions', ['as' => 'subscription.store', 'uses' => 'SubscriptionController@store']);
+
+
+    });
+
     Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('subscription-types', ['as' => 'admin.subscriptionType.index', 'uses' => 'Admin\SubscriptionTypeController@showTypes']);
         Route::get('subscription-type/create', ['as' => 'admin.subscriptionType.create', 'uses' => 'Admin\SubscriptionTypeController@create']);

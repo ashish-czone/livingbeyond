@@ -26,11 +26,16 @@ class LoginController extends Controller
 
     public function index()
     {
+        if (\Auth::check()) {
+            return Redirect::route('home');
+        }
+
         return view('users::login');
     }
 
     public function login()
     {
+
         $request = Request::all();
         $validator = Validator::make($request, $this->validationLoginRules, $this->validationLoginMessages);
         if ($validator->passes()) {
@@ -39,7 +44,7 @@ class LoginController extends Controller
                 $user = new User();
                 if ($user->login($request)){
 
-                    $redirect_url = route('welcome');
+                    $redirect_url = route('home');
                     $response = ['status' => 'success', 'redirect_url' => $redirect_url];
                 }else{
                     $response = ['status' => 'failure', 'message' => ["Invalid 'Password'."]];

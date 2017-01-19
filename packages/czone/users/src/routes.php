@@ -16,7 +16,7 @@ Route::group(['middleware' => ['web']], function () {
     Route::group(['middleware' => ['auth']], function () {
 
         Route::get('logout', ['as' => 'logout', 'uses' => 'LoginController@logout']);
-        Route::get('welcome', ['as' => 'welcome', 'uses' => 'WelcomeController@getAction']);
+        Route::get('home', ['as' => 'home', 'uses' => 'WelcomeController@getAction']);
         Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
         Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
         Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@storeChangePassword']);

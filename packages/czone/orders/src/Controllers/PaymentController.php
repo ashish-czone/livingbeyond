@@ -2,11 +2,12 @@
 
 namespace Czone\Orders\Controllers;
 
+use App\Http\Controllers\Controller;
 use Czone\Orders\Models\Order;
+use Czone\Payments\GatewayInterface;
 
 class PaymentController extends Controller
 {
-    protected $_order;
     protected $_gateway;
 
     public function __construct(GatewayInterface $gateway)
@@ -17,6 +18,8 @@ class PaymentController extends Controller
     public function displayForm($orderId){
         $order = Order::find($orderId);
         $this->_gateway->setOrder($order);
+
+        return view('orders::payment_form', compact('order'));
     }
 
 }

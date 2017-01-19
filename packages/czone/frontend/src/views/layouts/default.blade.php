@@ -49,6 +49,8 @@ $user_details = \Auth::user();
                 <?php }else{?>
                     <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
 
+                    <a href="<?php echo route('subscriptions.create');?>" style="font-weight: bold">Subscription</a></br>
+
                     <a href="<?php echo route('logout');?>" style="font-weight: bold">LOGOUT</a>
 
                 <?php }?>

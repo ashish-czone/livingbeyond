@@ -10,9 +10,12 @@ use Czone\Payments\PaymentGateway;
 class SimpleGateway implements GatewayInterface
 {
 
+    protected $order;
+
     public function setOrder(PayableInterface $order)
     {
-        // TODO: Implement setOrder() method.
+        $this->order = $order;
+        return $this;
     }
 
     public function getPaymentForm()

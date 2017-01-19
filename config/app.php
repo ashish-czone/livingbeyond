@@ -177,6 +177,8 @@ return [
         Czone\Notifications\NotificationServiceProvider::class,
         Czone\Media\MediaServiceProvider::class,
         Czone\Subscriptions\SubscriptionServiceProvider::class,
+        Czone\Orders\OrderServiceProvider::class,
+        Czone\Payments\PaymentServiceProvider::class,
 
 
 
