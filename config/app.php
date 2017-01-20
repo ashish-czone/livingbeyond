@@ -201,6 +201,8 @@ return [
         App\Providers\RouteServiceProvider::class,
         Nexmo\Laravel\NexmoServiceProvider::class,
 
+        Spackage\Test\TestServiceProvider::class,
+
 
     ],
 
