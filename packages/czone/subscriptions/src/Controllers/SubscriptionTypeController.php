@@ -37,6 +37,7 @@ class SubscriptionTypeController extends Controller{
 
             $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
             $request['user_id'] = $user_id;
+            $request['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $subscriptionType->duration_type;
             $request['amount'] = $subscriptionType->amount;
             $response = $this->_orderService->addOrder($request);
 

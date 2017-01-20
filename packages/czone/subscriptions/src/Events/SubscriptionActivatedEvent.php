@@ -1,0 +1,49 @@
+<?php
+namespace Czone\Subscriptions\Events;
+
+use Czone\Notifications\AbstractEvent;
+
+class SubscriptionActivatedEvent extends AbstractEvent
+{
+    const ALIAS = 'subscription_activated';
+    const DATA_DURATION_TYPE = "Event.duration_type";
+    const DATA_DURATION = "Event.duration";
+    const DATA_ATTACHMENT = "Event.attachment";
+    const DATA_ATTACHMENT_NAME = "Event.attachment.name";
+
+    protected $_users;
+    protected $_data;
+
+    protected $_channels = ['mail'];
+
+    public function __construct($users, array $data)
+    {
+        $this->_data = array_merge(['alias' => self::ALIAS], $data);
+        $this->_users = $users;
+    }
+
+    public function getUsers(){
+        return $this->_users;
+    }
+
+    public function getChannels(){
+        return $this->_channels;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function getData()
+    {
+        return $this->_data;
+    }
+
+    public function setData($data)
+    {
+        return $this->_data = $data;
+    }
+
+    public function getAlias(){
+        return self::ALIAS;
+    }
+}

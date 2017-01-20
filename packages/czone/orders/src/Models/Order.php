@@ -36,7 +36,7 @@ class Order extends Model implements PayableInterface
 
     public function getDescription()
     {
-        return "{$this->title} Membership for {$this->duration} {$this->duration_type}";
+        return $this->description;
     }
 
     public function getCustomerEmail()

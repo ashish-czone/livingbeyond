@@ -31,11 +31,6 @@ class SubscriptionTypeService
         return SubscriptionType::find($subscriptionTypeId);
     }
 
-    public function getSubscriptionsExpiringWithin($days){
-
-    }
-
-
     public function canViewSubscriptionTypes($user_id){
 
         return $this->_authorizationService->hasPermission($user_id, SubscriptionType::PERMISSION_CAN_VIEW_SUBSCRIPTION_TYPES);

@@ -2,7 +2,9 @@
 namespace Czone\Subscriptions\Services;
 
 use Czone\Authorization\Services\AuthorizationService;
+use Czone\Orders\Models\Order;
 use Czone\Subscriptions\Models\Subscription;
+use Czone\Subscriptions\Models\SubscriptionType;
 
 class SubscriptionService{
 
@@ -38,6 +40,10 @@ class SubscriptionService{
             ->where('subscriptions.subscription_id', $subscriptionId)
             ->first()
         ;
+
+    }
+
+    public function getSubscriptionsExpiringWithin($days){
 
     }
 
@@ -85,13 +91,54 @@ class SubscriptionService{
 
     public function deleteSubscription(int $subscriptionId){
 
-        $subscription = Subscription::findOrFail($subscriptionId);
         try{
+            $subscription = Subscription::findOrFail($subscriptionId);
             $subscription->delete();
             return ['success' => 1];
         }catch (Exception $e){
             $message = $e->getMessage();
-            return ['success' => 1, 'message' =>$message];
+            return ['success' => 0, 'message' => $message];
         }
+    }
+
+    public function activateSubscription(int $orderId, int $createdBy){
+
+        try{
+            $order = Order::findOrFail($orderId);
+            $subscriptionType = SubscriptionType::findOrFail($order->subscription_type_id);
+
+            $subscription = new Subscription();
+            $subscription->subscription_type_id = $order->subscription_type_id;
+            $subscription->user_id = $order->user_id;
+            $subscription->starting_from = date('Y-m-d');
+            $subscription->expiring_at = $this->calculateExpiringAt($subscriptionType);
+            $subscription->remarks = '';
+            $subscription->created_by = $createdBy;
+            $subscription->save();
+
+            return ['success' => 1, 'subscriptionType' => $subscriptionType];
+        }catch (Exception $e){
+            $message = $e->getMessage();
+            return ['success' => 0, 'message' => $message];
+        }
+    }
+
+    protected function calculateExpiringAt($data){
+
+        $durationType = $data->duration_type;
+        $duration = $data->duration;
+        $expiringAt = '';
+
+        switch (strtolower($durationType)) {
+            case 'year':
+                $expiringAt = date('Y-m-d', strtotime("$duration years"));
+                break;
+            case 'month':
+                $expiringAt = date('Y-m-d', strtotime("$duration months"));
+                break;
+            case 'days':
+                $expiringAt = date('Y-m-d', strtotime("$duration days"));
+        }
+        return $expiringAt;
     }
 }

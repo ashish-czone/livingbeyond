@@ -49,10 +49,20 @@ class EventNotification extends Notification
         $data = $this->_event->getData();
         $message = $this->replacePlaceholders($template->body, $data);
 
-        return (new MailMessage)
+        $newMessage =  (new MailMessage)
                 ->subject($template->subject)
                 ->line($message)
             ;
+
+        if(isset($data['Event.attachment'])){
+
+            $newMessage->attach($data['Event.attachment'], [
+                'as' => $data['Event.attachment.name'],
+                'mime' => 'application/pdf',
+            ]);
+        }
+
+        return $newMessage;
     }
 
     protected function getTemplate($alias, $channel){

@@ -6,6 +6,7 @@ use Czone\Payments\GatewayInterface;
 use Czone\Payments\PayableInterface;
 use Czone\Payments\PayableOrder;
 use Czone\Payments\PaymentGateway;
+use Request;
 
 class SimpleGateway implements GatewayInterface
 {
@@ -30,6 +31,27 @@ class SimpleGateway implements GatewayInterface
 
     public function getPaymentResult($gatewayResponse = null)
     {
-        // TODO: Implement getPaymentResult() method.
+        $gatewayResponse = $gatewayResponse ?: Request::all();
+        switch ($gatewayResponse['Status']) {
+            case 'AU':
+                $paymentResult = self::PAYMENT_RESULT_OK;
+                break;
+            case 'DE':
+                $paymentResult = self::PAYMENT_RESULT_DECLINED;
+                break;
+            case 'CA':
+                $paymentResult = self::PAYMENT_RESULT_CANCELLED_BY_CARDHOLDER;
+                break;
+            case 'TI':
+                $paymentResult = self::PAYMENT_TIMED_OUT;
+                break;
+            case 'EX':
+                $paymentResult = self::PAYMENT_RESULT_FAILED;
+                break;
+            default:
+                $paymentResult = self::PAYMENT_RESULT_FAILED;
+                break;
+        }
+        return $paymentResult;
     }
 }

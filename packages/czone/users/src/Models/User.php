@@ -8,11 +8,10 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Auth\Authenticatable as AuthenticableTrait;
-use Czone\Notifications\NotifiableInterface;
 use Eloquent;
 
 
-class User extends Eloquent implements Authenticatable,CanResetPasswordContract,NotifiableInterface
+class User extends Eloquent implements Authenticatable,CanResetPasswordContract
 {
     use AuthenticableTrait,CanResetPassword, Notifiable;
 
@@ -117,11 +116,11 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
     public function getPlaceholders(){
 
         return [
-            'User:id' => $this->id,
-            'User:name' => $this->name,
-            'User:email' => $this->email,
-            'User:mobile' => $this->mobile,
-            'User:date_of_birth' => $this->date_of_birth
+            'User.id' => $this->id,
+            'User.name' => $this->name,
+            'User.email' => $this->email,
+            'User.mobile' => $this->mobile,
+            'User.date_of_birth' => $this->date_of_birth
         ];
     }
 

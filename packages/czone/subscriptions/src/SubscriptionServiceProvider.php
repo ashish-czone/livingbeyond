@@ -3,6 +3,7 @@
 namespace Czone\Subscriptions;
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;
+use Illuminate\Support\Facades\Event;
 
 class SubscriptionServiceProvider extends ServiceProvider {
 
@@ -29,6 +30,13 @@ class SubscriptionServiceProvider extends ServiceProvider {
         $this->loadViewsFrom(__DIR__.'/views', 'subscriptions');
         $this->loadViewsFrom(__DIR__.'/admin/views', 'subscriptions');
 
+        Event::listen(\Czone\Subscriptions\Events\SubscriptionActivatedEvent::class,
+            \Czone\Subscriptions\Listeners\SubscriptionActivatedEventListener::class
+        );
+
+        Event::listen(\Czone\Subscriptions\Events\SubscriptionActivationErrorEvent::class,
+            \Czone\Subscriptions\Listeners\SubscriptionActivationErrorEventListener::class
+        );
 
         //-------
         $menu_items = self::menu();

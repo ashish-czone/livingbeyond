@@ -25,8 +25,11 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')
-        //          ->hourly();
+        $schedule->command(NotifyNotLoggedInUsers::class, ['--force'])
+                  ->daily();
+
+        $schedule->command(BirthdayReminder::class, ['--force'])
+            ->daily();
     }
 
     /**
