@@ -24,14 +24,14 @@ class SimpleGateway implements GatewayInterface
         // TODO: Implement getPaymentForm() method.
     }
 
-    public function validateGatewayResponse($orderId, $gatewayResponse = null)
+    public function validateGatewayResponse($orderId, $gatewayResponse)
     {
         // TODO: Implement validateGatewayResponse() method.
     }
 
-    public function getPaymentResult($gatewayResponse = null)
+    public function getPaymentResult($gatewayResponse)
     {
-        $gatewayResponse = $gatewayResponse ?: Request::all();
+
         switch ($gatewayResponse['Status']) {
             case 'AU':
                 $paymentResult = self::PAYMENT_RESULT_OK;

@@ -9,6 +9,7 @@ use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Events\SubscriptionActivationErrorEvent;
 use Czone\Subscriptions\Services\SubscriptionService;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Input;
 use Request;
 
 class PaymentController extends Controller
@@ -42,7 +43,7 @@ class PaymentController extends Controller
     public function callback(){
 
         $userId = \Auth::id();
-        $result = $this->_gateway->getPaymentResult();
+        $result = $this->_gateway->getPaymentResult(Input::all());
 
         if($result == GatewayInterface::PAYMENT_RESULT_OK){
 
@@ -50,11 +51,6 @@ class PaymentController extends Controller
             $orderId = $request['order_id'];
 
             $response = $this->_subscriptionService->activateSubscription($orderId, $userId);
-        }else{
-            $response = ['success' => 0, 'message' => $result];
-        }
-
-        if($response['success']){
 
             $file = $this->createInvoice($userId, $response);
 
@@ -65,9 +61,11 @@ class PaymentController extends Controller
                 SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf'
             ]));
         }else{
-
             event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
+            $response = ['success' => 0, 'message' => $result];
         }
+
+
 
         return view('orders::payment_response', compact('response'));
     }
