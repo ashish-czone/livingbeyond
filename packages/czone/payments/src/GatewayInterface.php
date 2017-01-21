@@ -41,7 +41,7 @@ interface GatewayInterface
      *
      * @return bool
      */
-    public function validateGatewayResponse($orderId, $gatewayResponse = null);
+    public function validateGatewayResponse($orderId, $gatewayResponse);
     /**
      * Determine the result of the payment
      * If gatewayResponse is null, Input::all() will be used.
@@ -50,6 +50,6 @@ interface GatewayInterface
      *
      * @return string
      */
-    public function getPaymentResult($gatewayResponse = null);
+    public function getPaymentResult($gatewayResponse);
 
 }

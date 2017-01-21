@@ -54,14 +54,10 @@ class SubscriptionService{
 
     public function addSubscription(array $subscription){
 
-        try{
-            $subscription = Subscription::create($subscription);
-            $subscription = $this->getSubscriptionById($subscription->subscription_id);
-            $result = ['success' => 1, 'subscription' => $subscription];
-        }catch (Exception $e){
-            $result = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $result;
+
+            $subscriptionObj = new Subscription();
+            return $subscriptionObj->save($subscription);
+
     }
 
     public function canEditSubscription($user_id, $subscriptionId){
@@ -103,7 +99,7 @@ class SubscriptionService{
 
     public function activateSubscription(int $orderId, int $createdBy){
 
-        try{
+
             $order = Order::findOrFail($orderId);
             $subscriptionType = SubscriptionType::findOrFail($order->subscription_type_id);
 
@@ -117,10 +113,6 @@ class SubscriptionService{
             $subscription->save();
 
             return ['success' => 1, 'subscriptionType' => $subscriptionType];
-        }catch (Exception $e){
-            $message = $e->getMessage();
-            return ['success' => 0, 'message' => $message];
-        }
     }
 
     protected function calculateExpiringAt($data){

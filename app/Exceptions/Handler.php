@@ -5,6 +5,7 @@ namespace App\Exceptions;
 use Exception;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Psr\Log\LoggerInterface;
 use Redirect;
 
 class Handler extends ExceptionHandler
@@ -33,6 +34,18 @@ class Handler extends ExceptionHandler
      */
     public function report(Exception $exception)
     {
+        if(method_exists($exception, 'report')){
+            if($exception->report()){
+                try {
+                    $logger = $this->container->make(LoggerInterface::class);
+                } catch (Exception $ex) {
+                    throw $exception; // throw the original exception
+                }
+
+                $logger->error($exception);
+            }
+            return;
+        }
         parent::report($exception);
     }
 
