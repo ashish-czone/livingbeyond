@@ -50,13 +50,13 @@ class PaymentController extends Controller
             $request = Request::all();
             $orderId = $request['order_id'];
 
-            $response = $this->_subscriptionService->activateSubscription($orderId, $userId);
+            $subscription = $this->_subscriptionService->activateSubscription($orderId, $userId);
 
-            $file = $this->createInvoice($userId, $response);
+            $file = $this->createInvoice($userId, $subscription);
 
             event(new SubscriptionActivatedEvent(\Auth::user(), [
-                SubscriptionActivatedEvent::DATA_DURATION_TYPE => $response['subscriptionType']->duration_type,
-                SubscriptionActivatedEvent::DATA_DURATION => $response['subscriptionType']->duration,
+                SubscriptionActivatedEvent::DATA_DURATION_TYPE => $subscription['subscriptionType']->duration_type,
+                SubscriptionActivatedEvent::DATA_DURATION => $subscription['subscriptionType']->duration,
                 SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,
                 SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf'
             ]));

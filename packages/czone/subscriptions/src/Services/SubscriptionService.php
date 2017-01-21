@@ -54,10 +54,8 @@ class SubscriptionService{
 
     public function addSubscription(array $subscription){
 
-
-            $subscriptionObj = new Subscription();
-            return $subscriptionObj->save($subscription);
-
+        $subscriptionObj = new Subscription();
+        return $subscriptionObj->save($subscription);
     }
 
     public function canEditSubscription($user_id, $subscriptionId){
@@ -67,17 +65,9 @@ class SubscriptionService{
 
     public function editSubscription(int $subscriptionId, array $subscription){
 
-        try{
-            Subscription::where('subscription_id', $subscriptionId)
-                ->update(['subscription_type_id' => $subscription['subscription_type_id'], 'user_id' => $subscription['user_id'], 'starting_from' => $subscription['starting_from'], 'expiring_at' => $subscription['expiring_at'], 'remarks' => $subscription['remarks']])
-                ;
-            $subscription = $this->getSubscriptionById($subscriptionId);
-            $result = ['success' => 1, 'subscription' => $subscription];
-
-        }catch (Exception $e){
-            $result = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $result;
+        return Subscription::where('subscription_id', $subscriptionId)
+            ->update(['subscription_type_id' => $subscription['subscription_type_id'], 'user_id' => $subscription['user_id'], 'starting_from' => $subscription['starting_from'], 'expiring_at' => $subscription['expiring_at'], 'remarks' => $subscription['remarks']])
+        ;
     }
 
     public function canDeleteSubscription(int $user_id, int $subscriptionId){
@@ -87,32 +77,25 @@ class SubscriptionService{
 
     public function deleteSubscription(int $subscriptionId){
 
-        try{
-            $subscription = Subscription::findOrFail($subscriptionId);
-            $subscription->delete();
-            return ['success' => 1];
-        }catch (Exception $e){
-            $message = $e->getMessage();
-            return ['success' => 0, 'message' => $message];
-        }
+        $subscription = Subscription::findOrFail($subscriptionId);
+        $subscription->delete();
     }
 
     public function activateSubscription(int $orderId, int $createdBy){
 
+        $order = Order::findOrFail($orderId);
+        $subscriptionType = SubscriptionType::findOrFail($order->subscription_type_id);
 
-            $order = Order::findOrFail($orderId);
-            $subscriptionType = SubscriptionType::findOrFail($order->subscription_type_id);
+        $subscription = new Subscription();
+        $subscription->subscription_type_id = $order->subscription_type_id;
+        $subscription->user_id = $order->user_id;
+        $subscription->starting_from = date('Y-m-d');
+        $subscription->expiring_at = $this->calculateExpiringAt($subscriptionType);
+        $subscription->remarks = '';
+        $subscription->created_by = $createdBy;
+        $subscription->save();
 
-            $subscription = new Subscription();
-            $subscription->subscription_type_id = $order->subscription_type_id;
-            $subscription->user_id = $order->user_id;
-            $subscription->starting_from = date('Y-m-d');
-            $subscription->expiring_at = $this->calculateExpiringAt($subscriptionType);
-            $subscription->remarks = '';
-            $subscription->created_by = $createdBy;
-            $subscription->save();
-
-            return ['success' => 1, 'subscriptionType' => $subscriptionType];
+        return $subscription;
     }
 
     protected function calculateExpiringAt($data){
