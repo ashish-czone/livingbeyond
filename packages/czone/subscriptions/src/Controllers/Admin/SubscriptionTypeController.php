@@ -66,8 +66,8 @@ class SubscriptionTypeController extends Controller
             }else{
                 if($this->_subscriptionTypeService->canAddSubscriptionType($userId, $id)){
                     $request['created_by'] = $userId;
-                    $response = $this->_subscriptionTypeService->addSubscriptionType($request);
-                    $response['action'] = 'add';
+                    $subscriptionType = $this->_subscriptionTypeService->addSubscriptionType($request);
+                    $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }

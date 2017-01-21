@@ -43,8 +43,11 @@ class SubscriptionTypeService
 
     public function addSubscriptionType($subscriptionType){
 
-        $subscriptionTypeObj = new SubscriptionType();
+        /*$subscriptionTypeObj = new SubscriptionType();
         $subscriptionTypeObj->save($subscriptionType);
+        return $subscriptionTypeObj;*/
+
+        $subscriptionTypeObj = SubscriptionType::create($subscriptionType);
         return $subscriptionTypeObj;
     }
 

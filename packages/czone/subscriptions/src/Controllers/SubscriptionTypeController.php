@@ -39,12 +39,9 @@ class SubscriptionTypeController extends Controller{
             $request['user_id'] = $user_id;
             $request['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $subscriptionType->duration_type;
             $request['amount'] = $subscriptionType->amount;
-            $response = $this->_orderService->addOrder($request);
+            $order = $this->_orderService->addOrder($request);
+            return redirect()->route('payment.create', ['order_id' => $order->order_id]);
 
-            if($response['success']){
-                $order = $response['order'];
-                return redirect()->route('payment.create', ['order_id' => $order->order_id]);
-            }
         }else{
             $response = ['success' => 0, 'message' => $validator];
         }
