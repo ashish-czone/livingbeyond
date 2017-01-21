@@ -1,0 +1,37 @@
+<?php
+
+namespace Czone\Subscriptions\Console\Commands;
+
+use Czone\Subscriptions\Events\SubscriptionExpiringEvent;
+use Czone\Users\Models\User;
+use Illuminate\Console\Command;
+
+class SubscriptionExpiring extends Command{
+
+    /*
+        php artisan subscriptionExpiring
+    */
+
+    protected $signature = 'subscriptionExpiring';
+
+    protected $description = 'Send subscription expiring reminder to users';
+
+    public function handle(){
+
+        $duration = 10;
+        $days = date('Y-m-d H:i:s', strtotime("-$duration days"));
+        $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile')
+            ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
+            //->where('last_logged_in', '<', $days)
+            ->whereNotNull('last_logged_in')
+            ->get()
+        ;
+
+        foreach($users as $user){
+
+            event(new SubscriptionExpiringEvent($user, [
+                SubscriptionExpiringEvent::DATA_DURATION => $duration
+            ]));
+        }
+    }
+}

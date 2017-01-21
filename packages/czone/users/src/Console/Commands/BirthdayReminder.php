@@ -5,7 +5,6 @@ namespace Czone\Users\Console\Commands;
 use Czone\Users\Events\BirthdayReminderEvent;
 use Czone\Users\Models\User;
 use Illuminate\Console\Command;
-use DB;
 
 class BirthdayReminder extends Command{
 

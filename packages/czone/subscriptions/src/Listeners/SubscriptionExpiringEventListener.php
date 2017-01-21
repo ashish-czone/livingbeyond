@@ -1,0 +1,19 @@
+<?php
+
+namespace Czone\Subscriptions\Listeners;
+
+use Czone\Notifications\EventNotification;
+use Czone\Subscriptions\Events\SubscriptionExpiringEvent;
+use Notification;
+
+class SubscriptionExpiringEventListener
+{
+
+    public function handle(SubscriptionExpiringEvent $event){
+
+        $user = $event->getUsers();
+        $event->setData(array_merge($user->getPlaceholders(), $event->getData()));
+        Notification::send($user, new EventNotification($event));
+
+    }
+}

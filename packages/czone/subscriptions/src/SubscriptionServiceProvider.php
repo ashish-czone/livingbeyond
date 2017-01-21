@@ -38,6 +38,10 @@ class SubscriptionServiceProvider extends ServiceProvider {
             \Czone\Subscriptions\Listeners\SubscriptionActivationErrorEventListener::class
         );
 
+        Event::listen(\Czone\Subscriptions\Events\SubscriptionExpiringEvent::class,
+            \Czone\Subscriptions\Listeners\SubscriptionExpiringEventListener::class
+        );
+
         //-------
         $menu_items = self::menu();
         Menu::addItems($menu_items);
