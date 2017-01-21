@@ -2,6 +2,7 @@
 
 namespace Czone\Users\Services;
 
+use Czone\Authorization\Models\UserRole;
 use Czone\Authorization\Services\AuthorizationService;
 use Czone\Users\Models\User;
 use DB;
@@ -28,7 +29,7 @@ class UserService{
 
     public function getUsers(array $criteria){
 
-        $query = User::select('users.id', 'users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_user_role.user_role_id')
+        $query = User::select('users.id', 'users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_role.role_id', 'authorization_user_role.user_role_id')
             ->join('authorization_user_role', 'users.id', '=', 'authorization_user_role.user_id')
             ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
             ;
@@ -57,13 +58,22 @@ class UserService{
 
     }
 
-    public function getUserById($userId){
+    public function getUserById(int $userId){
 
-        return DB::table('users')
-            ->select('id', 'name', 'email', 'mobile', 'date_of_birth')
-            ->where('id', $userId)
+        return User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.date_of_birth')
+            ->where('users.id', $userId)
             ->first()
             ;
+    }
+
+    public function getUserRole(int $userId){
+
+        $query = User::select('authorization_role.title', 'authorization_role.role_id')
+            ->join('authorization_user_role', 'users.id', '=', 'authorization_user_role.user_id')
+            ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
+        ;
+
+        return $query->first();
     }
 
     public function canDeleteUser($userId, $toBeDeletedUserId){
@@ -93,11 +103,12 @@ class UserService{
     public function editUser($id, $user){
 
         try{
-            DB::table('users')
-                ->where('id', $id)
+            User::where('id', $id)
                 ->update(['name' => $user['name'], 'email' => $user['email'], 'mobile' => $user['mobile'], 'date_of_birth' => $user['date_of_birth']]);
 
-            $user = $this->getUsers(['id' => $id]);
+            $this->updateUserRole($user);
+
+            $user = $this->getUserById($id);
             return ['success' => 1, 'message' => 'User successfully updated!', 'user' => $user];
 
         }catch (Exception $e){
@@ -109,10 +120,22 @@ class UserService{
 
         try{
             User::create($user);
+            $this->updateUserRole($user);
+
             $result = ['success' => 1, 'user' => $user];
         }catch (Exception $e){
             $result = ['success' => 0, 'message' => $e->getMessage()];
         }
         return $result;
+    }
+
+    protected function updateUserRole($user){
+
+        UserRole::where('user_id', $user['id'])->delete();
+
+        if(isset($user['user_role'])){
+
+            UserRole::create(['role_id' => $user['user_role'], 'user_id' => $user['id']]);
+        }
     }
 }

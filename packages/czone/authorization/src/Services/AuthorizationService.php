@@ -20,7 +20,7 @@ class AuthorizationService
             ->where('authorization_permission.alias', $permission)
             ;
         $result = $query->first();
-//dd($result);
+//dd($query->toSql());
         return $result;
     }
 

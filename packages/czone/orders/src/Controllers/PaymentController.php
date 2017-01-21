@@ -56,7 +56,7 @@ class PaymentController extends Controller
 
         if($response['success']){
 
-            $file = $this->createInvoice($userId);
+            $file = $this->createInvoice($userId, $response);
 
             event(new SubscriptionActivatedEvent(\Auth::user(), [
                 SubscriptionActivatedEvent::DATA_DURATION_TYPE => $response['subscriptionType']->duration_type,
@@ -72,13 +72,14 @@ class PaymentController extends Controller
         return view('orders::payment_response', compact('response'));
     }
 
-    protected function createInvoice($userId){
+    protected function createInvoice($userId, $data){
 
         $path = base_path('packages/czone/orders/src/public/invoices/');
         $file = $path . 'subscription_activated_' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        $pdf->loadHTML('<h1>Test</h1>')
+        //$pdf->loadHTML('<h1>Test</h1>')
+        $pdf->loadView('orders::invoice', $data)
             ->setPaper('a4', 'landscape')
             ->save($file)
         ;

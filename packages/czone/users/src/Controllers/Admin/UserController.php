@@ -3,6 +3,7 @@
 namespace Czone\Users\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Czone\Authorization\Services\AuthorizationService;
 use Czone\Users\Models\User;
 use Czone\Users\Services\UserService;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -17,10 +18,12 @@ use Redirect;
 class UserController extends Controller
 {
     protected $_userService;
+    protected $_authorizationService;
 
-    public function __construct(UserService $userService)
+    public function __construct(UserService $userService, AuthorizationService $authorizationService)
     {
         $this->_userService = $userService;
+        $this->_authorizationService = $authorizationService;
     }
 
     public function index($type = null)
@@ -32,7 +35,10 @@ class UserController extends Controller
             }else{
                 $users = $this->_userService->getUsers([]);
             }
-            return view('users::admin.list', compact('users', 'type'));
+
+            $roles = $this->_authorizationService->getRoles([]);
+
+            return view('users::admin.list', compact('users', 'type', 'roles'));
         }else{
             throw new AuthorizationException('You are not authorized');
         }
@@ -44,8 +50,9 @@ class UserController extends Controller
 
         if($this->_userService->canEditUser($userId, $id)){
             $user = $this->_userService->getUserById($id);
+            $userRole = $this->_userService->getUserRole($id);
             //return view('users::admin.create', compact('user'));
-            return response()->json(['user' => $user]);
+            return response()->json(['user' => $user, 'userRole' => $userRole]);
         }else{
             throw new AuthorizationException('You are not authorized');
         }

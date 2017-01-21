@@ -23,8 +23,15 @@ class RoleController extends Controller
 
     public function roleList()
     {
-        $roles = Role::all();
-        return view('authorization::roles.index', compact('roles'));
+        $userId = \Auth::id();
+
+        if($this->_authorizationService->canViewRole($userId)){
+            $roles = $this->_authorizationService->getRoles([]);
+            return view('authorization::roles.index', compact('roles'));
+
+        }else{
+            throw new AuthorizationException('You are not authorized');
+        }
     }
 
     public function create()
