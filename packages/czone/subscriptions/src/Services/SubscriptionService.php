@@ -3,8 +3,10 @@ namespace Czone\Subscriptions\Services;
 
 use Czone\Authorization\Services\AuthorizationService;
 use Czone\Orders\Models\Order;
+use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Subscriptions\Models\SubscriptionType;
+use Illuminate\Support\Facades\App;
 
 class SubscriptionService{
 
@@ -34,7 +36,7 @@ class SubscriptionService{
 
     public function getSubscriptionById(int $subscriptionId){
 
-        return Subscription::select('subscriptions.subscription_id', 'subscriptions.user_id', 'subscriptions.subscription_type_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'subscription_types.title')
+        return Subscription::select('subscriptions.subscription_id', 'subscriptions.user_id', 'subscriptions.subscription_type_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'subscription_types.title', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount')
             ->join('users', 'users.id', '=', 'subscriptions.user_id')
             ->join('subscription_types', 'subscription_types.subscription_type_id', '=', 'subscriptions.subscription_type_id')
             ->where('subscriptions.subscription_id', $subscriptionId)
@@ -65,9 +67,9 @@ class SubscriptionService{
 
     public function editSubscription(int $subscriptionId, array $subscription){
 
-        return Subscription::where('subscription_id', $subscriptionId)
-            ->update(['subscription_type_id' => $subscription['subscription_type_id'], 'user_id' => $subscription['user_id'], 'starting_from' => $subscription['starting_from'], 'expiring_at' => $subscription['expiring_at'], 'remarks' => $subscription['remarks']])
-        ;
+        $subscriptionObj = Subscription::findOrFail($subscriptionId);
+        $subscriptionObj->update($subscription);
+        return $subscriptionObj;
     }
 
     public function canDeleteSubscription(int $user_id, int $subscriptionId){
@@ -81,7 +83,7 @@ class SubscriptionService{
         $subscription->delete();
     }
 
-    public function activateSubscription(int $orderId, int $createdBy){
+    public function activateSubscription(int $orderId, $user){
 
         $order = Order::findOrFail($orderId);
         $subscriptionType = SubscriptionType::findOrFail($order->subscription_type_id);
@@ -92,8 +94,19 @@ class SubscriptionService{
         $subscription->starting_from = date('Y-m-d');
         $subscription->expiring_at = $this->calculateExpiringAt($subscriptionType);
         $subscription->remarks = '';
-        $subscription->created_by = $createdBy;
+        $subscription->created_by = $user->id;
         $subscription->save();
+
+        $subscription = $this->getSubscriptionById($subscription->subscription_id);
+
+        $file = $this->createInvoice($order->user_id, $subscription);
+
+        event(new SubscriptionActivatedEvent($user, [
+            SubscriptionActivatedEvent::DATA_DURATION_TYPE => $subscription->duration_type,
+            SubscriptionActivatedEvent::DATA_DURATION => $subscription->duration,
+            SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,
+            SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf'
+        ]));
 
         return $subscription;
     }
@@ -115,5 +128,20 @@ class SubscriptionService{
                 $expiringAt = date('Y-m-d', strtotime("$duration days"));
         }
         return $expiringAt;
+    }
+
+    protected function createInvoice($userId, $data){
+
+        $path = base_path('packages/czone/orders/src/public/invoices/');
+        $file = $path . 'subscription_activated_' . $userId . '.pdf';
+
+        $pdf = App::make('dompdf.wrapper');
+        //$pdf->loadHTML('<h1>Test</h1>')
+        $pdf->loadView('orders::invoice', $data)
+            ->setPaper('a4', 'landscape')
+            ->save($file)
+        ;
+
+        return $file;
     }
 }

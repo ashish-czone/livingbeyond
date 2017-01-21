@@ -53,6 +53,8 @@ class SubscriptionController extends Controller
             if($id){
                 if($this->_subscriptionService->canEditSubscription($userId, $id)){
                     $response = $this->_subscriptionService->editSubscription($id, $request);
+                    $subscription = $this->_subscriptionService->getSubscriptionById($response->subscription_id);
+                    $response = ['success' => 1, 'subscription' => $subscription];
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
@@ -61,7 +63,6 @@ class SubscriptionController extends Controller
                 if($this->_subscriptionService->canAddSubscription($userId)){
                     $request['created_by'] = $userId;
                     $response = $this->_subscriptionService->addSubscription($request);
-                    $response['action'] = 'add';
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
@@ -90,7 +91,8 @@ class SubscriptionController extends Controller
 
         $userId = \Auth::id();
         if($this->_subscriptionService->canDeleteSubscription($userId, $id)){
-            $response = $this->_subscriptionService->deleteSubscription($id);
+            $this->_subscriptionService->deleteSubscription($id);
+            $response = ['success' => 1];
         }else{
             $response = ['success' => 0, 'message' => 'You are not authorized.'];
         }

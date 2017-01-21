@@ -11,9 +11,9 @@
     <tbody>
 
     <tr>
-        <td>{{$subscriptionType->title}}</td>
-        <td>{{$subscriptionType->duration}} {{ $subscriptionType->duration_type }}</td>
-        <td>Rs {{$subscriptionType->amount}}</td>
+        <td>{{$title}}</td>
+        <td>{{$duration}} {{ $duration_type }}</td>
+        <td>Rs {{$amount}}</td>
     </tr>
 
 </table>

@@ -43,13 +43,9 @@ class SubscriptionTypeService
 
     public function addSubscriptionType($subscriptionType){
 
-        try{
-            $subscriptionType = SubscriptionType:: create($subscriptionType);
-            $result = ['success' => 1, 'subscriptionType' => $subscriptionType];
-        }catch (Exception $e){
-            $result = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $result;
+        $subscriptionTypeObj = new SubscriptionType();
+        $subscriptionTypeObj->save($subscriptionType);
+        return $subscriptionTypeObj;
     }
 
     public function canEditSubscriptionType($user_id, $subscriptionTypeId){
@@ -59,18 +55,9 @@ class SubscriptionTypeService
 
     public function editSubscriptionType(int $subscriptionTypeId, array $subscriptionType){
 
-        try{
-            SubscriptionType::where('subscription_type_id', $subscriptionTypeId)
-                ->update(['title' => $subscriptionType['title'], 'description' => $subscriptionType['description'], 'duration_type' => $subscriptionType['duration_type'], 'duration' => $subscriptionType['duration'], 'amount' => $subscriptionType['amount']])
-                ;
-
-            $subscriptionType = $this->getSubscriptionTypeById($subscriptionTypeId);
-            $result = ['success' => 1, 'subscriptionType' => $subscriptionType];
-
-        }catch (Exception $e){
-            $result = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $result;
+        $subscriptionTypeObj = SubscriptionType::findOrFail($subscriptionTypeId);
+        $subscriptionTypeObj->update($subscriptionType);
+        return $subscriptionTypeObj;
     }
 
     public function canDeleteSubscriptionType(int $user_id, int $subscriptionTypeId){
@@ -81,12 +68,6 @@ class SubscriptionTypeService
     public function deleteSubscriptionType(int $subscriptionTypeId){
 
         $subscriptionType = SubscriptionType::findOrFail($subscriptionTypeId);
-        try{
-            $subscriptionType->delete();
-            return ['success' => 1];
-        }catch (Exception $e){
-            $message = $e->getMessage();
-            return ['success' => 1, 'message' =>$message];
-        }
+        $subscriptionType->delete();
     }
 }

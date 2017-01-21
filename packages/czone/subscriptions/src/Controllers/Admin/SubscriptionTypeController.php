@@ -43,6 +43,7 @@ class SubscriptionTypeController extends Controller
     }
 
     public function store($id = Null){
+
         $userId = \Auth::id();
         $request = Request::all();
 
@@ -56,8 +57,8 @@ class SubscriptionTypeController extends Controller
 
             if($id){
                 if($this->_subscriptionTypeService->canEditSubscriptionType($userId, $id)){
-                    $response = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
-                    $response['action'] = 'edit';
+                    $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
+                    $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
@@ -95,7 +96,8 @@ class SubscriptionTypeController extends Controller
 
         $userId = \Auth::id();
         if($this->_subscriptionTypeService->canDeleteSubscriptionType($userId, $id)){
-            $response = $this->_subscriptionTypeService->deleteSubscriptionType($id);
+            $this->_subscriptionTypeService->deleteSubscriptionType($id);
+            $response = ['success' => 1];
         }else{
             $response = ['success' => 0, 'message' => 'You are not authorized.'];
         }
