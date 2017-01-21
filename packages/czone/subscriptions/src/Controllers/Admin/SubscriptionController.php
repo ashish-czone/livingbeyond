@@ -51,7 +51,7 @@ class SubscriptionController extends Controller
         if ($validator->passes()) {
 
             if($id){
-                if($this->_subscriptionService->canEditSubscription($userId, $id)){
+                if($this->_subscriptionService->canEditSubscription($userId)){
                     $response = $this->_subscriptionService->editSubscription($id, $request);
                     $subscription = $this->_subscriptionService->getSubscriptionById($response->subscription_id);
                     $response = ['success' => 1, 'subscription' => $subscription];
@@ -77,7 +77,7 @@ class SubscriptionController extends Controller
 
         $userId = \Auth::id();
 
-        if($this->_subscriptionService->canEditSubscription($userId, $id)){
+        if($this->_subscriptionService->canEditSubscription($userId)){
 
             $subscription = $this->_subscriptionService->getSubscriptionById($id);
 
@@ -90,7 +90,7 @@ class SubscriptionController extends Controller
     public function destroy($id){
 
         $userId = \Auth::id();
-        if($this->_subscriptionService->canDeleteSubscription($userId, $id)){
+        if($this->_subscriptionService->canDeleteSubscription($userId)){
             $this->_subscriptionService->deleteSubscription($id);
             $response = ['success' => 1];
         }else{

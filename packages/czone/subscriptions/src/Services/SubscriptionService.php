@@ -10,11 +10,6 @@ use Illuminate\Support\Facades\App;
 
 class SubscriptionService{
 
-    const DURATION_TYPE_YEAR = 'Y';
-    const DURATION_TYPE_MONTH = 'M';
-    const DURATION_TYPE_DAY = 'D';
-
-
     protected $_authorizationService;
 
     public function __construct(AuthorizationService $authorizationService)
@@ -29,10 +24,7 @@ class SubscriptionService{
 
     public function getSubscriptions(array $criteria = []){
 
-        $query = Subscription::select('subscriptions.subscription_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'subscription_types.title')
-            ->join('users', 'users.id', '=', 'subscriptions.user_id')
-            ->join('subscription_types', 'subscription_types.subscription_type_id', '=', 'subscriptions.subscription_type_id')
-        ;
+        $query = $this->getBaseQuery();
 
         $result = $query->get();
 
@@ -41,12 +33,21 @@ class SubscriptionService{
 
     public function getSubscriptionById(int $subscriptionId){
 
-        return Subscription::select('subscriptions.subscription_id', 'subscriptions.user_id', 'subscriptions.subscription_type_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'subscription_types.title', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount')
-            ->join('users', 'users.id', '=', 'subscriptions.user_id')
-            ->join('subscription_types', 'subscription_types.subscription_type_id', '=', 'subscriptions.subscription_type_id')
+        $query = $this->getBaseQuery();
+
+        return $query
             ->where('subscriptions.subscription_id', $subscriptionId)
             ->first()
         ;
+
+    }
+
+    protected function getBaseQuery(){
+
+        return Subscription::select('subscriptions.subscription_id', 'subscriptions.user_id', 'subscriptions.subscription_type_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'subscription_types.title', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount')
+            ->join('users', 'users.id', '=', 'subscriptions.user_id')
+            ->join('subscription_types', 'subscription_types.subscription_type_id', '=', 'subscriptions.subscription_type_id')
+            ;
 
     }
 
@@ -61,8 +62,8 @@ class SubscriptionService{
 
     public function addSubscription(array $subscription){
 
-        $subscriptionObj = new Subscription();
-        return $subscriptionObj->save($subscription);
+        $subscriptionObj = Subscription::create($subscription);
+        return $subscriptionObj;
     }
 
     public function canEditSubscription($user_id){
@@ -77,7 +78,7 @@ class SubscriptionService{
         return $subscriptionObj;
     }
 
-    public function canDeleteSubscription(int $user_id, int $subscriptionId){
+    public function canDeleteSubscription(int $user_id){
 
         return $this->_authorizationService->hasPermission($user_id, Subscription::PERMISSION_CAN_DELETE_SUBSCRIPTIONS);
     }
@@ -116,41 +117,33 @@ class SubscriptionService{
         return $subscription;
     }
 
-    public function getDurationTypeOptions(){
-        return [
-            self::DURATION_TYPE_YEAR => 'Years',
-            self::DURATION_TYPE_MONTH => 'Months',
-            self::DURATION_TYPE_DAY => 'Days'
-        ];
-    }
-
     protected function calculateExpiringAt($subscription_type_id){
+
         $subscriptionType = SubscriptionType::findOrFail($subscription_type_id);
         $durationType = $subscriptionType->duration_type;
         $duration = $subscriptionType->duration;
         $expiringAt = '';
 
         switch ($durationType) {
-            case self::DURATION_TYPE_YEAR:
+            case SubscriptionTypeService::DURATION_TYPE_YEAR:
                 $expiringAt = date('Y-m-d', strtotime("$duration years"));
                 break;
-            case self::DURATION_TYPE_MONTH:
+            case SubscriptionTypeService::DURATION_TYPE_MONTH:
                 $expiringAt = date('Y-m-d', strtotime("$duration months"));
                 break;
-            case self::DURATION_TYPE_DAY:
+            case SubscriptionTypeService::DURATION_TYPE_DAY:
                 $expiringAt = date('Y-m-d', strtotime("$duration days"));
         }
         return $expiringAt;
     }
 
-    protected function createInvoice($userId, $data){
+    protected function createInvoice($userId, $subscription){
 
-        $path = storage_path('packages/czone/orders/src/public/invoices/');
+        $path = storage_path('app/public/invoice');
         $file = $path . 'subscription_activated_' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        //$pdf->loadHTML('<h1>Test</h1>')
-        $pdf->loadView('orders::invoice', $data)
+        $pdf->loadView('orders::invoice', $subscription)
             ->setPaper('a4', 'landscape')
             ->save($file)
         ;

@@ -179,6 +179,7 @@
                         if(response.body.success){
                             this.showModal = true;
                             this.modalTitle = 'Add Subscription';
+                            this.deleteUrl = '';
                             this.subscription = {};
                         }else{
                             this.$set(this, 'errors', response.body.message);

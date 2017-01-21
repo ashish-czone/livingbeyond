@@ -20,7 +20,7 @@
         <tr>
             <td><input name="subscription_type_id" type="radio" value="{{ $subscriptionType->subscription_type_id }}"> </td>
             <td>{{ $subscriptionType->title }}</td>
-            <td>{{ $subscriptionType->duration_type }}</td>
+            <td>{{ $durationTypes[$subscriptionType->duration_type] }}</td>
             <td>{{ $subscriptionType->duration }}</td>
             <td>Rs. {{ $subscriptionType->amount }}</td>
 

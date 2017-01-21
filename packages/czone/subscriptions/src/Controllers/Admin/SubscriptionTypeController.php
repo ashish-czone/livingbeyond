@@ -4,6 +4,7 @@ namespace Czone\Subscriptions\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Subscriptions\Models\SubscriptionType;
+use Czone\Subscriptions\Services\SubscriptionService;
 use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Request;
@@ -25,8 +26,9 @@ class SubscriptionTypeController extends Controller
         $user_id = \Auth::id();
         if($this->_subscriptionTypeService->canViewSubscriptionTypes($user_id)){
             $subscription_types = $this->_subscriptionTypeService->getSubscriptionTypes([]);
+            $durationTypes = json_encode($this->_subscriptionTypeService->getDurationTypeOptions());
             $saveUrl = route('admin.subscriptionType.create');
-            return view('subscriptions::admin.subscription_types', compact('subscription_types', 'saveUrl'));
+            return view('subscriptions::admin.subscription_types', compact('subscription_types', 'saveUrl', 'durationTypes'));
         }else{
             throw new AuthorizationException('You are not authorized');
         }
@@ -56,7 +58,7 @@ class SubscriptionTypeController extends Controller
         if ($validator->passes()) {
 
             if($id){
-                if($this->_subscriptionTypeService->canEditSubscriptionType($userId, $id)){
+                if($this->_subscriptionTypeService->canEditSubscriptionType($userId)){
                     $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
                     $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
                 }else{
@@ -82,7 +84,7 @@ class SubscriptionTypeController extends Controller
 
         $userId = \Auth::id();
 
-        if($this->_subscriptionTypeService->canEditSubscriptionType($userId, $id)){
+        if($this->_subscriptionTypeService->canEditSubscriptionType($userId)){
 
             $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($id);
 

@@ -31,8 +31,7 @@ class OrderService{
 
     public function addOrder(array $order){
 
-        $orderObj = new Order();
-        $orderObj->save($order);
+        $orderObj = Order::create($order);
         return $orderObj;
     }
 

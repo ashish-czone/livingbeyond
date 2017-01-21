@@ -7,6 +7,9 @@ use Czone\Subscriptions\Models\SubscriptionType;
 
 class SubscriptionTypeService
 {
+    const DURATION_TYPE_YEAR = 'Y';
+    const DURATION_TYPE_MONTH = 'M';
+    const DURATION_TYPE_DAY = 'D';
 
     protected $_subscription;
     protected $_authorizationService;
@@ -43,15 +46,11 @@ class SubscriptionTypeService
 
     public function addSubscriptionType($subscriptionType){
 
-        /*$subscriptionTypeObj = new SubscriptionType();
-        $subscriptionTypeObj->save($subscriptionType);
-        return $subscriptionTypeObj;*/
-
         $subscriptionTypeObj = SubscriptionType::create($subscriptionType);
         return $subscriptionTypeObj;
     }
 
-    public function canEditSubscriptionType($user_id, $subscriptionTypeId){
+    public function canEditSubscriptionType($user_id){
 
         return $this->_authorizationService->hasPermission($user_id, SubscriptionType::PERMISSION_CAN_EDIT_SUBSCRIPTION_TYPES);
     }
@@ -72,5 +71,13 @@ class SubscriptionTypeService
 
         $subscriptionType = SubscriptionType::findOrFail($subscriptionTypeId);
         $subscriptionType->delete();
+    }
+
+    public function getDurationTypeOptions(){
+        return [
+            self::DURATION_TYPE_YEAR => 'Years',
+            self::DURATION_TYPE_MONTH => 'Months',
+            self::DURATION_TYPE_DAY => 'Days'
+        ];
     }
 }

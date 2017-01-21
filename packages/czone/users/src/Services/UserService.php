@@ -55,15 +55,11 @@ class UserService{
         ;
 
         return $result;
-
     }
 
     public function getUserById(int $userId){
 
-        return User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.date_of_birth')
-            ->where('users.id', $userId)
-            ->first()
-            ;
+        return User::find($userId);
     }
 
     public function getUserRole(int $userId){
@@ -71,6 +67,7 @@ class UserService{
         $query = User::select('authorization_role.title', 'authorization_role.role_id')
             ->join('authorization_user_role', 'users.id', '=', 'authorization_user_role.user_id')
             ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
+            ->where('users.id', $userId)
         ;
 
         return $query->first();
@@ -84,15 +81,7 @@ class UserService{
     public function deleteUser($userId){
 
         $user = User::findOrFail($userId);
-        try{
-            $user->delete();
-            $message = 'User successfully deleted!';
-            $success = 1;
-        }catch (Exception $e){
-            $message = $e->getMessage();
-            $success = 0;
-        }
-        return ['success' => $success, 'message' =>$message];
+        $user->delete();
     }
 
     public function canEditUser($userId, $toBeDeletedUserId){
@@ -102,31 +91,17 @@ class UserService{
 
     public function editUser($id, $user){
 
-        try{
-            User::where('id', $id)
-                ->update(['name' => $user['name'], 'email' => $user['email'], 'mobile' => $user['mobile'], 'date_of_birth' => $user['date_of_birth']]);
-
-            $this->updateUserRole($user);
-
-            $user = $this->getUserById($id);
-            return ['success' => 1, 'message' => 'User successfully updated!', 'user' => $user];
-
-        }catch (Exception $e){
-            return ['success' => 0, 'message' => $e->getMessage()];
-        }
+        $userObj = User::findOrFail($id);
+        $userObj->update($user);
+        $this->updateUserRole($user);
+        return $userObj;
     }
 
     public function addUser($user){
 
-        try{
-            User::create($user);
-            $this->updateUserRole($user);
-
-            $result = ['success' => 1, 'user' => $user];
-        }catch (Exception $e){
-            $result = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $result;
+        $userRef = User::create($user);
+        $this->updateUserRole($user);
+        return $userRef;
     }
 
     protected function updateUserRole($user){

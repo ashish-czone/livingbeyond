@@ -66,11 +66,11 @@
                         <tbody>
 
                         <tr v-for="(subscriptionType, index) in subscriptionTypes">
-                            <td>@{{subscriptionType.title}}</td>
-                            <td>@{{subscriptionType.description}}</td>
-                            <td>@{{subscriptionType.duration_type}}</td>
-                            <td>@{{subscriptionType.duration}}</td>
-                            <td>@{{subscriptionType.amount}}</td>
+                            <td>@{{ subscriptionType.title }}</td>
+                            <td>@{{ subscriptionType.description }}</td>
+                            <td>@{{ durationTypes[subscriptionType.duration_type] }}</td>
+                            <td>@{{ subscriptionType.duration }}</td>
+                            <td>@{{ subscriptionType.amount }}</td>
                             <td align="center">
 
                                 <a href="#" @click.prevent="editSubscription(subscriptionType.edit_url, subscriptionType.update_url, index)">Update</a>
@@ -113,7 +113,11 @@
                             <div class="form-group">
                                 <label>Duration Type</label>
                                 <p class="control has-icon has-icon-right">
-                                    <input type="text" name="title" class="form-control" v-model="subscriptionType.duration_type" value="">
+                                    <select v-model="subscriptionType.duration_type" class="form-control">
+                                        <option v-for="(durationType, index) in durationTypes" :value="index">
+                                            @{{ durationType }}
+                                        </option>
+                                    </select>
                                 </p>
                             </div>
 
@@ -165,6 +169,7 @@
         el: '#subscription-Types-grid',
         data: {
             subscriptionTypes: {!! $subscription_types or '' !!},
+            durationTypes: {!! $durationTypes or '' !!},
             saveUrl: '{!! $saveUrl !!}',
             errors: [],
             showModal: false,
@@ -181,7 +186,9 @@
                     if(response.body.success){
                         this.showModal = true;
                         this.modalTitle = 'Add Subscription Type';
+                        this.deleteUrl = '';
                         this.subscriptionType = {};
+                        this.subscriptionType.duration_type = 'M';
                     }else{
                         this.$set(this, 'errors', response.body.message);
                     }
