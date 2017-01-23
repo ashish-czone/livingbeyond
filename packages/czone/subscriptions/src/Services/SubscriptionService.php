@@ -10,18 +10,6 @@ use Illuminate\Support\Facades\App;
 
 class SubscriptionService{
 
-    protected $_authorizationService;
-
-    public function __construct(AuthorizationService $authorizationService)
-    {
-        $this->_authorizationService = $authorizationService;
-    }
-
-    public function canViewSubscriptions(int $user_id){
-
-        return $this->_authorizationService->hasPermission($user_id, Subscription::PERMISSION_CAN_VIEW_SUBSCRIPTIONS);
-    }
-
     public function getSubscriptions(array $criteria = []){
 
         $query = $this->getBaseQuery();
@@ -55,20 +43,10 @@ class SubscriptionService{
 
     }
 
-    public function canAddSubscription(int $user_id){
-
-        return $this->_authorizationService->hasPermission($user_id, Subscription::PERMISSION_CAN_ADD_SUBSCRIPTIONS);
-    }
-
     public function addSubscription(array $subscription){
 
         $subscriptionObj = Subscription::create($subscription);
         return $subscriptionObj;
-    }
-
-    public function canEditSubscription($user_id){
-
-        return $this->_authorizationService->hasPermission($user_id, Subscription::PERMISSION_CAN_EDIT_SUBSCRIPTIONS);
     }
 
     public function editSubscription(int $subscriptionId, array $subscription){
@@ -76,11 +54,6 @@ class SubscriptionService{
         $subscriptionObj = Subscription::findOrFail($subscriptionId);
         $subscriptionObj->update($subscription);
         return $subscriptionObj;
-    }
-
-    public function canDeleteSubscription(int $user_id){
-
-        return $this->_authorizationService->hasPermission($user_id, Subscription::PERMISSION_CAN_DELETE_SUBSCRIPTIONS);
     }
 
     public function deleteSubscription(int $subscriptionId){

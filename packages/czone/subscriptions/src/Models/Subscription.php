@@ -37,7 +37,7 @@ class Subscription extends Model
     }
 
     public function getEditUrlAttribute(){
-        return route('admin.subscription.edit', $this->subscription_id);
+        return route('admin.subscription.edit', ['subscription_id' => $this->subscription_id, 'XDEBUG_SESSION_START' => 1]);
     }
 
     public function getSaveUrlAttribute(){

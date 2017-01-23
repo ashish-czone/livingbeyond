@@ -23,25 +23,15 @@ class SubscriptionTypeController extends Controller
 
     public function showTypes()
     {
-        $user_id = \Auth::id();
-        if($this->_subscriptionTypeService->canViewSubscriptionTypes($user_id)){
-            $subscription_types = $this->_subscriptionTypeService->getSubscriptionTypes([]);
-            $durationTypes = json_encode($this->_subscriptionTypeService->getDurationTypeOptions());
-            $saveUrl = route('admin.subscriptionType.create');
-            return view('subscriptions::admin.subscription_types', compact('subscription_types', 'saveUrl', 'durationTypes'));
-        }else{
-            throw new AuthorizationException('You are not authorized');
-        }
+        $subscription_types = $this->_subscriptionTypeService->getSubscriptionTypes([]);
+        $durationTypes = json_encode($this->_subscriptionTypeService->getDurationTypeOptions());
+        $saveUrl = route('admin.subscriptionType.create');
+        return view('subscriptions::admin.subscription_types', compact('subscription_types', 'saveUrl', 'durationTypes'));
     }
 
     public function create(){
 
-        $user_id = \Auth::id();
-        if($this->_subscriptionTypeService->canAddSubscriptionType($user_id)){
-            return response()->json(['success' => 1]);
-        }else{
-            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
-        }
+        return response()->json(['success' => 1]);
     }
 
     public function store($id = Null){
@@ -58,21 +48,13 @@ class SubscriptionTypeController extends Controller
         if ($validator->passes()) {
 
             if($id){
-                if($this->_subscriptionTypeService->canEditSubscriptionType($userId)){
-                    $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
-                    $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
-                }else{
-                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
-                }
+                $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
+                $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
 
             }else{
-                if($this->_subscriptionTypeService->canAddSubscriptionType($userId, $id)){
-                    $request['created_by'] = $userId;
-                    $subscriptionType = $this->_subscriptionTypeService->addSubscriptionType($request);
-                    $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
-                }else{
-                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
-                }
+                $request['created_by'] = $userId;
+                $subscriptionType = $this->_subscriptionTypeService->addSubscriptionType($request);
+                $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
             }
         }else{
             $response = ['success' => 0, 'message' => $validator];
@@ -96,14 +78,8 @@ class SubscriptionTypeController extends Controller
 
     public function destroy($id){
 
-        $userId = \Auth::id();
-        if($this->_subscriptionTypeService->canDeleteSubscriptionType($userId, $id)){
-            $this->_subscriptionTypeService->deleteSubscriptionType($id);
-            $response = ['success' => 1];
-        }else{
-            $response = ['success' => 0, 'message' => 'You are not authorized.'];
-        }
-        return response()->json($response);
+        $this->_subscriptionTypeService->deleteSubscriptionType($id);
+        return response()->json(['success' => 1]);
     }
 
 

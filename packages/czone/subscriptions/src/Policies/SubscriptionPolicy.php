@@ -2,6 +2,7 @@
 
 namespace Czone\Subscriptions\Policies;
 
+use Czone\Authorization\Services\AuthorizationService;
 use Czone\Core\Policies\ModelPolicy;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Users\Models\User;
@@ -15,9 +16,24 @@ class SubscriptionPolicy extends ModelPolicy
         $this->_authorizationService = $authorizationService;
     }
 
-    public function edit(User $user){
+    public function edit(User $user, $subscriptionId){
 
-        return $this->_authorizationService->hasPermission($user->user_id, Subscription::PERMISSION_CAN_EDIT_SUBSCRIPTIONS);
+        return $this->_authorizationService->hasPermission($user->id, Subscription::PERMISSION_CAN_EDIT_SUBSCRIPTIONS);
+    }
+
+    public function delete(User $user, $subscriptionId){
+
+        return $this->_authorizationService->hasPermission($user->id, Subscription::PERMISSION_CAN_DELETE_SUBSCRIPTIONS);
+    }
+
+    public function view(User $user){
+
+        return $this->_authorizationService->hasPermission($user->id, Subscription::PERMISSION_CAN_VIEW_SUBSCRIPTIONS);
+    }
+
+    public function add(User $user, $subscriptionId = null){
+
+        return $this->_authorizationService->hasPermission($user->id, Subscription::PERMISSION_CAN_ADD_SUBSCRIPTIONS);
     }
 
 }

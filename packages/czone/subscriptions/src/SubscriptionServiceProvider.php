@@ -2,7 +2,9 @@
 
 namespace Czone\Subscriptions;
 use Czone\Subscriptions\Models\Subscription;
+use Czone\Subscriptions\Models\SubscriptionType;
 use Czone\Subscriptions\Policies\SubscriptionPolicy;
+use Czone\Subscriptions\Policies\SubscriptionTypePolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;
@@ -45,6 +47,8 @@ class SubscriptionServiceProvider extends ServiceProvider {
         );
 
         Gate::policy(Subscription::class, SubscriptionPolicy::class);
+        Gate::policy(SubscriptionType::class, SubscriptionTypePolicy::class);
+
         //-------
         $menu_items = self::menu();
         Menu::addItems($menu_items);

@@ -20,24 +20,14 @@ class SubscriptionController extends Controller
 
     public function index(){
 
-        $user_id = \Auth::id();
-        if($this->_subscriptionService->canViewSubscriptions($user_id)){
-            $subscriptions = $this->_subscriptionService->getSubscriptions([]);
-            $saveUrl = route('admin.subscription.create');
-            return view('subscriptions::admin.index', compact('subscriptions', 'saveUrl'));
-        }else{
-            throw new AuthorizationException('You are not authorized');
-        }
+        $subscriptions = $this->_subscriptionService->getSubscriptions();
+        $saveUrl = route('admin.subscription.create');
+        return view('subscriptions::admin.index', compact('subscriptions', 'saveUrl'));
     }
 
     public function create(){
 
-        $user_id = \Auth::id();
-        if($this->_subscriptionService->canAddSubscription($user_id)){
-            return response()->json(['success' => 1]);
-        }else{
-            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
-        }
+        return response()->json(['success' => 1]);
     }
 
     public function store($id = Null){
@@ -51,22 +41,14 @@ class SubscriptionController extends Controller
         if ($validator->passes()) {
 
             if($id){
-                if($this->_subscriptionService->canEditSubscription($userId)){
-                    $response = $this->_subscriptionService->editSubscription($id, $request);
-                    $subscription = $this->_subscriptionService->getSubscriptionById($response->subscription_id);
-                    $response = ['success' => 1, 'subscription' => $subscription];
-                }else{
-                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
-                }
+                $subscription = $this->_subscriptionService->editSubscription($id, $request);
+                $subscription = $this->_subscriptionService->getSubscriptionById($subscription->subscription_id);
 
             }else{
-                if($this->_subscriptionService->canAddSubscription($userId)){
-                    $request['created_by'] = $userId;
-                    $response = $this->_subscriptionService->addSubscription($request);
-                }else{
-                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
-                }
+                $request['created_by'] = $userId;
+                $subscription = $this->_subscriptionService->addSubscription($request);
             }
+            $response = ['success' => 1, 'subscription' => $subscription];
         }else{
             $response = ['success' => 0, 'message' => $validator];
         }
@@ -75,28 +57,14 @@ class SubscriptionController extends Controller
 
     public function edit($id){
 
-        $userId = \Auth::id();
-
-        if($this->_subscriptionService->canEditSubscription($userId)){
-
-            $subscription = $this->_subscriptionService->getSubscriptionById($id);
-
-            return response()->json(['success' => 1, 'subscription' => $subscription]);
-        }else{
-            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
-        }
+        $subscription = $this->_subscriptionService->getSubscriptionById($id);
+        return response()->json(['success' => 1, 'subscription' => $subscription]);
     }
 
     public function destroy($id){
 
-        $userId = \Auth::id();
-        if($this->_subscriptionService->canDeleteSubscription($userId)){
-            $this->_subscriptionService->deleteSubscription($id);
-            $response = ['success' => 1];
-        }else{
-            $response = ['success' => 0, 'message' => 'You are not authorized.'];
-        }
-        return response()->json($response);
+        $this->_subscriptionService->deleteSubscription($id);
+        return response()->json(['success' => 1]);
     }
 
 }
