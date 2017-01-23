@@ -1,6 +1,9 @@
 <?php
 
 namespace Czone\Subscriptions;
+use Czone\Subscriptions\Models\Subscription;
+use Czone\Subscriptions\Policies\SubscriptionPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;
 use Illuminate\Support\Facades\Event;
@@ -28,7 +31,6 @@ class SubscriptionServiceProvider extends ServiceProvider {
             });
         //-----
         $this->loadViewsFrom(__DIR__.'/views', 'subscriptions');
-        $this->loadViewsFrom(__DIR__.'/admin/views', 'subscriptions');
 
         Event::listen(\Czone\Subscriptions\Events\SubscriptionActivatedEvent::class,
             \Czone\Subscriptions\Listeners\SubscriptionActivatedEventListener::class
@@ -42,6 +44,7 @@ class SubscriptionServiceProvider extends ServiceProvider {
             \Czone\Subscriptions\Listeners\SubscriptionExpiringEventListener::class
         );
 
+        Gate::policy(Subscription::class, SubscriptionPolicy::class);
         //-------
         $menu_items = self::menu();
         Menu::addItems($menu_items);
