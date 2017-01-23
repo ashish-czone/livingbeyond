@@ -8,7 +8,6 @@ use Czone\Users\Models\User;
 use AppHttpRequests;
 use JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;
-use DB;
 
 class AuthenticateController extends Controller
 {
@@ -51,8 +50,7 @@ class AuthenticateController extends Controller
 
         $user_details = JWTAuth::authenticate($token);
 
-        DB::table('users')
-            ->where('id', $user_details->id)
+        User::where('id', $user_details->id)
             ->update(['last_logged_in' => date('Y-m-d H:i:s')])
             ;
 

@@ -82,16 +82,16 @@ class RoleController extends Controller
 
             if($id){
                 if($this->_authorizationService->canEditRole($userId, $id)){
-                    $response = $this->_authorizationService->editRole($id, $request);
-                    $response['action'] = 'edit';
+                    $role = $this->_authorizationService->editRole($id, $request);
+                    $response = ['success' => 1, 'role' => $role];
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
 
             }else{
                 if($this->_authorizationService->canAddRole($userId, $id)){
-                    $response = $this->_authorizationService->addRole($request);
-                    $response['action'] = 'add';
+                    $role = $this->_authorizationService->addRole($request);
+                    $response = ['success' => 1, 'role' => $role];
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
@@ -105,8 +105,9 @@ class RoleController extends Controller
     public function destroy($id)
     {
         $userId = \Auth::id();
-        if($this->_authorizationService->canDeleteRole($userId, $id)){
-            $response = $this->_authorizationService->deleteRole($id);
+        if($this->_authorizationService->canDeleteRole($userId)){
+            $this->_authorizationService->deleteRole($id);
+            $response = ['success' => 1];
         }else{
             $response = ['success' => 0, 'message' => 'You are not authorized.'];
         }

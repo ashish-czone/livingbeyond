@@ -10,7 +10,7 @@ class NotificationTemplate extends Model
     protected $primaryKey = 'template_id';
     public $timestamps = false;
 
-    ///protected $fillable = ['name', 'email', 'message', 'created_at', 'updated_at'];
+    protected $fillable = ['event_id', 'channel', 'subject', 'body'];
 
     protected $appends = ['edit_url', 'save_url'];
 

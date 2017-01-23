@@ -2,7 +2,6 @@
 namespace Czone\Media\Services;
 
 use Czone\Notifications\Models\Media;
-use DB;
 
 class MediaService{
 
@@ -28,8 +27,7 @@ class MediaService{
 
     public function getFiles($data, $collection){
 
-        $query = DB::table('media')
-            ->select('uploadable_id', '	uploadable_type', 'collection', 'file_path')
+        $query = Media::select('uploadable_id', '	uploadable_type', 'collection', 'file_path')
             ->where('collection', $collection)
             ;
         return $query->get();

@@ -39,17 +39,15 @@ class AuthorizationService
         return $this->hasPermission($userId, 'roles.can_edit_role');
     }
 
-    public function canDeleteRole($userId, $roleId){
+    public function canDeleteRole($userId){
 
         return $this->hasPermission($userId, 'roles.can_delete_role');
     }
 
     public function getRoles(array $criteria){
 
-        $query = Role::select('authorization_role.role_id', 'authorization_role.title')
-            ;
+        return Role::all();
 
-        return $query->get();
     }
 
     public function getRoleById($roleId){
@@ -84,73 +82,38 @@ class AuthorizationService
 
     public function addRole($role){
 
-        try{
-            $roleRef = new Role();
-            $roleRef->title= $role['title'];
-            $roleRef->alias= $role['alias'];
-            $roleRef->save();
-
-            $roleId = $roleRef->role_id;
-            $rolePermission = $role['rolePermission'];
-            $response = $this->editRolePermission($roleId, $rolePermission);
-            if($response['success']){
-                $response = ['success' => 1, 'role' => $roleRef];
-            }
-
-        }catch (Exception $e){
-            $response = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $response;
+        $roleRef = Role::create($role);
+        $roleId = $roleRef->role_id;
+        $rolePermission = $role['rolePermission'];
+        $this->editRolePermission($roleId, $rolePermission);
+        return $roleRef;
     }
 
     public function editRole($roleId, $role){
 
-        try{
-            $roleRef = Role::findOrFail($roleId);
-            Role::where('role_id', $roleId)
-                ->update(['title' => $role['title'], 'alias' => $role['alias']]);
-
-            $rolePermission = $role['rolePermission'];
-            $response = $this->editRolePermission($roleId, $rolePermission);
-            if($response['success']){
-                $response = ['success' => 1, 'role' => $role];
-            }
-
-        }catch (Exception $e){
-            $response = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $response;
+        $roleRef = Role::findOrFail($roleId);
+        $roleRef->update(['title' => $role['title'], 'alias' => $role['alias']]);
+        $rolePermission = $role['rolePermission'];
+        $this->editRolePermission($roleId, $rolePermission);
+        return $roleRef;
     }
 
     public function editRolePermission($roleId, $rolePermissions){
 
-        try{
-            RolePermissionRef::where('role_id', '=', $roleId)->delete();
-            foreach ($rolePermissions as $permissionId)
-            {
-                $rolePermissionObj = new RolePermissionRef();
-                $rolePermissionObj->role_id = $roleId;
-                $rolePermissionObj->permission_id = $permissionId;
-                $rolePermissionObj->save();
-            }
-            $response = ['success' => 1];
-
-        }catch (Exception $e){
-            $response = ['success' => 0, 'message' => $e->getMessage()];
+        RolePermissionRef::where('role_id', '=', $roleId)->delete();
+        foreach ($rolePermissions as $permissionId)
+        {
+            $rolePermissionObj = new RolePermissionRef();
+            $rolePermissionObj->role_id = $roleId;
+            $rolePermissionObj->permission_id = $permissionId;
+            $rolePermissionObj->save();
         }
-        return $response;
     }
 
     public function deleteRole($roleId){
 
         $role = Role::findOrFail($roleId);
-        try{
-            $role->delete();
-            $response = ['success' => 1];
-        }catch (Exception $e){
-            $response = ['success' => 0, 'message' => $e->getMessage()];
-        }
-        return $response;
+        $role->delete();
     }
 
 }

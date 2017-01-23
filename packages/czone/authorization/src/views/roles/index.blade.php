@@ -204,7 +204,7 @@
                 this.$http.post(this.saveUrl, this.role).then((response) => {
                     if(response.body.success){
                         this.showModal = false;
-                        if(response.body.action == 'edit'){
+                        if(this.role.role_id){
                             this.roles[this.index] = response.body.role;
                         }else{
                             this.roles.push(response.body.role);

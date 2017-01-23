@@ -74,6 +74,7 @@ class SubscriptionTypeService
     }
 
     public function getDurationTypeOptions(){
+
         return [
             self::DURATION_TYPE_YEAR => 'Years',
             self::DURATION_TYPE_MONTH => 'Months',

@@ -93,7 +93,6 @@ class SubscriptionService{
 
         $order = Order::findOrFail($orderId);
 
-
         $subscription = new Subscription();
         $subscription->subscription_type_id = $order->subscription_type_id;
         $subscription->user_id = $order->user_id;

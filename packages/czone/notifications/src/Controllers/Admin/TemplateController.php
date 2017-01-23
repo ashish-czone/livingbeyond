@@ -51,7 +51,9 @@ class TemplateController extends Controller
 
             if ($validator->passes()) {
                 if($this->_templateService->canEditTemplate($userId, $id)){
-                    $response = $this->_templateService->editTemplate($id, $request);
+                    $this->_templateService->editTemplate($id, $request);
+                    $template = $this->_templateService->getTemplateById($id);
+                    $response = ['success' => 1, 'template' => $template];
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
