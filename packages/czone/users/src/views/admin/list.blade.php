@@ -57,33 +57,30 @@
 
                 <table class="table table-bordered">
                     <tbody>
-                    <tr>
-                        <th v-if="!type">Role </th>
-                        <th>User Name</th>
-                        <th>Email</th>
-                        <th style="width: 40px">Update</th>
-                        <th style="width: 40px">Delete</th>
-                    </tr>
+                        <tr>
+                            <th>User Name</th>
+                            <th>Email</th>
+                            <th v-if="!type">Role </th>
+                            <th style="width: 40px">Update</th>
+                            <th style="width: 40px">Delete</th>
+                        </tr>
 
-                    <tr v-for="(user, index) in users">
+                        <tr v-for="(user, index) in users">
+                            <td>@{{user.name}}</td>
+                            <td>@{{user.email}}</td>
+                            <td v-if="!type">@{{user.role_title}}</td>
+                            <td>
+                                <a @click="editUser(user.edit_url, user.save_url, index)">Update</a>
+                            </td>
+                            <td>
+                                <a @click.prevent="deleteConfirmation(user.delete_url, index)">Delete</a>
+                            </td>
+                        </tr>
 
-
-                        <td v-if="!type">@{{user.role_title}}</td>
-                        <td>@{{user.name}}</td>
-                        <td>@{{user.email}}</td>
-                        <td>
-                            <a @click="editUser(user.edit_url, user.save_url, index)">Update</a>
-                        </td>
-                        <td>
-                            <a @click.prevent="deleteConfirmation(user.delete_url, index)">Delete</a>
-                        </td>
-
-                    </tr>
-
-                    <tr v-if="users == ''">
-                        <td v-if="type" colspan="4" align="center">No customers found.</td>
-                        <td v-else colspan="5" align="center">No users found.</td>
-                    </tr>
+                        <tr v-if="users == ''">
+                            <td v-if="type" colspan="4" align="center">No customers found.</td>
+                            <td v-else colspan="5" align="center">No users found.</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

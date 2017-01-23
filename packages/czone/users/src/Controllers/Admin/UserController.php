@@ -51,7 +51,6 @@ class UserController extends Controller
         if($this->_userService->canEditUser($userId, $id)){
             $user = $this->_userService->getUserById($id);
             $userRole = $this->_userService->getUserRole($id);
-            //return view('users::admin.create', compact('user'));
             return response()->json(['user' => $user, 'userRole' => $userRole]);
         }else{
             throw new AuthorizationException('You are not authorized');
@@ -68,11 +67,11 @@ class UserController extends Controller
 
             if ($validator->passes()) {
                 if($this->_userService->canEditUser($userId, $id)){
-                    $response = $this->_userService->editUser($id, $request);
+                    $user = $this->_userService->editUser($id, $request);
+                    $response = ['success' => 1, 'user' => $user];
                 }else{
                     $response = ['success' => 0, 'message' => 'You are not authorized.'];
                 }
-
             }else{
                 $response = ['success' => 0, 'message' => $validator];
             }
