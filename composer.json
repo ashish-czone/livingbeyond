@@ -39,7 +39,10 @@
             "Czone\\Media\\": "packages/czone/media/src",
             "Czone\\Subscriptions\\": "packages/czone/subscriptions/src",
             "Czone\\Orders\\": "packages/czone/orders/src",
-            "Czone\\Payments\\": "packages/czone/payments/src"
+            "Czone\\Payments\\": "packages/czone/payments/src",
+            "Czone\\Context\\": "packages/czone/context/src",
+            "Czone\\Contacts\\": "packages/czone/contacts/src",
+            "Spackage\\Test\\": "packages/spackage/test/src"
         }
     },
     "autoload-dev": {

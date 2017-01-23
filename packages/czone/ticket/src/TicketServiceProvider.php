@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Ticket;;
+namespace Czone\Ticket;
 
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;

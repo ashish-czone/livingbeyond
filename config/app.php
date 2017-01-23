@@ -202,7 +202,8 @@ return [
         Nexmo\Laravel\NexmoServiceProvider::class,
 
         Spackage\Test\TestServiceProvider::class,
-
+        Czone\Contacts\ContactsServiceProvider::class,
+        Czone\Context\ContextServiceProvider::class,
 
     ],
 
