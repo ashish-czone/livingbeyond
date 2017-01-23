@@ -55,6 +55,31 @@ class AuthorizationService
         return Role::find($roleId);
     }
 
+    public function getCustomerRoles(){
+
+        $query = $this->getBaseQuery();
+
+        return $query
+            ->where('authorization_role.admin', 0)
+            ->get()
+            ;
+    }
+
+    public function getAdminRoles(){
+
+        $query = $this->getBaseQuery();
+
+        return $query
+            ->where('authorization_role.admin', 1)
+            ->get()
+            ;
+    }
+
+    protected function getBaseQuery(){
+
+        return Role::select('authorization_role.*');
+    }
+
     public function getRolePermissions($id){
 
         $query = RolePermissionRef::select('permission_id')
@@ -92,7 +117,7 @@ class AuthorizationService
     public function editRole($roleId, $role){
 
         $roleRef = Role::findOrFail($roleId);
-        $roleRef->update(['title' => $role['title'], 'alias' => $role['alias']]);
+        $roleRef->update($role);
         $rolePermission = $role['rolePermission'];
         $this->editRolePermission($roleId, $rolePermission);
         return $roleRef;

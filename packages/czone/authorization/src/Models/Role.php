@@ -8,7 +8,7 @@ class Role extends Model
 {
     protected $table = 'authorization_role';
     protected $primaryKey = 'role_id';
-    protected $fillable = ['title', 'alias', 'created_at', 'updated_at'];
+    protected $fillable = ['title', 'alias', 'admin', 'created_at', 'updated_at'];
 
     protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 

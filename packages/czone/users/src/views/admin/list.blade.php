@@ -60,7 +60,7 @@
                         <tr>
                             <th>User Name</th>
                             <th>Email</th>
-                            <th v-if="!type">Role </th>
+
                             <th style="width: 40px">Update</th>
                             <th style="width: 40px">Delete</th>
                         </tr>
@@ -68,7 +68,7 @@
                         <tr v-for="(user, index) in users">
                             <td>@{{user.name}}</td>
                             <td>@{{user.email}}</td>
-                            <td v-if="!type">@{{user.role_title}}</td>
+
                             <td>
                                 <a @click="editUser(user.edit_url, user.save_url, index)">Update</a>
                             </td>
@@ -205,7 +205,7 @@
                     this.$http.get(url).then((response) => {
                         this.showModal = true;
                         this.user = response.body.user;
-                        this.userRole = (this.users[this.index].role_id)? this.users[this.index].role_id: '' ;
+                        this.userRole = response.body.userRole.role_id;
 
                     }, (response) => {
                         // error callback

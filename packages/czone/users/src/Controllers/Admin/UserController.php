@@ -32,11 +32,11 @@ class UserController extends Controller
         if($this->_userService->canViewTickets($userId)){
             if($type){
                 $users = $this->_userService->getCustomers([]);
+                $roles = $this->_authorizationService->getCustomerRoles([]);
             }else{
                 $users = $this->_userService->getUsers([]);
+                $roles = $this->_authorizationService->getAdminRoles([]);
             }
-
-            $roles = $this->_authorizationService->getRoles([]);
 
             return view('users::admin.list', compact('users', 'type', 'roles'));
         }else{

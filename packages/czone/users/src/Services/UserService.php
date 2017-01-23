@@ -29,10 +29,8 @@ class UserService{
 
     public function getUsers(array $criteria){
 
-        $query = User::select('users.id', 'users.name', 'users.email', 'authorization_role.title as role_title', 'authorization_role.role_id', 'authorization_user_role.user_role_id')
-            ->join('authorization_user_role', 'users.id', '=', 'authorization_user_role.user_id')
-            ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
-            ;
+        $query = $this->getBaseQuery();
+        $query->where('users.admin', 1);
 
         $result = $query->get()
             ;
@@ -43,18 +41,18 @@ class UserService{
 
     public function getCustomers(array $criteria){
 
-        $query = User::select('users.id', 'users.name', 'users.email')
-            ->whereNotExists(function ($query) {
-                $query->select(DB::raw(1))
-                    ->from('authorization_user_role')
-                    ->whereRaw('authorization_user_role.user_id = users.id');
-            })
-            ;
+        $query = $this->getBaseQuery();
+        $query->where('users.admin', 0);
 
         $result = $query->get()
         ;
 
         return $result;
+    }
+
+    protected function getBaseQuery(){
+
+        return User::select('users.*');
     }
 
     public function getUserById(int $userId){

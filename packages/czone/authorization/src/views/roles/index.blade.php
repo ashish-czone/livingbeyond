@@ -83,6 +83,12 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="checkbox">Is Admin</label>
+                    <input type="checkbox" id="checkbox" name="model" value="0" v-model="role.admin">
+
+                </div>
+
+                <div class="form-group">
                     <label>Permissions</label>
 
                     <table class="table table-bordered">
@@ -201,6 +207,7 @@
             },
             saveRole: function(){
                 this.role.rolePermission = this.rolePermission;
+                this.role.admin = (this.role.admin) ? 1: 0;
                 this.$http.post(this.saveUrl, this.role).then((response) => {
                     if(response.body.success){
                         this.showModal = false;
