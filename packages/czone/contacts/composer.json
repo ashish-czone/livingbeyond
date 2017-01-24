@@ -1,0 +1,16 @@
+{
+    "name": "czone/contacts",
+    "description": "Its a contact management package",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "saurabh",
+            "email": "saurabh@testmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "czone/menu": "1.0.0"
+    }
+}
