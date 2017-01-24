@@ -197,7 +197,7 @@
                 }else{
                     var url = this.saveUrl;
                 }
-
+                console.log(this.subscriptionType);
                 this.$http.post(url, this.subscriptionType).then((response) => {
                     if(response.body.success){
                         this.showModal = false;
