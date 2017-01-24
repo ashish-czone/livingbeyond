@@ -24,7 +24,7 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
     const PERMISSION_CAN_EDIT_USERS = 'users.can_edit_user';
     const PERMISSION_CAN_DELETE_USERS = 'users.can_delete_user';
 
-    protected $appends = ['edit_url', 'save_url', 'delete_url'];
+    protected $appends = ['edit_url', 'update_url', 'delete_url'];
 
     protected $fillable = ['email', 'name', 'mobile', 'password', 'created_at'];
 
@@ -55,8 +55,8 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
         return route('admin.user.edit', $this->id);
     }
 
-    public function getSaveUrlAttribute(){
-        return route('admin.user.store', $this->id);
+    public function getUpdateUrlAttribute(){
+        return route('admin.user.update', $this->id);
     }
 
 

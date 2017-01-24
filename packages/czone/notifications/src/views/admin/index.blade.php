@@ -79,7 +79,7 @@
                             <td>@{{template.subject}}</td>
                             <td>
 
-                                <a href="#" @click.prevent="editTemplate(template.edit_url, template.save_url, index)">Update</a>
+                                <a href="#" @click.prevent="editTemplate(template.edit_url, template.update_url, index)">Update</a>
                             </td>
                         </tr>
 
@@ -164,13 +164,13 @@
                     });
                 },
 
-                editTemplate: function(edit_url, save_url, index){
+                editTemplate: function(edit_url, update_url, index){
 
                     this.$http.get(edit_url).then((response) => {
                         if(response.body.success){
                             this.showModal = true;
                             this.index = index;
-                            this.saveUrl = save_url;
+                            this.saveUrl = update_url;
                             this.template = response.body.template;
                         }else{
                             this.$set(this, 'errors', response.body.message);

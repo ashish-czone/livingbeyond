@@ -16,7 +16,7 @@ class AuthorizationPolicy extends ModelPolicy
         $this->_authorizationService = $authorizationService;
     }
 
-    public function edit(User $user, $role_id){
+    public function edit(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_EDIT_ROLES);
     }
@@ -26,12 +26,12 @@ class AuthorizationPolicy extends ModelPolicy
         return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_VIEW_ROLES);
     }
 
-    public function add(User $user, $role_id = null){
+    public function add(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_ADD_ROLES);
     }
 
-    public function delete(User $user, $role_id){
+    public function delete(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_DELETE_ROLES);
     }

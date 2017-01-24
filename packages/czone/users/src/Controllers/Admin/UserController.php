@@ -39,44 +39,49 @@ class UserController extends Controller
         return view('users::admin.list', compact('users', 'type', 'roles'));
     }
 
-    public function edit($id){
+    public function edit(User $user){
 
-        $user = $this->_userService->getUserById($id);
-        $userRole = $this->_userService->getUserRole($id);
+        $userId = $user->id;
+        $user = $this->_userService->getUserById($userId);
+        $userRole = $this->_userService->getUserRole($userId);
         return response()->json(['user' => $user, 'userRole' => $userRole]);
     }
 
-    public function store($id = null){
+    public function store(){
 
-        $userId = \Auth::id();
         $request = Request::all();
+        $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
 
-        if($id){
-            $validator = Validator::make($request, ['name'  => 'required'], User::$validationMessages);
+        if ($validator->passes()) {
+            $response = $this->_userService->addUser($request);
 
-            if ($validator->passes()) {
-                $user = $this->_userService->editUser($id, $request);
-                $response = ['success' => 1, 'user' => $user];
-            }else{
-                $response = ['success' => 0, 'message' => $validator];
-            }
         }else{
-            $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
-
-            if ($validator->passes()) {
-                $response = $this->_userService->addUser($request);
-
-            }else{
-                $response = ['success' => 0, 'message' => $validator];
-            }
+            $response = ['success' => 0, 'message' => $validator];
         }
 
         return response()->json($response);
     }
 
-    public function destroy($id)
+    public function update(User $user){
+
+        $userId = $user->id;
+        $request = Request::all();
+        $validator = Validator::make($request, ['name'  => 'required'], User::$validationMessages);
+
+        if ($validator->passes()) {
+            $user = $this->_userService->editUser($userId, $request);
+            $response = ['success' => 1, 'user' => $user];
+        }else{
+            $response = ['success' => 0, 'message' => $validator];
+        }
+
+        return response()->json($response);
+    }
+
+    public function destroy(User $user)
     {
-        $this->_userService->deleteUser($id);
+        $userId = $user->id;
+        $this->_userService->deleteUser($userId);
         return response()->json(['success' => 1]);
     }
 }

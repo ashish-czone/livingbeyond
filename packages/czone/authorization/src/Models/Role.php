@@ -46,7 +46,7 @@ class Role extends Model
     }
 
     public function getUpdateUrlAttribute(){
-        return route('admin.role.store', ['role_id' => $this->role_id, 'XDEBUG_SESSION_START' => 1]);
+        return route('admin.role.update', $this->role_id);
     }
 
     public static function hasPermission($permission_arr = [], $user_id = NULL )

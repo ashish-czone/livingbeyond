@@ -15,7 +15,11 @@ class UserPolicy extends ModelPolicy
         $this->_authorizationService = $authorizationService;
     }
 
-    public function edit(User $user, $userId){
+    public function edit(User $user, User $userObj){
+
+        if($user->id == $userObj->id){
+            return true;
+        }
 
         return $this->_authorizationService->hasPermission($user->id, User::PERMISSION_CAN_EDIT_USERS);
     }
@@ -25,7 +29,11 @@ class UserPolicy extends ModelPolicy
         return $this->_authorizationService->hasPermission($user->id, User::PERMISSION_CAN_VIEW_USERS);
     }
 
-    public function delete(User $user){
+    public function delete(User $user, User $userObj){
+
+        if($user->id == $userObj->id){
+            return true;
+        }
 
         return $this->_authorizationService->hasPermission($user->id, User::PERMISSION_CAN_DELETE_USERS);
     }

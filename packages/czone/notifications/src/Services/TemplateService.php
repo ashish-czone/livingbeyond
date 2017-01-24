@@ -6,7 +6,7 @@ use Czone\Notifications\Models\NotificationTemplate;
 
 class TemplateService{
 
-    public function getTemplates(array $criteria){
+    public function getTemplates(array $criteria = []){
 
         $query = $this->getBaseQuery();
 

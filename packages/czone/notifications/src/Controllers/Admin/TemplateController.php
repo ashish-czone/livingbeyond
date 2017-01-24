@@ -20,31 +20,31 @@ class TemplateController extends Controller
 
     public function index(){
 
-        $templates = $this->_templateService->getTemplates([]);
+        $templates = $this->_templateService->getTemplates();
         return view('templates::admin.index', compact('templates'));
     }
 
-    public function edit($id){
+    public function edit(NotificationTemplate $notificationTemplate){
 
-        $template = $this->_templateService->getTemplateById($id);
+        $templateId = $notificationTemplate->template_id;
+        $template = $this->_templateService->getTemplateById($templateId);
         return response()->json(['success' => 1, 'template' => $template]);
     }
 
-    public function store($id = null){
+    public function update(NotificationTemplate $notificationTemplate){
 
+        $templateId = $notificationTemplate->template_id;
         $request = Request::all();
 
-        if($id){
-            $validator = Validator::make($request, NotificationTemplate::$validationRules, NotificationTemplate::$validationMessages);
+        $validator = Validator::make($request, NotificationTemplate::$validationRules, NotificationTemplate::$validationMessages);
 
-            if ($validator->passes()) {
-                $this->_templateService->editTemplate($id, $request);
-                $template = $this->_templateService->getTemplateById($id);
-                $response = ['success' => 1, 'template' => $template];
+        if ($validator->passes()) {
+            $this->_templateService->editTemplate($templateId, $request);
+            $template = $this->_templateService->getTemplateById($templateId);
+            $response = ['success' => 1, 'template' => $template];
 
-            }else{
-                $response = ['success' => 0, 'message' => $validator];
-            }
+        }else{
+            $response = ['success' => 0, 'message' => $validator];
         }
 
         return response()->json($response);

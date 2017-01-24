@@ -34,47 +34,54 @@ class RoleController extends Controller
         return response()->json(['success' => 1, 'permissions' => $permissions, 'groups' => $groups]);
     }
 
-    public function edit($id){
+    public function edit(Role $role){
 
-        $role = $this->_authorizationService->getRoleById($id);
-        $rolePermission = $this->_authorizationService->getRolePermissions($id)->keys()->all();
+        $roleId = $role->role_id;
+        $role = $this->_authorizationService->getRoleById($roleId);
+        $rolePermission = $this->_authorizationService->getRolePermissions($roleId)->keys()->all();
         $permissions = $this->_authorizationService->getPermissions();
         $groups = $this->_authorizationService->getGroups();
 
         return response()->json(['success' => 1, 'role' => $role, 'rolePermission' => $rolePermission, 'permissions' => $permissions, 'groups' => $groups]);
     }
 
-    public function store($id = Null)
+    public function store()
     {
-        $userId = \Auth::id();
         $request = Request::all();
-
-        $validationRules = Role::$validationRules;
-        if($id){
-            $validationRules = ['title'  => 'required'];
-        }
-        $validator = Validator::make($request, $validationRules, Role::$validationMessages);
+        $validator = Validator::make($request, Role::$validationRules, Role::$validationMessages);
 
         if ($validator->passes()) {
             $request['alias'] = str_slug($request['title'], '_');
-
-            if($id){
-                $role = $this->_authorizationService->editRole($id, $request);
-                $response = ['success' => 1, 'role' => $role];
-
-            }else{
-                $role = $this->_authorizationService->addRole($request);
-                $response = ['success' => 1, 'role' => $role];
-            }
+            $role = $this->_authorizationService->addRole($request);
+            $response = ['success' => 1, 'role' => $role];
         }else{
             $response = ['success' => 0, 'message' => $validator];
         }
         return Response::json($response);
     }
 
-    public function destroy($id)
+    public function update(Role $role){
+
+        $roleId = $role->role_id;
+        $request = Request::all();
+
+        $validationRules = ['title'  => 'required'];
+        $validator = Validator::make($request, $validationRules, Role::$validationMessages);
+
+        if ($validator->passes()) {
+            $request['alias'] = str_slug($request['title'], '_');
+            $role = $this->_authorizationService->editRole($roleId, $request);
+            $response = ['success' => 1, 'role' => $role];
+        }else{
+            $response = ['success' => 0, 'message' => $validator];
+        }
+        return Response::json($response);
+    }
+
+    public function destroy(Role $role)
     {
-        $this->_authorizationService->deleteRole($id);
+        $roleId = $role->role_id;
+        $this->_authorizationService->deleteRole($roleId);
         return response()->json(['success' => 1]);
     }
 

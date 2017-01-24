@@ -70,7 +70,7 @@
                             <td>@{{user.email}}</td>
 
                             <td>
-                                <a @click="editUser(user.edit_url, user.save_url, index)">Update</a>
+                                <a @click="editUser(user.edit_url, user.update_url, index)">Update</a>
                             </td>
                             <td>
                                 <a @click.prevent="deleteConfirmation(user.delete_url, index)">Delete</a>
@@ -196,9 +196,9 @@
                         this.$set(this, 'errors', response.body.message);
                     })
                 },
-                editUser: function(url, save_url, index){
+                editUser: function(url, update_url, index){
                     let user = this.users[index];
-                    this.saveUrl = save_url;
+                    this.saveUrl = update_url;
                     this.index = index;
                     this.modalTitle = (this.type == 'customer')? 'Edit Customer': 'Edit User';
 

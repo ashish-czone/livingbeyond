@@ -50,10 +50,10 @@ Route::group(['middleware' => ['web']], function () {
 
 
             Route::get('users/{type?}', ['as' => 'admin.user.index', 'uses' => 'Admin\UserController@index', 'middleware' => 'can:view,'.\Czone\Users\Models\User::class]);
-            Route::get('user/{id}/edit', ['as' => 'admin.user.edit', 'uses' => 'Admin\UserController@edit', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',id']);
-            Route::post('user/create/{id?}', ['as' => 'admin.user.store', 'uses' => 'Admin\UserController@store', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',id']);
-            Route::post('user/delete/{id}', ['as' => 'admin.user.delete', 'uses' => 'Admin\UserController@destroy', 'middleware' => 'can:delete,'.\Czone\Users\Models\User::class.',id']);
-
+            Route::get('user/{user}/edit', ['as' => 'admin.user.edit', 'uses' => 'Admin\UserController@edit', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',user']);
+            Route::post('user/store', ['as' => 'admin.user.store', 'uses' => 'Admin\UserController@store', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class]);
+            Route::post('user/delete/{user}', ['as' => 'admin.user.delete', 'uses' => 'Admin\UserController@destroy', 'middleware' => 'can:delete,'.\Czone\Users\Models\User::class.',user']);
+            Route::post('user/update/{user}', ['as' => 'admin.user.update', 'uses' => 'Admin\UserController@update', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',user']);
         });
 
     });

@@ -15,14 +15,14 @@ class NotificationTemplate extends Model
 
     protected $fillable = ['event_id', 'channel', 'subject', 'body'];
 
-    protected $appends = ['edit_url', 'save_url'];
+    protected $appends = ['edit_url', 'update_url'];
 
     public function getEditUrlAttribute(){
         return route('admin.template.edit', $this->template_id);
     }
 
-    public function getSaveUrlAttribute(){
-        return route('admin.template.store', $this->template_id);
+    public function getUpdateUrlAttribute(){
+        return route('admin.template.update', $this->template_id);
     }
 
     public static $validationRules = [
