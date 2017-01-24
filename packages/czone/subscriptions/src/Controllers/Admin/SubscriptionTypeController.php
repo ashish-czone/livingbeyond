@@ -64,16 +64,8 @@ class SubscriptionTypeController extends Controller
 
     public function edit($id){
 
-        $userId = \Auth::id();
-
-        if($this->_subscriptionTypeService->canEditSubscriptionType($userId)){
-
-            $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($id);
-
-            return response()->json(['success' => 1, 'subscriptionType' => $subscriptionType]);
-        }else{
-            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
-        }
+        $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($id);
+        return response()->json(['success' => 1, 'subscriptionType' => $subscriptionType]);
     }
 
     public function destroy($id){

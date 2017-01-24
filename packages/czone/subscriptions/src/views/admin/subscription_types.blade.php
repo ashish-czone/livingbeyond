@@ -43,7 +43,9 @@
             <div class="box" id="subscription-Types-grid">
 
                 <div class="box-header">
+                    @can('add', \Czone\Subscriptions\Models\SubscriptionType::class)
                     <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createSubscription()">Add New</button>
+                    @endcan
 
                     @if(Session::has('message'))
                     <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>

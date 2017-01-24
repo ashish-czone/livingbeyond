@@ -34,25 +34,10 @@ class SubscriptionTypeService
         return SubscriptionType::find($subscriptionTypeId);
     }
 
-    public function canViewSubscriptionTypes($user_id){
-
-        return $this->_authorizationService->hasPermission($user_id, SubscriptionType::PERMISSION_CAN_VIEW_SUBSCRIPTION_TYPES);
-    }
-
-    public function canAddSubscriptionType($user_id){
-
-        return $this->_authorizationService->hasPermission($user_id, SubscriptionType::PERMISSION_CAN_ADD_SUBSCRIPTION_TYPES);
-    }
-
     public function addSubscriptionType($subscriptionType){
 
         $subscriptionTypeObj = SubscriptionType::create($subscriptionType);
         return $subscriptionTypeObj;
-    }
-
-    public function canEditSubscriptionType($user_id){
-
-        return $this->_authorizationService->hasPermission($user_id, SubscriptionType::PERMISSION_CAN_EDIT_SUBSCRIPTION_TYPES);
     }
 
     public function editSubscriptionType(int $subscriptionTypeId, array $subscriptionType){
@@ -60,11 +45,6 @@ class SubscriptionTypeService
         $subscriptionTypeObj = SubscriptionType::findOrFail($subscriptionTypeId);
         $subscriptionTypeObj->update($subscriptionType);
         return $subscriptionTypeObj;
-    }
-
-    public function canDeleteSubscriptionType(int $user_id, int $subscriptionTypeId){
-
-        return $this->_authorizationService->hasPermission($user_id, SubscriptionType::PERMISSION_CAN_DELETE_SUBSCRIPTION_TYPES);
     }
 
     public function deleteSubscriptionType(int $subscriptionTypeId){

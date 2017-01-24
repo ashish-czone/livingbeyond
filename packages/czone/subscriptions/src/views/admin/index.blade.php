@@ -43,7 +43,10 @@
             <div class="box" id="subscriptions-grid">
 
                 <div class="box-header">
+
+                    @can('add', \Czone\Subscriptions\Models\Subscription::class)
                     <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createSubscription()">Add New</button>
+                    @endcan
 
                     @if(Session::has('message'))
                         <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
@@ -69,6 +72,7 @@
                             <td>@{{subscription.title}}</td>
                             <td>@{{subscription.starting_from}}</td>
                             <td>@{{subscription.expiring_at}}</td>
+
                             <td align="center">
 
                                 <a href="#" @click.prevent="editSubscription(subscription.edit_url, subscription.update_url, index)">Update</a>
