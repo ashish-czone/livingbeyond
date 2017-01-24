@@ -70,7 +70,7 @@ class AuthorizationService
         return $result;
     }
 
-    public function getPermissions(array $criteria){
+    public function getPermissions(array $criteria = []){
 
         $query = Permission::select('authorization_permission.permission_id', 'authorization_permission.title as permission','pg.group_id', 'pg.title as group')
             ->leftJoin('authorization_permission_group as pg', 'pg.group_id', '=', 'authorization_permission.group_id')

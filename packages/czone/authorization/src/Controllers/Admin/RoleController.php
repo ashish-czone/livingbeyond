@@ -29,7 +29,7 @@ class RoleController extends Controller
 
     public function create()
     {
-        $permissions = $this->_authorizationService->getPermissions([]);
+        $permissions = $this->_authorizationService->getPermissions();
         $groups = $this->_authorizationService->getGroups();
         return response()->json(['success' => 1, 'permissions' => $permissions, 'groups' => $groups]);
     }
@@ -38,7 +38,7 @@ class RoleController extends Controller
 
         $role = $this->_authorizationService->getRoleById($id);
         $rolePermission = $this->_authorizationService->getRolePermissions($id)->keys()->all();
-        $permissions = $this->_authorizationService->getPermissions([]);
+        $permissions = $this->_authorizationService->getPermissions();
         $groups = $this->_authorizationService->getGroups();
 
         return response()->json(['success' => 1, 'role' => $role, 'rolePermission' => $rolePermission, 'permissions' => $permissions, 'groups' => $groups]);

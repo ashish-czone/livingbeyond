@@ -2,6 +2,9 @@
 
 namespace Czone\Ticket;;
 
+use Czone\Ticket\Models\Ticket;
+use Czone\Authorization\Policies\TicketPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;
 
@@ -22,6 +25,8 @@ class TicketServiceProvider extends ServiceProvider
 
         $this->loadViewsFrom(__DIR__.'/views', 'ticket');
         $this->loadViewsFrom(__DIR__.'/admin/views', 'ticket');
+
+        Gate::policy(Ticket::class, TicketPolicy::class);
 
         $menu_items = self::menu();
         Menu::addItems($menu_items);
