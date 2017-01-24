@@ -30,7 +30,8 @@ class SubscriptionController extends Controller
         return response()->json(['success' => 1]);
     }
 
-    public function store($id = Null){
+    public function store(Subscription $subscription = Null){
+        $id = $subscription->subscription_id;
         $userId = \Auth::id();
         $request = Request::all();
 

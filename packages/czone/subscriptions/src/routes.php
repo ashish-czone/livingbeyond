@@ -18,7 +18,7 @@ Route::group(['middleware' => ['web']], function () {
 
         Route::get('subscriptions', ['as' => 'admin.subscription.index', 'uses' => 'Admin\SubscriptionController@index', 'middleware' => 'can:view,'.\Czone\Subscriptions\Models\Subscription::class]);
         Route::get('subscription/create', ['as' => 'admin.subscription.create', 'uses' => 'Admin\SubscriptionController@create', 'middleware' => 'can:add,'.\Czone\Subscriptions\Models\Subscription::class]);
-        Route::post('subscription/create/{subscription_id?}', ['as' => 'admin.subscription.store', 'uses' => 'Admin\SubscriptionController@store', 'middleware' => 'can:add,'.\Czone\Subscriptions\Models\Subscription::class.',subscription_id']);
+        Route::post('subscription/create/{subscription?}', ['as' => 'admin.subscription.store', 'uses' => 'Admin\SubscriptionController@store', 'middleware' => 'can:add,'.\Czone\Subscriptions\Models\Subscription::class.',subscription']);
         Route::post('subscription/delete/{subscription_id}', ['as' => 'admin.subscription.delete', 'uses' => 'Admin\SubscriptionController@destroy', 'middleware' => 'can:delete,'.\Czone\Subscriptions\Models\Subscription::class.',subscription_id']);
         Route::get('subscription/{subscription_id}/edit', ['as' => 'admin.subscription.edit', 'uses' => 'Admin\SubscriptionController@edit', 'middleware' => 'can:edit,'.\Czone\Subscriptions\Models\Subscription::class.',subscription_id']);
 

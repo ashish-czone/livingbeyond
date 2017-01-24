@@ -16,7 +16,7 @@ class SubscriptionPolicy extends ModelPolicy
         $this->_authorizationService = $authorizationService;
     }
 
-    public function edit(User $user, $subscriptionId){
+    public function edit(User $user, $subscription_id){
 
         return $this->_authorizationService->hasPermission($user->id, Subscription::PERMISSION_CAN_EDIT_SUBSCRIPTIONS);
     }
@@ -31,7 +31,7 @@ class SubscriptionPolicy extends ModelPolicy
         return $this->_authorizationService->hasPermission($user->id, Subscription::PERMISSION_CAN_VIEW_SUBSCRIPTIONS);
     }
 
-    public function add(User $user, $subscriptionId = null){
+    public function add(User $user, Subscription $subscription = null){
 
         return $this->_authorizationService->hasPermission($user->id, Subscription::PERMISSION_CAN_ADD_SUBSCRIPTIONS);
     }
