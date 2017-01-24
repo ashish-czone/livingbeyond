@@ -4,7 +4,10 @@ namespace Czone\Users;
 
 use Czone\Menu\Models\Menu;
 use Czone\Notifications\NotificationEventRegistry;
+use Czone\Users\Models\User;
+use Czone\Users\Policies\UserPolicy;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class UsersServiceProvider extends ServiceProvider
@@ -35,6 +38,8 @@ class UsersServiceProvider extends ServiceProvider
         Event::listen(\Czone\Users\Events\SignUpSendOtpEvent::class,
             \Czone\Users\Listeners\SignUpSendOtpEventListener::class
             );
+
+        Gate::policy(User::class, UserPolicy::class);
 
         $menu_items = self::menu();
         Menu::addItems($menu_items);

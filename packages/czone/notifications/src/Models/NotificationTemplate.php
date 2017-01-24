@@ -10,6 +10,9 @@ class NotificationTemplate extends Model
     protected $primaryKey = 'template_id';
     public $timestamps = false;
 
+    const PERMISSION_CAN_VIEW_TEMPLATES = 'templates.can_view_template';
+    const PERMISSION_CAN_EDIT_TEMPLATES = 'templates.can_edit_template';
+
     protected $fillable = ['event_id', 'channel', 'subject', 'body'];
 
     protected $appends = ['edit_url', 'save_url'];

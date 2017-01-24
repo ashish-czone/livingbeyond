@@ -15,18 +15,6 @@ class UserService{
 
     const UPLOADED_TYPE = 'users';
 
-    protected $_authorizationService;
-
-    public function __construct(AuthorizationService $authorizationService){
-
-        $this->_authorizationService = $authorizationService;
-    }
-
-    public function canViewTickets($userId){
-
-        return $this->_authorizationService->hasPermission($userId, 'users.can_view_user');
-    }
-
     public function getUsers(array $criteria){
 
         $query = $this->getBaseQuery();
@@ -71,20 +59,10 @@ class UserService{
         return $query->first();
     }
 
-    public function canDeleteUser($userId, $toBeDeletedUserId){
-
-        return $this->_authorizationService->hasPermission($userId, 'users.can_delete_user');
-    }
-
     public function deleteUser($userId){
 
         $user = User::findOrFail($userId);
         $user->delete();
-    }
-
-    public function canEditUser($userId, $toBeDeletedUserId){
-
-        return $this->_authorizationService->hasPermission($userId, 'users.can_edit_user');
     }
 
     public function editUser($id, $user){

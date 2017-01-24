@@ -47,34 +47,7 @@ class AuthorizationServiceProvider extends ServiceProvider
                 'route_alias' => 'role.list',
                 'route_url' => route('role.list'),
                 'children' => array(
-    )
-                /*'title' => 'Manage Roles',
-                'route_alias' => 'role.list',
-                'route_url' => '#',
-                'icon' => 'fa-cog',
-                'children' => array(
-                    array(
-                        'title' => 'Roles',
-                        'icon' => '',
-                        'route_alias' => 'role.list',
-                        'route_url' => route('role.list')),
-                    array(
-                        'title' => 'Groups',
-                        'icon' => '',
-                        'route_alias' => 'permissionGroup.list',
-                        'route_url' => route('permissionGroup.list')),
-                    array(
-                        'title' => 'Permissions',
-                        'icon' => '',
-                        'route_alias' => 'permission.list',
-                        'route_url' => route('permission.list')),
-                    array(
-                        'title' => 'Role Permissions',
-                        'icon' => '',
-                        'route_alias' => 'rolePermission.list',
-                        'route_url' => route('rolePermission.list')),
-
-                ),*/
+                )
             ),
 
         );

@@ -2,6 +2,9 @@
 
 namespace Czone\Notifications;
 use Czone\Menu\Models\Menu;
+use Czone\Notifications\Models\NotificationTemplate;
+use Czone\Notifications\Policies\TemplatePolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class NotificationServiceProvider extends ServiceProvider {
@@ -30,6 +33,8 @@ class NotificationServiceProvider extends ServiceProvider {
         Menu::addItems($menu_items);
 
         $this->loadViewsFrom(__DIR__.'/views', 'templates');
+
+        Gate::policy(NotificationTemplate::class, TemplatePolicy::class);
     }
 
     /**

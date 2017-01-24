@@ -20,6 +20,10 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
     protected $primaryKey = 'id';
     public $timestamps = false;
 
+    const PERMISSION_CAN_VIEW_USERS = 'users.can_view_user';
+    const PERMISSION_CAN_EDIT_USERS = 'users.can_edit_user';
+    const PERMISSION_CAN_DELETE_USERS = 'users.can_delete_user';
+
     protected $appends = ['edit_url', 'save_url', 'delete_url'];
 
     protected $fillable = ['email', 'name', 'mobile', 'password', 'created_at'];

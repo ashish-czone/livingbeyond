@@ -2,28 +2,9 @@
 
 namespace Czone\Notifications\Services;
 
-use Czone\Authorization\Services\AuthorizationService;
 use Czone\Notifications\Models\NotificationTemplate;
-use DB;
 
 class TemplateService{
-
-    protected $_authorizationService;
-
-    public function __construct(AuthorizationService $authorizationService)
-    {
-        $this->_authorizationService = $authorizationService;
-    }
-
-    public function canViewTemplates($userId){
-
-        return $this->_authorizationService->hasPermission($userId, 'templates.can_view_template');
-    }
-
-    public function canEditTemplate($userId){
-
-        return $this->_authorizationService->hasPermission($userId, 'templates.can_edit_template');
-    }
 
     public function getTemplates(array $criteria){
 
