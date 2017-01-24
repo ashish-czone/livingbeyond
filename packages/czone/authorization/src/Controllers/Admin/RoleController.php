@@ -23,47 +23,25 @@ class RoleController extends Controller
 
     public function roleList()
     {
-        $userId = \Auth::id();
-
-        if($this->_authorizationService->canViewRole($userId)){
-            $roles = $this->_authorizationService->getRoles([]);
-            return view('authorization::roles.index', compact('roles'));
-
-        }else{
-            throw new AuthorizationException('You are not authorized');
-        }
+        $roles = $this->_authorizationService->getRoles();
+        return view('authorization::roles.index', compact('roles'));
     }
 
     public function create()
     {
-        $userId = \Auth::id();
-
-        if($this->_authorizationService->canAddRole($userId)){
-
-            $permissions = $this->_authorizationService->getPermissions([]);
-            $groups = $this->_authorizationService->getGroups();
-            return response()->json(['success' => 1, 'permissions' => $permissions, 'groups' => $groups]);
-
-        }else{
-            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
-        }
+        $permissions = $this->_authorizationService->getPermissions([]);
+        $groups = $this->_authorizationService->getGroups();
+        return response()->json(['success' => 1, 'permissions' => $permissions, 'groups' => $groups]);
     }
 
     public function edit($id){
 
-        $userId = \Auth::id();
+        $role = $this->_authorizationService->getRoleById($id);
+        $rolePermission = $this->_authorizationService->getRolePermissions($id)->keys()->all();
+        $permissions = $this->_authorizationService->getPermissions([]);
+        $groups = $this->_authorizationService->getGroups();
 
-        if($this->_authorizationService->canEditRole($userId, $id)){
-
-            $role = $this->_authorizationService->getRoleById($id);
-            $rolePermission = $this->_authorizationService->getRolePermissions($id)->keys()->all();
-            $permissions = $this->_authorizationService->getPermissions([]);
-            $groups = $this->_authorizationService->getGroups();
-
-            return response()->json(['success' => 1, 'role' => $role, 'rolePermission' => $rolePermission, 'permissions' => $permissions, 'groups' => $groups]);
-        }else{
-            return response()->json(['success' => 0, 'message' => 'You are not authorized']);
-        }
+        return response()->json(['success' => 1, 'role' => $role, 'rolePermission' => $rolePermission, 'permissions' => $permissions, 'groups' => $groups]);
     }
 
     public function store($id = Null)
@@ -81,20 +59,12 @@ class RoleController extends Controller
             $request['alias'] = str_slug($request['title'], '_');
 
             if($id){
-                if($this->_authorizationService->canEditRole($userId, $id)){
-                    $role = $this->_authorizationService->editRole($id, $request);
-                    $response = ['success' => 1, 'role' => $role];
-                }else{
-                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
-                }
+                $role = $this->_authorizationService->editRole($id, $request);
+                $response = ['success' => 1, 'role' => $role];
 
             }else{
-                if($this->_authorizationService->canAddRole($userId, $id)){
-                    $role = $this->_authorizationService->addRole($request);
-                    $response = ['success' => 1, 'role' => $role];
-                }else{
-                    $response = ['success' => 0, 'message' => 'You are not authorized.'];
-                }
+                $role = $this->_authorizationService->addRole($request);
+                $response = ['success' => 1, 'role' => $role];
             }
         }else{
             $response = ['success' => 0, 'message' => $validator];
@@ -104,14 +74,8 @@ class RoleController extends Controller
 
     public function destroy($id)
     {
-        $userId = \Auth::id();
-        if($this->_authorizationService->canDeleteRole($userId)){
-            $this->_authorizationService->deleteRole($id);
-            $response = ['success' => 1];
-        }else{
-            $response = ['success' => 0, 'message' => 'You are not authorized.'];
-        }
-        return response()->json($response);
+        $this->_authorizationService->deleteRole($id);
+        return response()->json(['success' => 1]);
     }
 
 }

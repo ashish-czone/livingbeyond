@@ -24,27 +24,7 @@ class AuthorizationService
         return $result;
     }
 
-    public function canAddRole($userId){
-
-        return $this->hasPermission($userId, 'roles.can_add_role');
-    }
-
-    public function canViewRole($userId){
-
-        return $this->hasPermission($userId, 'roles.can_view_role');
-    }
-
-    public function canEditRole($userId){
-
-        return $this->hasPermission($userId, 'roles.can_edit_role');
-    }
-
-    public function canDeleteRole($userId){
-
-        return $this->hasPermission($userId, 'roles.can_delete_role');
-    }
-
-    public function getRoles(array $criteria){
+    public function getRoles(array $criteria = []){
 
         return Role::all();
 

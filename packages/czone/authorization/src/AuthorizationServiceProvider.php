@@ -2,6 +2,9 @@
 
 namespace Czone\Authorization;
 
+use Czone\Authorization\Models\Role;
+use Czone\Authorization\Policies\AuthorizationPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;
 
@@ -20,6 +23,8 @@ class AuthorizationServiceProvider extends ServiceProvider
             });
 
         $this->loadViewsFrom(__DIR__ . '/views', 'authorization');
+
+        Gate::policy(Role::class, AuthorizationPolicy::class);
 
         $menu_items = self::menu();
         Menu::addItems($menu_items);
