@@ -51,7 +51,7 @@ class SubscriptionType extends Model
     }
 
     public function getUpdateUrlAttribute(){
-        return route('admin.subscriptionType.store', ['subscription_type_id' => $this->subscription_type_id, 'XDEBUG_SESSION_START' => 1]);
+        return route('admin.subscriptionType.update', ['subscriptionType' => $this->subscription_type_id, 'XDEBUG_SESSION_START' => 1]);
     }
 
 }

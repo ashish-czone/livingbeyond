@@ -167,7 +167,8 @@
             el: '#subscriptions-grid',
             data: {
                 subscriptions: {!! $subscriptions or '' !!},
-                saveUrl: '{!! $saveUrl !!}',
+                createUrl: '{!! route('admin.subscription.create') !!}',
+                saveUrl: '{!! route('admin.subscription.store') !!}',
                 errors: [],
                 showModal: false,
                 deleteUrl: '',
@@ -179,7 +180,7 @@
             methods: {
                 createSubscription: function(){
 
-                    this.$http.get(this.saveUrl, {}).then(function (response) {
+                    this.$http.get(this.createUrl, {}).then(function (response) {
                         if(response.body.success){
                             this.showModal = true;
                             this.modalTitle = 'Add Subscription';

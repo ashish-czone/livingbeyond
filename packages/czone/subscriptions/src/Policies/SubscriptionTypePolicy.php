@@ -16,12 +16,12 @@ class SubscriptionTypePolicy extends ModelPolicy
         $this->_authorizationService = $authorizationService;
     }
 
-    public function edit(User $user, $subscriptionId){
+    public function edit(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, SubscriptionType::PERMISSION_CAN_EDIT_SUBSCRIPTION_TYPES);
     }
 
-    public function delete(User $user, $subscriptionTypeId){
+    public function delete(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, SubscriptionType::PERMISSION_CAN_DELETE_SUBSCRIPTION_TYPES);
     }
@@ -31,7 +31,7 @@ class SubscriptionTypePolicy extends ModelPolicy
         return $this->_authorizationService->hasPermission($user->id, SubscriptionType::PERMISSION_CAN_VIEW_SUBSCRIPTION_TYPES);
     }
 
-    public function add(User $user, $subscriptionTypeId = null){
+    public function add(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, SubscriptionType::PERMISSION_CAN_ADD_SUBSCRIPTION_TYPES);
     }

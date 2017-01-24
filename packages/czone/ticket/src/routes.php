@@ -13,10 +13,8 @@ Route::group(['middleware' => ['web']], function () {
 
     Route::group(['prefix' => 'admin', ['middleware' => 'adminAuth']], function()
     {
-
-        Route::get('ticket', ['as' => 'admin.ticket', 'uses' =>'Admin\TicketController@index']);
-        Route::get('ticket/lists', ['as' => 'admin.ticket.lists', 'uses' =>'Admin\TicketController@lists']);
-        Route::post('ticket/delete/{ticket_id}', ['as' => 'admin.ticket.delete', 'uses' =>'Admin\TicketController@destroy']);
+        Route::get('ticket', ['as' => 'admin.ticket', 'uses' =>'Admin\TicketController@index', 'middleware' => 'can:view,'.\Czone\Ticket\Models\Ticket::class]);
+        Route::post('ticket/delete/{ticket}', ['as' => 'admin.ticket.delete', 'uses' =>'Admin\TicketController@destroy', 'middleware' => 'can:delete,'.\Czone\Ticket\Models\Ticket::class.',ticket']);
 
     });
 

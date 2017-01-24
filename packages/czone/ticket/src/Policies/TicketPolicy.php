@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Authorization\Policies;
+namespace Czone\Ticket\Policies;
 
 use Czone\Authorization\Models\Role;
 use Czone\Authorization\Services\AuthorizationService;
@@ -16,22 +16,12 @@ class TicketPolicy extends ModelPolicy
         $this->_authorizationService = $authorizationService;
     }
 
-    public function edit(User $user, $role_id){
-
-        return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_EDIT_ROLES);
-    }
-
     public function view(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_VIEW_ROLES);
     }
 
-    public function add(User $user, $role_id = null){
-
-        return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_ADD_ROLES);
-    }
-
-    public function delete(User $user, $role_id){
+    public function delete(User $user){
 
         return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_DELETE_ROLES);
     }

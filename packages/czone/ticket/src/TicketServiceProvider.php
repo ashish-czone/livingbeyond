@@ -3,7 +3,7 @@
 namespace Czone\Ticket;;
 
 use Czone\Ticket\Models\Ticket;
-use Czone\Authorization\Policies\TicketPolicy;
+use Czone\Ticket\Policies\TicketPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Czone\Menu\Models\Menu;

@@ -25,26 +25,16 @@ class TicketController extends Controller
 
     public function index()
     {
-        $userId = \Auth::id();
-        if($this->_ticketService->canViewTickets($userId)){
-            $tickets = $this->_ticketService->getTickets([]);
-            return view('ticket::admin.index', compact('tickets'));
-        }else{
-            throw new AuthorizationException('You are not authorized');
-        }
+        $tickets = $this->_ticketService->getTickets();
+        return view('ticket::admin.index', compact('tickets'));
     }
 
-    public function destroy($ticket_id)
+    public function destroy(Ticket $ticket)
     {
-        $userId = \Auth::id();
-        if($this->_ticketService->canDeleteTicket($userId, $ticket_id)){
-            $this->_ticketService->deleteTicket($ticket_id);
-            $response = ['success' => 1];
-        }else{
-            $response = ['success' => 0, 'message' => 'You are not authorized'];
-        }
+        $ticketId = $ticket->ticket_id;
+        $this->_ticketService->deleteTicket($ticketId);
 
-        return $response;
+        return response()->json(['success' => 1]);
     }
 
 

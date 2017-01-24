@@ -34,42 +34,52 @@ class SubscriptionTypeController extends Controller
         return response()->json(['success' => 1]);
     }
 
-    public function store($id = Null){
+    public function store(){
 
         $userId = \Auth::id();
         $request = Request::all();
 
-        $validationRules = SubscriptionType::$validationRules;
-        if($id){
-            $validationRules = ['title'  => 'required'];
-        }
-        $validator = Validator::make($request, $validationRules, SubscriptionType::$validationMessages);
+        $validator = Validator::make($request, SubscriptionType::$validationRules, SubscriptionType::$validationMessages);
 
         if ($validator->passes()) {
+            $request['created_by'] = $userId;
+            $subscriptionType = $this->_subscriptionTypeService->addSubscriptionType($request);
+            $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
 
-            if($id){
-                $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
-                $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
-
-            }else{
-                $request['created_by'] = $userId;
-                $subscriptionType = $this->_subscriptionTypeService->addSubscriptionType($request);
-                $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
-            }
         }else{
             $response = ['success' => 0, 'message' => $validator];
         }
         return Response::json($response);
     }
 
-    public function edit($id){
+    public function edit(SubscriptionType $subscriptionType){
 
+        $id = $subscriptionType->subscription_type_id;
         $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($id);
         return response()->json(['success' => 1, 'subscriptionType' => $subscriptionType]);
     }
 
-    public function destroy($id){
+    public function update(SubscriptionType $subscriptionType){
 
+        $id = $subscriptionType->subscription_type_id;
+        $request = Request::all();
+        $validationRules = ['title'  => 'required'];
+
+        $validator = Validator::make($request, $validationRules, SubscriptionType::$validationMessages);
+
+        if ($validator->passes()) {
+
+            $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
+            $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
+        }else{
+            $response = ['success' => 0, 'message' => $validator];
+        }
+        return Response::json($response);
+    }
+
+    public function destroy(SubscriptionType $subscriptionType){
+
+        $id = $subscriptionType->subscription_type_id;
         $this->_subscriptionTypeService->deleteSubscriptionType($id);
         return response()->json(['success' => 1]);
     }

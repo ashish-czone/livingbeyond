@@ -21,8 +21,7 @@ class SubscriptionController extends Controller
     public function index(){
 
         $subscriptions = $this->_subscriptionService->getSubscriptions();
-        $saveUrl = route('admin.subscription.create');
-        return view('subscriptions::admin.index', compact('subscriptions', 'saveUrl'));
+        return view('subscriptions::admin.index', compact('subscriptions'));
     }
 
     public function create(){
@@ -30,25 +29,42 @@ class SubscriptionController extends Controller
         return response()->json(['success' => 1]);
     }
 
-    public function store(Subscription $subscription = Null){
-        $id = $subscription->subscription_id;
+    public function store(){
+
         $userId = \Auth::id();
         $request = Request::all();
 
-        $validationRules = Subscription::$validationRules;
+        $validator = Validator::make($request, Subscription::$validationRules, Subscription::$validationMessages);
 
-        $validator = Validator::make($request, $validationRules, Subscription::$validationMessages);
+        if ($validator->passes()) {
+            $request['created_by'] = $userId;
+            $subscription = $this->_subscriptionService->addSubscription($request);
+            $response = ['success' => 1, 'subscription' => $subscription];
+
+        }else{
+            $response = ['success' => 0, 'message' => $validator];
+        }
+        return response()->json($response);
+    }
+
+    public function edit(Subscription $subscription){
+
+        $id = $subscription->subscription_id;
+        $subscription = $this->_subscriptionService->getSubscriptionById($id);
+        return response()->json(['success' => 1, 'subscription' => $subscription]);
+    }
+
+    public function update(Subscription $subscription){
+
+        $id = $subscription->subscription_id;
+        $request = Request::all();
+
+        $validator = Validator::make($request, Subscription::$validationRules, Subscription::$validationMessages);
 
         if ($validator->passes()) {
 
-            if($id){
-                $subscription = $this->_subscriptionService->editSubscription($id, $request);
-                $subscription = $this->_subscriptionService->getSubscriptionById($subscription->subscription_id);
-
-            }else{
-                $request['created_by'] = $userId;
-                $subscription = $this->_subscriptionService->addSubscription($request);
-            }
+            $subscription = $this->_subscriptionService->editSubscription($id, $request);
+            $subscription = $this->_subscriptionService->getSubscriptionById($subscription->subscription_id);
             $response = ['success' => 1, 'subscription' => $subscription];
         }else{
             $response = ['success' => 0, 'message' => $validator];
@@ -56,14 +72,9 @@ class SubscriptionController extends Controller
         return response()->json($response);
     }
 
-    public function edit($id){
+    public function destroy(Subscription $subscription){
 
-        $subscription = $this->_subscriptionService->getSubscriptionById($id);
-        return response()->json(['success' => 1, 'subscription' => $subscription]);
-    }
-
-    public function destroy($id){
-
+        $id = $subscription->subscription_id;
         $this->_subscriptionService->deleteSubscription($id);
         return response()->json(['success' => 1]);
     }

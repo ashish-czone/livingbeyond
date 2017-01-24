@@ -10,8 +10,8 @@ class Ticket extends Model
     protected $primaryKey = 'ticket_id';
     public $timestamps = false;
 
-    const PERMISSION_CAN_VIEW_SUBSCRIPTIONS = 'subscriptions.can_view_subscription';
-    const PERMISSION_CAN_ADD_SUBSCRIPTIONS = 'subscriptions.can_add_subscription';
+    const PERMISSION_CAN_VIEW_TICKETS = 'tickets.can_view_ticket';
+    const PERMISSION_CAN_DELETE_TICKETS = 'tickets.can_delete_ticket';
 
     protected $appends = ['delete_url'];
 
