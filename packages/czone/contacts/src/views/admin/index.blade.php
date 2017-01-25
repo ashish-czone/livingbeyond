@@ -202,7 +202,7 @@
 
             editContact:function(url,id){
                     //console.log('edit - ',url,' - ',id);
-
+                this.deleteUrl = '';
                 this.$http.get(url).then((response)=> {
                     //console.log(response);
                     if(response.body.result){
@@ -229,11 +229,13 @@
                 }else{
                     console.log("Error");
                 }
-                this.showModal = false;
+
             }, (response) => {
                     // error callback
                     console.log("Error");
                 });
+                this.showModal = false;
+                this.deleteUrl = '';
             },
             deleteConfirmation: function(url){
                 this.modalTitle = 'Delete Contact';

@@ -200,10 +200,8 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         Nexmo\Laravel\NexmoServiceProvider::class,
-
-        Spackage\Test\TestServiceProvider::class,
         Czone\Contacts\ContactsServiceProvider::class,
-        Czone\Context\ContextServiceProvider::class,
+
 
     ],
 
