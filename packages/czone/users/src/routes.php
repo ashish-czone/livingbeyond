@@ -16,7 +16,6 @@ Route::group(['middleware' => ['web']], function () {
     Route::group(['middleware' => ['auth']], function () {
 
         Route::get('logout', ['as' => 'logout', 'uses' => 'LoginController@logout']);
-        Route::get('home', ['as' => 'home', 'uses' => 'WelcomeController@getAction']);
         Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
         Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
         Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@storeChangePassword']);
@@ -54,6 +53,7 @@ Route::group(['middleware' => ['web']], function () {
             Route::post('user/store', ['as' => 'admin.user.store', 'uses' => 'Admin\UserController@store', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class]);
             Route::post('user/delete/{user}', ['as' => 'admin.user.delete', 'uses' => 'Admin\UserController@destroy', 'middleware' => 'can:delete,'.\Czone\Users\Models\User::class.',user']);
             Route::post('user/update/{user}', ['as' => 'admin.user.update', 'uses' => 'Admin\UserController@update', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',user']);
+            Route::post('search-user', ['as' => 'admin.user.search', 'uses' => 'Admin\UserController@searchUsers']);
         });
 
     });

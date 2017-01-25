@@ -5,7 +5,6 @@ namespace Czone\Users\Services;
 use Czone\Authorization\Models\UserRole;
 use Czone\Authorization\Services\AuthorizationService;
 use Czone\Users\Models\User;
-use DB;
 
 class UserService{
 
@@ -15,10 +14,18 @@ class UserService{
 
     const UPLOADED_TYPE = 'users';
 
-    public function getUsers(array $criteria){
+    public function getUsers(array $criteria = []){
 
         $query = $this->getBaseQuery();
         $query->where('users.admin', 1);
+
+        if(isset($criteria['email'])){
+            $query->where('users.email', 'like', '%'.$criteria['email'].'%');
+        }
+
+        if(isset($criteria['name'])){
+            $query->where('users.name', 'like', '%'.$criteria['name'].'%');
+        }
 
         $result = $query->get();
 
@@ -26,10 +33,18 @@ class UserService{
 
     }
 
-    public function getCustomers(array $criteria){
+    public function getCustomers(array $criteria = []){
 
         $query = $this->getBaseQuery();
         $query->where('users.admin', 0);
+
+        if(isset($criteria['email'])){
+            $query->where('users.email', 'like', '%'.$criteria['email'].'%');
+        }
+
+        if(isset($criteria['name'])){
+            $query->where('users.name', 'like', '%'.$criteria['name'].'%');
+        }
 
         $result = $query->get()
         ;
@@ -79,8 +94,28 @@ class UserService{
         return $userRef;
     }
 
-    public function adminLogin(){
+    public function adminLogin(array $user){
 
+        $email = $user['email'];
+        $adminUser = User::select('users.email')
+            ->join('authorization_user_role', 'users.id', '=', 'authorization_user_role.user_id')
+            ->join('authorization_role', 'authorization_role.role_id', '=', 'authorization_user_role.role_id')
+            ->where('authorization_role.alias', '=', 'admin')
+            ->where('users.email', '=', $email)
+            ->first();
+        if($adminUser)
+        {
+            $userObj = new User();
+            if ($userObj->login($user)) {
+                $redirect_url = route('dashboard');
+                $results = ['success' => 1, 'redirect_url' => $redirect_url];
+            }else{
+                $results = ['success' => 0, 'details' => ["Invalid 'Password'."]];
+            }
+        }else{
+            $results = ['success' => 0, 'details' => ["Invalid 'Email'."]];
+        }
+        return $results;
     }
 
     protected function updateUserRole($user){

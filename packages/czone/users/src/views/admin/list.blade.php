@@ -50,7 +50,35 @@
 <section class="content">
 
     <div class="box" id="users-grid">
-        <div v-if="errors.length" class="alert alert-danger" style="font-size: 13px;"><p>@{{ errors }}</p></div>
+
+        <div>
+            <a @click.prevent="toggleFilter">Filter</a>
+            <div>
+                <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter">
+                    <p>
+                        <label>Name</label>
+                        <input type="text" name="title" class="form-control" v-model="filter.name" value="">
+                    </p>
+                    <p>
+                        <label>Email</label>
+                        <input type="text" name="title" class="form-control" v-model="filter.email" value="">
+                    </p>
+                    <p>
+                        <button class="btn btn-primary"> Search</button>
+                    </p>
+                </form>
+            </div>
+            <div v-if="this.filterApplied">
+                Filter applied
+                <div v-if="this.filter.name">
+                    @{{ this.filter.name }} <a @click="removeFilter('name')">*</a>
+                </div>
+                <div v-if="this.filter.email">
+                    @{{ this.filter.email }} <a @click="removeFilter('email')">*</a>
+                </div>
+            </div>
+
+        </div>
 
             <!-- /.box-header -->
             <div class="box-body">
@@ -58,7 +86,7 @@
                 <table class="table table-bordered">
                     <tbody>
                         <tr>
-                            <th>User Name</th>
+                            <th>Name</th>
                             <th>Email</th>
 
                             <th style="width: 40px">Update</th>
@@ -171,6 +199,7 @@
                 users: {!! $users or '' !!},
                 roles: {!! $roles or '' !!},
                 type: '{!! $type or '' !!}',
+                searchUrl: '{!! route('admin.user.search') !!}',
                 userRole: '',
                 showModal: false,
                 user: {},
@@ -179,7 +208,10 @@
                 index: '',
                 // array to hold form errors
                 errors: [],
-                modalTitle: ''
+                modalTitle: '',
+                filter: {},
+                showFilter: false,
+                filterApplied: false
             },
             methods: {
                 deleteUser: function () {
@@ -236,6 +268,47 @@
                     this.index = index;
                     this.showModal = true;
                     this.modalTitle = (this.type == 'customer')? 'Delete Customer': 'Delete User';
+                },
+                toggleFilter: function(){
+                    this.showFilter = !this.showFilter;
+                },
+                applyFilter:function(){
+                    if(Object.keys(this.filter).length){
+                        this.filter.type = this.type;
+                        this.$http.post(this.searchUrl, this.filter).then( (response) => {
+                            if(response.body.success){
+                                this.users = response.body.users;
+                                this.roles = response.body.roles;
+                                this.showFilter = !this.showFilter;
+                                this.filterApplied = true;
+                            }
+
+                        }, (response) => {
+
+                        })
+                    }
+
+                },
+                removeFilter:function(field){
+
+                    if(field == 'name'){
+                        delete this.filter.name;
+                    }else if(field == 'email'){
+                        delete this.filter.email;
+                    }
+
+                    this.$http.post(this.searchUrl, this.filter).then( (response) => {
+                        if(response.body.success){
+                            this.users = response.body.users;
+                            this.roles = response.body.roles;
+                            if(Object.keys(this.filter).length == 1){
+                                this.filterApplied = false;
+                            }
+                        }
+
+                    }, (response) => {
+
+                    })
                 }
             }
         })

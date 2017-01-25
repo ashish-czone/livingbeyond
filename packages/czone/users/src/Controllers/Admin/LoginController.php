@@ -2,6 +2,7 @@
 
 namespace Czone\Users\Controllers\Admin;
 use App\Http\Controllers\Controller;
+use Czone\Users\Services\UserService;
 use Request;
 use Czone\Users\Models\User;
 use Validator;
@@ -13,6 +14,8 @@ use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
+
+    protected $_userService;
 
     public $validationLoginRules = [
 
@@ -26,6 +29,11 @@ class LoginController extends Controller
         'password.required' => "Please enter 'Password'.",
     ];
 
+    public function __construct(UserService $userService){
+
+        $this->_userService = $userService;
+    }
+
     public function index()
     {
         return view('users::admin.login');
@@ -37,44 +45,15 @@ class LoginController extends Controller
         $validator = Validator::make($request, $this->validationLoginRules, $this->validationLoginMessages);
         if ($validator->passes()) {
 
-            $email = $request['email'];
-            $adminUser = DB::table('authorization_user_role as aur')
-                ->select('u.email')
-                ->leftJoin('users as u', 'u.id', '=', 'aur.user_id')
-                ->leftJoin('authorization_role as AR', 'AR.role_id', '=', 'aur.role_id')
-                ->where('AR.alias', '=', 'admin')
-                ->where('u.email', '=', $email)
-                ->first();
-            if(@$adminUser)
-            {
-                $user = new User();
-                if ($user->login($request)) {
-                    Session::put('Admin', true);
-                    $redirect_url = route('dashboard');
-                    $results = ['success' => 1, 'redirect_url' => $redirect_url];
-
-                }
-                else
-                {
-                    $results = ['success' => 0, 'details' => ["Invalid 'Password'."]];
-                }
+            $response = $this->_userService->adminLogin($request);
+            if($response['success']){
+                Session::put('Admin', true);
             }
-            else
-            {
-                $results = ['success' => 0, 'details' => ["Invalid 'Email'."]];
-
-            }
-
-
-
-        }
-        else
-        {
-            $results = ['success' => 0, 'details' => $validator->errors()->all()];
-
+        } else {
+            $response = ['success' => 0, 'details' => $validator->errors()->all()];
         }
 
-        return Response::json($results);
+        return Response::json($response);
 
     }
     public function logout()

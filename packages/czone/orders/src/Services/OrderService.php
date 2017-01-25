@@ -6,29 +6,6 @@ use Czone\Orders\Models\Order;
 
 class OrderService{
 
-    protected $_authorizationService;
-
-    public function __construct(AuthorizationService $authorizationService)
-    {
-        $this->_authorizationService = $authorizationService;
-    }
-
-    public function canViewOrders(int $user_id){
-
-    }
-
-    public function canAddOrder(int $user_id){
-
-    }
-
-    public function canEditOrder(int $user_id, int $orderId){
-
-    }
-
-    public function canDeleteOrder(int $user_id, int $orderId){
-
-    }
-
     public function addOrder(array $order){
 
         $orderObj = Order::create($order);

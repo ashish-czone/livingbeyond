@@ -29,11 +29,11 @@ class UserController extends Controller
     public function index($type = null)
     {
         if($type){
-            $users = $this->_userService->getCustomers([]);
-            $roles = $this->_authorizationService->getCustomerRoles([]);
+            $users = $this->_userService->getCustomers();
+            $roles = $this->_authorizationService->getCustomerRoles();
         }else{
-            $users = $this->_userService->getUsers([]);
-            $roles = $this->_authorizationService->getAdminRoles([]);
+            $users = $this->_userService->getUsers();
+            $roles = $this->_authorizationService->getAdminRoles();
         }
 
         return view('users::admin.list', compact('users', 'type', 'roles'));
@@ -83,5 +83,19 @@ class UserController extends Controller
         $userId = $user->id;
         $this->_userService->deleteUser($userId);
         return response()->json(['success' => 1]);
+    }
+
+    public function searchUsers(){
+
+        $request = Request::all();
+        if($request['type']){
+            $users = $this->_userService->getCustomers($request);
+            $roles = $this->_authorizationService->getCustomerRoles();
+        }else{
+            $users = $this->_userService->getUsers($request);
+            $roles = $this->_authorizationService->getAdminRoles();
+        }
+        $response = ['success' => 1, 'users' => $users, 'roles' => $roles];
+        return response()->json($response);
     }
 }
