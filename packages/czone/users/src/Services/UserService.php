@@ -20,8 +20,7 @@ class UserService{
         $query = $this->getBaseQuery();
         $query->where('users.admin', 1);
 
-        $result = $query->get()
-            ;
+        $result = $query->get();
 
         return $result;
 
@@ -78,6 +77,10 @@ class UserService{
         $userRef = User::create($user);
         $this->updateUserRole($user);
         return $userRef;
+    }
+
+    public function adminLogin(){
+
     }
 
     protected function updateUserRole($user){

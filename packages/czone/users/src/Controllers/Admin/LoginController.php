@@ -51,17 +51,17 @@ class LoginController extends Controller
                 if ($user->login($request)) {
                     Session::put('Admin', true);
                     $redirect_url = route('dashboard');
-                    $results = ['status' => 'success', 'redirect_url' => $redirect_url];
+                    $results = ['success' => 1, 'redirect_url' => $redirect_url];
 
                 }
                 else
                 {
-                    $results = ['status' => 'error', 'details' => ["Invalid 'Password'."]];
+                    $results = ['success' => 0, 'details' => ["Invalid 'Password'."]];
                 }
             }
             else
             {
-                $results = ['status' => 'error', 'details' => ["Invalid 'Email'."]];
+                $results = ['success' => 0, 'details' => ["Invalid 'Email'."]];
 
             }
 
@@ -70,7 +70,7 @@ class LoginController extends Controller
         }
         else
         {
-            $results = ['status' => 'error', 'details' => $validator->errors()->all()];
+            $results = ['success' => 0, 'details' => $validator->errors()->all()];
 
         }
 

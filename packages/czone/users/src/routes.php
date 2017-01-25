@@ -62,7 +62,6 @@ Route::group(['middleware' => ['web']], function () {
 
     Route::group(['prefix' => 'api', 'middleware' => ['cors']], function()
     {
-
         Route::post('logout', ['as' => 'api.logout', 'uses' => 'LoginController@logout']);
         Route::get('registration', ['as' => 'api.registration', 'uses' => 'SignUpController@index']);
         Route::post('registration', ['as' => 'api.registration.store', 'uses' => 'SignUpController@store']);
@@ -78,14 +77,9 @@ Route::group(['middleware' => ['web']], function () {
     Route::group(['middleware' => ['auth']], function () {
 
         Route::get('welcome', ['as' => 'welcome', 'uses' => 'WelcomeController@getAction']);
-
-
-            Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
-            Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
-            Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@storeChangePassword']);
-
-
-
+        Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
+        Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
+        Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@storeChangePassword']);
 
     });
 

@@ -28,19 +28,9 @@
         @yield('content')
 
 
-<!-- ./wrapper -->
 <script type="text/javascript" src="<?php echo asset('admin/js/app.js');?>"></script>
-
+@yield('script')
 </body>
 
-<script>
-    $(function () {
-        $('input').iCheck({
-            checkboxClass: 'icheckbox_square-blue',
-            radioClass: 'iradio_square-blue',
-            increaseArea: '20%' // optional
-        });
-    });
-</script>
 
 </html>

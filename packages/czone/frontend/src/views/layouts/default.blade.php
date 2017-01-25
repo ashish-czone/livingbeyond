@@ -39,13 +39,16 @@ $user_details = \Auth::user();
                 <?php }?>
 
                 <p style="text-align: right">
-                <?php if(!$user_details){
-                  ?>
-                    <?php if($url == 'registration'){?>
-                <a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a>
-                        <?php } else{?>
+                <?php if(!$user_details){ ?>
+                    <?php if($url == '/'){ ?>
+                        <a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a>
+                        <a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a>
+                    <?php } else if($url == 'registration'){ ?>
+                        <a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a>
+                    <?php } else{?>
                         <a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a>
                     <?php }?>
+
                 <?php }else{?>
                     <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
 
