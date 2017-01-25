@@ -1,0 +1,15 @@
+{
+    "name": "czone/context",
+    "description": "Its just a testing package",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Saurabh",
+            "email": "saurabh@testing.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "czone/menu": "1.0.0"
+    }
+}

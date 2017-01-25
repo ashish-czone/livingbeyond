@@ -44,6 +44,7 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract,
         'password.required' => "Please enter 'Password'.",
     ];
 
+
     public function getDeleteUrlAttribute(){
         return route('admin.user.delete', $this->id);
     }

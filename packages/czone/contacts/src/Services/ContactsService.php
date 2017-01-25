@@ -31,4 +31,34 @@ class ContactsService
         }
         return 0;
     }
+
+    public function getContacts()
+    {
+        $query = Contact::select('contacts.id','contacts.user_id','contacts.phone','contacts.email','contacts.address','users.name')->join('users', 'users.id', '=', 'contacts.user_id')->orderBy('id', 'desc');
+
+        $result = $query->get();
+
+        return $result;
+    }
+
+    public function getContactById(int $contact_id)
+    {
+        $query = Contact::select('contacts.id','contacts.user_id','contacts.phone','contacts.email','contacts.address')->where('contacts.id', '=', $contact_id);
+
+        $result = $query->get();
+
+        return $result;
+    }
+
+    public function deleteContact(int $contact_id){
+
+        $contact = Contact::findOrFail($contact_id);
+        try{
+            $contact->delete();
+            return 1;
+        }catch (Exception $e){
+            $message = $e->getMessage();
+            return 0;
+        }
+    }
 }

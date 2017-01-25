@@ -11,6 +11,7 @@ use Validator;
 class ContactsController extends Controller
 {
     protected $_contactsService;
+    public $result=array('data'=>array(),'result'=>0);
 
     public function __construct(ContactsService $contactsService){
 
@@ -21,8 +22,10 @@ class ContactsController extends Controller
     {
         $user_id = \Auth::id();
         $saveUrl = route('admin.contacts.store');
+
         $users=User::all();
-        $contacts=Contact::all();
+        //$contacts=Contact::all();
+        $contacts=$this->_contactsService->getContacts();
         if(1){
             return view('contacts::admin.index',compact('saveUrl','users','contacts'));
         }else{
@@ -34,25 +37,40 @@ class ContactsController extends Controller
     {
         $request = Request::all();
 
-
         $validationRules = Contact::$validationRules;
 
         $validator = Validator::make($request, $validationRules, Contact::$validationMessages);
-
-        $result=array('data'=>array(),'result'=>0);
 
         if ($validator->passes())
         {
             if($this->_contactsService->addContact($request))
             {
-                $saveUrl = route('admin.contacts.store');
-                $users=User::all();
-                $contacts=Contact::all();
-                $result=array('data'=>array('users'=>$users,'contacts'=>$contacts),'result'=>1);
+                //$contacts=Contact::all();
+                $contacts=$this->_contactsService->getContacts();
+                $this->result=array('data'=>array('contacts'=>$contacts),'result'=>1);
             }
         }
-        return response()->json($result);
+
+        return response()->json($this->result);
 
     }//end of function
+
+    public function delete(int $id)
+    {
+
+        if($this->_contactsService->deleteContact($id))
+        {
+            $contacts=$this->_contactsService->getContacts();
+            $this->result=$this->result=array('data'=>array('contacts'=>$contacts),'result'=>1);
+        }
+        return response()->json($this->result);
+    }
+
+    public function edit(int $id)
+    {
+        $contact=$this->_contactsService->getContactById($id);
+        $this->result=array('data'=>array('contact'=>$contact),'result'=>1);
+        return response()->json($this->result);
+    }
 
 }

@@ -16,13 +16,13 @@
 
                     <div class="modal-header">
                         <slot name="header">
-                            Delete Subscription
+                            Delete Contact
                         </slot>
                     </div>
 
                     <div class="modal-body">
                         <slot name="body">
-                            Are you sure want to delete this ticket.
+                            Are you sure want to delete this contact.
                         </slot>
                     </div>
 
@@ -66,18 +66,18 @@
 
                         <tr v-for="(contact, index) in contacts">
                             <td>@{{ index+1 }}</td>
-                            <td>@{{ contact.user_id }}</td>
+                            <td>@{{ contact.name }}</td>
                             <td>@{{ contact.phone }}</td>
                             <td>@{{ contact.email }}</td>
                             <td>@{{ contact.address }}</td>
 
                             <td align="center">
 
-                                <a href="#">Update</a>
+                                <a href="#" @click.prevent="editContact(contact.edit_url,contact.id)">Update</a>
                             </td>
                             <td align="center">
 
-                                <a href="#"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a href="#" @click.prevent="deleteConfirmation(contact.delete_url)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
@@ -94,7 +94,7 @@
                     <h3 slot="header">@{{ modalTitle }}</h3>
 
                     <div slot="body">
-                        <form method="POST" @submit.prevent="saveContact">
+                        <form method="POST" @submit.prevent="saveContact" v-if="!this.deleteUrl">
 
                             <div class="form-group">
                                 <label>User</label>
@@ -134,11 +134,11 @@
                         </form>
 
                         <div v-if="this.deleteUrl">
-                            Are you sure want to delete this subscription.
+                            Are you sure want to delete this contact.
 
                             <div>
                                 <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
-                                <button class="btn btn-primary" @click.prevent="deleteSubscription"> Ok</button>
+                                <button class="btn btn-primary" @click.prevent="deleteContact"> Ok</button>
                             </div>
                         </div>
                     </div>
@@ -184,28 +184,63 @@
 
             },
 
-            saveContact: function(){
+            saveContact: function () {
                 var url=this.saveUrl;
-
-                $.ajax({
-                    url: url,
-                    data:this.contact,
-                    method: 'POST',
-                    success: function (data) {
-                        console.log(data);
-                       if(data.result)
-                       {
-                           console.log("hello");
-                           this.contacts=data.contacts;
-                       }
-                    },
-                    error: function (error) {
-                        console.log(data)
+                this.$http.post(url, this.contact).then((response)=> {
+                    if(response.body.result){
+                        this.contacts=response.body.data.contacts;
+                    }else{
+                    console.log("Error");
                     }
-                });
+                    this.showModal = false;
 
+                    }, (response) => {
+                        // error callback
+                    console.log("Error");
+                });
+            },
+
+            editContact:function(url,id){
+                    //console.log('edit - ',url,' - ',id);
+
+                this.$http.get(url).then((response)=> {
+                    //console.log(response);
+                    if(response.body.result){
+                        this.contact=response.body.data.contact[0];
+
+                }else{
+                    console.log("Error");
+                }
+                this.modalTitle="Edit Contact";
+                this.showModal = true;
+
+            }, (response) => {
+                    // error callback
+                    console.log("Error");
+                });
+            },
+
+            deleteContact:function(){
+                //console.log('delete - ',url,' - ',id);
+                this.$http.post(this.deleteUrl).then((response)=> {
+                    console.log(response);
+                    if(response.body.result){
+                    this.contacts=response.body.data.contacts;
+                }else{
+                    console.log("Error");
+                }
+                this.showModal = false;
+            }, (response) => {
+                    // error callback
+                    console.log("Error");
+                });
+            },
+            deleteConfirmation: function(url){
+                this.modalTitle = 'Delete Contact';
+                this.deleteUrl = url;
+                this.showModal = true;
             }
-        }
+        }//end of methods attribute
 
     })
 </script>
