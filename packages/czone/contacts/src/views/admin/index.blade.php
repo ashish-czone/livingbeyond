@@ -94,6 +94,8 @@
                     <h3 slot="header">@{{ modalTitle }}</h3>
 
                     <div slot="body">
+
+
                         <form method="POST" @submit.prevent="saveContact" v-if="!this.deleteUrl">
 
                             <div class="form-group">
@@ -131,7 +133,14 @@
 
                             <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
                             <button type="submit" class="btn btn-primary"> Submit</button>
+
+                            <ul class="errors">
+                                <li v-show="!validation.name">Name cannot be empty.</li>
+                                <li v-show="!validation.email">Please provide a valid email address.</li>
+                            </ul>
+
                         </form>
+
 
                         <div v-if="this.deleteUrl">
                             Are you sure want to delete this contact.
@@ -156,26 +165,46 @@
 @stop
 
 @section('script')
+<!--<script src="https://cdn.jsdelivr.net/vue.validator/2.1.3/vue-validator.min.js"></script>-->
 <script>
-    document.currentScript.src ='';
+    //form validation
+    //Vue.use(VueValidator);
+    var emailRE = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+    //form validation
+
     Vue.component('modal', {
         template: '#modal-template'
     })
 
    var tmp= new Vue({
-        el: '#contacts-grid',
-        data: {
-            contacts:{!! $contacts !!},
-            saveUrl: '{!! $saveUrl !!}',
-            errors: {},
-            showModal: false,
-            deleteUrl: '',
-            updateUrl: '',
-            index:'',
-            modalTitle: '',
-            contact: {},
-            users:{!! $users !!}
-    },
+            el: '#contacts-grid',
+            data: {
+                contacts:{!! $contacts !!},
+                saveUrl: '{!! $saveUrl !!}',
+                errors: {},
+                showModal: false,
+                deleteUrl: '',
+                updateUrl: '',
+                index:'',
+                modalTitle: '',
+                contact: {user_id:'',phone:'xyz', email: '', address:''},
+                users:{!! $users !!}
+        },
+        computed: {
+            validation: function () {
+                return {
+                    phone: !!this.contact.phone,
+                    email: emailRE.test(this.contact.email)
+                }
+            },
+            isValid: function () {
+                var validation = this.validation
+                return Object.keys(validation).every(function (key) {
+                    return validation[key]
+                })
+            }
+        },
+
         methods: {
             createContact: function () {
                         this.showModal = true;
@@ -185,19 +214,19 @@
             },
 
             saveContact: function () {
-                var url=this.saveUrl;
-                this.$http.post(url, this.contact).then((response)=> {
-                    if(response.body.result){
+                    var url=this.saveUrl;
+                    this.$http.post(url, this.contact).then((response)=> {
+                        if(response.body.result){
                         this.contacts=response.body.data.contacts;
+                        this.showModal = false;
                     }else{
-                    console.log("Error");
+                        console.log("Error");
                     }
-                    this.showModal = false;
 
-                    }, (response) => {
+                }, (response) => {
                         // error callback
-                    console.log("Error");
-                });
+                        console.log("Error");
+                    });
             },
 
             editContact:function(url,id){
@@ -223,9 +252,10 @@
             deleteContact:function(){
                 //console.log('delete - ',url,' - ',id);
                 this.$http.post(this.deleteUrl).then((response)=> {
-                    console.log(response);
+                    //console.log(response);
                     if(response.body.result){
                     this.contacts=response.body.data.contacts;
+                        this.showModal = false;
                 }else{
                     console.log("Error");
                 }
@@ -234,7 +264,7 @@
                     // error callback
                     console.log("Error");
                 });
-                this.showModal = false;
+
                 this.deleteUrl = '';
             },
             deleteConfirmation: function(url){

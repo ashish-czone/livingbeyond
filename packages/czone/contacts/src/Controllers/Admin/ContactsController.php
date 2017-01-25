@@ -33,7 +33,7 @@ class ContactsController extends Controller
         }
     }
 
-    public function store($id=NULL)
+    public function store()
     {
         $request = Request::all();
 

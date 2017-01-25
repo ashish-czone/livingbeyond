@@ -17,9 +17,18 @@ class ContactsService
     public function addContact(array $request)
     {
         $contact= new Contact;
-        if(isset($request['id']) && ($request['id'] && $request['id']>0))
+        if(isset($request['id']) && $request['id'])
         {
+            // @UPDATE
             $contact= Contact::find($request['id']);
+            $contact->updated_by=\Auth::id();
+            //created by not requried to set here
+        }
+        else
+        {
+            // @CREATE
+            $contact->created_by=\Auth::id();
+            $contact->updated_by=\Auth::id();
         }
         $contact->user_id=$request['user_id'];
         $contact->phone=$request['phone'];
@@ -53,12 +62,7 @@ class ContactsService
     public function deleteContact(int $contact_id){
 
         $contact = Contact::findOrFail($contact_id);
-        try{
-            $contact->delete();
-            return 1;
-        }catch (Exception $e){
-            $message = $e->getMessage();
-            return 0;
-        }
+        $contact->delete();
+        return 1;
     }
 }
