@@ -25,6 +25,7 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('subscription/delete/{subscription}', ['as' => 'admin.subscription.delete', 'uses' => 'Admin\SubscriptionController@destroy', 'middleware' => 'can:delete,'.\Czone\Subscriptions\Models\Subscription::class.',subscription']);
         Route::get('subscription/{subscription}/edit', ['as' => 'admin.subscription.edit', 'uses' => 'Admin\SubscriptionController@edit', 'middleware' => 'can:edit,'.\Czone\Subscriptions\Models\Subscription::class.',subscription']);
         Route::post('subscription/update/{subscription}', ['as' => 'admin.subscription.update', 'uses' => 'Admin\SubscriptionController@update', 'middleware' => 'can:edit,'.\Czone\Subscriptions\Models\Subscription::class.',subscription']);
+        Route::post('search-subscription', ['as' => 'admin.subscription.search', 'uses' => 'Admin\SubscriptionController@search']);
 
     });
 

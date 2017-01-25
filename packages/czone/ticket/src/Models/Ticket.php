@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ticket extends Model
 {
-    protected $table = 'ticket';
+    protected $table = 'tickets';
     protected $primaryKey = 'ticket_id';
     public $timestamps = false;
 

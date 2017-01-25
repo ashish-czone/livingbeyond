@@ -14,6 +14,15 @@ class SubscriptionService{
 
         $query = $this->getBaseQuery();
 
+        if(isset($criteria['email'])){
+            $query->where('users.email', 'like', '%'.$criteria['email'].'%');
+        }
+
+        if(isset($criteria['subscription_type'])){
+            $query->where('subscription_types.title', 'like', '%'.$criteria['subscription_type'].'%');
+        }
+
+
         $result = $query->get();
 
         return $result;

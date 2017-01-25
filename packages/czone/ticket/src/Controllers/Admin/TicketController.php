@@ -4,14 +4,9 @@ namespace Czone\Ticket\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Ticket\Services\TicketService;
-use Illuminate\Auth\Access\AuthorizationException;
 use Request;
 use Czone\Ticket\Models\Ticket;
-use Validator;
-use Response;
-use DB;
-use Redirect;
-use Session;
+
 
 class TicketController extends Controller
 {
@@ -33,8 +28,15 @@ class TicketController extends Controller
     {
         $ticketId = $ticket->ticket_id;
         $this->_ticketService->deleteTicket($ticketId);
-
         return response()->json(['success' => 1]);
+    }
+
+    public function search(){
+
+        $request = Request::all();
+        $tickets = $this->_ticketService->getTickets($request);
+        $response = ['success' => 1, 'tickets' => $tickets];
+        return response()->json($response);
     }
 
 

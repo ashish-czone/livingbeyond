@@ -71,10 +71,10 @@
             <div v-if="this.filterApplied">
                 Filter applied
                 <div v-if="this.filter.name">
-                    @{{ this.filter.name }} <a @click="removeFilter('name')">*</a>
+                    @{{ this.filter.name }} <a href="#" @click.prevent="removeFilter('name')">*</a>
                 </div>
                 <div v-if="this.filter.email">
-                    @{{ this.filter.email }} <a @click="removeFilter('email')">*</a>
+                    @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
                 </div>
             </div>
 
@@ -98,7 +98,7 @@
                             <td>@{{user.email}}</td>
 
                             <td>
-                                <a @click="editUser(user.edit_url, user.update_url, index)">Update</a>
+                                <a @click.prevent="editUser(user.edit_url, user.update_url, index)">Update</a>
                             </td>
                             <td>
                                 <a @click.prevent="deleteConfirmation(user.delete_url, index)">Delete</a>

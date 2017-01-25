@@ -50,6 +50,35 @@
 
             <div class="box" id="tickets-grid">
 
+                <div>
+                    <a @click.prevent="toggleFilter">Filter</a>
+                    <div>
+                        <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter">
+                            <p>
+                                <label>Name</label>
+                                <input type="text" name="title" class="form-control" v-model="filter.name" value="">
+                            </p>
+                            <p>
+                                <label>Email</label>
+                                <input type="text" name="title" class="form-control" v-model="filter.email" value="">
+                            </p>
+                            <p>
+                                <button class="btn btn-primary"> Search</button>
+                            </p>
+                        </form>
+                    </div>
+                    <div v-if="this.filterApplied">
+                        Filter applied
+                        <div v-if="this.filter.name">
+                            @{{ this.filter.name }} <a href="#" @click.prevent="removeFilter('name')">*</a>
+                        </div>
+                        <div v-if="this.filter.email">
+                            @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
+                        </div>
+                    </div>
+
+                </div>
+
                 <div class="box-header">
                   <!--  <h3 class="box-title">Tickets</h3>-->
                     @if(Session::has('message'))
@@ -79,6 +108,10 @@
 
                                 <a href="#" @click.prevent="deleteConfirmation(ticket.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
+                        </tr>
+
+                        <tr v-if="tickets == ''">
+                            <td colspan="4" align="center">No tickets found.</td>
                         </tr>
 
                     </table>
@@ -111,10 +144,14 @@
         el: '#tickets-grid',
         data: {
             tickets: {!! $tickets !!},
+            searchUrl: '{!! route('admin.ticket.search') !!}',
             errors: [],
             showModal: false,
             deleteUrl: '',
-            index: ''
+            index: '',
+            filter: {},
+            showFilter: false,
+            filterApplied: false
         },
         methods: {
             deleteTicket: function () {
@@ -137,6 +174,44 @@
                 this.deleteUrl = url;
                 this.index = index;
                 this.showModal = true;
+            },
+            toggleFilter: function(){
+                this.showFilter = !this.showFilter;
+            },
+            applyFilter:function(){
+                if(Object.keys(this.filter).length){
+                    this.$http.post(this.searchUrl, this.filter).then( (response) => {
+                        if(response.body.success){
+                            this.tickets = response.body.tickets;
+                            this.showFilter = !this.showFilter;
+                            this.filterApplied = true;
+                        }
+
+                    }, (response) => {
+
+                    })
+                }
+
+            },
+            removeFilter:function(field){
+
+                if(field == 'name'){
+                    delete this.filter.name;
+                }else if(field == 'email'){
+                    delete this.filter.email;
+                }
+
+                this.$http.post(this.searchUrl, this.filter).then( (response) => {
+                    if(response.body.success){
+                        this.tickets = response.body.tickets;
+                        if(Object.keys(this.filter).length == 0){
+                            this.filterApplied = false;
+                        }
+                    }
+
+                }, (response) => {
+
+                })
             }
         }
     })

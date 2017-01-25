@@ -42,6 +42,35 @@
 
             <div class="box" id="subscriptions-grid">
 
+                <div>
+                    <a @click.prevent="toggleFilter">Filter</a>
+                    <div>
+                        <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter">
+                            <p>
+                                <label>Email</label>
+                                <input type="text" class="form-control" v-model="filter.email" value="">
+                            </p>
+                            <p>
+                                <label>Subscription Type</label>
+                                <input type="text" class="form-control" v-model="filter.subscription_type" value="">
+                            </p>
+                            <p>
+                                <button class="btn btn-primary"> Search</button>
+                            </p>
+                        </form>
+                    </div>
+                    <div v-if="this.filterApplied">
+                        Filter applied
+                        <div v-if="this.filter.subscription_type">
+                            @{{ this.filter.subscription_type }} <a href="#" @click.prevent="removeFilter('subscription_type')">*</a>
+                        </div>
+                        <div v-if="this.filter.email">
+                            @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
+                        </div>
+                    </div>
+
+                </div>
+
                 <div class="box-header">
 
                     @can('add', \Czone\Subscriptions\Models\Subscription::class)
@@ -169,13 +198,17 @@
                 subscriptions: {!! $subscriptions or '' !!},
                 createUrl: '{!! route('admin.subscription.create') !!}',
                 saveUrl: '{!! route('admin.subscription.store') !!}',
+                searchUrl: '{!! route('admin.subscription.search') !!}',
                 errors: [],
                 showModal: false,
                 deleteUrl: '',
                 updateUrl: '',
                 index: '',
                 modalTitle: '',
-                subscription: {}
+                subscription: {},
+                filter: {},
+                showFilter: false,
+                filterApplied: false
             },
             methods: {
                 createSubscription: function(){
@@ -262,6 +295,44 @@
                     this.deleteUrl = url;
                     this.index = index;
                     this.showModal = true;
+                },
+                toggleFilter: function(){
+                    this.showFilter = !this.showFilter;
+                },
+                applyFilter:function(){
+                    if(Object.keys(this.filter).length){
+                        this.$http.post(this.searchUrl, this.filter).then( (response) => {
+                            if(response.body.success){
+                                this.subscriptions = response.body.subscriptions;
+                                this.showFilter = !this.showFilter;
+                                this.filterApplied = true;
+                            }
+
+                        }, (response) => {
+
+                        })
+                    }
+
+                },
+                removeFilter:function(field){
+
+                    if(field == 'subscription_type'){
+                        delete this.filter.subscription_type;
+                    }else if(field == 'email'){
+                        delete this.filter.email;
+                    }
+
+                    this.$http.post(this.searchUrl, this.filter).then( (response) => {
+                        if(response.body.success){
+                            this.subscriptions = response.body.subscriptions;
+                            if(Object.keys(this.filter).length == 0){
+                                this.filterApplied = false;
+                            }
+                        }
+
+                    }, (response) => {
+
+                    })
                 }
             }
         })

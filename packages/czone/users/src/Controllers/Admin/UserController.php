@@ -88,7 +88,7 @@ class UserController extends Controller
     public function searchUsers(){
 
         $request = Request::all();
-        if($request['type']){
+        if($request['type'] == 'customer'){
             $users = $this->_userService->getCustomers($request);
             $roles = $this->_authorizationService->getCustomerRoles();
         }else{

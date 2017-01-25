@@ -79,4 +79,12 @@ class SubscriptionController extends Controller
         return response()->json(['success' => 1]);
     }
 
+    public function search(){
+
+        $request = Request::all();
+        $subscriptions = $this->_subscriptionService->getSubscriptions($request);
+
+        return response()->json(['success' => 1, 'subscriptions' => $subscriptions]);
+    }
+
 }

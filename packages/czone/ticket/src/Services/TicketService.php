@@ -29,8 +29,22 @@ class TicketService
 
     public function getTickets(array $criteria = []){
 
-        $tickets = Ticket::all()
-           ;
+        $query = $this->getBaseQuery();
+
+        if(isset($criteria['email'])){
+            $query->where('tickets.email', 'like', '%'.$criteria['email'].'%');
+        }
+
+        if(isset($criteria['name'])){
+            $query->where('tickets.name', 'like', '%'.$criteria['name'].'%');
+        }
+
+        $tickets = $query->get();
         return $tickets;
+    }
+
+    public function getBaseQuery(){
+
+        return Ticket::select('tickets.ticket_id', 'tickets.name', 'tickets.email', 'tickets.message', 'tickets.created_at');
     }
 }

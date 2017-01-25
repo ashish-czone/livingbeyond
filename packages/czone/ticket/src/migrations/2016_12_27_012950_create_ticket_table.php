@@ -13,7 +13,7 @@ class CreateTicketTable extends Migration
      */
     public function up()
     {
-        Schema::create('ticket', function (Blueprint $table) {
+        Schema::create('tickets', function (Blueprint $table) {
             $table->increments('ticket_id');
             $table->string('name');
             $table->string('email');
@@ -29,6 +29,6 @@ class CreateTicketTable extends Migration
      */
     public function down()
     {
-        Schema::drop("ticket");
+        Schema::drop("tickets");
     }
 }
