@@ -4,7 +4,9 @@ namespace Czone\Subscriptions\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Subscriptions\Models\Subscription;
+use Czone\Subscriptions\Models\SubscriptionType;
 use Czone\Subscriptions\Services\SubscriptionService;
+use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Request;
 use Validator;
 
@@ -12,16 +14,19 @@ class SubscriptionController extends Controller
 {
 
     protected $_subscriptionService;
+    protected $_subscriptionTypeService;
 
-    public function __construct(SubscriptionService $subscriptionService){
+    public function __construct(SubscriptionService $subscriptionService, SubscriptionTypeService $subscriptionTypeService){
 
         $this->_subscriptionService = $subscriptionService;
+        $this->_subscriptionTypeService = $subscriptionTypeService;
     }
 
     public function index(){
 
         $subscriptions = $this->_subscriptionService->getSubscriptions();
-        return view('subscriptions::admin.index', compact('subscriptions'));
+        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
+        return view('subscriptions::admin.index', compact('subscriptions', 'subscriptionTypes'));
     }
 
     public function create(){

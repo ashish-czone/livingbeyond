@@ -4,6 +4,7 @@ namespace Czone\Subscriptions\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Subscriptions\Models\SubscriptionType;
+use Czone\Subscriptions\Requests\SubscriptionTypeRequest;
 use Czone\Subscriptions\Services\SubscriptionService;
 use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -34,21 +35,15 @@ class SubscriptionTypeController extends Controller
         return response()->json(['success' => 1]);
     }
 
-    public function store(){
+    public function store(SubscriptionTypeRequest $subscriptionTypeRequest){
 
         $userId = \Auth::id();
         $request = Request::all();
 
-        $validator = Validator::make($request, SubscriptionType::$validationRules, SubscriptionType::$validationMessages);
+        $request['created_by'] = $userId;
+        $subscriptionType = $this->_subscriptionTypeService->addSubscriptionType($request);
+        $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
 
-        if ($validator->passes()) {
-            $request['created_by'] = $userId;
-            $subscriptionType = $this->_subscriptionTypeService->addSubscriptionType($request);
-            $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
-
-        }else{
-            $response = ['success' => 0, 'message' => $validator];
-        }
         return Response::json($response);
     }
 
@@ -59,21 +54,13 @@ class SubscriptionTypeController extends Controller
         return response()->json(['success' => 1, 'subscriptionType' => $subscriptionType]);
     }
 
-    public function update(SubscriptionType $subscriptionType){
+    public function update(SubscriptionTypeRequest $subscriptionTypeRequest, SubscriptionType $subscriptionType){
 
         $id = $subscriptionType->subscription_type_id;
         $request = Request::all();
-        $validationRules = ['title'  => 'required'];
 
-        $validator = Validator::make($request, $validationRules, SubscriptionType::$validationMessages);
-
-        if ($validator->passes()) {
-
-            $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
-            $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
-        }else{
-            $response = ['success' => 0, 'message' => $validator];
-        }
+        $subscriptionType = $this->_subscriptionTypeService->editSubscriptionType($id, $request);
+        $response = ['success' => 1, 'subscriptionType' => $subscriptionType];
         return Response::json($response);
     }
 

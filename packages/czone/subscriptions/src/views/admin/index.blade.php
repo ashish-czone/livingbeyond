@@ -135,9 +135,14 @@
                             </div>
 
                             <div class="form-group">
-                                <label>Subscription</label>
+                                <label>Subscription Type @{{ subscription.subscription_type_id }}</label>
                                 <p class="control has-icon has-icon-right">
-                                    <input type="text" name="	subscription_type_id" class="form-control" v-model="subscription.	subscription_type_id" value="">
+                                    <select v-model="subscription.subscription_type_id" class="form-control">
+                                        <option value="">--Subscription Type--</option>
+                                        <option v-for="subscriptionTypes in subscriptionTypes" :value="subscriptionTypes.subscription_type_id">
+                                            @{{ subscriptionTypes.title }}
+                                        </option>
+                                    </select>
                                 </p>
                             </div>
 
@@ -196,6 +201,7 @@
             el: '#subscriptions-grid',
             data: {
                 subscriptions: {!! $subscriptions or '' !!},
+                subscriptionTypes: {!! $subscriptionTypes or '' !!},
                 createUrl: '{!! route('admin.subscription.create') !!}',
                 saveUrl: '{!! route('admin.subscription.store') !!}',
                 searchUrl: '{!! route('admin.subscription.search') !!}',
