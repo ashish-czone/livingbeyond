@@ -3,6 +3,7 @@
 namespace Czone\Authorization\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Czone\Authorization\Requests\AuthorizationRequest;
 use Czone\Authorization\Services\AuthorizationService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Request;
@@ -45,36 +46,23 @@ class RoleController extends Controller
         return response()->json(['success' => 1, 'role' => $role, 'rolePermission' => $rolePermission, 'permissions' => $permissions, 'groups' => $groups]);
     }
 
-    public function store()
+    public function store(AuthorizationRequest $authorizationRequest)
     {
         $request = Request::all();
-        $validator = Validator::make($request, Role::$validationRules, Role::$validationMessages);
-
-        if ($validator->passes()) {
-            $request['alias'] = str_slug($request['title'], '_');
-            $role = $this->_authorizationService->addRole($request);
-            $response = ['success' => 1, 'role' => $role];
-        }else{
-            $response = ['success' => 0, 'message' => $validator];
-        }
+        $request['alias'] = str_slug($request['title'], '_');
+        $role = $this->_authorizationService->addRole($request);
+        $response = ['success' => 1, 'role' => $role];
         return Response::json($response);
     }
 
-    public function update(Role $role){
+    public function update(Role $role, AuthorizationRequest $authorizationRequest){
 
         $roleId = $role->role_id;
         $request = Request::all();
 
-        $validationRules = ['title'  => 'required'];
-        $validator = Validator::make($request, $validationRules, Role::$validationMessages);
-
-        if ($validator->passes()) {
-            $request['alias'] = str_slug($request['title'], '_');
-            $role = $this->_authorizationService->editRole($roleId, $request);
-            $response = ['success' => 1, 'role' => $role];
-        }else{
-            $response = ['success' => 0, 'message' => $validator];
-        }
+        $request['alias'] = str_slug($request['title'], '_');
+        $role = $this->_authorizationService->editRole($roleId, $request);
+        $response = ['success' => 1, 'role' => $role];
         return Response::json($response);
     }
 

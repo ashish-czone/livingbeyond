@@ -5,6 +5,7 @@ namespace Czone\Users\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Czone\Authorization\Services\AuthorizationService;
 use Czone\Users\Models\User;
+use Czone\Users\Requests\UserRequest;
 use Czone\Users\Services\UserService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Request;
@@ -47,33 +48,20 @@ class UserController extends Controller
         return response()->json(['user' => $user, 'userRole' => $userRole]);
     }
 
-    public function store(){
+    public function store(UserRequest $userRequest){
 
         $request = Request::all();
-        $validator = Validator::make($request, UserRole::$validationRules, UserRole::$validationMessages);
-
-        if ($validator->passes()) {
-            $response = $this->_userService->addUser($request);
-
-        }else{
-            $response = ['success' => 0, 'message' => $validator];
-        }
+        $response = $this->_userService->addUser($request);
 
         return response()->json($response);
     }
 
-    public function update(User $user){
+    public function update(User $user, UserRequest $userRequest){
 
         $userId = $user->id;
         $request = Request::all();
-        $validator = Validator::make($request, ['name'  => 'required'], User::$validationMessages);
-
-        if ($validator->passes()) {
-            $user = $this->_userService->editUser($userId, $request);
-            $response = ['success' => 1, 'user' => $user];
-        }else{
-            $response = ['success' => 0, 'message' => $validator];
-        }
+        $user = $this->_userService->editUser($userId, $request);
+        $response = ['success' => 1, 'user' => $user];
 
         return response()->json($response);
     }

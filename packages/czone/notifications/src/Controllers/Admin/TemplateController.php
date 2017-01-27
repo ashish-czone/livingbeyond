@@ -5,9 +5,8 @@ namespace Czone\Notifications\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Czone\Notifications\Models\NotificationTemplate;
 use Czone\Notifications\Services\TemplateService;
-use Illuminate\Auth\Access\AuthorizationException;
+use Czone\Notifications\Requests\TemplateRequest;
 use Request;
-use Validator;
 
 class TemplateController extends Controller
 {
@@ -31,21 +30,14 @@ class TemplateController extends Controller
         return response()->json(['success' => 1, 'template' => $template]);
     }
 
-    public function update(NotificationTemplate $notificationTemplate){
+    public function update(NotificationTemplate $notificationTemplate, TemplateRequest $templateRequest){
 
         $templateId = $notificationTemplate->template_id;
         $request = Request::all();
 
-        $validator = Validator::make($request, NotificationTemplate::$validationRules, NotificationTemplate::$validationMessages);
-
-        if ($validator->passes()) {
-            $this->_templateService->editTemplate($templateId, $request);
-            $template = $this->_templateService->getTemplateById($templateId);
-            $response = ['success' => 1, 'template' => $template];
-
-        }else{
-            $response = ['success' => 0, 'message' => $validator];
-        }
+        $this->_templateService->editTemplate($templateId, $request);
+        $template = $this->_templateService->getTemplateById($templateId);
+        $response = ['success' => 1, 'template' => $template];
 
         return response()->json($response);
     }

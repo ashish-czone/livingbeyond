@@ -24,15 +24,4 @@ class NotificationTemplate extends Model
     public function getUpdateUrlAttribute(){
         return route('admin.template.update', $this->template_id);
     }
-
-    public static $validationRules = [
-
-        'body'  => 'required'
-    ];
-
-    public static $validationMessages = [
-
-
-        'body.required' => "Please enter 'Body'."
-    ];
 }
