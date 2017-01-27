@@ -14639,7 +14639,7 @@ body {
   height: 100%;
 }
 
-.parent {
+.cont {
   position: relative;
   width: 80%;
   height: 100%;
@@ -14657,10 +14657,6 @@ body {
   border-radius: 10px;
 }
 
-.input-group {
-  margin-bottom: 15px;
-}
-
 .c_wraper .btn-default {
   background: #013490;
   color: #ffffff;
@@ -14668,18 +14664,17 @@ body {
 }
 
 .c_wraper .btn-default:hover {
-  background: inherit;
-  color: inherit;
+  background: #003eaf;
+  color: #ffffff;
 }
 
-.heading {
+.c_wraper .heading {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 20px;
   text-transform: uppercase;
-  color: red;
 }
 
-.heading:before {
+.c_wraper .heading :before {
   background: #000;
   content: '';
   min-width: 20%;
@@ -14689,7 +14684,7 @@ body {
   margin-right: 2%;
 }
 
-.heading:after {
+.c_wraper .heading :after {
   background: #000;
   content: '';
   min-width: 20%;
@@ -14697,6 +14692,10 @@ body {
   height: 1px;
   vertical-align: middle;
   margin-left: 2%;
+}
+
+.input-group {
+  margin-bottom: 15px;
 }
 
 .signin {
