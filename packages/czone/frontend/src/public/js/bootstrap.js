@@ -8,9 +8,9 @@ window._ = require('lodash');
  */
 
 window.$ = window.jQuery = require('jquery');
-require('../../../node_modules/jquery-form/jquery.form.js');
+//require('../../../node_modules/jquery-form/jquery.form.js');
 require('bootstrap-sass');
-require('../../../node_modules/tinymce/tinymce.min.js');
+//require('../../../node_modules/tinymce/tinymce.min.js');
 
 /**
  * Vue is a modern JavaScript library for building interactive web interfaces
@@ -20,7 +20,7 @@ require('../../../node_modules/tinymce/tinymce.min.js');
 
 window.Vue = require('vue');
 require('vue-resource');
-const config = {
+/*const config = {
     errorBagName: 'vErrors', // change if property conflicts.
     fieldsBagName: 'fields',
     delay: 0,
@@ -29,7 +29,7 @@ const config = {
     strict: true
 };
 
-Vue.use(require('vee-validate'), config);
+Vue.use(require('vee-validate'), config);*/
 
 
 /**

@@ -14631,4 +14631,97 @@ button.close {
   background-repeat: no-repeat;
 }
 
+.cont {
+  position: relative;
+  width: 80%;
+}
+
+.c_wraper {
+  position: absolute;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  background: #f5f5f5;
+  padding: 2%;
+  border: 2px solid #555;
+  border-radius: 10px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.c_wraper .btn-default {
+  background: #013490;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.c_wraper .btn-default:hover {
+  background: #023faf;
+  color: #ffffff;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading:before {
+  background: #000;
+  content: '';
+  min-width: 20%;
+  display: inline-block;
+  height: 1px;
+  vertical-align: middle;
+  margin-right: 2%;
+}
+
+.heading:after {
+  background: #000;
+  content: '';
+  min-width: 20%;
+  display: inline-block;
+  height: 1px;
+  vertical-align: middle;
+  margin-left: 2%;
+}
+
+.signin {
+  width: 100%;
+  text-align: center;
+  background: #eeeeee;
+  margin: auto;
+  padding: 2px;
+  margin-top: 5%;
+  color: #333;
+  border-radius: 5px;
+}
+
+.signin p {
+  margin: 10px 0 10px;
+}
+
+.login {
+  margin-left: 5px;
+  padding: 6px;
+}
+
+.login a {
+  color: #013490;
+}
+
+.login:hover {
+  color: #013490;
+}
+
+.forgot a {
+  color: #333;
+}
+
+.forgot a:hover {
+  color: #333;
+}
+
 /*# sourceMappingURL=app.css.map */

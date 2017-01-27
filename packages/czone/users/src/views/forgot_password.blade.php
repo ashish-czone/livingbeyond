@@ -57,28 +57,32 @@
     //# sourceURL=forgotPassword.php.js
 
 </script>
+<div class="container">
+    <div class="c_wraper">
 
-    <h1><small>FORGOT PASSWORD</small></h1>
-    <div id="someDivToDisplayErrors" class="alert alert-danger" style="display: none; text-align: left;font-size: 13px;"></div>
+       <h3 class="heading">forgot password</h3>
+         <div id="someDivToDisplayErrors" class="alert alert-danger" style="display: none; text-align: left;font-size: 13px;"></div>
 
-    <br>
-    <?php echo Form::open(['route' => 'user.forgotPassword', 'id' => 'forgot_password', 'class' => 'form-horizontal']) ?>
+          <br>
+             <?php echo Form::open(['route' => 'user.forgotPassword', 'id' => 'forgot_password', 'class' => 'form-horizontal']) ?>
 
-    <div class="form-group">
-            <label for="email" class="col-md-4 control-label">E-Mail Address</label>
+       <div class="input-group">
+            <div class="input-group-addon">
+                <span class="glyphicon glyphicon-envelope"></span>
 
-            <div class="col-md-6">
-                <input id="email" type="text" class="form-control" name="email">
             </div>
+
+                <input id="email" type="text" class="form-control" name="email" placeholder="Enter your email *">
+
         </div>
 
-        <div class="form-group">
-            <div class="col-md-6 col-md-offset-4">
-                <button type="submit" class="btn btn-primary js-forgot-password">
+
+
+                <button type="submit" class="btn btn-default btn-block">
                     Send Password Reset Link
                 </button>
-            </div>
-        </div>
-    <?php echo Form::close() ?>
 
+     <?php echo Form::close() ?>
+    </div>
+</div>
 @stop

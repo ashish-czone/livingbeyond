@@ -21,8 +21,8 @@ const app = new Vue({
 */
 
 
-require('../../../../packages/czone/core/src/public/js/main');
-require('../../../../packages/czone/admin/src/public/js/main');
-require('../../../../packages/czone/authorization/src/public/js/main');
-require('../../../../packages/czone/users/src/public/admin/js/main');
-require('../../../../packages/czone/notifications/src/public/admin/js/main');
+require('../../../../core/src/public/js/main');
+require('./main');
+require('../../../../authorization/src/public/admin/js/main');
+require('../../../../users/src/public/admin/js/main');
+require('../../../../notifications/src/public/admin/js/main');
