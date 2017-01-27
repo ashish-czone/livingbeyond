@@ -4,7 +4,7 @@ Route::group(['middleware' => ['web']], function () {
 
     Route::get('login', ['as' => 'login', 'uses' => 'LoginController@index']);
     Route::get('logout', ['as' => 'logout', 'uses' => 'LoginController@logout']);
-    Route::post('login', ['as' => 'login', 'uses' => 'LoginController@login']);
+    Route::post('login', ['as' => 'login.store', 'uses' => 'LoginController@login']);
     Route::get('registration', ['as' => 'registration', 'uses' => 'SignUpController@index']);
     Route::post('registration', ['as' => 'registration.store', 'uses' => 'SignUpController@store']);
     Route::get('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'UsersController@forgotPassword']);
@@ -18,7 +18,7 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('logout', ['as' => 'logout', 'uses' => 'LoginController@logout']);
         Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
         Route::get('change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
-        Route::post('change-password', ['as' => 'changePassword', 'uses' => 'UsersController@storeChangePassword']);
+        Route::post('change-password', ['as' => 'changePassword.store', 'uses' => 'UsersController@storeChangePassword']);
         Route::get('my-profile', ['as' => 'myProfile', 'uses' => 'profileController@index']);
 
 

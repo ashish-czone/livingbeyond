@@ -22,8 +22,8 @@ class SubscriptionTypeController extends Controller{
 
     public function index(){
 
-        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes([]);
-        $durationTypes = $this->_subscriptionTypeService->getDurationTypeOptions();
+        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
+        $durationTypes = json_encode($this->_subscriptionTypeService->getDurationTypeOptions());
         return view('subscriptions::index', compact('subscriptionTypes', 'durationTypes'));
     }
 

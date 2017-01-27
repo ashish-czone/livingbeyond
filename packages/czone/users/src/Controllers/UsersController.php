@@ -3,6 +3,7 @@
 namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
+use Czone\Users\Requests\ChangePasswordRequest;
 use Illuminate\Support\Facades\Password;
 use Request;
 use Czone\Users\Models\User;
@@ -22,18 +23,6 @@ class UsersController extends Controller
     public $validationForgotPasswordMessages = [
 
         'email.required' => "Please enter 'Email'.",
-    ];
-
-    public $validationChangePasswordRules = [
-
-        'current_password' => 'required',
-        'password'  => 'required|confirmed|min:5',
-    ];
-
-    public $validationChangePasswordMessages = [
-
-        'current_password.required' => "Please enter 'Current Password'.",
-        'password.required' => "Please enter 'New Password'.",
     ];
 
     public function index()
@@ -90,42 +79,29 @@ class UsersController extends Controller
         return view('users::change_password');
     }
 
-    protected function storeChangePassword()
+    protected function storeChangePassword(ChangePasswordRequest $changePasswordRequest)
     {
         $results = [];
         $request = Request::all();
-        $validator = Validator::make($request, $this->validationChangePasswordRules, $this->validationChangePasswordMessages);
-        if ($validator->passes()) {
 
-            $current_password = Auth::User()->password;
+        $current_password = Auth::User()->password;
 
-            if(\Hash::check($request['current_password'], $current_password))
+        if(\Hash::check($request['current_password'], $current_password))
+        {
+            $user_id = Auth::User()->id;
+            $userObj = User::find($user_id);
+            $userObj->password = \Hash::make($request['password']);;
+            $success = $userObj->save();
+
+            if($success)
             {
-                $user_id = Auth::User()->id;
-                $userObj = User::find($user_id);
-                $userObj->password = \Hash::make($request['password']);;
-                $success = $userObj->save();
-
-                if($success)
-                {
-                    $results = ['status' => 'success', 'details' => 'Password successfyllu changed.'];
-                }
+                $results = ['success' => 1, 'details' => 'Password changed successfully.'];
             }
-            else
-            {
-
-                $results = ['status' => 'error', 'details' => ['Please enter correct current password']];
-            }
-
-
         } else {
-
-            $results = ['status' => 'error', 'details' => $validator->errors()];
-
+            $results = ['success' => 0, 'details' => ['Please enter correct current password']];
         }
 
         return Response::json($results);
-
     }
 
 }
