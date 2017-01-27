@@ -8,7 +8,7 @@ class SubscriptionTypeRequest extends FormRequest{
     public function rules()
     {
         return [
-            'title' => 'required|unique:subscription_types',
+            'title' => $this->subscriptionType?'required|unique:subscription_types,subscription_type_id,'.$this->subscriptionType->subscription_type_id:'required|unique:subscription_types',
             'duration_type' => 'required',
             'duration' => 'required'
         ];
