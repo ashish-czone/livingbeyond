@@ -44,7 +44,7 @@
                 </div>
                 <div class="input-group">
                     <div class="input-group-addon">
-                        <span class="glyphicon glyphicon-user"></span>
+                        <span class="glyphicon glyphicon-lock"></span>
                     </div>
                     <input class="form-control" id="" name="confirm_password" placeholder="Confirm Password *"
                      type="password">
