@@ -1,8 +1,8 @@
 @extends('frontend::layouts.default')
 @section('content')
 
-<div class="parent ">
-    <div class="c_wraper child">
+<div class="container cont ">
+    <div class="c_wraper">
         <div class="row">
             <div class="col-md-12">
                 <h3 class="heading">USER LOGIN</h3>
