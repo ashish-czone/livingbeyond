@@ -9,10 +9,10 @@
     <!-- SET: FAVICON -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
     <!-- END: FAVICON -->
-    <link rel="stylesheet" href="<?php echo asset('css/app.css');?>">
+    <link rel="stylesheet" href="<?php echo asset('frontend/css/app.css');?>">
     <!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
     <script src="http://malsup.github.com/jquery.form.js"></script>-->
-    <script type="text/javascript" src="<?php echo asset('js/app.js');?>"></script>
+    <script type="text/javascript" src="<?php echo asset('frontend/js/app.js');?>"></script>
 
 
 </head>

@@ -14433,16 +14433,4 @@ ul li ul {
   transform: scale(1.1);
 }
 
-.parent {
-  position: relative;
-}
-
-.child {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
-}
-
 /*# sourceMappingURL=app.css.map */

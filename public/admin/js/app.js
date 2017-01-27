@@ -61,7 +61,7 @@
 /******/ 	__webpack_require__.p = "";
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 18);
+/******/ 	return __webpack_require__(__webpack_require__.s = 17);
 /******/ })
 /************************************************************************/
 /******/ ([
@@ -69,7 +69,7 @@
 /***/ function(module, exports, __webpack_require__) {
 
 
-window._ = __webpack_require__(14);
+window._ = __webpack_require__(13);
 
 /**
  * We'll load jQuery and the Bootstrap jQuery plugin which provides support
@@ -77,7 +77,7 @@ window._ = __webpack_require__(14);
  * code may be modified to fit the specific needs of your application.
  */
 
-window.$ = window.jQuery = __webpack_require__(13);
+window.$ = window.jQuery = __webpack_require__(12);
 __webpack_require__(6);
 //require('../../../../node_modules/jquery-form/jquery.form');
 
@@ -88,8 +88,8 @@ __webpack_require__(6);
  * and simple, leaving you to focus on building your next great project.
  */
 
-window.Vue = __webpack_require__(16);
-__webpack_require__(15);
+window.Vue = __webpack_require__(15);
+__webpack_require__(14);
 
 /**
  * We'll register a HTTP interceptor to attach the "CSRF" header to each of
@@ -128,9 +128,9 @@ __webpack_require__(8);
 
 /***/ },
 /* 2 */
-/***/ function(module, exports, __webpack_require__) {
+/***/ function(module, exports) {
 
-__webpack_require__(11);
+
 
 /***/ },
 /* 3 */
@@ -149,7 +149,7 @@ __webpack_require__(11);
 /* 5 */
 /***/ function(module, exports, __webpack_require__) {
 
-__webpack_require__(12);
+__webpack_require__(11);
 
 /***/ },
 /* 6 */
@@ -3835,88 +3835,6 @@ var __WEBPACK_AMD_DEFINE_RESULT__;;(function () {
 /* 11 */
 /***/ function(module, exports) {
 
-/**
- * Created by admin1 on 28/12/16.
- */
-
-$(function () {
-
-    appyRoleJs('.ajax-form');
-
-
-    function appyRoleJs(elem) {
-
-        var _this = $(elem)
-
-        _this.find(".Collapsable").click(function () {
-
-            $(this).parent().children().toggle();
-            $(this).toggle();
-
-        });
-
-        /*    $('.ulClass').click(function(){
-         $(this).children().toggle();
-         });*/
-
-
-        _this.find(".check").click(function () {
-
-            $(this).closest('li').find(':checkbox').attr('checked', this.checked);
-
-        });
-
-        ///==================== Get Permissions ==================
-
-        _this.find('.js-role').on('change', function (e) {
-
-            var _that = $(this);
-            var role_id = _that.val();
-            var url = _that.attr('data-url')+'?role_id='+role_id;
-
-            $.ajax({
-                url: url,
-                type: 'get',
-                success: function (data) {
-
-                    _this.find('.js-permissions').html(data);
-                    appyRoleJs(_this);
-
-                }
-            });
-
-        })
-
-
-    }
-
-    $('.delete-authorization').click(function(){
-        if(confirm('Are U sure Delete')){
-            var url = $(this).data('url');
-            $.ajax({
-                url: url,
-                type: 'get',
-                success: function (data) {
-                    if(data.status == 'success')
-                    {
-                        window.location = data.redirect_url
-                        return true;
-                    }else if (data.failure == 'error') {
-
-                    }
-                }
-            });
-        }
-    })
-
-
-})
-
-
-/***/ },
-/* 12 */
-/***/ function(module, exports) {
-
 /*! iCheck v1.0.1 by Damir Sultanov, http://git.io/arlzeA, MIT Licensed */
 (function(h){function F(a,b,d){var c=a[0],e=/er/.test(d)?m:/bl/.test(d)?s:l,f=d==H?{checked:c[l],disabled:c[s],indeterminate:"true"==a.attr(m)||"false"==a.attr(w)}:c[e];if(/^(ch|di|in)/.test(d)&&!f)D(a,e);else if(/^(un|en|de)/.test(d)&&f)t(a,e);else if(d==H)for(e in f)f[e]?D(a,e,!0):t(a,e,!0);else if(!b||"toggle"==d){if(!b)a[p]("ifClicked");f?c[n]!==u&&t(a,e):D(a,e)}}function D(a,b,d){var c=a[0],e=a.parent(),f=b==l,A=b==m,B=b==s,K=A?w:f?E:"enabled",p=k(a,K+x(c[n])),N=k(a,b+x(c[n]));if(!0!==c[b]){if(!d&&
 b==l&&c[n]==u&&c.name){var C=a.closest("form"),r='input[name="'+c.name+'"]',r=C.length?C.find(r):h(r);r.each(function(){this!==c&&h(this).data(q)&&t(h(this),b)})}A?(c[b]=!0,c[l]&&t(a,l,"force")):(d||(c[b]=!0),f&&c[m]&&t(a,m,!1));L(a,f,b,d)}c[s]&&k(a,y,!0)&&e.find("."+I).css(y,"default");e[v](N||k(a,b)||"");B?e.attr("aria-disabled","true"):e.attr("aria-checked",A?"mixed":"true");e[z](p||k(a,K)||"")}function t(a,b,d){var c=a[0],e=a.parent(),f=b==l,h=b==m,q=b==s,p=h?w:f?E:"enabled",t=k(a,p+x(c[n])),
@@ -3930,7 +3848,7 @@ d?z:v](x)});d.on("click mousedown mouseup mouseover mouseout touchbegin.i touche
 
 
 /***/ },
-/* 13 */
+/* 12 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
@@ -14156,7 +14074,7 @@ return jQuery;
 
 
 /***/ },
-/* 14 */
+/* 13 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(module) {var __WEBPACK_AMD_DEFINE_RESULT__;/**
@@ -31244,10 +31162,10 @@ return jQuery;
   }
 }.call(this));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(17)(module)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(16)(module)))
 
 /***/ },
-/* 15 */
+/* 14 */
 /***/ function(module, exports) {
 
 "use strict";
@@ -32771,7 +32689,7 @@ if (typeof window !== 'undefined' && window.Vue) {
 module.exports = plugin;
 
 /***/ },
-/* 16 */
+/* 15 */
 /***/ function(module, exports, __webpack_require__) {
 
 /*!
@@ -41345,7 +41263,7 @@ return Vue$3;
 
 
 /***/ },
-/* 17 */
+/* 16 */
 /***/ function(module, exports) {
 
 module.exports = function(module) {
@@ -41371,7 +41289,7 @@ module.exports = function(module) {
 
 
 /***/ },
-/* 18 */
+/* 17 */
 /***/ function(module, exports, __webpack_require__) {
 
 
