@@ -25,11 +25,10 @@ $login_section = ($url == 'registration')?'none':'block';
 $user_details = \Auth::user();
 
 ?>
-<div class="container">
-    <div class="row">
-        <div class="col-md-6 col-md-offset-3">
 
-            <div class="well text-center">
+
+
+
                 <!--<p>
                     <a href="<?php /*echo route('users.list');*/?>" class="btn" style="font-weight: bold;">Users</a>
 
@@ -42,9 +41,9 @@ $user_details = \Auth::user();
                 <?php if(!$user_details){
                   ?>
                     <?php if($url == 'registration'){?>
-                <a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a>
+
                         <?php } else{?>
-                        <a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a>
+
                     <?php }?>
                 <?php }else{?>
                     <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
@@ -58,10 +57,8 @@ $user_details = \Auth::user();
                 </p>
                 @yield('content')
 
-            </div>
-</div>
-        </div>
-    </div>
+
+
 
 </body>
 </html>
