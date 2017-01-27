@@ -26,8 +26,7 @@ class SubscriptionTypeController extends Controller
     {
         $subscription_types = $this->_subscriptionTypeService->getSubscriptionTypes([]);
         $durationTypes = json_encode($this->_subscriptionTypeService->getDurationTypeOptions());
-        $saveUrl = route('admin.subscriptionType.create');
-        return view('subscriptions::admin.subscription_types', compact('subscription_types', 'saveUrl', 'durationTypes'));
+        return view('subscriptions::admin.subscription_types', compact('subscription_types', 'durationTypes'));
     }
 
     public function create(){

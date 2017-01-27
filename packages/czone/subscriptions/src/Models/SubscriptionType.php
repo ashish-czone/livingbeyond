@@ -18,22 +18,6 @@ class SubscriptionType extends Model
 
     protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 
-    public static $validationRules = [
-
-        'title' => 'required|unique:subscription_types',
-        'duration_type' => 'required',
-        'duration' => 'required'
-
-    ];
-
-    public static $validationMessages = [
-
-        'title.required' => "Please enter 'Title'.",
-        'duration_type.required' => "Please enter 'Duration Type'.",
-        'duration.required' => "Please enter 'Duration'.",
-
-    ];
-
     public function getDeleteUrlAttribute(){
         return route('admin.subscriptionType.delete', $this->subscription_type_id);
     }

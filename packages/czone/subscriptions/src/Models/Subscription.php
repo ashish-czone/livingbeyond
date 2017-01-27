@@ -18,20 +18,6 @@ class Subscription extends Model
 
     protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 
-    public static $validationRules = [
-
-        'starting_from' => 'required',
-        'expiring_at' => 'required'
-
-    ];
-
-    public static $validationMessages = [
-
-        'starting_from.required' => "Please enter 'Starting from'.",
-        'expiring_at.required' => "Please enter 'Expiring at'.",
-
-    ];
-
     public function getDeleteUrlAttribute(){
         return route('admin.subscription.delete', $this->subscription_id);
     }
