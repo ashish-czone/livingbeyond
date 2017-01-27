@@ -38,7 +38,10 @@ $user_details = \Auth::user();
                 <?php }?>
 
                 <p style="text-align: right">
-                <?php if(!$user_details){ ?>
+                <?php if(!$user_details){
+
+                 /*
+                 ?>
                     <?php if($url == '/'){ ?>
                         <a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a>
                         <a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a>
@@ -47,7 +50,10 @@ $user_details = \Auth::user();
                     <?php } else{?>
                         <a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a>
                     <?php }?>
-                <?php }else{?>
+                <?php
+
+                */
+                }else{?>
                     <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
 
                     <a href="<?php echo route('subscriptions.create');?>" style="font-weight: bold">Subscription</a></br>

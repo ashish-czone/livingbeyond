@@ -57,7 +57,7 @@
     //# sourceURL=forgotPassword.php.js
 
 </script>
-<div class="container">
+<div class="container cont">
     <div class="c_wraper">
 
        <h3 class="heading">forgot password</h3>
@@ -79,7 +79,7 @@
 
 
                 <button type="submit" class="btn btn-default btn-block">
-                    Send Password Reset Link
+                     Reset Password
                 </button>
 
      <?php echo Form::close() ?>
