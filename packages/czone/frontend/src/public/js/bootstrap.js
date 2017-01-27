@@ -20,7 +20,7 @@ require('bootstrap-sass');
 
 window.Vue = require('vue');
 require('vue-resource');
-const config = {
+/*const config = {
     errorBagName: 'vErrors', // change if property conflicts.
     fieldsBagName: 'fields',
     delay: 0,
@@ -29,7 +29,7 @@ const config = {
     strict: true
 };
 
-Vue.use(require('vee-validate'), config);
+Vue.use(require('vee-validate'), config);*/
 
 
 /**

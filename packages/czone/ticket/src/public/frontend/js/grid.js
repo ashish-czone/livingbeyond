@@ -1,3 +1,4 @@
+/*
 const grid = new Vue({
     el: '#tickets-grid',
     data: {
@@ -16,3 +17,4 @@ const grid = new Vue({
 
     }
 });
+*/
