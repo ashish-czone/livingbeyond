@@ -31,22 +31,21 @@ elixir(function (mix) {
     //--- frontend section starts here ---
     //--setting up resource path for frontend section
     elixir.config.assetsPath = 'packages/czone/frontend/src/public';
-    mix.sass('app.scss');
+    mix.sass('app.scss', 'public/frontend/css/app.css');
+    mix.webpack('app.js', 'public/frontend/js/app.js');
 
-
-    mix.webpack('app.js');
-    mix.copy('packages/czone/ticket/src/public/images', 'public/images/ticket');
-    mix.copy('packages/czone/ticket/src/public/admin/images', 'public/admin/images/ticket');
-    mix.copy('packages/czone/users/src/public/admin/images', 'public/admin/images/users');
+    mix.copy('packages/czone/ticket/src/public/frontend/images', 'public/frontend/images/ticket');
     //=====================================
 
-    //=====================================
     //---- admin section starts here ------
     //--setting up resource path for admin section
     elixir.config.assetsPath = 'packages/czone/admin/src/public';
 
     mix.sass('app.scss','public/admin/css/app.css');
     mix.webpack('app.js','public/admin/js/app.js');
+
+    mix.copy('packages/czone/ticket/src/public/admin/images', 'public/admin/images/ticket');
+    mix.copy('packages/czone/users/src/public/admin/images', 'public/admin/images/users');
     //=====================================
 
     //---------- migrations ---------------------------

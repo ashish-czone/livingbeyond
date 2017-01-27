@@ -14631,17 +14631,26 @@ button.close {
   background-repeat: no-repeat;
 }
 
-.cont {
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+}
+
+.parent {
   position: relative;
   width: 80%;
+  height: 100%;
 }
 
 .c_wraper {
   position: absolute;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
   top: 50%;
   left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
   background: #f5f5f5;
   padding: 2%;
   border: 2px solid #555;
@@ -14659,13 +14668,15 @@ button.close {
 }
 
 .c_wraper .btn-default:hover {
-  background: #023faf;
-  color: #ffffff;
+  background: inherit;
+  color: inherit;
 }
 
 .heading {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 60px;
+  text-transform: uppercase;
+  color: red;
 }
 
 .heading:before {
