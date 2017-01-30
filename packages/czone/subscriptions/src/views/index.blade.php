@@ -1,9 +1,10 @@
 @extends('frontend::layouts.default')
 @section('content')
     <?php echo Form::open(['route' => 'order.store']) ?>
-    <table class="table table-bordered">
-        <thead>
-        <tr>
+ <div class="container">
+    <table class="table table-bordered table-responsive table-hover">
+        <thead >
+        <tr class="active">
             <th>Select</th>
             <th>Subscription</th>
             <th>Duration Type</th>
@@ -27,9 +28,10 @@
         </tr>
         <?php }?>
 
-        <tr><td colspan="5"><button type="submit" class="btn btn-primary btn-block btn-flat js-submit">Submit</button></td></tr>
+        <tr><td colspan="5"><button type="submit" class="btn btn-default btn-block js-submit">Submit</button></td></tr>
 
         </tbody>
     </table>
+ </div>
     <?php echo Form::close() ?>
 @stop
