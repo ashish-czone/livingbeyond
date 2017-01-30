@@ -59,7 +59,10 @@ class UserService{
 
     public function getUserById(int $userId){
 
-        return User::find($userId);
+        return User::select('users.*', 'media.file_path as file')
+            ->leftJoin('media', 'media.uploadable_id', '=', 'users.id')
+            ->first()
+            ;
     }
 
     public function getUserRole(int $userId){

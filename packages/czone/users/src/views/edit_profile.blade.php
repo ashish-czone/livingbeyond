@@ -38,9 +38,12 @@
             <div class="input-group-addon">
                 Image
             </div>
-            <input class="form-control" name="file"  type="file"  @change="onFileChange">
             <div v-if="user.file">
                 <img :src="user.file" width="100" />
+                <button @click.prevent="removeImage">Remove image</button>
+            </div>
+            <div v-else>
+                <input class="form-control" name="file"  type="file"  @change="onFileChange">
             </div>
         </div>
 
@@ -98,6 +101,7 @@
                     reader.readAsDataURL(file);
                 },
                 removeImage: function (e) {
+                    var vm = this;
                     vm.$set(vm.user, 'file', '');
                 }
 

@@ -4,27 +4,30 @@ namespace Czone\Users\Controllers;
 use App\Http\Controllers\Controller;
 use Czone\Media\Services\MediaService;
 use Czone\Users\Models\User;
+use Czone\Users\Services\UserService;
 use Request;
 
 class ProfileController extends Controller
 {
     protected $_mediaService;
+    protected $_userService;
 
-    public function __construct(MediaService $mediaService){
+    public function __construct(MediaService $mediaService, UserService $userService){
 
         $this->_mediaService = $mediaService;
+        $this->_userService = $userService;
     }
 
     public function index(){
 
-        $user = \Auth::user();
+        $user = $this->_userService->getUserById(\Auth::id());
 
         return view('users::myprofile', compact('user'));
     }
 
     public function edit(){
 
-        $user = \Auth::user();
+        $user = $this->_userService->getUserById(\Auth::id());
 
         return view('users::edit_profile', compact('user'));
     }

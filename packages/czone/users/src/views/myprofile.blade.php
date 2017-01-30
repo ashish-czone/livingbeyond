@@ -4,9 +4,11 @@
     <h1><small>My Profile</small></h1>
 
     <div>
-        <div>
-
-        </div>
+        <?php if($user->file){ ?>
+            <div>
+                <img src="<?php echo $user->file; ?>" width="100" />
+            </div>
+            <?php } ?>
         <table>
             <tr>
                 <td>Name</td>
