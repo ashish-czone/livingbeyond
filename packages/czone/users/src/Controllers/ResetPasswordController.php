@@ -4,6 +4,7 @@ namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Sms\Gateways\SmsGatewayInterface;
+use Czone\Users\Models\User;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Http\Request;
 use Validator;
@@ -181,8 +182,7 @@ class ResetPasswordController extends Controller
     public function sendForgotPasswordOtp(Request $request){
 
         $email = $request->json('email');
-        $user = DB::table('users')
-            ->select('id', 'mobile')
+        $user = User::select('id', 'mobile')
             ->where('email', $email)
             ->first()
             ;

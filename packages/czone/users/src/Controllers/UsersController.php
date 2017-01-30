@@ -9,7 +9,6 @@ use Request;
 use Czone\Users\Models\User;
 use Validator;
 use Response;
-use DB;
 use Auth;
 
 class UsersController extends Controller
@@ -62,14 +61,10 @@ class UsersController extends Controller
             }
 
         } else {
-
             $results = ['status' => 'error', 'details' => $validator->errors()];
-
         }
 
         return Response::json($results);
-
-
     }
 
 
@@ -81,7 +76,6 @@ class UsersController extends Controller
 
     protected function storeChangePassword(ChangePasswordRequest $changePasswordRequest)
     {
-        $results = [];
         $request = Request::all();
 
         $current_password = Auth::User()->password;

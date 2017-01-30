@@ -25,6 +25,11 @@
                 <td>:</td>
                 <td><?php echo $user->date_of_birth; ?></td>
             </tr>
+            <tr>
+                <td><a href="<?php echo route('myProfile.edit') ?>">Update Profile</a></td>
+                <td></td>
+                <td></td>
+            </tr>
         </table>
     </div>
 
