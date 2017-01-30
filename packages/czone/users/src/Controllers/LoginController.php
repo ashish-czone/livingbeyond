@@ -2,6 +2,7 @@
 
 namespace Czone\Users\Controllers;
 use App\Http\Controllers\Controller;
+use Czone\Users\Requests\LoginRequest;
 use Request;
 use Czone\Users\Models\User;
 use Validator;
@@ -33,23 +34,16 @@ class LoginController extends Controller
         return view('users::login');
     }
 
-    public function login()
+    public function login(LoginRequest $loginRequest)
     {
-
         $request = Request::all();
-        $validator = Validator::make($request, $this->validationLoginRules, $this->validationLoginMessages);
-        if ($validator->passes()) {
+        $user = new User();
+        if ($user->login($request)){
 
-            $user = new User();
-            if ($user->login($request)){
-
-                $redirect_url = route('home');
-                $response = ['status' => 'success', 'redirect_url' => $redirect_url];
-            } else {
-                $response = ['status' => 'failure', 'message' => ["Invalid 'Password'."]];
-            }
+            $redirect_url = route('home');
+            $response = ['success' => 1, 'redirect_url' => $redirect_url];
         } else {
-            $response = ['status' => 'failure', 'message' => $validator->errors()->all()];
+            $response = ['success' => 0, 'message' => ["Invalid 'Password'."]];
         }
 
         return Response::json($response);

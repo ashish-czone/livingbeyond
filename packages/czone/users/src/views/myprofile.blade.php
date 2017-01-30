@@ -1,0 +1,31 @@
+@extends('frontend::layouts.default')
+@section('content')
+
+    <h1><small>My Profile</small></h1>
+
+    <div>
+        <table>
+            <tr>
+                <td>Name</td>
+                <td>:</td>
+                <td><?php echo $user->name; ?></td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>:</td>
+                <td><?php echo $user->email; ?></td>
+            </tr>
+            <tr>
+                <td>Mobile</td>
+                <td>:</td>
+                <td><?php echo $user->mobile; ?></td>
+            </tr>
+            <tr>
+                <td>Date Of Birth</td>
+                <td>:</td>
+                <td><?php echo $user->date_of_birth; ?></td>
+            </tr>
+        </table>
+    </div>
+
+@stop

@@ -3,7 +3,6 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Livingbeyond</title>
 
     <!-- SET: FAVICON -->
@@ -12,8 +11,12 @@
     <link rel="stylesheet" href="<?php echo asset('frontend/css/app.css');?>">
     <!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
     <script src="http://malsup.github.com/jquery.form.js"></script>-->
-    <script type="text/javascript" src="<?php echo asset('frontend/js/app.js');?>"></script>
 
+    <script>
+        window.Laravel = <?php echo json_encode([
+                'csrfToken' => csrf_token(),
+        ]); ?>
+    </script>
 
 </head>
 
@@ -54,11 +57,12 @@ $user_details = \Auth::user();
 
 
                 }else{?>
+                    <a href="<?php echo route('myProfile');?>" style="font-weight: bold">My Profile</a></br>
                     <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
 
                     <a href="<?php echo route('subscriptions.create');?>" style="font-weight: bold">Subscription</a></br>
 
-                    <a href="<?php echo route('logout');?>" style="font-weight: bold">LOGOUT</a>
+                    <a href="<?php echo route('logout');?>" style="font-weight: bold">Logout</a>
 
                 <?php }?>
 
@@ -67,6 +71,7 @@ $user_details = \Auth::user();
 
 
 
-
+<script type="text/javascript" src="<?php echo asset('frontend/js/app.js');?>"></script>
+@yield('script')
 </body>
 </html>
