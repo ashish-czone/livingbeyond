@@ -1,7 +1,7 @@
 @extends('frontend::layouts.default')
 @section('content')
     <div id="subscription-grid">
-@{{ subscription }}
+
         <form method="POST" @submit.prevent="subscribe">
         <table class="table table-bordered">
             <thead>
