@@ -4,6 +4,9 @@
     <h1><small>My Profile</small></h1>
 
     <div>
+        <div>
+
+        </div>
         <table>
             <tr>
                 <td>Name</td>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Notifications\Models;
+namespace Czone\Media\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
@@ -10,7 +10,6 @@ class Media extends Model
     protected $primaryKey = 'id';
     public $timestamps = false;
 
-
-
+    protected $fillable = ['uploadable_id', 'uploadable_type', 'collection', 'created_by', 'file_path', 'meta_data'];
 
 }

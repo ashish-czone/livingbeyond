@@ -1,13 +1,13 @@
 <?php
 namespace Czone\Media\Services;
 
-use Czone\Notifications\Models\Media;
+use Czone\Media\Models\Media;
 
 class MediaService{
 
-    public function addFile(array $data){
+    public function addFile(array $media){
 
-        $file = $data['file'];
+        /*$file = $data['file'];
         $path = $file->store(__DIR__.'../public/uploads');
 
         $metaData = json_encode([
@@ -15,14 +15,34 @@ class MediaService{
             'filesize' => $file->getClientSize()
         ]);
 
-        $media = new Media();
-        $media->uploadable_id = $data['uploadable_id'];
-        $media->uploadable_type = $data['uploadable_type'];
-        $media->collection = $data['collection'];
-        $media->created_by = $data['created_by'];
-        $media->file_path = $path;
-        $media->meta_data = $metaData;
-        return $media->save();
+        $mediaObj = new Media();
+
+        $mediaObj->uploadable_id = $media['uploadable_id'];
+        $mediaObj->uploadable_type = $media['uploadable_type'];
+        $mediaObj->collection = $media['collection'];
+        $mediaObj->created_by = $media['created_by'];
+        $mediaObj->file_path =  $media['file'];
+        $mediaObj->meta_data = '';
+        */
+
+        $mediaId = $this->getMediaId($media);
+        if($mediaId){
+            $mediaObj = Media::find($mediaId);
+            $mediaObj->update($media);
+        }else{
+            $mediaObj = Media::create($media);
+        }
+        return $mediaObj;
+    }
+
+    protected function getMediaId($media){
+
+        return Media::select('id')
+            ->where('media.uploadable_id', $media['uploadable_id'])
+            ->where('media.uploadable_type', $media['uploadable_type'])
+            ->where('media.collection', $media['collection'])
+            ->value('id')
+            ;
     }
 
     public function getFiles($data, $collection){

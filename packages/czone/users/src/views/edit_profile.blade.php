@@ -38,9 +38,9 @@
             <div class="input-group-addon">
                 Image
             </div>
-            <input class="form-control" name="image"  type="file"  @change="onFileChange">
-            <div v-if="user.image">
-                <img :src="user.image" width="100" />
+            <input class="form-control" name="file"  type="file"  @change="onFileChange">
+            <div v-if="user.file">
+                <img :src="user.file" width="100" />
             </div>
         </div>
 
@@ -70,7 +70,7 @@
 
                     this.$http.post(this.url, this.user).then((response) => {
                         if(response.body.success){
-
+                            location.href = response.body.redirectUrl;
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }
@@ -93,12 +93,12 @@
                     var vm = this;
 
                     reader.onload = (e) => {
-                        vm.$set(vm.user, 'image', e.target.result);
+                        vm.$set(vm.user, 'file', e.target.result);
                     };
                     reader.readAsDataURL(file);
                 },
                 removeImage: function (e) {
-                    vm.$set(vm.user, 'image', '');
+                    vm.$set(vm.user, 'file', '');
                 }
 
             }
