@@ -38,8 +38,10 @@
             <div class="input-group-addon">
                 Image
             </div>
-            <input class="form-control " name="image"  type="file"  v-on:change="onFileChange">
-
+            <input class="form-control" name="image"  type="file"  v-on:change="onFileChange">
+            <div v-if="user.image">
+                <img :src="user.image" width="100" />
+            </div>
         </div>
 
         <button type="submit" class="btn btn-default btn-block">Submit</button>
@@ -79,9 +81,24 @@
                     });
 
                 },
-                onFileChange: function(event) {
-                    this.user.image = event.target.files || event.dataTransfer.files;
-                    console.log(this.user.image);
+                onFileChange(e) {
+                    var files = e.target.files || e.dataTransfer.files;
+                    if (!files.length)
+                        return;
+                    this.createImage(files[0]);
+                },
+                createImage(file) {
+                    var image = new Image();
+                    var reader = new FileReader();
+                    var vm = this;
+
+                    reader.onload = (e) => {
+                        vm.$set(vm.user, 'image', e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                },
+                removeImage: function (e) {
+                    vm.$set(vm.user, 'image', '');
                 }
 
             }
