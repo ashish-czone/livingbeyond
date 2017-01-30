@@ -19,9 +19,9 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
         Route::get('change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
         Route::post('change-password', ['as' => 'changePassword.store', 'uses' => 'UsersController@storeChangePassword']);
-        Route::get('my-profile', ['as' => 'myProfile', 'uses' => 'profileController@index']);
-        Route::get('update-profile', ['as' => 'myProfile.edit', 'uses' => 'profileController@edit']);
-        Route::post('update-profile', ['as' => 'myProfile.update', 'uses' => 'profileController@update']);
+        Route::get('my-profile', ['as' => 'myProfile', 'uses' => 'ProfileController@index']);
+        Route::get('update-profile', ['as' => 'myProfile.edit', 'uses' => 'ProfileController@edit']);
+        Route::post('update-profile', ['as' => 'myProfile.update', 'uses' => 'ProfileController@update']);
 
 
     });

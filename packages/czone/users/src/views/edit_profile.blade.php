@@ -38,7 +38,7 @@
             <div class="input-group-addon">
                 Image
             </div>
-            <input class="form-control" name="image"  type="file"  v-on:change="onFileChange">
+            <input class="form-control" name="image"  type="file"  @change="onFileChange">
             <div v-if="user.image">
                 <img :src="user.image" width="100" />
             </div>

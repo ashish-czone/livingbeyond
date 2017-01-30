@@ -5,7 +5,7 @@ use App\Http\Controllers\Controller;
 use Czone\Media\Services\MediaService;
 use Request;
 
-class profileController extends Controller
+class ProfileController extends Controller
 {
     protected $_mediaService;
 
@@ -25,7 +25,7 @@ class profileController extends Controller
 
         $user = \Auth::user();
 
-        return view('users::edit_Profile', compact('user'));
+        return view('users::edit_profile', compact('user'));
     }
 
     public function update(){
