@@ -135,7 +135,7 @@
                                 <label>Address</label>
                                 <p class="control has-icon has-icon-right">
                                     <input type="text" name="address" v-model="contact.address" class="form-control" value="">
-                                    
+
                                 </p>
                                 <p class="error" v-show="!validation.address">Address cannot be empty.</p>
                             </div>
@@ -218,6 +218,7 @@
             createContact: function () {
                         this.showModal = true;
                         this.modalTitle = 'Add Contact';
+                        this.contact= {user_id:'',phone:'', email: '', address:''};
             },
 
             saveContact: function () {
