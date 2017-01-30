@@ -5,18 +5,15 @@ $login_section = ($url == 'registration')?'none':'block';
 $user_details = \Auth::user();
 
 ?>
-<!--<p>
-                    <a href="<?php /*echo route('users.list');*/?>" class="btn" style="font-weight: bold;">Users</a>
 
-                </p>-->
 <?php if($user_details){ ?>
 <label>Welcome {{ucwords(@$user_details->name)}}</label>
 <?php }?>
 
-<p style="text-align: right">
+<p style="text-align: right" id="header-menu">
     <?php if(!$user_details){
 
-    /*
+
     ?>
     <?php if($url == '/'){ ?>
     <a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a>
@@ -28,7 +25,7 @@ $user_details = \Auth::user();
     <?php }?>
     <?php
 
-    */
+
     }else{?>
     <a href="<?php echo route('myProfile');?>" style="font-weight: bold">My Profile</a></br>
     <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>
@@ -40,3 +37,4 @@ $user_details = \Auth::user();
     <?php }?>
 
 </p>
+
