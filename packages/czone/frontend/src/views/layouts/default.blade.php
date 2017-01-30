@@ -43,7 +43,7 @@ $user_details = \Auth::user();
                 <p style="text-align: right">
                 <?php if(!$user_details){
 
-                 /*
+
                  ?>
                     <?php if($url == '/'){ ?>
                         <a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a>
@@ -55,7 +55,7 @@ $user_details = \Auth::user();
                     <?php }?>
                 <?php
 
-                */
+
                 }else{?>
                     <a href="<?php echo route('myProfile');?>" style="font-weight: bold">My Profile</a></br>
                     <a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></br>

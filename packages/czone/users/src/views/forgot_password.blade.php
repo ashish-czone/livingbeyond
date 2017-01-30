@@ -58,7 +58,7 @@
 
 </script>
 <div class="container cont">
-    <div class="c_wraper">
+    <div class="center_wraper">
 
        <h3 class="heading">forgot password</h3>
          <div id="someDivToDisplayErrors" class="alert alert-danger" style="display: none; text-align: left;font-size: 13px;"></div>

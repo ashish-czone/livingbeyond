@@ -1,5 +1,18 @@
 @extends('frontend::layouts.default')
 @section('content')
+    <?php echo Form::open(['route' => 'order.store']) ?>
+ <div class="container">
+    <table class="table table-bordered table-responsive table-hover">
+        <thead >
+        <tr class="active">
+            <th>Select</th>
+            <th>Subscription</th>
+            <th>Duration Type</th>
+            <th>Type</th>
+            <th>Price</th>
+        </tr>
+        </thead>
+        <tbody>
     <div id="subscription-grid">
 
         <form method="POST" @submit.prevent="subscribe">
@@ -15,56 +28,24 @@
             </thead>
             <tbody>
 
-            <tr v-for="(subscriptionType, index) in subscriptionTypes">
+        <?php
+        foreach ($subscriptionTypes as $subscriptionType){
+        ?>
 
-                <td><input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="subscription.subscription_type_id"> </td>
-                <td> @{{ subscriptionType.title }}</td>
-                <td> @{{ durationTypes[subscriptionType.duration_type] }}</td>
-                <td> @{{ subscriptionType.duration }}</td>
-                <td>Rs. @{{ subscriptionType.amount }}</td>
+        <tr>
+            <td><input name="subscription_type_id" type="radio" value="{{ $subscriptionType->subscription_type_id }}"> </td>
+            <td>{{ $subscriptionType->title }}</td>
+            <td>{{ $durationTypes[$subscriptionType->duration_type] }}</td>
+            <td>{{ $subscriptionType->duration }}</td>
+            <td>Rs. {{ $subscriptionType->amount }}</td>
 
-            </tr>
+        </tr>
+        <?php }?>
 
-            <tr><td colspan="5"><button type="submit" class="btn btn-primary btn-block btn-flat js-submit">Submit</button></td></tr>
+        <tr><td colspan="5"><button type="submit" class="btn btn-default btn-block js-submit">Submit</button></td></tr>
 
-            </tbody>
-        </table>
-        </form>
-
-    </div>
-@stop
-
-@section('script')
-
-    <script>
-        new Vue({
-            el: '#subscription-grid',
-            data: {
-                subscriptionTypes: {!! $subscriptionTypes or '' !!},
-                durationTypes: {!! $durationTypes or '' !!},
-                url: '{!! route("order.store") !!}',
-                subscription: {},
-                // array to hold form errors
-                errors: [],
-            },
-            methods: {
-                subscribe: function () {
-                    this.$http.post(this.url, this.subscription).then( (response) => {
-                        if(response.body.success){
-                            location.href = response.body.redirect_url;
-                        }else{
-                            this.$set(this, 'errors', response.data);
-                        }
-
-                    }, (response) => {
-                        // error callback
-                        this.$set(this, 'errors', response.body.message);
-                    })
-                }
-            }
-        })
-
-
-    </script>
-
+        </tbody>
+    </table>
+ </div>
+    <?php echo Form::close() ?>
 @stop
