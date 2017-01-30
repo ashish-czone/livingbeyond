@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Ticket;;
+namespace Czone\Ticket;
 
 use Czone\Ticket\Models\Ticket;
 use Czone\Ticket\Policies\TicketPolicy;
