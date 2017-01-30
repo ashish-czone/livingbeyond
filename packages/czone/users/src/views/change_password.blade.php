@@ -1,47 +1,56 @@
 @extends('frontend::layouts.default')
 @section('content')
 
-<div id="change-password-container">
+<div id="change-password-container" class="container cont">
 
-    <h1><small>CHANGE PASSWORD</small></h1>
+    <div class="center_wraper">
+    <h3 class="heading">CHANGE PASSWORD</h3>
     <div id="someDivToDisplayErrors" class="alert alert-danger" style="display: none; text-align: left;font-size: 13px;"></div>
 
     <form method="POST" @submit.prevent="submit">
-        <div class="form-group">
-            <label for="email" class="col-md-4 control-label">Current Password</label>
-
-            <div class="col-md-6">
-                <input  type="password" class="form-control" v-model="user.current_password" value="" >
+        <div class="input-group">
+            <div class="input-group-addon">
+                <span class=" glyphicon glyphicon-lock"></span>
 
             </div>
+            <!--<label for="email" class="col-md-4 control-label">Current Password</label>-->
+
+
+                <input  type="password" class="form-control" v-model="user.current_password" value=""  placeholder="Current Password *">
+
+
         </div>
 
 
-        <div class="form-group">
-            <label for="password" class="col-md-4 control-label">New Password</label>
+        <div class="input-group">
+           <!-- <label for="password" class="col-md-4 control-label">New Password</label>-->
 
-            <div class="col-md-6">
-                <input id="password" type="password" class="form-control" v-model="user.password" >
+            <div class="input-group-addon">
+                <span class="glyphicon glyphicon-lock"></span>
             </div>
+                <input id="password" type="password" class="form-control" v-model="user.password"  placeholder="New Password *">
+
         </div>
 
-        <div class="form-group">
-            <label for="password-confirm" class="col-md-4 control-label">Confirm Password</label>
-            <div class="col-md-6">
-                <input id="password-confirm" type="password" class="form-control" v-model="user.password_confirmation" >
+        <div class="input-group">
+            <!--<label for="password-confirm" class="col-md-4 control-label">Confirm Password</label>-->
+            <div class="input-group-addon">
+                <span class="glyphicon glyphicon-lock"></span>
+                </div>
+                <input id="password-confirm" type="password" class="form-control" v-model="user.password_confirmation" placeholder="Confirm Password *" >
 
-            </div>
+
         </div>
 
-        <div class="form-group">
-            <div class="col-md-6 col-md-offset-4">
-                <button type="submit" class="btn btn-primary js-change-password">
+
+
+                <button type="submit" class="btn btn-default btn-block js-change-password">
                     Change Password
                 </button>
-            </div>
-        </div>
-    </form>
 
+
+     </form>
+    </div>
 </div>
 
 @stop
