@@ -17,6 +17,7 @@ class ContactsService
     public function addContact(array $request)
     {
         $contact= new Contact;
+        //dd($request);
         if(isset($request['id']) && $request['id'])
         {
             // @UPDATE

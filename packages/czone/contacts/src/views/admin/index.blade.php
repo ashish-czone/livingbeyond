@@ -6,7 +6,11 @@
         Contacts
     </h1>
 </section>
-
+<style>
+    .error{
+        color:#f00;
+    }
+</style>
 <!-- template for the modal component -->
 <script type="text/x-template" id="modal-template">
     <transition name="modal">
@@ -96,7 +100,7 @@
                     <div slot="body">
 
 
-                        <form method="POST" @submit.prevent="saveContact" v-if="!this.deleteUrl">
+                        <form method="POST" v-on:submit.prevent="saveContact" v-if="!this.deleteUrl">
 
                             <div class="form-group">
                                 <label>User</label>
@@ -108,6 +112,7 @@
                                         </option>
                                     </select>
                                 </p>
+                                <p class="error" v-show="!validation.user_id">Please select an user.</p>
                             </div>
 
                             <div class="form-group">
@@ -115,6 +120,7 @@
                                 <p class="control has-icon has-icon-right">
                                     <input type="text" name="phone" class="form-control"  value="" v-model="contact.phone">
                                 </p>
+                                <p class="error" v-show="!validation.phone">Phone cannot be empty.</p>
                             </div>
 
                             <div class="form-group">
@@ -122,22 +128,20 @@
                                 <p class="control has-icon has-icon-right">
                                     <input type="text" v-model="contact.email" name="email" class="form-control" value="">
                                 </p>
+                                <p class="error" v-show="!validation.email">Please provide a valid email address.</p>
                             </div>
 
                             <div class="form-group">
                                 <label>Address</label>
                                 <p class="control has-icon has-icon-right">
                                     <input type="text" name="address" v-model="contact.address" class="form-control" value="">
+                                    
                                 </p>
+                                <p class="error" v-show="!validation.address">Address cannot be empty.</p>
                             </div>
 
                             <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
                             <button type="submit" class="btn btn-primary"> Submit</button>
-
-                            <ul class="errors">
-                                <li v-show="!validation.name">Name cannot be empty.</li>
-                                <li v-show="!validation.email">Please provide a valid email address.</li>
-                            </ul>
 
                         </form>
 
@@ -166,6 +170,7 @@
 
 @section('script')
 <!--<script src="https://cdn.jsdelivr.net/vue.validator/2.1.3/vue-validator.min.js"></script>-->
+
 <script>
     //form validation
     //Vue.use(VueValidator);
@@ -179,6 +184,7 @@
    var tmp= new Vue({
             el: '#contacts-grid',
             data: {
+                contact: {user_id:'',phone:'', email: '', address:''},
                 contacts:{!! $contacts !!},
                 saveUrl: '{!! $saveUrl !!}',
                 errors: {},
@@ -187,17 +193,20 @@
                 updateUrl: '',
                 index:'',
                 modalTitle: '',
-                contact: {user_id:'',phone:'xyz', email: '', address:''},
                 users:{!! $users !!}
         },
         computed: {
             validation: function () {
+
                 return {
+                    user_id: this.contact.user_id!='0' && this.contact.user_id!=''?true:false,
                     phone: !!this.contact.phone,
-                    email: emailRE.test(this.contact.email)
+                    email: emailRE.test(this.contact.email),
+                    address: !!this.contact.address,
                 }
             },
             isValid: function () {
+
                 var validation = this.validation
                 return Object.keys(validation).every(function (key) {
                     return validation[key]
@@ -209,11 +218,10 @@
             createContact: function () {
                         this.showModal = true;
                         this.modalTitle = 'Add Contact';
-                        this.contact = {};
-
             },
 
             saveContact: function () {
+       if(this.isValid){
                     var url=this.saveUrl;
                     this.$http.post(url, this.contact).then((response)=> {
                         if(response.body.result){
@@ -227,6 +235,10 @@
                         // error callback
                         console.log("Error");
                     });
+
+
+
+                }
             },
 
             editContact:function(url,id){
