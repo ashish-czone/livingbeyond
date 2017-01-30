@@ -1,7 +1,7 @@
 @extends('frontend::layouts.default')
 @section('content')
 <div class="container cont">
-   <div class="c_wraper">
+   <div class="center_wraper">
      <div class="row">
          <div class="col-md-12">
                 <h3 class="heading">Sign Up</h3>
