@@ -22,6 +22,7 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('my-profile', ['as' => 'myProfile', 'uses' => 'ProfileController@index']);
         Route::get('update-profile', ['as' => 'myProfile.edit', 'uses' => 'ProfileController@edit']);
         Route::post('update-profile', ['as' => 'myProfile.update', 'uses' => 'ProfileController@update']);
+        Route::post('delete-avatar', ['as' => 'myProfile.avatar.delete', 'uses' => 'ProfileController@deleteProfileImage']);
 
 
     });

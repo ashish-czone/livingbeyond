@@ -39,10 +39,7 @@
                 Image
             </div>
             <div v-if="user.file">
-                <?php
-                    $thumbnails = json_decode($user->thumbnails);
-                ?>
-                <img src="<?php echo asset('storage/'.$thumbnails->SMALL_IMAGE); ?>" />
+                <img :src="user.file" width="100" />
                 <button @click.prevent="removeImage">Remove image</button>
             </div>
             <div v-else>

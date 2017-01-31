@@ -2,6 +2,7 @@
 namespace Czone\Media\Services;
 
 use Czone\Media\Models\Media;
+use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Facades\Image;
 
 class MediaService{
@@ -67,6 +68,23 @@ class MediaService{
             ->where('collection', $collection)
             ;
         return $query->get();
+    }
+
+    public function deleteImage(array $media){
+
+        $mediaId = $this->getMediaId($media);
+        $mediaObj = Media::find($mediaId);
+
+        Storage::delete($mediaObj->file_path);
+        $thumbnails = $mediaObj->thumbnails;
+        if($thumbnails){
+            $thumbnails = json_decode($thumbnails);
+            foreach($thumbnails as $thumbnail){
+                Storage::delete($thumbnail);
+            }
+        }
+
+        $mediaObj->delete();
     }
 }
 

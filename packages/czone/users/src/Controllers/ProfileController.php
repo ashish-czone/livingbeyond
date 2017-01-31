@@ -29,6 +29,10 @@ class ProfileController extends Controller
     public function edit(){
 
         $user = $this->_userService->getUserById(\Auth::id());
+        if($user->thumbnails){
+            $user->thumbnails = json_decode($user->thumbnails);
+        }
+
 
         return view('users::edit_profile', compact('user'));
     }
@@ -46,9 +50,19 @@ class ProfileController extends Controller
             $this->_mediaService->addFile($request, $thumbnailConfig);
         }
 
-        $this->_userService->editUser(\Auth::id(), $request);
+        //$this->_userService->editUser(\Auth::id(), $request);
 
         $redirectUrl = route('myProfile');
         return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);
+    }
+
+    public function deleteProfileImage(){
+
+        $request['uploadable_id'] = \Auth::id();
+        $request['uploadable_type'] = User::class;
+        $request['collection'] = 'avatar';
+
+        $this->_mediaService->deleteImage($request);
+        return response()->json(['success' => 1]);
     }
 }

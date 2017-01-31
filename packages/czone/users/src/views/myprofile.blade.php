@@ -4,7 +4,7 @@
     <h1><small>My Profile</small></h1>
 
     <div>
-        <?php if($user->file){ ?>
+        <?php if($user->thumbnails){ ?>
             <div>
                 <?php
                     $thumbnails = json_decode($user->thumbnails);
