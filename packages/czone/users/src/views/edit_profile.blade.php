@@ -65,15 +65,18 @@
             el: '#edit-profile',
             data: {
                 user: {!! $user !!},
+                formData: new FormData(),
                 url: '{!! route('myProfile.update') !!}',
                 errors: [],
             },
             methods: {
                 editProfile: function(){
-
-                    this.$http.post(this.url, this.user).then((response) => {
+                    for(var i in this.user){
+                        this.formData.append(i, this.user[i]);
+                    }
+                    this.$http.post(this.url, this.formData).then((response) => {
                         if(response.body.success){
-                            location.href = response.body.redirectUrl;
+                            //location.href = response.body.redirectUrl;
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }
@@ -88,23 +91,12 @@
                     var files = e.target.files || e.dataTransfer.files;
                     if (!files.length)
                         return;
-                    this.createImage(files[0]);
-                },
-                createImage(file) {
-                    var image = new Image();
-                    var reader = new FileReader();
-                    var vm = this;
+                    this.formData.append('file', files[0]);
 
-                    reader.onload = (e) => {
-                        vm.$set(vm.user, 'file', e.target.result);
-                    };
-                    reader.readAsDataURL(file);
                 },
                 removeImage: function (e) {
-                    var vm = this;
-                    vm.$set(vm.user, 'file', '');
+                    this.$set(this.user, 'file', '');
                 }
-
             }
         })
     </script>

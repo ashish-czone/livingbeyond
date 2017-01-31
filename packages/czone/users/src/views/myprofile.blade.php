@@ -6,7 +6,7 @@
     <div>
         <?php if($user->file){ ?>
             <div>
-                <img src="<?php echo $user->file; ?>" width="100" />
+                <img src="<?php echo asset('storage/'.$user->file);?>" width="100"/>
             </div>
             <?php } ?>
         <table>

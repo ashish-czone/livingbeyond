@@ -7,23 +7,16 @@ class MediaService{
 
     public function addFile(array $media){
 
-        /*$file = $data['file'];
-        $path = $file->store(__DIR__.'../public/uploads');
+        $file = $media['file'];
+        $path = $file->store('public/uploads');
 
         $metaData = json_encode([
             'extension' => $file->extension(),
             'filesize' => $file->getClientSize()
         ]);
 
-        $mediaObj = new Media();
-
-        $mediaObj->uploadable_id = $media['uploadable_id'];
-        $mediaObj->uploadable_type = $media['uploadable_type'];
-        $mediaObj->collection = $media['collection'];
-        $mediaObj->created_by = $media['created_by'];
-        $mediaObj->file_path =  $media['file'];
-        $mediaObj->meta_data = '';
-        */
+        $media['file_path'] = $path;
+        $media['meta_data'] = $metaData;
 
         $mediaId = $this->getMediaId($media);
         if($mediaId){
