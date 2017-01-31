@@ -6,7 +6,10 @@
     <div>
         <?php if($user->file){ ?>
             <div>
-                <img src="<?php echo asset('storage/'.$user->file);?>" width="100"/>
+                <?php
+                    $thumbnails = json_decode($user->thumbnails);
+                ?>
+                <img src="<?php echo asset('storage/'.$thumbnails->SMALL_IMAGE); ?>" />
             </div>
             <?php } ?>
         <table>

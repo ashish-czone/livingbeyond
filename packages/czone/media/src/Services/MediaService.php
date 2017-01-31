@@ -2,6 +2,7 @@
 namespace Czone\Media\Services;
 
 use Czone\Media\Models\Media;
+use Intervention\Image\Facades\Image;
 
 class MediaService{
 
@@ -11,7 +12,8 @@ class MediaService{
         $path = $file->store('uploads', 'public');
 
         if($thumbnailConfig){
-
+            $thumbnails = $this->generateThumbnails($path, $thumbnailConfig);
+            $media['thumbnails'] = json_encode($thumbnails);
         }
         $metaData = json_encode([
             'extension' => $file->extension(),
@@ -33,6 +35,20 @@ class MediaService{
 
     protected function generateThumbnails($path, array $thumbnailConfig){
 
+        $pos = strrpos($path, '.');
+        $thumbnails = [];
+
+        foreach($thumbnailConfig as $key => $config){
+
+            $thumbnail = substr($path,0,($pos)).'_'.$config['width'].'_'.$config['height'].substr($path,$pos);
+            Image::make(public_path('storage'.DIRECTORY_SEPARATOR.$path))
+                ->resize($config['width'], $config['height'])
+                ->save(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))
+                ;
+
+            $thumbnails[$key] = $thumbnail;
+        }
+        return $thumbnails;
     }
 
     protected function getMediaId($media){

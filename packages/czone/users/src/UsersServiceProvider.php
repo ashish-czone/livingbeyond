@@ -54,7 +54,7 @@ class UsersServiceProvider extends ServiceProvider
     {
 
         $this->mergeConfigFrom(
-            __DIR__.'/config/user.php', 'user'
+            __DIR__.'/config/users.php', 'users'
         );
 
     }

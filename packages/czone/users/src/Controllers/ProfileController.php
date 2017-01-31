@@ -6,6 +6,7 @@ use Czone\Media\Services\MediaService;
 use Czone\Users\Models\User;
 use Czone\Users\Services\UserService;
 use Request;
+use Config;
 
 class ProfileController extends Controller
 {
@@ -39,9 +40,10 @@ class ProfileController extends Controller
         $request['uploadable_type'] = User::class;
         $request['collection'] = 'avatar';
         $request['created_by'] = \Auth::id();
-        /*$request['file_path'] = $request['file'];
-        $request['meta_data'] = '';*/
-        $response = $this->_mediaService->addFile($request);
+
+        $thumbnailConfig = Config::get('users.thumbnails.profile');
+
+        $response = $this->_mediaService->addFile($request, $thumbnailConfig);
         $redirectUrl = route('myProfile');
         return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);
     }
