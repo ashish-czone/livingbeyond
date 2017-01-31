@@ -41,9 +41,13 @@ class ProfileController extends Controller
         $request['collection'] = 'avatar';
         $request['created_by'] = \Auth::id();
 
-        $thumbnailConfig = Config::get('users.thumbnails.profile');
+        if($request['file']){
+            $thumbnailConfig = Config::get('users.thumbnails.profile');
+            $this->_mediaService->addFile($request, $thumbnailConfig);
+        }
 
-        $response = $this->_mediaService->addFile($request, $thumbnailConfig);
+        $this->_userService->editUser(\Auth::id(), $request);
+
         $redirectUrl = route('myProfile');
         return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);
     }
