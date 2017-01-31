@@ -1,7 +1,6 @@
 <?php
 namespace Czone\Subscriptions\Services;
 
-use Czone\Authorization\Services\AuthorizationService;
 use Czone\Orders\Models\Order;
 use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Models\Subscription;
@@ -120,8 +119,8 @@ class SubscriptionService{
 
     protected function createInvoice($userId, $subscription){
 
-        $path = storage_path('app/public/invoice');
-        $file = $path . 'subscription_activated_' . $userId . '.pdf';
+        $path = storage_path('invoice');
+        $file = $path . 'subscription_activated__' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
         $pdf->loadView('orders::invoice', $subscription)

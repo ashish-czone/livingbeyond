@@ -39,7 +39,7 @@
                 Image
             </div>
             <div v-if="user.file">
-                <img :src="user.file" width="100" />
+                <img src="<?php echo asset('storage/'.$user->file);?>" width="100" />
                 <button @click.prevent="removeImage">Remove image</button>
             </div>
             <div v-else>
@@ -76,7 +76,7 @@
                     }
                     this.$http.post(this.url, this.formData).then((response) => {
                         if(response.body.success){
-                            //location.href = response.body.redirectUrl;
+                            location.href = response.body.redirectUrl;
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }

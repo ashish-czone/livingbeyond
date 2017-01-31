@@ -8,7 +8,7 @@ class MediaService{
     public function addFile(array $media){
 
         $file = $media['file'];
-        $path = $file->store('public/uploads');
+        $path = $file->store('uploads', 'public');
 
         $metaData = json_encode([
             'extension' => $file->extension(),

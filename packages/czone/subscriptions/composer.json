@@ -8,6 +8,9 @@
             "email": "sushi.kanta@czonetechnologies.com"
         }
     ],
-    "minimum-stability": "dev"
+    "minimum-stability": "dev",
+    "require": {
+
+    }
 
 }
