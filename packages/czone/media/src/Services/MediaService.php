@@ -5,11 +5,14 @@ use Czone\Media\Models\Media;
 
 class MediaService{
 
-    public function addFile(array $media){
+    public function addFile(array $media, array $thumbnailConfig = null){
 
         $file = $media['file'];
         $path = $file->store('uploads', 'public');
 
+        if($thumbnailConfig){
+
+        }
         $metaData = json_encode([
             'extension' => $file->extension(),
             'filesize' => $file->getClientSize()
@@ -26,6 +29,10 @@ class MediaService{
             $mediaObj = Media::create($media);
         }
         return $mediaObj;
+    }
+
+    protected function generateThumbnails($path, array $thumbnailConfig){
+
     }
 
     protected function getMediaId($media){
