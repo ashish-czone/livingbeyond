@@ -4,6 +4,7 @@ namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Users\Requests\ChangePasswordRequest;
+use Czone\Users\Services\UserService;
 use Illuminate\Support\Facades\Password;
 use Request;
 use Czone\Users\Models\User;
@@ -14,6 +15,7 @@ use Auth;
 class UsersController extends Controller
 {
 
+    protected $_userService;
     public $validationForgotPasswordRules = [
 
         'email' => 'required|email',
@@ -23,6 +25,11 @@ class UsersController extends Controller
 
         'email.required' => "Please enter 'Email'.",
     ];
+
+    public function __construct(UserService $userService){
+
+        $this->_userService = $userService;
+    }
 
     public function index()
     {
@@ -98,4 +105,15 @@ class UsersController extends Controller
         return Response::json($results);
     }
 
+
+    public function update(User $user){
+
+        $userId = $user->id;
+        $request = Request::all();
+
+        $user = $this->_userService->updateProfile($userId, $request);
+        $response = ['success' => 1, 'user' => $user];
+
+        return response()->json($response);
+    }
 }

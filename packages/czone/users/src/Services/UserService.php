@@ -141,9 +141,6 @@ class UserService{
 
     public function createOtp(array $otp){
 
-        $otpCode = $this->getOtp(4);
-        $otp['code'] = $otpCode;
-
         $query = $this->getOtpBaseQuery($otp);
 
         $otpRef = $query
@@ -152,6 +149,9 @@ class UserService{
 
         if(!$otpRef){
             $this->deleteOtp($otp);
+
+            $otpCode = $this->getOtp(4);
+            $otp['code'] = $otpCode;
             $otpRef = Otp::create($otp);
         }
 

@@ -24,7 +24,7 @@ class BirthdayReminderEvent extends AbstractEvent
      * Channels birthday reminder to send
      * @var
      */
-    protected $_channels = ['nexmo', 'database'];
+    protected $_channels = ['nexmo'];
 
     public function __construct($users, array $data)
     {
