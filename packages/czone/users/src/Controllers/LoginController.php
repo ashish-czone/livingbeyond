@@ -13,18 +13,6 @@ use Redirect;
 class LoginController extends Controller
 {
 
-    public $validationLoginRules = [
-
-        'email' => 'required|email',
-        'password'  => 'required|min:5',
-    ];
-
-    public $validationLoginMessages = [
-
-        'email.required' => "Please enter 'Email'.",
-        'password.required' => "Please enter 'Password'.",
-    ];
-
     public function index()
     {
         if (\Auth::check()) {

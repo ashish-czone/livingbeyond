@@ -18,4 +18,12 @@ class LoginRequest extends FormRequest{
         return true;
     }
 
+    public function messages()
+    {
+        return [
+            'email.required' => "Please enter 'Email'.",
+            'email.email' => "Please enter valid Email",
+            'password.required' => "Please enter 'Password'.",
+        ];
+    }
 }

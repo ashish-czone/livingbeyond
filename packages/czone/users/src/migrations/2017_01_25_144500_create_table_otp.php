@@ -16,7 +16,7 @@ class CreateTableOtp extends Migration
         Schema::create('otp', function (Blueprint $table) {
             $table->increments('id');
             $table->string('code', 10);
-            $table->integer('mobile')->nullable();
+            $table->string('mobile', 20)->nullable();
             $table->string('email')->nullable();
             $table->timestamps();
         });

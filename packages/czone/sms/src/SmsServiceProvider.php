@@ -23,11 +23,17 @@ class SmsServiceProvider extends ServiceProvider {
             __DIR__.'/config/sms.php', 'sms'
         );
 
+        $this->mergeConfigFrom(
+            __DIR__.'/config/nexmo.php', 'nexmo'
+        );
+
         $gateway = Config::get('sms.gateway');
         $view    = Config::get('sms.view');
         $this->app->bind('sms', '\Czone\Sms\Sms');
 
-        $this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\\'.ucfirst($gateway).'Gateway');
+        //$this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\\'.ucfirst($gateway).'Gateway');
+
+        $this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\NexmoGateway');
         $this->app->bind('\Czone\Sms\SmsViewInterface','\Czone\Sms\Sms'.$view.'View');
     }
 

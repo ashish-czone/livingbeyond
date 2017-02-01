@@ -12,8 +12,9 @@ return [
 
     'countryCode' => '+91',
 
-    'gateway' => 'msg91',                     // Replace with the name of appropriate gateway
+    'from' => 'LivingBeyond',
 
+    'gateway' => 'nexmo',                     // Replace with the name of appropriate gateway
 
     'view'    => 'File',
 
@@ -71,6 +72,10 @@ return [
     'msg91' => [
         'applicationKey' => 'WJOLSOKOMhea2y-H_QLU9hmHvi5ls5PqvcAK9I3T1oYmr-88uDKDTOpvJsSFyJzy66cS-E3cQnTobyg7TW7Ef7b9rGU6OadtrBIApiLMmFU0U_wBnz1AjOcjMay1VbI7jqTfU10EZkYz0kTib0acnw==',
         'authKey' => '134535AB5T9gTtX585a7611'
+    ],
+
+    'nexmo' => [
+
     ],
 
     /*

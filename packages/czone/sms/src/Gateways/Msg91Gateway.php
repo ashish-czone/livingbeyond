@@ -68,7 +68,7 @@ class Msg91Gateway implements SmsGatewayInterface {
         return $output;
     }
 
-    public function sendOtp($mobile){
+    public function sendOtp($mobile, $message){
         //call generateOTP API
         $response  = $this->callGenerateAPI($mobile);
         $response = json_decode($response,true);

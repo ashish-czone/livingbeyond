@@ -60,7 +60,7 @@ class UserController extends Controller
 
         $userId = $user->id;
         $request = Request::all();
-        $user = $this->_userService->editUser($userId, $request);
+        $user = $this->_userService->updateUser($userId, $request);
         $response = ['success' => 1, 'user' => $user];
 
         return response()->json($response);

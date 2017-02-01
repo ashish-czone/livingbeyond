@@ -22,7 +22,7 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('my-profile', ['as' => 'myProfile', 'uses' => 'ProfileController@index']);
         Route::get('update-profile', ['as' => 'myProfile.edit', 'uses' => 'ProfileController@edit']);
         Route::post('update-profile', ['as' => 'myProfile.update', 'uses' => 'ProfileController@update']);
-        Route::post('delete-avatar', ['as' => 'myProfile.avatar.delete', 'uses' => 'ProfileController@deleteProfileImage']);
+        Route::post('delete-avatar', ['as' => 'myProfile.avatar.delete', 'uses' => 'ProfileController@deleteImage']);
 
 
     });
@@ -72,6 +72,8 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('password/reset/{token?}', ['as' => 'api.user.restPassword', 'uses' => 'ResetPasswordController@showResetForm']);
         Route::post('password/reset/{token?}', ['as' => 'api.user.restPassword.store', 'uses' => 'ResetPasswordController@reset']);
         Route::post('forgot-password', ['as' => 'api.forgotPassword', 'uses' => 'ResetPasswordController@sendForgotPasswordOtp']);
+
+        Route::any('verify-otp', 'ResetPasswordController.php@verifyOtp');
 
     });
 

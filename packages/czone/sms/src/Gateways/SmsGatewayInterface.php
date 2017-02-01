@@ -6,7 +6,7 @@ interface SmsGatewayInterface {
 
     public function sendSms($mobile, $message);
 
-    public function sendOtp($mobile);
+    public function sendOtp($mobile, $message);
 
     public function verifyBySendOtp($request);
 }

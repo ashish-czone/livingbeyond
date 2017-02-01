@@ -5,6 +5,7 @@ namespace Czone\Users\Controllers;
 use App\Http\Controllers\Controller;
 use Czone\Sms\Gateways\SmsGatewayInterface;
 use Czone\Users\Models\User;
+use Czone\Users\Services\UserService;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Http\Request;
 use Validator;
@@ -18,10 +19,12 @@ class ResetPasswordController extends Controller
 {
 
     protected  $_smsGateway;
+    protected $_userService;
 
-    public function __construct(SmsGatewayInterface $smsGateway){
+    public function __construct(SmsGatewayInterface $smsGateway, UserService $userService){
 
         $this->_smsGateway = $smsGateway;
+        $this->_userService = $userService;
     }
 
     public function showResetForm(Request $request, $token = null)
@@ -187,11 +190,32 @@ class ResetPasswordController extends Controller
             ->first()
             ;
         if($user){
-            $response = json_decode($this->_smsGateway->sendOtp($user->mobile));
-            $result = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message];
+            $otp = $this->_userService->createOtp($user->toArray());
+            $message = 'Your verification code is '. $otp->code;
+            $this->_smsGateway->sendOtp($user->mobile, $message);
+            $result = ['success' => 1, 'user' => $user];
         }else{
-            $result = ['status' => 'error'];
+            $result = ['success' => 0];
         }
         return $result;
+    }
+
+    public function verifyOtp(){
+
+        $request = Request::all();
+
+        $response = $this->_smsGateway->verifyBySendOtp($request);
+
+        if($response){
+
+            // Below line for User Login after the signup
+            //$login = \Auth::loginUsingId($id, false);
+            // Below line for get User details and send to API
+            //$user_details = (@$login) ? \Auth::User() : '';
+
+            return response()->json(['success' => 1]);
+        }
+
+        return response()->json(['success' => 0]);
     }
 }

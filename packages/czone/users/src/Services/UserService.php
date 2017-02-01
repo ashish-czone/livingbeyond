@@ -4,6 +4,7 @@ namespace Czone\Users\Services;
 
 use Czone\Authorization\Models\UserRole;
 use Czone\Authorization\Services\AuthorizationService;
+use Czone\Users\Models\Otp;
 use Czone\Users\Models\User;
 
 class UserService{
@@ -83,11 +84,17 @@ class UserService{
         $user->delete();
     }
 
-    public function editUser($id, $user){
+    public function updateUser($id, $user){
+
+        $userObj = $this->updateProfile($id, $user);
+        $this->updateUserRole($user);
+        return $userObj;
+    }
+
+    public function updateProfile($id, $user){
 
         $userObj = User::findOrFail($id);
         $userObj->update($user);
-        $this->updateUserRole($user);
         return $userObj;
     }
 
@@ -130,5 +137,66 @@ class UserService{
 
             UserRole::create(['role_id' => $user['user_role'], 'user_id' => $user['id']]);
         }
+    }
+
+    public function createOtp(array $otp){
+
+        $otpCode = $this->getOtp(4);
+        $otp['code'] = $otpCode;
+
+        $query = $this->getOtpBaseQuery($otp);
+
+        $otpRef = $query
+            ->first()
+        ;
+
+        if(!$otpRef){
+            $this->deleteOtp($otp);
+            $otpRef = Otp::create($otp);
+        }
+
+        return $otpRef;
+
+    }
+
+    public function verifyOtp($otp){
+
+        $query = $this->getOtpBaseQuery($otp);
+
+        $otpRef = $query
+            ->where('code', $otp['code'])
+            ->first()
+        ;
+
+        return $otpRef;
+    }
+
+    protected function getOtpBaseQuery($otp){
+
+        $query = Otp::select('id', 'code');
+        if(isset($otp['mobile'])){
+            $query->where('mobile', '=', $otp['mobile']);
+        }elseif(isset($otp['email'])){
+            $query->where('email', '=', $otp['email']);
+        }
+
+        $query->where('created_at', '>=', date('Y-m-d H:i:s', (time() - 20*60)));
+
+        return $query;
+    }
+
+    protected function getOtp($digits){
+
+        return rand(pow(10, $digits - 1) - 1, pow(10, $digits) - 1);
+    }
+
+    protected function deleteOtp($otp){
+
+        if(isset($otp['mobile'])){
+           $otpRef =  Otp::where('mobile', '=', $otp['mobile']);
+        }elseif(isset($otp['email'])){
+            $otpRef = Otp::where('email', '=', $otp['email']);
+        }
+        $otpRef->delete();
     }
 }

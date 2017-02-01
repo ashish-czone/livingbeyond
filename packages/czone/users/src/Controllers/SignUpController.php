@@ -4,6 +4,7 @@ namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Users\Events\SignUpSendOtpEvent;
+use Czone\Users\Requests\UserRequest;
 use Request;
 use Czone\Users\Models\User;
 use Validator;
@@ -31,39 +32,28 @@ class SignUpController extends Controller
         return view('users::signup');
     }
 
-    public function store()
+    public function store(UserRequest $userRequest)
     {
 
         $request = Request::all();
-        $validator = Validator::make($request, User::$validationRules, User::$validationMessages);
+        $credentials = ['email' => $request['email'], 'password' => $request['password']];
 
-        $results = [];
+        $request['email'] = strtolower(@$request['email']);
+        $request['password'] = \Hash::make(@$request['password']);
+        $request['created_at'] = date('Y-m-d H:i:s');
 
-        if ($validator->passes()) {
+        $success = User::create($request);
+        if ($success) {
+            //$redirect_url = route('welcome');
+            // Generate Auth token for API
+            $token = JWTAuth::attempt($credentials);
 
-            $credentials = ['email' => $request['email'], 'password' => $request['password']];
-
-            $request['email'] = strtolower(@$request['email']);
-            $request['password'] = \Hash::make(@$request['password']);
-            $request['created_at'] = date('Y-m-d H:i:s');
-
-            $success = User::create($request);
-            if ($success) {
-                //$redirect_url = route('welcome');
-               // Generate Auth token for API
-               $token = JWTAuth::attempt($credentials);
-
-                /*$smsGateway = new Msg91Gateway();
-                $response = json_decode($smsGateway->sendSms($request['mobile'], 'otp'));
-                $results = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message, 'token' => $token];*/
-                event(new SignUpSendOtpEvent($request, []));
-                $user = ['id' => $success->id, 'mobile' => $request['mobile']];
-                $results = ['status' => 'success', 'user' => $user, 'token' => $token];
-            }
-
-        } else {
-            $results = ['status' => 'error', 'details' => $validator->errors()];
-
+            /*$smsGateway = new Msg91Gateway();
+            $response = json_decode($smsGateway->sendSms($request['mobile'], 'otp'));
+            $results = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message, 'token' => $token];*/
+            event(new SignUpSendOtpEvent($request, []));
+            $user = ['id' => $success->id, 'mobile' => $request['mobile']];
+            $results = ['status' => 'success', 'user' => $user, 'token' => $token];
         }
 
         return Response::json($results);

@@ -2,6 +2,7 @@
 
 namespace Czone\Users\Controllers\Admin;
 use App\Http\Controllers\Controller;
+use Czone\Users\Requests\LoginRequest;
 use Czone\Users\Services\UserService;
 use Request;
 use Czone\Users\Models\User;
@@ -17,18 +18,6 @@ class LoginController extends Controller
 
     protected $_userService;
 
-    public $validationLoginRules = [
-
-        'email' => 'required|email',
-        'password'  => 'required|min:5',
-    ];
-
-    public $validationLoginMessages = [
-
-        'email.required' => "Please enter 'Email'.",
-        'password.required' => "Please enter 'Password'.",
-    ];
-
     public function __construct(UserService $userService){
 
         $this->_userService = $userService;
@@ -39,18 +28,12 @@ class LoginController extends Controller
         return view('users::admin.login');
     }
 
-    public function login()
+    public function login(LoginRequest $loginRequest)
     {
         $request = Request::all();
-        $validator = Validator::make($request, $this->validationLoginRules, $this->validationLoginMessages);
-        if ($validator->passes()) {
-
-            $response = $this->_userService->adminLogin($request);
-            if($response['success']){
-                Session::put('Admin', true);
-            }
-        } else {
-            $response = ['success' => 0, 'details' => $validator->errors()->all()];
+        $response = $this->_userService->adminLogin($request);
+        if($response['success']){
+            Session::put('Admin', true);
         }
 
         return Response::json($response);

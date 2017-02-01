@@ -50,8 +50,6 @@ class ProfileController extends Controller
             $this->_mediaService->addFile($request, $thumbnailConfig);
         }
 
-        //$this->_userService->editUser(\Auth::id(), $request);
-
         $redirectUrl = route('myProfile');
         return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);
     }
