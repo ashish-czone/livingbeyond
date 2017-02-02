@@ -4,8 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
-    "hash": "dc39be136530e045dc21a9009ab4033a",
-    "content-hash": "edc5fd83299871286c451014941d908d",
+    "hash": "4f9810660dca9c55801404b959ac6708",
+    "content-hash": "752077a4a5278e22521e1af12a0b8ac7",
     "packages": [
         {
             "name": "barryvdh/laravel-cors",
@@ -59,6 +59,39 @@
                 "laravel"
             ],
             "time": "2017-01-25 12:53:12"
+        },
+        {
+            "name": "benwilkins/laravel-fcm-notification",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/benwilkins/laravel-fcm-notification.git",
+                "reference": "697153b063b4439f13f96b1e990b1fb1060ec28e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/benwilkins/laravel-fcm-notification/zipball/697153b063b4439f13f96b1e990b1fb1060ec28e",
+                "reference": "697153b063b4439f13f96b1e990b1fb1060ec28e",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^6.2"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Benwilkins\\FCM\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "authors": [
+                {
+                    "name": "Ben Wilkins",
+                    "email": "bentwilkins@gmail.com"
+                }
+            ],
+            "description": "Laravel FCM (Firebase Cloud Messaging) Notification Channel",
+            "time": "2016-12-06 16:28:56"
         },
         {
             "name": "classpreloader/classpreloader",
@@ -4419,7 +4452,8 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "nexmo/client": 10,
-        "nexmo/laravel": 10
+        "nexmo/laravel": 10,
+        "benwilkins/laravel-fcm-notification": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,

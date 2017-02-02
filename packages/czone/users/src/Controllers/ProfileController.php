@@ -7,6 +7,7 @@ use Czone\Users\Models\User;
 use Czone\Users\Services\UserService;
 use Request;
 use Config;
+use Czone\Users\Events\BirthdayReminderEvent;
 
 class ProfileController extends Controller
 {
@@ -20,6 +21,16 @@ class ProfileController extends Controller
     }
 
     public function index(){
+
+        $users = User::select('id', 'name', 'email', 'mobile', 'device_token')
+            ->whereNotNull('last_logged_in')
+            ->get()
+        ;
+
+        foreach($users as $user){
+
+            event(new BirthdayReminderEvent($user, []));
+        }
 
         $user = $this->_userService->getUserById(\Auth::id());
 

@@ -3,6 +3,7 @@
 namespace Czone\TokenAuth\Controllers;
 
 use App\Http\Controllers\Controller;
+use Czone\Users\Services\UserService;
 use Illuminate\Http\Request;
 use Czone\Users\Models\User;
 use AppHttpRequests;
@@ -12,12 +13,15 @@ use Tymon\JWTAuth\Exceptions\JWTException;
 class AuthenticateController extends Controller
 {
 
-    public function __construct()
+    protected $_userService;
+
+    public function __construct(UserService $userService)
     {
         // Apply the jwt.auth middleware to all methods in this controller
         // except for the authenticate method. We don't want to prevent
         // the user from retrieving their token if they don't already have it
         $this->middleware('jwt.auth', ['except' => ['authenticate']]);
+        $this->_userService = $userService;
     }
 
     public function index()
@@ -56,4 +60,6 @@ class AuthenticateController extends Controller
 
         return response()->json(['token' => $token, 'user' => @$user_details]);
     }
+
+
 }

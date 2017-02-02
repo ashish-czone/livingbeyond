@@ -74,7 +74,7 @@ Route::group(['middleware' => ['web']], function () {
         Route::post('forgot-password', ['as' => 'api.forgotPassword', 'uses' => 'ResetPasswordController@sendForgotPasswordOtp']);
 
         Route::any('verify-otp', 'ResetPasswordController.php@verifyOtp');
-        Route::get('user/update/{user}', ['as' => 'api.deviceToken.store', 'uses' => 'UsersController@update', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',user']);
+        Route::post('user/update/{user}', ['as' => 'api.deviceToken.store', 'uses' => 'UsersController@update']);
 
     });
 

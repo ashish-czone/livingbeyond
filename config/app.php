@@ -202,7 +202,8 @@ return [
         Nexmo\Laravel\NexmoServiceProvider::class,
 
         Czone\Contacts\ContactsServiceProvider::class,
-        Intervention\Image\ImageServiceProvider::class
+        Intervention\Image\ImageServiceProvider::class,
+        Benwilkins\FCM\FcmNotificationServiceProvider::class,
 
 
     ],

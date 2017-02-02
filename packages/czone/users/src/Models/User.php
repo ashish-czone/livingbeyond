@@ -140,4 +140,9 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
         return $this->mobile;
     }
 
+    public function routeNotificationForFcm()
+    {
+        return $this->device_token;
+    }
+
 }

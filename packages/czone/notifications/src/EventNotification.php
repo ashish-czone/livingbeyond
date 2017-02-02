@@ -2,6 +2,7 @@
 
 namespace Czone\Notifications;
 
+use Benwilkins\FCM\FcmMessage;
 use Czone\Notifications\Models\NotificationTemplate;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\NexmoMessage;
@@ -105,6 +106,22 @@ class EventNotification extends Notification
 
         return (new NexmoMessage())
             ->content($message);
+    }
+
+    public function toFcm($notifiable)
+    {
+        $message = new FcmMessage();
+        $message->content([
+            'title'        => 'Foo',
+            'body'         => 'Bar',
+            'sound'        => '', // Optional
+            'icon'         => '', // Optional
+            'click_action' => '' // Optional
+        ])->data([
+            'param1' => 'baz' // Optional
+        ])->priority(FcmMessage::PRIORITY_HIGH); // Optional - Default is 'normal'.
+
+        return $message;
     }
 
     protected function replacePlaceholders($message, $data) {
