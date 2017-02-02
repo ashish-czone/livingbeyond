@@ -39,7 +39,8 @@ class LoginController extends Controller
     public function logout()
     {
         Auth::logout();
-        $results = ['status' => 'success', 'details' => 'Successfully logout.'];
+        $redirect_url = route('home');
+        $results = ['success' => 1, 'redirectUrl' => $redirect_url];
         return Response::json($results);
     }
 

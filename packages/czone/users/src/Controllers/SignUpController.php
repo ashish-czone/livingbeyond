@@ -36,27 +36,27 @@ class SignUpController extends Controller
     {
 
         $request = Request::all();
-        $credentials = ['email' => $request['email'], 'password' => $request['password']];
 
         $request['email'] = strtolower(@$request['email']);
         $request['password'] = \Hash::make(@$request['password']);
         $request['created_at'] = date('Y-m-d H:i:s');
 
-        $success = User::create($request);
-        if ($success) {
-            //$redirect_url = route('welcome');
+        $user = User::create($request);
+        \Auth::loginUsingId($user->id, false);
+        $redirect_url = route('home');
+        $response = ['success' => 1, 'redirectUrl' => $redirect_url];
+
+        /*if ($success) {
             // Generate Auth token for API
+        $credentials = ['email' => $request['email'], 'password' => $request['password']];
             $token = JWTAuth::attempt($credentials);
 
-            /*$smsGateway = new Msg91Gateway();
-            $response = json_decode($smsGateway->sendSms($request['mobile'], 'otp'));
-            $results = ['status' => 'success', 'user' => $user, 'otpResponse' => $response->message, 'token' => $token];*/
             event(new SignUpSendOtpEvent($request, []));
             $user = ['id' => $success->id, 'mobile' => $request['mobile']];
             $results = ['status' => 'success', 'user' => $user, 'token' => $token];
-        }
+        }*/
 
-        return Response::json($results);
+        return Response::json($response);
 
     }
 
