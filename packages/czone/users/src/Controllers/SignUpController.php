@@ -4,7 +4,7 @@ namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Users\Events\SignUpSendOtpEvent;
-use Czone\Users\Requests\UserRequest;
+use Czone\Users\Requests\SignupRequest;
 use Request;
 use Czone\Users\Models\User;
 use Validator;
@@ -32,7 +32,7 @@ class SignUpController extends Controller
         return view('users::signup');
     }
 
-    public function store(UserRequest $userRequest)
+        public function store(SignupRequest $signupRequest)
     {
 
         $request = Request::all();

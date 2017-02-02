@@ -1,70 +1,14 @@
 @extends('frontend::layouts.default')
 @section('content')
-<script>
-    $(function() {
 
-        $("form").on("submit", function () {
-
-            $('.js-forgot-password').attr('disabled', true).text('Loading..');
-
-            $(this).ajaxSubmit({
-                success: function (data) {
-
-                    if (data.status == 'success') {
-
-                        $('#forgot_password')[0].reset();
-                        $('#someDivToDisplayErrors').removeClass('alert alert-danger');
-                        $('#someDivToDisplayErrors').addClass('alert alert-success').html(data.details).show();
-                        $('.js-forgot-password').text('Send Password Reset Link');
-                    }
-                    if (data.status == 'error') {
-
-                        $('.js-forgot-password').attr('disabled', false).text('Send Password Reset Link');
-
-                        //var errors = $.parseJSON(data.details);
-                        var errors = data.details;
-
-                        var errorString = '';
-                        $.each(errors, function( key, value) {
-                            errorString += '<li>' + value + '</li>';
-                        });
-                        errorString = '<ul>'+errorString+'</ul>';
-                        $('#someDivToDisplayErrors').html(errorString).show();
-                    }
-
-                },
-                error: function(data){
-
-                    $('.js-forgot-password').attr('disabled', false).text('Send Password Reset Link');
-
-                    var errors = $.parseJSON(data.responseText);
-
-                    var errorString = '';
-                    $.each(errors.details, function( key, value) {
-                        errorString += '<li>' + value + '</li>';
-                    });
-                    errorString = '<ul>'+errorString+'</ul>';
-                    $('#someDivToDisplayErrors').html(errorString).show();
-
-                }
-
-            });
-            return false;
-        })
-
-    });
-
-    //# sourceURL=forgotPassword.php.js
-
-</script>
 <div class="container cont">
-    <div class="center_wraper">
+    <div class="center_wraper" id="forgot-password">
 
        <h3 class="heading">forgot password</h3>
          <div id="someDivToDisplayErrors" class="alert alert-danger" style="display: none; text-align: left;font-size: 13px;"></div>
 
           <br>
-             <?php echo Form::open(['route' => 'user.forgotPassword', 'id' => 'forgot_password', 'class' => 'form-horizontal']) ?>
+        <form method="POST" @submit.prevent="submit">
 
        <div class="input-group">
             <div class="input-group-addon">
@@ -72,7 +16,7 @@
 
             </div>
 
-                <input id="email" type="text" class="form-control" name="email" placeholder="Enter your email *">
+                <input id="email" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email">
 
         </div>
 
@@ -82,7 +26,40 @@
                      Reset Password
                 </button>
 
-     <?php echo Form::close() ?>
+        </form>
     </div>
 </div>
+@stop
+
+@section('script')
+
+    <script>
+        new Vue({
+            el: '#forgot-password',
+            data: {
+                user: {},
+                url: '{!! route("user.forgotPassword") !!}',
+                // array to hold form errors
+                errors: [],
+            },
+            methods: {
+                submit: function () {
+                    this.$http.post(this.url, this.user).then( (response) => {
+                        if(response.body.success){
+                            location.href = response.body.redirectUrl;
+                        }else{
+                            this.$set(this, 'errors', response.data);
+                        }
+
+                    }, (response) => {
+                        // error callback
+                        this.$set(this, 'errors', response.body.message);
+                    })
+                }
+            }
+        })
+
+
+    </script>
+
 @stop

@@ -32,22 +32,6 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
         'password', 'remember_token',
     ];
 
-    public static $validationRules = [
-
-        'name'  => 'required',
-        'email' => 'required|email|unique:users',
-        'password'  => 'required|min:5',
-    ];
-
-    public static $validationMessages = [
-
-
-        'email.required' => "Please enter 'Email'.",
-        'name.required' => "Please enter 'Name'.",
-        'password.required' => "Please enter 'Password'.",
-    ];
-
-
     public function getDeleteUrlAttribute(){
         return route('admin.user.delete', $this->id);
     }

@@ -5,7 +5,7 @@
      <div class="row" id="signup-container">
          <div class="col-md-12">
                 <h3 class="heading">Sign Up</h3>
-             <form method="POST" @submit.prevent="login">
+             <form method="POST" @submit.prevent="signup">
      <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
 
       <br>
@@ -46,8 +46,8 @@
                     <div class="input-group-addon">
                         <span class="glyphicon glyphicon-lock"></span>
                     </div>
-                    <input class="form-control" id="" name="current_password" placeholder="Confirm Password *"
-                     type="password" v-model="user.current_password">
+                    <input class="form-control" id="" name="password_confirmation" placeholder="Confirm Password *"
+                     type="password" v-model="user.password_confirmation">
 
                 </div>
 
@@ -76,7 +76,7 @@
                 errors: [],
             },
             methods: {
-                login: function () {
+                signup: function () {
                     this.$http.post(this.url, this.user).then( (response) => {
                         if(response.body.success){
                             location.href = response.body.redirectUrl;

@@ -10,9 +10,9 @@ class UserRequest extends FormRequest{
         return [
             'name'  => 'required',
             'email' => $this->user?'required|email|unique:users,email,'.$this->user->id.',id':'required|email|unique:users',
-            'password'  => $this->user?'':'required|min:5',
-            'mobile' => 'regex:/[0-9]{10}/',
             'current_password' => $this->user?'':'required',
+            'password'  => $this->user?'':'required|confirmed|min:5',
+            'mobile' => 'regex:/[0-9]{10}/',
         ];
     }
 
