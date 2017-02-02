@@ -2,8 +2,9 @@
 
 namespace Czone\Users\Listeners;
 
-use Czone\Notifications\Notification;
-use Czone\Users\Events\NotLoggedInEvent;
+use Czone\Notifications\EventNotification;
+use Czone\Users\Events\SignUpSendOtpEvent;
+use Notification;
 
 class SignUpSendOtpEventListener
 {
@@ -13,16 +14,11 @@ class SignUpSendOtpEventListener
         $this->_notification = $notification;
     }
 
-    public function handle(NotLoggedInEvent $event){
+    public function handle(SignUpSendOtpEvent $event){
 
-        $users = $event->getUsers();
-        $data = $event->getData();
-        $channels = $event->getChannels();
-        $alias = $event->getAlias();
-
-        foreach($users as $user){
-            $this->_notification->send($user, $data, $channels, $alias);
-        }
+        $user = $event->getUsers();
+        $event->setData(array_merge($user->getPlaceholders(), $event->getData()));
+        Notification::send($user, new EventNotification($event));
 
     }
 }

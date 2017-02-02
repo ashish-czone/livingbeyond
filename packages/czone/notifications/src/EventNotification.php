@@ -110,15 +110,20 @@ class EventNotification extends Notification
 
     public function toFcm($notifiable)
     {
+
+        $template = $this->getTemplate($this->_event->getAlias(), 'database');
+        $data = $this->_event->getData();
+        $body = $this->replacePlaceholders($template->body, $data);
+
         $message = new FcmMessage();
         $message->content([
-            'title'        => 'Foo',
-            'body'         => 'Bar',
+            'title'        => $template->subject,
+            'body'         => $body,
             'sound'        => '', // Optional
             'icon'         => '', // Optional
             'click_action' => '' // Optional
         ])->data([
-            'param1' => 'baz' // Optional
+            'param1' => '' // Optional
         ])->priority(FcmMessage::PRIORITY_HIGH); // Optional - Default is 'normal'.
 
         return $message;

@@ -47,6 +47,10 @@ class NotificationServiceProvider extends ServiceProvider {
         $this->mergeConfigFrom(
             __DIR__.'/config/services.php', 'services'
         );
+
+        $this->mergeConfigFrom(
+            __DIR__.'/config/laravel-fcm-notification.php', 'laravel-fcm-notification'
+        );
     }
 
     protected function menu()

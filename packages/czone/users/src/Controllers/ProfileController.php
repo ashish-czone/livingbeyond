@@ -22,16 +22,6 @@ class ProfileController extends Controller
 
     public function index(){
 
-        $users = User::select('id', 'name', 'email', 'mobile', 'device_token')
-            ->whereNotNull('last_logged_in')
-            ->get()
-        ;
-
-        foreach($users as $user){
-
-            event(new BirthdayReminderEvent($user, []));
-        }
-
         $user = $this->_userService->getUserById(\Auth::id());
 
         return view('users::myprofile', compact('user'));
