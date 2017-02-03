@@ -7,6 +7,6 @@ class DocumentsController extends Controller
 {
     public function index()
     {
-        return "Hello, i am document controller";
+        return view('contacts::index');
     }
 }

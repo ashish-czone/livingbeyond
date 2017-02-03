@@ -1,0 +1,1 @@
+Hello this is frontend index of clients package.
