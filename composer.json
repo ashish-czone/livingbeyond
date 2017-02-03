@@ -42,7 +42,9 @@
             "Czone\\Subscriptions\\": "packages/czone/subscriptions/src",
             "Czone\\Orders\\": "packages/czone/orders/src",
             "Czone\\Payments\\": "packages/czone/payments/src",
-            "Czone\\Contacts\\": "packages/czone/contacts/src"
+            "Czone\\Contacts\\": "packages/czone/contacts/src",
+            "Czone\\Clients\\": "packages/czone/clients/src",
+            "Czone\\Documents\\": "packages/czone/documents/src"
 
         }
     },

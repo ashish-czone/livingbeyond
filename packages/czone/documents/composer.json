@@ -1,0 +1,14 @@
+{
+    "name": "czone/documents",
+    "description": "Its a package to manage documents of user 'pan/adhar'",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Saurabh",
+            "email": "saurabh@testmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}
