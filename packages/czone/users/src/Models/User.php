@@ -24,9 +24,12 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
     const PERMISSION_CAN_EDIT_USERS = 'users.can_edit_user';
     const PERMISSION_CAN_DELETE_USERS = 'users.can_delete_user';
 
+    const STATUS_ACTIVE = 'active';
+    const STATUS_PENDING = 'pending';
+
     protected $appends = ['edit_url', 'update_url', 'delete_url'];
 
-    protected $fillable = ['email', 'name', 'mobile', 'password', 'created_at', 'is_super_admin', 'device_token'];
+    protected $fillable = ['email', 'name', 'mobile', 'password', 'status', 'created_at', 'is_super_admin', 'device_token'];
 
     protected $hidden = [
         'password', 'remember_token',

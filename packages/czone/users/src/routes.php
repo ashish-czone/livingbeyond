@@ -10,6 +10,8 @@ Route::group(['middleware' => ['web']], function () {
     Route::post('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'UsersController@sendResetLinkEmail']);
     Route::get('password/reset/{token?}', ['as' => 'user.restPassword', 'uses' => 'ResetPasswordController@showResetForm']);
     Route::post('password/reset/{token?}', ['as' => 'user.restPassword.store', 'uses' => 'ResetPasswordController@reset']);
+    Route::get('email-verification/{code}', ['as' => 'user.emailVerification', 'uses' => 'SignUpController@verifyEmail']);
+    Route::post('mobile-verification', ['as' => 'user.mobileVerification', 'uses' => 'SignUpController@verifyMobile']);
 
 
     Route::group(['middleware' => ['auth']], function () {

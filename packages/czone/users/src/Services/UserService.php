@@ -3,9 +3,8 @@
 namespace Czone\Users\Services;
 
 use Czone\Authorization\Models\UserRole;
-use Czone\Authorization\Services\AuthorizationService;
-use Czone\Users\Models\Otp;
 use Czone\Users\Models\User;
+use Czone\Users\Models\VerificationCode;
 
 class UserService{
 
@@ -65,6 +64,17 @@ class UserService{
             ->where('users.id', $userId)
             ->first()
             ;
+    }
+
+    public function getUserByEmail($email){
+
+        $query = $this->getBaseQuery();
+
+        return $query
+            ->where('email', $email)
+            ->first()
+            ;
+
     }
 
     public function getUserRole(int $userId){
@@ -139,64 +149,76 @@ class UserService{
         }
     }
 
-    public function createOtp(array $otp){
+    public function createVerificationCode(array $code){
 
-        $query = $this->getOtpBaseQuery($otp);
+        $query = $this->getVerificationCodeBaseQuery($code);
 
-        $otpRef = $query
+        $codeRef = $query
             ->first()
         ;
 
-        if(!$otpRef){
-            $this->deleteOtp($otp);
+        if(!$codeRef){
+            $this->deleteVerificationCode($code);
 
-            $otpCode = $this->getOtp(4);
-            $otp['code'] = $otpCode;
-            $otpRef = Otp::create($otp);
+            $code['code'] = $this->getVerificationCode($code);
+            $codeRef = VerificationCode::create($code);
         }
 
-        return $otpRef;
+        return $codeRef;
 
     }
 
-    public function verifyOtp($otp){
+    public function verifyCode(array $code){
 
-        $query = $this->getOtpBaseQuery($otp);
+        $query = $this->getVerificationCodeBaseQuery($code);
 
-        $otpRef = $query
-            ->where('code', $otp['code'])
+        $codeRef = $query
+            ->where('code', $code['code'])
             ->first()
         ;
 
-        return $otpRef;
+        return $codeRef;
     }
 
-    protected function getOtpBaseQuery($otp){
+    protected function getVerificationCodeBaseQuery($code){
 
-        $query = Otp::select('id', 'code');
-        if(isset($otp['mobile'])){
-            $query->where('mobile', '=', $otp['mobile']);
-        }elseif(isset($otp['email'])){
-            $query->where('email', '=', $otp['email']);
+        $query = VerificationCode::select('id', 'code', 'email', 'mobile');
+        if(isset($code['mobile'])){
+            $query->where('mobile', '=', $code['mobile']);
+        }elseif(isset($code['email'])){
+            $query->where('email', '=', $code['email']);
         }
 
-        $query->where('created_at', '>=', date('Y-m-d H:i:s', (time() - 20*60)));
+        $query
+            ->where('purpose', $code['purpose'])
+            ->where('created_at', '>=', date('Y-m-d H:i:s', (time() - 120*60)))
+            ;
 
         return $query;
     }
 
-    protected function getOtp($digits){
+    protected function getVerificationCode($code){
 
-        return rand(pow(10, $digits - 1) - 1, pow(10, $digits) - 1);
-    }
-
-    protected function deleteOtp($otp){
-
-        if(isset($otp['mobile'])){
-           $otpRef =  Otp::where('mobile', '=', $otp['mobile']);
-        }elseif(isset($otp['email'])){
-            $otpRef = Otp::where('email', '=', $otp['email']);
+        if(isset($code['mobile'])){
+            $digits = 4;
+            return rand(pow(10, $digits - 1) - 1, pow(10, $digits) - 1);
+        }elseif(isset($code['email'])){
+            return md5(microtime(date('Y-m-d H:i:s')) . $code['email']);
         }
-        $otpRef->delete();
+
     }
+
+    protected function deleteVerificationCode($code){
+
+        if(isset($code['mobile'])){
+            $codeRef =  VerificationCode::where('mobile', '=', $code['mobile']);
+        }elseif(isset($code['email'])){
+            $codeRef = VerificationCode::where('email', '=', $code['email']);
+        }
+        $codeRef
+            ->where('purpose', $code['purpose'])
+            ->delete();
+    }
+
+
 }

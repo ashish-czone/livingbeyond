@@ -29,7 +29,7 @@ class UsersController extends Controller
         return view('users::list', compact('users'));
     }
 
-    protected function forgotPassword()
+    public function forgotPassword()
     {
         return view('users::forgot_password');
     }
@@ -60,13 +60,13 @@ class UsersController extends Controller
     }
 
 
-    protected function changePassword()
+    public function changePassword()
     {
 
         return view('users::change_password');
     }
 
-    protected function storeChangePassword(ChangePasswordRequest $changePasswordRequest)
+    public function storeChangePassword(ChangePasswordRequest $changePasswordRequest)
     {
         $request = Request::all();
 

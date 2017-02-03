@@ -18,6 +18,7 @@ class CreateUsersTable extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
+            $table->string('status');
             $table->smallInteger('admin')->default(0);
             $table->smallInteger('is_super_admin')->default(0);
             $table->rememberToken();
