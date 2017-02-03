@@ -1,6 +1,7 @@
 <?php
     namespace Czone\Documents\Services;
     use Czone\Documents\Models;
+    use Czone\Media\Services\MediaService;
 
     class DocumentService
     {
