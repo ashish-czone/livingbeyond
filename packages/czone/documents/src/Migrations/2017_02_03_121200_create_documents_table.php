@@ -4,7 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreateDocumentsTable extends Migration
 {
-    protected $primaryKey = 'document_id';
 
     public function up()
     {

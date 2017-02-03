@@ -126,44 +126,35 @@
             <div slot="body">
 
 
-                <form method="POST">
+                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument">
 
                     <div class="form-group">
-                        <label>User</label>
+                        <label>Document Type</label>
                         <p class="control has-icon has-icon-right">
-                            <select name="user_id">
-                                <option value="0">Select User</option>
-                                <option>
-
+                            <select name="type">
+                                <option value="0">Select Type</option>
+                                <option v-for="(docType,index) in docTypes" :value="index">
+                                    @{{ docType }}
                                 </option>
                             </select>
                         </p>
-                        <p class="error">Please select an user.</p>
+                        <p class="error">Please select a type.</p>
                     </div>
 
                     <div class="form-group">
-                        <label>Phone</label>
+                        <label>Title</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="phone" class="form-control"  value="" >
+                            <input type="text" name="title" class="form-control"  value="" >
                         </p>
-                        <p class="error">Phone cannot be empty.</p>
+
                     </div>
 
                     <div class="form-group">
-                        <label>Email</label>
+                        <label>Choose</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="email" class="form-control" value="">
+                            <input type="file" name="doc" class="form-control" />
                         </p>
-                        <p class="error">Please provide a valid email address.</p>
-                    </div>
 
-                    <div class="form-group">
-                        <label>Address</label>
-                        <p class="control has-icon has-icon-right">
-                            <input type="text" name="address" class="form-control" value="">
-
-                        </p>
-                        <p class="error">Address cannot be empty.</p>
                     </div>
 
                     <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
@@ -196,13 +187,19 @@
             new Vue({
                 el:"#documents-grid",
                 data:{
+                    saveUrl:'{!! $saveUrl !!}',
                     showModal:false,
-                    modalTitle:''
+                    modalTitle:'',
+                    docTypes:{!! $doc_types or '' !!}
                 },
                 methods:{
                     showPopUp: function(){
                         this.modalTitle="Add Document";
                         this.showModal=true;
+                    },
+                    saveDocument: function(){
+                        this.$http.post(this.saveUrl).then(function(response){},function(response){});
+
                     }
                 }
             });
