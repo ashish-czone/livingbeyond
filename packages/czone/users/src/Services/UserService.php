@@ -108,8 +108,11 @@ class UserService{
         return $userObj;
     }
 
-    public function addUser($user){
+    public function addUser(array $user){
 
+        if(isset($user['mobile'])){
+            $user['mobile'] = strlen($user['mobile']) == 10? '91'.$user['mobile']: $user['mobile'];
+        }
         $userRef = User::create($user);
         $this->updateUserRole($user);
         return $userRef;
@@ -141,10 +144,9 @@ class UserService{
 
     protected function updateUserRole($user){
 
-        UserRole::where('user_id', $user['id'])->delete();
-
         if(isset($user['user_role'])){
 
+            UserRole::where('user_id', $user['id'])->delete();
             UserRole::create(['role_id' => $user['user_role'], 'user_id' => $user['id']]);
         }
     }
@@ -191,7 +193,7 @@ class UserService{
 
         $query
             ->where('purpose', $code['purpose'])
-            ->where('created_at', '>=', date('Y-m-d H:i:s', (time() - 120*60)))
+            ->where('created_at', '>=', date('Y-m-d H:i:s', (time() - 30*60)))
             ;
 
         return $query;

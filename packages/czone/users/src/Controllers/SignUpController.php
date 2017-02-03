@@ -3,31 +3,23 @@
 namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
-use Czone\Sms\Gateways\SmsGatewayInterface;
-use Czone\Users\Events\SignUpSendMobileVerificationCodeEvent;
-use Czone\Users\Events\SignUpSendOtpEvent;
-use Czone\Users\Events\SignUpSendEmailVerificationCodeEvent;
+use Czone\Users\Events\SignUpMobileVerificationCodeEvent;
+use Czone\Users\Events\SignUpEmailVerificationCodeEvent;
 use Czone\Users\Models\VerificationCode;
 use Czone\Users\Requests\SignupRequest;
 use Czone\Users\Services\UserService;
 use Request;
 use Czone\Users\Models\User;
-use Validator;
-use Response;
-use DB;
-use AppHttpRequests;
 use JWTAuth;
 
 
 class SignUpController extends Controller
 {
     protected  $_userService;
-    protected $_smsGateway;
 
-    public function __construct(UserService $userService, SmsGatewayInterface $smsGateway){
+    public function __construct(UserService $userService){
 
         $this->_userService = $userService;
-        $this->_smsGateway = $smsGateway;
     }
 
 
@@ -36,7 +28,7 @@ class SignUpController extends Controller
         return view('users::signup');
     }
 
-        public function store(SignupRequest $signupRequest)
+    public function store(SignupRequest $signupRequest)
     {
 
         $request = Request::all();
@@ -46,14 +38,14 @@ class SignUpController extends Controller
         $request['created_at'] = date('Y-m-d H:i:s');
         $request['status'] = User::STATUS_PENDING;
 
-        $user = User::create($request);
+        $user = $this->_userService->addUser($request);
 
         $code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
         $code['email'] = $request['email'];
         $verificationCode = $this->_userService->createVerificationCode($code);
 
-        event(new SignUpSendEmailVerificationCodeEvent($user, [
-            SignUpSendEmailVerificationCodeEvent::DATA_VERIFICATION_LINK => route('user.emailVerification', ['code' => $verificationCode->code])
+        event(new SignUpEmailVerificationCodeEvent($user, [
+            SignUpEmailVerificationCodeEvent::DATA_VERIFICATION_LINK => route('user.emailVerification', ['code' => $verificationCode->code])
         ]));
 
         $response = ['success' => 1];
@@ -68,7 +60,7 @@ class SignUpController extends Controller
             $results = ['status' => 'success', 'user' => $user, 'token' => $token];
         }*/
 
-        return Response::json($response);
+        return response()->json($response);
 
     }
 
@@ -87,18 +79,18 @@ class SignUpController extends Controller
 
             $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-            event(new SignUpSendMobileVerificationCodeEvent($user, [
-                SignUpSendMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
+            event(new SignUpMobileVerificationCodeEvent($user, [
+                SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
             );
-
-            return view('users::verify_mobile', compact('user'));
-
         }
+
+        return view('users::verify_mobile', compact('user'));
     }
 
     public function verifyMobile(){
 
         $request = Request::all();
+        $userId = $request['id'];
         $verificationCode = [
             'code' => $request['code'],
             'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
@@ -106,7 +98,9 @@ class SignUpController extends Controller
         $code = $this->_userService->verifyCode($verificationCode);
 
         if($code){
-            \Auth::loginUsingId($request['id'], false);
+            $user = ['status' => User::STATUS_ACTIVE];
+            $this->_userService->updateProfile($userId, $user);
+            \Auth::loginUsingId($userId, false);
             $redirectUrl = route('home');
             $response = ['success' => 1, 'redirectUrl' => $redirectUrl];
         }else{

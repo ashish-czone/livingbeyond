@@ -5,8 +5,6 @@ use App\Http\Controllers\Controller;
 use Czone\Users\Requests\LoginRequest;
 use Request;
 use Czone\Users\Models\User;
-use Validator;
-use Response;
 use Auth;
 use Redirect;
 
@@ -34,14 +32,20 @@ class LoginController extends Controller
             $response = ['success' => 0, 'message' => ["Invalid 'Password'."]];
         }
 
-        return Response::json($response);
+        return response()->json($response);
     }
     public function logout()
     {
         Auth::logout();
-        $redirect_url = route('home');
-        $results = ['success' => 1, 'redirectUrl' => $redirect_url];
-        return Response::json($results);
+
+        if(defined('CALLED_VIA_API')){
+            $redirect_url = route('home');
+            $response = ['success' => 1, 'redirectUrl' => $redirect_url];
+            return response()->json($response);
+        }else{
+            return Redirect::route('home');
+        }
+
     }
 
 }

@@ -5,9 +5,9 @@
     <div class="center_wraper" id="forgot-password">
 
        <h3 class="heading">forgot password</h3>
-         <div id="someDivToDisplayErrors" class="alert alert-danger" style="display: none; text-align: left;font-size: 13px;"></div>
+         <div>@{{ message }}</div>
 
-          <br>
+
         <form method="POST" @submit.prevent="submit">
 
        <div class="input-group">
@@ -39,6 +39,7 @@
             data: {
                 user: {},
                 url: '{!! route("user.forgotPassword") !!}',
+                message: '',
                 // array to hold form errors
                 errors: [],
             },
@@ -46,9 +47,10 @@
                 submit: function () {
                     this.$http.post(this.url, this.user).then( (response) => {
                         if(response.body.success){
-                            location.href = response.body.redirectUrl;
+                            this.user = {};
+                            this.message = 'Please check your email.'
                         }else{
-                            this.$set(this, 'errors', response.data);
+                            this.message = response.body.message;
                         }
 
                     }, (response) => {

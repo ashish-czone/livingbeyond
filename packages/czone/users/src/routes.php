@@ -7,9 +7,9 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('registration', ['as' => 'registration', 'uses' => 'SignUpController@index']);
     Route::post('registration', ['as' => 'registration.store', 'uses' => 'SignUpController@store']);
     Route::get('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'UsersController@forgotPassword']);
-    Route::post('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'UsersController@sendResetLinkEmail']);
-    Route::get('password/reset/{token?}', ['as' => 'user.restPassword', 'uses' => 'ResetPasswordController@showResetForm']);
-    Route::post('password/reset/{token?}', ['as' => 'user.restPassword.store', 'uses' => 'ResetPasswordController@reset']);
+    Route::post('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'UsersController@storeForgotPassword']);
+    Route::get('password/reset/{code}', ['as' => 'user.resetPassword', 'uses' => 'ResetPasswordController@resetPassword']);
+    Route::post('password/reset', ['as' => 'user.resetPassword.store', 'uses' => 'ResetPasswordController@reset']);
     Route::get('email-verification/{code}', ['as' => 'user.emailVerification', 'uses' => 'SignUpController@verifyEmail']);
     Route::post('mobile-verification', ['as' => 'user.mobileVerification', 'uses' => 'SignUpController@verifyMobile']);
 

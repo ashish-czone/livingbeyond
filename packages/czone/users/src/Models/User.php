@@ -55,17 +55,22 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
     public function prelogin(array $data)
     {
         $user_email = strtolower(@$data['email']);
-        $result = static::select('users.id', 'users.name', 'users.email', 'users.password')
+        $result = static::select('users.id', 'users.name', 'users.email', 'users.password', 'users.status')
             ->where('users.email', $user_email)
             ->first();
 
             if ($result) {
-                $passwordChecked = \Hash::check($data['password'], $result->password);
-                if (!$passwordChecked) {
+                if($result->status == self::STATUS_ACTIVE){
+                    $passwordChecked = \Hash::check($data['password'], $result->password);
+                    if (!$passwordChecked) {
+                        return false;
+                    } else{
+                        return $this->loginUserAfterPasswordCheck($result, $data);
+                    }
+                }elseif($result->status == self::STATUS_PENDING){
                     return false;
-                } else{
-                    return $this->loginUserAfterPasswordCheck($result, $data);
                 }
+
             }
     }
 

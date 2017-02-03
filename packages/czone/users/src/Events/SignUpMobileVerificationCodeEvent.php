@@ -3,7 +3,7 @@ namespace Czone\Users\Events;
 
 use Czone\Notifications\AbstractEvent;
 
-class SignUpSendMobileVerificationCodeEvent extends AbstractEvent
+class SignUpMobileVerificationCodeEvent extends AbstractEvent
 {
 
     /**

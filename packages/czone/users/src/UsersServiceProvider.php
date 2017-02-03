@@ -39,12 +39,16 @@ class UsersServiceProvider extends ServiceProvider
             \Czone\Users\Listeners\SignUpSendOtpEventListener::class
             );
 
-        Event::listen(\Czone\Users\Events\SignUpSendEmailVerificationCodeEvent::class,
-            \Czone\Users\Listeners\SignUpSendEmailVerificationCodeEventListener::class
+        Event::listen(\Czone\Users\Events\SignUpEmailVerificationCodeEvent::class,
+            \Czone\Users\Listeners\SignUpEmailVerificationCodeEventListener::class
         );
 
-        Event::listen(\Czone\Users\Events\SignUpSendMobileVerificationCodeEvent::class,
-            \Czone\Users\Listeners\SignUpSendMobileVerificationCodeEventListener::class
+        Event::listen(\Czone\Users\Events\SignUpMobileVerificationCodeEvent::class,
+            \Czone\Users\Listeners\SignUpMobileVerificationCodeEventListener::class
+        );
+
+        Event::listen(\Czone\Users\Events\ResetPasswordEmailEvent::class,
+            \Czone\Users\Listeners\ResetPasswordEmailEventListener::class
         );
 
         Gate::policy(User::class, UserPolicy::class);

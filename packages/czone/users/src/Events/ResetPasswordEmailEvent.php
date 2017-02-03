@@ -3,7 +3,7 @@ namespace Czone\Users\Events;
 
 use Czone\Notifications\AbstractEvent;
 
-class SignUpSendEmailVerificationCodeEvent extends AbstractEvent
+class ResetPasswordEmailEvent extends AbstractEvent
 {
 
     /**
@@ -12,8 +12,8 @@ class SignUpSendEmailVerificationCodeEvent extends AbstractEvent
      */
     protected $_users;
 
-    const ALIAS = 'signup_email_verification';
-    const DATA_VERIFICATION_LINK = "Event.verification_link";
+    const ALIAS = 'forgot_password_email';
+    const DATA_RESET_LINK = "Event.reset_link";
 
     /**
      * Data related to birthday reminder
