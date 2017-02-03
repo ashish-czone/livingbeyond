@@ -3,10 +3,12 @@ namespace Czone\Documents\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Documents\Services\DocumentService;
+use GuzzleHttp\Psr7\Request;
 
 class DocumentsController extends Controller
 {
     protected $_documentService=NULL;
+    public $result=array('data'=>array(),'result'=>0);
 
     public function __construct(DocumentService $service)
     {
@@ -16,7 +18,13 @@ class DocumentsController extends Controller
     public function index()
     {
         $doc_types=json_encode($this->_documentService->getDocumentTypes());
-        $saveUrl=route('documents.create');
+        $saveUrl=route('documents.store');
         return view('contacts::index',compact('doc_types','saveUrl'));
+    }
+
+    public function store(Request $req)
+    {
+        $this->result=array('data'=>array('req'=>$req),'result'=>1);
+        return response()->json($this->result);
     }
 }
