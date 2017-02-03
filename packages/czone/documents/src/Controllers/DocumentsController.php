@@ -3,7 +3,7 @@ namespace Czone\Documents\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Documents\Services\DocumentService;
-use GuzzleHttp\Psr7\Request;
+use Request;
 
 class DocumentsController extends Controller
 {

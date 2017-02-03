@@ -67,7 +67,7 @@
                     <div class="form-group">
                         <label>Document Type</label>
                         <p class="control has-icon has-icon-right">
-                            <select name="type">
+                            <select name="type" v-model="docoment.type">
                                 <option value="0">Select Type</option>
                                 <option v-for="(docType,index) in docTypes" :value="index">
                                     @{{ docType }}
@@ -80,7 +80,7 @@
                     <div class="form-group">
                         <label>Title</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control"  value="" >
+                            <input type="text" name="title" class="form-control" v-model="docoment.title">
                         </p>
 
                     </div>
@@ -88,7 +88,7 @@
                     <div class="form-group">
                         <label>Choose</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="file" name="doc" class="form-control" />
+                            <input type="file" name="doc" class="form-control" v-model="docoment.doc" />
                         </p>
 
                     </div>
@@ -123,6 +123,7 @@
             new Vue({
                 el:"#documents-grid",
                 data:{
+                    document:{type:'',title:'',doc:''},
                     saveUrl:'{!! $saveUrl !!}',
                     showModal:false,
                     modalTitle:'',
@@ -134,7 +135,7 @@
                         this.showModal=true;
                     },
                     saveDocument: function(){
-                        this.$http.post(this.saveUrl).then(function(response){
+                        this.$http.post(this.saveUrl,this.document).then(function(response){
                             console.log('success: ',response);
                         },function(response){
                             console.log('error: ',response);
