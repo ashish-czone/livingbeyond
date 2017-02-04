@@ -3,6 +3,7 @@ namespace Czone\Documents\Controllers;
 
 use App\Http\Controllers\Controller;
 use Czone\Documents\Services\DocumentService;
+use Czone\Clients\Requests\DocumentsRequests;
 use Request;
 
 class DocumentsController extends Controller
@@ -22,9 +23,15 @@ class DocumentsController extends Controller
         return view('contacts::index',compact('doc_types','saveUrl'));
     }
 
-    public function store(Request $req)
+    public function store(DocumentsRequests $request)
     {
-        $this->result=array('data'=>array('req'=>$req),'result'=>1);
-        return response()->json($this->result);
+        $request = Request::all();
+        if(!empty($request))
+        {
+            $this->_documentService->addDocument($request);
+        }
+
+        //$this->result=array('data'=>array('req'=>$req),'result'=>1);
+        //return response()->json($this->result);
     }
 }

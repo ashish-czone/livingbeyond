@@ -2,7 +2,7 @@
 
     namespace Czone\Documents\Models;
 
-    use Illuminate\Database\Eloquent;
+    use Illuminate\Database\Eloquent\Model;
     use Czone\Users\Models\User;
 
     class Document extends Model

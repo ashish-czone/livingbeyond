@@ -88,7 +88,7 @@
                     <div class="form-group">
                         <label>Choose</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="file" name="doc" class="form-control"  @change="onFileChange" />
+                            <input type="file" name="file" class="form-control"  @change="onFileChange" />
                         </p>
 
                     </div>
@@ -120,11 +120,11 @@
         Vue.component('modal', {
             template: '#modal-template'
         })
-            new Vue({
+            var app=new Vue({
                 el:"#documents-grid",
                 data:{
                     formData: new FormData(),
-                    document:{type:'',title:'',doc:''},
+                    document:{type:'',title:''},
                     saveUrl:'{!! $saveUrl !!}',
                     showModal:false,
                     modalTitle:'',
@@ -134,15 +134,13 @@
                     showPopUp: function(){
                         this.modalTitle="Add Document";
                         this.showModal=true;
-                        document={type:'',title:'',doc:''}
+                        document={type:'',title:''}
                     },//end of showPopUp
                     saveDocument: function(){
                         for(var i in this.document){
                             this.formData.append(i, this.document[i]);
-                            console.log(i);
                         }
-                        console.log(this.formData);
-                        return 0;
+
                         this.$http.post(this.saveUrl,this.formData).then(function(response){
                             console.log('success: ',response);
                         },function(response){
@@ -150,11 +148,11 @@
                         });
                     },//end of saveDocument
                     onFileChange(e) {
-                        console.log(e);
+
                         var files = e.target.files || e.dataTransfer.files;
                         if (!files.length)
                             return;
-                        this.formData.append('doc', files[0]);
+                        this.formData.append('file', files[0]);
                     },
                 }
             });
