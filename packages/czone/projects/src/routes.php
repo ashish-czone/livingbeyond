@@ -7,4 +7,4 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('projects', ['as' => 'admin.projects', 'uses' => 'Admin\ProjectController@index']);
     });
 
-});
+});r
