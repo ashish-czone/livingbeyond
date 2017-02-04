@@ -51,6 +51,10 @@ class UsersServiceProvider extends ServiceProvider
             \Czone\Users\Listeners\ResetPasswordEmailEventListener::class
         );
 
+        Event::listen(\Czone\Users\Events\SignUpCompletionEvent::class,
+            \Czone\Users\Listeners\SignUpCompletionEventListener::class
+        );
+
         Gate::policy(User::class, UserPolicy::class);
 
         $menu_items = self::menu();

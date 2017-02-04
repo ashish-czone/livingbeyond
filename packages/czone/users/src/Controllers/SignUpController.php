@@ -3,6 +3,7 @@
 namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
+use Czone\Users\Events\SignUpCompletionEvent;
 use Czone\Users\Events\SignUpMobileVerificationCodeEvent;
 use Czone\Users\Events\SignUpEmailVerificationCodeEvent;
 use Czone\Users\Models\VerificationCode;
@@ -100,6 +101,11 @@ class SignUpController extends Controller
         if($code){
             $user = ['status' => User::STATUS_ACTIVE];
             $this->_userService->updateProfile($userId, $user);
+
+            event(new SignUpCompletionEvent($user, [
+                SignUpCompletionEvent::DATA_SUBSCRIPTION_LINK => route('')
+            ]));
+
             \Auth::loginUsingId($userId, false);
             $redirectUrl = route('home');
             $response = ['success' => 1, 'redirectUrl' => $redirectUrl];
