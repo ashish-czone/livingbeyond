@@ -100,10 +100,10 @@ class SignUpController extends Controller
 
         if($code){
             $user = ['status' => User::STATUS_ACTIVE];
-            $this->_userService->updateProfile($userId, $user);
+            $userObj = $this->_userService->updateProfile($userId, $user);
 
-            event(new SignUpCompletionEvent($user, [
-                SignUpCompletionEvent::DATA_SUBSCRIPTION_LINK => route('')
+            event(new SignUpCompletionEvent($userObj, [
+                SignUpCompletionEvent::DATA_SUBSCRIPTION_LINK => route('subscriptions.create')
             ]));
 
             \Auth::loginUsingId($userId, false);

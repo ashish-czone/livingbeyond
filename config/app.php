@@ -181,6 +181,7 @@ return [
         Czone\Payments\PaymentServiceProvider::class,
 
 
+        Beyond\UserDetails\UserDetailsServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 
@@ -204,6 +205,7 @@ return [
         Czone\Contacts\ContactsServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
         Benwilkins\FCM\FcmNotificationServiceProvider::class,
+        Barryvdh\DomPDF\ServiceProvider::class,
 
 
     ],

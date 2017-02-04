@@ -13,7 +13,8 @@
         "nexmo/client": "@beta",
         "nexmo/laravel": "1.0.0-beta3",
         "intervention/image": "^2.3",
-        "benwilkins/laravel-fcm-notification": "dev-master"
+        "benwilkins/laravel-fcm-notification": "dev-master",
+        "barryvdh/laravel-dompdf": "^0.7.1"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",
@@ -42,7 +43,9 @@
             "Czone\\Subscriptions\\": "packages/czone/subscriptions/src",
             "Czone\\Orders\\": "packages/czone/orders/src",
             "Czone\\Payments\\": "packages/czone/payments/src",
-            "Czone\\Contacts\\": "packages/czone/contacts/src"
+            "Czone\\Contacts\\": "packages/czone/contacts/src",
+
+            "Beyond\\UserDetails\\": "packages/beyond/user-details/src"
 
         }
     },

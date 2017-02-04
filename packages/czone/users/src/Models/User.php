@@ -29,7 +29,7 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
 
     protected $appends = ['edit_url', 'update_url', 'delete_url'];
 
-    protected $fillable = ['email', 'name', 'mobile', 'password', 'status', 'created_at', 'is_super_admin', 'device_token'];
+    protected $fillable = ['email', 'name', 'mobile', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'pan', 'aadhaar'];
 
     protected $hidden = [
         'password', 'remember_token',

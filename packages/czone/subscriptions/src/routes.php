@@ -3,9 +3,9 @@ Route::group(['middleware' => ['web']], function () {
 
     Route::group(['middleware' => ['auth']], function () {
 
-        Route::get('subscriptions', ['as' => 'subscriptions.create', 'uses' => 'SubscriptionTypeController@index']);
+        Route::get('subscription', ['as' => 'subscriptions.create', 'uses' => 'SubscriptionTypeController@index']);
 
-        Route::post('subscriptions', ['as' => 'order.store', 'uses' => 'SubscriptionTypeController@store']);
+        Route::post('subscription', ['as' => 'order.store', 'uses' => 'SubscriptionTypeController@store']);
 
     });
 
