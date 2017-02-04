@@ -2,6 +2,7 @@
     namespace Czone\Documents\Services;
     use Czone\Documents\Models\Document;
     use Czone\Media\Services\MediaService;
+    use Config;
 
 
     class DocumentService
@@ -24,40 +25,26 @@
             ];
         }
 
-        public function addDocument(array $request)
+        public function addDocument($request)
         {
-            if($request['file'])
-            {
-                $doc= new Document();
-                //dd($request);
-                if(isset($request['id']) && $request['id'])
-                {
-                    // @UPDATE
-                    $doc= Document::findOrFail($request['id']);
-                    $doc->updated_by=\Auth::id();
-                    //created by not requried to set here
-                }
-                else
-                {
-                    // @CREATE
-                    $doc->created_by=\Auth::id();
-                    $doc->updated_by=\Auth::id();
-                }
+            $doc =Document::create($request);
 
-                $doc->type=$request['type'];
-                $doc->title=$request['title'];
-                $doc->save();
+            $request['uploadable_id'] = $doc->document_id;
+            $request['uploadable_type'] = Document::class;
+            $request['collection'] = $doc->type;
+            $request['created_by'] = $doc->created_by;
+            $thumbnailConfig = Config::get('users.thumbnails.profile');
 
-                    $request['uploadable_id'] = $doc->id;
-                    $request['uploadable_type'] = Document::class;
-                    $request['collection'] = $doc->type;
-                    $request['created_by'] = \Auth::id();
-                    //$thumbnailConfig = Config::get('users.thumbnails.profile');
-
-                    $media=$this->_mediaService->addFile($request);
-                    dd($media);
-
-
-            }//end of if checking for file in request
+            $media=$this->_mediaService->addFile($request);
+            return $media;
         }// end of addDocument
+
+        public function getAllDocuments()
+        {
+            $query = Document::select('document_id','mid.id','mid.file_path','type','title')->join('media as mid','mid.uploadable_id','=','document_id')->orderBy('document_id', 'desc');
+
+            $result = $query->get();
+
+            return $result;
+        }
     }

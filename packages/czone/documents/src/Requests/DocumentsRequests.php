@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Clients\Requests;
+namespace Czone\Documents\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -11,8 +11,8 @@ class DocumentsRequests extends FormRequest{
         //define validations
         return [
             'type'=>'required|min:3',
-            'title'=>'required|min:10',
-            'file'=>'required',
+            'title'=>'required|min:5',
+            'file'=>'required|image|max:2100',
         ];
     }
 
@@ -25,9 +25,9 @@ class DocumentsRequests extends FormRequest{
     {
         // override the validations messages
         return [
-            'type.required'=>'Document type is required.',
+            'type.required'=>'Please select document type.',
             'title.required'=>'Document title is required.',
-            'file.required'=>'Please select a file.',
+            'file.image'=>'Please select a file.',
         ];
     }
 }

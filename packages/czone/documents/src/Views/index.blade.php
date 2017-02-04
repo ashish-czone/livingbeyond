@@ -31,26 +31,24 @@
         <table class="table table-bordered">
             <thead>
             <tr>
-                <th>Select</th>
-                <th>Subscription</th>
-                <th>Duration Type</th>
+                <td>Sno</td>
+                <th>Title</th>
                 <th>Type</th>
-                <th>Price</th>
-                <th></th>
+                <th>Image</th>
+                <th>Update</th>
+                <th>Delete</th>
             </tr>
             </thead>
             <tbody>
-
-            <tr>
-
-                <td>testing</td>
-                <td>testing</td>
-                <td>testing</td>
-                <td>testing</td>
-                <td>testing</td>
-                <td>testing</td>
-
+            <tr  v-for="(doc,index) in documents">
+                <td>@{{ index+1 }}</td>
+                <td>@{{ doc.title }}</td>
+                <td>@{{ doc.type }}</td>
+                <td>@{{ doc.file_path }}</td>
+                <td>update</td>
+                <td>del</td>
             </tr>
+            <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
             </tbody>
         </table>
         </form>
@@ -68,13 +66,13 @@
                         <label>Document Type</label>
                         <p class="control has-icon has-icon-right">
                             <select name="type" v-model="document.type">
-                                <option value="0">Select Type</option>
+                                <option value="">Select Type</option>
                                 <option v-for="(docType,index) in docTypes" :value="index">
                                     @{{ docType }}
                                 </option>
                             </select>
                         </p>
-                        <p class="error">Please select a type.</p>
+                        <p class="errors" v-if="errors.type"> @{{ errors.type[0] }}</p>
                     </div>
 
                     <div class="form-group">
@@ -82,7 +80,7 @@
                         <p class="control has-icon has-icon-right">
                             <input type="text" name="title" class="form-control" v-model="document.title">
                         </p>
-
+                        <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
                     </div>
 
                     <div class="form-group">
@@ -90,7 +88,7 @@
                         <p class="control has-icon has-icon-right">
                             <input type="file" name="file" class="form-control"  @change="onFileChange" />
                         </p>
-
+                        <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                     </div>
 
                     <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
@@ -123,8 +121,10 @@
             var app=new Vue({
                 el:"#documents-grid",
                 data:{
+                    errors:{type:'',title:'',file:''},
                     formData: new FormData(),
                     document:{type:'',title:''},
+                    documents:{!! $documents !!},
                     saveUrl:'{!! $saveUrl !!}',
                     showModal:false,
                     modalTitle:'',
@@ -134,7 +134,8 @@
                     showPopUp: function(){
                         this.modalTitle="Add Document";
                         this.showModal=true;
-                        document={type:'',title:''}
+                        this.document={type:'',title:''};
+                        this.errors={type:'',title:'',file:''};
                     },//end of showPopUp
                     saveDocument: function(){
                         for(var i in this.document){
@@ -142,16 +143,28 @@
                         }
 
                         this.$http.post(this.saveUrl,this.formData).then(function(response){
+
+                            //  SUCCESS
+                            if(response.body.success==1)
+                            {
+                                this.documents = response.body.documents;
+                                this.showModal = false;
+                            }
+
                             console.log('success: ',response);
                         },function(response){
+
+                            //  FAILED
+                            this.errors=response.data;
                             console.log('error: ',response);
                         });
                     },//end of saveDocument
                     onFileChange(e) {
-
                         var files = e.target.files || e.dataTransfer.files;
                         if (!files.length)
-                            return;
+                        {
+                            return 0;
+                        }
                         this.formData.append('file', files[0]);
                     },
                 }
