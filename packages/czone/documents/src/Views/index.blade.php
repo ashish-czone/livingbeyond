@@ -67,7 +67,7 @@
                     <div class="form-group">
                         <label>Document Type</label>
                         <p class="control has-icon has-icon-right">
-                            <select name="type" v-model="docoment.type">
+                            <select name="type" v-model="document.type">
                                 <option value="0">Select Type</option>
                                 <option v-for="(docType,index) in docTypes" :value="index">
                                     @{{ docType }}
@@ -80,7 +80,7 @@
                     <div class="form-group">
                         <label>Title</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="docoment.title">
+                            <input type="text" name="title" class="form-control" v-model="document.title">
                         </p>
 
                     </div>
@@ -88,7 +88,7 @@
                     <div class="form-group">
                         <label>Choose</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="file" name="doc" class="form-control" v-model="docoment.doc" />
+                            <input type="file" name="doc" class="form-control"  @change="onFileChange" />
                         </p>
 
                     </div>
@@ -123,6 +123,7 @@
             new Vue({
                 el:"#documents-grid",
                 data:{
+                    formData: new FormData(),
                     document:{type:'',title:'',doc:''},
                     saveUrl:'{!! $saveUrl !!}',
                     showModal:false,
@@ -133,15 +134,28 @@
                     showPopUp: function(){
                         this.modalTitle="Add Document";
                         this.showModal=true;
-                    },
+                        document={type:'',title:'',doc:''}
+                    },//end of showPopUp
                     saveDocument: function(){
-                        this.$http.post(this.saveUrl,this.document).then(function(response){
+                        for(var i in this.document){
+                            this.formData.append(i, this.document[i]);
+                            console.log(i);
+                        }
+                        console.log(this.formData);
+                        return 0;
+                        this.$http.post(this.saveUrl,this.formData).then(function(response){
                             console.log('success: ',response);
                         },function(response){
                             console.log('error: ',response);
                         });
-
-                    }
+                    },//end of saveDocument
+                    onFileChange(e) {
+                        console.log(e);
+                        var files = e.target.files || e.dataTransfer.files;
+                        if (!files.length)
+                            return;
+                        this.formData.append('doc', files[0]);
+                    },
                 }
             });
 
