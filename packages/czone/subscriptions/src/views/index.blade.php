@@ -43,7 +43,7 @@
 
             </tr>
 
-            <tr><td colspan="5"><button type="submit" class="btn btn-primary btn-block btn-flat js-submit">Submit</button></td></tr>
+            <tr><td colspan="3"><button type="submit" class="btn btn-primary btn-block btn-flat js-submit">Submit</button></td></tr>
 
             </tbody>
         </table>

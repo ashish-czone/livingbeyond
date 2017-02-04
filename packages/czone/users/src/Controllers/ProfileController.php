@@ -23,7 +23,6 @@ class ProfileController extends Controller
     public function index(){
 
         $user = $this->_userService->getUserById(\Auth::id());
-
         return view('users::myprofile', compact('user'));
     }
 
@@ -33,7 +32,6 @@ class ProfileController extends Controller
         if($user->thumbnails){
             $user->thumbnails = json_decode($user->thumbnails);
         }
-
 
         return view('users::edit_profile', compact('user'));
     }

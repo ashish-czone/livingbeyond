@@ -1,0 +1,13 @@
+{
+    "name": "czone/project",
+    "description": "Project package",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Imtiyaz Ahmad",
+            "email": "imtiyaz.ahmad@czonetechnologies.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {}
+}

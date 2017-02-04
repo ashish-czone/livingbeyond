@@ -18,6 +18,8 @@ class CreateTicketTable extends Migration
             $table->string('name');
             $table->string('email');
             $table->text('message');
+            $table->integer('ticketable_id')->nullable();
+            $table->string('ticketable_type')->nullable();
             $table->timestamps();
         });
     }

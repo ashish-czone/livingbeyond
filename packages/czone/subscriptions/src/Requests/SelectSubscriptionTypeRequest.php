@@ -9,12 +9,13 @@ class SelectSubscriptionTypeRequest extends FormRequest{
     {
         return [
             'name' => 'required',
-            'father_name' => 'required',
+            'father' => 'required',
             'email' => 'required|email',
             'mobile' => 'required|regex:/[0-9]{10}/',
             'pan' => 'required',
             'aadhaar' => 'required',
-            'subscription_type_id' => 'required'
+            'subscription_type_id' => 'required',
+            'file' => 'required'
         ];
     }
 

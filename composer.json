@@ -44,6 +44,8 @@
             "Czone\\Orders\\": "packages/czone/orders/src",
             "Czone\\Payments\\": "packages/czone/payments/src",
             "Czone\\Contacts\\": "packages/czone/contacts/src",
+            "Czone\\Projects\\": "packages/czone/projects/src",
+
 
             "Beyond\\UserDetails\\": "packages/beyond/user-details/src"
 
