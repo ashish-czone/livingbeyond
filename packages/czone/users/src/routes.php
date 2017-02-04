@@ -17,7 +17,6 @@ Route::group(['middleware' => ['web']], function () {
     Route::group(['middleware' => ['auth']], function () {
 
         Route::get('logout', ['as' => 'logout', 'uses' => 'LoginController@logout']);
-        Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
         Route::get('change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
         Route::post('change-password', ['as' => 'changePassword.store', 'uses' => 'UsersController@storeChangePassword']);
         Route::get('my-profile', ['as' => 'myProfile', 'uses' => 'ProfileController@index']);
@@ -80,13 +79,5 @@ Route::group(['middleware' => ['web']], function () {
     });
 
 
-    Route::group(['middleware' => ['auth']], function () {
-
-        Route::get('welcome', ['as' => 'welcome', 'uses' => 'WelcomeController@getAction']);
-        Route::get('users', ['as' => 'users.list', 'uses' => 'UsersController@index']);
-        Route::get('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@changePassword']);
-        Route::post('user/change-password', ['as' => 'changePassword', 'uses' => 'UsersController@storeChangePassword']);
-
-    });
 
 });

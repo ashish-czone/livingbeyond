@@ -39,8 +39,7 @@
 
         <!-- /.social-auth-links -->
 
-        <a href="#">I forgot my password</a><br>
-        <a href="<?php echo route('admin.registration')?>" class="text-center">Register a new membership</a>
+        <a href="<?php echo route('user.forgotPassword'); ?>">I forgot my password</a><br>
 
     </div>
     <!-- /.login-box-body -->
