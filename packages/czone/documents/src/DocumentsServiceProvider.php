@@ -13,7 +13,7 @@ class DocumentsServiceProvider extends ServiceProvider
                 require __DIR__.'/routes.php';
             });
         $this->loadMigrationsFrom(__DIR__.'/Migrations');
-        $this->loadViewsFrom(__DIR__.'/Views', 'contacts');
+        $this->loadViewsFrom(__DIR__.'/Views', 'documents');
     }
     public function register()
     {

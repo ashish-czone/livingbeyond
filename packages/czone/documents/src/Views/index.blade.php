@@ -44,7 +44,7 @@
                 <td>@{{ index+1 }}</td>
                 <td>@{{ doc.title }}</td>
                 <td>@{{ doc.type }}</td>
-                <td>@{{ doc.file_path }}</td>
+                <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                 <td>update</td>
                 <td>del</td>
             </tr>
@@ -121,14 +121,15 @@
             var app=new Vue({
                 el:"#documents-grid",
                 data:{
+                    path:'{{ storage_path() }}',
                     errors:{type:'',title:'',file:''},
                     formData: new FormData(),
                     document:{type:'',title:''},
                     documents:{!! $documents !!},
-                    saveUrl:'{!! $saveUrl !!}',
+                    saveUrl:'{!! route("documents.store") !!}',
                     showModal:false,
                     modalTitle:'',
-                    docTypes:{!! $doc_types or '' !!}
+                    documentTypes:{!! json_encode($documentTypes) or '' !!}
                 },
                 methods:{
                     showPopUp: function(){

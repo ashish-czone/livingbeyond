@@ -6,6 +6,8 @@ Route::group(['middleware' => ['web']], function () {
 
         Route::get('documents', ['as' => 'documents', 'uses' => 'DocumentsController@index']);
         Route::post('documents/store', ['as' => 'documents.store', 'uses' => 'DocumentsController@store']);
+        Route::post('documents/edit/{id}', ['as' => 'documents.edit', 'uses' => 'DocumentsController@edit']);
+        Route::post('documents/delete/{id}', ['as' => 'documents.delete', 'uses' => 'DocumentsController@delete']);
     });
 
 });

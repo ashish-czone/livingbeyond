@@ -4,7 +4,7 @@ namespace Czone\Documents\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class DocumentsRequests extends FormRequest{
+class DocumentRequest extends FormRequest{
 
     public function rules()
     {

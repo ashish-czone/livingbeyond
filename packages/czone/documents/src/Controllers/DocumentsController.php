@@ -2,37 +2,40 @@
 namespace Czone\Documents\Controllers;
 
 use App\Http\Controllers\Controller;
+use Czone\Documents\Requests\DocumentRequest;
 use Czone\Documents\Services\DocumentService;
-use Czone\Documents\Requests\DocumentsRequests;
-use Request;
 
 
 class DocumentsController extends Controller
 {
-    protected $_documentService=NULL;
+    protected $_documentService;
 
-    public function __construct(DocumentService $service)
+    public function __construct(DocumentService $documentService)
     {
-        $this->_documentService=$service;
+        $this->_documentService = $documentService;
     }
 
     public function index()
     {
-        $doc_types = json_encode($this->_documentService->getDocumentTypes());
-        $saveUrl = route('documents.store');
+        $documentTypes = ($this->_documentService->getDocumentTypes());
         $documents=$this->_documentService->getAllDocuments();
-        return view('contacts::index',compact('doc_types','saveUrl','documents'));
+        return view('documents::index',compact('documentTypes','documents'));
     }
 
-    public function store(DocumentsRequests $req)
+    public function store(DocumentRequest $documentRequest)
     {
-        $request = Request::all();
-        $request['created_by'] = \Auth::id();
-        $request['updated_by'] = \Auth::id();
-        $this->_documentService->addDocument($request);
-        $docs=$this->_documentService->getAllDocuments();
+        $documentRequest->created_by = \Auth::id();
+        $documentRequest->updated_by = \Auth::id();
+        $this->_documentService->addDocument($documentRequest->all());
+        $documents=$this->_documentService->getAllDocuments();
 
-        return response()->json(['success' => 1, 'documents' => $docs]);
+        return response()->json(['success' => 1, 'documents' => $documents]);
     }
+
+    public function edit()
+    {}
+
+    public function delete()
+    {}
 
 }

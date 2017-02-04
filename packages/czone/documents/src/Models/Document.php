@@ -10,4 +10,18 @@
         protected $primaryKey = 'document_id';
 
         protected $fillable = ['type','title','created_by','updated_by'];
+
+        protected $appends = ['edit_url', 'delete_url'];
+
+        public function getDeleteUrlAttribute(){
+            return route('documents.delete', $this->id);
+        }
+
+        public function getEditUrlAttribute(){
+            return route('documents.edit', $this->id);
+        }
+
+        public function getSaveUrlAttribute(){
+            return route('documents.store');
+        }
     }
