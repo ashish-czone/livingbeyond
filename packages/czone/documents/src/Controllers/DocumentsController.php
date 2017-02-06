@@ -50,9 +50,9 @@ class DocumentsController extends Controller
         return response()->json(['success' => 1, 'documents' => $documents]);
     }
 
-    public function delete(int $document_id)
+    public function delete(Document $document)
     {
-        $this->_documentService->deleteDocument($document_id);
+        $this->_documentService->deleteDocument($document->document_id);
         $documents = $this->_documentService->getAllDocuments();
         return response()->json(['success' => 1, 'documents' => $documents]);
     }
