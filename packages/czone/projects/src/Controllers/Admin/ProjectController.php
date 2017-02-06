@@ -33,7 +33,7 @@ class ProjectController extends Controller
         $userId = \Auth::id();
         $request = $projectRequest->all();
         $request['created_by'] = $userId;
-        $request['status'] = Project::STATUS_ACTIVE;
+        $request['completed'] = 0;
         $project = $this->_projectService->addProject($request);
         $response = ['success' => 1, 'project' => $project];
 

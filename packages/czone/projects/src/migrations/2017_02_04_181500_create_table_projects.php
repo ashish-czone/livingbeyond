@@ -21,7 +21,7 @@ class CreateTableProjects extends Migration
             $table->integer('client_id');
             $table->integer('created_by');
             $table->string('repository')->nullable();
-            $table->string('status');
+            $table->tinyInteger('completed')->default(0);
             $table->timestamps();
         });
     }

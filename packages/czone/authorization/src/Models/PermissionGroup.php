@@ -9,7 +9,7 @@ class PermissionGroup extends Model
     protected $table = 'authorization_permission_group';
     protected $primaryKey = 'group_id';
 
-    protected $fillable = ['title','created_at', 'updated_at'];
+    protected $fillable = ['title', 'created_at', 'updated_at'];
 
     public static $validationRules = [
 

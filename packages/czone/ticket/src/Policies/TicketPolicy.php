@@ -5,6 +5,7 @@ namespace Czone\Ticket\Policies;
 use Czone\Authorization\Models\Role;
 use Czone\Authorization\Services\AuthorizationService;
 use Czone\Core\Policies\ModelPolicy;
+use Czone\Ticket\Models\Ticket;
 use Czone\Users\Models\User;
 
 class TicketPolicy extends ModelPolicy
@@ -16,13 +17,23 @@ class TicketPolicy extends ModelPolicy
         $this->_authorizationService = $authorizationService;
     }
 
+    public function add(User $user){
+
+        return $this->_authorizationService->hasPermission($user->id, Ticket::PERMISSION_CAN_ADD_TICKETS);
+    }
+
     public function view(User $user){
 
-        return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_VIEW_ROLES);
+        return $this->_authorizationService->hasPermission($user->id, Ticket::PERMISSION_CAN_VIEW_TICKETS);
+    }
+
+    public function edit(User $user){
+
+        return $this->_authorizationService->hasPermission($user->id, Ticket::PERMISSION_CAN_EDIT_TICKETS);
     }
 
     public function delete(User $user){
 
-        return $this->_authorizationService->hasPermission($user->id, Role::PERMISSION_CAN_DELETE_ROLES);
+        return $this->_authorizationService->hasPermission($user->id, Ticket::PERMISSION_CAN_DELETE_TICKETS);
     }
 }

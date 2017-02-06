@@ -14,10 +14,7 @@ class Project extends Model
     const PERMISSION_CAN_EDIT_PROJECTS = 'projects.can_edit_project';
     const PERMISSION_CAN_DELETE_PROJECTS = 'projects.can_delete_project';
 
-    const STATUS_ACTIVE = 'active';
-    const STATUS_PENDING = 'pending';
-
-    protected $fillable = ['title', 'description', 'client_id', 'created_by', 'repository', 'status'];
+    protected $fillable = ['title', 'description', 'client_id', 'created_by', 'repository', 'completed'];
 
     protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 

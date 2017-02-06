@@ -2,6 +2,7 @@
 
 namespace Czone\Ticket\Services;
 use Czone\Authorization\Services\AuthorizationService;
+use Czone\Projects\Models\Project;
 use Czone\Ticket\Models\Ticket;
 
 /**
@@ -15,6 +16,8 @@ class TicketService
 
     public function addTicket(array $ticket){
 
+        $ticketObj = Ticket::create($ticket);
+        return $ticketObj;
     }
 
     public function deleteTicket($ticketId){
@@ -43,8 +46,32 @@ class TicketService
         return $tickets;
     }
 
+    public function getProjectById($ticketId){
+
+        $query = $this->getBaseQuery();
+        return $query->where('ticket_id', $ticketId)
+            ->first();
+    }
+
+    public function getProjectTickets(){
+
+        $query = $this->getBaseQuery();
+        $tickets = $query
+            ->where('tickets.ticketable_type', Project::class)
+            ->get()
+            ;
+        return $tickets;
+    }
+
     public function getBaseQuery(){
 
-        return Ticket::select('tickets.ticket_id', 'tickets.name', 'tickets.email', 'tickets.message', 'tickets.created_at');
+        return Ticket::select('tickets.ticket_id', 'tickets.name', 'tickets.email', 'tickets.message', 'tickets.title', 'tickets.user_id', 'tickets.created_at', 'tickets.ticketable_id', 'tickets.ticketable_type', 'tickets.closed', 'tickets.priority');
+    }
+
+    public function editTicket(int $ticketId, array $ticket){
+
+        $ticketObj = Ticket::findOrFail($ticketId);
+        $ticketObj->update($ticket);
+        return $ticketObj;
     }
 }

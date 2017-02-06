@@ -46,7 +46,7 @@ class ProfileController extends Controller
 
         if($request['file']){
             $thumbnailConfig = Config::get('users.thumbnails.profile');
-            $this->_mediaService->addFile($request, $thumbnailConfig);
+            $this->_mediaService->addMedia($request, $thumbnailConfig);
         }
 
         $redirectUrl = route('myProfile');

@@ -11,6 +11,15 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('project/{project}/edit', ['as' => 'admin.project.edit', 'uses' => 'Admin\ProjectController@edit', 'middleware' => 'can:edit,'.\Czone\Projects\Models\Project::class.',project']);
         Route::post('project/update/{project}', ['as' => 'admin.project.update', 'uses' => 'Admin\ProjectController@update', 'middleware' => 'can:edit,'.\Czone\Projects\Models\Project::class.',project']);
 
+
+        Route::get('project-tickets', ['as' => 'admin.projectTicket', 'uses' => 'Admin\ProjectTicketController@index', 'middleware' => 'can:view,'.\Czone\Ticket\Models\Ticket::class]);
+        Route::get('project-ticket/create', ['as' => 'admin.projectTicket.create', 'uses' => 'Admin\ProjectTicketController@create', 'middleware' => 'can:add,'.\Czone\Ticket\Models\Ticket::class]);
+        Route::post('project-ticket/store', ['as' => 'admin.projectTicket.store', 'uses' => 'Admin\ProjectTicketController@store', 'middleware' => 'can:add,'.\Czone\Ticket\Models\Ticket::class]);
+        Route::post('project-tickets/delete/{ticket}', ['as' => 'admin.projectTicket.delete', 'uses' => 'Admin\ProjectTicketController@destroy', 'middleware' => 'can:delete,'.\Czone\Ticket\Models\Ticket::class.',ticket']);
+        Route::get('project-tickets/{ticket}/edit', ['as' => 'admin.projectTicket.edit', 'uses' => 'Admin\ProjectTicketController@edit']);
+        Route::post('project-tickets/update/{ticket}', ['as' => 'admin.projectTicket.update', 'uses' => 'Admin\ProjectTicketController@update']);
+
+
     });
 
 });

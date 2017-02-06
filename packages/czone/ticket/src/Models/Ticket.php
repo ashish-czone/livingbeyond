@@ -11,26 +11,33 @@ class Ticket extends Model
     public $timestamps = false;
 
     const PERMISSION_CAN_VIEW_TICKETS = 'tickets.can_view_ticket';
+    const PERMISSION_CAN_ADD_TICKETS = 'tickets.can_add_ticket';
+    const PERMISSION_CAN_EDIT_TICKETS = 'tickets.can_edit_ticket';
     const PERMISSION_CAN_DELETE_TICKETS = 'tickets.can_delete_ticket';
 
-    protected $appends = ['delete_url'];
+
+    protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 
 
-    protected $fillable = ['name', 'email', 'message', 'created_at', 'updated_at'];
-
-    public static $validationRules = [
-        'name' => 'required',
-        'email' => 'required|email',
-        'message'  => 'required',
-    ];
-
-    public static $validationMessages = [
-        'name.required' => "Please enter 'Name'.",
-        'email.required' => "Please enter 'Email'.",
-        'message.required' => "Please enter 'Message'.",
-    ];
+    protected $fillable = ['name', 'email', 'message', 'title', 'user_id', 'ticketable_id', 'ticketable_type', 'closed', 'priority'];
 
     public function getDeleteUrlAttribute(){
         return route('admin.ticket.delete', $this->ticket_id);
+    }
+
+    public function getEditUrlAttribute(){
+        return route('admin.projectTicket.edit', ['projectTicket' => $this->ticket_id]);
+    }
+
+    public function getSaveUrlAttribute(){
+        return route('admin.projectTicket.store');
+    }
+
+    public function getCreateUrlAttribute(){
+        return route('admin.projectTicket.create');
+    }
+
+    public function getUpdateUrlAttribute(){
+        return route('admin.projectTicket.update', ['projectTicket' => $this->ticket_id]);
     }
 }

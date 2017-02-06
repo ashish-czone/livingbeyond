@@ -26,7 +26,7 @@ class ProjectService{
 
     protected function getBaseQuery(){
 
-        return Project::select('projects.id', 'projects.title', 'projects.description', 'projects.client_id', 'projects.created_by', 'projects.repository', 'projects.status');
+        return Project::select('projects.id', 'projects.title', 'projects.description', 'projects.client_id', 'projects.created_by', 'projects.repository', 'projects.completed');
     }
 
     public function addProject(array $project){
