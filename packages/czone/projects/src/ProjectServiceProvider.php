@@ -1,5 +1,8 @@
 <?php namespace Czone\Projects;
 
+use Czone\Projects\Models\Project;
+use Illuminate\Support\Facades\Gate;
+use Czone\Projects\Policies\ProjectPolicy;
 use Illuminate\Support\ServiceProvider;
 
 class ProjectServiceProvider extends ServiceProvider {
@@ -29,7 +32,9 @@ class ProjectServiceProvider extends ServiceProvider {
                 require __DIR__.'/routes.php';
             });
 
+        $this->loadViewsFrom(__DIR__.'/views', 'projects');
 
+        Gate::policy(Project::class, ProjectPolicy::class);
     }
 
     /**
