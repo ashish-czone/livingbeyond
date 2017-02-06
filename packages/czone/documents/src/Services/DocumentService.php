@@ -54,7 +54,7 @@
 
         }
 
-        public function getDocumentById(int $document_id = 0)
+        public function getDocumentById($document_id)
         {
             //return Document::findOrFail($id);
 
@@ -66,30 +66,27 @@
 
         }
 
-        public function updateDocument(int $document_id = 0,array $updates)
+        public function updateDocument($document_id,array $updates)
         {
 
             $result = Document::where('document_id', $document_id)
                 ->update(['type' => $updates['type'],'title'=>$updates['title'],'updated_by'=>$updates['updated_by']]);
 
             if(!empty($updates['file'])){
-                $result=$this->_mediaService->addFile(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$updates['type'],'file'=>$updates['file']]);
+                $result = $this->_mediaService->addFile(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$updates['type'],'file'=>$updates['file']]);
             }
 
             return $result;
 
         }
 
-        public function deleteDocument(int $document_id)
+        public function deleteDocument($document_id)
         {
             $document = $this->getDocumentById($document_id);
 
             $result = $this->_mediaService->deleteImage(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$document->type]);
             $result = Document::where("document_id",$document_id)->delete();
 
-
             return $result;
-
-            // DELETE THE FILE AS WELL ON PATH
         }
     }
