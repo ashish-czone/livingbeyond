@@ -7,21 +7,31 @@
 
     class Document extends Model
     {
+        const PERMISSION_CAN_VIEW_CLIENTS   = 'documents.can_view_documents';
+        const PERMISSION_CAN_ADD_CLIENTS    = 'documents.can_add_documents';
+        const PERMISSION_CAN_EDIT_CLIENTS   = 'documents.can_edit_documents';
+        const PERMISSION_CAN_DELETE_CLIENTS = 'documents.can_delete_documents';
+
         protected $primaryKey = 'document_id';
 
         protected $fillable = ['type','title','created_by','updated_by'];
 
-        protected $appends = ['edit_url', 'delete_url'];
+        protected $appends = ['editUrl', 'deleteUrl','updateUrl'];
 
         public function getDeleteUrlAttribute(){
-            return route('documents.delete', $this->id);
+            return route('documents.delete', $this->document_id);
         }
 
         public function getEditUrlAttribute(){
-            return route('documents.edit', $this->id);
+            return route('documents.edit', $this->document_id);
+        }
+
+        public function getUpdateUrlAttribute(){
+            return route('documents.update',$this->document_id);
         }
 
         public function getSaveUrlAttribute(){
             return route('documents.store');
         }
+
     }

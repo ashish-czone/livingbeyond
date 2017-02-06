@@ -45,8 +45,8 @@
                 <td>@{{ doc.title }}</td>
                 <td>@{{ doc.type }}</td>
                 <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
-                <td>update</td>
-                <td>del</td>
+                <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl)">update</a></td>
+                <td><a href="#" @click="confirmDelete(doc.deleteUrl)">delete</i></a></td>
             </tr>
             <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
             </tbody>
@@ -59,15 +59,14 @@
 
             <div slot="body">
 
-
-                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument">
+                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl">
 
                     <div class="form-group">
                         <label>Document Type</label>
                         <p class="control has-icon has-icon-right">
                             <select name="type" v-model="document.type">
                                 <option value="">Select Type</option>
-                                <option v-for="(docType,index) in docTypes" :value="index">
+                                <option v-for="(docType,index) in documentTypes" :value="index">
                                     @{{ docType }}
                                 </option>
                             </select>
@@ -81,6 +80,14 @@
                             <input type="text" name="title" class="form-control" v-model="document.title">
                         </p>
                         <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
+                    </div>
+
+                    <div class="form-group" v-if="document.file_path">
+                        <label>File</label>
+                        <p class="control has-icon has-icon-right">
+                            <img v-bind:src="path+'/'+document.file_path" width="100" />
+                        </p>
+                        <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                     </div>
 
                     <div class="form-group">
@@ -102,7 +109,7 @@
 
                     <div>
                         <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
-                        <button class="btn btn-primary" @click.prevent=""> Ok</button>
+                        <button class="btn btn-primary" @click.prevent="deleteDocument"> Ok</button>
                     </div>
                 </div>
             </div>
@@ -124,12 +131,14 @@
                     path:'{{ storage_path() }}',
                     errors:{type:'',title:'',file:''},
                     formData: new FormData(),
-                    document:{type:'',title:''},
+                    document:{type:'',title:'',file_path:''},
                     documents:{!! $documents !!},
                     saveUrl:'{!! route("documents.store") !!}',
+                    updateUrl:'',
+                    deleteUrl:'',
                     showModal:false,
                     modalTitle:'',
-                    documentTypes:{!! json_encode($documentTypes) or '' !!}
+                    documentTypes:{!! json_encode($documentTypes) !!}
                 },
                 methods:{
                     showPopUp: function(){
@@ -138,18 +147,98 @@
                         this.document={type:'',title:''};
                         this.errors={type:'',title:'',file:''};
                     },//end of showPopUp
+
+                    editDocument: function(url,updturl){
+                        this.modelTitle="Edit Document";
+                        this.updateUrl=updturl;
+
+                        if(url!='')
+                        {
+
+                            this.$http.post(url).then((response)=>{
+                                //success
+                                //for handling any exception thrown by laravel
+                                if(response.body.message)
+                                {
+                                    this.message=response.body.message;
+                                    return true;
+                                }
+                                console.log(response.body.document[0]);
+                                if(response.body.success==1)
+                                {
+                                    this.document=response.body.document;
+                                    this.showModal = true;
+                                    this.deleteUrl = '';
+                                }else{
+                                    console.log("Error",response);
+                                }
+                                console.log('success',response);
+
+                            },(response)=>{
+                                //failed
+                                this.errors=response.data;
+                                console.log('fail',response);
+                            });
+
+                        }
+                        console.log(this.deleteUrl);
+
+                    },//end of editDocument
+
+                    confirmDelete: function(url){
+                        this.deleteUrl=url;
+                        this.modalTitle="Delete Document";
+                        this.showModal=true;
+
+                    },//end of confirmDelete
+
+                    deleteDocument: function(){
+                        if(this.deleteUrl!='')
+                        {
+
+                            this.$http.post(this.deleteUrl).then((response)=>{
+                                //success
+                                //for handling any exception thrown by laravel
+                                if(response.body.message)
+                                {
+                                    this.message=response.body.message;
+                                    return true;
+                                }
+                                if(response.body.success==1)
+                                {
+                                    this.documents=response.body.documents;
+                                    this.deleteUrl='';
+                                    this.showModal = false;
+                                }else{
+                                    console.log("Error",response);
+                                }
+                                console.log('success',response);
+
+                            },(response)=>{
+                                //failed
+                                this.errors=response.data;
+                                console.log('fail',response);
+                            });
+
+                        }
+                        console.log(this.deleteUrl);
+                    },//end of deleteDocument
+
                     saveDocument: function(){
                         for(var i in this.document){
                             this.formData.append(i, this.document[i]);
                         }
 
-                        this.$http.post(this.saveUrl,this.formData).then(function(response){
+                        var url= this.updateUrl?this.updateUrl:this.saveUrl;
+
+                        this.$http.post(url,this.formData).then(function(response){
 
                             //  SUCCESS
                             if(response.body.success==1)
                             {
                                 this.documents = response.body.documents;
                                 this.showModal = false;
+                                this.updateUrl='';
                             }
 
                             console.log('success: ',response);
@@ -160,6 +249,7 @@
                             console.log('error: ',response);
                         });
                     },//end of saveDocument
+
                     onFileChange(e) {
                         var files = e.target.files || e.dataTransfer.files;
                         if (!files.length)
@@ -167,7 +257,7 @@
                             return 0;
                         }
                         this.formData.append('file', files[0]);
-                    },
+                    },// end of on file change method
                 }
             });
 

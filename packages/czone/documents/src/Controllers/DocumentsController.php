@@ -4,6 +4,7 @@ namespace Czone\Documents\Controllers;
 use App\Http\Controllers\Controller;
 use Czone\Documents\Requests\DocumentRequest;
 use Czone\Documents\Services\DocumentService;
+use Request;
 
 
 class DocumentsController extends Controller
@@ -24,18 +25,36 @@ class DocumentsController extends Controller
 
     public function store(DocumentRequest $documentRequest)
     {
-        $documentRequest->created_by = \Auth::id();
-        $documentRequest->updated_by = \Auth::id();
-        $this->_documentService->addDocument($documentRequest->all());
+        $document=$documentRequest->all();
+        $document['created_by'] = \Auth::id();
+        $document['updated_by'] = \Auth::id();
+        $this->_documentService->addDocument($document);
         $documents=$this->_documentService->getAllDocuments();
 
         return response()->json(['success' => 1, 'documents' => $documents]);
     }
 
-    public function edit()
-    {}
+    public function edit(int $document_id)
+    {
+        $document = $this->_documentService->getDocumentById($document_id);
+        return response()->json(['success' => 1, 'document' => $document]);
+    }
 
-    public function delete()
-    {}
+    public function update(int $document_id)
+    {
+        $updates = Request::all();
+        $updates['updated_by'] = \Auth::id();
+        $response = $this->_documentService->updateDocument($document_id,$updates);
+        $documents = $this->_documentService->getAllDocuments();
+        return response()->json(['success' => 1, 'documents' => $documents]);
+    }
+
+    public function delete(int $document_id)
+    {
+        $this->_documentService->deleteDocument($document_id);
+        $documents = $this->_documentService->getAllDocuments();
+        return response()->json(['success' => 1, 'documents' => $documents]);
+    }
+
 
 }
