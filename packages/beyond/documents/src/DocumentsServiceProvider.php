@@ -15,8 +15,11 @@ class DocumentsServiceProvider extends ServiceProvider
             function(){
                 require __DIR__ . '/routes.php';
             });
+
         $this->loadMigrationsFrom(__DIR__ . '/Migrations');
+
         $this->loadViewsFrom(__DIR__ . '/Views', 'documents');
+
         Gate::policy( Document::class, DocumentPolicies::class);
     }
 

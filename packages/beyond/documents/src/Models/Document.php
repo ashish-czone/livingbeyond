@@ -13,9 +13,14 @@
 
         protected $primaryKey = 'document_id';
 
-        protected $fillable = ['type','title','created_by','updated_by'];
+        protected $fillable = ['type',
+                                'title',
+                                'created_by',
+                                'updated_by'];
 
-        protected $appends = ['editUrl', 'deleteUrl','updateUrl'];
+        protected $appends = ['editUrl',
+                                'deleteUrl',
+                                'updateUrl'];
 
         public function getDeleteUrlAttribute(){
             return route('documents.delete', $this->document_id);

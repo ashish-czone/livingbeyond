@@ -19,8 +19,8 @@
         public function getDocumentTypes(){
 
             return [
-                self::TYPE_PAN => 'Pan',
-                self::TYPE_ADHAR => 'Adhar'
+                self::TYPE_PAN      => 'Pan',
+                self::TYPE_ADHAR    => 'Adhar'
             ];
         }
 
@@ -37,8 +37,8 @@
             ];
             $thumbnailConfig = Config::get('users.thumbnails.profile');
 
-            $media = $this->_mediaService->addFile($mediaData,$thumbnailConfig);
-            $document=$this->getDocumentById($document->document_id);
+            $this->_mediaService->addFile($mediaData,$thumbnailConfig);
+            $document = $this->getDocumentById($document->document_id);
             return $document;
         }// end of addDocument
 
@@ -70,23 +70,23 @@
         public function updateDocument($document_id, array $updates)
         {
 
-            $result = Document::where('document_id', $document_id)
+            Document::where('document_id', $document_id)
                 ->update([
-                    'type' => $updates['type'],
-                    'title' => $updates['title'],
-                    'updated_by' => $updates['updated_by']
+                    'type'          => $updates['type'],
+                    'title'         => $updates['title'],
+                    'updated_by'    => $updates['updated_by']
                 ]);
 
             if(!empty($updates['file'])){
                 $this->_mediaService->addFile([
-                    'uploadable_id' => $document_id,
-                    'uploadable_type'=>Document::class,
-                    'collection'=>$updates['type'],
-                    'file'=>$updates['file']
+                    'uploadable_id'     => $document_id,
+                    'uploadable_type'   => Document::class,
+                    'collection'        => $updates['type'],
+                    'file'              => $updates['file']
                 ]);
             }
 
-            $result=$this->getDocumentById($document_id);
+            $result = $this->getDocumentById($document_id);
 
             return $result;
 
@@ -96,7 +96,9 @@
         {
             $document = $this->getDocumentById($document_id);
 
-            $this->_mediaService->deleteImage(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$document->type]);
+            $this->_mediaService->deleteImage(['uploadable_id'      => $document_id,
+                                                'uploadable_type'   => Document::class,
+                                                'collection'        => $document->type]);
 
             Document::where("document_id", $document_id)->delete();
         }

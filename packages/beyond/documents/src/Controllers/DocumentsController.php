@@ -21,6 +21,7 @@ class DocumentsController extends Controller
     {
         $documentTypes = ($this->_documentService->getDocumentTypes());
         $documents = $this->_documentService->getAllDocuments();
+
         return view('documents::index',compact('documentTypes','documents'));
     }
 
@@ -39,6 +40,7 @@ class DocumentsController extends Controller
     public function edit(Document $document)
     {
         $document = $this->_documentService->getDocumentById($document->document_id);
+
         return response()->json(['success' => 1, 'document' => $document]);
     }
 
@@ -47,6 +49,7 @@ class DocumentsController extends Controller
         $updates = Request::all();
         $updates['updated_by'] = \Auth::id();
         $document = $this->_documentService->updateDocument($document->document_id, $updates);
+
         return response()->json(['success' => 1, 'document' => $document]);
     }
 
