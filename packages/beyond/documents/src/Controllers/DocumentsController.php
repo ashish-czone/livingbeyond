@@ -1,0 +1,64 @@
+<?php
+namespace Beyond\Documents\Controllers;
+
+use App\Http\Controllers\Controller;
+use Beyond\Documents\Requests\DocumentRequest;
+use Beyond\Documents\Services\DocumentService;
+use Beyond\Documents\Models\Document;
+use Request;
+
+
+class DocumentsController extends Controller
+{
+    protected $_documentService;
+
+    public function __construct(DocumentService $documentService)
+    {
+        $this->_documentService = $documentService;
+    }
+
+    public function index()
+    {
+        $documentTypes = ($this->_documentService->getDocumentTypes());
+        $documents = $this->_documentService->getAllDocuments();
+
+        return view('documents::index',compact('documentTypes','documents'));
+    }
+
+
+
+    public function store(DocumentRequest $documentRequest)
+    {
+        $documentData = $documentRequest->all();
+        $documentData['created_by'] = \Auth::id();
+        $documentData['updated_by'] = \Auth::id();
+        $document=$this->_documentService->addDocument($documentData);
+
+        return response()->json(['success' => 1, 'document' => $document]);
+    }
+
+    public function edit(Document $document)
+    {
+        $document = $this->_documentService->getDocumentById($document->document_id);
+
+        return response()->json(['success' => 1, 'document' => $document]);
+    }
+
+    public function update(Document $document)
+    {
+        $updates = Request::all();
+        $updates['updated_by'] = \Auth::id();
+        $document = $this->_documentService->updateDocument($document->document_id, $updates);
+
+        return response()->json(['success' => 1, 'document' => $document]);
+    }
+
+    public function delete(Document $document)
+    {
+        $this->_documentService->deleteDocument($document->document_id);
+
+        return response()->json(['success' => 1]);
+    }
+
+
+}

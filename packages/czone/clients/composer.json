@@ -1,0 +1,20 @@
+{
+    "name": "czone/clients",
+    "description": "its a package to manage clients of projects",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Saurabh",
+            "email": "saurabh@testmail.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "czone/menu": "1.0.*",
+        "czone/authorization": "1.0.*",
+        "czone/core":"1.0.*",
+        "czone/admin":"1.0.*",
+        "czone/notifications":"1.0.*"
+    }
+}

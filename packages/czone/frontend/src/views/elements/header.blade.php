@@ -32,6 +32,8 @@ $user_details = \Auth::user();
 
     <a href="<?php echo route('subscriptions.create');?>" style="font-weight: bold">Subscription</a></br>
 
+        <a href="<?php echo route('documents');?>" style="font-weight: bold">My Docs</a></br>
+
     <a href="<?php echo route('logout');?>" style="font-weight: bold">Logout</a>
 
     <?php }?>
