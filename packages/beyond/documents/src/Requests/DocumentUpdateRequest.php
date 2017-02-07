@@ -14,14 +14,17 @@ class DocumentUpdateRequest extends FormRequest
     public function rules()
     {
         return ['type'  => 'required|min:3',
-                'file'  => 'max:1024|mimes:jpeg,jpg,png,doc,pdf,xls',
-                'title' => 'required|min:5'];
+                'file'  => 'max:2100|mimes:jpeg,jpg,png,doc,pdf,xls',
+                'title' => 'required|min:5'
+                ];
     }
 
     public function messages()
     {
         return ['type.required'     => 'Please select document type.',
-                'title.required'    => 'Document title is required.'];
+                'title.required'    => 'Document title is required.',
+                'file.mimes'        => 'File Extension must be jpeg, jpg, png, doc, pdf, xls'
+                ];
     }
 
 }
