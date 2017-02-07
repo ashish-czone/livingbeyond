@@ -37,7 +37,7 @@
             ];
             $thumbnailConfig = Config::get('users.thumbnails.profile');
 
-            $this->_mediaService->addFile($mediaData,$thumbnailConfig);
+            $this->_mediaService->addMedia($mediaData,$thumbnailConfig);
             $document = $this->getDocumentById($document->document_id);
             return $document;
         }// end of addDocument
@@ -78,7 +78,7 @@
                 ]);
 
             if(!empty($updates['file'])){
-                $this->_mediaService->addFile([
+                $this->_mediaService->addMedia([
                     'uploadable_id'     => $document_id,
                     'uploadable_type'   => Document::class,
                     'collection'        => $updates['type'],
@@ -96,9 +96,7 @@
         {
             $document = $this->getDocumentById($document_id);
 
-            $this->_mediaService->deleteImage(['uploadable_id'      => $document_id,
-                                                'uploadable_type'   => Document::class,
-                                                'collection'        => $document->type]);
+            $this->_mediaService->deleteMedia($document->media_id);
 
             Document::where("document_id", $document_id)->delete();
         }

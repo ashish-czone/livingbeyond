@@ -183,6 +183,7 @@ return [
 
 
         Beyond\UserDetails\UserDetailsServiceProvider::class,
+        Beyond\Documents\DocumentsServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 

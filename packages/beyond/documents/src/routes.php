@@ -5,6 +5,7 @@ Route::group(['middleware' => ['web']], function () {
     Route::group(['middleware' => ['auth']], function () {
 
         Route::get('documents', ['as' => 'documents', 'uses' => 'DocumentsController@index', 'middleware' => 'can:view,'.\Beyond\Documents\Models\Document::class]);
+
         //Route::get('documents/display/{document}', ['as' => 'documents', 'uses' => 'DocumentsController@index', 'middleware' => 'can:display,'.\Beyond\Documents\Models\Document::class]);
         //Route::post('documents/create', ['as' => 'documents.create']);
 

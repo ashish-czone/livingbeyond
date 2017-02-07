@@ -109,17 +109,23 @@ class MediaService{
 
         if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$media['file_path']))){
             Storage::delete($media['file_path']);
-            $thumbnails = $media['thumbnails'];
 
-            if($thumbnails){
-                $thumbnails = json_decode($thumbnails);
-                foreach($thumbnails as $thumbnail){
-                    if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))){
-                        Storage::delete($thumbnail);
+            if(isset($media['thumbnails'])){
+                $thumbnails = $media['thumbnails'];
+
+                if($thumbnails){
+                    $thumbnails = json_decode($thumbnails);
+                    foreach($thumbnails as $thumbnail){
+                        if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))){
+                            Storage::delete($thumbnail);
+                        }
+
                     }
-
                 }
             }
+
+
+
         }
 
     }

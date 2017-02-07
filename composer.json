@@ -46,8 +46,8 @@
             "Czone\\Contacts\\": "packages/czone/contacts/src",
             "Czone\\Projects\\": "packages/czone/projects/src",
 
-
-            "Beyond\\UserDetails\\": "packages/beyond/user-details/src"
+            "Beyond\\UserDetails\\": "packages/beyond/user-details/src",
+            "Beyond\\Documents\\": "packages/beyond/documents/src"
 
         }
     },
