@@ -107,9 +107,9 @@ class MediaService{
 
     protected function deleteMediaFiles($media){
 
-        if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$media->file_path))){
-            Storage::delete();
-            $thumbnails = $media->thumbnails;
+        if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$media['file_path']))){
+            Storage::delete($media['file_path']);
+            $thumbnails = $media['thumbnails'];
 
             if($thumbnails){
                 $thumbnails = json_decode($thumbnails);
