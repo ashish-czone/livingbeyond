@@ -23,7 +23,7 @@ class ProjectTicketController extends Controller
 
     public function index(){
 
-        $projectTickets = $this->_ticketService->getProjectTickets();
+        $projectTickets = $this->_projectService->getTickets();
         $projects = $this->_projectService->getProjects();
         return view('projects::admin.project_tickets', compact('projectTickets', 'projects'));
     }
@@ -49,7 +49,7 @@ class ProjectTicketController extends Controller
     public function edit(Ticket $ticket){
 
         $id = $ticket->ticket_id;
-        $projectTicket = $this->_ticketService->getProjectById($id);
+        $projectTicket = $this->_projectService->getTicketById($id);
         return response()->json(['success' => 1, 'projectTicket' => $projectTicket]);
     }
 
@@ -62,14 +62,6 @@ class ProjectTicketController extends Controller
         $response = ['success' => 1, 'projectTicket' => $projectTicket];
         return response()->json($response);
     }
-
-    public function destroy(Ticket $ticket){
-
-        $id = $ticket->ticket_id;
-        $this->_projectService->deleteProject($id);
-        return response()->json(['success' => 1]);
-    }
-
 
 
 

@@ -46,22 +46,6 @@ class TicketService
         return $tickets;
     }
 
-    public function getProjectById($ticketId){
-
-        $query = $this->getBaseQuery();
-        return $query->where('ticket_id', $ticketId)
-            ->first();
-    }
-
-    public function getProjectTickets(){
-
-        $query = $this->getBaseQuery();
-        $tickets = $query
-            ->where('tickets.ticketable_type', Project::class)
-            ->get()
-            ;
-        return $tickets;
-    }
 
     public function getBaseQuery(){
 

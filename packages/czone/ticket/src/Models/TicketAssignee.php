@@ -1,13 +1,13 @@
 <?php
 
-namespace Czone\Projects\Models;
+namespace Czone\Ticket\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
 class TicketAssignee extends Model
 {
     protected $table = 'ticket_assignee';
-    protected $primaryKey = 'id';
+    protected $primaryKey = 'ticket_assignee_id';
 
 
 }

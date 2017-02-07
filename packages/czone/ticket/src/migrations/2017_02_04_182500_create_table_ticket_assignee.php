@@ -16,7 +16,7 @@ class CreateTableTicketAssignee extends Migration
     public function up()
     {
         Schema::create('ticket_assignee', function (Blueprint $table) {
-            $table->increments('id');
+            $table->increments('ticket_assignee_id');
             $table->integer('ticket_id');
             $table->integer('assignee_id');
             $table->timestamps();
