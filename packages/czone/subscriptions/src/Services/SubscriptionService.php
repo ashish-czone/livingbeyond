@@ -119,8 +119,8 @@ class SubscriptionService{
 
     protected function createInvoice($userId, $subscription){
 
-        $path = storage_path('invoice');
-        $file = $path . 'subscription_activated__' . $userId . '.pdf';
+        $path = public_path('storage'.DIRECTORY_SEPARATOR.'invoice'.DIRECTORY_SEPARATOR);
+        $file = $path . 'subscription_activated_' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
         $pdf->loadView('orders::invoice', $subscription)

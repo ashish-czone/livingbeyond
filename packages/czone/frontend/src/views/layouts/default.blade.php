@@ -9,8 +9,6 @@
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
     <!-- END: FAVICON -->
     <link rel="stylesheet" href="<?php echo asset('frontend/css/app.css');?>">
-    <!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.js"></script>
-    <script src="http://malsup.github.com/jquery.form.js"></script>-->
 
     <script>
         window.Laravel = <?php echo json_encode([
@@ -34,32 +32,5 @@
 <script type="text/javascript" src="<?php echo asset('frontend/js/app.js');?>"></script>
 @yield('script')
 
-<script>
-    new Vue({
-        el: '#header-menu',
-        data: {
-            logoutUrl: '{!! route("logout") !!}',
-            // array to hold form errors
-            errors: [],
-        },
-        methods: {
-            logout: function () {
-                this.$http.post(this.url).then( (response) => {
-                    if(response.body.success){
-                        location.href = response.body.redirectUrl;
-                    }else{
-                        this.$set(this, 'errors', response.data);
-                    }
-
-                }, (response) => {
-                    // error callback
-                    this.$set(this, 'errors', response.body.message);
-                })
-            }
-        }
-    })
-
-
-</script>
 </body>
 </html>

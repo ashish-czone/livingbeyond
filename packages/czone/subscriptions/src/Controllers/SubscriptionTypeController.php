@@ -7,6 +7,7 @@ use Czone\Orders\Models\Order;
 use Czone\Orders\Services\OrderService;
 use Czone\Subscriptions\Requests\SelectSubscriptionTypeRequest;
 use Czone\Subscriptions\Services\SubscriptionTypeService;
+use Czone\Users\Services\UserService;
 use Request;
 use Validator;
 
@@ -14,30 +15,37 @@ class SubscriptionTypeController extends Controller{
 
     protected $_subscriptionTypeService;
     protected $_orderService;
+    protected $_userService;
 
-    public function __construct(SubscriptionTypeService $subscriptionTypeService, OrderService $orderService){
+    public function __construct(SubscriptionTypeService $subscriptionTypeService, OrderService $orderService, UserService $userService){
 
         $this->_subscriptionTypeService = $subscriptionTypeService;
         $this->_orderService = $orderService;
+        $this->_userService = $userService;
     }
 
     public function index(){
 
+        $user = \Auth::user();
         $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
-        $durationTypes = json_encode($this->_subscriptionTypeService->getDurationTypeOptions());
-        return view('subscriptions::index', compact('subscriptionTypes', 'durationTypes'));
+        return view('subscriptions::index', compact('subscriptionTypes', 'user'));
     }
 
     public function store(SelectSubscriptionTypeRequest $selectSubscriptionTypeRequest){
 
-        $user_id = \Auth::id();
+        $userId = \Auth::id();
         $request = Request::all();
 
+        $this->_userService->updateProfile($userId, $request);
         $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
-        $request['user_id'] = $user_id;
-        $request['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $subscriptionType->duration_type;
-        $request['amount'] = $subscriptionType->amount;
-        $order = $this->_orderService->addOrder($request);
+
+        $order['user_id'] = $userId;
+        $durationType = $this->_subscriptionTypeService->getDurationTypeOptions();
+        $order['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $durationType[$subscriptionType->duration_type];
+        $order['amount'] = $subscriptionType->amount;
+        $order['subscription_type_id'] = $subscriptionType->subscription_type_id;
+        $order = $this->_orderService->addOrder($order);
+
         $redirectUrl =  route('payment.create', ['order_id' => $order->order_id]);
 
         return response()->json(['success' => 1, 'redirect_url' => $redirectUrl]);

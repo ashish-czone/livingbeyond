@@ -179,10 +179,10 @@ return [
         Czone\Subscriptions\SubscriptionServiceProvider::class,
         Czone\Orders\OrderServiceProvider::class,
         Czone\Payments\PaymentServiceProvider::class,
-        Czone\Contacts\ContactsServiceProvider::class,
-        Czone\Clients\ClientsServiceProvider::class,
-        Beyond\Documents\DocumentsServiceProvider::class,
+        Czone\Projects\ProjectServiceProvider::class,
 
+
+        Beyond\UserDetails\UserDetailsServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 
@@ -203,8 +203,10 @@ return [
         App\Providers\RouteServiceProvider::class,
         Nexmo\Laravel\NexmoServiceProvider::class,
 
+        Czone\Contacts\ContactsServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
         Benwilkins\FCM\FcmNotificationServiceProvider::class,
+        Barryvdh\DomPDF\ServiceProvider::class,
 
 
     ],

@@ -3,6 +3,8 @@
 namespace Czone\Users\Controllers;
 
 use App\Http\Controllers\Controller;
+use Czone\Users\Events\ResetPasswordEmailEvent;
+use Czone\Users\Models\VerificationCode;
 use Czone\Users\Requests\ChangePasswordRequest;
 use Czone\Users\Requests\ForgotPasswordRequest;
 use Czone\Users\Services\UserService;
@@ -29,44 +31,47 @@ class UsersController extends Controller
         return view('users::list', compact('users'));
     }
 
-    protected function forgotPassword()
+    public function forgotPassword()
     {
         return view('users::forgot_password');
     }
 
-    public function sendResetLinkEmail(ForgotPasswordRequest $forgotPasswordRequest)
+    public function storeForgotPassword(ForgotPasswordRequest $forgotPasswordRequest)
     {
-
         $request = Request::all();
-        // We will send the password reset link to this user. Once we have attempted
-        // to send the link, we will examine the response then see the message we
-        // need to show to the user. Finally, we'll send out a proper response.
-        $userCredentials['email'] = $request['email'];
-        $response = User::createResetPasswordLind($userCredentials);
+        $email = $request['email'];
+        $user = $this->_userService->getUserByEmail($email);
 
-        if ($response === Password::RESET_LINK_SENT) {
+        if ($user) {
 
-            $results = ['status' => 'success', 'details' => trans($response)];
+            $code = [
+                'email' => $user->email,
+                'purpose' => VerificationCode::FORGOT_PASSWORD_EMAIL
+            ];
+            $verificationCode = $this->_userService->createVerificationCode($code);
+            event(new ResetPasswordEmailEvent($user, [
+                ResetPasswordEmailEvent::DATA_RESET_LINK => route('user.resetPassword', ['code' => $verificationCode->code])
+            ]));
+
+            $response = ['success' => 1];
 
         } else {
-            // If an error was returned by the password broker, we will get this message
-            // translated so we can notify a user of the problem. We'll redirect back
-            // to where the users came from so they can attempt this process again.
-            $results = ['status' => 'error', 'details' => [trans($response)]];
+
+            $response = ['success' => 0, 'message' => 'Email not found.'];
 
         }
 
-        return Response::json($results);
+        return response()->json($response);
     }
 
 
-    protected function changePassword()
+    public function changePassword()
     {
 
         return view('users::change_password');
     }
 
-    protected function storeChangePassword(ChangePasswordRequest $changePasswordRequest)
+    public function storeChangePassword(ChangePasswordRequest $changePasswordRequest)
     {
         $request = Request::all();
 

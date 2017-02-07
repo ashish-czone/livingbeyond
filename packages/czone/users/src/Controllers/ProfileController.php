@@ -21,9 +21,8 @@ class ProfileController extends Controller
     }
 
     public function index(){
-
+//dd(public_path('storage'.DIRECTORY_SEPARATOR.'uploads/343696988c5489d5179c3befdda5d004.jpeg'));
         $user = $this->_userService->getUserById(\Auth::id());
-
         return view('users::myprofile', compact('user'));
     }
 
@@ -33,7 +32,6 @@ class ProfileController extends Controller
         if($user->thumbnails){
             $user->thumbnails = json_decode($user->thumbnails);
         }
-
 
         return view('users::edit_profile', compact('user'));
     }
@@ -48,7 +46,7 @@ class ProfileController extends Controller
 
         if($request['file']){
             $thumbnailConfig = Config::get('users.thumbnails.profile');
-            $this->_mediaService->addFile($request, $thumbnailConfig);
+            $this->_mediaService->addMedia($request, $thumbnailConfig);
         }
 
         $redirectUrl = route('myProfile');

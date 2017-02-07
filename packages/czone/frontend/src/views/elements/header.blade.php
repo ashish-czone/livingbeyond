@@ -10,7 +10,7 @@ $user_details = \Auth::user();
 <label>Welcome {{ucwords(@$user_details->name)}}</label>
 <?php }?>
 
-<p style="text-align: right" id="header-menu">
+<p style="text-align: right">
     <?php if(!$user_details){
 
 

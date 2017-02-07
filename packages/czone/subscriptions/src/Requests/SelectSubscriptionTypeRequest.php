@@ -8,7 +8,14 @@ class SelectSubscriptionTypeRequest extends FormRequest{
     public function rules()
     {
         return [
-            'subscription_type_id' => 'required'
+            'name' => 'required',
+            'father' => 'required',
+            'email' => 'required|email',
+            'mobile' => 'required|regex:/[0-9]{10}/',
+            'pan' => 'required',
+            'aadhaar' => 'required',
+            'subscription_type_id' => 'required',
+            'file' => 'required'
         ];
     }
 

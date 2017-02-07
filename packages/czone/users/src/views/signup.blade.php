@@ -6,7 +6,7 @@
          <div class="col-md-12">
                 <h3 class="heading">Sign Up</h3>
              <form method="POST" @submit.prevent="signup">
-     <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
+                <div>@{{ message }}</div>
 
       <br>
                 <div class="input-group">
@@ -72,6 +72,7 @@
             data: {
                 user: {},
                 url: '{!! route("registration.store") !!}',
+                message: '',
                 // array to hold form errors
                 errors: [],
             },
@@ -79,7 +80,8 @@
                 signup: function () {
                     this.$http.post(this.url, this.user).then( (response) => {
                         if(response.body.success){
-                            location.href = response.body.redirectUrl;
+                            this.user = {};
+                            this.message = 'A verification link has been sent to your email, please check.';
                         }else{
                             this.$set(this, 'errors', response.data);
                         }

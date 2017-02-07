@@ -7,7 +7,7 @@ use Intervention\Image\Facades\Image;
 
 class MediaService{
 
-    public function addFile(array $media, array $thumbnailConfig = null){
+    public function addMedia(array $media, array $thumbnailConfig = null){
 
         $file = $media['file'];
         $path = $file->store('uploads', 'public');
@@ -27,6 +27,7 @@ class MediaService{
         $mediaId = $this->getMediaId($media);
         if($mediaId){
             $mediaObj = Media::find($mediaId);
+            $this->deleteMediaFiles($media);
             $mediaObj->update($media);
         }else{
             $mediaObj = Media::create($media);
@@ -62,29 +63,65 @@ class MediaService{
             ;
     }
 
-    public function getFiles($data, $collection){
+    public function getMedia(){
 
-        $query = Media::select('uploadable_id', '	uploadable_type', 'collection', 'file_path')
-            ->where('collection', $collection)
-            ;
+        $query = $this->getBaseQuery();
         return $query->get();
     }
 
-    public function deleteImage(array $media){
+    protected function getBaseQuery(){
 
-        $mediaId = $this->getMediaId($media);
-        $mediaObj = Media::find($mediaId);
+        return $query = Media::select('media.uploadable_id', 'media.uploadable_type', 'media.collection', 'media.file_path', 'media.thumbnails');
 
-        Storage::delete($mediaObj->file_path);
-        $thumbnails = $mediaObj->thumbnails;
-        if($thumbnails){
-            $thumbnails = json_decode($thumbnails);
-            foreach($thumbnails as $thumbnail){
-                Storage::delete($thumbnail);
+    }
+
+    public function deleteMedia($mediaId){
+
+        $media = Media::findOrFail($mediaId);
+        $this->deleteMediaFiles($media);
+        $media->delete();
+    }
+
+    public function editMedia(int $mediaId, array $media, array $thumbnailConfig = null){
+
+        $file = $media['file'];
+        $path = $file->store('uploads', 'public');
+
+        if($thumbnailConfig){
+            $thumbnails = $this->generateThumbnails($path, $thumbnailConfig);
+            $media['thumbnails'] = json_encode($thumbnails);
+        }
+        $metaData = json_encode([
+            'extension' => $file->extension(),
+            'filesize' => $file->getClientSize()
+        ]);
+
+        $media['file_path'] = $path;
+        $media['meta_data'] = $metaData;
+
+        $mediaObj = Media::findOrFail($mediaId);
+        $this->deleteMediaFiles($mediaObj);
+        $mediaObj->update($media);
+        return $mediaObj;
+    }
+
+    protected function deleteMediaFiles($media){
+
+        if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$media['file_path']))){
+            Storage::delete($media['file_path']);
+            $thumbnails = $media['thumbnails'];
+
+            if($thumbnails){
+                $thumbnails = json_decode($thumbnails);
+                foreach($thumbnails as $thumbnail){
+                    if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))){
+                        Storage::delete($thumbnail);
+                    }
+
+                }
             }
         }
 
-        $mediaObj->delete();
     }
 }
 

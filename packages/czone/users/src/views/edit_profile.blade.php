@@ -57,10 +57,6 @@
 @section('script')
     <script>
 
-        Vue.component('modal', {
-            template: '#modal-template'
-        })
-
         new Vue({
             el: '#edit-profile',
             data: {

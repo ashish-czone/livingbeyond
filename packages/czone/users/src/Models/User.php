@@ -24,9 +24,12 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
     const PERMISSION_CAN_EDIT_USERS = 'users.can_edit_user';
     const PERMISSION_CAN_DELETE_USERS = 'users.can_delete_user';
 
+    const STATUS_ACTIVE = 'active';
+    const STATUS_PENDING = 'pending';
+
     protected $appends = ['edit_url', 'update_url', 'delete_url'];
 
-    protected $fillable = ['email', 'name', 'mobile', 'password', 'created_at', 'is_super_admin', 'device_token'];
+    protected $fillable = ['email', 'name', 'mobile', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'pan', 'aadhaar'];
 
     protected $hidden = [
         'password', 'remember_token',
@@ -52,17 +55,22 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
     public function prelogin(array $data)
     {
         $user_email = strtolower(@$data['email']);
-        $result = static::select('users.id', 'users.name', 'users.email', 'users.password')
+        $result = static::select('users.id', 'users.name', 'users.email', 'users.password', 'users.status')
             ->where('users.email', $user_email)
             ->first();
 
             if ($result) {
-                $passwordChecked = \Hash::check($data['password'], $result->password);
-                if (!$passwordChecked) {
+                if($result->status == self::STATUS_ACTIVE){
+                    $passwordChecked = \Hash::check($data['password'], $result->password);
+                    if (!$passwordChecked) {
+                        return false;
+                    } else{
+                        return $this->loginUserAfterPasswordCheck($result, $data);
+                    }
+                }elseif($result->status == self::STATUS_PENDING){
                     return false;
-                } else{
-                    return $this->loginUserAfterPasswordCheck($result, $data);
                 }
+
             }
     }
 
