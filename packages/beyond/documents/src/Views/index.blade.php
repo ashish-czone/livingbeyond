@@ -58,7 +58,7 @@
             <h3 slot="header">@{{ modalTitle }}</h3>
 
             <div slot="body">
-
+                <p v-if="message">@{{message}}</p>
                 <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl">
 
                     <div class="form-group">
@@ -138,6 +138,7 @@
                     index:'',
                     showModal:false,
                     modalTitle:'',
+                    message:'',
                     documentTypes:{!! json_encode($documentTypes) !!}
                 },
                 methods:{
@@ -232,13 +233,21 @@
                         var url= this.updateUrl?this.updateUrl:this.saveUrl;
 
                         this.$http.post(url,this.formData).then(function(response){
-
+                            console.log('success: ',response);
                             //  SUCCESS
+                            //for handling any exception thrown by laravel
+                            if(response.body.message)
+                            {
+                                this.message=response.body.message;
+                                return true;
+                            }
+
                             if(response.body.success==1)
                             {
                                 if(this.document.document_id)
                                 {
                                     this.documents[this.index] = response.body.document;
+                                    this.clearProps()
                                 }
                                 else
                                 {
@@ -246,9 +255,6 @@
                                     this.documents.push(response.body.document);
                                 }
                             }
-                            this.clearProps()
-
-                           // console.log('success: ',response);
                         },function(response){
 
                             //  FAILED
@@ -276,6 +282,7 @@
                         this.errors={type:'',title:'',file:''}
                         index:''
                         this.modelTitle=''
+                        this.message=''
                     }// end of clearprops
                 }//end of methods
             });

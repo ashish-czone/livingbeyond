@@ -181,7 +181,7 @@ return [
         Czone\Payments\PaymentServiceProvider::class,
         Czone\Contacts\ContactsServiceProvider::class,
         Czone\Clients\ClientsServiceProvider::class,
-        Czone\Documents\DocumentsServiceProvider::class,
+        Beyond\Documents\DocumentsServiceProvider::class,
 
 
         Collective\Html\HtmlServiceProvider::class,

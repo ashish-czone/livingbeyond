@@ -1,10 +1,10 @@
 <?php
-namespace Czone\Documents\Policies;
+namespace Beyond\Documents\Policies;
 
 use Czone\Core\Policies\ModelPolicy;
 use Czone\Authorization\Services\AuthorizationService;
 use Czone\Users\Models\User;
-use Czone\Documents\Models\Document;
+use Beyond\Documents\Models\Document;
 
 class DocumentPolicies extends ModelPolicy
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Documents\Requests;
+namespace Beyond\Documents\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 

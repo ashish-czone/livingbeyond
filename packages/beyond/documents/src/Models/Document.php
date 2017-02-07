@@ -1,9 +1,8 @@
 <?php
 
-    namespace Czone\Documents\Models;
+    namespace Beyond\Documents\Models;
 
     use Illuminate\Database\Eloquent\Model;
-    //use Czone\Users\Models\User;
 
     class Document extends Model
     {

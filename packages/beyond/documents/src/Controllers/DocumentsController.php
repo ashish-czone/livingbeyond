@@ -1,10 +1,10 @@
 <?php
-namespace Czone\Documents\Controllers;
+namespace Beyond\Documents\Controllers;
 
 use App\Http\Controllers\Controller;
-use Czone\Documents\Requests\DocumentRequest;
-use Czone\Documents\Services\DocumentService;
-use Czone\Documents\Models\Document;
+use Beyond\Documents\Requests\DocumentRequest;
+use Beyond\Documents\Services\DocumentService;
+use Beyond\Documents\Models\Document;
 use Request;
 
 

@@ -1,6 +1,6 @@
 <?php
-    namespace Czone\Documents\Services;
-    use Czone\Documents\Models\Document;
+    namespace Beyond\Documents\Services;
+    use Beyond\Documents\Models\Document;
     use Czone\Media\Services\MediaService;
     use Config;
 
@@ -78,7 +78,12 @@
                 ]);
 
             if(!empty($updates['file'])){
-                $this->_mediaService->addFile(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$updates['type'],'file'=>$updates['file']]);
+                $this->_mediaService->addFile([
+                    'uploadable_id' => $document_id,
+                    'uploadable_type'=>Document::class,
+                    'collection'=>$updates['type'],
+                    'file'=>$updates['file']
+                ]);
             }
 
             $result=$this->getDocumentById($document_id);
@@ -91,7 +96,7 @@
         {
             $document = $this->getDocumentById($document_id);
 
-            $result = $this->_mediaService->deleteImage(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$document->type]);
+            $this->_mediaService->deleteImage(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$document->type]);
 
             Document::where("document_id", $document_id)->delete();
         }
