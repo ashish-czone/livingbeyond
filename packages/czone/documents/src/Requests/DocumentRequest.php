@@ -12,7 +12,7 @@ class DocumentRequest extends FormRequest{
         return [
             'type'=>'required|min:3',
             'title'=>'required|min:5',
-            'file'=>'required|image|max:2100',
+            'file'=>'required|max:2100',
         ];
     }
 

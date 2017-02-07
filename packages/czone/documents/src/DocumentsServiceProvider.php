@@ -1,7 +1,10 @@
 <?php
 namespace Czone\Documents;
 
+use Czone\Documents\Models\Document;
+use Czone\Documents\Policies\DocumentPolicies;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
 class DocumentsServiceProvider extends ServiceProvider
 {
@@ -14,6 +17,7 @@ class DocumentsServiceProvider extends ServiceProvider
             });
         $this->loadMigrationsFrom(__DIR__.'/Migrations');
         $this->loadViewsFrom(__DIR__.'/Views', 'documents');
+        Gate::policy( Document::class, DocumentPolicies::class);
     }
     public function register()
     {

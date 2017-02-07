@@ -45,8 +45,8 @@
                 <td>@{{ doc.title }}</td>
                 <td>@{{ doc.type }}</td>
                 <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
-                <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl)">update</a></td>
-                <td><a href="#" @click="confirmDelete(doc.deleteUrl)">delete</i></a></td>
+                <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
+                <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)">delete</i></a></td>
             </tr>
             <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
             </tbody>
@@ -66,8 +66,8 @@
                         <p class="control has-icon has-icon-right">
                             <select name="type" v-model="document.type">
                                 <option value="">Select Type</option>
-                                <option v-for="(docType,index) in documentTypes" :value="index">
-                                    @{{ docType }}
+                                <option v-for="(documentType,index) in documentTypes" :value="index">
+                                    @{{ documentType }}
                                 </option>
                             </select>
                         </p>
@@ -87,7 +87,6 @@
                         <p class="control has-icon has-icon-right">
                             <img v-bind:src="path+'/'+document.file_path" width="100" />
                         </p>
-                        <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                     </div>
 
                     <div class="form-group">
@@ -128,7 +127,7 @@
             var app=new Vue({
                 el:"#documents-grid",
                 data:{
-                    path:'{{ storage_path() }}',
+                    path:'<?php echo asset("/storage") ?>',
                     errors:{type:'',title:'',file:''},
                     formData: new FormData(),
                     document:{type:'',title:'',file_path:''},
@@ -136,6 +135,7 @@
                     saveUrl:'{!! route("documents.store") !!}',
                     updateUrl:'',
                     deleteUrl:'',
+                    index:'',
                     showModal:false,
                     modalTitle:'',
                     documentTypes:{!! json_encode($documentTypes) !!}
@@ -148,14 +148,14 @@
                         this.errors={type:'',title:'',file:''};
                     },//end of showPopUp
 
-                    editDocument: function(url,updturl){
+                    editDocument: function(url,updturl,index){
                         this.modelTitle="Edit Document";
                         this.updateUrl=updturl;
-
+                        this.index=index;
                         if(url!='')
                         {
 
-                            this.$http.post(url).then((response)=>{
+                            this.$http.get(url).then((response)=>{
                                 //success
                                 //for handling any exception thrown by laravel
                                 if(response.body.message)
@@ -163,7 +163,7 @@
                                     this.message=response.body.message;
                                     return true;
                                 }
-                                console.log(response.body.document[0]);
+                                //console.log(response.body.document);
                                 if(response.body.success==1)
                                 {
                                     this.document=response.body.document;
@@ -172,7 +172,7 @@
                                 }else{
                                     console.log("Error",response);
                                 }
-                                console.log('success',response);
+                                //console.log('success',response);
 
                             },(response)=>{
                                 //failed
@@ -181,12 +181,13 @@
                             });
 
                         }
-                        console.log(this.deleteUrl);
+                        //console.log(this.deleteUrl);
 
                     },//end of editDocument
 
-                    confirmDelete: function(url){
+                    confirmDelete: function(url,index){
                         this.deleteUrl=url;
+                        this.index=index;
                         this.modalTitle="Delete Document";
                         this.showModal=true;
 
@@ -206,13 +207,12 @@
                                 }
                                 if(response.body.success==1)
                                 {
-                                    this.documents=response.body.documents;
-                                    this.deleteUrl='';
-                                    this.showModal = false;
+                                    this.documents.splice(this.index, 1);
+                                    this.clearProps()
                                 }else{
                                     console.log("Error",response);
                                 }
-                                console.log('success',response);
+                                //console.log('success',response);
 
                             },(response)=>{
                                 //failed
@@ -221,7 +221,7 @@
                             });
 
                         }
-                        console.log(this.deleteUrl);
+                        //console.log(this.deleteUrl);
                     },//end of deleteDocument
 
                     saveDocument: function(){
@@ -236,12 +236,19 @@
                             //  SUCCESS
                             if(response.body.success==1)
                             {
-                                this.documents = response.body.documents;
-                                this.showModal = false;
-                                this.updateUrl='';
+                                if(this.document.document_id)
+                                {
+                                    this.documents[this.index] = response.body.document;
+                                }
+                                else
+                                {
+                                    console.log(response.body.document);
+                                    this.documents.push(response.body.document);
+                                }
                             }
+                            this.clearProps()
 
-                            console.log('success: ',response);
+                           // console.log('success: ',response);
                         },function(response){
 
                             //  FAILED
@@ -250,15 +257,27 @@
                         });
                     },//end of saveDocument
 
-                    onFileChange(e) {
+                    onFileChange:function(e) {
                         var files = e.target.files || e.dataTransfer.files;
                         if (!files.length)
                         {
-                            return 0;
+                            return false;
                         }
                         this.formData.append('file', files[0]);
                     },// end of on file change method
-                }
+
+                    clearProps()
+                    {
+                        this.showModal = false
+                        this.updateUrl=''
+                        this.deleteUrl=''
+                        this.formData=new FormData()
+                        this.document={type:'',title:'',file_path:''}
+                        this.errors={type:'',title:'',file:''}
+                        index:''
+                        this.modelTitle=''
+                    }// end of clearprops
+                }//end of methods
             });
 
     </script>

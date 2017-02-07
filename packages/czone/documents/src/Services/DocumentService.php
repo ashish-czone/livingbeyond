@@ -2,17 +2,14 @@
     namespace Czone\Documents\Services;
     use Czone\Documents\Models\Document;
     use Czone\Media\Services\MediaService;
-    use Illuminate\Support\Facades\DB;
-
-    // use Config;
-
+    use Config;
 
     class DocumentService
     {
         const TYPE_PAN = "PAN";
         const TYPE_ADHAR = "ADH";
 
-        protected $_mediaService = NULL;
+        protected $_mediaService;
 
         public function __construct(MediaService $mediaService)
         {
@@ -38,15 +35,18 @@
                 'created_by'        => $document->created_by,
                 'file'              => $data['file']
             ];
-            //$thumbnailConfig = Config::get('users.thumbnails.profile');
+            $thumbnailConfig = Config::get('users.thumbnails.profile');
 
-            $media = $this->_mediaService->addFile($mediaData);
-            return $media;
+            $media = $this->_mediaService->addFile($mediaData,$thumbnailConfig);
+            $document=$this->getDocumentById($document->document_id);
+            return $document;
         }// end of addDocument
 
         public function getAllDocuments()
         {
-            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')->join('media as mid','mid.uploadable_id','=','document_id')->orderBy('document_id', 'desc');
+            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')
+                ->join('media as mid','mid.uploadable_id','=','document_id')
+                ->orderBy('document_id', 'desc');
 
             $result = $query->get();
 
@@ -56,9 +56,10 @@
 
         public function getDocumentById($document_id)
         {
-            //return Document::findOrFail($id);
 
-            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')->join('media as mid','mid.uploadable_id','=','document_id')->where('document_id', '=', $document_id);
+            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')
+                ->join('media as mid','mid.uploadable_id','=','document_id')
+                ->where('document_id', '=', $document_id);
 
             $result = $query->first();
 
@@ -66,15 +67,21 @@
 
         }
 
-        public function updateDocument($document_id,array $updates)
+        public function updateDocument($document_id, array $updates)
         {
 
             $result = Document::where('document_id', $document_id)
-                ->update(['type' => $updates['type'],'title'=>$updates['title'],'updated_by'=>$updates['updated_by']]);
+                ->update([
+                    'type' => $updates['type'],
+                    'title' => $updates['title'],
+                    'updated_by' => $updates['updated_by']
+                ]);
 
             if(!empty($updates['file'])){
-                $result = $this->_mediaService->addFile(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$updates['type'],'file'=>$updates['file']]);
+                $this->_mediaService->addFile(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$updates['type'],'file'=>$updates['file']]);
             }
+
+            $result=$this->getDocumentById($document_id);
 
             return $result;
 
@@ -85,8 +92,7 @@
             $document = $this->getDocumentById($document_id);
 
             $result = $this->_mediaService->deleteImage(['uploadable_id'=>$document_id,'uploadable_type'=>Document::class,'collection'=>$document->type]);
-            $result = Document::where("document_id",$document_id)->delete();
 
-            return $result;
+            Document::where("document_id", $document_id)->delete();
         }
     }

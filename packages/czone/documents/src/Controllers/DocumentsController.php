@@ -20,19 +20,20 @@ class DocumentsController extends Controller
     public function index()
     {
         $documentTypes = ($this->_documentService->getDocumentTypes());
-        $documents=$this->_documentService->getAllDocuments();
+        $documents = $this->_documentService->getAllDocuments();
         return view('documents::index',compact('documentTypes','documents'));
     }
 
+
+
     public function store(DocumentRequest $documentRequest)
     {
-        $document=$documentRequest->all();
-        $document['created_by'] = \Auth::id();
-        $document['updated_by'] = \Auth::id();
-        $this->_documentService->addDocument($document);
-        $documents = $this->_documentService->getAllDocuments();
+        $documentData = $documentRequest->all();
+        $documentData['created_by'] = \Auth::id();
+        $documentData['updated_by'] = \Auth::id();
+        $document=$this->_documentService->addDocument($documentData);
 
-        return response()->json(['success' => 1, 'documents' => $documents]);
+        return response()->json(['success' => 1, 'document' => $document]);
     }
 
     public function edit(Document $document)
@@ -45,16 +46,15 @@ class DocumentsController extends Controller
     {
         $updates = Request::all();
         $updates['updated_by'] = \Auth::id();
-        $response = $this->_documentService->updateDocument($document->document_id,$updates);
-        $documents = $this->_documentService->getAllDocuments();
-        return response()->json(['success' => 1, 'documents' => $documents]);
+        $document = $this->_documentService->updateDocument($document->document_id, $updates);
+        return response()->json(['success' => 1, 'document' => $document]);
     }
 
     public function delete(Document $document)
     {
         $this->_documentService->deleteDocument($document->document_id);
-        $documents = $this->_documentService->getAllDocuments();
-        return response()->json(['success' => 1, 'documents' => $documents]);
+
+        return response()->json(['success' => 1]);
     }
 
 
