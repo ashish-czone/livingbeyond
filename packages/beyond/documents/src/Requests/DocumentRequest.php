@@ -10,9 +10,9 @@ class DocumentRequest extends FormRequest{
     {
         //define validations
         return [
-            'type'=>'required|min:3',
-            'title'=>'required|min:5',
-            'file'=>'required|max:2100',
+            'type'  => 'required|min:3',
+            'title' => 'required|min:5',
+            'file'  => 'required|max:2100',
         ];
     }
 
@@ -25,9 +25,9 @@ class DocumentRequest extends FormRequest{
     {
         // override the validations messages
         return [
-            'type.required'=>'Please select document type.',
-            'title.required'=>'Document title is required.',
-            'file.image'=>'Please select a file.',
+            'type.required'     => 'Please select document type.',
+            'title.required'    => 'Document title is required.',
+            'file.image'        => 'Please select a file.',
         ];
     }
 }

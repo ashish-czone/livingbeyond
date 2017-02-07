@@ -70,23 +70,33 @@
         public function updateDocument($document_id, array $updates)
         {
 
-            Document::where('document_id', $document_id)
+            $document=Document::where('document_id', $document_id)
                 ->update([
                     'type'          => $updates['type'],
                     'title'         => $updates['title'],
                     'updated_by'    => $updates['updated_by']
                 ]);
 
+            $result = $this->getDocumentById($document_id);
+            // just for sending media id for update
+
+            $thumbnailConfig = Config::get('users.thumbnails.profile');
+
             if(!empty($updates['file'])){
-                $this->_mediaService->addMedia([
+                $this->_mediaService->editMedia(
+                    $result->media_id,
+                    [
                     'uploadable_id'     => $document_id,
                     'uploadable_type'   => Document::class,
                     'collection'        => $updates['type'],
                     'file'              => $updates['file']
-                ]);
+                    ],
+                    $thumbnailConfig
+                );
             }
 
             $result = $this->getDocumentById($document_id);
+            // received all updates
 
             return $result;
 

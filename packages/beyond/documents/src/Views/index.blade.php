@@ -143,6 +143,7 @@
                 },
                 methods:{
                     showPopUp: function(){
+                        this.clearProps()
                         this.modalTitle="Add Document";
                         this.showModal=true;
                         this.document={type:'',title:''};
@@ -150,7 +151,8 @@
                     },//end of showPopUp
 
                     editDocument: function(url,updturl,index){
-                        this.modelTitle="Edit Document";
+                        this.clearProps();
+                        this.modalTitle="Edit Document";
                         this.updateUrl=updturl;
                         this.index=index;
                         if(url!='')
@@ -281,7 +283,7 @@
                         this.document={type:'',title:'',file_path:''}
                         this.errors={type:'',title:'',file:''}
                         index:''
-                        this.modelTitle=''
+                        this.modalTitle=''
                         this.message=''
                     }// end of clearprops
                 }//end of methods
