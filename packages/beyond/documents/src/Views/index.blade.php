@@ -251,8 +251,8 @@
                                 }
                                 else
                                 {
-                                    console.log(response.body.document);
                                     this.documents.push(response.body.document);
+                                    this.clearProps()
                                 }
                             }
                         },function(response){
