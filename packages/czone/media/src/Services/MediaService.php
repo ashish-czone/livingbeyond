@@ -115,7 +115,7 @@ class MediaService{
                 $thumbnails = json_decode($thumbnails);
                 foreach($thumbnails as $thumbnail){
                     if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))){
-                        Storage::delete(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail));
+                        Storage::delete($thumbnail);
                     }
 
                 }
