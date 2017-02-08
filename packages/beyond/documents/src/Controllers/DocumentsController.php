@@ -6,7 +6,6 @@ use Beyond\Documents\Requests\DocumentRequest;
 use Beyond\Documents\Requests\DocumentUpdateRequest;
 use Beyond\Documents\Services\DocumentService;
 use Beyond\Documents\Models\Document;
-use Request;
 
 
 class DocumentsController extends Controller
@@ -23,7 +22,7 @@ class DocumentsController extends Controller
         $documentTypes = $this->_documentService->getDocumentTypes();
         $documents = $this->_documentService->getAllDocuments();
 
-        return view('documents::index',compact('documentTypes','documents'));
+        return view('documents::index', compact('documentTypes','documents'));
     }
 
 

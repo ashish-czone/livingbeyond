@@ -12,7 +12,7 @@ class DocumentRequest extends FormRequest{
         return [
             'type'  => 'required|min:3',
             'title' => 'required|min:5',
-            'file'  => 'required|max:2100',
+            'file'  => 'required|max:2100|mimes:jpeg,jpg,png,doc,pdf,xls',
         ];
     }
 
@@ -27,7 +27,7 @@ class DocumentRequest extends FormRequest{
         return [
             'type.required'     => 'Please select document type.',
             'title.required'    => 'Document title is required.',
-            'file.image'        => 'Please select a file.',
+            'file.required'     => 'Please select a file.',
         ];
     }
 }
