@@ -20,7 +20,12 @@
 
         protected $appends = ['editUrl',
                                 'deleteUrl',
-                                'updateUrl'];
+                                'updateUrl',
+                                'adminEditUrl',
+                                'adminUpdateUrl',
+                                'adminDeleteUrl'
+                             ];
+        //  for frontend
 
         public function getDeleteUrlAttribute(){
             return route('documents.delete', $this->document_id);
@@ -36,6 +41,24 @@
 
         public function getSaveUrlAttribute(){
             return route('documents.store');
+        }
+
+        //  for admin
+
+        public function getAdminDeleteUrlAttribute(){
+            return route('admin.documents.destroy', $this->document_id);
+        }
+
+        public function getAdminEditUrlAttribute(){
+            return route('admin.documents.edit', $this->document_id);
+        }
+
+        public function getAdminUpdateUrlAttribute(){
+            return route('admin.documents.update',$this->document_id);
+        }
+
+        public function getAdminSaveUrlAttribute(){
+            return route('admin.documents.store');
         }
 
     }

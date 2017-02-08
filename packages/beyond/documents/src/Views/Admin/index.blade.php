@@ -42,7 +42,7 @@
             <div class="box" id="documents-grid">
 
                 <div class="box-header">
-                    <button type="button" class="btn btn-primary btn-flat" style="float: right" >Add New</button>
+                    <button type="button" class="btn btn-primary btn-flat" style="float: right" @click="showPopUp">Add New</button>
                     @if(Session::has('message'))
                     <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
                     @endif
@@ -71,8 +71,8 @@
                             <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                             <td>@{{ doc.created_name }}</td>
                             <td>@{{ doc.updated_name }}</td>
-                            <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
-                            <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                            <td><a href="#" @click="editDocument(doc.adminEditUrl,doc.updateUrl,index)">update</a></td>
+                            <td><a href="#" @click="confirmDelete(doc.adminDeleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                         </tr>
                         <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
                         </tbody>
@@ -87,6 +87,19 @@
                     <div slot="body">
                         <p v-if="message">@{{message}}</p>
                         <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl">
+
+                            <div class="form-group">
+                                <label>Document User</label>
+                                <p class="control has-icon has-icon-right">
+                                    <select name="type" v-model="document.type">
+                                        <option value="">Select User</option>
+                                        <option v-for="user in users" :value="user.id">
+                                            @{{ user.name }}
+                                        </option>
+                                    </select>
+                                </p>
+                                <p class="errors" v-if="errors.type"> @{{ errors.type[0] }}</p>
+                            </div>
 
                             <div class="form-group">
                                 <label>Document Type</label>
@@ -164,9 +177,10 @@
         el:"#documents-grid",
         data:{
             path:'<?php echo asset("/storage") ?>',
+            users: {!! $users !!},
             errors:{type:'',title:'',file:''},
             formData: new FormData(),
-            document:{type:'',title:'',file_path:''},
+            document:{type:'',title:'',file_path:'',created_name:'',updated_name:''},
             documents:{!! $documents !!},
             saveUrl:'{!! route("admin.documents.store") !!}',
             updateUrl:'',
@@ -316,7 +330,7 @@
             this.updateUrl=''
             this.deleteUrl=''
             this.formData=new FormData()
-            this.document={type:'',title:'',file_path:''}
+            this.document={type:'',title:'',file_path:'',created_name:'',updated_name:''}
             this.errors={type:'',title:'',file:''}
             index:''
             this.modalTitle=''

@@ -3,6 +3,8 @@
     use Beyond\Documents\Models\Document;
     use Czone\Media\Services\MediaService;
     use Illuminate\Support\Facades\Auth;
+    use Czone\Users\Models\User;
+
     use Config;
 
     class DocumentService
@@ -28,11 +30,15 @@
         protected function getBaseQuery()
         {
             return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
-                            ->join('media', 'media.uploadable_id', '=', 'document_id');
+                            ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');
         }
 
         /*
          * created_by and updated_by included in result
+         *
+         *  returns all records in documents table
+         *
+         * Note: must be used in controller for admin group
          * */
 
         protected function adminSelect()
@@ -46,11 +52,14 @@
 
         /*
          * created_by and updated_by not included in result
+         *
+         * returns all records of current logged in user only
          * */
 
         protected function userSelect()
         {
             return self::getBaseQuery()
+                        ->where('documents.created_by', '=', Auth::user()->id)
                         ->orderBy('document_id', 'desc');
         }
 
@@ -86,7 +95,7 @@
         {
 
             $query = self::getBaseQuery()
-                            ->where('document_id', '=', $document_id);
+                            ->where('documents.document_id', '=', $document_id);
 
             $result = $query->first();
 
@@ -136,5 +145,10 @@
             $this->_mediaService->deleteMedia($document->media_id);
 
             Document::where("document_id", $document_id)->delete();
+        }
+
+        function getAllUsers()
+        {
+            return $users = User::all()->except(Auth::id());
         }
     }
