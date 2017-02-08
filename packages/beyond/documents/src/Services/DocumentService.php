@@ -2,6 +2,7 @@
     namespace Beyond\Documents\Services;
     use Beyond\Documents\Models\Document;
     use Czone\Media\Services\MediaService;
+    use Illuminate\Support\Facades\Auth;
     use Config;
 
     class DocumentService
@@ -24,6 +25,35 @@
             ];
         }
 
+        protected function getBaseQuery()
+        {
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
+                            ->join('media', 'media.uploadable_id', '=', 'document_id');
+        }
+
+        /*
+         * created_by and updated_by included in result
+         * */
+
+        protected function adminSelect()
+        {
+            return self::getBaseQuery()
+                        ->addSelect('users.name as created_name', 'updated_users.name as updated_name')
+                        ->leftJoin('users', 'users.id', '=', 'documents.created_by')
+                        ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by')
+                        ->orderBy('documents.document_id', 'desc');
+        }
+
+        /*
+         * created_by and updated_by not included in result
+         * */
+
+        protected function userSelect()
+        {
+            return self::getBaseQuery()
+                        ->orderBy('document_id', 'desc');
+        }
+
         public function addDocument(array $data)
         {
             $document = Document::create($data);
@@ -44,9 +74,7 @@
 
         public function getAllDocuments()
         {
-            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')
-                ->join('media as mid','mid.uploadable_id','=','document_id')
-                ->orderBy('document_id', 'desc');
+            $query = Auth::user()->admin? self::adminSelect() : self::userSelect();
 
             $result = $query->get();
 
@@ -57,9 +85,8 @@
         public function getDocumentById($document_id)
         {
 
-            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')
-                ->join('media as mid','mid.uploadable_id','=','document_id')
-                ->where('document_id', '=', $document_id);
+            $query = self::getBaseQuery()
+                            ->where('document_id', '=', $document_id);
 
             $result = $query->first();
 

@@ -50,12 +50,13 @@
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body">
-                    <table id="ticketList" class="table table-bordered table-striped">
+                    <table class="table table-bordered">
                         <thead>
                         <tr>
-                            <th>Sno</th>
+                            <td>Sno</td>
                             <th>Title</th>
                             <th>Type</th>
+                            <th>Image</th>
                             <th>Created By</th>
                             <th>Updated By</th>
                             <th>Update</th>
@@ -63,25 +64,18 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td align="center">
-                                <a href="#">Update</a>
-                            </td>
-                            <td align="center">
-                                <a href="#"><i class="fa fa-fw fa-trash-o"></i></a>
-                            </td>
+                        <tr  v-for="(doc,index) in documents">
+                            <td>@{{ index+1 }}</td>
+                            <td>@{{ doc.title }}</td>
+                            <td>@{{ doc.type }}</td>
+                            <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
+                            <td>@{{ doc.created_name }}</td>
+                            <td>@{{ doc.updated_name }}</td>
+                            <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
+                            <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                         </tr>
-
-                        <tr>
-                            <td colspan="11" align="center" >No Documents Found.</td>
-                        </tr>
-
-
+                        <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
+                        </tbody>
                     </table>
                 </div>
                 <!-- /.box-body -->

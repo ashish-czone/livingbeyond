@@ -46,7 +46,7 @@
                 <td>@{{ doc.type }}</td>
                 <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                 <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
-                <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)">delete</i></a></td>
+                <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o">delete</i></a></td>
             </tr>
             <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
             </tbody>
