@@ -3,8 +3,8 @@
     use App\Http\Controllers\Controller;
     use Beyond\Documents\Models\Document;
     use Beyond\Documents\Services\DocumentService;
-    use Beyond\Documents\Requests\DocumentRequest;
-    use Beyond\Documents\Requests\DocumentUpdateRequest;
+    use Beyond\Documents\Requests\Admin\DocumentRequest;
+    use Beyond\Documents\Requests\Admin\DocumentUpdateRequest;
 
     class DocumentsController extends Controller
     {
@@ -32,7 +32,12 @@
 
         public function store(DocumentRequest $documentRequest)
         {
+            $documentData = $documentRequest->all();
+            $documentData['created_by'] = $documentData['user'];
+            $documentData['updated_by'] = \Auth::id();
+            $document=$this->_documentService->addDocument($documentData);
 
+            return response()->json(['success' => 1, 'document' => $document]);
         }
 
         public function edit(Document $document)

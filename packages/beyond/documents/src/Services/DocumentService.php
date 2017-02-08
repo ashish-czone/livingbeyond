@@ -29,8 +29,15 @@
 
         protected function getBaseQuery()
         {
-            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
-                            ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');
+            /*return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
+                            ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');*/
+
+           return Auth::user()->admin?Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
+                        ->leftJoin('media', 'media.uploadable_id', '=', 'document_id')->addSelect('users.name as created_name', 'updated_users.name as updated_name')
+                    ->leftJoin('users', 'users.id', '=', 'documents.created_by')
+                    ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by'):
+                Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
+                    ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');
         }
 
         /*
@@ -44,9 +51,6 @@
         protected function adminSelect()
         {
             return self::getBaseQuery()
-                        ->addSelect('users.name as created_name', 'updated_users.name as updated_name')
-                        ->leftJoin('users', 'users.id', '=', 'documents.created_by')
-                        ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by')
                         ->orderBy('documents.document_id', 'desc');
         }
 
@@ -106,7 +110,7 @@
         public function updateDocument($document_id, array $updates)
         {
 
-            $document=Document::where('document_id', $document_id)
+            Document::where('document_id', $document_id)
                 ->update([
                     'type'          => $updates['type'],
                     'title'         => $updates['title'],
