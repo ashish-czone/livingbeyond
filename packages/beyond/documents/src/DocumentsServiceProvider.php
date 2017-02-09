@@ -17,11 +17,11 @@ class DocumentsServiceProvider extends ServiceProvider
                 require __DIR__ . '/routes.php';
             });
 
-        $this->loadMigrationsFrom(__DIR__ . '/Migrations');
+        $this->loadMigrationsFrom(__DIR__ . '/migrations');
 
-        $this->loadViewsFrom(__DIR__ . '/Views', 'documents');
+        $this->loadViewsFrom(__DIR__ . '/views', 'documents');
 
-        Gate::policy( Document::class, DocumentPolicies::class);
+        Gate::policy( Document::class, DocumentPolicy::class);
 
         $menu_items = self::menu();
         Menu::addItems($menu_items);

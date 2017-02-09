@@ -27,7 +27,7 @@
             $documents = $this->_documentService->getAllDocuments();
             $users = $this->_documentService->getAllUsers();
 
-            return view('documents::Admin.index', compact('documentTypes','documents','users'));
+            return view('documents::admin.index', compact('documentTypes','documents','users'));
         }
 
         public function store(DocumentRequest $documentRequest)

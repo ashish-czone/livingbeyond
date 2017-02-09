@@ -6,7 +6,7 @@ use Czone\Authorization\Services\AuthorizationService;
 use Czone\Users\Models\User;
 use Beyond\Documents\Models\Document;
 
-class DocumentPolicies extends ModelPolicy
+class DocumentPolicy extends ModelPolicy
 {
     protected $_authorizationService;
 

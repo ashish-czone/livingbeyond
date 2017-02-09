@@ -8,6 +8,7 @@ class DocumentRequest extends FormRequest{
     public function rules()
     {
         //define validations
+
         return [
             'type'  => 'required|min:3',
             'title' => 'required|min:5',
