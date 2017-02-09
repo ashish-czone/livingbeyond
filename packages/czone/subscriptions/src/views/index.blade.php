@@ -1,39 +1,78 @@
 @extends('frontend::layouts.default')
 @section('content')
+ <div class="container">
     <h3 class="heading">Subscription </h3>
     <div id="subscription-grid">
 
-        <form method="POST" @submit.prevent="subscribe">
-        <table class="table table-bordered">
-            <thead>
-            <tr>
-                <td><input class="form-control " id="" placeholder="Name" type="text" v-model="user.name"></td>
-            </tr>
-            <tr>
-                <td><input class="form-control " id="" name="fathers_name" placeholder="Father's Name" type="text" v-model="user.father"></td>
-            </tr>
-            <tr>
-                <td><input class="form-control " id="" name="email" placeholder="Email *" type="text" v-model="user.email"></td>
-            </tr>
-            <tr>
-                <td><input class="form-control " id="" name="mobile" placeholder="Phone" type="text" v-model="user.mobile"></td>
-            </tr>
-            <tr>
-                <td><input class="form-control " id="" name="date_of_birth" placeholder="Date Of Birth *" type="text" v-model="user.date_of_birth"></td>
-            </tr>
-            <tr>
-                <td><input class="form-control " id="" name="pan" placeholder="PAN *" type="text" v-model="user.pan"></td>
-            </tr>
-            <tr>
-                <td><input class="form-control " id="" name="aadhaar" placeholder="Aadhaar *" type="text" v-model="user.aadhaar"></td>
-            </tr>
-            <tr>
-                <th>Select</th>
-                <th>Subscription</th>
-                <th>Price</th>
-            </tr>
-            </thead>
+        <form method="POST" @submit.prevent="subscribe" class="form-group form">
+         <table class="table table-bordered table-responsive">
             <tbody>
+            <tr>
+                <td>
+                    <div class="input-group">
+                    <div class="input-group-addon "><span class="glyphicon glyphicon-user"></span></div>
+                    <input class="form-control " id="" placeholder="Name:*" type="text" v-model="user.name"></div>
+                </td>
+                <td>
+                    <div class="input-group">
+                        <div class="input-group-addon"><span class="glyphicon glyphicon-user"></span> </div>
+                        <input class="form-control " id="" name="fathers_name" placeholder="Father's Name:*" type="text"                                     v-model="user.father">
+
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+
+                <td>
+                    <div class="input-group">
+                     <div class="input-group-addon"><span class="glyphicon glyphicon-envelope"></span> </div>
+                     <input class="form-control " id="" name="email" placeholder="Email:*" type="text" v-model="user.email">
+                    </div>
+                </td>
+                <td>
+                    <div class="input-group">
+                    <div class="input-group-addon"><span class="glyphicon glyphicon-phone"></span> </div>
+                    <input class="form-control " id="" name="mobile" placeholder="Phone:*" type="text" v-model="user.mobile">
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <div class="input-group">
+                    <div class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span> </div>
+                    <input class="form-control " id="" name="date_of_birth" placeholder="Date Of Birth:*" type="text" v-model="user                   .date_of_birth">
+                    </div>
+                </td>
+                <td>
+                    <div class="input-group">
+                    <div class="input-group-addon"><span class="glyphicon glyphicon-pencil"></span> </div>
+                    <input class="form-control " id="" name="pan" placeholder="PAN Card No.*" type="text" v-model="user.pan">
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <div class="input-group">
+                    <div class="input-group-addon"><span class="glyphicon glyphicon-pencil"></span> </div>
+                    <input class="form-control " id="" name="aadhaar" placeholder="Aadhaar Card No.*" type="text" v-model="user
+                    .aadhaar">
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+         </table>
+            <table class="table table-bordered table-responsive">
+                <tbody>
+                  <tr class="active">
+                    <th>Select</th>
+                    <th>Subscription</th>
+                    <th>Price</th>
+                  </tr>
+                </tbody>
+
 
             <tr v-for="(subscriptionType, index) in subscriptionTypes">
 
@@ -50,6 +89,8 @@
         </form>
 
     </div>
+
+ </div>
 @stop
 
 @section('script')

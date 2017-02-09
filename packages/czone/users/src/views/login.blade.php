@@ -1,7 +1,7 @@
 @extends('frontend::layouts.default')
 @section('content')
 
-<div class="container cont ">
+<div class="container outer_wraper ">
     <div class="center_wraper">
         <div class="row" id="login-container">
             <div class="col-md-12">

@@ -1,13 +1,8 @@
 //@import "./bootstrap";
-@import "./bootstrap.min";
+@import "./bootstrap.min.css";
 @import "./variables";
 //@import "./form";
 @import "./mixin";
+@import "./button";
 
- .btn-default{ background-color: $submit-button-bg-color;color: $button-font-color;
 
-                &:hover
-                {background: #003eaf;
-                  color: $button-font-color;}
-
-              }
