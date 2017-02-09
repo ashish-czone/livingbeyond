@@ -7,7 +7,6 @@ class AuthorizationPermissionGroupInsertData extends Migration
 
     public function up()
     {
-        //Model::unguard();
         $permission_group = ['title' => 'Documents'];
         $p_group_id = DB::table('authorization_permission_group')
                             ->insertGetId($permission_group);

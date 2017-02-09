@@ -29,19 +29,12 @@
 
         protected function getBaseQuery()
         {
-            /*return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
-                            ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');*/
-
-           return Auth::user()->admin?Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
-                        ->leftJoin('media', 'media.uploadable_id', '=', 'document_id')->addSelect('users.name as created_name', 'updated_users.name as updated_name')
-                    ->leftJoin('users', 'users.id', '=', 'documents.created_by')
-                    ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by'):
-                Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.id as media_id', 'media.file_path')
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.owner_id as user', 'media.id as media_id', 'media.file_path')
                     ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');
         }
 
         /*
-         * created_by and updated_by included in result
+         * owner_name,created_name and updated_name included in result
          *
          *  returns all records in documents table
          *
@@ -51,7 +44,17 @@
         protected function adminSelect()
         {
             return self::getBaseQuery()
+                        ->addSelect('users.name as created_name', 'updated_users.name as updated_name','owner_users.name as owner_name')
+                        ->leftJoin('users', 'users.id', '=', 'documents.created_by')
+                /*for created by id to name text*/
+
+                        ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by')
+
+                        ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
+                /*for owner id to name text*/
+
                         ->orderBy('documents.document_id', 'desc');
+
         }
 
         /*
@@ -63,7 +66,7 @@
         protected function userSelect()
         {
             return self::getBaseQuery()
-                        ->where('documents.created_by', '=', Auth::user()->id)
+                        ->where('documents.owner_id', '=', Auth::user()->id)
                         ->orderBy('document_id', 'desc');
         }
 
@@ -87,7 +90,7 @@
 
         public function getAllDocuments()
         {
-            $query = Auth::user()->admin? self::adminSelect() : self::userSelect();
+            $query = Auth::user()->admin ? self::adminSelect() : self::userSelect();
 
             $result = $query->get();
 
@@ -98,8 +101,11 @@
         public function getDocumentById($document_id)
         {
 
-            $query = self::getBaseQuery()
-                            ->where('documents.document_id', '=', $document_id);
+            $query = Auth::user()->admin ? self::adminSelect() : self::userSelect();
+
+            $query=$query->where('documents.document_id', '=', $document_id);
+
+            //dd($query->toSql());
 
             $result = $query->first();
 
@@ -109,16 +115,8 @@
 
         public function updateDocument($document_id, array $updates)
         {
-
-            Document::where('document_id', $document_id)
-                ->update([
-                    'type'          => $updates['type'],
-                    'title'         => $updates['title'],
-                    'updated_by'    => $updates['updated_by']
-                ]);
-
             $result = $this->getDocumentById($document_id);
-            // just for sending media id for update
+            // getting media id for update
 
             $thumbnailConfig = Config::get('users.thumbnails.profile');
 
@@ -126,17 +124,21 @@
                 $this->_mediaService->editMedia(
                     $result->media_id,
                     [
-                    'uploadable_id'     => $document_id,
-                    'uploadable_type'   => Document::class,
-                    'collection'        => $updates['type'],
-                    'file'              => $updates['file']
+                        'uploadable_id'     => $document_id,
+                        'uploadable_type'   => Document::class,
+                        'collection'        => $updates['type'],
+                        'file'              => $updates['file']
                     ],
                     $thumbnailConfig
                 );
+
+                unset($updates['file']);
             }
 
+            Document::where('document_id', $document_id)
+                                ->update($updates);
+
             $result = $this->getDocumentById($document_id);
-            // received all updates
 
             return $result;
 

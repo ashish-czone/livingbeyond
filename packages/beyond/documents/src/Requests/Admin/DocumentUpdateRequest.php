@@ -1,31 +1,27 @@
 <?php
 namespace Beyond\Documents\Requests\Admin;
 
-use Illuminate\Foundation\Http\FormRequest;
+use Beyond\Documents\Requests\CommonRequest;
 
-class DocumentUpdateRequest extends FormRequest
+class DocumentUpdateRequest extends CommonRequest
 {
-    public function authorize()
-    {
-        return true;
-    }
 
     public function rules()
     {
-        return ['type'  => 'required|min:3',
-            'file'  => 'max:2100|mimes:jpeg,jpg,png,doc,pdf,xls',
-            'title' => 'required|min:5',
+        $this->appendRules([
             'user'  =>  'required|numeric'
-        ];
+        ]);
+
+        return $this->_rules;
     }
 
     public function messages()
     {
-        return ['type.required' => 'Please select document type.',
-            'title.required'    => 'Document title is required.',
-            'file.mimes'        => 'File Extension must be jpeg, jpg, png, doc, pdf, xls',
+        $this->appendMessages([
             'user.required'     =>  'Please select a user'
-        ];
+        ]);
+
+        return $this->_messages;
     }
 
 }

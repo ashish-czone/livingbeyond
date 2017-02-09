@@ -2,7 +2,7 @@
 namespace Beyond\Documents;
 
 use Beyond\Documents\Models\Document;
-use Beyond\Documents\Policies\DocumentPolicies;
+use Beyond\Documents\Policies\DocumentPolicy;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use Czone\Menu\Models\Menu;

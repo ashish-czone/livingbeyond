@@ -1,35 +1,30 @@
 <?php
 namespace Beyond\Documents\Requests\Admin;
 
-use Illuminate\Foundation\Http\FormRequest;
+use Beyond\Documents\Requests\CommonRequest;
 
-class DocumentRequest extends FormRequest{
+class DocumentRequest extends CommonRequest{
 
     public function rules()
     {
         //define validations
-
-        return [
-            'type'  => 'required|min:3',
-            'title' => 'required|min:5',
-            'file'  => 'required|max:2100|mimes:jpeg,jpg,png,doc,pdf,xls',
+        $this->appendRules([
+            'file'  => 'required',
             'user'  =>  'required|numeric'
-        ];
+        ]);
+
+        return $this->_rules;
     }
 
-    public function authorize()
-    {
-        return true;
-    }
 
     public function messages()
     {
         // override the validations messages
-        return [
-            'type.required'     => 'Please select document type.',
-            'title.required'    => 'Document title is required.',
+        $this->appendMessages([
             'file.required'     => 'Please select a file.',
             'user.required'     =>  'Please select a user'
-        ];
+        ]);
+
+        return $this->_messages;
     }
 }

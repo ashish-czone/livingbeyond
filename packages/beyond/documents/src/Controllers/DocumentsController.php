@@ -30,6 +30,7 @@ class DocumentsController extends Controller
     public function store(DocumentRequest $documentRequest)
     {
         $documentData = $documentRequest->all();
+        $documentData['owner_id']   = \Auth::id();
         $documentData['created_by'] = \Auth::id();
         $documentData['updated_by'] = \Auth::id();
         $document=$this->_documentService->addDocument($documentData);

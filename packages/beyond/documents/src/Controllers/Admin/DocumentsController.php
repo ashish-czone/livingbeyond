@@ -5,6 +5,7 @@
     use Beyond\Documents\Services\DocumentService;
     use Beyond\Documents\Requests\Admin\DocumentRequest;
     use Beyond\Documents\Requests\Admin\DocumentUpdateRequest;
+    use Illuminate\Session\Middleware\AuthenticateSession;
 
     class DocumentsController extends Controller
     {
@@ -33,7 +34,8 @@
         public function store(DocumentRequest $documentRequest)
         {
             $documentData = $documentRequest->all();
-            $documentData['created_by'] = $documentData['user'];
+            $documentData['owner_id']   = isset($documentData['user']) ? $documentData['user'] : \Auth::id();
+            $documentData['created_by'] = \Auth::id();
             $documentData['updated_by'] = \Auth::id();
             $document=$this->_documentService->addDocument($documentData);
 
@@ -47,11 +49,28 @@
             return response()->json(['success' => 1, 'document' => $document]);
         }
 
-        public function update(Document $document, DocumentUpdateRequest $request)
+        public function update(Document $document, DocumentUpdateRequest $documentUpdateRequest)
         {
-            $updates = $request->all();
-            $updates['updated_by'] = \Auth::id();
-            $document = $this->_documentService->updateDocument($document->document_id, $updates);
+            $updates = $documentUpdateRequest->all();
+
+            $aboutToUpdate=[
+                'type'          => $updates['type'],
+                'title'         => $updates['title']
+            ];
+
+            if(isset($updates['file']))
+            {
+                $aboutToUpdate['file']=$updates['file'];
+            }
+
+            if(isset($updates['user']))
+            {
+                // only for admin case
+                $aboutToUpdate['owner_id'] = $updates['user'];
+            }
+            $aboutToUpdate['updated_by'] = \Auth::id();
+
+            $document = $this->_documentService->updateDocument($document->document_id,  $aboutToUpdate);
 
             return response()->json(['success' => 1, 'document' => $document]);
         }
