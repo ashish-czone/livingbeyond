@@ -25,12 +25,13 @@
     </transition>
 </script>
 
+  <div class="container">
     <div id="documents-grid">
-        <button type="button" class="btn btn-primary btn-flat" style="float: right" @click="showPopUp()">Add New</button>
+        <button type="button" class="btn btn-primary btn-flat btn-block"  @click="showPopUp()">Add New</button>
         <form method="POST" @submit.prevent="">
         <table class="table table-bordered">
             <thead>
-            <tr>
+            <tr class="active">
                 <td>Sno</td>
                 <th>Title</th>
                 <th>Type</th>
@@ -115,7 +116,7 @@
         </modal>
         <!--POPUP CODE END---->
     </div>
-
+  </div>
 @stop
 
 @section('script')

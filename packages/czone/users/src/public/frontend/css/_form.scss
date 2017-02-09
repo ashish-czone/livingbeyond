@@ -1,6 +1,6 @@
 html{ height: 100%;}
 body{  height: 100%;}
-.cont{ position: relative; width: 80%;height: 100%;}
+.outer_wraper{ position: relative; width: 70%;height: 100%;}
 
 
 .center_wraper {@include centerer;

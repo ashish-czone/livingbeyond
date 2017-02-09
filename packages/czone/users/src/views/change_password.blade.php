@@ -1,7 +1,7 @@
 @extends('frontend::layouts.default')
 @section('content')
 
-<div id="change-password-container" class="container cont">
+<div id="change-password-container" class="container outer_wraper">
 
     <div class="center_wraper">
     <h3 class="heading">CHANGE PASSWORD</h3>
