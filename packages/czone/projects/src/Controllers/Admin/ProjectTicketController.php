@@ -63,6 +63,11 @@ class ProjectTicketController extends Controller
         return response()->json($response);
     }
 
+    public function destroy(Ticket $ticket){
 
+        $ticketId = $ticket->ticket_id;
+        $this->_ticketService->deleteTicket($ticketId);
+        return response()->json(['success' => 1]);
+    }
 
 }

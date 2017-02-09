@@ -16,12 +16,12 @@ class Ticket extends Model
     const PERMISSION_CAN_DELETE_TICKETS = 'tickets.can_delete_ticket';
 
 
-    protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
+    //protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 
 
     protected $fillable = ['name', 'email', 'message', 'title', 'user_id', 'ticketable_id', 'ticketable_type', 'closed', 'priority'];
 
-    public function getDeleteUrlAttribute(){
+    /*public function getDeleteUrlAttribute(){
         return route('admin.ticket.delete', $this->ticket_id);
     }
 
@@ -39,5 +39,5 @@ class Ticket extends Model
 
     public function getUpdateUrlAttribute(){
         return route('admin.projectTicket.update', ['projectTicket' => $this->ticket_id]);
-    }
+    }*/
 }

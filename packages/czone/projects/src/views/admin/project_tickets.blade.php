@@ -71,11 +71,11 @@
 
                             <td>
 
-                                <a href="#" @click.prevent="editProject(projectTicket.edit_url, projectTicket.update_url, index)">Update</a>
+                                <a href="#" @click.prevent="editProject(projectTicket.ticket_id, index)">Update</a>
                             </td>
                             <td>
 
-                                <a href="#" @click.prevent="deleteConfirmation(projectTicket.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a href="#" @click.prevent="deleteConfirmation(projectTicket.ticket_id, index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
@@ -94,7 +94,7 @@
                     <h3 slot="header">@{{ modalTitle }}</h3>
 
                     <div slot="body">
-                        <form method="POST" @submit.prevent="saveProject" v-if="!this.deleteUrl">
+                        <form method="POST" @submit.prevent="saveProject(projectTicket.title_id)" v-if="!this.deleteUrl">
 
                             <div class="form-group">
                                 <label>Project</label>
@@ -131,7 +131,7 @@
 
                             <div>
                                 <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
-                                <button class="btn btn-primary" @click.prevent="deleteProject"> Ok</button>
+                                <button class="btn btn-primary" @click.prevent="deleteProject(projectTicket.ticket_id)"> Ok</button>
                             </div>
                         </div>
                     </div>
@@ -159,10 +159,11 @@
                 projects: {!! $projects !!},
                 createUrl: '{!! route('admin.projectTicket.create') !!}',
                 saveUrl: '{!! route('admin.projectTicket.store') !!}',
+                editUrl: '{!! route('admin.projectTicket.edit', 'TICKET') !!}',
+                deleteUrl: '{!! route('admin.projectTicket.delete', 'TICKET') !!}',
+                updateUrl: '{!! route('admin.projectTicket.update', 'TICKET') !!}',
                 errors: [],
                 showModal: false,
-                deleteUrl: '',
-                updateUrl: '',
                 index: '',
                 modalTitle: '',
                 projectTicket: {},
@@ -185,9 +186,10 @@
                         this.$set(this, 'errors', response.data);
                     });
                 },
-                saveProject: function(){
-                    if(this.projectTicket.ticket_id){
-                        var url = this.updateUrl;
+                saveProject: function(id){
+                    if(id){
+                        var replacement = {TICKET: id};
+                        var url = this.routeUrl(this.updateUrl, replacement);
                     }else{
                         var url = this.saveUrl;
                     }
@@ -195,7 +197,7 @@
                     this.$http.post(url, this.projectTicket).then((response) => {
                         if(response.body.success){
                             this.showModal = false;
-                            if(this.projectTicket.ticket_id){
+                            if(id){
                                 this.projectTickets[this.index] = response.body.projectTicket;
                             }else{
                                 this.projectTickets.push(response.body.projectTicket);
@@ -210,9 +212,10 @@
                         this.$set(this, 'errors', response.data);
                     });
                 },
-                editProject: function(url, update_url, index){
-                    this.updateUrl = update_url;
-                    this.index = index;
+                editProject: function(id, index){
+
+                    var replacement = {TICKET: id};
+                    var url = this.routeUrl(this.editUrl, replacement);
 
                     this.$http.get(url).then((response) => {
                         if(response.body.success){
@@ -247,9 +250,10 @@
                     });
                 },
 
-                deleteConfirmation: function(url, index){
+                deleteConfirmation: function(id, index){
                     this.modalTitle = 'Delete Project Ticket';
-                    this.deleteUrl = url;
+                    var replacement = {TICKET: id};
+                    this.deleteUrl = this.routeUrl(this.deleteUrl, replacement);
                     this.index = index;
                     this.showModal = true;
                 }
