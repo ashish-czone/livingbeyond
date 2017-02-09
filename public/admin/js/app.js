@@ -90,7 +90,6 @@ __webpack_require__(6);
 
 window.Vue = __webpack_require__(16);
 __webpack_require__(15);
-
 /**
  * We'll register a HTTP interceptor to attach the "CSRF" header to each of
  * the outgoing requests issued by this application. The CSRF middleware
@@ -3835,9 +3834,6 @@ var __WEBPACK_AMD_DEFINE_RESULT__;;(function () {
 /* 11 */
 /***/ function(module, exports) {
 
-/**
- * Created by admin1 on 8/2/17.
- */
 Vue.prototype.routeUrl = function(url, replacements){
 
     url = url.replace(/\w+/g, function(all) { return replacements[all] || all; });
