@@ -16,25 +16,4 @@ class Subscription extends Model
 
     protected $fillable = ['subscription_type_id', 'user_id', 'starting_from', 'expiring_at', 'remarks', 'created_by'];
 
-    protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
-
-    public function getDeleteUrlAttribute(){
-        return route('admin.subscription.delete', $this->subscription_id);
-    }
-
-    public function getEditUrlAttribute(){
-        return route('admin.subscription.edit', ['subscription' => $this->subscription_id]);
-    }
-
-    public function getSaveUrlAttribute(){
-        return route('admin.subscription.store');
-    }
-
-    public function getCreateUrlAttribute(){
-        return route('admin.subscription.create');
-    }
-
-    public function getUpdateUrlAttribute(){
-        return route('admin.subscription.update', ['subscription' => $this->subscription_id]);
-    }
 }

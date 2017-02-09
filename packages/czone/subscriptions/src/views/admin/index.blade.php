@@ -104,11 +104,11 @@
 
                             <td align="center">
 
-                                <a href="#" @click.prevent="editSubscription(subscription.edit_url, subscription.update_url, index)">Update</a>
+                                <a href="#" @click.prevent="editSubscription(subscription.subscription_id, index)">Update</a>
                             </td>
                             <td align="center">
 
-                                <a href="#" @click.prevent="deleteConfirmation(subscription.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
@@ -125,7 +125,7 @@
                     <h3 slot="header">@{{ modalTitle }}</h3>
 
                     <div slot="body">
-                        <form method="POST" @submit.prevent="saveSubscription" v-if="!this.deleteUrl">
+                        <form method="POST" @submit.prevent="saveSubscription(subscription.subscription_id)" v-if="!this.showDeleteModal">
 
                             <div class="form-group">
                                 <label>Email</label>
@@ -167,11 +167,11 @@
                                 </p>
                             </div>
 
-                            <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
+                            <button class="btn btn-primary" @click.prevent="showModal = showDeleteModal = false"> Cancel</button>
                             <button type="submit" class="btn btn-primary"> Submit</button>
                         </form>
 
-                        <div v-if="this.deleteUrl">
+                        <div v-if="this.showDeleteModal">
                             Are you sure want to delete this subscription.
 
                             <div>
@@ -205,10 +205,12 @@
                 createUrl: '{!! route('admin.subscription.create') !!}',
                 saveUrl: '{!! route('admin.subscription.store') !!}',
                 searchUrl: '{!! route('admin.subscription.search') !!}',
+                deleteUrl: '{!! route('admin.subscription.delete', 'SUBSCRIPTION') !!}',
+                updateUrl: '{!! route('admin.subscription.update', 'SUBSCRIPTION') !!}',
+                editUrl: '{!! route('admin.subscription.edit', 'SUBSCRIPTION') !!}',
                 errors: [],
                 showModal: false,
-                deleteUrl: '',
-                updateUrl: '',
+                showDeleteModal: false,
                 index: '',
                 modalTitle: '',
                 subscription: {},
@@ -223,7 +225,6 @@
                         if(response.body.success){
                             this.showModal = true;
                             this.modalTitle = 'Add Subscription';
-                            this.deleteUrl = '';
                             this.subscription = {};
                         }else{
                             this.$set(this, 'errors', response.body.message);
@@ -234,9 +235,10 @@
                         this.$set(this, 'errors', response.data);
                     });
                 },
-                saveSubscription: function(){
-                    if(this.subscription.subscription_id){
-                        var url = this.updateUrl;
+                saveSubscription: function(id){
+
+                    if(id){
+                        var url = this.routeUrl(this.updateUrl, {SUBSCRIPTION: id});
                     }else{
                         var url = this.saveUrl;
                     }
@@ -244,7 +246,7 @@
                     this.$http.post(url, this.subscription).then((response) => {
                         if(response.body.success){
                             this.showModal = false;
-                            if(this.subscription.subscription_id){
+                            if(id){
                                 this.subscriptions[this.index] = response.body.subscription;
                             }else{
                                 this.subscriptions.push(response.body.subscription);
@@ -259,16 +261,16 @@
                         this.$set(this, 'errors', response.data);
                     });
                 },
-                editSubscription: function(url, update_url, index){
-                    this.updateUrl = update_url;
-                    this.index = index;
+                editSubscription: function(id, index){
+
+                    var url = this.routeUrl(this.editUrl, {SUBSCRIPTION: id});
 
                     this.$http.get(url).then((response) => {
                         if(response.body.success){
                             this.modalTitle = 'Edit Subscription';
-                            this.deleteUrl = '';
                             this.showModal = true;
                             this.subscription = response.body.subscription;
+                            this.index = index;
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }
@@ -282,13 +284,17 @@
 
                 deleteSubscription: function () {
 
-                    this.$http.post(this.deleteUrl, {}).then(function (response) {
+                    var subscriptionId= this.subscriptions[this.index].subscription_id;
+                    var url = this.routeUrl(this.deleteUrl, {SUBSCRIPTION: subscriptionId});
+
+                    this.$http.post(url, {}).then(function (response) {
                         if(response.body.success){
                             this.subscriptions.splice(this.index, 1);
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }
                         this.showModal = false;
+                        this.showDeleteModal = false;
 
                     }, (response) => {
                         // error callback
@@ -296,11 +302,11 @@
                     });
                 },
 
-                deleteConfirmation: function(url, index){
+                deleteConfirmation: function(index){
                     this.modalTitle = 'Delete Subscription';
-                    this.deleteUrl = url;
                     this.index = index;
                     this.showModal = true;
+                    this.showDeleteModal = true;
                 },
                 toggleFilter: function(){
                     this.showFilter = !this.showFilter;

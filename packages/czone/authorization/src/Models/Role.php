@@ -15,43 +15,5 @@ class Role extends Model
     const PERMISSION_CAN_EDIT_ROLES = 'roles.can_edit_role';
     const PERMISSION_CAN_DELETE_ROLES = 'roles.can_delete_role';
 
-    protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 
-    public static $validationRules = [
-
-        'title' => 'required|unique:authorization_role',
-
-    ];
-
-    public static $validationMessages = [
-
-        'title.required' => "Please enter 'Name'.",
-
-    ];
-
-    public function getDeleteUrlAttribute(){
-        return route('admin.role.delete', $this->role_id);
-    }
-
-    public function getEditUrlAttribute(){
-        return route('admin.role.edit', $this->role_id);
-    }
-
-    public function getSaveUrlAttribute(){
-        return route('admin.role.store');
-    }
-
-    public function getCreateUrlAttribute(){
-        return route('admin.role.create');
-    }
-
-    public function getUpdateUrlAttribute(){
-        return route('admin.role.update', $this->role_id);
-    }
-
-    public static function hasPermission($permission_arr = [], $user_id = NULL )
-    {
-
-
-    }
 }

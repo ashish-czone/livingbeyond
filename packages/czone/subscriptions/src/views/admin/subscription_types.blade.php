@@ -75,11 +75,11 @@
                             <td>@{{ subscriptionType.amount }}</td>
                             <td align="center">
 
-                                <a href="#" @click.prevent="editSubscription(subscriptionType.edit_url, subscriptionType.update_url, index)">Update</a>
+                                <a href="#" @click.prevent="editSubscription(subscriptionType.subscription_type_id, index)">Update</a>
                             </td>
                             <td align="center">
 
-                                <a href="#" @click.prevent="deleteConfirmation(subscriptionType.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
@@ -96,7 +96,7 @@
                     <h3 slot="header">@{{ modalTitle }}</h3>
 
                     <div slot="body">
-                        <form method="POST" @submit.prevent="saveSubscription" v-if="!this.deleteUrl">
+                        <form method="POST" @submit.prevent="saveSubscription(subscriptionType.subscription_type_id)" v-if="!this.showDeleteModal">
 
                             <div class="form-group">
                                 <label>Title</label>
@@ -141,11 +141,11 @@
                             <button type="submit" class="btn btn-primary"> Submit</button>
                         </form>
 
-                        <div v-if="this.deleteUrl">
+                        <div v-if="this.showDeleteModal">
                             Are you sure want to delete this subscription type.
 
                             <div>
-                                <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
+                                <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
                                 <button class="btn btn-primary" @click.prevent="deleteSubscription"> Ok</button>
                             </div>
                         </div>
@@ -174,10 +174,12 @@
             durationTypes: {!! $durationTypes or '' !!},
             createUrl: '{!! route('admin.subscriptionType.create') !!}',
             saveUrl: '{!! route('admin.subscriptionType.store') !!}',
+            deleteUrl: '{!! route('admin.subscriptionType.delete', 'SUBSCRIPTION_TYPE') !!}',
+            updateUrl: '{!! route('admin.subscriptionType.update', 'SUBSCRIPTION_TYPE') !!}',
+            editUrl: '{!! route('admin.subscriptionType.edit', 'SUBSCRIPTION_TYPE') !!}',
             errors: [],
             showModal: false,
-            deleteUrl: '',
-            updateUrl: '',
+            showDeleteModal: false,
             index: '',
             modalTitle: '',
             subscriptionType: {}
@@ -189,7 +191,6 @@
                     if(response.body.success){
                         this.showModal = true;
                         this.modalTitle = 'Add Subscription Type';
-                        this.deleteUrl = '';
                         this.subscriptionType = {};
                         this.subscriptionType.duration_type = 'M';
                     }else{
@@ -201,17 +202,18 @@
                     this.$set(this, 'errors', response.data);
                 });
             },
-            saveSubscription: function(){
-                if(this.subscriptionType.subscription_type_id){
-                    var url = this.updateUrl;
+            saveSubscription: function(id){
+
+                if(id){
+                    var url = this.routeUrl(this.updateUrl, {SUBSCRIPTION_TYPE: id});
                 }else{
                     var url = this.saveUrl;
                 }
-                console.log(this.subscriptionType);
+
                 this.$http.post(url, this.subscriptionType).then((response) => {
                     if(response.body.success){
                         this.showModal = false;
-                        if(this.subscriptionType.subscription_type_id){
+                        if(id){
                             this.subscriptionTypes[this.index] = response.body.subscriptionType;
                         }else{
                             this.subscriptionTypes.push(response.body.subscriptionType);
@@ -226,16 +228,16 @@
                     this.$set(this, 'errors', response.data);
                 });
             },
-            editSubscription: function(url, update_url, index){
-                this.updateUrl = update_url;
-                this.index = index;
+            editSubscription: function(id, index){
+
+                var url = this.routeUrl(this.editUrl, {SUBSCRIPTION_TYPE: id});
 
                 this.$http.get(url).then((response) => {
                     if(response.body.success){
                         this.modalTitle = 'Edit Subscription Type';
-                        this.deleteUrl = '';
                         this.showModal = true;
                         this.subscriptionType = response.body.subscriptionType;
+                        this.index = index;
                     }else{
                         this.$set(this, 'errors', response.body.message);
                     }
@@ -249,13 +251,18 @@
 
             deleteSubscription: function () {
 
-                this.$http.post(this.deleteUrl, {}).then(function (response) {
+                var subscriptionTypeId= this.subscriptionTypes[this.index].subscription_type_id;
+                var url = this.routeUrl(this.deleteUrl, {SUBSCRIPTION_TYPE: subscriptionTypeId});
+
+                this.$http.post(url, {}).then(function (response) {
+
                     if(response.body.success){
                         this.subscriptionTypes.splice(this.index, 1);
                     }else{
                         this.$set(this, 'errors', response.body.message);
                     }
                     this.showModal = false;
+                    this.showDeleteModal = false;
 
                 }, (response) => {
                     // error callback
@@ -263,11 +270,11 @@
                 });
             },
 
-            deleteConfirmation: function(url, index){
+            deleteConfirmation: function(index){
                 this.modalTitle = 'Delete Subscription Type';
-                this.deleteUrl = url;
                 this.index = index;
                 this.showModal = true;
+                this.showDeleteModal = true;
             }
         }
     })

@@ -27,25 +27,11 @@ class User extends Eloquent implements Authenticatable,CanResetPasswordContract
     const STATUS_ACTIVE = 'active';
     const STATUS_PENDING = 'pending';
 
-    protected $appends = ['edit_url', 'update_url', 'delete_url'];
-
     protected $fillable = ['email', 'name', 'mobile', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'pan', 'aadhaar'];
 
     protected $hidden = [
         'password', 'remember_token',
     ];
-
-    public function getDeleteUrlAttribute(){
-        return route('admin.user.delete', $this->id);
-    }
-
-    public function getEditUrlAttribute(){
-        return route('admin.user.edit', $this->id);
-    }
-
-    public function getUpdateUrlAttribute(){
-        return route('admin.user.update', $this->id);
-    }
 
 
     public function login(array $data) {

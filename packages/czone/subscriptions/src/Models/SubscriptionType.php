@@ -16,26 +16,5 @@ class SubscriptionType extends Model
 
     protected $fillable = ['title', 'description', 'duration_type', 'duration', 'amount', 'created_by'];
 
-    protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
-
-    public function getDeleteUrlAttribute(){
-        return route('admin.subscriptionType.delete', $this->subscription_type_id);
-    }
-
-    public function getEditUrlAttribute(){
-        return route('admin.subscriptionType.edit', $this->subscription_type_id);
-    }
-
-    public function getSaveUrlAttribute(){
-        return route('admin.subscriptionType.store');
-    }
-
-    public function getCreateUrlAttribute(){
-        return route('admin.subscriptionType.create');
-    }
-
-    public function getUpdateUrlAttribute(){
-        return route('admin.subscriptionType.update', ['subscriptionType' => $this->subscription_type_id]);
-    }
 
 }

@@ -98,10 +98,10 @@
                             <td>@{{user.email}}</td>
 
                             <td>
-                                <a @click.prevent="editUser(user.edit_url, user.update_url, index)">Update</a>
+                                <a @click.prevent="editUser(user.id, index)">Update</a>
                             </td>
                             <td>
-                                <a @click.prevent="deleteConfirmation(user.delete_url, index)">Delete</a>
+                                <a @click.prevent="deleteConfirmation(index)">Delete</a>
                             </td>
                         </tr>
 
@@ -122,7 +122,7 @@
         <h3 slot="header">@{{ modalTitle }}</h3>
 
         <div slot="body">
-            <form method="POST" @submit.prevent="updateUser" v-if="!this.deleteUrl">
+            <form method="POST" @submit.prevent="updateUser(user.id)" v-if="!this.showDeleteModal">
 
                 <div class="form-group">
                     <label>Role</label>
@@ -168,11 +168,11 @@
                 <button type="submit" class="btn btn-primary"> Submit</button>
             </form>
 
-            <div v-if="this.deleteUrl">
+            <div v-if="this.showDeleteModal">
                 Are you sure want to delete this <span v-if="type">customer</span><span v-else>user</span>.
 
                 <div>
-                    <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
+                    <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
                     <button class="btn btn-primary" @click.prevent="deleteUser"> Ok</button>
                 </div>
             </div>
@@ -200,11 +200,13 @@
                 roles: {!! $roles or '' !!},
                 type: '{!! $type or '' !!}',
                 searchUrl: '{!! route('admin.user.search') !!}',
+                editUrl: '{!! route('admin.user.edit', 'USER') !!}',
+                updateUrl: '{!! route('admin.user.update', 'USER') !!}',
+                deleteUrl: '{!! route('admin.user.delete', 'USER') !!}',
                 userRole: '',
                 showModal: false,
+                showDeleteModal: false,
                 user: {},
-                saveUrl: '',
-                deleteUrl: '',
                 index: '',
                 // array to hold form errors
                 errors: [],
@@ -215,9 +217,14 @@
             },
             methods: {
                 deleteUser: function () {
-                    this.$http.post(this.deleteUrl, {}).then( (response) => {
+
+                    var userId = this.users[this.index].id;
+                    var url = this.routeUrl(this.deleteUrl, {USER: userId});
+
+                    this.$http.post(url, {}).then( (response) => {
                         if(response.body.success){
                             this.showModal = false;
+                            this.showDeleteModal = false;
                             this.users.splice(this.index, 1);
                         }else{
                             this.$set(this, 'errors', response.data);
@@ -228,28 +235,31 @@
                         this.$set(this, 'errors', response.body.message);
                     })
                 },
-                editUser: function(url, update_url, index){
-                    let user = this.users[index];
-                    this.saveUrl = update_url;
-                    this.index = index;
+                editUser: function(id, index){
+
+                    var url = this.routeUrl(this.editUrl, {USER: id});
                     this.modalTitle = (this.type == 'customer')? 'Edit Customer': 'Edit User';
 
                     this.$http.get(url).then((response) => {
                         this.showModal = true;
                         this.user = response.body.user;
-                        this.userRole = response.body.userRole.role_id;
+                        this.userRole = response.body.userRole;
+                        this.index = index;
 
                     }, (response) => {
                         // error callback
                     });
 
                 },
-                updateUser: function(){
-                    console.log(this.user);
+                updateUser: function(id){
+
                     if(this.userRole){
                         this.user.user_role = this.userRole;
                     }
-                    this.$http.post(this.saveUrl, this.user).then((response) => {
+
+                    var url = this.routeUrl(this.updateUrl, {USER: id});
+
+                    this.$http.post(url, this.user).then((response) => {
                         if(response.body.success){
                             this.showModal = false;
                             this.users[this.index] = response.body.user;
@@ -263,10 +273,10 @@
                     });
 
                 },
-                deleteConfirmation: function(url, index){
-                    this.deleteUrl = url;
+                deleteConfirmation: function(index){
                     this.index = index;
                     this.showModal = true;
+                    this.showDeleteModal = true;
                     this.modalTitle = (this.type == 'customer')? 'Delete Customer': 'Delete User';
                 },
                 toggleFilter: function(){

@@ -79,7 +79,7 @@
                             <td>@{{template.subject}}</td>
                             <td>
 
-                                <a href="#" @click.prevent="editTemplate(template.edit_url, template.update_url, index)">Update</a>
+                                <a href="#" @click.prevent="editTemplate(template.template_id, index)">Update</a>
                             </td>
                         </tr>
 
@@ -89,7 +89,7 @@
 
                 <modal v-if="showModal" @close="showModal = false">
                 <div slot="body">
-                    <form method="POST" @submit.prevent="updateTemplate">
+                    <form method="POST" @submit.prevent="updateTemplate(template.template_id)">
 
                         <div class="form-group">
                             <label>Event : @{{ template.name }}</label>
@@ -141,6 +141,8 @@
             el: '#templates-grid',
             data: {
                 templates: {!! $templates !!},
+                editUrl: '{!! route('admin.template.edit', 'TEMPLATE') !!}',
+                updateUrl: '{!! route('admin.template.update', 'TEMPLATE') !!}',
                 errors: [],
                 showModal: false,
                 saveUrl: '',
@@ -148,9 +150,11 @@
                 template: {}
             },
             methods: {
-                updateTemplate: function () {
+                updateTemplate: function (id) {
 
-                    this.$http.post(this.saveUrl, this.template).then(function (response) {
+                    var url = this.routeUrl(this.updateUrl, {TEMPLATE: id});
+
+                    this.$http.post(url, this.template).then(function (response) {
                         if(response.body.success){
                             this.showModal = false;
                             this.templates[this.index] = response.body.template;
@@ -164,13 +168,14 @@
                     });
                 },
 
-                editTemplate: function(edit_url, update_url, index){
+                editTemplate: function(id, index){
 
-                    this.$http.get(edit_url).then((response) => {
+                    var url = this.routeUrl(this.editUrl, {TEMPLATE: id});
+
+                    this.$http.get(url).then((response) => {
                         if(response.body.success){
                             this.showModal = true;
                             this.index = index;
-                            this.saveUrl = update_url;
                             this.template = response.body.template;
                         }else{
                             this.$set(this, 'errors', response.body.message);

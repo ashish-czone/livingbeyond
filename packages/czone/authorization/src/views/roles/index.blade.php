@@ -38,7 +38,7 @@
 
     <div class="box" id="roles-grid">
         <div class="box-header with-border">
-          <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createRole(roles[0].create_url, roles[0].save_url)">Add New</button>
+          <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createRole()">Add New</button>
 
         </div>
 
@@ -55,10 +55,10 @@
                 <tr v-for="(role, index) in roles">
                     <td>@{{role.title}}</td>
                     <td>
-                        <a @click="editRole(role.edit_url, role.update_url, index)">Update</a>
+                        <a @click="editRole(role.role_id, index)">Update</a>
                     </td>
                     <td>
-                        <a @click.prevent="deleteConfirmation(role.delete_url, index)">Delete</a>
+                        <a @click.prevent="deleteConfirmation(index)">Delete</a>
                     </td>
                 </tr>
                 </tbody>
@@ -73,7 +73,7 @@
         <h3 slot="header">@{{ modalTitle }}</h3>
 
         <div slot="body">
-            <form method="POST" @submit.prevent="saveRole" v-if="!this.deleteUrl">
+            <form method="POST" @submit.prevent="saveRole(role.role_id)" v-if="!this.showDeleteModal">
 
                 <div class="form-group">
                     <label>Title</label>
@@ -117,11 +117,11 @@
                 <button type="submit" class="btn btn-primary"> Submit</button>
             </form>
 
-            <div v-if="this.deleteUrl">
+            <div v-if="this.showDeleteModal">
                 Are you sure want to delete this role.
 
                 <div>
-                    <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
+                    <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
                     <button class="btn btn-primary" @click.prevent="deleteRole"> Ok</button>
                 </div>
             </div>
@@ -147,27 +147,30 @@
         el: '#roles-grid',
         data: {
             roles: {!! $roles or '' !!},
+            createUrl: '{!! route('admin.role.create') !!}',
+            saveUrl: '{!! route('admin.role.store') !!}',
+            editUrl: '{!! route('admin.role.edit', 'ROLE') !!}',
+            deleteUrl: '{!! route('admin.role.delete', 'ROLE') !!}',
+            updateUrl: '{!! route('admin.role.update', 'ROLE') !!}',
             showModal: false,
+            showDeleteModal: false,
             role: {},
             groups: {},
             permissions: {},
             rolePermission: [],
-            saveUrl: '',
             index: '',
             // array to hold form errors
             errors: [],
             selectedGroups: [],
             modalTitle: '',
-            deleteUrl: ''
         },
         methods: {
 
-            createRole: function(create_url, save_url){
-                this.saveUrl = save_url;
-                this.$http.get(create_url).then((response) => {
+            createRole: function(){
+
+                this.$http.get(this.createUrl).then((response) => {
                     if(response.body.success){
                         this.modalTitle = 'Add Role';
-                        this.deleteUrl = '';
                         this.showModal = true;
                         this.groups = response.body.groups;
                         this.permissions = response.body.permissions;
@@ -182,14 +185,14 @@
                     this.$set(this, 'errors', response.data);
                 });
             },
-            editRole: function(url, update_url, index){
-                this.saveUrl = update_url;
+            editRole: function(id, index){
+
                 this.index = index;
+                var url = this.routeUrl(this.editUrl, {ROLE: id});
 
                 this.$http.get(url).then((response) => {
                     if(response.body.success){
                         this.modalTitle = 'Edit Role';
-                        this.deleteUrl = '';
                         this.showModal = true;
                         this.role = response.body.role;
                         this.groups = response.body.groups;
@@ -205,13 +208,21 @@
                 });
 
             },
-            saveRole: function(){
+            saveRole: function(id){
+
+                if(id){
+                    var url = this.routeUrl(this.updateUrl, {ROLE: id});
+                }else{
+                    var url = this.saveUrl;
+                }
+
                 this.role.rolePermission = this.rolePermission;
                 this.role.admin = (this.role.admin) ? 1: 0;
-                this.$http.post(this.saveUrl, this.role).then((response) => {
+
+                this.$http.post(url, this.role).then((response) => {
                     if(response.body.success){
                         this.showModal = false;
-                        if(this.role.role_id){
+                        if(id){
                             this.roles[this.index] = response.body.role;
                         }else{
                             this.roles.push(response.body.role);
@@ -226,20 +237,25 @@
                     this.$set(this, 'errors', response.data);
                 });
             },
-            deleteConfirmation: function(delete_url, index){
+            deleteConfirmation: function(index){
                 this.modalTitle = 'Delete Role';
                 this.showModal = true;
+                this.showDeleteModal = true;
                 this.index = index;
-                this.deleteUrl = delete_url;
             },
             deleteRole: function(){
-                this.$http.post(this.deleteUrl, {}).then(function (response) {
+
+                var roleId= this.roles[this.index].role_id;
+                var url = this.routeUrl(this.deleteUrl, {ROLE: roleId});
+
+                this.$http.post(url, {}).then(function (response) {
                     if(response.body.success){
                         this.roles.splice(this.index, 1);
                     }else{
                         this.$set(this, 'errors', response.body.message);
                     }
                     this.showModal = false;
+                    this.showDeleteModal = false;
 
                 }, (response) => {
                     // error callback

@@ -106,7 +106,7 @@
                             <td>@{{ticket.message}}</td>
                             <td align="center">
 
-                                <a href="#" @click.prevent="deleteConfirmation(ticket.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
@@ -120,7 +120,7 @@
 
                 <modal v-if="showModal" @close="showModal = false">
                     <div slot="footer">
-                        <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
+                        <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
                         <button class="btn btn-primary" @click.prevent="deleteTicket"> Ok</button>
                     </div>
                 </modal>
@@ -145,9 +145,10 @@
         data: {
             tickets: {!! $tickets !!},
             searchUrl: '{!! route('admin.ticket.search') !!}',
+            deleteUrl: '{!! route('admin.ticket.delete', 'TICKET') !!}',
             errors: [],
             showModal: false,
-            deleteUrl: '',
+            showDeleteModal: false,
             index: '',
             filter: {},
             showFilter: false,
@@ -156,13 +157,17 @@
         methods: {
             deleteTicket: function () {
 
-                this.$http.post(this.deleteUrl, {}).then(function (response) {
+                var ticketId= this.tickets[this.index].ticket_id;
+                var url = this.routeUrl(this.deleteUrl, {TICKET: ticketId});
+
+                this.$http.post(url, {}).then(function (response) {
                     if(response.body.success){
                         this.tickets.splice(this.index, 1);
                     }else{
                         this.$set(this, 'errors', response.body.message);
                     }
                     this.showModal = false;
+                    this.showDeleteModal = false;
 
                 }, (response) => {
                     // error callback
@@ -170,10 +175,10 @@
                 });
             },
 
-            deleteConfirmation: function(url, index){
-                this.deleteUrl = url;
+            deleteConfirmation: function(index){
                 this.index = index;
                 this.showModal = true;
+                this.showDeleteModal =true;
             },
             toggleFilter: function(){
                 this.showFilter = !this.showFilter;
