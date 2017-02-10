@@ -5,9 +5,7 @@
         <?php echo $title; ?>
     </h1>
 </section>
-<style>.errors{
-        color: #ff0000;
-    }</style>
+
 <!-- template for the modal component -->
 <script type="text/x-template" id="modal-template">
     <transition name="modal">

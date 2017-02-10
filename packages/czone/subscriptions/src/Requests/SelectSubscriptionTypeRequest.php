@@ -14,8 +14,7 @@ class SelectSubscriptionTypeRequest extends FormRequest{
             'mobile' => 'required|regex:/[0-9]{10}/',
             'pan' => 'required',
             'aadhaar' => 'required',
-            'subscription_type_id' => 'required',
-            'file' => 'required'
+            'subscription_type_id' => 'required'
         ];
     }
 
