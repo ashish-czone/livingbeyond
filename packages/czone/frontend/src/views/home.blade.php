@@ -1,4 +1,7 @@
 @extends('frontend::layouts.default')
+@section('slider')
+<?php echo view("frontend::elements.slider"); ?>
+@endsection
 @section('content')
 
 
