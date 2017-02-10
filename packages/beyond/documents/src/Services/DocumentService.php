@@ -29,7 +29,7 @@
 
         protected function getBaseQuery()
         {
-            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.owner_id as user', 'media.id as media_id', 'media.file_path')
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.file_path', 'media.id as media_id')
                     ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');
         }
 
@@ -44,17 +44,15 @@
         protected function adminSelect()
         {
             return self::getBaseQuery()
-                        ->addSelect('users.name as created_name', 'updated_users.name as updated_name','owner_users.name as owner_name')
+                        ->addSelect('documents.owner_id as user', 'users.name as created_name', 'updated_users.name as updated_name','owner_users.name as owner_name', 'media.id as media_id')
                         ->leftJoin('users', 'users.id', '=', 'documents.created_by')
                 /*for created by id to name text*/
 
                         ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by')
+                /*for created id to name text*/
 
-                        ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
+                        ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
                 /*for owner id to name text*/
-
-                        ->orderBy('documents.document_id', 'desc');
-
         }
 
         /*
@@ -66,8 +64,7 @@
         protected function userSelect()
         {
             return self::getBaseQuery()
-                        ->where('documents.owner_id', '=', Auth::user()->id)
-                        ->orderBy('document_id', 'desc');
+                        ->where('documents.owner_id', '=', Auth::user()->id);
         }
 
         public function addDocument(array $data)

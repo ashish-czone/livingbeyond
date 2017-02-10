@@ -169,7 +169,10 @@
                                 //console.log(response.body.document);
                                 if(response.body.success==1)
                                 {
-                                    this.document=response.body.document;
+                                    //this.document=response.body.document;
+                                    this.document.type=response.body.document.type
+                                    this.document.title=response.body.document.title
+                                    this.document.file_path=response.body.document.file_path
                                     this.showModal = true;
                                     this.deleteUrl = '';
                                 }else{
@@ -229,6 +232,7 @@
 
                     saveDocument: function(){
                         for(var i in this.document){
+                            if(i!='file_path')
                             this.formData.append(i, this.document[i]);
                         }
 
@@ -246,10 +250,11 @@
 
                             if(response.body.success==1)
                             {
-                                if(this.document.document_id)
+                                if(this.document.file_path)
                                 {
                                     this.documents[this.index] = response.body.document;
                                     this.clearProps()
+
                                 }
                                 else
                                 {

@@ -45,9 +45,10 @@ class DocumentsController extends Controller
         return response()->json(['success' => 1, 'document' => $document]);
     }
 
-    public function update(Document $document, DocumentUpdateRequest $request)
+    public function update(Document $document, DocumentUpdateRequest $documentUpdateRequest)
     {
-        $updates = $request->all();
+
+        $updates = $documentUpdateRequest->all();
         $updates['updated_by'] = \Auth::id();
         $document = $this->_documentService->updateDocument($document->document_id, $updates);
 
