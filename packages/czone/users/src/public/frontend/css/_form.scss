@@ -3,7 +3,7 @@ body{  height: 100%;}
 .outer_wraper{ position: relative; width: 70%;height: 100%;}
 
 
-.center_wraper {@include centerer;
+.center_wraper {@include center;
                   background: #f5f5f5;
                   padding: 2%;
                   border: 2px solid #555;

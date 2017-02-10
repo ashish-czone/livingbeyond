@@ -14,13 +14,15 @@ require('./bootstrap');
 
 require('../../../../core/src/public/js/main');
 require('./main');
-require('../../../../ticket/src/public/frontend/js/main');
+//require('../../../../ticket/src/public/frontend/js/main');
 
 
 
 
+/*
 Vue.component('todo-item', {
     template: '<li>This is a todo</li>'
 })
 Vue.component('FormError', require('./components/FormError.vue'));
 Vue.component('example', require('./components/Example.vue'));
+*/

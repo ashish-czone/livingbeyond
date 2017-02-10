@@ -1,4 +1,4 @@
-@extends('frontend::layouts.default')
+@extends('frontend::layouts.inner_layout')
 @section('content')
 
 <div class="container outer_wraper ">
