@@ -47,7 +47,7 @@
                 <td>@{{ doc.type }}</td>
                 <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                 <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
-                <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)">delete</i></a></td>
+                <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o">delete</i></a></td>
             </tr>
             <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
             </tbody>
@@ -144,6 +144,7 @@
                 },
                 methods:{
                     showPopUp: function(){
+                        this.clearProps()
                         this.modalTitle="Add Document";
                         this.showModal=true;
                         this.document={type:'',title:''};
@@ -151,7 +152,8 @@
                     },//end of showPopUp
 
                     editDocument: function(url,updturl,index){
-                        this.modelTitle="Edit Document";
+                        this.clearProps();
+                        this.modalTitle="Edit Document";
                         this.updateUrl=updturl;
                         this.index=index;
                         if(url!='')
@@ -168,7 +170,10 @@
                                 //console.log(response.body.document);
                                 if(response.body.success==1)
                                 {
-                                    this.document=response.body.document;
+                                    //this.document=response.body.document;
+                                    this.document.type=response.body.document.type
+                                    this.document.title=response.body.document.title
+                                    this.document.file_path=response.body.document.file_path
                                     this.showModal = true;
                                     this.deleteUrl = '';
                                 }else{
@@ -228,6 +233,7 @@
 
                     saveDocument: function(){
                         for(var i in this.document){
+                            if(i!='file_path')
                             this.formData.append(i, this.document[i]);
                         }
 
@@ -245,10 +251,11 @@
 
                             if(response.body.success==1)
                             {
-                                if(this.document.document_id)
+                                if(this.document.file_path)
                                 {
                                     this.documents[this.index] = response.body.document;
                                     this.clearProps()
+
                                 }
                                 else
                                 {
@@ -282,7 +289,7 @@
                         this.document={type:'',title:'',file_path:''}
                         this.errors={type:'',title:'',file:''}
                         index:''
-                        this.modelTitle=''
+                        this.modalTitle=''
                         this.message=''
                     }// end of clearprops
                 }//end of methods

@@ -132,6 +132,8 @@
                                 <p class="control has-icon has-icon-right">
                                     <input type="text" name="user_id" class="form-control" v-model="subscription.user_id" value="">
                                 </p>
+
+
                             </div>
 
                             <div class="form-group">

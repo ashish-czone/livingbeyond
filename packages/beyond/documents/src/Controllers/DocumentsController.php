@@ -3,9 +3,9 @@ namespace Beyond\Documents\Controllers;
 
 use App\Http\Controllers\Controller;
 use Beyond\Documents\Requests\DocumentRequest;
+use Beyond\Documents\Requests\DocumentUpdateRequest;
 use Beyond\Documents\Services\DocumentService;
 use Beyond\Documents\Models\Document;
-use Request;
 
 
 class DocumentsController extends Controller
@@ -19,10 +19,10 @@ class DocumentsController extends Controller
 
     public function index()
     {
-        $documentTypes = ($this->_documentService->getDocumentTypes());
+        $documentTypes = $this->_documentService->getDocumentTypes();
         $documents = $this->_documentService->getAllDocuments();
 
-        return view('documents::index',compact('documentTypes','documents'));
+        return view('documents::index', compact('documentTypes','documents'));
     }
 
 
@@ -30,6 +30,7 @@ class DocumentsController extends Controller
     public function store(DocumentRequest $documentRequest)
     {
         $documentData = $documentRequest->all();
+        $documentData['owner_id']   = \Auth::id();
         $documentData['created_by'] = \Auth::id();
         $documentData['updated_by'] = \Auth::id();
         $document=$this->_documentService->addDocument($documentData);
@@ -44,9 +45,10 @@ class DocumentsController extends Controller
         return response()->json(['success' => 1, 'document' => $document]);
     }
 
-    public function update(Document $document)
+    public function update(Document $document, DocumentUpdateRequest $documentUpdateRequest)
     {
-        $updates = Request::all();
+
+        $updates = $documentUpdateRequest->all();
         $updates['updated_by'] = \Auth::id();
         $document = $this->_documentService->updateDocument($document->document_id, $updates);
 

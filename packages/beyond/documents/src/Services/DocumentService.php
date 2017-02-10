@@ -2,6 +2,9 @@
     namespace Beyond\Documents\Services;
     use Beyond\Documents\Models\Document;
     use Czone\Media\Services\MediaService;
+    use Illuminate\Support\Facades\Auth;
+    use Czone\Users\Models\User;
+
     use Config;
 
     class DocumentService
@@ -24,6 +27,46 @@
             ];
         }
 
+        protected function getBaseQuery()
+        {
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.file_path', 'media.id as media_id')
+                    ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');
+        }
+
+        /*
+         * owner_name,created_name and updated_name included in result
+         *
+         *  returns all records in documents table
+         *
+         * Note: must be used in controller for admin group
+         * */
+
+        protected function adminSelect()
+        {
+            return self::getBaseQuery()
+                        ->addSelect('documents.owner_id as user', 'users.name as created_name', 'updated_users.name as updated_name','owner_users.name as owner_name', 'media.id as media_id')
+                        ->leftJoin('users', 'users.id', '=', 'documents.created_by')
+                /*for created by id to name text*/
+
+                        ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by')
+                /*for created id to name text*/
+
+                        ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
+                /*for owner id to name text*/
+        }
+
+        /*
+         * created_by and updated_by not included in result
+         *
+         * returns all records of current logged in user only
+         * */
+
+        protected function userSelect()
+        {
+            return self::getBaseQuery()
+                        ->where('documents.owner_id', '=', Auth::user()->id);
+        }
+
         public function addDocument(array $data)
         {
             $document = Document::create($data);
@@ -44,9 +87,7 @@
 
         public function getAllDocuments()
         {
-            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')
-                ->join('media as mid','mid.uploadable_id','=','document_id')
-                ->orderBy('document_id', 'desc');
+            $query = Auth::user()->admin ? self::adminSelect() : self::userSelect();
 
             $result = $query->get();
 
@@ -57,9 +98,11 @@
         public function getDocumentById($document_id)
         {
 
-            $query = Document::select('document_id','mid.id as media_id','mid.file_path','type','title')
-                ->join('media as mid','mid.uploadable_id','=','document_id')
-                ->where('document_id', '=', $document_id);
+            $query = Auth::user()->admin ? self::adminSelect() : self::userSelect();
+
+            $query=$query->where('documents.document_id', '=', $document_id);
+
+            //dd($query->toSql());
 
             $result = $query->first();
 
@@ -69,22 +112,28 @@
 
         public function updateDocument($document_id, array $updates)
         {
+            $result = $this->getDocumentById($document_id);
+            // getting media id for update
 
-            Document::where('document_id', $document_id)
-                ->update([
-                    'type'          => $updates['type'],
-                    'title'         => $updates['title'],
-                    'updated_by'    => $updates['updated_by']
-                ]);
+            $thumbnailConfig = Config::get('users.thumbnails.profile');
 
             if(!empty($updates['file'])){
-                $this->_mediaService->addMedia([
-                    'uploadable_id'     => $document_id,
-                    'uploadable_type'   => Document::class,
-                    'collection'        => $updates['type'],
-                    'file'              => $updates['file']
-                ]);
+                $this->_mediaService->editMedia(
+                    $result->media_id,
+                    [
+                        'uploadable_id'     => $document_id,
+                        'uploadable_type'   => Document::class,
+                        'collection'        => $updates['type'],
+                        'file'              => $updates['file']
+                    ],
+                    $thumbnailConfig
+                );
+
+                unset($updates['file']);
             }
+
+            Document::where('document_id', $document_id)
+                                ->update($updates);
 
             $result = $this->getDocumentById($document_id);
 
@@ -99,5 +148,10 @@
             $this->_mediaService->deleteMedia($document->media_id);
 
             Document::where("document_id", $document_id)->delete();
+        }
+
+        function getAllUsers()
+        {
+            return $users = User::all()->except(Auth::id());
         }
     }
