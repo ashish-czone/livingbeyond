@@ -35,20 +35,20 @@ $user_details = \Auth::user();
 
                     <?php if(\Auth::id()){ ?>
 
-                    <li><a href="<?php echo route('myProfile');?>" style="font-weight: bold">My Profile</a></li>
+                    <li><a href="<?php echo route('myProfile');?>" >My Profile</a></li>
 
-                    <li><a href="<?php echo route('changePassword');?>" style="font-weight: bold">Change Password</a></li>
+                    <li><a href="<?php echo route('changePassword');?>" >Change Password</a></li>
 
-                    <li><a href="<?php echo route('subscriptions.create');?>" style="font-weight: bold">Subscription</a></li>
+                    <li><a href="<?php echo route('subscriptions.create');?>" >Subscription</a></li>
 
-                    <li><a href="<?php echo route('documents');?>" style="font-weight: bold">My Docs</a></li>
+                    <li><a href="<?php echo route('documents');?>" >My Docs</a></li>
 
-                    <li><a href="<?php echo route('logout');?>" style="font-weight: bold">Logout</a></li>
+                    <li><a href="<?php echo route('logout');?>" >Logout</a></li>
 
                     <?php } else{ ?>
-                    <li><a href="<?php echo route('login');?>" style="font-weight: bold">LOGIN</a></li>
+                    <li><a href="<?php echo route('login');?>" >Login</a></li>
 
-                    <li><a href="<?php echo route('registration');?>" style="font-weight: bold">SIGN UP</a></li>
+                    <li><a href="<?php echo route('registration');?>" >Sign Up</a></li>
                     <?php } ?>
                 </ul>
             </div>
