@@ -27,7 +27,7 @@
 
                 @yield('content')
 
-
+<?php echo view("frontend::elements.footer"); ?>
 
 <script type="text/javascript" src="<?php echo asset('frontend/js/app.js');?>"></script>
 @yield('script')

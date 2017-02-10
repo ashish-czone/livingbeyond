@@ -61,14 +61,14 @@
 /******/ 	__webpack_require__.p = "";
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 19);
+/******/ 	return __webpack_require__(__webpack_require__.s = 10);
 /******/ })
 /************************************************************************/
 /******/ ([
 /* 0 */
 /***/ function(module, exports, __webpack_require__) {
 
-__webpack_require__(9);
+__webpack_require__(4);
 
 
 /***/ },
@@ -76,7 +76,7 @@ __webpack_require__(9);
 /***/ function(module, exports, __webpack_require__) {
 
 
-window._ = __webpack_require__(13);
+window._ = __webpack_require__(6);
 
 /**
  * We'll load jQuery and the Bootstrap jQuery plugin which provides support
@@ -84,9 +84,9 @@ window._ = __webpack_require__(13);
  * code may be modified to fit the specific needs of your application.
  */
 
-window.$ = window.jQuery = __webpack_require__(12);
+window.$ = window.jQuery = __webpack_require__(5);
 //require('../../../node_modules/jquery-form/jquery.form.js');
-__webpack_require__(6);
+__webpack_require__(3);
 //require('../../../node_modules/tinymce/tinymce.min.js');
 
 /**
@@ -95,8 +95,8 @@ __webpack_require__(6);
  * and simple, leaving you to focus on building your next great project.
  */
 
-window.Vue = __webpack_require__(17);
-__webpack_require__(16);
+window.Vue = __webpack_require__(8);
+__webpack_require__(7);
 /*const config = {
     errorBagName: 'vErrors', // change if property conflicts.
     fieldsBagName: 'fields',
@@ -136,85 +136,29 @@ Vue.http.interceptors.push(function (request, next) {
 
 /***/ },
 /* 2 */
-/***/ function(module, exports, __webpack_require__) {
+/***/ function(module, exports) {
 
 //require('./jquery.form');
-__webpack_require__(10);
+//require('./custom');
+//require('./slick.min');
+//require('./placeholdem.min');
+//require('./rs-plugin/js/jquery.themepunch.plugins.min');
+//require('./rs-plugin/js/jquery.themepunch.revolution.min');
+//require('./waypoints.min');
+//require('./scripts');
+
+/*
+
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/placeholdem.min.js"></script>
+    <script src="assets/js/rs-plugin/js/jquery.themepunch.plugins.min.js"></script>
+    <script src="assets/js/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
+    <script src="assets/js/waypoints.min.js"></script>
+    <script src="assets/js/scripts.js"></script>*/
+
 
 /***/ },
 /* 3 */
-/***/ function(module, exports, __webpack_require__) {
-
-__webpack_require__(11);
-
-/***/ },
-/* 4 */
-/***/ function(module, exports, __webpack_require__) {
-
-var __vue_exports__, __vue_options__
-var __vue_styles__ = {}
-
-/* script */
-__vue_exports__ = __webpack_require__(7)
-
-/* template */
-var __vue_template__ = __webpack_require__(15)
-__vue_options__ = __vue_exports__ = __vue_exports__ || {}
-if (
-  typeof __vue_exports__.default === "object" ||
-  typeof __vue_exports__.default === "function"
-) {
-if (Object.keys(__vue_exports__).some(function (key) { return key !== "default" && key !== "__esModule" })) {console.error("named exports are not supported in *.vue files.")}
-__vue_options__ = __vue_exports__ = __vue_exports__.default
-}
-if (typeof __vue_options__ === "function") {
-  __vue_options__ = __vue_options__.options
-}
-__vue_options__.__file = "/var/www/html/czone/living_beyond/packages/czone/frontend/src/public/js/components/Example.vue"
-if(typeof __vue_options__.name === "undefined") {
-  __vue_options__.name = "Example"
-}__vue_options__.render = __vue_template__.render
-__vue_options__.staticRenderFns = __vue_template__.staticRenderFns
-if (__vue_options__.functional && typeof __vue_template__ !== "undefined") {console.error("[vue-loader] Example.vue: functional components are not supported with templates, they should use render functions.")}
-
-module.exports = __vue_exports__
-
-
-/***/ },
-/* 5 */
-/***/ function(module, exports, __webpack_require__) {
-
-var __vue_exports__, __vue_options__
-var __vue_styles__ = {}
-
-/* script */
-__vue_exports__ = __webpack_require__(8)
-
-/* template */
-var __vue_template__ = __webpack_require__(14)
-__vue_options__ = __vue_exports__ = __vue_exports__ || {}
-if (
-  typeof __vue_exports__.default === "object" ||
-  typeof __vue_exports__.default === "function"
-) {
-if (Object.keys(__vue_exports__).some(function (key) { return key !== "default" && key !== "__esModule" })) {console.error("named exports are not supported in *.vue files.")}
-__vue_options__ = __vue_exports__ = __vue_exports__.default
-}
-if (typeof __vue_options__ === "function") {
-  __vue_options__ = __vue_options__.options
-}
-__vue_options__.__file = "/var/www/html/czone/living_beyond/packages/czone/frontend/src/public/js/components/FormError.vue"
-if(typeof __vue_options__.name === "undefined") {
-  __vue_options__.name = "FormError"
-}__vue_options__.render = __vue_template__.render
-__vue_options__.staticRenderFns = __vue_template__.staticRenderFns
-if (__vue_options__.functional && typeof __vue_template__ !== "undefined") {console.error("[vue-loader] FormError.vue: functional components are not supported with templates, they should use render functions.")}
-
-module.exports = __vue_exports__
-
-
-/***/ },
-/* 6 */
 /***/ function(module, exports) {
 
 /*!
@@ -2597,63 +2541,9 @@ if (typeof jQuery === 'undefined') {
 
 
 /***/ },
-/* 7 */
+/* 4 */
 /***/ function(module, exports) {
 
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-/* export default {
-     mounted() {
-         console.log('Component ready.')
-     }
- }*/
-
-
-/***/ },
-/* 8 */
-/***/ function(module, exports, __webpack_require__) {
-
-"use strict";
-//
-//
-//
-//
-//
-//
-//
-
-/* harmony default export */ exports["default"] = {
-    props: ['errors'],
-};
-
-
-/***/ },
-/* 9 */
-/***/ function(module, exports) {
-
-/**
- * Created by admin1 on 8/2/17.
- */
 Vue.prototype.routeUrl = function(url, replacements){
 
     url = url.replace(/\w+/g, function(all) { return replacements[all] || all; });
@@ -2662,106 +2552,7 @@ Vue.prototype.routeUrl = function(url, replacements){
 
 
 /***/ },
-/* 10 */
-/***/ function(module, exports) {
-
-/**
- * Created by admin1 on 26/12/16.
- */
-
-$(function() {
-
-    $("form.ajax-form").on("submit", function () {
-
-        var _this = $(this);
-
-             _this.find('.js-submit').attr('disabled', true).text('Loading..');
-
-            _this.ajaxSubmit({
-                success: function (data) {
-
-                    if(data.status == 'success')
-                    {
-                        if (data.redirect_url) {
-
-                            window.location = data.redirect_url
-                            return true;
-                        }
-
-                        _this[0].reset();
-                        _this.find('.js-error').removeClass('alert alert-danger');
-                        _this.find('.js-error').addClass('alert alert-success').html(data.details).show();
-                        _this.find('.js-submit').attr('disabled', false).text('Submit');
-                    }
-
-
-
-                    if (data.status == 'error') {
-                        _this.find('.js-submit').attr('disabled', false).text('Submit');
-
-                        //var errors = $.parseJSON(data.details);
-                        var errors = data.details;
-
-                        var errorString = '';
-                        $.each(errors, function (key, value) {
-                            errorString += '<li>' + value + '</li>';
-                        });
-                        errorString = '<ul>' + errorString + '</ul>';
-                        _this.find('.js-error').removeClass('alert alert-success');
-                        _this.find('.js-error').addClass('alert alert-danger').html(errorString).show();
-                    }
-
-                },
-                error: function (data) {
-
-                    var errors = $.parseJSON(data.responseText);
-
-                    var errorString = '';
-                    $.each(errors.details, function (key, value) {
-                        errorString += '<li>' + value + '</li>';
-                    });
-                    errorString = '<ul>' + errorString + '</ul>';
-                    _this.find('.js-error').removeClass('alert alert-success');
-                    _this.find('.js-error').addClass('alert alert-danger').html(errorString).show();
-                    _this.find('.js-submit').attr('disabled', false).text('Submit');
-                }
-
-            });
-            return false;
-
-    })
-
-});
-
-
-/***/ },
-/* 11 */
-/***/ function(module, exports) {
-
-/*
-const grid = new Vue({
-    el: '#tickets-grid',
-    data: {
-        tickets:[]
-    },
-    methods:{
-        myFunction: function () {
-            this.tmp_variable = this.tmp_variable.split('').reverse().join('')
-        },
-        addTodos: function () {
-            this.todos.push( { text: 'New Todo - '+ new Date() });
-        },
-        removeTodos: function () {
-            this.todos.splice(-1,1);
-        }
-
-    }
-});
-*/
-
-
-/***/ },
-/* 12 */
+/* 5 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
@@ -12987,7 +12778,7 @@ return jQuery;
 
 
 /***/ },
-/* 13 */
+/* 6 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(module) {var __WEBPACK_AMD_DEFINE_RESULT__;/**
@@ -30075,42 +29866,10 @@ return jQuery;
   }
 }.call(this));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(18)(module)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(9)(module)))
 
 /***/ },
-/* 14 */
-/***/ function(module, exports) {
-
-module.exports={render:function (){var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;
-  return _c('span', {
-    staticClass: "help-block"
-  }, [_vm._v("\n    // "), _vm._v(" "), _vm._t("default")], 2)
-},staticRenderFns: []}
-module.exports.render._withStripped = true
-
-/***/ },
-/* 15 */
-/***/ function(module, exports) {
-
-module.exports={render:function (){var _vm=this;var _h=_vm.$createElement;var _c=_vm._self._c||_h;
-  return _c('div', {
-    staticClass: "container"
-  }, [_c('div', {
-    staticClass: "row"
-  }, [_c('div', {
-    staticClass: "col-md-8 col-md-offset-2"
-  }, [_c('div', {
-    staticClass: "panel panel-default"
-  }, [_c('div', {
-    staticClass: "panel-heading"
-  }, [_vm._v("Example Component")]), _vm._v(" "), _c('div', {
-    staticClass: "panel-body"
-  }, [_vm._v("\n                    I'm an example component!\n                ")]), _vm._v(" "), _c('h5', [_vm._v("Create an instance of the todo-item component")]), _vm._v(" "), _c('ol', [_c('todo-item')], 1)])])])])
-},staticRenderFns: []}
-module.exports.render._withStripped = true
-
-/***/ },
-/* 16 */
+/* 7 */
 /***/ function(module, exports) {
 
 "use strict";
@@ -31634,7 +31393,7 @@ if (typeof window !== 'undefined' && window.Vue) {
 module.exports = plugin;
 
 /***/ },
-/* 17 */
+/* 8 */
 /***/ function(module, exports, __webpack_require__) {
 
 /*!
@@ -40208,7 +39967,7 @@ return Vue$3;
 
 
 /***/ },
-/* 18 */
+/* 9 */
 /***/ function(module, exports) {
 
 module.exports = function(module) {
@@ -40234,7 +39993,7 @@ module.exports = function(module) {
 
 
 /***/ },
-/* 19 */
+/* 10 */
 /***/ function(module, exports, __webpack_require__) {
 
 
@@ -40253,16 +40012,18 @@ __webpack_require__(1);
 
 __webpack_require__(0);
 __webpack_require__(2);
-__webpack_require__(3);
+//require('../../../../ticket/src/public/frontend/js/main');
 
 
 
 
+/*
 Vue.component('todo-item', {
     template: '<li>This is a todo</li>'
 })
-Vue.component('FormError', __webpack_require__(5));
-Vue.component('example', __webpack_require__(4));
+Vue.component('FormError', require('./components/FormError.vue'));
+Vue.component('example', require('./components/Example.vue'));
+*/
 
 
 /***/ }
