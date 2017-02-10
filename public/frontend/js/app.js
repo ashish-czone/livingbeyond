@@ -2651,9 +2651,6 @@ if (typeof jQuery === 'undefined') {
 /* 9 */
 /***/ function(module, exports) {
 
-/**
- * Created by admin1 on 8/2/17.
- */
 Vue.prototype.routeUrl = function(url, replacements){
 
     url = url.replace(/\w+/g, function(all) { return replacements[all] || all; });

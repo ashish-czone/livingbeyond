@@ -3835,9 +3835,6 @@ var __WEBPACK_AMD_DEFINE_RESULT__;;(function () {
 /* 11 */
 /***/ function(module, exports) {
 
-/**
- * Created by admin1 on 8/2/17.
- */
 Vue.prototype.routeUrl = function(url, replacements){
 
     url = url.replace(/\w+/g, function(all) { return replacements[all] || all; });
