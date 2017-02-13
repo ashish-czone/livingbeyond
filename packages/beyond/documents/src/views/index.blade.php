@@ -1,4 +1,4 @@
-@extends('frontend::layouts.default')
+@extends('frontend::layouts.inner_layout')
 @section('content')
 
 <script type="text/x-template" id="modal-template">
@@ -24,10 +24,13 @@
         </div>
     </transition>
 </script>
-
+<section id="login">
   <div class="container">
-    <div id="documents-grid">
+    <div class="row" id="documents-grid">
+        <div class=" col-md-offset-10 col-md-2">
         <button type="button" class="btn btn-primary btn-flat btn-block"  @click="showPopUp()">Add New</button>
+        </div>
+        <div class="col-md-12">
         <form method="POST" @submit.prevent="">
         <table class="table table-bordered">
             <thead>
@@ -53,48 +56,50 @@
             </tbody>
         </table>
         </form>
+        </div>
 
         <!--POPUP CODE START---->
+        <div class="col-md-12">
         <modal v-if="showModal">
             <h3 slot="header">@{{ modalTitle }}</h3>
 
             <div slot="body">
                 <p v-if="message">@{{message}}</p>
-                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl">
+                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl" class="form-horizontal">
 
                     <div class="form-group">
-                        <label>Document Type</label>
-                        <p class="control has-icon has-icon-right">
-                            <select name="type" v-model="document.type">
+                        <label class="control-label col-md-2 ">Document Type</label>
+                        <div class=" col-md-10">
+                            <select name="type" v-model="document.type" class="form-control">
                                 <option value="">Select Type</option>
                                 <option v-for="(documentType,index) in documentTypes" :value="index">
                                     @{{ documentType }}
                                 </option>
                             </select>
-                        </p>
+                        </div>
                         <p class="errors" v-if="errors.type"> @{{ errors.type[0] }}</p>
                     </div>
 
                     <div class="form-group">
-                        <label>Title</label>
-                        <p class="control has-icon has-icon-right">
+                        <label class="control-label col-md-2">Title:</label>
+                        <div class="col-md-10">
                             <input type="text" name="title" class="form-control" v-model="document.title">
-                        </p>
+                        </div>
                         <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
                     </div>
 
                     <div class="form-group" v-if="document.file_path">
-                        <label>File</label>
-                        <p class="control has-icon has-icon-right">
+                        <label class="control-label col-md-2">File:</label>
+                        <div class="col-md-10">
                             <img v-bind:src="path+'/'+document.file_path" width="100" />
-                        </p>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Choose</label>
-                        <p class="control has-icon has-icon-right">
-                            <input type="file" name="file" class="form-control"  @change="onFileChange" />
-                        </p>
+                        <label class="control-label col-md-2">Choose</label>
+                        <div class="col-md-10">
+                            <input type="file" name="file" @change="onFileChange" class="file file-loading" />
+                        </div>
                         <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                     </div>
 
@@ -114,9 +119,12 @@
                 </div>
             </div>
         </modal>
+        </div>
         <!--POPUP CODE END---->
     </div>
   </div>
+
+</section>
 @stop
 
 @section('script')
