@@ -23093,14 +23093,14 @@ footer .rights a {
 }
 
 .btn.btn-primary {
-  color: #66cdcc;
-  border-color: #66cdcc;
+  color: #ffffff;
+  border-color: #ffffff;
 }
 
 .btn.btn-primary:hover {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 
 .btn.btn-primary.inverse {
@@ -23177,6 +23177,10 @@ form .form-control:focus {
   background: #336799;
 }
 
+a {
+  color: #ffffff;
+}
+
 header .navbar-default.scrolled .navbar-brand {
   background: none;
 }
@@ -23249,7 +23253,30 @@ section#features .media.active i.fa {
   background: linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
 }
 
-/*******************************form-css********************************/
+/*******************************top login-css********************************/
+.slider-layout-style .container.login-register {
+  position: relative;
+  z-index: 10000;
+}
+
+.slider-layout-style .container .login-register .nav > li > a {
+  color: #ffffff;
+}
+
+.slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active {
+  background: none;
+  color: #ffffff;
+}
+
+.slider-layout-style .container .login-register .nav .open > a, .nav .open > a:focus, .nav .open > a:hover {
+  background: none;
+  color: #ffffff;
+}
+
+.margin-top {
+  margin-top: 8px;
+}
+
 .back-image {
   background-image: url(../images/ticket/default.png);
   height: 115px;

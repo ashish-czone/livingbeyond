@@ -24,7 +24,36 @@
 </head>
 
 <body class="slider-layout-style">
+<div class="container login-register" style="height:0;">
+    <div class="row">
+        <div class="col-md-12">
+            <ul class="nav navbar-nav navbar-right pull-right margin-top">
+                <li>
+                    <!--Login button / Profile Drop section starts here -->
+                    <?php if(!\Auth::id()){ ?>
+                        <!-- case: user isn't logged in-->
+                        <a href="<?php echo route('login'); ?>" class="btn btn-primary"> Login/ Register</a>
+                    <?php }else{ ?>
+                        <!-- case: user is logged in-->
+                        <a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >
+                            <img src="http://api.randomuser.me/portraits/men/93.jpg" class="img-circle" alt="user-image" width="30" height="30">  My Profile
 
+                            <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="<?php echo route('changePassword');?>">Name</a></li>
+                            <li><a href="<?php echo route('subscriptions.create'); ?>">Notification <span class="badge">3</span></a></li>
+                            <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
+                            <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
+
+                        </ul>
+                    <?php }?>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</div>
 <div class="pre-loader">
     <div class="load-con">
         <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" class="animated fadeInDown" alt="">
@@ -37,12 +66,12 @@
 </div>
 <header>
     <?php echo view("frontend.elements.navigation"); ?>
-@yield('slider')
+    @yield('slider')
 
 </header>
 
 <div class="wrapper">
-@yield('content')
+    @yield('content')
     <?php echo view("frontend.elements.footer"); ?>
 
 
