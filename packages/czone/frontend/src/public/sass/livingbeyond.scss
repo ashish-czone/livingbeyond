@@ -1,4 +1,4 @@
-header .navbar-default.scrolled .navbar-brand{background-color:#ffffff; }
+header .navbar-default.scrolled .navbar-brand{ background: none; }
 section#about .about-item i.fa{ border: 2px solid #f79036; color: #f79036;}
 section#about .about-item:hover i.fa{ background:#f79036;color: #ffffff; }
 section#about .about-item:hover h3{color:#f79036;}
@@ -18,4 +18,23 @@ section#features .media.active i.fa{ background: #f79036;}
 
 .btn.btn-primary.inverse:hover{ background:#f79036;color: #ffffff; border:#f79036; }
 
-.inner-layout-style .navbar{ background-color: yellow}
+.inner-layout-style .navbar{
+    background: #66cdcc;
+    /* Old browsers */
+    background: -moz-linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
+    /* FF3.6+ */
+    background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #feab62), color-stop(100%, #c6fce0));
+    /* Chrome,Safari4+ */
+    background: -webkit-linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
+    /* Chrome10+,Safari5.1+ */
+    background: -o-linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
+    /* Opera 11.10+ */
+    background: -ms-linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
+    /* IE10+ */
+    background: linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
+}
+
+
+
+
+/*******************************form-css********************************/

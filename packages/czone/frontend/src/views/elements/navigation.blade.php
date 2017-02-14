@@ -33,20 +33,31 @@ $user_details = \Auth::user();
 
                     <?php if(\Auth::id()){ ?>
 
-                    <li><a href="<?php echo route('myProfile');?>" >My Profile</a></li>
+                    <li><a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >My Profile
 
-                    <li><a href="<?php echo route('changePassword');?>" >Change Password</a></li>
+                            <span class="caret"></span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="<?php echo route('changePassword');?>">Change Password</a></li>
+                                <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
+                                <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
+                                <li role="separator" class="divider"></li>
+                                <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
+                                <li role="separator" class="divider"></li>
 
-                    <li><a href="<?php echo route('subscriptions.create');?>" >Subscription</a></li>
+                    </li>
 
-                    <li><a href="<?php echo route('documents');?>" >My Docs</a></li>
+                               <!--/ <li><a href="<?php echo route('changePassword'); ?>">Change Password</a></li>
 
-                    <li><a href="<?php echo route('logout');?>" >Logout</a></li>
+                                <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
 
-                    <?php } else{ ?>
-                    <li><a href="<?php echo route('login');?>" >Login</a></li>
+                                <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
 
-                    <li><a href="<?php echo route('registration');?>" >Sign Up</a></li>
+                                <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
+
+                                <?php } else { ?>
+                                    <li><a href="<?php echo route('login'); ?>">Login</a></li>
+
+                                    <li><a href="<?php echo route('registration'); ?>">Sign Up</a></li>
                     <?php } ?>
                 </ul>
             </div>

@@ -25,104 +25,120 @@
     </transition>
 </script>
 <section id="login">
-  <div class="container">
-    <div class="row" id="documents-grid">
-        <div class=" col-md-offset-10 col-md-2">
-        <button type="button" class="btn btn-primary btn-flat btn-block"  @click="showPopUp()">Add New</button>
-        </div>
-        <div class="col-md-12">
-        <form method="POST" @submit.prevent="">
-        <table class="table table-bordered">
-            <thead>
-            <tr class="active">
-                <td>Sno</td>
-                <th>Title</th>
-                <th>Type</th>
-                <th>Image</th>
-                <th>Update</th>
-                <th>Delete</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr  v-for="(doc,index) in documents">
-                <td>@{{ index+1 }}</td>
-                <td>@{{ doc.title }}</td>
-                <td>@{{ doc.type }}</td>
-                <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
-                <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
-                <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o">delete</i></a></td>
-            </tr>
-            <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
-            </tbody>
-        </table>
-        </form>
-        </div>
-
-        <!--POPUP CODE START---->
-        <div class="col-md-12">
-        <modal v-if="showModal">
-            <h3 slot="header">@{{ modalTitle }}</h3>
-
-            <div slot="body">
-                <p v-if="message">@{{message}}</p>
-                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl" class="form-horizontal">
-
-                    <div class="form-group">
-                        <label class="control-label col-md-2 ">Document Type</label>
-                        <div class=" col-md-10">
-                            <select name="type" v-model="document.type" class="form-control">
-                                <option value="">Select Type</option>
-                                <option v-for="(documentType,index) in documentTypes" :value="index">
-                                    @{{ documentType }}
-                                </option>
-                            </select>
-                        </div>
-                        <p class="errors" v-if="errors.type"> @{{ errors.type[0] }}</p>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="control-label col-md-2">Title:</label>
-                        <div class="col-md-10">
-                            <input type="text" name="title" class="form-control" v-model="document.title">
-                        </div>
-                        <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
-                    </div>
-
-                    <div class="form-group" v-if="document.file_path">
-                        <label class="control-label col-md-2">File:</label>
-                        <div class="col-md-10">
-                            <img v-bind:src="path+'/'+document.file_path" width="100" />
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="control-label col-md-2">Choose</label>
-                        <div class="col-md-10">
-                            <input type="file" name="file" @change="onFileChange" class="file file-loading" />
-                        </div>
-                        <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
-                    </div>
-
-                    <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
-                    <button type="submit" class="btn btn-primary"> Submit</button>
-
+    <div class="container">
+        <div class="row" id="documents-grid">
+            <div class=" col-md-offset-10 col-md-2">
+                <button type="button" class="btn btn-primary btn-flat btn-block"  @click="showPopUp()">Add New</button>
+            </div>
+            <div class="col-md-12">
+                <form method="POST" @submit.prevent="">
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr class="active">
+                            <td>Sno</td>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Image</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr  v-for="(doc,index) in documents">
+                            <td>@{{ index+1 }}</td>
+                            <td>@{{ doc.title }}</td>
+                            <td>@{{ doc.type }}</td>
+                            <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
+                            <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
+                            <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o">delete</i></a></td>
+                        </tr>
+                        <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
+                        </tbody>
+                    </table>
                 </form>
+            </div>
+        </div>
+        <!--POPUP CODE START---->
+        <div class="row">
+            <div class="col-md-3 nopadding">
+                <div class="panel panel-default login-left-section">
+                    <ul class="list-group list-unstyled">
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/registration">User Sign Up</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/change-password">Change Password</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/subscription">Subscription</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
 
-
-                <div v-if="this.deleteUrl">
-                    Are you sure want to delete this contact.
-
-                    <div>
-                        <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
-                        <button class="btn btn-primary" @click.prevent="deleteDocument"> Ok</button>
-                    </div>
+                    </ul>
                 </div>
             </div>
-        </modal>
+            <div class="col-md-9">
+                <modal v-if="showModal">
+                    <h3 slot="header" class="text-center">Modal Title</h3>
+
+                    <div slot="body">
+                        <p v-if="message" class="text-center">Message</p>
+                        <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl" class="form-horizontal">
+
+                            <div class="form-group">
+                                <label class="control-label col-md-2 ">Document Type</label>
+                                <div class=" col-md-10">
+                                    <select name="type" v-model="document.type" class="form-control">
+                                        <option value="">Select Type</option>
+                                        <option v-for="(documentType,index) in documentTypes" :value="index" >
+                                            Document Type
+                                        </option>
+                                    </select>
+                                    <p class="errors" v-if="errors.type" class="text-center"> @{{ errors.type[0] }}</p>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-2">Title:</label>
+                                <div class="col-md-10">
+                                    <input type="text" name="title" class="form-control" v-model="document.title">
+                                    <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
+                                </div>
+
+                            </div>
+
+                           <!-- <div class="form-group" v-if="document.file_path">
+                                <label class="control-label col-md-2">File:</label>
+                                <div class="col-md-10">
+                                    <img v-bind:src="path+'/'+document.file_path" width="100" />
+                                </div>
+                            </div>-->
+
+                            <div class="form-group">
+                                <label class="control-label col-md-2">Choose File:</label>
+                                <div class="col-md-10">
+                                    <input type="file" name="file" @change="onFileChange" class="file file-loading filestyle" /><p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
+                                </div>
+
+                            </div>
+
+                            <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
+                            <button type="submit" class="btn btn-primary"> Submit</button>
+
+                        </form>
+
+
+                        <div v-if="this.deleteUrl">
+                            Are you sure want to delete this contact.
+
+                            <div>
+                                <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
+                                <button class="btn btn-primary" @click.prevent="deleteDocument"> Ok</button>
+                            </div>
+                        </div>
+                    </div>
+                </modal>
+            </div>
+            <!--POPUP CODE END---->
         </div>
-        <!--POPUP CODE END---->
     </div>
-  </div>
 
 </section>
 @stop

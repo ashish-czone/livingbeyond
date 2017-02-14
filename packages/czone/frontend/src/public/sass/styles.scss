@@ -599,7 +599,7 @@ form .form-control {
   line-height: 40px;
   padding: 10px 20px;
   color: #cfcfcf;
-  border: 2px solid #cccccc;
+  border: 1px solid #cccccc;
   font-weight: 300;
 }
 form textarea.form-control {
@@ -1064,7 +1064,7 @@ footer .rights a {
   color: #336799;
 }
 form .form-control:focus {
-  border-color: #66cdcc;
+  border-color:rgba(236, 189, 142, 0.55);
   color: #999999;
 }
 @media screen and (max-width: 640px) {

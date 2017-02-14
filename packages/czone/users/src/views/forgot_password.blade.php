@@ -1,34 +1,45 @@
-@extends('frontend::layouts.default')
+@extends('frontend::layouts.inner_layout')
 @section('content')
+<section id="login">
+    <div class="container">
+        <h3 class="heading">forgot password</h3>
+        <div class="row" id="forgot-password">
+            <div class="col-md-3 nopadding">
+                <div class="panel panel-default login-left-section">
+                    <ul class="list-group list-unstyled">
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/registration">User Sign Up</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/change-password">Change Password</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/subscription">Subscription</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
 
-<div class="container outer_wraper">
-    <div class="center_wraper" id="forgot-password">
-
-       <h3 class="heading">forgot password</h3>
-         <div>@{{ message }}</div>
-
-
-        <form method="POST" @submit.prevent="submit">
-
-       <div class="input-group">
-            <div class="input-group-addon">
-                <span class="glyphicon glyphicon-envelope"></span>
-
+                    </ul>
+                </div>
             </div>
 
-                <input id="email" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email">
+            <div class="col-md-9">
+                <form method="POST" @submit.prevent="submit" class="form-horizontal">
 
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Enter Your Email:</label>
+                        <div class="col-md-10">
+                            <input id="email" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <button type="submit" class="btn btn-default btn-block">Reset Password</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
         </div>
-
-
-
-                <button type="submit" class="btn btn-default btn-block">
-                     Reset Password
-                </button>
-
-        </form>
     </div>
-</div>
+
+</section>
 @stop
 
 @section('script')

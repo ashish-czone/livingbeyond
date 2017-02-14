@@ -1,53 +1,72 @@
 @extends('frontend::layouts.inner_layout')
 @section('content')
+<section id="login">
+<div class="container">
+    <h3 class="heading">Subscription </h3>
+        <div class="row" id="login">
+            <div class="col-md-3 nopadding">
+                <div class="panel panel-default login-left-section">
+                    <ul class="list-group list-unstyled">
+                      <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/registration">User Sign Up</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/change-password">Change Password</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/subscription">Subscription</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
+                        <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
 
-<div class="container outer_wraper ">
-    <div class="center_wraper">
-        <div class="row" id="login-container">
-            <div class="col-md-12">
-                <h3 class="heading">USER LOGIN </h3>
+                     </ul>
+                </div>
+            </div>
+            <div class="col-md-9">
+              <!--  <h3 class="heading">USER LOGIN </h3>-->
 
-                <form method="POST" @submit.prevent="login">
+                <form method="POST" @submit.prevent="login" class="form-horizontal">
                 <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
                 <br>
 
-                <div class="input-group">
-                    <div class="input-group-addon">
-                         <span class="glyphicon glyphicon-user"></span>
-                    </div>
-
+                <div class="form-group">
+                    <label class="control-label col-md-2">Email:</label>
+                    <div class="col-md-10">
                       <input class="form-control " id="" name="email" placeholder="Email *" type="text" v-model="user.email">
 
+                </div>
+
 
                 </div>
 
 
-                <div class="input-group">
-                    <div class="input-group-addon">
-                         <span class="glyphicon glyphicon-lock"></span>
-                    </div>
+                <div class="form-group">
+                    <label class="control-label col-md-2">Password:</label>
+                    <div class="col-md-10">
                     <input class="form-control" id="" name="password" placeholder="Password *" type="password" v-model="user.password">
+                    </div>
 
                 </div>
-                <div class="form-check form-check-inline">
-                    <label class="form-check-label pull-left">
-                        <input type="checkbox" class="form-check-input"> Remember me?
-
-                    </label>
+                <div class="form-group Remember-margin-left">
+                    <div class="col-md-offset-2 col-md-2">
+                        <div class="checkbox">
+                        <lable><input type="checkbox" class="form-check-input"> Remember me?</lable>
+                            <span class="forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></span>
+                        </div>
+                    </div>
                 </div>
-                <span class="pull-right forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></span>
-                <button type="submit" class="btn btn-default btn-block">Submit</button>
 
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                    <button type="submit" class="btn btn-default btn-block">Submit</button>
+                    </div>
+                </div>
                 </form>
 
-                <div class="signin">
+                <div class="col-md-offset-2 col-md-10 signin">
                     <p>Don't Have Account<span class="login"><a href="<?php echo route('registration');?>" >Sign Up</a></span></p>
                 </div>
 
             </div>
         </div>
+
     </div>
-    </div>
+</section>
 
 @stop
 
