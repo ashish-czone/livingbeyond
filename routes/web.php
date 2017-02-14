@@ -16,3 +16,5 @@ include_once('web/frontend.php');
 include_once('web/users.php');
 include_once('web/tickets.php');
 include_once('web/subscriptions.php');
+include_once('web/authorization.php');
+include_once('web/notifications.php');

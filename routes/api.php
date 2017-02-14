@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 
 include_once('api/users.php');
 include_once('api/tickets.php');
+include_once('api/notifications.php');
 
 
 Route::get('/user', function (Request $request) {

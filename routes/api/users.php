@@ -11,7 +11,7 @@ Route::group(['prefix' => 'api', 'middleware' => ['cors']], function()
     Route::post('password/reset/{token?}', ['as' => 'api.user.restPassword.store', 'uses' => 'Users\ResetPasswordController@reset']);
     Route::post('forgot-password', ['as' => 'api.forgotPassword', 'uses' => 'Users\ResetPasswordController@sendForgotPasswordOtp']);
 
-    Route::any('verify-otp', 'Users\ResetPasswordController.php@verifyOtp');
+    Route::any('verify-otp', ['as' => 'api.verifyotp', 'uses' => 'Users\ResetPasswordController@verifyOtp']);
     Route::post('user/update/{user}', ['as' => 'api.deviceToken.store', 'uses' => 'Users\UsersController@update']);
 
 });

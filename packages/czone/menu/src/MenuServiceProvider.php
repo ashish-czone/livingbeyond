@@ -14,10 +14,10 @@ class MenuServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->router->group(['namespace' => 'Czone\Menu\Controllers'],
+      /*  $this->app->router->group(['namespace' => 'Czone\Menu\Controllers'],
             function(){
                 require __DIR__.'/routes.php';
-            });
+            });*/
 
     }
 

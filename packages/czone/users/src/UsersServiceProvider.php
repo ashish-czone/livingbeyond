@@ -78,7 +78,7 @@ class UsersServiceProvider extends ServiceProvider
     protected function menu()
     {
         $menu_array = array(
-          /*  array(
+           /* array(
                 'title' => 'Manage Users',
                 'route_alias' => 'admin.user.index',
                 'route_url' => route('admin.user.index'),

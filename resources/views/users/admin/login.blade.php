@@ -1,4 +1,4 @@
-@extends('admin::layouts.login_signup')
+@extends('admin.layouts.login_signup')
 @section('content')
 
 <div class="login-box">

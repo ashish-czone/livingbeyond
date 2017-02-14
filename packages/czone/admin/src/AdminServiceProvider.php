@@ -13,11 +13,11 @@ class AdminServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->router->group(['namespace' => 'Czone\Admin\Controllers'],
+        /*$this->app->router->group(['namespace' => 'Czone\Admin\Controllers'],
             function(){
                 require __DIR__.'/routes.php';
             });
-        $this->loadViewsFrom(__DIR__.'/views', 'admin');
+        $this->loadViewsFrom(__DIR__.'/views', 'admin');*/
     }
 
     /**

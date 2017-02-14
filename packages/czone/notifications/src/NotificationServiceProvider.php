@@ -24,13 +24,13 @@ class NotificationServiceProvider extends ServiceProvider {
     public function boot()
     {
 
-        $this->app->router->group(['namespace' => 'Czone\Notifications\Controllers'],
+        /*$this->app->router->group(['namespace' => 'Czone\Notifications\Controllers'],
             function(){
                 require __DIR__.'/routes.php';
-            });
+            });*/
 
-        $menu_items = self::menu();
-        Menu::addItems($menu_items);
+       /* $menu_items = self::menu();
+        Menu::addItems($menu_items);*/
 
         $this->loadViewsFrom(__DIR__.'/views', 'templates');
 
@@ -56,14 +56,14 @@ class NotificationServiceProvider extends ServiceProvider {
     protected function menu()
     {
         $menu_array = array(
-            array(
+          /*  array(
                 'title' => 'Manage Templates',
                 'route_alias' => 'admin.templates',
                 'route_url' => route('admin.templates'),
                 'icon' => 'fa-table',
                 'children' => array(
                 ),
-            ),
+            ),*/
         );
         return $menu_array;
     }
