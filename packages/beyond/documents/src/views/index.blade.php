@@ -132,7 +132,7 @@
                     errors:{type:'',title:'',file:''},
                     formData: new FormData(),
                     document:{type:'',title:'',file_path:''},
-                    documents:{!! $documents !!},
+                    documents:{!! json_encode($documents) !!},
                     saveUrl:'{!! route("documents.store") !!}',
                     updateUrl:'',
                     deleteUrl:'',

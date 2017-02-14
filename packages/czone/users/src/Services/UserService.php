@@ -46,8 +46,7 @@ class UserService{
             $query->where('users.name', 'like', '%'.$criteria['name'].'%');
         }
 
-        $result = $query->get()
-        ;
+        $result = $query->get();
 
         return $result;
     }
@@ -62,8 +61,7 @@ class UserService{
         return User::select('users.*', 'media.file_path as file', 'media.thumbnails')
             ->leftJoin('media', 'media.uploadable_id', '=', 'users.id')
             ->where('users.id', $userId)
-            ->first()
-            ;
+            ->first();
     }
 
     public function getUserByEmail($email){

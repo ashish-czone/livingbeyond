@@ -16,19 +16,31 @@
                             <div><input type="radio" name="visit_interval" v-bind:value="15" v-model="user.revisit_interval" />15 Days</div>
                             <div><input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" />Monthly</div>
                             <div><input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" />Quarterly</div>
+                            <p class="errors" v-if="errors.revisit_interval"> @{{ errors.revisit_interval[0] }}</p>
                         </td>
                     </tr>
                 <tr>
                     <td>
                         <div>Family Details</div>
-                        <div>Spouse Name: <input type="text" name="spouse" v-model="user.spouse" ></div>
+                        <div>
+                            Spouse Name: <input type="text" name="spouse" v-model="user.spouse" >
+                            <p class="errors" v-if="errors.spouse"> @{{ errors.spouse[0] }}</p>
+                        </div>
+
                         <div v-for="(child,index) in children">
                             <div>Child Name: <input type="text" v-model="children[index].child"><button type="button" @click="removeChild(child.id,index)">X</button></div>
                         </div>
                         <div>Child Name: <input type="text" v-model="addChild"  name="child"><button @click="add_child" type="button">+ +</button></div>
                         <p v-if="errors.child">Child Name Can`t Be Empty</p>
-                        <div>Father Name: <input type="text" name="father" v-model="user.father"></div>
-                        <div>Mother Name: <input type="text" name="mother" v-model="user.mother"></div>
+                        <div>
+                            Father Name: <input type="text" name="father" v-model="user.father">
+                            <p class="errors" v-if="errors.father"> @{{ errors.father[0] }}</p>
+                        </div>
+
+                        <div>
+                            Mother Name: <input type="text" name="mother" v-model="user.mother">
+                            <p class="errors" v-if="errors.mother"> @{{ errors.mother[0] }}</p>
+                        </div>
                     </td>
                 </tr>
                 <tr>
@@ -60,6 +72,7 @@
                             <div><input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">Complete File Be Sent To The Confidants Over Mail</div>
 
                             <div><input type="radio" v-model="user.deliver_info_post_death" value="Link_send_to_temp_access">Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login</div>
+                            <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
                         </td>
                     </tr>
                 <tr><td><button type="submit" class="btn btn-primary btn-block btn-flat js-submit">Submit</button></td></tr>
@@ -82,12 +95,13 @@
                 children: {!! $user->children !!},
                 confidants: {!! $user->confidants !!},
                 confidant: {name:'',email:'',address:'',phone:'',notify_confidant:'no'},
-                errors: {child:false,confidant:false},
+                errors: {child:false,confidant:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''},
                 saveUrl: '{!! route("user.store") !!}',
                 editUrl: '{!! route("user.edit", ["user_id"=>$user->id]) !!}',
                 deleteUrl: '{!! route("user.delete") !!}',
                 updateUrl: '{!! route("user.update", ["user_id"=>$user->id]) !!}',
-                addChild: ''
+                addChild: '',
+
         },
         methods: {
                 add_child: function(){
@@ -126,6 +140,7 @@
                 this.$http.post(this.saveUrl,this.user).then(function(response){
                     // SUCCESS
                     console.log("success= ",response);
+
                     if(response.body.success==1)
                     {
                         this.user = response.body.user;
@@ -136,6 +151,7 @@
                 }, function(response){
                     // FAILUARE
                     console.log("failed= ",response);
+                    this.errors = response.body;
 
                 });
             }, // end of saveObject
@@ -168,6 +184,17 @@
                 }, function(response){
                     console.log("Error: ", response);
                 });
+
+            },
+
+            clearAll: function(){
+                this.confidant.name = ''
+                this.confidant.email = ''
+                this.confidant.address = ''
+                this.confidant.phone = ''
+                this.confidant.notify_confidant = 'no'
+                this.addChild = ''
+                this.errors = {child:false,confidant:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''}
 
             }
 

@@ -2,8 +2,7 @@
     namespace Beyond\Documents\Services;
     use Beyond\Documents\Models\Document;
     use Czone\Media\Services\MediaService;
-    use Illuminate\Support\Facades\Auth;
-    use Czone\Users\Models\User;
+    use Czone\Users\Services\UserService;
 
     use Config;
 
@@ -13,10 +12,12 @@
         const TYPE_ADHAR = "ADH";
 
         protected $_mediaService;
+        protected $_userService;
 
-        public function __construct(MediaService $mediaService)
+        public function __construct(MediaService $mediaService, UserService $userService)
         {
             $this->_mediaService = $mediaService;
+            $this->_userService  = $userService;
         }
 
         public function getDocumentTypes(){
@@ -29,37 +30,9 @@
 
         protected function getBaseQuery()
         {
-            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.file_path', 'media.id as media_id')
-                    ->leftJoin('media', 'media.uploadable_id', '=', 'document_id');
-        }
-
-        /*
-         * owner_name,created_name and updated_name included in result
-         *
-         *  returns all records in documents table
-         *
-         * Note: must be used in controller for admin group
-         * */
-
-        protected function adminSelect()
-        {
-            return self::getBaseQuery()
-                        ->addSelect('documents.owner_id as user', 'users.name as created_name', 'updated_users.name as updated_name','owner_users.name as owner_name', 'media.id as media_id')
-
-                        ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
-                /*for owner id to name text*/
-        }
-
-        /*
-         * created_by and updated_by not included in result
-         *
-         * returns all records of current logged in user only
-         * */
-
-        protected function userSelect()
-        {
-            return self::getBaseQuery()
-                        ->where('documents.owner_id', '=', Auth::user()->id);
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.file_path', 'media.id as media_id', 'documents.owner_id as user', 'owner_users.name as owner_name')
+                    ->leftJoin('media', 'media.uploadable_id', '=', 'document_id')
+                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
         }
 
         public function addDocument(array $data)
@@ -82,30 +55,40 @@
 
         public function getDocumentsOfUser($userId){
 
+            return self::getBaseQuery()
+                ->where('documents.owner_id', '=', $userId)
+                ->get();
         }
 
         public function getDocuments($criteria = []){
+            $query = $this->getBaseQuery();
 
-        }
+            if(isset($criteria['document_id'])){
+                $query->where('documents.document_id', $criteria['document_id']);
+            }
 
-        public function getAllDocuments()
-        {
-            $query = Auth::user()->admin ? self::adminSelect() : self::userSelect();
+            if(isset($criteria['owner_id'])){
+                $query->where('documents.owner_id', $criteria['owner_id']);
+            }
+
+            if(isset($criteria['type'])){
+                $query->where('documents.type', $criteria['type']);
+            }
+
+            if(isset($criteria['title'])){
+                $query->where('documents.title', 'like', '%'.$criteria['title'].'%');
+            }
+
 
             $result = $query->get();
 
             return $result;
-
         }
 
         public function getDocumentById($document_id)
         {
 
-            $query = Auth::user()->admin ? self::adminSelect() : self::userSelect();
-
-            $query=$query->where('documents.document_id', '=', $document_id);
-
-            //dd($query->toSql());
+            $query = $this->getDocuments(['document_id'=>$document_id]);
 
             $result = $query->first();
 
@@ -153,8 +136,9 @@
             Document::where("document_id", $document_id)->delete();
         }
 
-        function getAllUsers()
+        public function getAllCustomers()
         {
-            return $users = User::all()->except(Auth::id());
+            return $this->_userService->getCustomers();
         }
+
     }

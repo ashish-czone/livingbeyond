@@ -14,6 +14,7 @@ class UserRequest extends FormRequest{
             'spouse'=>'min:3|regex:/^[\pL\s\-]+$/u',
             'father'=>'required|min:3|regex:/^[\pL\s\-]+$/u',
             'mother'=>'required|min:3|regex:/^[\pL\s\-]+$/u',
+            'deliver_info_post_death'=>'required'
 
         ];
     }

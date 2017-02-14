@@ -20,7 +20,7 @@ class DocumentsController extends Controller
     public function index()
     {
         $documentTypes = $this->_documentService->getDocumentTypes();
-        $documents = $this->_documentService->getAllDocuments();
+        $documents = $this->_documentService->getDocumentsOfUser(\Auth::id());
 
         return view('documents::index', compact('documentTypes','documents'));
     }
