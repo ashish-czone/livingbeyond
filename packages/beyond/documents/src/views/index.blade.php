@@ -319,6 +319,7 @@
                 }//end of methods
             });
 
+        //# sourceURL=document.blade.php.js
     </script>
 
 @stop
