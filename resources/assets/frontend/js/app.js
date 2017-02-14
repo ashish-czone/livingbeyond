@@ -12,7 +12,7 @@ require('./bootstrap');
  * the application, or feel free to tweak this setup for your needs.
  */
 
-require('../../../../core/src/public/js/main');
+require('../../core/js/main');
 require('./main');
 //require('../../../../ticket/src/public/frontend/js/main');
 

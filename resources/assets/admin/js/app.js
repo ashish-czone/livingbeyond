@@ -21,8 +21,8 @@ const app = new Vue({
 */
 
 
-require('../../../../core/src/public/js/main');
+require('../../core/js/main');
 require('./main');
-require('../../../../authorization/src/public/admin/js/main');
-require('../../../../users/src/public/admin/js/main');
-require('../../../../notifications/src/public/admin/js/main');
+require('../../authorization/admin/js/main');
+require('../../users/admin/js/main');
+require('../../notifications/admin/js/main');

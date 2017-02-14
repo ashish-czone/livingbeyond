@@ -8,7 +8,7 @@
 // Bootstrap
 //@import "../../../../node_modules/bootstrap-sass/assets/stylesheets/bootstrap";
 
-@import "../../../../core/src/public/css/main";
+@import "../../core/sass/main";
 @import "main";
-@import "../../../../authorization/src/public/admin/css/main";
-@import "../../../../users/src/public/admin/css/main";
+@import "../../authorization/admin/sass/main";
+@import "../../users/admin/sass/main";
