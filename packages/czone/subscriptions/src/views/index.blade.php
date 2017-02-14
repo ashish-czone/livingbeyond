@@ -16,7 +16,7 @@
                 <td>
                     <div class="input-group">
                         <div class="input-group-addon"><span class="glyphicon glyphicon-user"></span> </div>
-                        <input class="form-control " id="" name="fathers_name" placeholder="Father's Name:*" type="text"                                     v-model="user.father">
+                        <input class="form-control " id="" name="father" placeholder="Father's Name:*" type="text"                                     v-model="user.father">
 
                     </div>
                 </td>

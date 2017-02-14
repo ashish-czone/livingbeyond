@@ -5,7 +5,7 @@
     use Beyond\Documents\Services\DocumentService;
     use Beyond\Documents\Requests\Admin\DocumentRequest;
     use Beyond\Documents\Requests\Admin\DocumentUpdateRequest;
-    use Illuminate\Session\Middleware\AuthenticateSession;
+
 
     class DocumentsController extends Controller
     {
@@ -25,8 +25,8 @@
         public function index()
         {
             $documentTypes = $this->_documentService->getDocumentTypes();
-            $documents = $this->_documentService->getAllDocuments();
-            $users = $this->_documentService->getAllUsers();
+            $documents = $this->_documentService->getDocuments();
+            $users = $this->_documentService->getAllCustomers();
 
             return view('documents::admin.index', compact('documentTypes','documents','users'));
         }

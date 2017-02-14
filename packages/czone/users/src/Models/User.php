@@ -11,7 +11,7 @@ use Illuminate\Auth\Authenticatable as AuthenticableTrait;
 use Eloquent;
 
 
-class User extends Eloquent implements Authenticatable,CanResetPasswordContract
+class User extends Model implements Authenticatable,CanResetPasswordContract
 {
     use AuthenticableTrait,CanResetPassword, Notifiable;
 

@@ -9,13 +9,13 @@
 
                     <div class="modal-header">
                         <slot name="header">
-                            Delete Contact
+                            Delete Document
                         </slot>
                     </div>
 
                     <div class="modal-body">
                         <slot name="body">
-                            Are you sure want to delete this contact.
+                            Are you sure to delete this document.
                         </slot>
                     </div>
 
@@ -132,7 +132,7 @@
                     errors:{type:'',title:'',file:''},
                     formData: new FormData(),
                     document:{type:'',title:'',file_path:''},
-                    documents:{!! $documents !!},
+                    documents:{!! json_encode($documents) !!},
                     saveUrl:'{!! route("documents.store") !!}',
                     updateUrl:'',
                     deleteUrl:'',

@@ -58,8 +58,6 @@
                             <th>Type</th>
                             <th>Image</th>
                             <th>Owner</th>
-                            <th>Created By</th>
-                            <th>Updated By</th>
                             <th>Update</th>
                             <th>Delete</th>
                         </tr>
@@ -71,12 +69,10 @@
                             <td>@{{ doc.type }}</td>
                             <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                             <td>@{{ doc.owner_name }}</td>
-                            <td>@{{ doc.created_name }}</td>
-                            <td>@{{ doc.updated_name }}</td>
                             <td><a href="#" @click="editDocument(doc.adminEditUrl,doc.adminUpdateUrl,index)">update</a></td>
                             <td><a href="#" @click="confirmDelete(doc.adminDeleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                         </tr>
-                        <tr v-if="documents.length==0"><td colspan="8">Records Not Found</td></tr>
+                        <tr v-if="documents.length==0"><td colspan="7">Records Not Found</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -146,7 +142,7 @@
 
 
                         <div v-if="this.deleteUrl">
-                            Are you sure want to delete this contact.
+                            Are you sure to delete this document.
 
                             <div>
                                 <button class="btn btn-primary" @click="showModal = false"> Cancel</button>

@@ -182,7 +182,7 @@ return [
         Czone\Projects\ProjectServiceProvider::class,
 
 
-        Beyond\UserDetails\UserDetailsServiceProvider::class,
+        Beyond\Users\UsersServiceProvider::class,
         Beyond\Documents\DocumentsServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
