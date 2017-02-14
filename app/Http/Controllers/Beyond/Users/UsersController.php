@@ -1,6 +1,7 @@
 <?php
 
-namespace Beyond\Users\Controllers;
+namespace App\Http\Controllers\Beyond\Users;
+
 
 use App\Http\Controllers\Controller;
 use Beyond\Users\Services\UserService;
@@ -21,7 +22,7 @@ class UsersController extends Controller
     public function index()
     {
         $user = $this->_userService->getExtendedInfoById(Auth::user()->id);
-        return view("frontendUser::index",compact('user'));
+        return view("frontendUser.index",compact('user'));
     }
 
     public function store(UserRequest $request)

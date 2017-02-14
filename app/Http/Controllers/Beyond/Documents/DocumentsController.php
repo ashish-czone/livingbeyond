@@ -1,5 +1,5 @@
 <?php
-namespace Beyond\Documents\Controllers;
+namespace App\Http\Controllers\Beyond\Documents;
 
 use App\Http\Controllers\Controller;
 use Beyond\Documents\Requests\DocumentRequest;
@@ -22,7 +22,7 @@ class DocumentsController extends Controller
         $documentTypes = $this->_documentService->getDocumentTypes();
         $documents = $this->_documentService->getDocumentsOfUser(\Auth::id());
 
-        return view('documents::index', compact('documentTypes','documents'));
+        return view('beyond.documents.index', compact('documentTypes','documents'));
     }
 
 

@@ -13,14 +13,10 @@ class UsersServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->router->group(['namespace' => 'Beyond\Users\Controllers'],
-            function(){
-                require __DIR__ . '/routes.php';
-            });
 
         $this->loadMigrationsFrom(__DIR__ . '/migrations');
 
-        $this->loadViewsFrom(__DIR__ . '/views', 'frontendUser');
+     //   $this->loadViewsFrom(__DIR__ . '/views', 'frontendUser');
     }
 
     /**

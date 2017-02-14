@@ -12,14 +12,10 @@ class DocumentsServiceProvider extends ServiceProvider
     public function boot()
     {
 
-        $this->app->router->group(['namespace' => 'Beyond\Documents\Controllers'],
-            function(){
-                require __DIR__ . '/routes.php';
-            });
 
         $this->loadMigrationsFrom(__DIR__ . '/migrations');
 
-        $this->loadViewsFrom(__DIR__ . '/views', 'documents');
+       // $this->loadViewsFrom(__DIR__ . '/views', 'documents');
 
         Gate::policy( Document::class, DocumentPolicy::class);
 
@@ -36,14 +32,14 @@ class DocumentsServiceProvider extends ServiceProvider
     {
 
         $menu_array = array(
-            array(
+          /*  array(
                 'title' => 'Documents',
                 'route_alias' => 'documents',
                 'route_url' => route('admin.documents.index'),
                 'icon' => 'fa-book',
                 'children' => array(
                 ),
-            ),
+            ),*/
         );
         return $menu_array;
     }

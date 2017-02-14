@@ -1,5 +1,6 @@
 <?php
-    namespace Beyond\Documents\Controllers\Admin;
+    namespace App\Http\Controllers\Beyond\Documents\Admin;
+
     use App\Http\Controllers\Controller;
     use Beyond\Documents\Models\Document;
     use Beyond\Documents\Services\DocumentService;
@@ -28,7 +29,7 @@
             $documents = $this->_documentService->getDocuments();
             $users = $this->_documentService->getAllCustomers();
 
-            return view('documents::admin.index', compact('documentTypes','documents','users'));
+            return view('beyond.documents.admin.index', compact('documentTypes','documents','users'));
         }
 
         public function store(DocumentRequest $documentRequest)

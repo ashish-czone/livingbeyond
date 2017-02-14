@@ -22,3 +22,8 @@ include_once('web/orders.php');
 include_once('web/payments.php');
 include_once('web/projects.php');
 include_once('web/sms.php');
+
+
+//--- including route files for Living Beyond module
+include_once('web/beyond/documents.php');
+include_once('web/beyond/users.php');
