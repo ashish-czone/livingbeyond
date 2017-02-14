@@ -15,7 +15,7 @@
 
                     <div class="modal-body">
                         <slot name="body">
-                            Are you sure want to delete this document.
+                            Are you sure to delete this document.
                         </slot>
                     </div>
 

@@ -142,7 +142,7 @@
 
 
                         <div v-if="this.deleteUrl">
-                            Are you sure want to delete this document.
+                            Are you sure to delete this document.
 
                             <div>
                                 <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
