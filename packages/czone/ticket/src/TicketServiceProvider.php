@@ -18,13 +18,13 @@ class TicketServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->router->group(['namespace' => 'Czone\Ticket\Controllers'],
+        /*$this->app->router->group(['namespace' => 'Czone\Ticket\Controllers'],
             function(){
                 require __DIR__.'/routes.php';
             });
 
         $this->loadViewsFrom(__DIR__.'/views', 'ticket');
-        $this->loadViewsFrom(__DIR__.'/admin/views', 'ticket');
+        $this->loadViewsFrom(__DIR__.'/admin/views', 'ticket');*/
 
         Gate::policy(Ticket::class, TicketPolicy::class);
 
@@ -47,14 +47,14 @@ class TicketServiceProvider extends ServiceProvider
     protected function menu()
     {
         $menu_array = array(
-            array(
+            /*array(
                 'title' => 'Manage Tickets',
                 'route_alias' => 'admin.ticket',
                 'route_url' => route('admin.ticket'),
                 'icon' => 'fa-sticky-note-o',
                 'children' => array(
                 ),
-            ),
+            ),*/
         );
         return $menu_array;
     }

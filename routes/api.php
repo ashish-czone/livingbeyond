@@ -13,6 +13,11 @@ use Illuminate\Http\Request;
 |
 */
 
+include_once('api/tickets.php');
+
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:api');
+
+

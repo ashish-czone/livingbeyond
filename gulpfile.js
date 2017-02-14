@@ -16,24 +16,19 @@ require('laravel-elixir-vue-2');
  */
 
 
-/*elixir(mix => {
-    mix.sass('app.scss')
-       .webpack('app.js');
-});*/
-
-
 /*
- Note:  do not break elixir calls into multiple as it will lead to breaking webpack.
+ Note: elixir should be called only once. Multiple call doesn't work properly
  */
 elixir(function (mix) {
 
-    //=====================================
-    //--- frontend section starts here ---
+    //======= frontend section starts here
+
     //--setting up resource path for frontend section
-    elixir.config.assetsPath = 'packages/czone/frontend/src/public';
+    elixir.config.assetsPath = 'resources/assets/frontend';
     mix.sass('app.scss', 'public/frontend/css/app.css');
 
     mix.webpack('app.js', 'public/frontend/js/app.js');
+
     //
     //mix.copy('packages/czone/ticket/src/public/frontend/images', 'public/frontend/images/ticket');
     //=====================================

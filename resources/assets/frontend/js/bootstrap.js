@@ -8,8 +8,10 @@ window._ = require('lodash');
  */
 
 window.$ = window.jQuery = require('jquery');
-//require('../../../node_modules/jquery-form/jquery.form.js');
+
 require('bootstrap-sass');
+
+//require('../../../node_modules/jquery-form/jquery.form.js');
 //require('../../../node_modules/tinymce/tinymce.min.js');
 
 /**

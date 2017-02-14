@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Ticket\Controllers\Admin;
+namespace App\Http\Controllers\Tickets\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Ticket\Services\TicketService;
