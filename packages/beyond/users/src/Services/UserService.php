@@ -5,10 +5,20 @@ namespace Beyond\Users\Services;
 use Beyond\Users\Models\User;
 use Beyond\Users\Models\Confidant;
 use Beyond\Users\Models\Children;
+use Beyond\Users\Services\ConfidantService;
+use Beyond\Users\Services\ChildrenService;
 
 
 class UserService extends \Czone\Users\Services\UserService
 {
+    protected $_confidantService;
+    protected $_childrenService;
+
+    public function __construct(ConfidantService $confidantService, ChildrenService $childrenService)
+    {
+        $this->_confidantService = $confidantService;
+        $this->_childrenService = $childrenService;
+    }
 
     public function getExtendedInfoById($userId){
         $user = User::with("children")->with('confidants')->findOrFail($userId);
@@ -31,7 +41,7 @@ class UserService extends \Czone\Users\Services\UserService
         {
             foreach($data['confidants'] as $confidant)
             {
-               $this->addOrUpdateConfidant($confidant);
+               $this->_confidantService->addOrUpdateConfidant($confidant);
             }
         }
 
@@ -40,44 +50,20 @@ class UserService extends \Czone\Users\Services\UserService
         {
             foreach($data['children'] as $child)
             {
-               $this->addOrUpdateChild($child);
+                $this->_childrenService->addOrUpdateChild($child);
             }
         }
 
         return $user;
     }
 
-    private function addOrUpdateChild($data)
-    {
-        $child = !isset($data['id']) ? new Children() : Children::findOrFail($data['id']);
-        $child->user_id = $data['user_id'];
-        $child->child = $data['child'];
-        $child->save();
-        return $child;
-    }
-
-    private function addOrUpdateConfidant(array $data)
-    {
-        $confidant = !isset($data['id']) ? new Confidant() : Confidant::findOrFail($data['id']);
-        $confidant->user_id = $data['user_id'];
-        $confidant->name = $data['name'];
-        $confidant->email = $data['email'];
-        $confidant->address = $data['address'];
-        $confidant->phone = $data['phone'];
-        $confidant->notify_confidant = $data['notify_confidant'];
-        $confidant->save();
-        return $confidant;
-    }
-
     public function deleteChild($data)
     {
-        $child = Children::findOrFail($data['id']);
-        $child->delete();
+        $this->_childrenService->deleteChild($data);
     }
 
     public function deleteConfidant($data)
     {
-        $confidant = Confidant::findOrFail($data['id']);
-        $confidant->delete();
+       $this->_confidantService->deleteConfidant($data);
     }
 }

@@ -64,6 +64,7 @@
                         <div><input type="radio" value="yes" v-model="confidant.notify_confidant" name="notify_confidant">Yes <input type="radio" value="no"  v-model="confidant.notify_confidant">No</div>
                         <button @click="add_confidant" type="button">+ +</button>
                         <p v-if="errors.confidant">Please fill all the fields</p>
+                        <p v-if="!this.user.confidants.length">Atleast one confidant is required</p>
                     </td>
                 </tr>
                     <tr>
@@ -135,7 +136,12 @@
             saveObject: function(){
                 this.user.confidants = this.confidants;
                 this.user.children = this.children;
-                //console.log(this.user);
+
+                if(!this.user.confidants.length)
+                {
+                    // atleast one confidant is required
+                    return false;
+                }
 
                 this.$http.post(this.saveUrl,this.user).then(function(response){
                     // SUCCESS
@@ -146,6 +152,7 @@
                         this.user = response.body.user;
                         this.confidants = response.body.user.confidants;
                         this.children = response.body.user.children;
+                        this.clearAll();
                     }
 
                 }, function(response){
@@ -157,7 +164,7 @@
             }, // end of saveObject
 
             removeChild: function(id, index){
-                console.log(id, '-----', index);
+                //console.log(id, '-----', index);
                 var data = {id:id, user_id: {!! $user->id !!}, delete: 'child'}
                 this.$http.post(this.deleteUrl,data).then(function(response){
                     console.log(response);
@@ -173,7 +180,7 @@
 
             removeConfidant: function(id, index){
 
-                console.log(id, '-----', index);
+                //console.log(id, '-----', index);
                 var data = {id:id, user_id: {!! $user->id !!}, delete: 'confidant'}
                 this.$http.post(this.deleteUrl,data).then(function(response){
                     console.log(response);
@@ -185,7 +192,7 @@
                     console.log("Error: ", response);
                 });
 
-            },
+            }, // removeConfidant
 
             clearAll: function(){
                 this.confidant.name = ''
@@ -196,7 +203,7 @@
                 this.addChild = ''
                 this.errors = {child:false,confidant:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''}
 
-            }
+            } // end of clearAll
 
         }// end of methods of vue instance
     });

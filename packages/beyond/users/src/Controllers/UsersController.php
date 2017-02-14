@@ -5,7 +5,7 @@ namespace Beyond\Users\Controllers;
 use App\Http\Controllers\Controller;
 use Beyond\Users\Services\UserService;
 use Illuminate\Support\Facades\Auth;
-//use Illuminate\Http\Request;
+use Illuminate\Http\Request;
 use Beyond\Users\Requests\UserRequest;
 
 
@@ -41,7 +41,7 @@ class UsersController extends Controller
 
     }
 
-    public function delete(UserRequest $request)
+    public function delete(Request $request)
     {
         if(isset($request['delete']))
         {
