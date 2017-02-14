@@ -7,7 +7,7 @@ Route::group(['middleware' => ['web']], function () {
         //  URLS TO MANAGE FRONTEND
 
         /*
-         * frontend user is not assigned to any user group thats why middleware not getting used
+         * frontend user is not assigned to any user group thats why middleware, permissions are not getting used
          * although its ready for use
          *
          * */

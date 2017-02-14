@@ -45,11 +45,6 @@
         {
             return self::getBaseQuery()
                         ->addSelect('documents.owner_id as user', 'users.name as created_name', 'updated_users.name as updated_name','owner_users.name as owner_name', 'media.id as media_id')
-                        ->leftJoin('users', 'users.id', '=', 'documents.created_by')
-                /*for created by id to name text*/
-
-                        ->leftJoin('users as updated_users', 'updated_users.id', '=', 'documents.updated_by')
-                /*for created id to name text*/
 
                         ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
                 /*for owner id to name text*/
@@ -84,6 +79,14 @@
             $document = $this->getDocumentById($document->document_id);
             return $document;
         }// end of addDocument
+
+        public function getDocumentsOfUser($userId){
+
+        }
+
+        public function getDocuments($criteria = []){
+
+        }
 
         public function getAllDocuments()
         {
