@@ -5,6 +5,7 @@ $login_section = ($url == 'registration')?'none':'block';
 $user_details = \Auth::user();
 
 ?>
+
     <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
         <div class="container">
             <!-- Brand and toggle get grouped for better mobile display -->
@@ -46,13 +47,6 @@ $user_details = \Auth::user();
 
                     </li>
 
-                               <!--/ <li><a href="<?php echo route('changePassword'); ?>">Change Password</a></li>
-
-                                <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
-
-                                <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
-
-                                <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
                                 <?php } else { ?>
                                     <li><a href="<?php echo route('login'); ?>">Login</a></li>
