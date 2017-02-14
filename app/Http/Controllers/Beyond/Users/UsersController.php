@@ -22,7 +22,7 @@ class UsersController extends Controller
     public function index()
     {
         $user = $this->_userService->getExtendedInfoById(Auth::user()->id);
-        return view("frontendUser.index",compact('user'));
+        return view("beyond.users.index",compact('user'));
     }
 
     public function store(UserRequest $request)
