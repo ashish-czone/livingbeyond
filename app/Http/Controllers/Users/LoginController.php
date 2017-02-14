@@ -18,6 +18,7 @@ class LoginController extends Controller
             return Redirect::route('home');
         }
 
+
         return view('users.login');
     }
 

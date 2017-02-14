@@ -37,12 +37,12 @@
 </div>
 
 <header>
-    <?php echo view("frontend::elements.navigation"); ?>
+    <?php echo view("frontend.elements.navigation"); ?>
 </header>
 
 <div class="wrapper">
 @yield('content')
-    <?php echo view("frontend::elements.footer"); ?>
+    <?php echo view("frontend.elements.footer"); ?>
 
 
 </div>
