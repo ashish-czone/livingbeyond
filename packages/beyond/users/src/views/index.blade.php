@@ -72,7 +72,7 @@
                            Delivery Of Information Post Death
                             <div><input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">Complete File Be Sent To The Confidants Over Mail</div>
 
-                            <div><input type="radio" v-model="user.deliver_info_post_death" value="Link_send_to_temp_access">Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login</div>
+                            <div><input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login</div>
                             <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
                         </td>
                     </tr>
@@ -98,9 +98,7 @@
                 confidant: {name:'',email:'',address:'',phone:'',notify_confidant:'no'},
                 errors: {child:false,confidant:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''},
                 saveUrl: '{!! route("user.store") !!}',
-                editUrl: '{!! route("user.edit", ["user_id"=>$user->id]) !!}',
                 deleteUrl: '{!! route("user.delete") !!}',
-                updateUrl: '{!! route("user.update", ["user_id"=>$user->id]) !!}',
                 addChild: '',
 
         },
