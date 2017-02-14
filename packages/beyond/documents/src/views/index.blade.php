@@ -9,13 +9,13 @@
 
                     <div class="modal-header">
                         <slot name="header">
-                            Delete Contact
+                            Delete Document
                         </slot>
                     </div>
 
                     <div class="modal-body">
                         <slot name="body">
-                            Are you sure want to delete this contact.
+                            Are you sure want to delete this document.
                         </slot>
                     </div>
 
