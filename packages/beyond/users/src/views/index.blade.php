@@ -31,7 +31,7 @@
                             <div>Child Name: <input type="text" v-model="children[index].child"><button type="button" @click="removeChild(child.id,index)">X</button></div>
                         </div>
                         <div>Child Name: <input type="text" v-model="addChild"  name="child"><button @click="add_child" type="button">+ +</button></div>
-                        <p v-if="errors.child">Child Name Can`t Be Empty</p>
+                        <p v-if="errors.child">Child Name Can't Be Empty</p>
                         <div>
                             Father Name: <input type="text" name="father" v-model="user.father">
                             <p class="errors" v-if="errors.father"> @{{ errors.father[0] }}</p>
@@ -48,20 +48,25 @@
                         <div>Confidants Details</div>
 
                         <div v-for="(conf,index) in confidants">
-                            <div>Name: <input type="text" name="confidant_name" v-model="confidants[index].name"><button type="button" @click="removeConfidant(conf.id,index)">X</button></div>
-                            <div>Email: <input type="text" name="confidant_email" v-model="confidants[index].email"></div>
-                            <div>Address: <input type="text" name="confidant_address" v-model="confidants[index].address"></div>
+                            <div>Name:
+                                <input type="text" name="confidant_name" v-model="confidants[index].name">
+                                <button type="button" @click="removeConfidant(conf.id,index)">X</button>
+                            </div>
+                            <div>
+                                Email: <input type="text" name="confidant_email" v-model="confidants[index].email">
+                            </div>
+                            <div>
+                                Address: <input type="text" name="confidant_address" v-model="confidants[index].address">
+                            </div>
                             <div>Phone: <input type="text" name="confidant_phone" v-model="confidants[index].phone"></div>
                             <div>Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
-                            <div><input type="radio" value="yes" v-model="confidants[index].notify_confidant">Yes <input type="radio" value="no" v-model="confidants[index].notify_confidant">No</div>
+                            <div>
+                                <input type="radio" value="yes" v-model="confidants[index].notify_confidant">Yes
+                                <input type="radio" value="no" v-model="confidants[index].notify_confidant">No
+                            </div>
                         </div>
 
-                        <div>Name: <input type="text"  v-model="confidant.name"></div>
-                        <div>Email: <input type="text"  v-model="confidant.email"></div>
-                        <div>Address: <input type="text"  v-model="confidant.address"></div>
-                        <div>Phone: <input type="text"  v-model="confidant.phone"></div>
-                        <div>Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
-                        <div><input type="radio" value="yes" v-model="confidant.notify_confidant" name="notify_confidant">Yes <input type="radio" value="no"  v-model="confidant.notify_confidant">No</div>
+
                         <button @click="add_confidant" type="button">+ +</button>
                         <p v-if="errors.confidant">Please fill all the fields</p>
                         <p v-if="!this.user.confidants.length">Atleast one confidant is required</p>
@@ -116,19 +121,8 @@
                 }, // end of add child
 
             add_confidant: function(){
-                this.errors.confidant=false;
-                if(this.confidant.name && this.confidant.email && this.confidant.address && this.confidant.phone)
-                {
-                    var confidant={user_id:{!! $user->id !!}, name:this.confidant.name, email:this.confidant.email, address:this.confidant.address, phone:this.confidant.phone, notify_confidant:this.confidant.notify_confidant}
-                    this.confidants.push(confidant);
-                    this.confidant.name = ''
-                    this.confidant.email = ''
-                    this.confidant.address = ''
-                    this.confidant.phone = ''
-                    this.confidant.notify_confidant = 'no'
-                    return 0;
-                }
-                this.errors.confidant=true;
+                this.confidants.push(this.confidant);
+                
             }, // end of add confidant method
 
             saveObject: function(){

@@ -8,7 +8,7 @@ class Children extends Model
 {
 
     protected $table = 'children';
-    protected $primaryKey = 'id';
+    protected $primaryKey = 'children_id';
     public $timestamps = false;
 
 }

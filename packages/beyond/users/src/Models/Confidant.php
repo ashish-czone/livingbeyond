@@ -8,7 +8,7 @@ class Confidant extends Model
 {
 
     protected $table = 'confidants';
-    protected $primaryKey = 'id';
+    protected $primaryKey = 'confidant_id';
     public $timestamps = false;
 
 }

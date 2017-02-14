@@ -25,7 +25,7 @@ class UserService extends \Czone\Users\Services\UserService
         return $user;
     }
 
-    public function saveUser($data)
+    public function addPostSubscriptionInfo($data)
     {
         $user = User::findOrFail($data['id']);
         $user->father = $data['father'];
@@ -36,7 +36,6 @@ class UserService extends \Czone\Users\Services\UserService
         $user->save();
 
         // Add Confidants
-
         if(!empty($data['confidants']))
         {
             foreach($data['confidants'] as $confidant)
@@ -57,13 +56,5 @@ class UserService extends \Czone\Users\Services\UserService
         return $user;
     }
 
-    public function deleteChild($data)
-    {
-        $this->_childrenService->deleteChild($data);
-    }
-
-    public function deleteConfidant($data)
-    {
-       $this->_confidantService->deleteConfidant($data);
-    }
+    
 }
