@@ -61,6 +61,7 @@
         appMaster.preLoader();
     });
 </script>
+@yield('script')
 </body>
 
 </html>
