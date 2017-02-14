@@ -20,12 +20,6 @@ class UsersServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-//        $this->app->router->group(['namespace' => 'Czone\Users\Controllers'],
-//            function(){
-//                require __DIR__.'/routes.php';
-//            });
-//
-//        $this->loadViewsFrom(__DIR__.'/views', 'users');
 
         Event::listen(\Czone\Users\Events\NotLoggedInEvent::class,
             \Czone\Users\Listeners\NotLoggedInEventListener::class

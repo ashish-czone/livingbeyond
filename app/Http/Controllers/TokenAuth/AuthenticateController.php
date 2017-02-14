@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\TokenAuth\Controllers;
+namespace App\Http\Controllers\TokenAuth;
 
 use App\Http\Controllers\Controller;
 use Czone\Users\Services\UserService;

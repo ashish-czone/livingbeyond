@@ -1,6 +1,7 @@
 <?php
 
-namespace Czone\Orders\Controllers;
+namespace App\Http\Controllers\Orders;
+
 
 use App\Http\Controllers\Controller;
 use Czone\Orders\Models\Order;
@@ -26,7 +27,7 @@ class PaymentController extends Controller
         $order = Order::find($orderId);
         $this->_gateway->setOrder($order);
 
-        return view('orders::payment_form', compact('order'));
+        return view('orders.payment_form', compact('order'));
     }
 
     public function payment(){
@@ -56,7 +57,7 @@ class PaymentController extends Controller
             $response = ['success' => 0, 'message' => $result];
         }
 
-        return view('orders::payment_response', compact('response'));
+        return view('orders.payment_response', compact('response'));
     }
 
 }

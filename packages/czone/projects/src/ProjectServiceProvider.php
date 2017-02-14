@@ -27,12 +27,6 @@ class ProjectServiceProvider extends ServiceProvider {
 
     public function boot(){
 
-        $this->app->router->group(['namespace' => 'Czone\Projects\Controllers'],
-            function(){
-                require __DIR__.'/routes.php';
-            });
-
-        $this->loadViewsFrom(__DIR__.'/views', 'projects');
 
         Gate::policy(Project::class, ProjectPolicy::class);
     }

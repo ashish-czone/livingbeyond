@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Projects\Controllers\Admin;
+namespace App\Http\Controllers\Projects\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Projects\Models\Project;
@@ -20,7 +20,7 @@ class ProjectController extends Controller
     public function index(){
 
         $projects = $this->_projectService->getProjects();
-        return view('projects::admin.index', compact('projects'));
+        return view('projects.admin.index', compact('projects'));
     }
 
     public function create(){

@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Projects\Controllers\Admin;
+namespace App\Http\Controllers\Projects\Admin;
 
 use App\Http\Controllers\Controller;
 use Czone\Projects\Models\Project;
@@ -25,7 +25,7 @@ class ProjectTicketController extends Controller
 
         $projectTickets = $this->_projectService->getTickets();
         $projects = $this->_projectService->getProjects();
-        return view('projects::admin.project_tickets', compact('projectTickets', 'projects'));
+        return view('projects.admin.project_tickets', compact('projectTickets', 'projects'));
     }
 
     public function create(){

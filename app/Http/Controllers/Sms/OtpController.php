@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Sms\Controllers;
+namespace App\Http\Controllers\Sms;
 
 use App\Http\Controllers\Controller;
 use Czone\Sms\Gateways\SmsGatewayInterface;

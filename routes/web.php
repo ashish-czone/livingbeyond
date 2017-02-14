@@ -18,3 +18,7 @@ include_once('web/tickets.php');
 include_once('web/subscriptions.php');
 include_once('web/authorization.php');
 include_once('web/notifications.php');
+include_once('web/orders.php');
+include_once('web/payments.php');
+include_once('web/projects.php');
+include_once('web/sms.php');

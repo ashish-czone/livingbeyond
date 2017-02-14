@@ -1,4 +1,4 @@
-@extends('admin::layouts.default')
+@extends('admin.layouts.default')
 @section('content')
         <!-- Content Header (Page header) -->
 <section class="content-header">
