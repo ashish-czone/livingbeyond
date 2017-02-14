@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Http\Controllers\Users;
+
+use App\Http\Controllers\Controller;
+use Czone\Users\Events\ResetPasswordEmailEvent;
+use Czone\Users\Models\VerificationCode;
+use Czone\Users\Requests\ChangePasswordRequest;
+use Czone\Users\Requests\ForgotPasswordRequest;
+use Czone\Users\Services\UserService;
+use Illuminate\Support\Facades\Password;
+use Request;
+use Czone\Users\Models\User;
+use Validator;
+use Response;
+use Auth;
+
+class UsersController extends Controller
+{
+
+    protected $_userService;
+
+    public function __construct(UserService $userService){
+
+        $this->_userService = $userService;
+    }
+
+    public function index()
+    {
+        $users = User::all();
+        return view('users.list', compact('users'));
+    }
+
+    public function forgotPassword()
+    {
+        return view('users.forgot_password');
+    }
+
+    public function storeForgotPassword(ForgotPasswordRequest $forgotPasswordRequest)
+    {
+        $request = Request::all();
+        $email = $request['email'];
+        $user = $this->_userService->getUserByEmail($email);
+
+        if ($user) {
+
+            $code = [
+                'email' => $user->email,
+                'purpose' => VerificationCode::FORGOT_PASSWORD_EMAIL
+            ];
+            $verificationCode = $this->_userService->createVerificationCode($code);
+            event(new ResetPasswordEmailEvent($user, [
+                ResetPasswordEmailEvent::DATA_RESET_LINK => route('user.resetPassword', ['code' => $verificationCode->code])
+            ]));
+
+            $response = ['success' => 1];
+
+        } else {
+
+            $response = ['success' => 0, 'message' => 'Email not found.'];
+
+        }
+
+        return response()->json($response);
+    }
+
+
+    public function changePassword()
+    {
+
+        return view('users.change_password');
+    }
+
+    public function storeChangePassword(ChangePasswordRequest $changePasswordRequest)
+    {
+        $request = Request::all();
+
+        $current_password = Auth::User()->password;
+
+        if(\Hash::check($request['current_password'], $current_password))
+        {
+            $user_id = Auth::User()->id;
+            $userObj = User::find($user_id);
+            $userObj->password = \Hash::make($request['password']);;
+            $success = $userObj->save();
+
+            if($success)
+            {
+                $results = ['success' => 1, 'details' => 'Password changed successfully.'];
+            }
+        } else {
+            $results = ['success' => 0, 'details' => ['Please enter correct current password']];
+        }
+
+        return Response::json($results);
+    }
+
+
+    public function update(User $user){
+
+        $userId = $user->id;
+        $request = Request::all();
+
+        $user = $this->_userService->updateProfile($userId, $request);
+        $response = ['success' => 1, 'user' => $user];
+
+        return response()->json($response);
+    }
+}

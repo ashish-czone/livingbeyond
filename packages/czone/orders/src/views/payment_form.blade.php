@@ -1,4 +1,4 @@
-@extends('frontend::layouts.default')
+@extends('frontend.layouts.default')
 @section('content')
         <h1><small>Payment</small></h1>
 {{--do not use Form::open because we don't want the hidden token field --}}

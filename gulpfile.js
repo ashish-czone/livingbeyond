@@ -27,7 +27,7 @@ elixir(function (mix) {
     elixir.config.assetsPath = 'resources/assets/frontend';
     mix.sass('app.scss', 'public/frontend/css/app.css');
 
-    mix.webpack('app.js', 'public/frontend/js/app.js');
+    //mix.webpack('app.js', 'public/frontend/js/app.js');
 
     //
     //mix.copy('packages/czone/ticket/src/public/frontend/images', 'public/frontend/images/ticket');

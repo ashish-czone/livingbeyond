@@ -1,4 +1,4 @@
-@extends('frontend::layouts.inner_layout')
+@extends('frontend.layouts.inner_layout')
 @section('content')
 
 <script type="text/x-template" id="modal-template">
