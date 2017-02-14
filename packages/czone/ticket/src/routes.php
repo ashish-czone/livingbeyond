@@ -1,5 +1,5 @@
 <?php
-Route::group(['middleware' => ['web']], function () {
+/*Route::group(['middleware' => ['web']], function () {
 
     Route::get('ticket', 'TicketController@index');
     Route::post('ticket', ['as' => 'ticket.store', 'uses' => 'TicketController@store']);
@@ -19,4 +19,4 @@ Route::group(['middleware' => ['web']], function () {
 
     });
 
-});
+});*/

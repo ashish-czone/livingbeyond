@@ -12,6 +12,10 @@
 |
 */
 
+include_once('ticket_routes.php');
+
+
+
 /*Route::get('/', function () {
     return view('welcome');
 });*/
