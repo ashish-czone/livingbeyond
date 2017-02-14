@@ -204,7 +204,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         Nexmo\Laravel\NexmoServiceProvider::class,
 
-        Czone\Contacts\ContactsServiceProvider::class,
+
         Intervention\Image\ImageServiceProvider::class,
         Benwilkins\FCM\FcmNotificationServiceProvider::class,
         Barryvdh\DomPDF\ServiceProvider::class,

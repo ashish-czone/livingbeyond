@@ -20,12 +20,6 @@ class UsersServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->router->group(['namespace' => 'Czone\Users\Controllers'],
-            function(){
-                require __DIR__.'/routes.php';
-            });
-
-        $this->loadViewsFrom(__DIR__.'/views', 'users');
 
         Event::listen(\Czone\Users\Events\NotLoggedInEvent::class,
             \Czone\Users\Listeners\NotLoggedInEventListener::class
@@ -78,7 +72,7 @@ class UsersServiceProvider extends ServiceProvider
     protected function menu()
     {
         $menu_array = array(
-            array(
+           /* array(
                 'title' => 'Manage Users',
                 'route_alias' => 'admin.user.index',
                 'route_url' => route('admin.user.index'),
@@ -101,7 +95,7 @@ class UsersServiceProvider extends ServiceProvider
                 'icon' => 'fa-power-off',
                 'children' => array(
                 ),
-            ),
+            ),*/
         );
         return $menu_array;
     }

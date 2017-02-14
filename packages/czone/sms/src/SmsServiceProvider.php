@@ -40,13 +40,10 @@ class SmsServiceProvider extends ServiceProvider {
 
     public function boot(){
 
-        $this->app->router->group(['namespace' => 'Czone\Sms\Controllers'],
-            function(){
-                require __DIR__.'/routes.php';
-            });
+
 
         $this->publishes([
-            __DIR__.'/views/sms' => base_path('resources/views/sms'),
+          //  __DIR__.'/views/sms' => base_path('resources/views/sms'),
             __DIR__.'/config/config.php' => base_path('config/sms.php'),
         ]);
     }

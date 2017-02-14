@@ -17,12 +17,12 @@ class AuthorizationServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->router->group(['namespace' => 'Czone\Authorization\Controllers'],
+        /*$this->app->router->group(['namespace' => 'Czone\Authorization\Controllers'],
             function(){
                 require __DIR__.'/routes.php';
             });
 
-        $this->loadViewsFrom(__DIR__ . '/views', 'authorization');
+        $this->loadViewsFrom(__DIR__ . '/views', 'authorization');*/
 
         Gate::policy(Role::class, AuthorizationPolicy::class);
 
@@ -46,14 +46,14 @@ class AuthorizationServiceProvider extends ServiceProvider
 
         $menu_array = array(
 
-            array(
+          /*  array(
                 'title' => 'Manage Roles',
                 'icon' => '',
                 'route_alias' => 'role.list',
                 'route_url' => route('role.list'),
                 'children' => array(
                 )
-            ),
+            ),*/
 
         );
 

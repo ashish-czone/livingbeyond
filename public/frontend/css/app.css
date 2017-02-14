@@ -22625,7 +22625,7 @@ form .form-control {
   line-height: 40px;
   padding: 10px 20px;
   color: #cfcfcf;
-  border: 2px solid #cccccc;
+  border: 1px solid #cccccc;
   font-weight: 300;
 }
 
@@ -23093,14 +23093,14 @@ footer .rights a {
 }
 
 .btn.btn-primary {
-  color: #66cdcc;
-  border-color: #66cdcc;
+  color: #ffffff;
+  border-color: #ffffff;
 }
 
 .btn.btn-primary:hover {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 
 .btn.btn-primary.inverse {
@@ -23137,7 +23137,7 @@ footer .rights a {
 }
 
 form .form-control:focus {
-  border-color: #66cdcc;
+  border-color: rgba(236, 189, 142, 0.55);
   color: #999999;
 }
 
@@ -23177,8 +23177,12 @@ form .form-control:focus {
   background: #336799;
 }
 
+a {
+  color: #ffffff;
+}
+
 header .navbar-default.scrolled .navbar-brand {
-  background-color: #ffffff;
+  background: none;
 }
 
 section#about .about-item i.fa {
@@ -23236,50 +23240,52 @@ section#features .media.active i.fa {
 }
 
 .inner-layout-style .navbar {
-  background-color: yellow;
+  background: #66cdcc;
+  /* Old browsers */
+  /* FF3.6+ */
+  background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #feab62), color-stop(100%, #c6fce0));
+  /* Chrome,Safari4+ */
+  background: -webkit-linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
+  /* Chrome10+,Safari5.1+ */
+  /* Opera 11.10+ */
+  /* IE10+ */
+  background: -webkit-linear-gradient(135deg, #feab62 0%, #c6fce0 100%);
+  background: linear-gradient(-45deg, #feab62 0%, #c6fce0 100%);
 }
 
-/*
-<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+/*******************************top login-css********************************/
+.slider-layout-style .container.login-register {
+  position: relative;
+  z-index: 10000;
+}
 
-    <link rel="stylesheet" href="assets/css/animate.css">
-    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
-    <link rel="stylesheet" href="assets/css/slick.css">
-    <link rel="stylesheet" href="assets/js/rs-plugin/css/settings.css">
+.slider-layout-style .container .login-register .nav > li > a {
+  color: #ffffff;
+}
 
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/livingbeyond.css">
-    */
+.slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active {
+  background: none;
+  color: #ffffff;
+}
+
+.slider-layout-style .container .login-register .nav .open > a, .nav .open > a:focus, .nav .open > a:hover {
+  background: none;
+  color: #ffffff;
+}
+
+.margin-top {
+  margin-top: 8px;
+}
+
 .back-image {
   background-image: url(../images/ticket/default.png);
   height: 115px;
   background-repeat: no-repeat;
 }
 
-html {
-  height: 100%;
-}
-
-body {
-  height: 100%;
-}
-
-.outer_wraper {
-  position: relative;
-  width: 70%;
-  height: 100%;
-}
-
-.center_wraper {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
-  background: #f5f5f5;
-  padding: 2%;
-  border: 2px solid #555;
-  border-radius: 10px;
+.nopadding {
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .heading {
@@ -23308,23 +23314,69 @@ body {
   margin-left: 2%;
 }
 
-.input-group {
-  margin-bottom: 15px;
+/* Added new code by Sharif*/
+section#login {
+  position: relative;
+  display: block;
+  margin-top: 190px;
+}
+
+section#login form .form-control {
+  border-radius: 5px;
+}
+
+section#login .form-horizontal .form-group .btn.btn-default {
+  background: #f79036;
+  border-radius: 5px;
+  line-height: 30px;
+  color: #ffffff;
+}
+
+section#login .form-horizontal .form-group .btn.btn-default:hover {
+  background: #f78d31;
+}
+
+section#login .panel.panel-default {
+  border: 1px solid rgba(236, 189, 142, 0.55);
+}
+
+section#login .login-left-section {
+  background: rgba(249, 179, 111, 0.22);
+}
+
+section#login .login-left-section li {
+  padding: 10px;
+  border-bottom: 1px solid rgba(236, 189, 142, 0.55);
+}
+
+section#login .login-left-section li:last-child {
+  border: none;
+}
+
+section#login .login-left-section li a {
+  color: #666666;
+  padding: 10px;
+  text-decoration: none;
+}
+
+section#login .login-left-section li a:hover {
+  color: #f79036;
+}
+
+section#login .Remember-margin-left {
+  margin-left: 10px;
 }
 
 .signin {
-  width: 100%;
   text-align: center;
   background: #eeeeee;
-  margin: auto;
   padding: 2px;
-  margin-top: 5%;
   color: #333;
   border-radius: 5px;
 }
 
 .signin p {
-  margin: 10px 0 10px;
+  margin: 8px 0 8px;
 }
 
 .login {
@@ -23416,5 +23468,15 @@ body {
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }
+
+section#login .btn.btn-default.btn-block {
+  background: #f79036;
+  border-radius: 5px;
+  line-height: 30px;
+  color: #ffffff;
+}
+
+/*@import "../../../../users/src/public/frontend/css/main";
+@import "../../../../subscriptions/src/public/frontend/css/main";*/
 
 /*# sourceMappingURL=app.css.map */

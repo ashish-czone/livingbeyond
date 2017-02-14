@@ -13,12 +13,12 @@ class FrontEndServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->app->router->group(['namespace' => 'Czone\FrontEnd\Controllers'],
+       /* $this->app->router->group(['namespace' => 'Czone\FrontEnd\Controllers'],
             function(){
                 require __DIR__.'/routes.php';
             });
 
-        $this->loadViewsFrom(__DIR__.'/views', 'frontend');
+        $this->loadViewsFrom(__DIR__.'/views', 'frontend');*/
     }
 
     /**

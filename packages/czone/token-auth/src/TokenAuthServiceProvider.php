@@ -14,10 +14,6 @@ class TokenAuthServiceProvider extends ServiceProvider
     public function boot()
     {
 
-        $this->app->router->group(['namespace' => 'Czone\TokenAuth\Controllers'],
-            function(){
-                require __DIR__.'/routes.php';
-            });
     }
 
     /**

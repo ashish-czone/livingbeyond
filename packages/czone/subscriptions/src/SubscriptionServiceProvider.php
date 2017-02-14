@@ -27,11 +27,7 @@ class SubscriptionServiceProvider extends ServiceProvider {
     public function boot()
     {
 
-        $this->app->router->group(['namespace' => 'Czone\Subscriptions\Controllers'],
-            function(){
-                require __DIR__.'/routes.php';
-            });
-        //-----
+
         $this->loadViewsFrom(__DIR__.'/views', 'subscriptions');
 
         Event::listen(\Czone\Subscriptions\Events\SubscriptionActivatedEvent::class,
@@ -69,7 +65,7 @@ class SubscriptionServiceProvider extends ServiceProvider {
     {
         $menu_array = array(
 
-            array(
+            /*array(
                 'title' => 'Plan & Subscriptions',
                 'route_alias' => null,
                 'route_url' => null,
@@ -89,7 +85,7 @@ class SubscriptionServiceProvider extends ServiceProvider {
                     )
 
                 ),
-            ),
+            ),*/
 
         );
 
