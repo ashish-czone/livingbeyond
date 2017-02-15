@@ -25,8 +25,8 @@
                 </div>
 
                 <div class="form-group">
-                    <div class="col-md-6 col-md-offset-4">
-                        <button type="submit" class="btn btn-primary js-reset-password">
+                    <div class="col-md-3 col-md-offset-2">
+                        <button type="submit" class="btn btn-primary btn-block js-reset-password">
                             Reset Password
                         </button>
                     </div>

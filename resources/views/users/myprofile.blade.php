@@ -39,7 +39,7 @@
                 <td><?php echo $user->date_of_birth; ?></td>
             </tr>
             <tr>
-                <td colspan="2"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default pull-left">Update Profile</a></td>
+                <td colspan="3"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default pull-left">Update Profile</a></td>
             </tr>
         </table>
           </div>

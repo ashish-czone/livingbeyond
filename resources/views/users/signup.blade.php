@@ -14,8 +14,6 @@
             <div class="col-md-9">
                 <form method="POST" @submit.prevent="signup" class="form-horizontal">
 
-
-                    <br>
                     <div class="form-group">
                         <label class="control-label col-md-2">User Name:</label>
                         <div class="col-md-10">
@@ -53,8 +51,8 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <div class="col-md-offset-2 col-md-10">
-                            <button type="submit" class="btn btn-default pull-left">Sign Up</button>
+                        <div class="col-md-offset-2 col-md-3">
+                            <button type="submit" class="btn btn-default">Sign Up</button>
                         </div>
                     </div>
                     <div class="col-md-offset-2 col-md-10 signin">
