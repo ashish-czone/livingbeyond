@@ -2,21 +2,18 @@
 @section('content')
 <section id="login">
 <div class="container">
-    <div class="row"><div class="col-md-12"> <h3 class="heading">Login</h3></div></div>
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="heading">Login</h3>
+        </div>
+    </div>
         <div class="row" id="login">
-            <div class="col-md-3 nopadding">
-                <div class="panel panel-default login-left-section">
-                    <ul class="list-group list-unstyled">
-                      <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/registration">User Sign Up</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/change-password">Change Password</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/subscription">Subscription</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
+            <?php
+            //-- including common side menu
+            echo view('users.side_menu');
+            //--
+            ?>
 
-                     </ul>
-                </div>
-            </div>
             <div class="col-md-9">
               <!--  <h3 class="heading">USER LOGIN </h3>-->
 
