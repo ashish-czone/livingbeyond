@@ -23177,10 +23177,6 @@ form .form-control:focus {
   background: #336799;
 }
 
-a {
-  color: #ffffff;
-}
-
 header .navbar-default.scrolled .navbar-brand {
   background: none;
 }
@@ -23263,6 +23259,11 @@ section#features .media.active i.fa {
   color: #ffffff;
 }
 
+.login-register .nav.navbar-nav > li > a {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
 .slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active {
   background: none;
   color: #ffffff;
@@ -23275,6 +23276,10 @@ section#features .media.active i.fa {
 
 .margin-top {
   margin-top: 8px;
+}
+
+#login .form-group {
+  margin-bottom: 0px;
 }
 
 .back-image {

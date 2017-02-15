@@ -1,4 +1,4 @@
-a{ color:#ffffff;}
+
 header .navbar-default.scrolled .navbar-brand{ background: none; }
 section#about .about-item i.fa{ border: 2px solid #f79036; color: #f79036;}
 section#about .about-item:hover i.fa{ background:#f79036;color: #ffffff; }
@@ -38,7 +38,11 @@ section#features .media.active i.fa{ background: #f79036;}
 /*******************************top login-css********************************/
 .slider-layout-style .container.login-register{ position:relative;z-index:10000;}
 .slider-layout-style .container .login-register .nav > li > a{ color:#ffffff;}
+
+.login-register .nav.navbar-nav > li > a{padding-top:3px; padding-bottom: 3px;}
 .slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active{ background:none; color:#ffffff;}
 .slider-layout-style .container .login-register .nav .open > a, .nav .open > a:focus, .nav .open > a:hover{ background: none; color:#ffffff;}
 
 .margin-top{ margin-top:8px;}
+
+#login .form-group{ margin-bottom:0px;}

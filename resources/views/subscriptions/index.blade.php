@@ -4,7 +4,7 @@
     <div class="container">
         <h3 class="heading">Subscription </h3>
         <div class="row" id="subscription-grid">
-            <div class="col-md-3 nopadding">
+            <div class="col-md-3">
                 <div class="panel panel-default login-left-section">
                     <ul class="list-group list-unstyled">
                         <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>

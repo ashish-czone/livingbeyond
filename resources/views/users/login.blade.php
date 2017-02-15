@@ -2,7 +2,7 @@
 @section('content')
 <section id="login">
 <div class="container">
-    <h3 class="heading">Subscription </h3>
+    <div class="row"><div class="col-md-12"> <h3 class="heading">Subscription </h3></div></div>
         <div class="row" id="login">
             <div class="col-md-3 nopadding">
                 <div class="panel panel-default login-left-section">
