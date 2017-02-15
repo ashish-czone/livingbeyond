@@ -5,18 +5,25 @@ namespace App\Http\Controllers\Beyond\Users;
 
 use App\Http\Controllers\Controller;
 use Beyond\Users\Services\UserService;
+use Beyond\Users\Services\ConfidantService;
+use Beyond\Users\Services\ChildrenService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Beyond\Users\Requests\UserRequest;
 
 
+
 class UsersController extends Controller
 {
     protected $_userService;
+    protected $_confidantService;
+    protected $_childrenService;
 
-    public function __construct(UserService $userService)
+    public function __construct(UserService $userService, ChildrenService $childrenService, ConfidantService $confidantService)
     {
         $this->_userService = $userService;
+        $this->_confidantService = $confidantService;
+        $this->_childrenService = $childrenService;
     }
 
     public function index()
@@ -49,10 +56,10 @@ class UsersController extends Controller
             switch($request['delete'])
             {
                 case 'child':
-                    $this->_userService->deleteChild($request);
+                    $this->_childrenService->deleteChild($request);
                     break;
                 case 'confidant':
-                    $this->_userService->deleteConfidant($request);
+                    $this->_confidantService->deleteConfidant($request);
                     break;
             }
             return response()->json(['success' => 1]);

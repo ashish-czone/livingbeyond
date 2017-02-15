@@ -5,9 +5,22 @@ use Beyond\Users\Models\Confidant;
 
 class ConfidantService
 {
-    public function addOrUpdateConfidant(array $data)
+    public function addConfidant(array $data)
     {
-        $confidant = !isset($data['id']) ? new Confidant() : Confidant::findOrFail($data['id']);
+        $confidant = new Confidant();
+        $confidant->user_id = $data['user_id'];
+        $confidant->name = $data['name'];
+        $confidant->email = $data['email'];
+        $confidant->address = $data['address'];
+        $confidant->phone = $data['phone'];
+        $confidant->notify_confidant = $data['notify_confidant'];
+        $confidant->save();
+        return $confidant;
+    }
+
+    public function updateConfidant(array $data)
+    {
+        $confidant = Confidant::findOrFail($data['id']);
         $confidant->user_id = $data['user_id'];
         $confidant->name = $data['name'];
         $confidant->email = $data['email'];

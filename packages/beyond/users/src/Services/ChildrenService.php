@@ -5,9 +5,18 @@ use Beyond\Users\Models\Children;
 
 class ChildrenService
 {
-    public function addOrUpdateChild($data)
+    public function addChild($data)
     {
-        $child = !isset($data['id']) ? new Children() : Children::findOrFail($data['id']);
+        $child = new Children();
+        $child->user_id = $data['user_id'];
+        $child->child = $data['child'];
+        $child->save();
+        return $child;
+    }
+
+    public function updateChild($data)
+    {
+        $child = Children::findOrFail($data['id']);
         $child->user_id = $data['user_id'];
         $child->child = $data['child'];
         $child->save();

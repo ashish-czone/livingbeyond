@@ -10,11 +10,12 @@ class UserRequest extends FormRequest{
     {
         //define validations
         return [
-            'revisit_interval'=>'required',
-            'spouse'=>'min:3|regex:/^[\pL\s\-]+$/u',
-            'father'=>'required|min:3|regex:/^[\pL\s\-]+$/u',
-            'mother'=>'required|min:3|regex:/^[\pL\s\-]+$/u',
-            'deliver_info_post_death'=>'required'
+            'revisit_interval'          =>  'required',
+            'spouse'                    =>  'min:3|string',
+            'father'                    =>  'required|min:3|regex:/^[\pL\s\-]+$/u',
+            'mother'                    =>  'required|min:3|regex:/^[\pL\s\-]+$/u',
+            'deliver_info_post_death'   =>  'required',
+            'confidants.*.name'         =>  'required|string'
 
         ];
     }

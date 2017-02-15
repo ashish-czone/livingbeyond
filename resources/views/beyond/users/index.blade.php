@@ -1,4 +1,4 @@
-@extends('frontend.layouts.default')
+@extends('frontend.layouts.inner_layout')
 @section('content')
 
 
@@ -112,9 +112,9 @@
                     this.errors.child = false;
                     if(this.addChild)
                     {
-                        var child={user_id:{!! $user->id !!},child:this.addChild}
+                        var child = {user_id: {!! $user->id !!},child: this.addChild}
                         this.children.push(child);
-                        this.addChild='';
+                        this.addChild = '';
                         return 0;
                     }
                     this.errors.child = true;
@@ -135,9 +135,9 @@
                     return false;
                 }
 
-                this.$http.post(this.saveUrl,this.user).then(function(response){
+                this.$http.post(this.saveUrl, this.user).then(function(response){
                     // SUCCESS
-                    console.log("success= ",response);
+                    console.log("success= ", response);
 
                     if(response.body.success==1)
                     {
@@ -149,7 +149,7 @@
 
                 }, function(response){
                     // FAILUARE
-                    console.log("failed= ",response);
+                    console.log("failed= ", response);
                     this.errors = response.body;
 
                 });
@@ -157,10 +157,10 @@
 
             removeChild: function(id, index){
                 //console.log(id, '-----', index);
-                var data = {id:id, user_id: {!! $user->id !!}, delete: 'child'}
-                this.$http.post(this.deleteUrl,data).then(function(response){
+                var data = {id: id, user_id: {!! $user->id !!}, delete: 'child'}
+                this.$http.post(this.deleteUrl, data).then(function(response){
                     console.log(response);
-                    if(response.body.success==1)
+                    if(response.body.success == 1)
                     {
                         this.children.splice(index, 1);
                     }
@@ -173,10 +173,10 @@
             removeConfidant: function(id, index){
 
                 //console.log(id, '-----', index);
-                var data = {id:id, user_id: {!! $user->id !!}, delete: 'confidant'}
-                this.$http.post(this.deleteUrl,data).then(function(response){
+                var data = {id: id, user_id: {!! $user->id !!}, delete: 'confidant'}
+                this.$http.post(this.deleteUrl, data).then(function(response){
                     console.log(response);
-                    if(response.body.success==1)
+                    if(response.body.success == 1)
                     {
                         this.confidants.splice(index, 1);
                     }
@@ -193,7 +193,7 @@
                 this.confidant.phone = ''
                 this.confidant.notify_confidant = 'no'
                 this.addChild = ''
-                this.errors = {child:false,confidant:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''}
+                this.errors = {child: false,confidant: false,father: '',mother: '',spouse: '',deliver_info_post_death: '',revist_interval: ''}
 
             } // end of clearAll
 

@@ -40,7 +40,7 @@ class UserService extends \Czone\Users\Services\UserService
         {
             foreach($data['confidants'] as $confidant)
             {
-               $this->_confidantService->addOrUpdateConfidant($confidant);
+               isset($confidant['id']) ? $this->_confidantService->updateConfidant($confidant) : $this->_confidantService->addConfidant($confidant);
             }
         }
 
@@ -49,7 +49,7 @@ class UserService extends \Czone\Users\Services\UserService
         {
             foreach($data['children'] as $child)
             {
-                $this->_childrenService->addOrUpdateChild($child);
+                isset($child['id']) ? $this->_childrenService->updateChild($child) : $this->_childrenService->addChild($child);
             }
         }
 

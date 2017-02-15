@@ -50,21 +50,14 @@
                             <td>@{{ doc.type }}</td>
                             <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                             <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
-                            <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o">delete</i></a></td>
+                            <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                         </tr>
                         <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
                         </tbody>
                     </table>
                 </form>
             </div>
-        </div>
-        <!--POPUP CODE START---->
-        <div class="row">
-            <?php
-            //-- including common side menu
-            echo view('users.side_menu');
-            //--
-            ?>
+            <!--POPUP CODE START---->
             <div class="col-md-9">
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center">Modal Title</h3>
@@ -96,12 +89,12 @@
 
                             </div>
 
-                           <!-- <div class="form-group" v-if="document.file_path">
-                                <label class="control-label col-md-2">File:</label>
-                                <div class="col-md-10">
-                                    <img v-bind:src="path+'/'+document.file_path" width="100" />
-                                </div>
-                            </div>-->
+                            <!-- <div class="form-group" v-if="document.file_path">
+                                 <label class="control-label col-md-2">File:</label>
+                                 <div class="col-md-10">
+                                     <img v-bind:src="path+'/'+document.file_path" width="100" />
+                                 </div>
+                             </div>-->
 
                             <div class="form-group">
                                 <label class="control-label col-md-2">Choose File:</label>
@@ -129,6 +122,14 @@
                 </modal>
             </div>
             <!--POPUP CODE END---->
+        </div>
+
+        <div class="row">
+            <?php
+            //-- including common side menu
+            echo view('users.side_menu');
+            //--
+            ?>
         </div>
     </div>
 
