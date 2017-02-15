@@ -19,10 +19,8 @@ require('./main');
 
 
 
-/*
 Vue.component('todo-item', {
     template: '<li>This is a todo</li>'
 })
 Vue.component('FormError', require('./components/FormError.vue'));
 Vue.component('example', require('./components/Example.vue'));
-*/
