@@ -42,11 +42,14 @@
                     <div class="form-group">
                         <label class="control-label col-md-2">Change Image:</label>
                         <div class="col-md-3" v-else>
-                            <input class="filestyle" name="file"  type="file"  @change="onFileChange">
+                            <input class="form-control" name="file"  type="file"  @change="onFileChange">
                         </div>
                     </div>
-
+<div class="form-group">
+    <div class="col-md-offset-2 col-md-3">
                     <button type="submit" class="btn btn-default btn-block">Submit</button>
+    </div>
+</div>
 
                 </form>
             </div>

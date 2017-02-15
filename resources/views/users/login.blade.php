@@ -49,8 +49,8 @@
                 </div>
 
                 <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                    <button type="submit" class="btn btn-default pull-left">Submit</button>
+                    <div class="col-md-offset-2 col-md-3">
+                    <button type="submit" class="btn btn-default btn-block">Submit</button>
                     </div>
                 </div>
                 </form>
