@@ -4,15 +4,15 @@
     <div class="container">
         <div class="row"><div class="col-md-12"> <h3 class="heading">Reset Password</h3></div></div>
         <div id="change-password-container" class="row">
-            <div class="col-md-3 nopadding">
+            <div class="col-md-3">
                 <div class="panel panel-default login-left-section">
                     <ul class="list-group list-unstyled">
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/registration">User Sign Up</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/change-password">Change Password</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/subscription">Subscription</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
+                        <li><a href="<?php echo route('login'); ?>">User Login</a></li>
+                        <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>
+                        <li><a href="<?php echo route('user.forgotPassword'); ?>">Change Password</a></li>
+                        <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
+                        <li><a href="<?php echo route('documents'); ?>">Documents</a></li>
+                        <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
                     </ul>
                 </div>

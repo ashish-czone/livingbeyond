@@ -8,12 +8,12 @@
             <div class="col-md-3">
                 <div class="panel panel-default login-left-section">
                     <ul class="list-group list-unstyled">
-                        <li><a href="<php route('login') ?>">User Login</a></li>
-                        <li><a href="<php route('registration') ?>">User Sign Up</a></li>
-                        <li><a href="<php rout('user.forgotPassword')?>">Change Password</a></li>
-                        <li><a href="<php rout('subscriptions.create')?>">Subscription</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
+                        <li><a href="<?php echo route('login'); ?>">User Login</a></li>
+                        <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>
+                        <li><a href="<?php echo route('user.forgotPassword'); ?>">Change Password</a></li>
+                        <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
+                        <li><a href="<?php echo route('documents'); ?>">Documents</a></li>
+                        <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
                     </ul>
                 </div>
