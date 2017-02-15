@@ -4,19 +4,11 @@
     <div class="container">
         <h3 class="heading">Subscription </h3>
         <div class="row" id="subscription-grid">
-            <div class="col-md-3">
-                <div class="panel panel-default login-left-section">
-                    <ul class="list-group list-unstyled">
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/registration">User Sign Up</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/change-password">Change Password</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/subscription">Subscription</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
-
-                    </ul>
-                </div>
-            </div>
+            <?php
+            //-- including common side menu
+            echo view('users.side_menu');
+            //--
+            ?>
             <div class="col-md-9">
                 <form method="POST" @submit.prevent="subscribe" class="form-horizontal">
                     <table class="table table-bordered table-responsive">
