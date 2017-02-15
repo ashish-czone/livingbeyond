@@ -2,11 +2,7 @@
 @section('content')
 <section id="login">
 <div class="container">
-    <div class="row">
-        <div class="col-md-12">
-            <h3 class="heading">Login</h3>
-        </div>
-    </div>
+
         <div class="row" id="login">
             <?php
             //-- including common side menu
@@ -16,6 +12,11 @@
 
             <div class="col-md-9">
               <!--  <h3 class="heading">USER LOGIN </h3>-->
+                <div class="row">
+                    <div class=" col-md-offset-2 col-md-10">
+                        <h3 class="heading">Login</h3>
+                    </div>
+                </div>
 
                 <form method="POST" @submit.prevent="login" class="form-horizontal">
                 <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>

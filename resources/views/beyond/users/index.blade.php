@@ -1,94 +1,184 @@
 @extends('frontend.layouts.inner_layout')
 @section('content')
 
+<section id="login">
+    <div class="container">
+        <div class="row" id="user-details-grid">
+            <?php
+            //-- including common side menu
+            echo view('users.side_menu');
+            //--
+            ?>
 
-<div class="container">
-    <h3 class="heading">Details</h3>
-    <div id="user-details-grid">
+            <div class="col-md-9">
+                <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
+                    <table border="1" class="table table-bordered table-responsive">
+                        <tbody>
+                        <tr><div class="col-md-12"> <h3 class="heading">Details</h3></div></tr>
+                        <tr>
 
-        <form method="POST" class="form-group form" @submit.prevent="saveObject">
-            <table border="1" class="table table-bordered table-responsive">
-                <tbody>
-                    <tr>
-                        <td>
-                            <div>Specify Re-visit Interval</div>
-                            <div><input type="radio" name="visit_interval" v-bind:value="7" v-model="user.revisit_interval" />7 Days</div>
-                            <div><input type="radio" name="visit_interval" v-bind:value="15" v-model="user.revisit_interval" />15 Days</div>
-                            <div><input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" />Monthly</div>
-                            <div><input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" />Quarterly</div>
-                            <p class="errors" v-if="errors.revisit_interval"> @{{ errors.revisit_interval[0] }}</p>
-                        </td>
-                    </tr>
-                <tr>
-                    <td>
-                        <div>Family Details</div>
-                        <div>
-                            Spouse Name: <input type="text" name="spouse" v-model="user.spouse" >
-                            <p class="errors" v-if="errors.spouse"> @{{ errors.spouse[0] }}</p>
-                        </div>
+                            <td>
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Specify Re-visit Interval</h4></div>
+                                <div class="radio-inline">
+                                    <label>
+                                        <input type="radio" name="visit_interval" v-bind:value="7" v-model="user.revisit_interval"/> 7 Days
+                                    </label>
+                                </div>
 
-                        <div v-for="(child,index) in children">
-                            <div>Child Name: <input type="text" v-model="children[index].child"><button type="button" @click="removeChild(child.id,index)">X</button></div>
-                        </div>
-                        <div>Child Name: <input type="text" v-model="addChild"  name="child"><button @click="add_child" type="button">+ +</button></div>
-                        <p v-if="errors.child">Child Name Can't Be Empty</p>
-                        <div>
-                            Father Name: <input type="text" name="father" v-model="user.father">
-                            <p class="errors" v-if="errors.father"> @{{ errors.father[0] }}</p>
-                        </div>
+                                <div class="radio-inline">
+                                    <label>
+                                        <input type="radio" name="visit_interval" v-bind:value="15" v-model="user.revisit_interval" /> 15 Days
+                                    </label>
+                                </div>
+                                <div class="radio-inline">
+                                    <label>
+                                        <input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" /> Monthly
+                                    </label>
+                                </div>
+                                <div class="radio-inline">
+                                    <label>
+                                        <input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" /> Quarterly
+                                    </label>
+                                </div>
+                                <p class="errors" v-if="errors.revisit_interval"> @{{ errors.revisit_interval[0] }}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="text-center"><h4 class="form-heading-top">Family Details</h4></div>
+                                <div class="form-group margin-top">
+                                    <label class="control-label col-md-2">Spouse Name:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" name="spouse" v-model="user.spouse"  class="form-control">
+                                        <p class="errors" v-if="errors.spouse"> @{{ errors.spouse[0] }}</p>
+                                    </div>
+                                </div>
 
-                        <div>
-                            Mother Name: <input type="text" name="mother" v-model="user.mother">
-                            <p class="errors" v-if="errors.mother"> @{{ errors.mother[0] }}</p>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div>Confidants Details</div>
+                                <div v-for="(child,index) in children" class="form-group">
+                                    <label class="control-label col-md-2"> Child Name:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" v-model="children[index].child" class="form-control">
+                                    </div>
+                                    <div class="col-md-offset-2 col-md-10">
+                                        <button type="button" @click="removeChild(child.id,index)" class="btn btn-default">X</button>
+                                    </div>
+                                </div>
 
-                        <div v-for="(conf,index) in confidants">
-                            <div>Name:
-                                <input type="text" name="confidant_name" v-model="confidants[index].name">
-                                <button type="button" @click="removeConfidant(conf.id,index)">X</button>
-                            </div>
-                            <div>
-                                Email: <input type="text" name="confidant_email" v-model="confidants[index].email">
-                            </div>
-                            <div>
-                                Address: <input type="text" name="confidant_address" v-model="confidants[index].address">
-                            </div>
-                            <div>Phone: <input type="text" name="confidant_phone" v-model="confidants[index].phone"></div>
-                            <div>Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
-                            <div>
-                                <input type="radio" value="yes" v-model="confidants[index].notify_confidant">Yes
-                                <input type="radio" value="no" v-model="confidants[index].notify_confidant">No
-                            </div>
-                        </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-2">
+                                        Child Name:
+                                    </label>
+                                    <div class="col-md-10">
+                                        <input type="text" v-model="addChild"  name="child" class="form-control">
+                                    </div>
+                                    <div class=" col-md-offset-2 col-md-3 margin-top">
+                                        <div class="btn-group">
+                                            <button @click="add_child" type="button" class="btn btn-default btn-secondary">Add Child Name</button>
+                                        </div>
+                                    </div>
+                                    <label class="control-label col-md-3" v-if="errors.child">Child Name Can't Be Empty</label>
+                                </div>
 
 
-                        <button @click="add_confidant" type="button">+ +</button>
-                        <p v-if="errors.confidant">Please fill all the fields</p>
-                        <p v-if="!this.user.confidants.length">Atleast one confidant is required</p>
-                    </td>
-                </tr>
-                    <tr>
-                        <td>
-                           Delivery Of Information Post Death
-                            <div><input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">Complete File Be Sent To The Confidants Over Mail</div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-2">Father Name:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" name="father" v-model="user.father" class="form-control">
+                                    </div>
+                                    <p class="errors" v-if="errors.father"> @{{ errors.father[0] }}</p>
+                                </div>
 
-                            <div><input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login</div>
-                            <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
-                        </td>
-                    </tr>
-                <tr><td><button type="submit" class="btn btn-primary btn-block btn-flat js-submit">Submit</button></td></tr>
-                </tbody>
-            </table>
+                                <div class="form-group">
+                                    <label class="control-label col-md-2">Mother Name:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" name="mother" v-model="user.mother" class="form-control">
+                                    </div>
+                                    <p class="errors" v-if="errors.mother"> @{{ errors.mother[0] }}</p>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="text-center"><h4 class="form-heading-top">Confidants Details</h4></div>
 
-        </form>
+                                <div v-for="(conf,index) in confidants">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-2"> Name:</label>
+                                        <div class="col-md-10">
+                                            <input type="text" name="confidant_name" v-model="confidants[index].name" class="form-control">
+                                        </div>
+                                    </div>
 
+                                    <div class="form-group">
+                                        <button type="button" @click="removeConfidant(conf.id,index)">X</button>
+                                        <label class="control-label col-md-2">Email:</label>
+                                        <div class="col-md-10">
+                                            <input type="text" name="confidant_email" v-model="confidants[index].email" class="form-control">
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-2">Address:</label>
+                                        <div class="col-md-10">
+                                            <input type="text" name="confidant_address" v-model="confidants[index].address" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-2"> Phone:</label>
+                                        <div class="col-md-10">
+                                            <input type="text" name="confidant_phone" v-model="confidants[index].phone" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="text-center">Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
+                                    <div class="col-md-offset-2 col-md-10 margin-top">
+                                        <input type="radio" value="yes" v-model="confidants[index].notify_confidant" class="btn btn-default"> Yes
+                                        <input type="radio" value="no" v-model="confidants[index].notify_confidant" class="btn btn-default"> No
+                                    </div>
+                                </div>
+
+                                <div class="col-md-offset-2 col-md-10">
+                                    <button @click="add_confidant" type="button" class="btn btn-default margin-top"> Add Detail</button>
+                                    <p v-if="errors.confidant" class="margin-top">Please fill all the fields</p>
+                                    <p v-if="!this.user.confidants.length" class="margin-top">Atleast one confidant is required</p>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="text-center"><h4 class="form-heading-top"> Delivery Of Information Post Death</h4></div>
+
+                                <div class="radio">
+                                    <label>
+                                        <input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">Complete File Be Sent To The Confidants Over Mail
+                                    </label>
+                                </div>
+
+                                <div class="radio">
+                                    <label>
+                                        <input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login
+                                    </label>
+                                </div>
+                                <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
+                                    </div></div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+
+                </form>
+            </div>
+
+        </div>
     </div>
-</div>
+</section>
 
 @stop
 @section('script')

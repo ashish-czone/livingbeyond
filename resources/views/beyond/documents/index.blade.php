@@ -28,11 +28,11 @@
     <div class="container">
         <div class="row" id="documents-grid">
             <div class=" col-md-offset-10 col-md-2">
-                <button type="button" class="btn btn-primary btn-flat btn-block"  @click="showPopUp()">Add New</button>
+                <button type="button" class="btn btn-default btn-block"  @click="showPopUp()">Add New</button>
             </div>
             <div class="col-md-12">
-                <form method="POST" @submit.prevent="">
-                    <table class="table table-bordered">
+                <form method="POST" @submit.prevent="" class="form-horizontal">
+                    <table class="table table-bordered table-responsive">
                         <thead>
                         <tr class="active">
                             <td>Sno</td>
@@ -58,7 +58,7 @@
                 </form>
             </div>
             <!--POPUP CODE START---->
-            <div class="col-md-9">
+            <div class="col-md-12">
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center">Modal Title</h3>
 
@@ -67,8 +67,8 @@
                         <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl" class="form-horizontal">
 
                             <div class="form-group">
-                                <label class="control-label col-md-2 ">Document Type</label>
-                                <div class=" col-md-10">
+                                <label class="control-label col-md-3">Document Type</label>
+                                <div class=" col-md-9">
                                     <select name="type" v-model="document.type" class="form-control">
                                         <option value="">Select Type</option>
                                         <option v-for="(documentType,index) in documentTypes" :value="index" >
@@ -81,9 +81,9 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-2">Title:</label>
-                                <div class="col-md-10">
-                                    <input type="text" name="title" class="form-control" v-model="document.title">
+                                <label class="control-label col-md-3">Title:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:">
                                     <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
                                 </div>
 
@@ -97,16 +97,18 @@
                              </div>-->
 
                             <div class="form-group">
-                                <label class="control-label col-md-2">Choose File:</label>
-                                <div class="col-md-10">
+                                <label class="control-label col-md-3">Choose File:</label>
+                                <div class="col-md-9">
                                     <input type="file" name="file" @change="onFileChange" class="file file-loading filestyle" /><p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                                 </div>
 
                             </div>
-
-                            <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
-                            <button type="submit" class="btn btn-primary"> Submit</button>
-
+                            <div class="form-group">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <button type="submit" class="btn btn-default"> Submit</button>
+                                    <button class="btn btn-default" @click.prevent="showModal = false"> Cancel</button>
+                                </div>
+                            </div>
                         </form>
 
 
