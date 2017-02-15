@@ -51,6 +51,7 @@
                             <div>Name:
                                 <input type="text" name="confidant_name" v-model="confidants[index].name">
                                 <button type="button" @click="removeConfidant(conf.id,index)">X</button>
+                                <p class="errors" v-if="errors.confidants.index.name">@{{ errors.confidants.index.name[0] }}</p>
                             </div>
                             <div>
                                 Email: <input type="text" name="confidant_email" v-model="confidants[index].email">
@@ -101,7 +102,7 @@
                 children: {!! $user->children !!},
                 confidants: {!! $user->confidants !!},
                 confidant: {name:'',email:'',address:'',phone:'',notify_confidant:'no'},
-                errors: {child:false,confidant:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''},
+                errors: {children: false,confidants:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''},
                 saveUrl: '{!! route("user.store") !!}',
                 deleteUrl: '{!! route("user.delete") !!}',
                 addChild: '',
