@@ -21,6 +21,11 @@
     <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
     <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
     <![endif]-->
+    <script>
+        window.Laravel = <?php echo json_encode([
+            'csrfToken' => csrf_token(),
+        ]); ?>
+    </script>
 </head>
 
 <body class="inner-layout-style">
@@ -46,20 +51,20 @@
 
 
 </div>
-<script src="<?php echo asset('frontend/js/jquery-1.11.1.min.js'); ?>"></script>
-<script src="<?php echo asset('frontend/js/bootstrap.min.js'); ?>"></script>
-<script src="<?php echo asset('frontend/js/slick.min.js'); ?>"></script>
-<script src="<?php echo asset('frontend/js/placeholdem.min.js'); ?>"></script>
-<script src="<?php echo asset('frontend/js/rs-plugin/js/jquery.themepunch.plugins.min.js'); ?>"></script>
-<script src="<?php echo asset('frontend/js/rs-plugin/js/jquery.themepunch.revolution.min.js'); ?>"></script>
-<script src="<?php echo asset('frontend/js/waypoints.min.js'); ?>"></script>
-<script src="<?php echo asset('frontend/js/scripts.js'); ?>"></script>
+<!--<script src="<?php /*echo asset('frontend/js/jquery-1.11.1.min.js'); */?>"></script>
+<script src="<?php /*echo asset('frontend/js/bootstrap.min.js'); */?>"></script>
+<script src="<?php /*echo asset('frontend/js/slick.min.js'); */?>"></script>
+<script src="<?php /*echo asset('frontend/js/placeholdem.min.js'); */?>"></script>
+<script src="<?php /*echo asset('frontend/js/rs-plugin/js/jquery.themepunch.plugins.min.js'); */?>"></script>
+<script src="<?php /*echo asset('frontend/js/rs-plugin/js/jquery.themepunch.revolution.min.js'); */?>"></script>
+<script src="<?php /*echo asset('frontend/js/waypoints.min.js'); */?>"></script>
+<script src="<?php /*echo asset('frontend/js/scripts.js'); */?>"></script>-->
 
-<!--<script src="<?php /*echo asset('frontend/js/app.js'); */?>"></script>-->
+<script src="<?php echo asset('frontend/js/app.js'); ?>"></script>
 <script>
-    $(document).ready(function() {
+   /* $(document).ready(function() {
         appMaster.preLoader();
-    });
+    });*/
 </script>
 @yield('script')
 </body>

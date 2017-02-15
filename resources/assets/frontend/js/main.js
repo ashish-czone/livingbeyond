@@ -1,5 +1,5 @@
 //require('./jquery.form');
-//require('./custom');
+require('./custom');
 //require('./slick.min');
 //require('./placeholdem.min');
 //require('./rs-plugin/js/jquery.themepunch.plugins.min');
