@@ -4,19 +4,11 @@
     <div class="container">
         <div class="row"><div class="col-md-12"> <h3 class="heading">Reset Password</h3></div></div>
         <div id="change-password-container" class="row">
-            <div class="col-md-3">
-                <div class="panel panel-default login-left-section">
-                    <ul class="list-group list-unstyled">
-                        <li><a href="<?php echo route('login'); ?>">User Login</a></li>
-                        <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>
-                        <li><a href="<?php echo route('user.forgotPassword'); ?>">Change Password</a></li>
-                        <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
-                        <li><a href="<?php echo route('documents'); ?>">Documents</a></li>
-                        <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
-
-                    </ul>
-                </div>
-            </div>
+            <?php
+            //-- including common side menu
+            echo view('users.side_menu');
+            //--
+            ?>
             <div class="col-md-9">
                 <div id="someDivToDisplayErrors" class="alert alert-danger"></div>
 
