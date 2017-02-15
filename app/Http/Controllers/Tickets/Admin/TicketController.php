@@ -21,7 +21,8 @@ class TicketController extends Controller
     public function index()
     {
         $tickets = $this->_ticketService->getTickets();
-        return view('ticket::admin.index', compact('tickets'));
+
+        return view('tickets.admin.index', compact('tickets'));
     }
 
     public function destroy(Ticket $ticket)
