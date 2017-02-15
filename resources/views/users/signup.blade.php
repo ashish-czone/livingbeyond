@@ -8,10 +8,10 @@
             <div class="col-md-3">
                 <div class="panel panel-default login-left-section">
                     <ul class="list-group list-unstyled">
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/registration">User Sign Up</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/change-password">Change Password</a></li>
-                        <li><a href="http://172.16.0.228/czone/living_beyond/public/subscription">Subscription</a></li>
+                        <li><a href="<php route('login') ?>">User Login</a></li>
+                        <li><a href="<php route('registration') ?>">User Sign Up</a></li>
+                        <li><a href="<php rout('user.forgotPassword')?>">Change Password</a></li>
+                        <li><a href="<php rout('subscriptions.create')?>">Subscription</a></li>
                         <li><a href="http://172.16.0.228/czone/living_beyond/public/documents">Documents</a></li>
                         <li><a href="http://172.16.0.228/czone/living_beyond/public/">Logout</a></li>
 
@@ -62,7 +62,7 @@
                     </div>
                     <div class="form-group">
                         <div class="col-md-offset-2 col-md-10">
-                            <button type="submit" class="btn btn-default btn-block">Sign Up</button>
+                            <button type="submit" class="btn btn-default pull-left">Sign Up</button>
                         </div>
                     </div>
                     <div class="col-md-offset-2 col-md-10 signin">

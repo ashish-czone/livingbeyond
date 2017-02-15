@@ -109,7 +109,7 @@
 
                         </tr>
 
-                        <tr><td colspan="3"><button type="submit" class="btn btn-default btn-block">Submit</button></td></tr>
+                        <tr><td colspan="3"><button type="submit" class="btn btn-default pull-left">Submit</button></td></tr>
 
                         </tbody>
                     </table>

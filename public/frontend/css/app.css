@@ -23278,7 +23278,7 @@ section#features .media.active i.fa {
   margin-top: 8px;
 }
 
-#login .form-group {
+#login .table.table-bordered.table-responsive .form-group {
   margin-bottom: 0px;
 }
 
@@ -23330,14 +23330,14 @@ section#login form .form-control {
   border-radius: 5px;
 }
 
-section#login .form-horizontal .form-group .btn.btn-default {
+section#login .btn.btn-default {
   background: #f79036;
   border-radius: 5px;
   line-height: 30px;
   color: #ffffff;
 }
 
-section#login .form-horizontal .form-group .btn.btn-default:hover {
+section#login .btn.btn-default:hover {
   background: #f78d31;
 }
 

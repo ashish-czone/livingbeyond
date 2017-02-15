@@ -1,7 +1,8 @@
-@extends('frontend.layouts.default')
+@extends('frontend.layouts.inner_layout')
 @section('content')
+<section id="login">
   <div class="container">
-    <h3 class="heading">My Profile</h3>
+      <div class="row"><div class="col-md-12"> <h3 class="heading">My Profile</h3></div></div>
 
 
         <?php if($user->thumbnails){ ?>
@@ -30,9 +31,10 @@
                 <td><?php echo $user->date_of_birth; ?></td>
             </tr>
             <tr>
-                <td colspan="2"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default btn-block">Update Profile</a></td>
+                <td colspan="2"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default pull-left">Update Profile</a></td>
             </tr>
         </table>
 
   </div>
+    </section>
 @stop
