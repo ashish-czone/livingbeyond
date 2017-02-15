@@ -3,9 +3,9 @@
 
 <section id="login">
     <div class="container">
-        <h3 class="heading">Sign Up</h3>
+        <div class="row"><div class="col-md-12"> <h3 class="heading">Sign Up</h3></div></div>
         <div class="row" id="sign-up">
-            <div class="col-md-3 nopadding">
+            <div class="col-md-3">
                 <div class="panel panel-default login-left-section">
                     <ul class="list-group list-unstyled">
                         <li><a href="http://172.16.0.228/czone/living_beyond/public/login">User Login</a></li>
@@ -20,7 +20,6 @@
             </div>
 
             <div class="col-md-9">
-                <!-- <h3 class="heading">Sign Up</h3>-->
                 <form method="POST" @submit.prevent="signup" class="form-horizontal">
 
 

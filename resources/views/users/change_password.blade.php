@@ -2,7 +2,7 @@
 @section('content')
 <section id="login">
     <div class="container">
-        <h3 class="heading">CHANGE PASSWORD</h3>
+        <div class="row"><div class="col-md-12"> <h3 class="heading">Reset Password</h3></div></div>
         <div id="change-password-container" class="row">
             <div class="col-md-3 nopadding">
                 <div class="panel panel-default login-left-section">
@@ -18,7 +18,7 @@
                 </div>
             </div>
             <div class="col-md-9">
-                <div id="someDivToDisplayErrors" class="alert alert-danger" style="display: none; text-align: left;font-size: 13px;"></div>
+                <div id="someDivToDisplayErrors" class="alert alert-danger"></div>
 
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
                     <div class="form-group">
@@ -51,7 +51,7 @@
 
 
                     <div class="form-group">
-                        <div class="col-md-offset-2 col-md-10">
+                        <div class="col-md-3 col-md-offset-9 ">
                             <button type="submit" class="btn btn-default btn-block js-change-password">
                                 Change Password
                             </button>
