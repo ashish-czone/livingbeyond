@@ -3,7 +3,7 @@
 
 <section id="login">
     <div class="container">
-        <div class="row"><div class="col-md-12"> <h3 class="heading">Sign Up</h3></div></div>
+
         <div class="row" id="sign-up">
 
             <?php
@@ -12,6 +12,7 @@
             //--
             ?>
             <div class="col-md-9">
+                <div class="row"><div class="col-md-offset-2 col-md-10"> <h3 class="heading">Sign Up</h3></div></div>
                 <form method="POST" @submit.prevent="signup" class="form-horizontal">
 
                     <div class="form-group">

@@ -2,7 +2,7 @@
 @section('content')
 <section id="login">
     <div class="container">
-        <div class="row"><div class="col-md-12"> <h3 class="heading">Reset Password</h3></div></div>
+
         <div id="change-password-container" class="row">
             <?php
             //-- including common side menu
@@ -10,6 +10,7 @@
             //--
             ?>
             <div class="col-md-9">
+                <div class="row"><div class="col-md-12"> <h3 class="heading">Reset Password</h3></div></div>
                 <div id="someDivToDisplayErrors" class="alert alert-danger"></div>
 
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">

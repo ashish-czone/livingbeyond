@@ -88,7 +88,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 .modal-container {
-  width: 300px;
+  max-width: 400px;
   margin: 0px auto;
   padding: 20px 30px;
   background-color: #fff;
@@ -135,4 +135,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 
+.form-heading-top{border-bottom: 1px solid #ddd;padding:0px 0px 14px 0px; text-transform: uppercase;}
+.no-margin{ margin:0px;}
 
+.form-horizontal .control-label{ text-align:left;}

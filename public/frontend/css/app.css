@@ -23278,10 +23278,6 @@ section#features .media.active i.fa {
   margin-top: 8px;
 }
 
-#login .table.table-bordered.table-responsive .form-group {
-  margin-bottom: 0px;
-}
-
 .back-image {
   background-image: url(../images/ticket/default.png);
   height: 115px;
@@ -23424,7 +23420,7 @@ section#login .Remember-margin-left {
 }
 
 .modal-container {
-  width: 300px;
+  max-width: 400px;
   margin: 0px auto;
   padding: 20px 30px;
   background-color: #fff;
@@ -23468,6 +23464,20 @@ section#login .Remember-margin-left {
 .modal-leave-active .modal-container {
   -webkit-transform: scale(1.1);
   transform: scale(1.1);
+}
+
+.form-heading-top {
+  border-bottom: 1px solid #ddd;
+  padding: 0px 0px 14px 0px;
+  text-transform: uppercase;
+}
+
+.no-margin {
+  margin: 0px;
+}
+
+.form-horizontal .control-label {
+  text-align: left;
 }
 
 #subscription-grid .form-group .input-group {

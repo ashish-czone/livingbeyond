@@ -2,7 +2,7 @@
 @section('content')
 <section id="login">
   <div class="container">
-      <div class="row"><div class="col-md-12"> <h3 class="heading">My Profile</h3></div></div>
+
 
 
         <?php if($user->thumbnails){ ?>
@@ -21,6 +21,7 @@
           //--
           ?>
           <div class="col-md-9">
+              <div class="row"><div class="col-md-12"> <h3 class="heading">My Profile</h3></div></div>
         <table class=" table table-bordered table-responsive">
             <tr>
                 <td>Name:</td>
