@@ -12,7 +12,7 @@
 
             //Route::post('user/update/{user_id}', ['as'=>'user.update', 'uses'=>'UsersController@update']);
 
-            Route::post('user/delete', ['as'=>'user.delete', 'uses'=>'Beyond\Users\UsersController@delete']);
+            //Route::post('user/delete', ['as'=>'user.delete', 'uses'=>'Beyond\Users\UsersController@delete']);
 
         });
     });

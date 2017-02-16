@@ -44,7 +44,8 @@ class UserService extends \Czone\Users\Services\UserService
             foreach($keepChildren as $data)
             {
                 if(isset($data['children_id'])){
-                    $child = User::findOrFail($userId)->children()->where('children_id', $data['children_id']);
+                    $child = User::findOrFail($userId)->children()
+                            ->where('children_id', $data['children_id']);
                     $child->update($data);
                 }else{
                     // Add Children
@@ -58,15 +59,13 @@ class UserService extends \Czone\Users\Services\UserService
         {
 
             Children::whereIn('children_id', $deleteChildIds)
-                ->where('user_id', $userId)
-                ->delete();
+                        ->where('user_id', $userId)
+                        ->delete();
         }
 
     }
     // Add Confidant
     private function _updateConfidants($userId, $keepConfidants, $deleteConfidantIds){
-
-        //$user = User::findOrFail($userId)->confidant;
 
         if(!empty($keepConfidants))
         {
@@ -74,7 +73,8 @@ class UserService extends \Czone\Users\Services\UserService
             {
                 if(isset($data['confidant_id'])){
                     //Update
-                    $confidant = User::findOrFail($userId)->confidants()->where('confidant_id', $data['confidant_id']);
+                    $confidant = User::findOrFail($userId)->confidants()
+                                    ->where('confidant_id', $data['confidant_id']);
                     $confidant->update($data);
                 }else{
                     // Add
@@ -88,8 +88,8 @@ class UserService extends \Czone\Users\Services\UserService
         {
 
             Confidant::whereIn('confidant_id', $deleteConfidantIds)
-                ->where('user_id', $userId)
-                ->delete();
+                        ->where('user_id', $userId)
+                        ->delete();
         }
 
     }

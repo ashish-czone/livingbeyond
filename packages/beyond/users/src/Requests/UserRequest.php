@@ -10,18 +10,17 @@ class UserRequest extends FormRequest{
     {
         //define validations
         return [
-            'revisit_interval'          =>  'required',
+            'revisit_interval'          =>  'required|numaric',
             'spouse'                    =>  'min:3|string',
-            'father'                    =>  'required|min:3|regex:/^[\pL\s\-]+$/u',
-            'mother'                    =>  'required|min:3|regex:/^[\pL\s\-]+$/u',
-            'children.*.child'           =>  'required|min:3',
+            'father'                    =>  'required|min:3|string',
+            'mother'                    =>  'required|min:3|string',
+            'children.*.child'          =>  'required|min:3|string',
             'confidants.*.name'         =>  'required|string|min:3',
             'confidants.*.email'        =>  'required|email',
             'confidants.*.address'      =>  'required|min:5',
             'confidants.*.phone'        =>  'required|digits:10',
             'deliver_info_post_death'   =>  'required',
-
-
+            'confidants'                =>  'required'
         ];
     }
 
@@ -48,8 +47,8 @@ class UserRequest extends FormRequest{
             'confidants.*.address.min'      =>  'Confidant address must be 5 or more characters long',
             'confidants.*.phone.required'   =>  'Confidant phone is required',
             'confidants.*.phone.digits'     =>  'Confidant phone must have 10 digits',
-            'deliver_info_post_death.required' => 'Delivery of information post death is required'
-
+            'confidants.required'            =>  'Alteast one confidant is required',
+            'deliver_info_post_death.required' => 'Delivery of information post death is required',
 
         ];
     }

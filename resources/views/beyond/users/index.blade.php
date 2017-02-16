@@ -7,7 +7,10 @@
     <div id="user-details-grid">
         <div v-if="errors">
             <div v-for="(error,index) in errors">
-                <p v-if="error"> @{{ error[0] }}</p>
+                <div v-for="(err,idx) in error">
+                    <p v-if="err"> @{{ err }}</p>
+                </div>
+
             </div>
         </div>
         <form method="POST" class="form-group form" @submit.prevent="saveObject">
@@ -73,8 +76,6 @@
 
 
                         <button @click="add_confidant" type="button">+ +</button>
-                        <p v-if="errors.confidant">Please fill all the fields</p>
-                        <p v-if="!this.user.confidants.length">Atleast one confidant is required</p>
                     </td>
                 </tr>
                     <tr>
@@ -83,7 +84,7 @@
                             <div><input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">Complete File Be Sent To The Confidants Over Mail</div>
 
                             <div><input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login</div>
-                            <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
+
                         </td>
                     </tr>
                 <tr><td><button type="submit" class="btn btn-primary btn-block btn-flat js-submit">Submit</button></td></tr>
@@ -107,8 +108,6 @@
                 delete_confidants: [],
                 errors: {},
                 saveUrl: '{!! route("user.store") !!}',
-                deleteUrl: '{!! route("user.delete") !!}',
-
 
         },
         methods: {
@@ -148,12 +147,6 @@
 
                         this.user.delete_children = this.delete_children;
                         this.user.delete_confidants = this.delete_confidants;
-
-                        if(!this.user.confidants.length)
-                        {
-                            // atleast one confidant is required
-                            return false;
-                        }
 
                         this.$http.post(this.saveUrl, this.user).then(function(response){
                             // SUCCESS

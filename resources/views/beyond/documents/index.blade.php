@@ -54,7 +54,7 @@
                         <tr  v-for="(doc,index) in documents">
                             <td>@{{ index+1 }}</td>
                             <td>@{{ doc.title }}</td>
-                            <td>@{{ doc.type }}</td>
+                            <td>@{{ documentTypes[doc.type] }}</td>
                             <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                             <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
                             <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
@@ -74,7 +74,7 @@
             <!--POPUP CODE START---->
             <div class="col-md-9">
                 <modal v-if="showModal">
-                    <h3 slot="header" class="text-center">Modal Title</h3>
+                    <h3 slot="header" class="text-center">@{{modalTitle}}</h3>
 
                     <div slot="body">
                         <p v-if="message" class="text-center">Message</p>
@@ -86,7 +86,7 @@
                                     <select name="type" v-model="document.type" class="form-control">
                                         <option value="">Select Type</option>
                                         <option v-for="(documentType,index) in documentTypes" :value="index" >
-                                            Document Type
+                                            @{{documentType}}
                                         </option>
                                     </select>
                                     <p class="errors" v-if="errors.type" class="text-center"> @{{ errors.type[0] }}</p>
@@ -141,8 +141,6 @@
             </div>
             <!--POPUP CODE END---->
         </div>
-
-
     </div>
 
 </section>
@@ -309,18 +307,18 @@
                         this.formData.append('file', files[0]);
                     },// end of on file change method
 
-                    clearProps()
-                    {
-                        this.showModal = false
-                        this.updateUrl=''
-                        this.deleteUrl=''
-                        this.formData=new FormData()
-                        this.document={type:'',title:'',file_path:''}
-                        this.errors={type:'',title:'',file:''}
-                        index:''
-                        this.modalTitle=''
-                        this.message=''
-                    }// end of clearprops
+                    clearProps: function()
+                                        {
+                                            this.showModal = false
+                                            this.updateUrl=''
+                                            this.deleteUrl=''
+                                            this.formData=new FormData()
+                                            this.document={type:'',title:'',file_path:''}
+                                            this.errors={type:'',title:'',file:''}
+                                            index:''
+                                            this.modalTitle=''
+                                            this.message=''
+                                        }// end of clearprops
                 }//end of methods
             });
 
