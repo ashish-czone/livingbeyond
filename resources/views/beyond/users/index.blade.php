@@ -112,12 +112,12 @@
         },
         methods: {
                     add_child: function(){
-                        var child = {user_id: {!! $user->id !!}, child: ''};
+                        var child = {child: ''};
                         this.user.children.push(child);
                     }, // end of add child
 
                     add_confidant: function(){
-                        var confidant= {user_id: {!! $user->id !!}, name: '', email: '', address: '', phone: '', notify_confidant: 'no'};
+                        var confidant= {name: '', email: '', address: '', phone: '', notify_confidant: 'no'};
                         this.user.confidants.push(confidant);
 
                     }, // end of add confidant method

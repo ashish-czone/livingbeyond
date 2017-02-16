@@ -10,8 +10,8 @@ class UserRequest extends FormRequest{
     {
         //define validations
         return [
-            'revisit_interval'          =>  'required|numaric',
-            'spouse'                    =>  'min:3|string',
+            'revisit_interval'          =>  'required|numeric',
+            'spouse'                    =>  'min:3|string|nullable',
             'father'                    =>  'required|min:3|string',
             'mother'                    =>  'required|min:3|string',
             'children.*.child'          =>  'required|min:3|string',
@@ -33,9 +33,7 @@ class UserRequest extends FormRequest{
     {
         // override the validations messages
         return [
-            'spouse.regex'                  =>  'Please enter alphabatic or space',
-            'mother.regex'                  =>  'Please enter alphabatic or space',
-            'father.regex'                  =>  'Please enter alphabatic or space',
+
             'children.*.child.required'     =>  'Confidant child name is required',
             'children.*.child.min'          =>  'Confidant child name must be 3 or more characters long',
             'confidants.*.name.required'    =>  'Please enter confidant name',

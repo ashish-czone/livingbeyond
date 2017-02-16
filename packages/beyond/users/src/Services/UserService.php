@@ -49,7 +49,8 @@ class UserService extends \Czone\Users\Services\UserService
                     $child->update($data);
                 }else{
                     // Add Children
-                    $this->_childrenService->addChild($data);
+                    //$this->_childrenService->addChild($data);
+                    User::findOrFail($userId)->children()->create($data);
                 }
             }
         }
@@ -78,7 +79,8 @@ class UserService extends \Czone\Users\Services\UserService
                     $confidant->update($data);
                 }else{
                     // Add
-                    $this->_confidantService->addConfidant($data);
+                    //$this->_confidantService->addConfidant($data);
+                    User::findOrFail($userId)->confidants()->create($data);
                 }
             }
         }
