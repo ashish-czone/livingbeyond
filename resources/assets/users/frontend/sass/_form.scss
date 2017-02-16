@@ -8,7 +8,7 @@
     text-transform: uppercase;
 
     &:before {
-      background: #000;
+      background: #ccc;
       content: '';
       min-width: 20%;
       display: inline-block;
@@ -17,7 +17,7 @@
       margin-right: 2%;
     }
     &:after {
-      background: #000;
+      background: #ccc;
       content: '';
       min-width: 20%;
       display: inline-block;
@@ -88,14 +88,14 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 .modal-container {
-  max-width: 400px;
+  max-width: 600px;
   margin: 0px auto;
   padding: 20px 30px;
   background-color: #fff;
-  border-radius: 2px;
+  border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
   transition: all .3s ease;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: Helvetica, Arial, sans-serif; border: 1px solid #f79036;
 }
 
 .modal-header h3 {

@@ -10,8 +10,8 @@
             //--
             ?>
             <div class="col-md-9">
-                <div class="row"><div class="col-md-12"> <h3 class="heading">Reset Password</h3></div></div>
-                <div id="someDivToDisplayErrors" class="alert alert-danger"></div>
+                <div class="row"><div class=" col-md-offset-2 col-md-10"> <h3 class="heading">Reset Password</h3></div></div>
+                <div id="someDivToDisplayErrors"></div>
 
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
                     <div class="form-group">

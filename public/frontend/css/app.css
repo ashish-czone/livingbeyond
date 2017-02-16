@@ -22624,7 +22624,7 @@ form .form-control {
   height: 40px;
   line-height: 40px;
   padding: 10px 20px;
-  color: #cfcfcf;
+  color: #000000;
   border: 1px solid #cccccc;
   font-weight: 300;
 }
@@ -22830,23 +22830,23 @@ header .navbar-default ul.navbar-nav li a:hover {
 }
 
 header .navbar-default.scrolled {
-  border-bottom: 3px solid #336799;
+  border-bottom: 2px solid #f79036;
 }
 
 header .navbar-default.scrolled ul.navbar-nav li a {
-  color: #336799;
+  color: #f79036;
 }
 
 header .navbar-default.scrolled ul.navbar-nav li a:hover {
-  color: #336799;
+  color: #f79036;
 }
 
 header .navbar-default.scrolled ul.navbar-nav li a:hover:after {
-  background: #336799;
+  background: #f79036;
 }
 
 header .navbar-default.scrolled .navbar-brand {
-  background: #336799;
+  background: #f79036;
 }
 
 section .section-heading .divider:after {
@@ -23160,10 +23160,10 @@ form .form-control:focus {
     color: #66cdcc;
   }
   header .navbar-default .navbar-collapse {
-    background: #336799;
+    background: #d4e8c1;
   }
   header .navbar-default.scrolled {
-    background: #336799;
+    background: #d4e8c1;
   }
   header .navbar-default.scrolled ul.navbar-nav li a {
     color: #ffffff;
@@ -23262,6 +23262,7 @@ section#features .media.active i.fa {
 .login-register .nav.navbar-nav > li > a {
   padding-top: 3px;
   padding-bottom: 3px;
+  color: #ffffff;
 }
 
 .slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active {
@@ -23296,7 +23297,7 @@ section#features .media.active i.fa {
 }
 
 .heading:before {
-  background: #000;
+  background: #ccc;
   content: '';
   min-width: 20%;
   display: inline-block;
@@ -23306,7 +23307,7 @@ section#features .media.active i.fa {
 }
 
 .heading:after {
-  background: #000;
+  background: #ccc;
   content: '';
   min-width: 20%;
   display: inline-block;
@@ -23420,15 +23421,16 @@ section#login .Remember-margin-left {
 }
 
 .modal-container {
-  max-width: 400px;
+  max-width: 600px;
   margin: 0px auto;
   padding: 20px 30px;
   background-color: #fff;
-  border-radius: 2px;
+  border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.33);
   -webkit-transition: all .3s ease;
   transition: all .3s ease;
   font-family: Helvetica, Arial, sans-serif;
+  border: 1px solid #f79036;
 }
 
 .modal-header h3 {
