@@ -7,7 +7,7 @@ namespace Beyond\Users\Models;
 class User extends \Czone\Users\Models\User
 {
 
-    protected $fillable = ['email', 'name', 'mobile', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'pan', 'aadhaar'];
+    protected $fillable = ['father', 'spouse','mother','revisit_interval','deliver_info_post_death'];
 
     public function children()
     {

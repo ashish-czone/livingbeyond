@@ -8,24 +8,28 @@ class ChildrenService
     public function addChild($data)
     {
         $child = new Children();
-        $child->user_id = $data['user_id'];
-        $child->child = $data['child'];
+        $child->fill($data);
         $child->save();
         return $child;
     }
 
     public function updateChild($data)
     {
-        $child = Children::findOrFail($data['id']);
-        $child->user_id = $data['user_id'];
-        $child->child = $data['child'];
+        $child = User::findOrFail($userId)->children()->where('children_id', $data['children_id']);
+        $child->fill($data);
         $child->save();
         return $child;
     }
 
     public function deleteChild($data)
     {
-        $child = Children::findOrFail($data['id']);
+        $child = Children::findOrFail($data['children_id'])
+                            ->where('user_id', $data["user_id"]);
         $child->delete();
+    }
+
+    public function bulkChildrenDelete(array $data)
+    {
+        Children::whereIn('children_id',$data)->delete();
     }
 }
