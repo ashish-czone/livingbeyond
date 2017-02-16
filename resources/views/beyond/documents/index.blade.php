@@ -42,7 +42,7 @@
                     <table class="table table-bordered table-responsive">
                         <thead>
                         <tr class="active">
-                            <td>Sno</td>
+                            <th>S.No</th>
                             <th>Title</th>
                             <th>Type</th>
                             <th>Image</th>
