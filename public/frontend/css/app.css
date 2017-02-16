@@ -23294,6 +23294,7 @@ section#features .media.active i.fa {
   text-align: center;
   margin-bottom: 20px;
   text-transform: uppercase;
+  margin-top: 0px;
 }
 
 .heading:before {
@@ -23478,8 +23479,21 @@ section#login .Remember-margin-left {
   margin: 0px;
 }
 
-.form-horizontal .control-label {
+section#login .form-horizontal .control-label {
   text-align: left;
+}
+
+section#login .form-horizontal .form-group {
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+#subscription-grid .form-horizontal .form-group {
+  margin-bottom: 0px;
+}
+
+.margin-bottom {
+  margin-bottom: 20px;
 }
 
 #subscription-grid .form-group .input-group {

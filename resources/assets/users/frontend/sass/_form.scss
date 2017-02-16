@@ -5,7 +5,7 @@
   .heading {
     text-align: center;
     margin-bottom: 20px;
-    text-transform: uppercase;
+    text-transform: uppercase;margin-top: 0px;
 
     &:before {
       background: #ccc;
@@ -138,4 +138,8 @@ section#login .Remember-margin-left{ margin-left:10px;}
 .form-heading-top{border-bottom: 1px solid #ddd;padding:0px 0px 14px 0px; text-transform: uppercase;}
 .no-margin{ margin:0px;}
 
-.form-horizontal .control-label{ text-align:left;}
+section#login .form-horizontal .control-label{ text-align:left;}
+section#login .form-horizontal .form-group{ margin-left:0px; margin-right:0px;}
+#subscription-grid .form-horizontal .form-group{ margin-bottom: 0px;}
+
+.margin-bottom{ margin-bottom:20px;}
