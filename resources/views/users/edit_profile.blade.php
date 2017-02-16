@@ -3,7 +3,7 @@
 
 <section id="login">
     <div class="container">
-        <div class="row"><div class="col-md-12"> <h3 class="heading">Update Profile</h3></div></div>
+
 
         <div  class="row" id="edit-profile">
             <?php
@@ -12,6 +12,7 @@
             //--
             ?>
             <div class="col-md-9">
+                <div class="col-md-offset-2 col-md-10"> <h3 class="heading">Update Profile</h3></div>
                 <form method="POST" @submit.prevent="editProfile" class="form-horizontal">
 
                     <div class="form-group">
@@ -41,8 +42,12 @@
 
                     <div class="form-group">
                         <label class="control-label col-md-2">Change Image:</label>
-                        <div class="col-md-3" v-else>
-                            <input class="form-control" name="file"  type="file"  @change="onFileChange">
+                        <div class="col-md-2">
+                            <label class="input-group-btn">
+                                <span class="btn btn-default btn-primary">
+                                  <input name="file"  type="file"  @change="onFileChange" style="display: none;" multiple>Brows image
+                                </span>
+                            </label>
                         </div>
                     </div>
 <div class="form-group">

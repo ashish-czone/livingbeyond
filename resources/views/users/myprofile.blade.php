@@ -3,16 +3,6 @@
 <section id="login">
   <div class="container">
 
-
-
-        <?php if($user->thumbnails){ ?>
-
-                <?php
-                    $thumbnails = json_decode($user->thumbnails);
-                ?>
-                <img src="<?php echo asset('storage/'.$thumbnails->SMALL_IMAGE); ?>" />
-
-            <?php } ?>
       <div class="row">
 
           <?php
@@ -21,6 +11,14 @@
           //--
           ?>
           <div class="col-md-9">
+              <?php if($user->thumbnails){ ?>
+
+                  <?php
+                  $thumbnails = json_decode($user->thumbnails);
+                  ?>
+                  <div class="col-md-12 text-center"> <img src="<?php echo asset('storage/'.$thumbnails->SMALL_IMAGE); ?>"  class="img-thumbnail"/></div>
+
+              <?php } ?>
               <div class="row"><div class="col-md-12"> <h3 class="heading">My Profile</h3></div></div>
         <table class=" table table-bordered table-responsive">
             <tr>

@@ -30,9 +30,11 @@ $user_details = \Auth::user();
                     </li>
                     <li><a href="#">screens</a>
                     </li>
+                    <li><a href="#">Contact Us</a>
+                    </li>
 
 
-                    <?php if(\Auth::id()){ ?>
+                    <!--<?php if(\Auth::id()){ ?>
 
                     <li><a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >My Profile
 
@@ -52,7 +54,7 @@ $user_details = \Auth::user();
                                     <li><a href="<?php echo route('login'); ?>">Login</a></li>
 
                                     <li><a href="<?php echo route('registration'); ?>">Sign Up</a></li>
-                    <?php } ?>
+                    <?php } ?>-->
                 </ul>
             </div>
             <!-- /.navbar-collapse -->

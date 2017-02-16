@@ -27,10 +27,17 @@
 <section id="login">
     <div class="container">
         <div class="row" id="documents-grid">
-            <div class=" col-md-offset-10 col-md-2">
-                <button type="button" class="btn btn-default btn-block"  @click="showPopUp()">Add New</button>
-            </div>
-            <div class="col-md-12">
+
+            <?php
+            //-- including common side menu
+            echo view('users.side_menu');
+            //--
+            ?>
+
+            <div class="col-md-9">
+                <div class="col-md-12">
+                    <h3 class="heading">Dox-e</h3>
+                </div>
                 <form method="POST" @submit.prevent="" class="form-horizontal">
                     <table class="table table-bordered table-responsive">
                         <thead>
@@ -56,9 +63,16 @@
                         </tbody>
                     </table>
                 </form>
+
+                <div class="col-md-2 nopadding">
+                    <div class="form-group">
+                        <button type="button" class="btn btn-default btn-block"  @click="showPopUp()">Add New</button>
+                    </div>
+                </div>
             </div>
+
             <!--POPUP CODE START---->
-            <div class="col-md-12">
+            <div class="col-md-9">
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center">Modal Title</h3>
 
@@ -111,13 +125,15 @@
                             </div>
                         </form>
 
+                        <div class="btn-group">
+                            <div v-if="this.deleteUrl">
+                                <label class="control-label"> Are you sure want to delete this contact.
+                                </label>
 
-                        <div v-if="this.deleteUrl">
-                            Are you sure want to delete this contact.
+                                <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
+                                <button class="btn btn-default" @click="showModal = false"> Cancel</button>
 
-                            <div>
-                                <button class="btn btn-primary" @click="showModal = false"> Cancel</button>
-                                <button class="btn btn-primary" @click.prevent="deleteDocument"> Ok</button>
+
                             </div>
                         </div>
                     </div>
@@ -126,13 +142,7 @@
             <!--POPUP CODE END---->
         </div>
 
-        <div class="row">
-            <?php
-            //-- including common side menu
-            echo view('users.side_menu');
-            //--
-            ?>
-        </div>
+
     </div>
 
 </section>

@@ -598,7 +598,7 @@ form .form-control {
   height: 40px;
   line-height: 40px;
   padding: 10px 20px;
-  color: #cfcfcf;
+  color: #000000;
   border: 1px solid #cccccc;
   font-weight: 300;
 }
@@ -816,19 +816,19 @@ header .navbar-default ul.navbar-nav li a:hover {
   transition: all 0.25s ease-in-out;
 }
 header .navbar-default.scrolled {
-  border-bottom: 3px solid #336799;
+  border-bottom: 2px solid #f79036;
 }
 header .navbar-default.scrolled ul.navbar-nav li a {
-  color: #336799;
+  color: #f79036;
 }
 header .navbar-default.scrolled ul.navbar-nav li a:hover {
-  color: #336799;
+  color: #f79036;
 }
 header .navbar-default.scrolled ul.navbar-nav li a:hover:after {
-  background: #336799;
+  background: #f79036;
 }
 header .navbar-default.scrolled .navbar-brand {
-  background: #336799;
+  background: #f79036;
 }
 section .section-heading .divider:after {
   background: #66cdcc;
@@ -1086,10 +1086,10 @@ form .form-control:focus {
     color: #66cdcc;
   }
   header .navbar-default .navbar-collapse {
-    background: #336799;
+    background: #d4e8c1;
   }
   header .navbar-default.scrolled {
-    background: #336799;
+    background: #d4e8c1;
   }
   header .navbar-default.scrolled ul.navbar-nav li a {
     color: #ffffff;

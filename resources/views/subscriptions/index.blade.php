@@ -2,14 +2,16 @@
 @section('content')
 <section id="login">
     <div class="container">
-        <h3 class="heading">Subscription </h3>
+
         <div class="row" id="subscription-grid">
             <?php
             //-- including common side menu
             echo view('users.side_menu');
             //--
             ?>
+            <div class="col-md-9"><h3 class="heading">Subscription </h3></div>
             <div class="col-md-9">
+
                 <form method="POST" @submit.prevent="subscribe" class="form-horizontal">
                     <table class="table table-bordered table-responsive">
                         <tbody>
