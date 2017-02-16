@@ -8,33 +8,28 @@ class ConfidantService
     public function addConfidant(array $data)
     {
         $confidant = new Confidant();
-        $confidant->user_id = $data['user_id'];
-        $confidant->name = $data['name'];
-        $confidant->email = $data['email'];
-        $confidant->address = $data['address'];
-        $confidant->phone = $data['phone'];
-        $confidant->notify_confidant = $data['notify_confidant'];
+        $confidant->fill($data);
         $confidant->save();
         return $confidant;
     }
 
     public function updateConfidant(array $data)
     {
-        $confidant = Confidant::findOrFail($data['id']);
-        $confidant->user_id = $data['user_id'];
-        $confidant->name = $data['name'];
-        $confidant->email = $data['email'];
-        $confidant->address = $data['address'];
-        $confidant->phone = $data['phone'];
-        $confidant->notify_confidant = $data['notify_confidant'];
+        $confidant = Confidant::findOrFail($data['confidant_id']);
+        $confidant->fill($data);
         $confidant->save();
         return $confidant;
     }
 
     public function deleteConfidant($data)
     {
-        $confidant = Confidant::findOrFail($data['id']);
+        $confidant = Confidant::findOrFail($data['confidant_id']);
         $confidant->delete();
+    }
+
+    public function bulkConfidantDelete(array $data)
+    {
+        Confidant::whereIn('confidant_id',$data)->delete();
     }
 
 }

@@ -34,19 +34,9 @@ class UsersController extends Controller
 
     public function store(UserRequest $request)
     {
-        $user = $this->_userService->addPostSubscriptionInfo($request);
+        $user = $this->_userService->addPostSubscriptionInfo($request->toArray());
         $user = $this->_userService->getExtendedInfoById($user->id);
         return response()->json(['success' => 1, 'user' => $user]);
-    }
-
-    public function edit()
-    {
-
-    }
-
-    public function update()
-    {
-
     }
 
     public function delete(Request $request)
