@@ -44,13 +44,13 @@ class UserService extends \Czone\Users\Services\UserService
             foreach($keepChildren as $data)
             {
                 if(isset($data['children_id'])){
-                    $child = User::findOrFail($userId)->children()
-                            ->where('children_id', $data['children_id']);
-                    $child->update($data);
+                    $confidant = Children::where('user_id', $userId)
+                        ->where('children_id', $data['children_id'])
+                        ->firstOrFail();
+                    $confidant->update($data);
                 }else{
                     // Add Children
-                    //$this->_childrenService->addChild($data);
-                    User::findOrFail($userId)->children()->create($data);
+                    $this->_childrenService->addChild($data);
                 }
             }
         }
@@ -74,13 +74,13 @@ class UserService extends \Czone\Users\Services\UserService
             {
                 if(isset($data['confidant_id'])){
                     //Update
-                    $confidant = User::findOrFail($userId)->confidants()
-                                    ->where('confidant_id', $data['confidant_id']);
+                    $confidant = Confidant::where('user_id', $userId)
+                                    ->where('confidant_id', $data['confidant_id'])
+                                    ->firstOrFail();
                     $confidant->update($data);
                 }else{
                     // Add
-                    //$this->_confidantService->addConfidant($data);
-                    User::findOrFail($userId)->confidants()->create($data);
+                    $this->_confidantService->addConfidant($data);
                 }
             }
         }

@@ -12,8 +12,8 @@ class UserRequest extends FormRequest{
         return [
             'revisit_interval'          =>  'required|numeric',
             'spouse'                    =>  'min:3|string|nullable',
-            'father'                    =>  'required|min:3|string',
-            'mother'                    =>  'required|min:3|string',
+            'father'                    =>  'min:3|string|nullable',
+            'mother'                    =>  'min:3|string|nullable',
             'children.*.child'          =>  'required|min:3|string',
             'confidants.*.name'         =>  'required|string|min:3',
             'confidants.*.email'        =>  'required|email',

@@ -3,7 +3,7 @@
 <section id="login">
 <div class="container">
 
-        <div class="row" id="login">
+        <div class="row" id="login-container">
             <?php
             //-- including common side menu
             echo view('users.side_menu');
@@ -43,7 +43,7 @@
                 <div class="form-group Remember-margin-left">
                     <div class="col-md-offset-2 col-md-2">
                         <div class="checkbox">
-                        <lable><input type="checkbox" class="form-check-input"> Remember me?</lable>
+                        <label><input type="checkbox" class="form-check-input"> Remember me?</label>
                             <span class="forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></span>
                         </div>
                     </div>

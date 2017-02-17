@@ -55,7 +55,14 @@
                             <td>@{{ index+1 }}</td>
                             <td>@{{ doc.title }}</td>
                             <td>@{{ documentTypes[doc.type] }}</td>
-                            <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
+                            <td>
+                                    <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
+                                        <img v-bind:src="path+'/'+doc.file_path" width="100" />
+                                    </div>
+                                    <div v-else>
+                                        @{{ doc.meta_data.extension }}
+                                    </div>
+                            </td>
                             <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
                             <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                         </tr>
@@ -103,20 +110,28 @@
 
                             </div>
 
-                            <!-- <div class="form-group" v-if="document.file_path">
+                             <div class="form-group" v-if="document.file_path">
                                  <label class="control-label col-md-2">File:</label>
                                  <div class="col-md-10">
                                      <img v-bind:src="path+'/'+document.file_path" width="100" />
                                  </div>
-                             </div>-->
+                             </div>
 
                             <div class="form-group">
                                 <label class="control-label col-md-3">Choose File:</label>
                                 <div class="col-md-9">
                                     <input type="file" name="file" @change="onFileChange" class="file file-loading filestyle" /><p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                                 </div>
-
                             </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-2">The Epilouge</label>
+                                <div class="col-md-10">
+                                    <input type="radio" v-model="document.epilouge" value="yes">Yes
+                                    <input type="radio" v-model="document.epilouge" value="no">No
+                                </div>
+                            </div>
+
                             <div class="form-group">
                                 <div class="col-md-offset-3 col-md-9">
                                     <button type="submit" class="btn btn-default"> Submit</button>
@@ -158,7 +173,7 @@
                     path:'<?php echo asset("/storage") ?>',
                     errors:{type:'',title:'',file:''},
                     formData: new FormData(),
-                    document:{type:'',title:'',file_path:''},
+                    document:{epilouge: 'yes', type: '', title: '', file_path: ''},
                     documents:{!! json_encode($documents) !!},
                     saveUrl:'{!! route("documents.store") !!}',
                     updateUrl:'',
@@ -167,7 +182,8 @@
                     showModal:false,
                     modalTitle:'',
                     message:'',
-                    documentTypes:{!! json_encode($documentTypes) !!}
+                    documentTypes:{!! json_encode($documentTypes) !!},
+                    image: ['png','jpg','jpeg','gif']
                 },
                 methods:{
                     showPopUp: function(){
