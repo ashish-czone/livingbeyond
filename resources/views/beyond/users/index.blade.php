@@ -3,160 +3,498 @@
 
 <section id="login">
     <div class="container">
-
         <div class="row" id="user-details-grid">
-
             <?php
             //-- including common side menu
             echo view('users.side_menu');
             //--
             ?>
-            <div v-if="errors">
-                <div v-for="(error,index) in errors">
-                    <p v-if="error"> @{{ error[0] }}</p>
-                </div>
-            </div>
+
             <div class="col-md-9">
                 <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
                     <table border="1" class="table table-bordered table-responsive">
                         <tbody>
-                        <tr><div class="col-md-12"> <h3 class="heading">Details</h3></div></tr>
+                        <tr><div class="col-md-12"> <h3 class="heading">C-The Users</h3></div></tr>
                         <tr>
+
                             <td>
-                                <div class="text-center">
-                                    <h4 class=" text-center form-heading-top">Specify Re-visit Interval</h4>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="radio-inline">
-                                        <input type="radio" name="visit_interval" v-bind:value="7" v-model="user.revisit_interval" />7 Days
-                                    </div>
-                                    <div class="radio-inline"><input type="radio" name="visit_interval" v-bind:value="15" v-model="user.revisit_interval" />15 Days</div>
-                                    <div class="radio-inline"><input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" />Monthly</div>
-                                    <div class="radio-inline"><input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" />Quarterly</div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="text-center"><h4 class="form-heading-top">Family Details</h4></div>
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Fixed Deposits</h4></div>
                                 <div class="form-group margin-top">
-                                    <label class="control-label col-md-2"> Spouse Name:</label>
-                                    <div class="col-md-10">
-                                        <input type="text" name="spouse" v-model="user.spouse"  class="form-control">
-                                    </div>
-                                </div>
-
-                                <div v-for="(childd,index) in user.children" class="form-group">
-                                    <label class="control-label col-md-2"> Child Name:</label>
-                                    <div class="col-md-10">
-                                        <input type="text" v-model="user.children[index].child" class="form-control">
-                                    </div>
-
-                                    <div class="col-md-offset-2 col-md-10 margin-top">
-                                        <div class="btn-group ">
-                                        <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default">X</button></div>
+                                    <label class="control-label col-md-3">Name of the Bank:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Select Name of the Bank:</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <div class="col-md-offset-2 col-md-10">
-                                        <div class="btn-group">
-                                            <button @click="add_child" type="button" class="btn btn-default btn-primary">Add Child</button>
+                                        <label class="control-label col-md-3">Certificate/Deposit No:</label>
+                                        <div class="col-md-9">
+                                            <input type="text" name="Certificate/Deposit No" placeholder="Certificate/Deposit No:" class="form-control">
                                         </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of Deposit Holder:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of Deposit Holder" placeholder="Name of Deposit Holder:" class="form-control">
+                                    </div>
+                                </div>
+                                <!--
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    </div>
+                                </div>
+                                -->
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Booking" placeholder="Date of Booking:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Maturity:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Nominee Updated</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-2">Father Name:</label>
-                                    <div class="col-md-10">
-                                        <input type="text" name="father" v-model="user.father" class="form-control">
+                                    <label class="control-label col-md-3">Amount:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Amount" placeholder="Amount:" class="form-control">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-2">Mother Name: </label>
-                                    <div class="col-md-10">
-                                        <input type="text" name="mother" v-model="user.mother" class="form-control">
+                                    <label class="control-label col-md-3">Mode:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Online/Physical</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Mode:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Online/Physical</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
                                     </div>
                                 </div>
                             </td>
                         </tr>
                         <tr>
                             <td>
-                                <div class="text-center"><h4 class="form-heading-top">Confidants Details</h4></div>
-
-                                <div v-for="(conf,index) in user.confidants">
-                                    <div class="form-group"><label class="control-label col-md-2">Name:</label>
-                                        <div class="col-md-10">
-                                            <input type="text" name="confidant_name" v-model="user.confidants[index].name" class="form-control">
-                                        </div>
-                                        <button type="button" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)">X</button>
-                                    </div>
-                                    <div class="form-group"><label class="control-label col-md-2">Email:</label>
-                                        <div class="col-md-10">
-                                            <input type="text" name="confidant_email" v-model="user.confidants[index].email" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label col-md-2">Address:</label>
-                                        <div class="col-md-10">
-                                            <input type="text" name="confidant_address" v-model="user.confidants[index].address" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label col-md-2"> Phone:</label>
-                                        <div class="col-md-10">
-                                            <input type="text" name="confidant_phone" v-model="user.confidants[index].phone" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="text-center">Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
-                                    <div class="input-group">
-                                        <input type="radio" value="yes" v-model="user.confidants[index].notify_confidant"> Yes
-                                        <input type="radio" value="no" v-model="user.confidants[index].notify_confidant"> No
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Corporate Deposits</h4></div>
+                                <div class="form-group margin-top">
+                                    <label class="control-label col-md-3">Mode:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>DEMAT/Physical</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
                                     </div>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of the Corporate:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of the Corporate" placeholder="Name of the Corporate:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Certificate/Deposit No:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Certificate/Deposit No" placeholder="Certificate/Deposit No:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class=" col-md-offset-3 col-md-9">
+                                        <p>More than one certificate No & Amount</p>
 
-                                <div class="col-md-12">
-                                    <button @click="add_confidant" type="button" class="btn btn-default">Add Detail</button>
-                                    <p v-if="errors.confidant">Please fill all the fields</p>
-                                    <p v-if="!this.user.confidants.length" class="margin-top">Atleast one confidant is required</p>
+                                        <button type="button" class="btn btn-default">Add Detail</button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Certificate Amount:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Certificate Amount" placeholder="Certificate Amount:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class=" col-md-offset-3 col-md-9">
+                                        <p>More than one certificate No & Amount</p>
+
+                                        <button type="button" class="btn btn-default">Add Detail</button>
+                                    </div>
+                                </div>
+                                <!--
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    </div>
+                                </div>
+                                -->
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of Deposit Holder:</label>
+                                   <div class="col-md-9">
+                                       <input type="text" name="Name of Deposit Holder" placeholder="Name of Deposit Holder:" class="form-control">
+                                   </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Booking" placeholder="Date of Booking:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                  <label class="control-label col-md-3">Date of Maturity:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Nominee updated</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    </div>
                                 </div>
                             </td>
                         </tr>
                         <tr>
                             <td>
-                                <div class="text-center"><h4 class="form-heading-top"> Delivery Of Information Post Death</h4></div>
-                                <div class="col-md-12 nopadding">
-                                    <div class="radio">
-                                        <label>
-                                            <input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">
-                                            Complete File Be Sent To The Confidants Over Mail
-                                        </label>
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Bonds/Debentures:</h4></div>
+                                <div class="form-group margin-top">
+                                    <label class="control-label col-md-3">Mode:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>DEMAT/Physical</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
                                     </div>
                                 </div>
-                                <div class="col-md-12 nopadding">
-                                    <div class="radio">
-                                        <label>
-                                            <input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">
-                                            Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login
-                                        </label>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of the Corporate:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of the Corporate" placeholder="Name of the Corporate:" class="form-control">
                                     </div>
-                                    <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Certificate/Deposit No:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Certificate/Deposit No" placeholder="Certificate/Deposit No:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class=" col-md-offset-3 col-md-9">
+                                        <p>More than one certificate No & Amount</p>
+
+                                        <button type="button" class="btn btn-default">Add Detail</button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Certificate Amount:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Certificate Amount" placeholder="Certificate Amount:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class=" col-md-offset-3 col-md-9">
+                                        <p>More than one certificate No & Amount</p>
+
+                                        <button type="button" class="btn btn-default">Add Detail</button>
+                                    </div>
+                                </div>
+                                <!--
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    </div>
+                                </div>
+                                -->
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of Deposit Holder:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of Deposit Holder" placeholder="Name of Deposit Holder:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Booking" placeholder="Date of Booking:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Maturity:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Nominee updated</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    </div>
+                                </div>
                             </td>
                         </tr>
-                        <tr><td>
-                                <div class="col-md-3">
-                                    <button type="submit" class="btn btn-default btn-block btn-flat js-submit">Submit</button>
+                        <tr>
+
+                            <td>
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Recurring Deposits</h4></div>
+                                <div class="form-group margin-top">
+                                    <label class="control-label col-md-3">Name of the Bank:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Select Name of the Bank:</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
+                                    </div>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Certificate/Deposit No:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Certificate/Deposit No" placeholder="Certificate/Deposit No:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of Deposit Holder:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of Deposit Holder" placeholder="Name of Deposit Holder:" class="form-control">
+                                    </div>
+                                </div>
+                                <!--
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    </div>
+                                </div>
+                                -->
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Booking:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Booking" placeholder="Date of Booking:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Date of Maturity:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Nominee Updated</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="checkbox"> YES</label>
+                                        <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Amount:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Amount" placeholder="Amount:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Mode:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Online/Physical</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Mode:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Online/Physical</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+
+                            <td>
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Equity Shares – Listed</h4></div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of the Share:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of the Share" placeholder="Name of the Share:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of Deposit Holder:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of Deposit Holder" placeholder="Name of Deposit Holder:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Demat A/c No:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Select Account No.</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+
+                            <td>
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Equity Shares – Privately held in Unlisted Companies</h4></div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of the Company:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of the Company:" placeholder="Name of the Company:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Corporate Identification No(CIN):</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Corporate Identification No(CIN)" placeholder="Corporate Identification No(CIN)" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Corporate Identification No(CIN):</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="No of Shares Held" placeholder="No of Shares Held:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Share Certificate Nos:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Share Certificate Nos" placeholder="Share Certificate Nos:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Stored At/With:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Select Account No.</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+
+                            <td>
+                                <div class="text-center"><h4 class=" text-center form-heading-top">Mutual Funds</h4></div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Name of Fund House:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Name of Fund House:" placeholder="Name of Fund House:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Corporate Identification No(CIN):</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Corporate Identification No(CIN)" placeholder="Corporate Identification No(CIN)" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Corporate Identification No(CIN):</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="No of Shares Held" placeholder="No of Shares Held:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Share Certificate Nos:</label>
+                                    <div class="col-md-9">
+                                        <input type="text" name="Share Certificate Nos" placeholder="Share Certificate Nos:" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Stored At/With:</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control">
+                                            <option>Select Account No.</option>
+                                            <option>ABC</option>
+                                            <option>DEF</option>
+                                            <option>GHI</option>
+                                            <option>ADG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+
+                                <div class=" col-md-offset-3 col-md-3">
+                                    <div class="form-group margin-top">
+                                        <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
+                                    </div></div>
                             </td></tr>
                         </tbody>
                     </table>
 
                 </form>
-
             </div>
 
         </div>
     </div>
 </section>
+
 @stop
 @section('script')
 
@@ -164,77 +502,107 @@
     var app = new Vue({
         el:"#user-details-grid",
         data: {
-                user: {!! $user !!},
-                delete_children: [],
-                delete_confidants: [],
-                errors: {},
-                saveUrl: '{!! route("user.store") !!}',
-                deleteUrl: '{!! route("user.delete") !!}',
+            user: {!! $user !!},
+    children: {!! $user->children !!},
+    confidants: {!! $user->confidants !!},
+    confidant: {name:'',email:'',address:'',phone:'',notify_confidant:'no'},
+    errors: {child:false,confidant:false,father:'',mother:'',spouse:'',deliver_info_post_death:'',revist_interval:''},
+    saveUrl: '{!! route("user.store") !!}',
+        deleteUrl: '{!! route("user.delete") !!}',
+        addChild: '',
 
+    },
+    methods: {
+        add_child: function(){
+            this.errors.child = false;
+            if(this.addChild)
+            {
+                var child = {user_id: {!! $user->id !!},child: this.addChild}
+        this.children.push(child);
+        this.addChild = '';
+        return 0;
+    }
+    this.errors.child = true;
+    }, // end of add child
 
-        },
-        methods: {
-                    add_child: function(){
-                        var child = {user_id: {!! $user->id !!}, child: ''};
-                        this.user.children.push(child);
-                    }, // end of add child
+    add_confidant: function(){
+        this.confidants.push(this.confidant);
 
-                    add_confidant: function(){
-                        var confidant= {user_id: {!! $user->id !!}, name: '', email: '', address: '', phone: '', notify_confidant: 'no'};
-                        this.user.confidants.push(confidant);
+    }, // end of add confidant method
 
-                    }, // end of add confidant method
+    saveObject: function(){
+        this.user.confidants = this.confidants;
+        this.user.children = this.children;
 
-                    removeChild: function(id = 0, index){
-                        //console.log(id,' - ',index);
-                        this.user.children.splice(index, 1);
+        if(!this.user.confidants.length)
+        {
+            // atleast one confidant is required
+            return false;
+        }
 
-                        if(id)
-                        {
-                            this.delete_children.push(id);
-                        }
+        this.$http.post(this.saveUrl, this.user).then(function(response){
+            // SUCCESS
+            console.log("success= ", response);
 
-                    }, //end of removeChild
+            if(response.body.success==1)
+            {
+                this.user = response.body.user;
+                this.confidants = response.body.user.confidants;
+                this.children = response.body.user.children;
+                this.clearAll();
+            }
 
-                    removeConfidant: function(id = 0, index){
-                        //console.log(id,' - ',index);
-                        this.user.confidants.splice(index, 1);
+        }, function(response){
+            // FAILUARE
+            console.log("failed= ", response);
+            this.errors = response.body;
 
-                        if(id)
-                        {
-                            this.delete_confidants.push(id);
-                        }
-                    }, // removeConfidant
+        });
+    }, // end of saveObject
 
-                    saveObject: function(){
+    removeChild: function(id, index){
+        //console.log(id, '-----', index);
+        var data = {id: id, user_id: {!! $user->id !!}, delete: 'child'}
+    this.$http.post(this.deleteUrl, data).then(function(response){
+        console.log(response);
+        if(response.body.success == 1)
+        {
+            this.children.splice(index, 1);
+        }
+    }, function(response){
+        console.log("Error: ", response);
+    });
 
-                        this.user.delete_children = this.delete_children;
-                        this.user.delete_confidants = this.delete_confidants;
+    }, //end of removeChild
 
-                        if(!this.user.confidants.length)
-                        {
-                            // atleast one confidant is required
-                            return false;
-                        }
+    removeConfidant: function(id, index){
 
-                        this.$http.post(this.saveUrl, this.user).then(function(response){
-                            // SUCCESS
-                            console.log("success= ", response);
+        //console.log(id, '-----', index);
+        var data = {id: id, user_id: {!! $user->id !!}, delete: 'confidant'}
+    this.$http.post(this.deleteUrl, data).then(function(response){
+        console.log(response);
+        if(response.body.success == 1)
+        {
+            this.confidants.splice(index, 1);
+        }
+    }, function(response){
+        console.log("Error: ", response);
+    });
 
-                            if(response.body.success == 1)
-                            {
-                                this.user = response.body.user;
-                            }
+    }, // removeConfidant
 
-                        }, function(response){
-                            // FAILUARE
-                            console.log("failed= ", response);
-                            this.errors = response.body;
+    clearAll: function(){
+        this.confidant.name = ''
+        this.confidant.email = ''
+        this.confidant.address = ''
+        this.confidant.phone = ''
+        this.confidant.notify_confidant = 'no'
+        this.addChild = ''
+        this.errors = {child: false,confidant: false,father: '',mother: '',spouse: '',deliver_info_post_death: '',revist_interval: ''}
 
-                        });
-                    }, // end of saveObject
+    } // end of clearAll
 
-        }// end of methods of vue instance
+    }// end of methods of vue instance
     });
     //# sourceURL=userpage.js
 </script>
