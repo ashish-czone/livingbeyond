@@ -1,6 +1,6 @@
 .nopadding {
-  padding: 0 !important;
-  margin: 0 !important;
+  padding: 0;
+  margin: 0;
 }
   .heading {
     text-align: center;
@@ -90,7 +90,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 .modal-container {
   max-width: 600px;
   margin: 0px auto;
-  padding: 20px 30px;
+  padding: 15px 30px 15px 30px;
   background-color: #fff;
   border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
@@ -100,11 +100,11 @@ section#login .Remember-margin-left{ margin-left:10px;}
 
 .modal-header h3 {
   margin-top: 0;
-  color: #42b983;
+  color: #666666;
 }
 
 .modal-body {
-  margin: 20px 0;
+  margin: 15px 15px 0px 15px;
 }
 
 .modal-default-button {
@@ -143,3 +143,28 @@ section#login .form-horizontal .form-group{ margin-left:0px; margin-right:0px;}
 #subscription-grid .form-horizontal .form-group{ margin-bottom: 0px;}
 
 .margin-bottom{ margin-bottom:20px;}
+section#login #edit-profile .btn.btn-default.btn-image{ background:#fff; border:1px solid #cccccc; color:inherit;}
+
+/*****************************login-page*******************************/
+
+section#login .form-horizontal .checkbox, .form-horizontal .radio{margin-left:22px;}
+section#login #login h3.heading{ margin-bottom:0px;}
+
+
+/********************************document-form-css********************************/
+
+section#login #documents-grid .btn.btn-default.btn-image{background:#fff; border:1px solid #cccccc; color:inherit; margin-left: 2px; line-height:28px;}
+
+section#login #documents-grid .table tbody>tr>td.vert-align{
+  vertical-align: middle;
+  a{
+
+    color:#f79036;
+  }
+}
+
+
+/***********************************user-page*********************************/
+
+#user-details-grid .radio-inline{padding-top:0px;}
+

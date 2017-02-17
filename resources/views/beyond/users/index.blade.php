@@ -51,14 +51,16 @@
                                     <div class="col-md-10">
                                         <input type="text" v-model="user.children[index].child" class="form-control">
                                     </div>
-                                    <div class="col-md-offset-2 col-md-10">
-                                        <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default">X</button>
+
+                                    <div class="col-md-offset-2 col-md-10 margin-top">
+                                        <div class="btn-group ">
+                                        <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default">X</button></div>
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <div class="col-md-offset-2 col-md-10 margin-top">
+                                    <div class="col-md-offset-2 col-md-10">
                                         <div class="btn-group">
-                                            <button @click="add_child" type="button" class="btn btn-default btn-primary">+ +</button>
+                                            <button @click="add_child" type="button" class="btn btn-default btn-primary">Add Child</button>
                                         </div>
                                     </div>
                                 </div>
@@ -122,7 +124,7 @@
                         <tr>
                             <td>
                                 <div class="text-center"><h4 class="form-heading-top"> Delivery Of Information Post Death</h4></div>
-                                <div class="col-md-12">
+                                <div class="col-md-12 nopadding">
                                     <div class="radio">
                                         <label>
                                             <input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">
@@ -130,7 +132,7 @@
                                         </label>
                                     </div>
                                 </div>
-                                <div class="col-md-12">
+                                <div class="col-md-12 nopadding">
                                     <div class="radio">
                                         <label>
                                             <input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">

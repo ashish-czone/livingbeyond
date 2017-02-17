@@ -44,7 +44,7 @@
                         <label class="control-label col-md-2">Change Image:</label>
                         <div class="col-md-2">
                             <label class="input-group-btn">
-                                <span class="btn btn-default btn-primary">
+                                <span class="btn btn-default btn-image">
                                   <input name="file"  type="file"  @change="onFileChange" style="display: none;" multiple>Brows image
                                 </span>
                             </label>

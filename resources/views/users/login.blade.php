@@ -41,10 +41,10 @@
 
                 </div>
                 <div class="form-group Remember-margin-left">
-                    <div class="col-md-offset-2 col-md-2">
+                    <div class="col-md-offset-2 col-md-3">
                         <div class="checkbox">
                         <lable><input type="checkbox" class="form-check-input"> Remember me?</lable>
-                            <span class="forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></span>
+                            <div class="forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></div>
                         </div>
                     </div>
                 </div>
@@ -54,12 +54,16 @@
                     <button type="submit" class="btn btn-default btn-block">Submit</button>
                     </div>
                 </div>
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10 signin">
+                            <p>Don't Have Account
+                            <span class="login"><a href="<?php echo route('registration');?>" >
+                                    Sign Up</a>
+                            </span>
+                            </p>
+                        </div>
+                    </div>
                 </form>
-
-                <div class="col-md-offset-2 col-md-10 signin">
-                    <p>Don't Have Account<span class="login"><a href="<?php echo route('registration');?>" >Sign Up</a></span></p>
-                </div>
-
             </div>
         </div>
 

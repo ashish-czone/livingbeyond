@@ -23138,7 +23138,7 @@ footer .rights a {
 
 form .form-control:focus {
   border-color: rgba(236, 189, 142, 0.55);
-  color: #999999;
+  color: #000;
 }
 
 @media screen and (max-width: 640px) {
@@ -23276,7 +23276,7 @@ section#features .media.active i.fa {
 }
 
 .margin-top {
-  margin-top: 8px;
+  margin-top: 15px;
 }
 
 .back-image {
@@ -23286,8 +23286,8 @@ section#features .media.active i.fa {
 }
 
 .nopadding {
-  padding: 0 !important;
-  margin: 0 !important;
+  padding: 0;
+  margin: 0;
 }
 
 .heading {
@@ -23424,7 +23424,7 @@ section#login .Remember-margin-left {
 .modal-container {
   max-width: 600px;
   margin: 0px auto;
-  padding: 20px 30px;
+  padding: 15px 30px 15px 30px;
   background-color: #fff;
   border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.33);
@@ -23436,11 +23436,11 @@ section#login .Remember-margin-left {
 
 .modal-header h3 {
   margin-top: 0;
-  color: #42b983;
+  color: #666666;
 }
 
 .modal-body {
-  margin: 20px 0;
+  margin: 15px 15px 0px 15px;
 }
 
 .modal-default-button {
@@ -23494,6 +23494,43 @@ section#login .form-horizontal .form-group {
 
 .margin-bottom {
   margin-bottom: 20px;
+}
+
+section#login #edit-profile .btn.btn-default.btn-image {
+  background: #fff;
+  border: 1px solid #cccccc;
+  color: inherit;
+}
+
+/*****************************login-page*******************************/
+section#login .form-horizontal .checkbox, .form-horizontal .radio {
+  margin-left: 22px;
+}
+
+section#login #login h3.heading {
+  margin-bottom: 0px;
+}
+
+/********************************document-form-css********************************/
+section#login #documents-grid .btn.btn-default.btn-image {
+  background: #fff;
+  border: 1px solid #cccccc;
+  color: inherit;
+  margin-left: 2px;
+  line-height: 28px;
+}
+
+section#login #documents-grid .table tbody > tr > td.vert-align {
+  vertical-align: middle;
+}
+
+section#login #documents-grid .table tbody > tr > td.vert-align a {
+  color: #f79036;
+}
+
+/***********************************user-page*********************************/
+#user-details-grid .radio-inline {
+  padding-top: 0px;
 }
 
 #subscription-grid .form-group .input-group {

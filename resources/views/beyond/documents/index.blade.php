@@ -52,12 +52,12 @@
                         </thead>
                         <tbody>
                         <tr  v-for="(doc,index) in documents">
-                            <td>@{{ index+1 }}</td>
-                            <td>@{{ doc.title }}</td>
-                            <td>@{{ doc.type }}</td>
-                            <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
-                            <td><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
-                            <td><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                            <td class="vert-align">@{{ index+1 }}</td>
+                            <td class="vert-align">@{{ doc.title }}</td>
+                            <td class="vert-align">@{{ doc.type }}</td>
+                            <td class="vert-align"><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
+                            <td class="vert-align"><a href="#" @click="editDocument(doc.editUrl,doc.updateUrl,index)">update</a></td>
+                            <td class="vert-align"><a href="#" @click="confirmDelete(doc.deleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                         </tr>
                         <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
                         </tbody>
@@ -81,8 +81,8 @@
                         <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl" class="form-horizontal">
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Document Type</label>
-                                <div class=" col-md-9">
+                                <label class="control-label col-md-4">Document Type</label>
+                                <div class=" col-md-8">
                                     <select name="type" v-model="document.type" class="form-control">
                                         <option value="">Select Type</option>
                                         <option v-for="(documentType,index) in documentTypes" :value="index" >
@@ -95,30 +95,35 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Title:</label>
-                                <div class="col-md-9">
+                                <label class="control-label col-md-4">Title:</label>
+                                <div class="col-md-8">
                                     <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:">
                                     <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
                                 </div>
 
                             </div>
 
-                            <!-- <div class="form-group" v-if="document.file_path">
-                                 <label class="control-label col-md-2">File:</label>
-                                 <div class="col-md-10">
-                                     <img v-bind:src="path+'/'+document.file_path" width="100" />
+                             <div class="form-group" v-if="document.file_path">
+                                 <label class="control-label col-md-4">File:</label>
+                                 <div class="col-md-8">
+                                     <img v-bind:src="path+'/'+document.file_path" width="100" class="img-bordered" />
                                  </div>
-                             </div>-->
+                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Choose File:</label>
-                                <div class="col-md-9">
-                                    <input type="file" name="file" @change="onFileChange" class="file file-loading filestyle" /><p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
+                                <label class="control-label col-md-4">Choose File:</label>
+                                <div class="col-md-8">
+                                    <label class="input-group-btn">
+                                        <span class="btn btn-default btn-image">
+                                    <input type="file" name="file" @change="onFileChange" style="display: none;" multiple/>Brows image
+                                            </span>
+                                    </label>
+                                    <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                                 </div>
 
                             </div>
                             <div class="form-group">
-                                <div class="col-md-offset-3 col-md-9">
+                                <div class="col-md-offset-4 col-md-8">
                                     <button type="submit" class="btn btn-default"> Submit</button>
                                     <button class="btn btn-default" @click.prevent="showModal = false"> Cancel</button>
                                 </div>
