@@ -10,18 +10,17 @@ class UserRequest extends FormRequest{
     {
         //define validations
         return [
-            'revisit_interval'          =>  'required',
-            'spouse'                    =>  'min:3|string',
-            'father'                    =>  'required|min:3|regex:/^[\pL\s\-]+$/u',
-            'mother'                    =>  'required|min:3|regex:/^[\pL\s\-]+$/u',
-            'children.*.child'           =>  'required|min:3',
+            'revisit_interval'          =>  'required|numeric',
+            'spouse'                    =>  'min:3|string|nullable',
+            'father'                    =>  'min:3|string|nullable',
+            'mother'                    =>  'min:3|string|nullable',
+            'children.*.child'          =>  'required|min:3|string',
             'confidants.*.name'         =>  'required|string|min:3',
             'confidants.*.email'        =>  'required|email',
             'confidants.*.address'      =>  'required|min:5',
             'confidants.*.phone'        =>  'required|digits:10',
             'deliver_info_post_death'   =>  'required',
-
-
+            'confidants'                =>  'required'
         ];
     }
 
@@ -34,9 +33,7 @@ class UserRequest extends FormRequest{
     {
         // override the validations messages
         return [
-            'spouse.regex'                  =>  'Please enter alphabatic or space',
-            'mother.regex'                  =>  'Please enter alphabatic or space',
-            'father.regex'                  =>  'Please enter alphabatic or space',
+
             'children.*.child.required'     =>  'Confidant child name is required',
             'children.*.child.min'          =>  'Confidant child name must be 3 or more characters long',
             'confidants.*.name.required'    =>  'Please enter confidant name',
@@ -48,8 +45,8 @@ class UserRequest extends FormRequest{
             'confidants.*.address.min'      =>  'Confidant address must be 5 or more characters long',
             'confidants.*.phone.required'   =>  'Confidant phone is required',
             'confidants.*.phone.digits'     =>  'Confidant phone must have 10 digits',
-            'deliver_info_post_death.required' => 'Delivery of information post death is required'
-
+            'confidants.required'            =>  'Alteast one confidant is required',
+            'deliver_info_post_death.required' => 'Delivery of information post death is required',
 
         ];
     }

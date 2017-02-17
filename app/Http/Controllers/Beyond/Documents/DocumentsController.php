@@ -21,6 +21,10 @@ class DocumentsController extends Controller
     {
         $documentTypes = $this->_documentService->getDocumentTypes();
         $documents = $this->_documentService->getDocumentsOfUser(\Auth::id());
+        foreach($documents as $document)
+        {
+            $document['meta_data'] = json_decode($document['meta_data']);
+        }
 
         return view('beyond.documents.index', compact('documentTypes','documents'));
     }

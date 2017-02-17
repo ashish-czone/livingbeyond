@@ -39,7 +39,7 @@ class UsersController extends Controller
         return response()->json(['success' => 1, 'user' => $user]);
     }
 
-    public function delete(Request $request)
+    /*public function delete(Request $request)
     {
         if(isset($request['delete']))
         {
@@ -55,5 +55,5 @@ class UsersController extends Controller
             return response()->json(['success' => 1]);
         }
         return response()->json(['success' => 0]);
-    }
+    }*/
 }

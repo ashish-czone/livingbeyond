@@ -30,7 +30,7 @@
 
         protected function getBaseQuery()
         {
-            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.file_path', 'media.id as media_id', 'documents.owner_id as user', 'owner_users.name as owner_name')
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
                     ->leftJoin('media', 'media.uploadable_id', '=', 'document_id')
                     ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
         }
@@ -46,9 +46,9 @@
                 'created_by'        => $document->created_by,
                 'file'              => $data['file']
             ];
-            $thumbnailConfig = Config::get('users.thumbnails.profile');
+            //$thumbnailConfig = Config::get('users.thumbnails.profile');
 
-            $this->_mediaService->addMedia($mediaData,$thumbnailConfig);
+            $this->_mediaService->addMedia($mediaData);
             $document = $this->getDocumentById($document->document_id);
             return $document;
         }// end of addDocument
