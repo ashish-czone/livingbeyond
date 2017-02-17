@@ -169,9 +169,6 @@
                 delete_confidants: [],
                 errors: {},
                 saveUrl: '{!! route("user.store") !!}',
-                deleteUrl: '{!! route("user.delete") !!}',
-
-
         },
         methods: {
                     add_child: function(){
