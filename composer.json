@@ -47,7 +47,8 @@
             "Czone\\Projects\\": "packages/czone/projects/src",
 
             "Beyond\\Users\\": "packages/beyond/users/src",
-            "Beyond\\Documents\\": "packages/beyond/documents/src"
+            "Beyond\\Documents\\": "packages/beyond/documents/src",
+            "Beyond\\Finclosure\\": "packages/beyond/finclosure/src"
 
         }
     },

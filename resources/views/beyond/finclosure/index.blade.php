@@ -9,7 +9,15 @@
             echo view('users.side_menu');
             //--
             ?>
+
             <div class="col-md-9" id="finclosure">
+
+                <div v-if="errors">
+                    <div v-for="(error,index) in errors">
+                        <p v-if="error"> @{{ error[0] }}</p>
+                    </div>
+                </div>
+
                 <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure">
                     <div class="col-md-12"> <h3 class="heading">HOLDING ACCOUNTS</h3></div>
                     <!--<div>
@@ -44,7 +52,7 @@
    var app = new Vue({
        el:'#finclosure',
        data: {
-           save_url: {!! route('finclosure.save'); !!}
+           save_url: '{!! route('finclosure.save'); !!}',
            selected_account_type: '',
            bank_account: {name:'', address:'', contact:'', email:'', account_number:'', holder_name:'', account_type:'', ifsc:'', joint_account_holders:[], nominees:[]},
            demat_account: {depository:'', depository_participant:'', depository_participant_id:'' , account_number:'', holder_name:'', joint_account_holders:[], nominees:[]},
@@ -53,18 +61,19 @@
            bank_radio: 0,
            demat_radio: 0,
            mutual_radio: 0,
-           locker_radio: 0
+           locker_radio: 0,
+           errors: {},
 
        }, //end of data
 
        methods: {
            saveFinclosure: function () {
                if (this.selected_account_type) {
-                    var data    =   '';
+                    var data    =   0;
                    switch(this.selected_account_type)
                    {
                        case 'bank_accounts':
-                           data =   ['bank_account'=>this.bank_account];
+                           data = {'bank_account': this.bank_account};
                        break;
                        case 'demat_accounts':
                        break;
@@ -82,6 +91,8 @@
                        }, function(response){
                            //failed
                            console.log('failed => ',response);
+                           this.errors = response.body;
+                           window.scrollTo(0, 0);
                        });
                    }
                }
