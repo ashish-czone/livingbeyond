@@ -8,6 +8,6 @@
     {
         public function index()
         {
-            return 'Welcome - This is fincloser controller';
+            return view('beyond.finclosure.index');
         }
     }

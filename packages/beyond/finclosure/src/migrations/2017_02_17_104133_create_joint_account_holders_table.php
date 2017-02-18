@@ -14,7 +14,7 @@ class CreateJointAccountHoldersTable extends Migration
     public function up()
     {
         Schema::create('joint_account_holders', function (Blueprint $table) {
-            $table->increments('joint_id');
+            $table->increments('joint_account_id');
             $table->integer('financial_account_id');
             $table->string('name', 50);
         });

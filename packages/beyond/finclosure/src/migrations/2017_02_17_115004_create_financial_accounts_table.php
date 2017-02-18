@@ -18,7 +18,7 @@ class CreateFinancialAccountsTable extends Migration
             $table->integer('user_id');
             $table->string('account_number',50);
             $table->string('holder_name',50);
-            $table->string('type');
+            $table->string('type',50);
         });
     }
 
