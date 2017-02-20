@@ -1,0 +1,65 @@
+<?php
+namespace App\Http\Controllers\Frontend\Users;
+
+use App\Http\Controllers\FrontendController;
+use Czone\Core\Media\Services\MediaService;
+use Czone\Core\Users\Models\User;
+use Czone\Core\Users\Services\UserService;
+use Request;
+use Config;
+use Czone\Core\Users\Events\BirthdayReminderEvent;
+
+class ProfileController extends FrontendController
+{
+    protected $_mediaService;
+    protected $_userService;
+
+    public function __construct(MediaService $mediaService, UserService $userService){
+        parent::__construct();
+        $this->_mediaService = $mediaService;
+        $this->_userService = $userService;
+    }
+
+    public function index(){
+//dd(public_path('storage'.DIRECTORY_SEPARATOR.'uploads/343696988c5489d5179c3befdda5d004.jpeg'));
+        $user = $this->_userService->getUserById(\Auth::id());
+        return view('users.myprofile', compact('user'));
+    }
+
+    public function edit(){
+
+        $user = $this->_userService->getUserById(\Auth::id());
+        if($user->thumbnails){
+            $user->thumbnails = json_decode($user->thumbnails);
+        }
+
+        return view('users.edit_profile', compact('user'));
+    }
+
+    public function update(){
+
+        $request = Request::all();
+        $request['uploadable_id'] = \Auth::id();
+        $request['uploadable_type'] = User::class;
+        $request['collection'] = 'avatar';
+        $request['created_by'] = \Auth::id();
+
+        if($request['file']){
+            $thumbnailConfig = Config::get('users.thumbnails.profile');
+            $this->_mediaService->addMedia($request, $thumbnailConfig);
+        }
+
+        $redirectUrl = route('myProfile');
+        return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);
+    }
+
+    public function deleteProfileImage(){
+
+        $request['uploadable_id'] = \Auth::id();
+        $request['uploadable_type'] = User::class;
+        $request['collection'] = 'avatar';
+
+        $this->_mediaService->deleteImage($request);
+        return response()->json(['success' => 1]);
+    }
+}
