@@ -3,10 +3,10 @@
                         <tbody>
                         <tr>
                             <td>
-                                <div class="text-center"><h4 class="form-heading-top"><input v-model="selected_account_type" type="radio" value="demat_accounts">&nbsp;DEMAT Account</h4></div>
+                                <div class="text-center"><h4 class="form-heading-top"><input v-model="selected_account_type" type="radio" value="demat_account">&nbsp;DEMAT Account</h4></div>
                             </td>
                         </tr>
-                        <tr v-if="selected_account_type=='demat_accounts'">
+                        <tr v-if="selected_account_type=='demat_account'">
                             <td>
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Depository:</label>
@@ -48,8 +48,8 @@
                                         <p>Joint Account Holders, if any:</p>
 
                                         <div v-for="(joint_account, index) in demat_account.joint_account_holders">
-                                            <input type="text" v-modal="demat_account.joint_account_holders[index].name">
-                                            <button type="button" @click="removeJointAccount(joint_account.joint_account_id, index, 'bank')" class="btn btn-default">X</button>
+                                            <input type="text" v-model="demat_account.joint_account_holders[index].name">
+                                            <button type="button" @click="removeJointAccount(joint_account.joint_account_id, index, 'demat')" class="btn btn-default">X</button>
                                         </div>
 
                                         <button type="button" @click="addJointAccount('demat')" class="btn btn-default">Add Detail</button>

@@ -19,27 +19,21 @@
 
         public function index()
         {
+            //$financial_account = $this->_finclosureService->getAccountByUserId(Auth::user()->id);
             return view('beyond.finclosure.index');
         }
 
         public function saveFinclosure(FinclosureRequest $finclosureRequest)
         {
-            $selected_account_type = array_keys($finclosureRequest->all())[0];
-            // setting type to fill in financial accounts table
-            switch($selected_account_type)
-            {
-                case 'bank_account':
-                    $data = (array) $finclosureRequest['bank_account'];
-                    $data['type'] = $selected_account_type;
-                    $data['user_id'] = Auth::user()->id;
-                    $this->_finclosureService->save($data);
-                break;
-
-                case 'demat_account':
-
-                break;
-            }
+            $data = (array) $finclosureRequest->all();
+            $data['user_id'] = Auth::user()->id;
+            $this->_finclosureService->save($data);
 
             //return response()->json(array('result'=>$selected_account_type));
+        }
+
+        public function list_accounts()
+        {
+
         }
     }

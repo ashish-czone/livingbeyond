@@ -12,6 +12,12 @@
 
     class FinclosureService
     {
+        public function getAccountByUserId(int $user_id)
+        {
+            $financial_account = FinancialAccount::with('nominees')->with('joint_account_holders')->join('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')->where('user_id', $user_id)->first();
+            return $financial_account;
+        }
+
         public function save(array $data)
         {
             $financialAccount = new FinancialAccount();
@@ -41,6 +47,7 @@
 
                 case 'mutual_fund':
                     $mutualFund = new MutualFund();
+                    $data['holder_name'] = isset($data['holder_name'])?$data['holder_name']:'';
                     $mutualFund->fill($data);
                     $mutualFund->save();
                     $this->saveNominee($data);
@@ -70,15 +77,27 @@
         {
             if(!empty($data['nominees']))
             {
-                foreach ($data['nominees'] as $nominee)
+                foreach ($data['nominees'] as $nomi)
                 {
-                    // code here
+                    $nominee = new Nominee();
+                    $nominee->name = $nomi['name'];
+                    $nominee->financial_account_id = $data['financial_account_id'];
+                    $nominee->save();
                 }
             }
         }
 
         private function saveJointAccountHolder(array $data)
         {
-
+            if(!empty($data['joint_account_holders']))
+            {
+                foreach ($data['joint_account_holders'] as $joint_holder)
+                {
+                    $joint_account_holder = new JointAccountHolder();
+                    $joint_account_holder->name = $joint_holder['name'];
+                    $joint_account_holder->financial_account_id = $data['financial_account_id'];
+                    $joint_account_holder->save();
+                }
+            }
         }
     }

@@ -40,6 +40,7 @@
                         </div>
                     </div>
                 </form>
+
             </div>
         </div>
     </div>
@@ -72,14 +73,21 @@
                     var data    =   0;
                    switch(this.selected_account_type)
                    {
-                       case 'bank_accounts':
-                           data = {'bank_account': this.bank_account};
+                       case 'bank_account':
+                           this.bank_account.type = this.selected_account_type;
+                           data = this.bank_account;
                        break;
-                       case 'demat_accounts':
+                       case 'demat_account':
+                           this.demat_account.type = this.selected_account_type;
+                           data = this.demat_account;
                        break;
-                       case 'mutual_funds':
+                       case 'mutual_fund':
+                           this.mutual_fund.type = this.selected_account_type;
+                           data = this.mutual_fund;
                        break;
-                       case 'lockers':
+                       case 'locker':
+                           this.locker.type = this.selected_account_type;
+                           data = this.locker;
                        break;
                    }
 

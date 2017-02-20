@@ -5,10 +5,10 @@
                         <tbody>
                         <tr>
                             <td>
-                                <div class="text-center"><h4 class=" text-center form-heading-top"><input v-model="selected_account_type" type="radio" value="bank_accounts">&nbsp;Bank Accounts</h4></div>
+                                <div class="text-center"><h4 class=" text-center form-heading-top"><input v-model="selected_account_type" type="radio" value="bank_account">&nbsp;Bank Accounts</h4></div>
                             </td>
                         </tr>
-                        <tr v-if="selected_account_type=='bank_accounts'">
+                        <tr v-if="selected_account_type=='bank_account'">
                             <td>
                                 <div class="form-group">
                                     <label class=" control-label col-md-3">Bank Name:</label>

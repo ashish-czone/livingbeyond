@@ -3,17 +3,17 @@
                         <tbody>
                         <tr>
                             <td>
-                                <div class="text-center"><h4 class="form-heading-top"><input v-model="selected_account_type" type="radio" value="mutual_funds">&nbsp;ONLINE MUTUAL FUND INVESTMENT ACCOUNTS</h4></div>
+                                <div class="text-center"><h4 class="form-heading-top"><input v-model="selected_account_type" type="radio" value="mutual_fund">&nbsp;ONLINE MUTUAL FUND INVESTMENT ACCOUNTS</h4></div>
                             </td>
                         </tr>
 
-                        <tr v-if="selected_account_type=='mutual_funds'">
+                        <tr v-if="selected_account_type=='mutual_fund'">
                             <td>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Name of the Organisation:</label>
                                     <div class="col-md-9">
-                                        <input type="text" v-model="mutual_fund.orgainsation_name" name="Name of the Organisation" placeholder="Name of the Organisation:" class="form-control">
+                                        <input type="text" v-model="mutual_fund.organisation_name" name="Name of the Organisation" placeholder="Name of the Organisation:" class="form-control">
                                     </div>
                                 </div>
 

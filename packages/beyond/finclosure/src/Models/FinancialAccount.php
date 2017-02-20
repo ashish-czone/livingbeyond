@@ -9,4 +9,21 @@
         protected $primaryKey = 'financial_account_id';
         public $timestamps = false;
         protected $fillable = ['user_id', 'account_number', 'holder_name', 'type'];
+
+        public function nominees()
+        {
+            return $this->hasMany('Beyond\Finclosure\Models\Nominee', 'financial_account_id');
+        }
+
+        public function joint_account_holders()
+        {
+            return $this->hasMany('Beyond\Finclosure\Models\JointAccountHolder', 'financial_account_id');
+        }
+
+        public function bank_account()
+        {
+            return $this->hasOne('Beyond\Finclosure\Models\BankAccount', 'financial_account_id');
+        }
+
+
     }

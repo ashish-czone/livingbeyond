@@ -28,7 +28,7 @@ class LoginController extends Controller
         $user = new User();
         if ($user->login($request)){
 
-            $redirect_url = route('home');
+            $redirect_url = route('myProfile');
             $response = ['success' => 1, 'redirect_url' => $redirect_url];
         } else {
             $response = ['success' => 0, 'message' => ["Invalid 'Password'."]];
