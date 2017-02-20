@@ -13,7 +13,7 @@ class CreateDematAccountsTable extends Migration
      */
     public function up()
     {
-        Schema::table('demat_accounts', function (Blueprint $table) {
+        Schema::create('demat_accounts', function (Blueprint $table) {
             $table->increments('demat_account_id');
             $table->integer('financial_account_id');
             $table->string('depository',80);
