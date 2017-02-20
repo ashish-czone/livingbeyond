@@ -9,7 +9,7 @@ use Beyond\Users\Services\ConfidantService;
 use Beyond\Users\Services\ChildrenService;
 
 
-class UserService extends \Czone\Users\Services\UserService
+class UserService extends \Czone\Core\Users\Services\UserService
 {
     protected $_confidantService;
     protected $_childrenService;

@@ -3,7 +3,7 @@
 namespace Czone\Orders\Models;
 
 use Czone\Payments\PayableInterface;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model implements PayableInterface

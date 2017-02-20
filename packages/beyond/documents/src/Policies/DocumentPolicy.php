@@ -2,8 +2,8 @@
 namespace Beyond\Documents\Policies;
 
 use Czone\Core\Policies\ModelPolicy;
-use Czone\Authorization\Services\AuthorizationService;
-use Czone\Users\Models\User;
+use Czone\Core\Authorization\Services\AuthorizationService;
+use Czone\Core\Users\Models\User;
 use Beyond\Documents\Models\Document;
 
 class DocumentPolicy extends ModelPolicy

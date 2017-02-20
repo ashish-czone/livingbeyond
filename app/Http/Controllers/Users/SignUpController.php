@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
-use Czone\Users\Events\SignUpCompletionEvent;
-use Czone\Users\Events\SignUpMobileVerificationCodeEvent;
-use Czone\Users\Events\SignUpEmailVerificationCodeEvent;
-use Czone\Users\Models\VerificationCode;
-use Czone\Users\Requests\SignupRequest;
-use Czone\Users\Services\UserService;
+use Czone\Core\Users\Events\SignUpCompletionEvent;
+use Czone\Core\Users\Events\SignUpMobileVerificationCodeEvent;
+use Czone\Core\Users\Events\SignUpEmailVerificationCodeEvent;
+use Czone\Core\Users\Models\VerificationCode;
+use Czone\Core\Users\Requests\SignupRequest;
+use Czone\Core\Users\Services\UserService;
 use Request;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use JWTAuth;
 
 

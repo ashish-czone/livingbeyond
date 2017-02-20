@@ -1,7 +1,7 @@
 <?php
 namespace Czone\Subscriptions\Events;
 
-use Czone\Notifications\AbstractEvent;
+use Czone\Core\Notifications\AbstractEvent;
 
 class SubscriptionActivationErrorEvent extends AbstractEvent
 {

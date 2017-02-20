@@ -1,8 +1,8 @@
 <?php
     namespace Beyond\Documents\Services;
     use Beyond\Documents\Models\Document;
-    use Czone\Media\Services\MediaService;
-    use Czone\Users\Services\UserService;
+    use Czone\Core\Media\Services\MediaService;
+    use Czone\Core\Users\Services\UserService;
 
     use Config;
 

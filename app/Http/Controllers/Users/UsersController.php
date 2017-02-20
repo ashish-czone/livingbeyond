@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
-use Czone\Users\Events\ResetPasswordEmailEvent;
-use Czone\Users\Models\VerificationCode;
-use Czone\Users\Requests\ChangePasswordRequest;
-use Czone\Users\Requests\ForgotPasswordRequest;
-use Czone\Users\Services\UserService;
+use Czone\Core\Users\Events\ResetPasswordEmailEvent;
+use Czone\Core\Users\Models\VerificationCode;
+use Czone\Core\Users\Requests\ChangePasswordRequest;
+use Czone\Core\Users\Requests\ForgotPasswordRequest;
+use Czone\Core\Users\Services\UserService;
 use Illuminate\Support\Facades\Password;
 use Request;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use Validator;
 use Response;
 use Auth;

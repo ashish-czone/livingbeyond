@@ -2,10 +2,10 @@
 
 namespace Czone\Subscriptions\Policies;
 
-use Czone\Authorization\Services\AuthorizationService;
+use Czone\Core\Authorization\Services\AuthorizationService;
 use Czone\Core\Policies\ModelPolicy;
 use Czone\Subscriptions\Models\SubscriptionType;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 
 class SubscriptionTypePolicy extends ModelPolicy
 {

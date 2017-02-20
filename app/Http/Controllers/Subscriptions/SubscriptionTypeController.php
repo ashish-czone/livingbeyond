@@ -7,7 +7,7 @@ use Czone\Orders\Models\Order;
 use Czone\Orders\Services\OrderService;
 use Czone\Subscriptions\Requests\SelectSubscriptionTypeRequest;
 use Czone\Subscriptions\Services\SubscriptionTypeService;
-use Czone\Users\Services\UserService;
+use Czone\Core\Users\Services\UserService;
 use Request;
 use Validator;
 

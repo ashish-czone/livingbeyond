@@ -2,7 +2,7 @@
 
 namespace Czone\Subscriptions\Listeners;
 
-use Czone\Notifications\EventNotification;
+use Czone\Core\Notifications\EventNotification;
 use Czone\Subscriptions\Events\SubscriptionExpiringEvent;
 use Notification;
 

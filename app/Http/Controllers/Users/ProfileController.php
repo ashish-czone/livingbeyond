@@ -2,12 +2,12 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
-use Czone\Media\Services\MediaService;
-use Czone\Users\Models\User;
-use Czone\Users\Services\UserService;
+use Czone\Core\Media\Services\MediaService;
+use Czone\Core\Users\Models\User;
+use Czone\Core\Users\Services\UserService;
 use Request;
 use Config;
-use Czone\Users\Events\BirthdayReminderEvent;
+use Czone\Core\Users\Events\BirthdayReminderEvent;
 
 class ProfileController extends Controller
 {

@@ -1,7 +1,7 @@
 <?php
 namespace Czone\Orders\Services;
 
-use Czone\Authorization\Services\AuthorizationService;
+use Czone\Core\Authorization\Services\AuthorizationService;
 use Czone\Orders\Models\Order;
 
 class OrderService{

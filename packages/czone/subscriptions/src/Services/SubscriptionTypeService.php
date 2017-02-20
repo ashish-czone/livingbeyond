@@ -2,7 +2,7 @@
 
 namespace Czone\Subscriptions\Services;
 
-use Czone\Authorization\Services\AuthorizationService;
+use Czone\Core\Authorization\Services\AuthorizationService;
 use Czone\Subscriptions\Models\SubscriptionType;
 
 class SubscriptionTypeService

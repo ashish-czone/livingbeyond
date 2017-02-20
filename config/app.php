@@ -166,16 +166,16 @@ return [
         Tymon\JWTAuth\Providers\JWTAuthServiceProvider::class,
 
         Czone\Ticket\TicketServiceProvider::class,
-        Czone\Authorization\AuthorizationServiceProvider::class,
-        Czone\Users\UsersServiceProvider::class,
+        Czone\Core\Authorization\AuthorizationServiceProvider::class,
+        Czone\Core\Users\UsersServiceProvider::class,
         Czone\TokenAuth\TokenAuthServiceProvider::class,
-        Czone\Admin\AdminServiceProvider::class,
+        Czone\Core\Admin\AdminServiceProvider::class,
         Czone\Sms\SmsServiceProvider::class,
-        Czone\FrontEnd\FrontEndServiceProvider::class,
+
         Czone\Core\CoreServiceProvider::class,
-        Czone\Menu\MenuServiceProvider::class,
-        Czone\Notifications\NotificationServiceProvider::class,
-        Czone\Media\MediaServiceProvider::class,
+
+        Czone\Core\Notifications\NotificationServiceProvider::class,
+        Czone\Core\Media\MediaServiceProvider::class,
         Czone\Subscriptions\SubscriptionServiceProvider::class,
         Czone\Orders\OrderServiceProvider::class,
         Czone\Payments\PaymentServiceProvider::class,
@@ -207,7 +207,7 @@ return [
 
         Intervention\Image\ImageServiceProvider::class,
         Benwilkins\FCM\FcmNotificationServiceProvider::class,
-        Barryvdh\DomPDF\ServiceProvider::class,
+
 
 
     ],

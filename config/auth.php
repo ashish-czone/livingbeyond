@@ -67,7 +67,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => Czone\Users\Models\User::class,
+            'model' => Czone\Core\Users\Models\User::class,
         ],
 
         // 'users' => [

@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
-use Czone\Users\Requests\LoginRequest;
+use Czone\Core\Users\Requests\LoginRequest;
 use Request;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use Auth;
 use Redirect;
 

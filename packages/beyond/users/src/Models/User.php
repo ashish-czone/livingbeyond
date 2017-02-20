@@ -4,7 +4,7 @@ namespace Beyond\Users\Models;
 
 
 
-class User extends \Czone\Users\Models\User
+class User extends \Czone\Core\Users\Models\User
 {
 
     protected $fillable = ['father', 'spouse','mother','revisit_interval','deliver_info_post_death'];

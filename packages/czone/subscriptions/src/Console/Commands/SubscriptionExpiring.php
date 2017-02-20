@@ -3,7 +3,7 @@
 namespace Czone\Subscriptions\Console\Commands;
 
 use Czone\Subscriptions\Events\SubscriptionExpiringEvent;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use Illuminate\Console\Command;
 
 class SubscriptionExpiring extends Command{

@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Users\Admin;
 use App\Http\Controllers\Controller;
-use Czone\Users\Requests\LoginRequest;
-use Czone\Users\Services\UserService;
+use Czone\Core\Users\Requests\LoginRequest;
+use Czone\Core\Users\Services\UserService;
 use Request;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use Validator;
 use Response;
 use Auth;

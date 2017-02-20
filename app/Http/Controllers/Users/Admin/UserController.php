@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Users\Admin;
 
 use App\Http\Controllers\Controller;
-use Czone\Authorization\Services\AuthorizationService;
-use Czone\Users\Models\User;
-use Czone\Users\Requests\UserRequest;
-use Czone\Users\Services\UserService;
+use Czone\Core\Authorization\Services\AuthorizationService;
+use Czone\Core\Users\Models\User;
+use Czone\Core\Users\Requests\UserRequest;
+use Czone\Core\Users\Services\UserService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Request;
 use Validator;

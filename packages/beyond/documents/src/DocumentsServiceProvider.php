@@ -5,7 +5,7 @@ use Beyond\Documents\Models\Document;
 use Beyond\Documents\Policies\DocumentPolicy;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
-use Czone\Menu\Models\Menu;
+
 
 class DocumentsServiceProvider extends ServiceProvider
 {
@@ -19,8 +19,7 @@ class DocumentsServiceProvider extends ServiceProvider
 
         Gate::policy( Document::class, DocumentPolicy::class);
 
-        $menu_items = self::menu();
-        Menu::addItems($menu_items);
+
     }
 
     public function register()
@@ -28,19 +27,5 @@ class DocumentsServiceProvider extends ServiceProvider
 
     }
 
-    protected function menu()
-    {
 
-        $menu_array = array(
-          /*  array(
-                'title' => 'Documents',
-                'route_alias' => 'documents',
-                'route_url' => route('admin.documents.index'),
-                'icon' => 'fa-book',
-                'children' => array(
-                ),
-            ),*/
-        );
-        return $menu_array;
-    }
 }

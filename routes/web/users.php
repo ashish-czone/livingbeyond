@@ -50,11 +50,11 @@ Route::group(['middleware' => ['web']], function () {
             Route::post('user/change-password', ['as' => 'admin.changePassword', 'uses' => 'Users\UsersController@storeChangePassword']);
 
 
-            Route::get('users/{type?}', ['as' => 'admin.user.index', 'uses' => 'Users\Admin\UserController@index', 'middleware' => 'can:view,'.\Czone\Users\Models\User::class]);
-            Route::get('user/{user}/edit', ['as' => 'admin.user.edit', 'uses' => 'Users\Admin\UserController@edit', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',user']);
-            Route::post('user/store', ['as' => 'admin.user.store', 'uses' => 'Users\Admin\UserController@store', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class]);
-            Route::post('user/delete/{user}', ['as' => 'admin.user.delete', 'uses' => 'Users\Admin\UserController@destroy', 'middleware' => 'can:delete,'.\Czone\Users\Models\User::class.',user']);
-            Route::post('user/update/{user}', ['as' => 'admin.user.update', 'uses' => 'Users\Admin\UserController@update', 'middleware' => 'can:edit,'.\Czone\Users\Models\User::class.',user']);
+            Route::get('users/{type?}', ['as' => 'admin.user.index', 'uses' => 'Users\Admin\UserController@index', 'middleware' => 'can:view,'. \Czone\Core\Users\Models\User::class]);
+            Route::get('user/{user}/edit', ['as' => 'admin.user.edit', 'uses' => 'Users\Admin\UserController@edit', 'middleware' => 'can:edit,'. \Czone\Core\Users\Models\User::class.',user']);
+            Route::post('user/store', ['as' => 'admin.user.store', 'uses' => 'Users\Admin\UserController@store', 'middleware' => 'can:edit,'. \Czone\Core\Users\Models\User::class]);
+            Route::post('user/delete/{user}', ['as' => 'admin.user.delete', 'uses' => 'Users\Admin\UserController@destroy', 'middleware' => 'can:delete,'. \Czone\Core\Users\Models\User::class.',user']);
+            Route::post('user/update/{user}', ['as' => 'admin.user.update', 'uses' => 'Users\Admin\UserController@update', 'middleware' => 'can:edit,'. \Czone\Core\Users\Models\User::class.',user']);
             Route::post('search-user', ['as' => 'admin.user.search', 'uses' => 'Users\Admin\UserController@searchUsers']);
         });
 

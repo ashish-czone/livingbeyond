@@ -2,11 +2,11 @@
 
 namespace Czone\Ticket\Policies;
 
-use Czone\Authorization\Models\Role;
-use Czone\Authorization\Services\AuthorizationService;
+use Czone\Core\Authorization\Models\Role;
+use Czone\Core\Authorization\Services\AuthorizationService;
 use Czone\Core\Policies\ModelPolicy;
 use Czone\Ticket\Models\Ticket;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 
 class TicketPolicy extends ModelPolicy
 {

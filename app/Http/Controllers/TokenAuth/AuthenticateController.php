@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\TokenAuth;
 
 use App\Http\Controllers\Controller;
-use Czone\Users\Services\UserService;
+use Czone\Core\Users\Services\UserService;
 use Illuminate\Http\Request;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use AppHttpRequests;
 use JWTAuth;
 use Tymon\JWTAuth\Exceptions\JWTException;

@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
 use Czone\Sms\Gateways\SmsGatewayInterface;
-use Czone\Users\Models\User;
-use Czone\Users\Models\VerificationCode;
-use Czone\Users\Requests\ResetPasswordRequest;
-use Czone\Users\Services\UserService;
+use Czone\Core\Users\Models\User;
+use Czone\Core\Users\Models\VerificationCode;
+use Czone\Core\Users\Requests\ResetPasswordRequest;
+use Czone\Core\Users\Services\UserService;
 use Response;
 use Request;
 use Illuminate\Support\Str;

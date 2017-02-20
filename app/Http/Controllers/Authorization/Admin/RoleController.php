@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Authorization\Admin;
 
 use App\Http\Controllers\Controller;
-use Czone\Authorization\Requests\AuthorizationRequest;
-use Czone\Authorization\Services\AuthorizationService;
+use Czone\Core\Authorization\Requests\AuthorizationRequest;
+use Czone\Core\Authorization\Services\AuthorizationService;
 use Illuminate\Auth\Access\AuthorizationException;
 use Request;
 use Validator;
 use Response;
 use DB;
-use Czone\Authorization\Models\Role;
+use Czone\Core\Authorization\Models\Role;
 
 class RoleController extends Controller
 {

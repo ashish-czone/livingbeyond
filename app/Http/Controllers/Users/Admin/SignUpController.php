@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Users\Admin;
 
 use App\Http\Controllers\Controller;
 use Request;
-use Czone\Users\Models\User;
+use Czone\Core\Users\Models\User;
 use Validator;
 use Response;
 use DB;

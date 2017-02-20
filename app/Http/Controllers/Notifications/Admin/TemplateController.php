@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Notifications\Admin;
 
 use App\Http\Controllers\Controller;
-use Czone\Notifications\Models\NotificationTemplate;
-use Czone\Notifications\Services\TemplateService;
-use Czone\Notifications\Requests\TemplateRequest;
+use Czone\Core\Notifications\Models\NotificationTemplate;
+use Czone\Core\Notifications\Services\TemplateService;
+use Czone\Core\Notifications\Requests\TemplateRequest;
 use Request;
 
 class TemplateController extends Controller
