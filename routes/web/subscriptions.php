@@ -1,5 +1,5 @@
 <?php
-Route::group(['middleware' => ['web'], 'namespace' => 'Frontend'], function () {
+Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend'], 'namespace' => 'Frontend'], function () {
 
     Route::group(['middleware' => ['auth']], function () {
         Route::get('subscription', ['as' => 'subscriptions.create', 'uses' => 'Subscriptions\SubscriptionTypeController@index']);
@@ -8,7 +8,7 @@ Route::group(['middleware' => ['web'], 'namespace' => 'Frontend'], function () {
 });
 
 
-Route::group(['middleware' => ['web'], 'namespace' => 'Admin'], function () {
+Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':admin'], 'namespace' => 'Admin'], function () {
     Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         Route::get('subscription-types', ['as' => 'admin.subscriptionType.index', 'uses' => 'Subscriptions\SubscriptionTypeController@showTypes', 'middleware' => 'can:view,'.\Czone\Subscriptions\Models\SubscriptionType::class]);
         Route::get('subscription-type/create', ['as' => 'admin.subscriptionType.create', 'uses' => 'Subscriptions\SubscriptionTypeController@create', 'middleware' => 'can:add,'.\Czone\Subscriptions\Models\SubscriptionType::class]);
