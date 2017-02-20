@@ -1,0 +1,6 @@
+.back-image{
+    
+    background-image: url(#{$source-img-url}default.png);
+    height: 115px;
+    background-repeat: no-repeat;
+}
