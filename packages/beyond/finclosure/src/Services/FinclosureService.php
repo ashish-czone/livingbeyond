@@ -14,7 +14,14 @@
     {
         public function getAccountByUserId(int $user_id)
         {
-            $financial_account = FinancialAccount::with('nominees')->with('joint_account_holders')->join('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')->where('user_id', $user_id)->first();
+            $financial_account = FinancialAccount::with('nominees')
+                                ->with('joint_account_holders')
+                                ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                                ->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                                ->leftJoin('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                                ->leftJoin('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                                ->where('user_id', $user_id)
+                                ->get();
             return $financial_account;
         }
 

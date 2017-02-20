@@ -7,7 +7,6 @@
     {
         protected $table = 'financial_accounts';
         protected $primaryKey = 'financial_account_id';
-        public $timestamps = false;
         protected $fillable = ['user_id', 'account_number', 'holder_name', 'type'];
 
         public function nominees()
@@ -22,7 +21,22 @@
 
         public function bank_account()
         {
-            return $this->hasOne('Beyond\Finclosure\Models\BankAccount', 'financial_account_id');
+            return $this->hasMany('Beyond\Finclosure\Models\BankAccount', 'financial_account_id');
+        }
+
+        public function demat_account()
+        {
+            return $this->hasMany('Beyond\Finclosure\Models\DematAccount', 'financial_account_id');
+        }
+
+        public function mutual_fund()
+        {
+            return $this->hasMany('Beyond\Finclosure\Models\MutualFund', 'financial_account_id');
+        }
+
+        public function locker()
+        {
+            return $this->hasMany('Beyond\Finclosure\Models\Locker', 'financial_account_id');
         }
 
 

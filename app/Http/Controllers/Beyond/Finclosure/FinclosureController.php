@@ -34,6 +34,6 @@
 
         public function list_accounts()
         {
-
+            return 'hello, this is list accounts';
         }
     }
