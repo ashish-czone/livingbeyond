@@ -30,16 +30,8 @@
         ],
         "psr-4": {
             "App\\": "app/",
-            "Czone\\Ticket\\": "packages/czone/ticket/src",
-            "Czone\\TokenAuth\\": "packages/czone/token-auth/src",
-            "Czone\\Sms\\": "packages/czone/sms/src",
-            "Czone\\Core\\": "packages/czone/core/src",
-            "Czone\\Subscriptions\\": "packages/czone/subscriptions/src",
-            "Czone\\Orders\\": "packages/czone/orders/src",
-            "Czone\\Payments\\": "packages/czone/payments/src",
-            "Czone\\Projects\\": "packages/czone/projects/src",
-            "Beyond\\Users\\": "packages/beyond/users/src",
-            "Beyond\\Documents\\": "packages/beyond/documents/src"
+            "Czone\\": "packages/czone",
+            "Beyond\\": "packages/beyond"
 
         }
     },

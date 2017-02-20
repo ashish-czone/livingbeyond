@@ -1,0 +1,133 @@
+<?php
+namespace Czone\Subscriptions\Services;
+
+use Czone\Ecommerce\Orders\Models\Order;
+use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
+use Czone\Subscriptions\Models\Subscription;
+use Czone\Subscriptions\Models\SubscriptionType;
+use Illuminate\Support\Facades\App;
+
+class SubscriptionService{
+
+    public function getSubscriptions(array $criteria = []){
+
+        $query = $this->getBaseQuery();
+
+        if(isset($criteria['email'])){
+            $query->where('users.email', 'like', '%'.$criteria['email'].'%');
+        }
+
+        if(isset($criteria['subscription_type'])){
+            $query->where('subscription_types.title', 'like', '%'.$criteria['subscription_type'].'%');
+        }
+
+
+        $result = $query->get();
+
+        return $result;
+    }
+
+    public function getSubscriptionById(int $subscriptionId){
+
+        $query = $this->getBaseQuery();
+
+        return $query
+            ->where('subscriptions.subscription_id', $subscriptionId)
+            ->first()
+        ;
+
+    }
+
+    protected function getBaseQuery(){
+
+        return Subscription::select('subscriptions.subscription_id', 'subscriptions.user_id', 'subscriptions.subscription_type_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'subscription_types.title', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount')
+            ->join('users', 'users.id', '=', 'subscriptions.user_id')
+            ->join('subscription_types', 'subscription_types.subscription_type_id', '=', 'subscriptions.subscription_type_id')
+            ;
+
+    }
+
+    public function getSubscriptionsExpiringWithin($days){
+
+    }
+
+    public function addSubscription(array $subscription){
+
+        $subscriptionObj = Subscription::create($subscription);
+        return $subscriptionObj;
+    }
+
+    public function editSubscription(int $subscriptionId, array $subscription){
+
+        $subscriptionObj = Subscription::findOrFail($subscriptionId);
+        $subscriptionObj->update($subscription);
+        return $subscriptionObj;
+    }
+
+    public function deleteSubscription(int $subscriptionId){
+
+        $subscription = Subscription::findOrFail($subscriptionId);
+        $subscription->delete();
+    }
+
+    public function activateSubscription(int $orderId, $user){
+
+        $order = Order::findOrFail($orderId);
+
+        $subscription = new Subscription();
+        $subscription->subscription_type_id = $order->subscription_type_id;
+        $subscription->user_id = $order->user_id;
+        $subscription->starting_from = date('Y-m-d');
+        $subscription->expiring_at = $this->calculateExpiringAt($order->subscription_type_id);
+        $subscription->remarks = '';
+        $subscription->created_by = $user->id;
+        $subscription->save();
+
+        $subscription = $this->getSubscriptionById($subscription->subscription_id);
+
+        $file = $this->createInvoice($order->user_id, $subscription);
+
+        event(new SubscriptionActivatedEvent($user, [
+            SubscriptionActivatedEvent::DATA_DURATION_TYPE => $subscription->duration_type,
+            SubscriptionActivatedEvent::DATA_DURATION => $subscription->duration,
+            SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,
+            SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf'
+        ]));
+
+        return $subscription;
+    }
+
+    protected function calculateExpiringAt($subscription_type_id){
+
+        $subscriptionType = SubscriptionType::findOrFail($subscription_type_id);
+        $durationType = $subscriptionType->duration_type;
+        $duration = $subscriptionType->duration;
+        $expiringAt = '';
+
+        switch ($durationType) {
+            case SubscriptionTypeService::DURATION_TYPE_YEAR:
+                $expiringAt = date('Y-m-d', strtotime("$duration years"));
+                break;
+            case SubscriptionTypeService::DURATION_TYPE_MONTH:
+                $expiringAt = date('Y-m-d', strtotime("$duration months"));
+                break;
+            case SubscriptionTypeService::DURATION_TYPE_DAY:
+                $expiringAt = date('Y-m-d', strtotime("$duration days"));
+        }
+        return $expiringAt;
+    }
+
+    protected function createInvoice($userId, $subscription){
+
+        $path = public_path('storage'.DIRECTORY_SEPARATOR.'invoice'.DIRECTORY_SEPARATOR);
+        $file = $path . 'subscription_activated_' . $userId . '.pdf';
+
+        $pdf = App::make('dompdf.wrapper');
+        $pdf->loadView('orders::invoice', $subscription)
+            ->setPaper('a4', 'landscape')
+            ->save($file)
+        ;
+
+        return $file;
+    }
+}

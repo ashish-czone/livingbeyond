@@ -168,7 +168,7 @@ return [
         Czone\Ticket\TicketServiceProvider::class,
         Czone\Core\Authorization\AuthorizationServiceProvider::class,
         Czone\Core\Users\UsersServiceProvider::class,
-        Czone\TokenAuth\TokenAuthServiceProvider::class,
+        Czone\Core\TokenAuth\TokenAuthServiceProvider::class,
         Czone\Core\Admin\AdminServiceProvider::class,
         Czone\Sms\SmsServiceProvider::class,
 
@@ -177,8 +177,8 @@ return [
         Czone\Core\Notifications\NotificationServiceProvider::class,
         Czone\Core\Media\MediaServiceProvider::class,
         Czone\Subscriptions\SubscriptionServiceProvider::class,
-        Czone\Orders\OrderServiceProvider::class,
-        Czone\Payments\PaymentServiceProvider::class,
+        Czone\Ecommerce\Orders\OrderServiceProvider::class,
+        Czone\Ecommerce\Payments\PaymentServiceProvider::class,
         Czone\Projects\ProjectServiceProvider::class,
 
 

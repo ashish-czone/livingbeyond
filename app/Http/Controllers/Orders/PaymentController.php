@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Orders;
 
 
 use App\Http\Controllers\Controller;
-use Czone\Orders\Models\Order;
-use Czone\Payments\GatewayInterface;
+use Czone\Ecommerce\Orders\Models\Order;
+use Czone\Ecommerce\Payments\GatewayInterface;
 use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Events\SubscriptionActivationErrorEvent;
 use Czone\Subscriptions\Services\SubscriptionService;
