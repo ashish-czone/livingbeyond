@@ -6,7 +6,7 @@
         <div class="row" id="subscription-grid">
             <?php
             //-- including common side menu
-            echo view('users.side_menu');
+            echo view('core.users.side_menu');
             //--
             ?>
             <div class="col-md-9"><h3 class="heading">Subscription </h3></div>

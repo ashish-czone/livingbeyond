@@ -38,7 +38,7 @@ class UserController extends AdminController
             $roles = $this->_authorizationService->getAdminRoles();
         }
 
-        return view('users.list', compact('users', 'type', 'roles'));
+        return view('core.users.list', compact('users', 'type', 'roles'));
     }
 
     public function edit(User $user){

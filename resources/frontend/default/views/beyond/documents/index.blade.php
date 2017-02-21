@@ -30,7 +30,7 @@
 
             <?php
             //-- including common side menu
-            echo view('users.side_menu');
+            echo view('core/users.side_menu');
             //--
             ?>
 

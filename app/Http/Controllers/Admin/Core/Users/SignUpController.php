@@ -25,7 +25,7 @@ class SignUpController extends AdminController
 
     public function index()
     {
-        return view('users.signup');
+        return view('core.users.signup');
     }
 
     public function store()

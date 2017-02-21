@@ -26,7 +26,7 @@ class LoginController extends AdminController
 
     public function index()
     {
-        return view('users.login');
+        return view('core.users.login');
     }
 
     public function login(LoginRequest $loginRequest)
