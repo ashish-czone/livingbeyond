@@ -71,11 +71,11 @@
 
                             <td>
 
-                                <a href="#" @click.prevent="editProject(project.edit_url, project.update_url, index)">Update</a>
+                                <a href="#" @click.prevent="editProject(project.id, index)">Update</a>
                             </td>
                             <td>
 
-                                <a href="#" @click.prevent="deleteConfirmation(project.delete_url, index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
@@ -92,7 +92,7 @@
                     <h3 slot="header">@{{ modalTitle }}</h3>
 
                     <div slot="body">
-                        <form method="POST" @submit.prevent="saveProject" v-if="!this.deleteUrl">
+                        <form method="POST" @submit.prevent="saveProject(project.id)" v-if="!this.showDeleteModal">
 
                             <div class="form-group">
                                 <label>Title</label>
@@ -122,11 +122,11 @@
                                 </p>
                             </div>
 
-                            <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
+                            <button class="btn btn-primary" @click.prevent="showModal = showDeleteModal = false"> Cancel</button>
                             <button type="submit" class="btn btn-primary"> Submit</button>
                         </form>
 
-                        <div v-if="this.deleteUrl">
+                        <div v-if="this.showDeleteModal">
                             Are you sure want to delete this project.
 
                             <div>
@@ -158,10 +158,12 @@
                 projects: {!! $projects !!},
                 createUrl: '{!! route('admin.project.create') !!}',
                 saveUrl: '{!! route('admin.project.store') !!}',
+                deleteUrl: '{!! route('admin.project.delete', 'PROJECT') !!}',
+                updateUrl: "{!! route('admin.project.update', 'PROJECT') !!}",
+                editUrl: '{!! route('admin.project.edit', 'PROJECT') !!}',
                 errors: [],
                 showModal: false,
-                deleteUrl: '',
-                updateUrl: '',
+                showDeleteModal: false,
                 index: '',
                 modalTitle: '',
                 project: {},
@@ -173,7 +175,6 @@
                         if(response.body.success){
                             this.showModal = true;
                             this.modalTitle = 'Add Project';
-                            this.deleteUrl = '';
                             this.project = {};
                         }else{
                             this.$set(this, 'errors', response.body.message);
@@ -184,9 +185,9 @@
                         this.$set(this, 'errors', response.data);
                     });
                 },
-                saveProject: function(){
-                    if(this.project.id){
-                        var url = this.updateUrl;
+                saveProject: function(id){
+                    if(id){
+                        var url = this.routeUrl(this.updateUrl, {PROJECT: id});
                     }else{
                         var url = this.saveUrl;
                     }
@@ -209,14 +210,13 @@
                         this.$set(this, 'errors', response.data);
                     });
                 },
-                editProject: function(url, update_url, index){
-                    this.updateUrl = update_url;
+                editProject: function(id, index){
+                    var url = this.routeUrl(this.editUrl, {PROJECT: id});
                     this.index = index;
 
                     this.$http.get(url).then((response) => {
                         if(response.body.success){
                             this.modalTitle = 'Edit Project';
-                            this.deleteUrl = '';
                             this.showModal = true;
                             this.project = response.body.project;
                         }else{
@@ -232,13 +232,17 @@
 
                 deleteProject: function () {
 
-                    this.$http.post(this.deleteUrl, {}).then(function (response) {
+                    var projectId= this.projects[this.index].id;
+                    var url = this.routeUrl(this.deleteUrl, {PROJECT: projectId});
+
+                    this.$http.post(url, {}).then(function (response) {
                         if(response.body.success){
                             this.projects.splice(this.index, 1);
                         }else{
                             this.$set(this, 'errors', response.body.message);
                         }
                         this.showModal = false;
+                        this.showDeleteModal = false;
 
                     }, (response) => {
                         // error callback
@@ -246,11 +250,11 @@
                     });
                 },
 
-                deleteConfirmation: function(url, index){
+                deleteConfirmation: function(index){
                     this.modalTitle = 'Delete Project';
-                    this.deleteUrl = url;
                     this.index = index;
                     this.showModal = true;
+                    this.showDeleteModal = true;
                 }
             }
         })
