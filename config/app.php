@@ -172,7 +172,7 @@ return [
         Czone\Sms\SmsServiceProvider::class,
         Czone\Ecommerce\Orders\OrderServiceProvider::class,
         Czone\Ecommerce\Payments\PaymentServiceProvider::class,
-        Czone\Projects\ProjectServiceProvider::class,
+        Czone\Pms\Projects\ProjectServiceProvider::class,
 
 
         Beyond\Users\UsersServiceProvider::class,

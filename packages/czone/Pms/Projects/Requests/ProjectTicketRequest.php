@@ -1,5 +1,5 @@
 <?php
-namespace Czone\Projects\Requests;
+namespace Czone\Pms\Projects\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 

@@ -2,7 +2,7 @@
 
 namespace Czone\Ticket\Services;
 use Czone\Core\Authorization\Services\AuthorizationService;
-use Czone\Projects\Models\Project;
+use Czone\Pms\Projects\Models\Project;
 use Czone\Ticket\Models\Ticket;
 
 /**
