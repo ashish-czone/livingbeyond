@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Projects\Models;
+namespace Czone\Pms\Projects\Models;
 
 use Illuminate\Database\Eloquent\Model;
 

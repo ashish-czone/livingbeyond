@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Projects;
 
 use App\Http\Controllers\AdminController;
-use Czone\Projects\Models\Project;
-use Czone\Projects\Requests\ProjectTicketRequest;
-use Czone\Projects\Services\ProjectService;
+use Czone\Pms\Projects\Models\Project;
+use Czone\Pms\Projects\Requests\ProjectTicketRequest;
+use Czone\Pms\Projects\Services\ProjectService;
 use Czone\Ticket\Models\Ticket;
 use Czone\Ticket\Services\TicketService;
 

@@ -44,7 +44,7 @@
 
                 <div class="box-header">
 
-                    @can('add', \Czone\Projects\Models\Project::class)
+                    @can('add', \Czone\Pms\Projects\Models\Project::class)
                     <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createProject()">Add New</button>
                     @endcan
 

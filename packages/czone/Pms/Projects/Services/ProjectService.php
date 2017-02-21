@@ -1,7 +1,7 @@
 <?php
-namespace Czone\Projects\Services;
+namespace Czone\Pms\Projects\Services;
 
-use Czone\Projects\Models\Project;
+use Czone\Pms\Projects\Models\Project;
 use Czone\Ticket\Models\Ticket;
 
 class ProjectService{

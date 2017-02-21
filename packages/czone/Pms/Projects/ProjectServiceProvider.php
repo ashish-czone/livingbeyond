@@ -1,8 +1,8 @@
-<?php namespace Czone\Projects;
+<?php namespace Czone\Pms\Projects;
 
-use Czone\Projects\Models\Project;
+use Czone\Pms\Projects\Models\Project;
 use Illuminate\Support\Facades\Gate;
-use Czone\Projects\Policies\ProjectPolicy;
+use Czone\Pms\Projects\Policies\ProjectPolicy;
 use Illuminate\Support\ServiceProvider;
 
 class ProjectServiceProvider extends ServiceProvider {

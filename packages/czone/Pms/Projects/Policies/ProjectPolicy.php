@@ -1,10 +1,10 @@
 <?php
 
-namespace Czone\Projects\Policies;
+namespace Czone\Pms\Projects\Policies;
 
 use Czone\Core\Authorization\Services\AuthorizationService;
 use Czone\Core\Policies\ModelPolicy;
-use Czone\Projects\Models\Project;
+use Czone\Pms\Projects\Models\Project;
 use Czone\Core\Users\Models\User;
 
 class ProjectPolicy extends ModelPolicy
