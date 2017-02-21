@@ -1,6 +1,6 @@
 <?php
 
-    namespace App\Http\Controllers\Beyond\Finclosure;
+    namespace App\Http\Controllers\Frontend\Beyond\Finclosure;
 
     use App\Http\Controllers\FrontendController;
     use Illuminate\Http\Request;
@@ -14,7 +14,6 @@
 
         public function __construct(FinclosureService $finclosureService)
         {
-            parent::__construct();
             $this->_finclosureService = $finclosureService;
         }
 
@@ -24,17 +23,40 @@
             return view('beyond.finclosure.index');
         }
 
+        public function editFinclosure(Request $request)
+        {
+            $data = $request->all();
+            $account = $this->_finclosureService->getDetialsByFinancialAccountId($data['financial_account_id']);
+            return response()->json(['success' => 1, 'financial_account' => $account]);
+        }
+
         public function saveFinclosure(FinclosureRequest $finclosureRequest)
         {
             $data = (array) $finclosureRequest->all();
             $data['user_id'] = Auth::user()->id;
-            $this->_finclosureService->save($data);
+            $finclosureAccount = $this->_finclosureService->save($data);
 
-            //return response()->json(array('result'=>$selected_account_type));
+            return response()->json(['success' => 1, 'data' => $finclosureAccount]);
         }
 
         public function list_accounts()
         {
-            return 'hello, this is list accounts';
+            $financialAccounts = $this->_finclosureService->getAccountsListByUserId(Auth::user()->id);
+
+            return view('beyond.finclosure.list_accounts', compact('financialAccounts'));
+        }
+
+        public function updateFinclosure(FinclosureRequest $finclosureRequest)
+        {
+            $this->_finclosureService->update((array) $finclosureRequest->all());
+            $financialAccounts = $this->_finclosureService->getAccountsListByUserId(Auth::user()->id);
+            return response()->json(['success' => 1, 'data' => $financialAccounts]);
+        }
+
+        public function deleteFinclosure(Request $request)
+        {
+            $data = $request->all();
+            $this->_finclosureService->deleteByFinancialAccountId($data['financial_account_id']);
+            return response()->json(['success' => 1]);
         }
     }

@@ -12,17 +12,58 @@
 
     class FinclosureService
     {
-        public function getAccountByUserId(int $user_id)
+        public function getAccountsListByUserId($user_id)
         {
-            $financial_account = FinancialAccount::with('nominees')
-                                ->with('joint_account_holders')
-                                ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                                ->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                                ->leftJoin('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                                ->leftJoin('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                                ->where('user_id', $user_id)
-                                ->get();
-            return $financial_account;
+            $financial_accounts = FinancialAccount::where('user_id', $user_id)
+                ->orderBy('updated_at', 'desc')
+                ->get();
+            return $financial_accounts;
+        }
+
+        public function getDetialsByFinancialAccountId(int $financial_account_id)
+        {
+            $account = FinancialAccount::findOrFail($financial_account_id);
+
+            $full_info = FinancialAccount::with('nominees')
+                ->with('joint_account_holders')
+                ->with($account->type)
+                ->findOrFail($financial_account_id);
+
+            return $full_info;
+        }
+
+        public function deleteByFinancialAccountId(int $financial_account_id)
+        {
+            $account = FinancialAccount::findOrFail($financial_account_id);
+            switch($account->type)
+            {
+                case 'bank_account':
+                    FinancialAccount::join('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->join('joint_account_holders', 'joint_account_holders.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
+                        ->delete();
+                    break;
+                case 'demat_account':
+                    FinancialAccount::join('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->join('joint_account_holders', 'joint_account_holders.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
+                        ->delete();
+                    break;
+                case 'mutual_fund':
+                    FinancialAccount::join('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
+                        ->delete();
+                    break;
+                case 'locker':
+                    FinancialAccount::join('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
+                        ->delete();
+                    break;
+            }
         }
 
         public function save(array $data)
@@ -42,7 +83,7 @@
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
 
-                break;
+                    break;
 
                 case 'demat_account':
                     $dematAccount = new DematAccount();
@@ -50,7 +91,7 @@
                     $dematAccount->save();
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
-                break;
+                    break;
 
                 case 'mutual_fund':
                     $mutualFund = new MutualFund();
@@ -58,27 +99,60 @@
                     $mutualFund->fill($data);
                     $mutualFund->save();
                     $this->saveNominee($data);
-                break;
+                    break;
 
                 case 'locker':
                     $locker = new Locker();
                     $locker->fill($data);
                     $locker->save();
                     $this->saveNominee($data);
-                break;
+                    break;
             }
-        }
-
-        public function edit()
-        {
-
+            return $this->getDetialsByFinancialAccountId($financialAccount->financial_account_id);
         }
 
         public function update(array $data)
-        {}
+        {
+            $finclosureAccount = FinancialAccount::findOrFail($data['financial_account_id']);
+            $finclosureAccount->fill($data);
+            $finclosureAccount->save();
 
-        public function delete(int $id)
-        {}
+            switch($data['type'])
+            {
+                case 'bank_account':
+                    $bankAccount = BankAccount::findOrFail($data['bank_account_id']);
+                    $bankAccount->fill($data);
+                    $bankAccount->save();
+                    $this->saveNominee($data);
+                    $this->saveJointAccountHolder($data);
+
+                    break;
+
+                case 'demat_account':
+                    $dematAccount = DematAccount::findOrFail($data['demat_account_id']);
+                    $dematAccount->fill($data);
+                    $dematAccount->save();
+                    $this->saveNominee($data);
+                    $this->saveJointAccountHolder($data);
+                    break;
+
+                case 'mutual_fund':
+                    $mutualFund = MutualFund::findOrFail($data['mutual_fund_id']);
+                    $data['holder_name'] = isset($data['holder_name']) ? $data['holder_name'] : '';
+                    $mutualFund->fill($data);
+                    $mutualFund->save();
+                    $this->saveNominee($data);
+                    break;
+
+                case 'locker':
+                    $locker = Locker::findOrFail($data['locker']);
+                    $locker->fill($data);
+                    $locker->save();
+                    $this->saveNominee($data);
+                    break;
+            }
+            return $this->getDetialsByFinancialAccountId($data['financial_account_id']);
+        }
 
         private function saveNominee(array $data)
         {
@@ -86,8 +160,8 @@
             {
                 foreach ($data['nominees'] as $nomi)
                 {
-                    $nominee = new Nominee();
-                    $nominee->name = $nomi['name'];
+                    $nominee = isset($nomi['nominee_id']) ? Nominee::findOrFail($nomi['nominee_id']) : new Nominee();
+                    $nominee->fill($nomi);
                     $nominee->financial_account_id = $data['financial_account_id'];
                     $nominee->save();
                 }
@@ -100,8 +174,8 @@
             {
                 foreach ($data['joint_account_holders'] as $joint_holder)
                 {
-                    $joint_account_holder = new JointAccountHolder();
-                    $joint_account_holder->name = $joint_holder['name'];
+                    $joint_account_holder = isset($joint_holder['joint_account_id']) ? JointAccountHolder::findOrFail($joint_holder['joint_account_id']) : new JointAccountHolder();
+                    $joint_account_holder->fill($joint_holder);
                     $joint_account_holder->financial_account_id = $data['financial_account_id'];
                     $joint_account_holder->save();
                 }
