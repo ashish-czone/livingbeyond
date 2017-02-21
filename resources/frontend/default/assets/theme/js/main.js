@@ -1,11 +1,23 @@
 //require('./jquery.form');
+
 require('./custom');
-//require('./slick.min');
-//require('./placeholdem.min');
-//require('./rs-plugin/js/jquery.themepunch.plugins.min');
-//require('./rs-plugin/js/jquery.themepunch.revolution.min');
+require('./slick.min');
+
+// Placeholdem = require('./placeholdem.min');
+//require("imports?window=>{}!hammer")
+//require("./rs-plugin/js/jquery.themepunch.plugins.min?window=>global!hammer")
+
+
+require('./rs-plugin/js/jquery.themepunch.plugins.min');
+
+require('./rs-plugin/js/jquery.themepunch.revolution');
+
 //require('./waypoints.min');
 //require('./scripts');
+// require('imports-loader?this=>window!./rs-plugin/js/jquery.themepunch.revolution.min');
+// require('imports-loader?this=>window!./waypoints.min');
+require('imports-loader?$=jquery!./scripts');
+
 
 /*
 

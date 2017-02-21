@@ -8,6 +8,8 @@ window._ = require('lodash');
  */
 
 window.$ = window.jQuery = require('jquery');
+window.hammer = require('hammerjs');
+
 
 require('bootstrap-sass');
 

@@ -24,7 +24,7 @@ elixir(function (mix) {
     //======= frontend section starts here
 
     //--setting up resource path for frontend section
-    elixir.config.assetsPath = 'resources/assets/frontend';
+    elixir.config.assetsPath = 'resources/frontend/default/assets/theme';
     mix.sass('app.scss', 'public/frontend/css/app.css');
 
     mix.webpack('app.js', 'public/frontend/js/app.js');
@@ -35,10 +35,9 @@ elixir(function (mix) {
 
     //---- admin section starts here ------
     //--setting up resource path for admin section
-    elixir.config.assetsPath = 'resources/assets/admin';
-
-    mix.sass('app.scss','public/admin/css/app.css');
-    mix.webpack('app.js','public/admin/js/app.js');
+    //elixir.config.assetsPath = 'resources/admin/default/assets/theme';
+    //mix.sass('app.scss','public/admin/css/app.css');
+    //mix.webpack('app.js','public/admin/js/app.js');
 
     //mix.copy('packages/czone/ticket/src/public/admin/images', 'public/admin/images/ticket');
     //mix.copy('packages/czone/users/src/public/admin/images', 'public/admin/images/users');

@@ -1,3 +1,5 @@
+var waypoint  = require('./waypoints.1.16.min');
+var Placeholdem = require('./placeholdem.min');
 var appMaster = {
 
     preLoader: function(){
@@ -13,7 +15,7 @@ var appMaster = {
 
     smoothScroll: function() {
         // Smooth Scrolling
-        $('a[href*=#]:not([href=#carousel-example-generic])').click(function() {
+        $('a[href*="#"]:not([href="#carousel-example-generic"])').click(function() {
             if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
 
                 var target = $(this.hash);

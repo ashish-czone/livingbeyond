@@ -61,2686 +61,11 @@
 /******/ 	__webpack_require__.p = "";
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 17);
+/******/ 	return __webpack_require__(__webpack_require__.s = 18);
 /******/ })
 /************************************************************************/
 /******/ ([
 /* 0 */
-/***/ function(module, exports, __webpack_require__) {
-
-__webpack_require__(8);
-
-
-/***/ },
-/* 1 */
-/***/ function(module, exports, __webpack_require__) {
-
-
-window._ = __webpack_require__(11);
-
-/**
- * We'll load jQuery and the Bootstrap jQuery plugin which provides support
- * for JavaScript based Bootstrap features such as modals and tabs. This
- * code may be modified to fit the specific needs of your application.
- */
-
-window.$ = window.jQuery = __webpack_require__(10);
-
-__webpack_require__(5);
-
-//require('../../../node_modules/jquery-form/jquery.form.js');
-//require('../../../node_modules/tinymce/tinymce.min.js');
-
-/**
- * Vue is a modern JavaScript library for building interactive web interfaces
- * using reactive data binding and reusable components. Vue's API is clean
- * and simple, leaving you to focus on building your next great project.
- */
-
-window.Vue = __webpack_require__(15);
-__webpack_require__(14);
-/*const config = {
-    errorBagName: 'vErrors', // change if property conflicts.
-    fieldsBagName: 'fields',
-    delay: 0,
-    locale: 'en',
-    dictionary: null,
-    strict: true
-};
-
-Vue.use(require('vee-validate'), config);*/
-
-
-/**
- * We'll register a HTTP interceptor to attach the "CSRF" header to each of
- * the outgoing requests issued by this application. The CSRF middleware
- * included with Laravel will automatically verify the header's value.
- */
-
-Vue.http.interceptors.push(function (request, next) {
-    request.headers.set('X-CSRF-TOKEN', Laravel.csrfToken);
-    next();
-});
-
-/**
- * Echo exposes an expressive API for subscribing to channels and listening
- * for events that are broadcast by Laravel. Echo and event broadcasting
- * allows your team to easily build robust real-time web applications.
- */
-
-// import Echo from "laravel-echo"
-
-// window.Echo = new Echo({
-//     broadcaster: 'pusher',
-//     key: 'your-pusher-key'
-// });
-
-
-/***/ },
-/* 2 */
-/***/ function(module, exports, __webpack_require__) {
-
-//require('./jquery.form');
-__webpack_require__(9);
-//require('./slick.min');
-//require('./placeholdem.min');
-//require('./rs-plugin/js/jquery.themepunch.plugins.min');
-//require('./rs-plugin/js/jquery.themepunch.revolution.min');
-//require('./waypoints.min');
-//require('./scripts');
-
-/*
-
-    <script src="assets/js/slick.min.js"></script>
-    <script src="assets/js/placeholdem.min.js"></script>
-    <script src="assets/js/rs-plugin/js/jquery.themepunch.plugins.min.js"></script>
-    <script src="assets/js/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
-    <script src="assets/js/waypoints.min.js"></script>
-    <script src="assets/js/scripts.js"></script>*/
-
-
-/***/ },
-/* 3 */
-/***/ function(module, exports, __webpack_require__) {
-
-var __vue_exports__, __vue_options__
-var __vue_styles__ = {}
-
-/* script */
-__vue_exports__ = __webpack_require__(6)
-
-/* template */
-var __vue_template__ = __webpack_require__(12)
-__vue_options__ = __vue_exports__ = __vue_exports__ || {}
-if (
-  typeof __vue_exports__.default === "object" ||
-  typeof __vue_exports__.default === "function"
-) {
-if (Object.keys(__vue_exports__).some(function (key) { return key !== "default" && key !== "__esModule" })) {console.error("named exports are not supported in *.vue files.")}
-__vue_options__ = __vue_exports__ = __vue_exports__.default
-}
-if (typeof __vue_options__ === "function") {
-  __vue_options__ = __vue_options__.options
-}
-__vue_options__.__file = "/var/www/html/czone_projects/livingbeyond/resources/assets/frontend/js/components/Example.vue"
-__vue_options__.render = __vue_template__.render
-__vue_options__.staticRenderFns = __vue_template__.staticRenderFns
-if (__vue_options__.functional) {console.error("[vue-loader] Example.vue: functional components are not supported and should be defined in plain js files using render functions.")}
-
-module.exports = __vue_exports__
-
-
-/***/ },
-/* 4 */
-/***/ function(module, exports, __webpack_require__) {
-
-var __vue_exports__, __vue_options__
-var __vue_styles__ = {}
-
-/* script */
-__vue_exports__ = __webpack_require__(7)
-
-/* template */
-var __vue_template__ = __webpack_require__(13)
-__vue_options__ = __vue_exports__ = __vue_exports__ || {}
-if (
-  typeof __vue_exports__.default === "object" ||
-  typeof __vue_exports__.default === "function"
-) {
-if (Object.keys(__vue_exports__).some(function (key) { return key !== "default" && key !== "__esModule" })) {console.error("named exports are not supported in *.vue files.")}
-__vue_options__ = __vue_exports__ = __vue_exports__.default
-}
-if (typeof __vue_options__ === "function") {
-  __vue_options__ = __vue_options__.options
-}
-__vue_options__.__file = "/var/www/html/czone_projects/livingbeyond/resources/assets/frontend/js/components/FormError.vue"
-__vue_options__.render = __vue_template__.render
-__vue_options__.staticRenderFns = __vue_template__.staticRenderFns
-if (__vue_options__.functional) {console.error("[vue-loader] FormError.vue: functional components are not supported and should be defined in plain js files using render functions.")}
-
-module.exports = __vue_exports__
-
-
-/***/ },
-/* 5 */
-/***/ function(module, exports) {
-
-/*!
- * Bootstrap v3.3.7 (http://getbootstrap.com)
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under the MIT license
- */
-
-if (typeof jQuery === 'undefined') {
-  throw new Error('Bootstrap\'s JavaScript requires jQuery')
-}
-
-+function ($) {
-  'use strict';
-  var version = $.fn.jquery.split(' ')[0].split('.')
-  if ((version[0] < 2 && version[1] < 9) || (version[0] == 1 && version[1] == 9 && version[2] < 1) || (version[0] > 3)) {
-    throw new Error('Bootstrap\'s JavaScript requires jQuery version 1.9.1 or higher, but lower than version 4')
-  }
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: transition.js v3.3.7
- * http://getbootstrap.com/javascript/#transitions
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // CSS TRANSITION SUPPORT (Shoutout: http://www.modernizr.com/)
-  // ============================================================
-
-  function transitionEnd() {
-    var el = document.createElement('bootstrap')
-
-    var transEndEventNames = {
-      WebkitTransition : 'webkitTransitionEnd',
-      MozTransition    : 'transitionend',
-      OTransition      : 'oTransitionEnd otransitionend',
-      transition       : 'transitionend'
-    }
-
-    for (var name in transEndEventNames) {
-      if (el.style[name] !== undefined) {
-        return { end: transEndEventNames[name] }
-      }
-    }
-
-    return false // explicit for ie8 (  ._.)
-  }
-
-  // http://blog.alexmaccaw.com/css-transitions
-  $.fn.emulateTransitionEnd = function (duration) {
-    var called = false
-    var $el = this
-    $(this).one('bsTransitionEnd', function () { called = true })
-    var callback = function () { if (!called) $($el).trigger($.support.transition.end) }
-    setTimeout(callback, duration)
-    return this
-  }
-
-  $(function () {
-    $.support.transition = transitionEnd()
-
-    if (!$.support.transition) return
-
-    $.event.special.bsTransitionEnd = {
-      bindType: $.support.transition.end,
-      delegateType: $.support.transition.end,
-      handle: function (e) {
-        if ($(e.target).is(this)) return e.handleObj.handler.apply(this, arguments)
-      }
-    }
-  })
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: alert.js v3.3.7
- * http://getbootstrap.com/javascript/#alerts
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // ALERT CLASS DEFINITION
-  // ======================
-
-  var dismiss = '[data-dismiss="alert"]'
-  var Alert   = function (el) {
-    $(el).on('click', dismiss, this.close)
-  }
-
-  Alert.VERSION = '3.3.7'
-
-  Alert.TRANSITION_DURATION = 150
-
-  Alert.prototype.close = function (e) {
-    var $this    = $(this)
-    var selector = $this.attr('data-target')
-
-    if (!selector) {
-      selector = $this.attr('href')
-      selector = selector && selector.replace(/.*(?=#[^\s]*$)/, '') // strip for ie7
-    }
-
-    var $parent = $(selector === '#' ? [] : selector)
-
-    if (e) e.preventDefault()
-
-    if (!$parent.length) {
-      $parent = $this.closest('.alert')
-    }
-
-    $parent.trigger(e = $.Event('close.bs.alert'))
-
-    if (e.isDefaultPrevented()) return
-
-    $parent.removeClass('in')
-
-    function removeElement() {
-      // detach from parent, fire event then clean up data
-      $parent.detach().trigger('closed.bs.alert').remove()
-    }
-
-    $.support.transition && $parent.hasClass('fade') ?
-      $parent
-        .one('bsTransitionEnd', removeElement)
-        .emulateTransitionEnd(Alert.TRANSITION_DURATION) :
-      removeElement()
-  }
-
-
-  // ALERT PLUGIN DEFINITION
-  // =======================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this = $(this)
-      var data  = $this.data('bs.alert')
-
-      if (!data) $this.data('bs.alert', (data = new Alert(this)))
-      if (typeof option == 'string') data[option].call($this)
-    })
-  }
-
-  var old = $.fn.alert
-
-  $.fn.alert             = Plugin
-  $.fn.alert.Constructor = Alert
-
-
-  // ALERT NO CONFLICT
-  // =================
-
-  $.fn.alert.noConflict = function () {
-    $.fn.alert = old
-    return this
-  }
-
-
-  // ALERT DATA-API
-  // ==============
-
-  $(document).on('click.bs.alert.data-api', dismiss, Alert.prototype.close)
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: button.js v3.3.7
- * http://getbootstrap.com/javascript/#buttons
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // BUTTON PUBLIC CLASS DEFINITION
-  // ==============================
-
-  var Button = function (element, options) {
-    this.$element  = $(element)
-    this.options   = $.extend({}, Button.DEFAULTS, options)
-    this.isLoading = false
-  }
-
-  Button.VERSION  = '3.3.7'
-
-  Button.DEFAULTS = {
-    loadingText: 'loading...'
-  }
-
-  Button.prototype.setState = function (state) {
-    var d    = 'disabled'
-    var $el  = this.$element
-    var val  = $el.is('input') ? 'val' : 'html'
-    var data = $el.data()
-
-    state += 'Text'
-
-    if (data.resetText == null) $el.data('resetText', $el[val]())
-
-    // push to event loop to allow forms to submit
-    setTimeout($.proxy(function () {
-      $el[val](data[state] == null ? this.options[state] : data[state])
-
-      if (state == 'loadingText') {
-        this.isLoading = true
-        $el.addClass(d).attr(d, d).prop(d, true)
-      } else if (this.isLoading) {
-        this.isLoading = false
-        $el.removeClass(d).removeAttr(d).prop(d, false)
-      }
-    }, this), 0)
-  }
-
-  Button.prototype.toggle = function () {
-    var changed = true
-    var $parent = this.$element.closest('[data-toggle="buttons"]')
-
-    if ($parent.length) {
-      var $input = this.$element.find('input')
-      if ($input.prop('type') == 'radio') {
-        if ($input.prop('checked')) changed = false
-        $parent.find('.active').removeClass('active')
-        this.$element.addClass('active')
-      } else if ($input.prop('type') == 'checkbox') {
-        if (($input.prop('checked')) !== this.$element.hasClass('active')) changed = false
-        this.$element.toggleClass('active')
-      }
-      $input.prop('checked', this.$element.hasClass('active'))
-      if (changed) $input.trigger('change')
-    } else {
-      this.$element.attr('aria-pressed', !this.$element.hasClass('active'))
-      this.$element.toggleClass('active')
-    }
-  }
-
-
-  // BUTTON PLUGIN DEFINITION
-  // ========================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.button')
-      var options = typeof option == 'object' && option
-
-      if (!data) $this.data('bs.button', (data = new Button(this, options)))
-
-      if (option == 'toggle') data.toggle()
-      else if (option) data.setState(option)
-    })
-  }
-
-  var old = $.fn.button
-
-  $.fn.button             = Plugin
-  $.fn.button.Constructor = Button
-
-
-  // BUTTON NO CONFLICT
-  // ==================
-
-  $.fn.button.noConflict = function () {
-    $.fn.button = old
-    return this
-  }
-
-
-  // BUTTON DATA-API
-  // ===============
-
-  $(document)
-    .on('click.bs.button.data-api', '[data-toggle^="button"]', function (e) {
-      var $btn = $(e.target).closest('.btn')
-      Plugin.call($btn, 'toggle')
-      if (!($(e.target).is('input[type="radio"], input[type="checkbox"]'))) {
-        // Prevent double click on radios, and the double selections (so cancellation) on checkboxes
-        e.preventDefault()
-        // The target component still receive the focus
-        if ($btn.is('input,button')) $btn.trigger('focus')
-        else $btn.find('input:visible,button:visible').first().trigger('focus')
-      }
-    })
-    .on('focus.bs.button.data-api blur.bs.button.data-api', '[data-toggle^="button"]', function (e) {
-      $(e.target).closest('.btn').toggleClass('focus', /^focus(in)?$/.test(e.type))
-    })
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: carousel.js v3.3.7
- * http://getbootstrap.com/javascript/#carousel
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // CAROUSEL CLASS DEFINITION
-  // =========================
-
-  var Carousel = function (element, options) {
-    this.$element    = $(element)
-    this.$indicators = this.$element.find('.carousel-indicators')
-    this.options     = options
-    this.paused      = null
-    this.sliding     = null
-    this.interval    = null
-    this.$active     = null
-    this.$items      = null
-
-    this.options.keyboard && this.$element.on('keydown.bs.carousel', $.proxy(this.keydown, this))
-
-    this.options.pause == 'hover' && !('ontouchstart' in document.documentElement) && this.$element
-      .on('mouseenter.bs.carousel', $.proxy(this.pause, this))
-      .on('mouseleave.bs.carousel', $.proxy(this.cycle, this))
-  }
-
-  Carousel.VERSION  = '3.3.7'
-
-  Carousel.TRANSITION_DURATION = 600
-
-  Carousel.DEFAULTS = {
-    interval: 5000,
-    pause: 'hover',
-    wrap: true,
-    keyboard: true
-  }
-
-  Carousel.prototype.keydown = function (e) {
-    if (/input|textarea/i.test(e.target.tagName)) return
-    switch (e.which) {
-      case 37: this.prev(); break
-      case 39: this.next(); break
-      default: return
-    }
-
-    e.preventDefault()
-  }
-
-  Carousel.prototype.cycle = function (e) {
-    e || (this.paused = false)
-
-    this.interval && clearInterval(this.interval)
-
-    this.options.interval
-      && !this.paused
-      && (this.interval = setInterval($.proxy(this.next, this), this.options.interval))
-
-    return this
-  }
-
-  Carousel.prototype.getItemIndex = function (item) {
-    this.$items = item.parent().children('.item')
-    return this.$items.index(item || this.$active)
-  }
-
-  Carousel.prototype.getItemForDirection = function (direction, active) {
-    var activeIndex = this.getItemIndex(active)
-    var willWrap = (direction == 'prev' && activeIndex === 0)
-                || (direction == 'next' && activeIndex == (this.$items.length - 1))
-    if (willWrap && !this.options.wrap) return active
-    var delta = direction == 'prev' ? -1 : 1
-    var itemIndex = (activeIndex + delta) % this.$items.length
-    return this.$items.eq(itemIndex)
-  }
-
-  Carousel.prototype.to = function (pos) {
-    var that        = this
-    var activeIndex = this.getItemIndex(this.$active = this.$element.find('.item.active'))
-
-    if (pos > (this.$items.length - 1) || pos < 0) return
-
-    if (this.sliding)       return this.$element.one('slid.bs.carousel', function () { that.to(pos) }) // yes, "slid"
-    if (activeIndex == pos) return this.pause().cycle()
-
-    return this.slide(pos > activeIndex ? 'next' : 'prev', this.$items.eq(pos))
-  }
-
-  Carousel.prototype.pause = function (e) {
-    e || (this.paused = true)
-
-    if (this.$element.find('.next, .prev').length && $.support.transition) {
-      this.$element.trigger($.support.transition.end)
-      this.cycle(true)
-    }
-
-    this.interval = clearInterval(this.interval)
-
-    return this
-  }
-
-  Carousel.prototype.next = function () {
-    if (this.sliding) return
-    return this.slide('next')
-  }
-
-  Carousel.prototype.prev = function () {
-    if (this.sliding) return
-    return this.slide('prev')
-  }
-
-  Carousel.prototype.slide = function (type, next) {
-    var $active   = this.$element.find('.item.active')
-    var $next     = next || this.getItemForDirection(type, $active)
-    var isCycling = this.interval
-    var direction = type == 'next' ? 'left' : 'right'
-    var that      = this
-
-    if ($next.hasClass('active')) return (this.sliding = false)
-
-    var relatedTarget = $next[0]
-    var slideEvent = $.Event('slide.bs.carousel', {
-      relatedTarget: relatedTarget,
-      direction: direction
-    })
-    this.$element.trigger(slideEvent)
-    if (slideEvent.isDefaultPrevented()) return
-
-    this.sliding = true
-
-    isCycling && this.pause()
-
-    if (this.$indicators.length) {
-      this.$indicators.find('.active').removeClass('active')
-      var $nextIndicator = $(this.$indicators.children()[this.getItemIndex($next)])
-      $nextIndicator && $nextIndicator.addClass('active')
-    }
-
-    var slidEvent = $.Event('slid.bs.carousel', { relatedTarget: relatedTarget, direction: direction }) // yes, "slid"
-    if ($.support.transition && this.$element.hasClass('slide')) {
-      $next.addClass(type)
-      $next[0].offsetWidth // force reflow
-      $active.addClass(direction)
-      $next.addClass(direction)
-      $active
-        .one('bsTransitionEnd', function () {
-          $next.removeClass([type, direction].join(' ')).addClass('active')
-          $active.removeClass(['active', direction].join(' '))
-          that.sliding = false
-          setTimeout(function () {
-            that.$element.trigger(slidEvent)
-          }, 0)
-        })
-        .emulateTransitionEnd(Carousel.TRANSITION_DURATION)
-    } else {
-      $active.removeClass('active')
-      $next.addClass('active')
-      this.sliding = false
-      this.$element.trigger(slidEvent)
-    }
-
-    isCycling && this.cycle()
-
-    return this
-  }
-
-
-  // CAROUSEL PLUGIN DEFINITION
-  // ==========================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.carousel')
-      var options = $.extend({}, Carousel.DEFAULTS, $this.data(), typeof option == 'object' && option)
-      var action  = typeof option == 'string' ? option : options.slide
-
-      if (!data) $this.data('bs.carousel', (data = new Carousel(this, options)))
-      if (typeof option == 'number') data.to(option)
-      else if (action) data[action]()
-      else if (options.interval) data.pause().cycle()
-    })
-  }
-
-  var old = $.fn.carousel
-
-  $.fn.carousel             = Plugin
-  $.fn.carousel.Constructor = Carousel
-
-
-  // CAROUSEL NO CONFLICT
-  // ====================
-
-  $.fn.carousel.noConflict = function () {
-    $.fn.carousel = old
-    return this
-  }
-
-
-  // CAROUSEL DATA-API
-  // =================
-
-  var clickHandler = function (e) {
-    var href
-    var $this   = $(this)
-    var $target = $($this.attr('data-target') || (href = $this.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '')) // strip for ie7
-    if (!$target.hasClass('carousel')) return
-    var options = $.extend({}, $target.data(), $this.data())
-    var slideIndex = $this.attr('data-slide-to')
-    if (slideIndex) options.interval = false
-
-    Plugin.call($target, options)
-
-    if (slideIndex) {
-      $target.data('bs.carousel').to(slideIndex)
-    }
-
-    e.preventDefault()
-  }
-
-  $(document)
-    .on('click.bs.carousel.data-api', '[data-slide]', clickHandler)
-    .on('click.bs.carousel.data-api', '[data-slide-to]', clickHandler)
-
-  $(window).on('load', function () {
-    $('[data-ride="carousel"]').each(function () {
-      var $carousel = $(this)
-      Plugin.call($carousel, $carousel.data())
-    })
-  })
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: collapse.js v3.3.7
- * http://getbootstrap.com/javascript/#collapse
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-/* jshint latedef: false */
-
-+function ($) {
-  'use strict';
-
-  // COLLAPSE PUBLIC CLASS DEFINITION
-  // ================================
-
-  var Collapse = function (element, options) {
-    this.$element      = $(element)
-    this.options       = $.extend({}, Collapse.DEFAULTS, options)
-    this.$trigger      = $('[data-toggle="collapse"][href="#' + element.id + '"],' +
-                           '[data-toggle="collapse"][data-target="#' + element.id + '"]')
-    this.transitioning = null
-
-    if (this.options.parent) {
-      this.$parent = this.getParent()
-    } else {
-      this.addAriaAndCollapsedClass(this.$element, this.$trigger)
-    }
-
-    if (this.options.toggle) this.toggle()
-  }
-
-  Collapse.VERSION  = '3.3.7'
-
-  Collapse.TRANSITION_DURATION = 350
-
-  Collapse.DEFAULTS = {
-    toggle: true
-  }
-
-  Collapse.prototype.dimension = function () {
-    var hasWidth = this.$element.hasClass('width')
-    return hasWidth ? 'width' : 'height'
-  }
-
-  Collapse.prototype.show = function () {
-    if (this.transitioning || this.$element.hasClass('in')) return
-
-    var activesData
-    var actives = this.$parent && this.$parent.children('.panel').children('.in, .collapsing')
-
-    if (actives && actives.length) {
-      activesData = actives.data('bs.collapse')
-      if (activesData && activesData.transitioning) return
-    }
-
-    var startEvent = $.Event('show.bs.collapse')
-    this.$element.trigger(startEvent)
-    if (startEvent.isDefaultPrevented()) return
-
-    if (actives && actives.length) {
-      Plugin.call(actives, 'hide')
-      activesData || actives.data('bs.collapse', null)
-    }
-
-    var dimension = this.dimension()
-
-    this.$element
-      .removeClass('collapse')
-      .addClass('collapsing')[dimension](0)
-      .attr('aria-expanded', true)
-
-    this.$trigger
-      .removeClass('collapsed')
-      .attr('aria-expanded', true)
-
-    this.transitioning = 1
-
-    var complete = function () {
-      this.$element
-        .removeClass('collapsing')
-        .addClass('collapse in')[dimension]('')
-      this.transitioning = 0
-      this.$element
-        .trigger('shown.bs.collapse')
-    }
-
-    if (!$.support.transition) return complete.call(this)
-
-    var scrollSize = $.camelCase(['scroll', dimension].join('-'))
-
-    this.$element
-      .one('bsTransitionEnd', $.proxy(complete, this))
-      .emulateTransitionEnd(Collapse.TRANSITION_DURATION)[dimension](this.$element[0][scrollSize])
-  }
-
-  Collapse.prototype.hide = function () {
-    if (this.transitioning || !this.$element.hasClass('in')) return
-
-    var startEvent = $.Event('hide.bs.collapse')
-    this.$element.trigger(startEvent)
-    if (startEvent.isDefaultPrevented()) return
-
-    var dimension = this.dimension()
-
-    this.$element[dimension](this.$element[dimension]())[0].offsetHeight
-
-    this.$element
-      .addClass('collapsing')
-      .removeClass('collapse in')
-      .attr('aria-expanded', false)
-
-    this.$trigger
-      .addClass('collapsed')
-      .attr('aria-expanded', false)
-
-    this.transitioning = 1
-
-    var complete = function () {
-      this.transitioning = 0
-      this.$element
-        .removeClass('collapsing')
-        .addClass('collapse')
-        .trigger('hidden.bs.collapse')
-    }
-
-    if (!$.support.transition) return complete.call(this)
-
-    this.$element
-      [dimension](0)
-      .one('bsTransitionEnd', $.proxy(complete, this))
-      .emulateTransitionEnd(Collapse.TRANSITION_DURATION)
-  }
-
-  Collapse.prototype.toggle = function () {
-    this[this.$element.hasClass('in') ? 'hide' : 'show']()
-  }
-
-  Collapse.prototype.getParent = function () {
-    return $(this.options.parent)
-      .find('[data-toggle="collapse"][data-parent="' + this.options.parent + '"]')
-      .each($.proxy(function (i, element) {
-        var $element = $(element)
-        this.addAriaAndCollapsedClass(getTargetFromTrigger($element), $element)
-      }, this))
-      .end()
-  }
-
-  Collapse.prototype.addAriaAndCollapsedClass = function ($element, $trigger) {
-    var isOpen = $element.hasClass('in')
-
-    $element.attr('aria-expanded', isOpen)
-    $trigger
-      .toggleClass('collapsed', !isOpen)
-      .attr('aria-expanded', isOpen)
-  }
-
-  function getTargetFromTrigger($trigger) {
-    var href
-    var target = $trigger.attr('data-target')
-      || (href = $trigger.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '') // strip for ie7
-
-    return $(target)
-  }
-
-
-  // COLLAPSE PLUGIN DEFINITION
-  // ==========================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.collapse')
-      var options = $.extend({}, Collapse.DEFAULTS, $this.data(), typeof option == 'object' && option)
-
-      if (!data && options.toggle && /show|hide/.test(option)) options.toggle = false
-      if (!data) $this.data('bs.collapse', (data = new Collapse(this, options)))
-      if (typeof option == 'string') data[option]()
-    })
-  }
-
-  var old = $.fn.collapse
-
-  $.fn.collapse             = Plugin
-  $.fn.collapse.Constructor = Collapse
-
-
-  // COLLAPSE NO CONFLICT
-  // ====================
-
-  $.fn.collapse.noConflict = function () {
-    $.fn.collapse = old
-    return this
-  }
-
-
-  // COLLAPSE DATA-API
-  // =================
-
-  $(document).on('click.bs.collapse.data-api', '[data-toggle="collapse"]', function (e) {
-    var $this   = $(this)
-
-    if (!$this.attr('data-target')) e.preventDefault()
-
-    var $target = getTargetFromTrigger($this)
-    var data    = $target.data('bs.collapse')
-    var option  = data ? 'toggle' : $this.data()
-
-    Plugin.call($target, option)
-  })
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: dropdown.js v3.3.7
- * http://getbootstrap.com/javascript/#dropdowns
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // DROPDOWN CLASS DEFINITION
-  // =========================
-
-  var backdrop = '.dropdown-backdrop'
-  var toggle   = '[data-toggle="dropdown"]'
-  var Dropdown = function (element) {
-    $(element).on('click.bs.dropdown', this.toggle)
-  }
-
-  Dropdown.VERSION = '3.3.7'
-
-  function getParent($this) {
-    var selector = $this.attr('data-target')
-
-    if (!selector) {
-      selector = $this.attr('href')
-      selector = selector && /#[A-Za-z]/.test(selector) && selector.replace(/.*(?=#[^\s]*$)/, '') // strip for ie7
-    }
-
-    var $parent = selector && $(selector)
-
-    return $parent && $parent.length ? $parent : $this.parent()
-  }
-
-  function clearMenus(e) {
-    if (e && e.which === 3) return
-    $(backdrop).remove()
-    $(toggle).each(function () {
-      var $this         = $(this)
-      var $parent       = getParent($this)
-      var relatedTarget = { relatedTarget: this }
-
-      if (!$parent.hasClass('open')) return
-
-      if (e && e.type == 'click' && /input|textarea/i.test(e.target.tagName) && $.contains($parent[0], e.target)) return
-
-      $parent.trigger(e = $.Event('hide.bs.dropdown', relatedTarget))
-
-      if (e.isDefaultPrevented()) return
-
-      $this.attr('aria-expanded', 'false')
-      $parent.removeClass('open').trigger($.Event('hidden.bs.dropdown', relatedTarget))
-    })
-  }
-
-  Dropdown.prototype.toggle = function (e) {
-    var $this = $(this)
-
-    if ($this.is('.disabled, :disabled')) return
-
-    var $parent  = getParent($this)
-    var isActive = $parent.hasClass('open')
-
-    clearMenus()
-
-    if (!isActive) {
-      if ('ontouchstart' in document.documentElement && !$parent.closest('.navbar-nav').length) {
-        // if mobile we use a backdrop because click events don't delegate
-        $(document.createElement('div'))
-          .addClass('dropdown-backdrop')
-          .insertAfter($(this))
-          .on('click', clearMenus)
-      }
-
-      var relatedTarget = { relatedTarget: this }
-      $parent.trigger(e = $.Event('show.bs.dropdown', relatedTarget))
-
-      if (e.isDefaultPrevented()) return
-
-      $this
-        .trigger('focus')
-        .attr('aria-expanded', 'true')
-
-      $parent
-        .toggleClass('open')
-        .trigger($.Event('shown.bs.dropdown', relatedTarget))
-    }
-
-    return false
-  }
-
-  Dropdown.prototype.keydown = function (e) {
-    if (!/(38|40|27|32)/.test(e.which) || /input|textarea/i.test(e.target.tagName)) return
-
-    var $this = $(this)
-
-    e.preventDefault()
-    e.stopPropagation()
-
-    if ($this.is('.disabled, :disabled')) return
-
-    var $parent  = getParent($this)
-    var isActive = $parent.hasClass('open')
-
-    if (!isActive && e.which != 27 || isActive && e.which == 27) {
-      if (e.which == 27) $parent.find(toggle).trigger('focus')
-      return $this.trigger('click')
-    }
-
-    var desc = ' li:not(.disabled):visible a'
-    var $items = $parent.find('.dropdown-menu' + desc)
-
-    if (!$items.length) return
-
-    var index = $items.index(e.target)
-
-    if (e.which == 38 && index > 0)                 index--         // up
-    if (e.which == 40 && index < $items.length - 1) index++         // down
-    if (!~index)                                    index = 0
-
-    $items.eq(index).trigger('focus')
-  }
-
-
-  // DROPDOWN PLUGIN DEFINITION
-  // ==========================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this = $(this)
-      var data  = $this.data('bs.dropdown')
-
-      if (!data) $this.data('bs.dropdown', (data = new Dropdown(this)))
-      if (typeof option == 'string') data[option].call($this)
-    })
-  }
-
-  var old = $.fn.dropdown
-
-  $.fn.dropdown             = Plugin
-  $.fn.dropdown.Constructor = Dropdown
-
-
-  // DROPDOWN NO CONFLICT
-  // ====================
-
-  $.fn.dropdown.noConflict = function () {
-    $.fn.dropdown = old
-    return this
-  }
-
-
-  // APPLY TO STANDARD DROPDOWN ELEMENTS
-  // ===================================
-
-  $(document)
-    .on('click.bs.dropdown.data-api', clearMenus)
-    .on('click.bs.dropdown.data-api', '.dropdown form', function (e) { e.stopPropagation() })
-    .on('click.bs.dropdown.data-api', toggle, Dropdown.prototype.toggle)
-    .on('keydown.bs.dropdown.data-api', toggle, Dropdown.prototype.keydown)
-    .on('keydown.bs.dropdown.data-api', '.dropdown-menu', Dropdown.prototype.keydown)
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: modal.js v3.3.7
- * http://getbootstrap.com/javascript/#modals
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // MODAL CLASS DEFINITION
-  // ======================
-
-  var Modal = function (element, options) {
-    this.options             = options
-    this.$body               = $(document.body)
-    this.$element            = $(element)
-    this.$dialog             = this.$element.find('.modal-dialog')
-    this.$backdrop           = null
-    this.isShown             = null
-    this.originalBodyPad     = null
-    this.scrollbarWidth      = 0
-    this.ignoreBackdropClick = false
-
-    if (this.options.remote) {
-      this.$element
-        .find('.modal-content')
-        .load(this.options.remote, $.proxy(function () {
-          this.$element.trigger('loaded.bs.modal')
-        }, this))
-    }
-  }
-
-  Modal.VERSION  = '3.3.7'
-
-  Modal.TRANSITION_DURATION = 300
-  Modal.BACKDROP_TRANSITION_DURATION = 150
-
-  Modal.DEFAULTS = {
-    backdrop: true,
-    keyboard: true,
-    show: true
-  }
-
-  Modal.prototype.toggle = function (_relatedTarget) {
-    return this.isShown ? this.hide() : this.show(_relatedTarget)
-  }
-
-  Modal.prototype.show = function (_relatedTarget) {
-    var that = this
-    var e    = $.Event('show.bs.modal', { relatedTarget: _relatedTarget })
-
-    this.$element.trigger(e)
-
-    if (this.isShown || e.isDefaultPrevented()) return
-
-    this.isShown = true
-
-    this.checkScrollbar()
-    this.setScrollbar()
-    this.$body.addClass('modal-open')
-
-    this.escape()
-    this.resize()
-
-    this.$element.on('click.dismiss.bs.modal', '[data-dismiss="modal"]', $.proxy(this.hide, this))
-
-    this.$dialog.on('mousedown.dismiss.bs.modal', function () {
-      that.$element.one('mouseup.dismiss.bs.modal', function (e) {
-        if ($(e.target).is(that.$element)) that.ignoreBackdropClick = true
-      })
-    })
-
-    this.backdrop(function () {
-      var transition = $.support.transition && that.$element.hasClass('fade')
-
-      if (!that.$element.parent().length) {
-        that.$element.appendTo(that.$body) // don't move modals dom position
-      }
-
-      that.$element
-        .show()
-        .scrollTop(0)
-
-      that.adjustDialog()
-
-      if (transition) {
-        that.$element[0].offsetWidth // force reflow
-      }
-
-      that.$element.addClass('in')
-
-      that.enforceFocus()
-
-      var e = $.Event('shown.bs.modal', { relatedTarget: _relatedTarget })
-
-      transition ?
-        that.$dialog // wait for modal to slide in
-          .one('bsTransitionEnd', function () {
-            that.$element.trigger('focus').trigger(e)
-          })
-          .emulateTransitionEnd(Modal.TRANSITION_DURATION) :
-        that.$element.trigger('focus').trigger(e)
-    })
-  }
-
-  Modal.prototype.hide = function (e) {
-    if (e) e.preventDefault()
-
-    e = $.Event('hide.bs.modal')
-
-    this.$element.trigger(e)
-
-    if (!this.isShown || e.isDefaultPrevented()) return
-
-    this.isShown = false
-
-    this.escape()
-    this.resize()
-
-    $(document).off('focusin.bs.modal')
-
-    this.$element
-      .removeClass('in')
-      .off('click.dismiss.bs.modal')
-      .off('mouseup.dismiss.bs.modal')
-
-    this.$dialog.off('mousedown.dismiss.bs.modal')
-
-    $.support.transition && this.$element.hasClass('fade') ?
-      this.$element
-        .one('bsTransitionEnd', $.proxy(this.hideModal, this))
-        .emulateTransitionEnd(Modal.TRANSITION_DURATION) :
-      this.hideModal()
-  }
-
-  Modal.prototype.enforceFocus = function () {
-    $(document)
-      .off('focusin.bs.modal') // guard against infinite focus loop
-      .on('focusin.bs.modal', $.proxy(function (e) {
-        if (document !== e.target &&
-            this.$element[0] !== e.target &&
-            !this.$element.has(e.target).length) {
-          this.$element.trigger('focus')
-        }
-      }, this))
-  }
-
-  Modal.prototype.escape = function () {
-    if (this.isShown && this.options.keyboard) {
-      this.$element.on('keydown.dismiss.bs.modal', $.proxy(function (e) {
-        e.which == 27 && this.hide()
-      }, this))
-    } else if (!this.isShown) {
-      this.$element.off('keydown.dismiss.bs.modal')
-    }
-  }
-
-  Modal.prototype.resize = function () {
-    if (this.isShown) {
-      $(window).on('resize.bs.modal', $.proxy(this.handleUpdate, this))
-    } else {
-      $(window).off('resize.bs.modal')
-    }
-  }
-
-  Modal.prototype.hideModal = function () {
-    var that = this
-    this.$element.hide()
-    this.backdrop(function () {
-      that.$body.removeClass('modal-open')
-      that.resetAdjustments()
-      that.resetScrollbar()
-      that.$element.trigger('hidden.bs.modal')
-    })
-  }
-
-  Modal.prototype.removeBackdrop = function () {
-    this.$backdrop && this.$backdrop.remove()
-    this.$backdrop = null
-  }
-
-  Modal.prototype.backdrop = function (callback) {
-    var that = this
-    var animate = this.$element.hasClass('fade') ? 'fade' : ''
-
-    if (this.isShown && this.options.backdrop) {
-      var doAnimate = $.support.transition && animate
-
-      this.$backdrop = $(document.createElement('div'))
-        .addClass('modal-backdrop ' + animate)
-        .appendTo(this.$body)
-
-      this.$element.on('click.dismiss.bs.modal', $.proxy(function (e) {
-        if (this.ignoreBackdropClick) {
-          this.ignoreBackdropClick = false
-          return
-        }
-        if (e.target !== e.currentTarget) return
-        this.options.backdrop == 'static'
-          ? this.$element[0].focus()
-          : this.hide()
-      }, this))
-
-      if (doAnimate) this.$backdrop[0].offsetWidth // force reflow
-
-      this.$backdrop.addClass('in')
-
-      if (!callback) return
-
-      doAnimate ?
-        this.$backdrop
-          .one('bsTransitionEnd', callback)
-          .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION) :
-        callback()
-
-    } else if (!this.isShown && this.$backdrop) {
-      this.$backdrop.removeClass('in')
-
-      var callbackRemove = function () {
-        that.removeBackdrop()
-        callback && callback()
-      }
-      $.support.transition && this.$element.hasClass('fade') ?
-        this.$backdrop
-          .one('bsTransitionEnd', callbackRemove)
-          .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION) :
-        callbackRemove()
-
-    } else if (callback) {
-      callback()
-    }
-  }
-
-  // these following methods are used to handle overflowing modals
-
-  Modal.prototype.handleUpdate = function () {
-    this.adjustDialog()
-  }
-
-  Modal.prototype.adjustDialog = function () {
-    var modalIsOverflowing = this.$element[0].scrollHeight > document.documentElement.clientHeight
-
-    this.$element.css({
-      paddingLeft:  !this.bodyIsOverflowing && modalIsOverflowing ? this.scrollbarWidth : '',
-      paddingRight: this.bodyIsOverflowing && !modalIsOverflowing ? this.scrollbarWidth : ''
-    })
-  }
-
-  Modal.prototype.resetAdjustments = function () {
-    this.$element.css({
-      paddingLeft: '',
-      paddingRight: ''
-    })
-  }
-
-  Modal.prototype.checkScrollbar = function () {
-    var fullWindowWidth = window.innerWidth
-    if (!fullWindowWidth) { // workaround for missing window.innerWidth in IE8
-      var documentElementRect = document.documentElement.getBoundingClientRect()
-      fullWindowWidth = documentElementRect.right - Math.abs(documentElementRect.left)
-    }
-    this.bodyIsOverflowing = document.body.clientWidth < fullWindowWidth
-    this.scrollbarWidth = this.measureScrollbar()
-  }
-
-  Modal.prototype.setScrollbar = function () {
-    var bodyPad = parseInt((this.$body.css('padding-right') || 0), 10)
-    this.originalBodyPad = document.body.style.paddingRight || ''
-    if (this.bodyIsOverflowing) this.$body.css('padding-right', bodyPad + this.scrollbarWidth)
-  }
-
-  Modal.prototype.resetScrollbar = function () {
-    this.$body.css('padding-right', this.originalBodyPad)
-  }
-
-  Modal.prototype.measureScrollbar = function () { // thx walsh
-    var scrollDiv = document.createElement('div')
-    scrollDiv.className = 'modal-scrollbar-measure'
-    this.$body.append(scrollDiv)
-    var scrollbarWidth = scrollDiv.offsetWidth - scrollDiv.clientWidth
-    this.$body[0].removeChild(scrollDiv)
-    return scrollbarWidth
-  }
-
-
-  // MODAL PLUGIN DEFINITION
-  // =======================
-
-  function Plugin(option, _relatedTarget) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.modal')
-      var options = $.extend({}, Modal.DEFAULTS, $this.data(), typeof option == 'object' && option)
-
-      if (!data) $this.data('bs.modal', (data = new Modal(this, options)))
-      if (typeof option == 'string') data[option](_relatedTarget)
-      else if (options.show) data.show(_relatedTarget)
-    })
-  }
-
-  var old = $.fn.modal
-
-  $.fn.modal             = Plugin
-  $.fn.modal.Constructor = Modal
-
-
-  // MODAL NO CONFLICT
-  // =================
-
-  $.fn.modal.noConflict = function () {
-    $.fn.modal = old
-    return this
-  }
-
-
-  // MODAL DATA-API
-  // ==============
-
-  $(document).on('click.bs.modal.data-api', '[data-toggle="modal"]', function (e) {
-    var $this   = $(this)
-    var href    = $this.attr('href')
-    var $target = $($this.attr('data-target') || (href && href.replace(/.*(?=#[^\s]+$)/, ''))) // strip for ie7
-    var option  = $target.data('bs.modal') ? 'toggle' : $.extend({ remote: !/#/.test(href) && href }, $target.data(), $this.data())
-
-    if ($this.is('a')) e.preventDefault()
-
-    $target.one('show.bs.modal', function (showEvent) {
-      if (showEvent.isDefaultPrevented()) return // only register focus restorer if modal will actually get shown
-      $target.one('hidden.bs.modal', function () {
-        $this.is(':visible') && $this.trigger('focus')
-      })
-    })
-    Plugin.call($target, option, this)
-  })
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: tooltip.js v3.3.7
- * http://getbootstrap.com/javascript/#tooltip
- * Inspired by the original jQuery.tipsy by Jason Frame
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // TOOLTIP PUBLIC CLASS DEFINITION
-  // ===============================
-
-  var Tooltip = function (element, options) {
-    this.type       = null
-    this.options    = null
-    this.enabled    = null
-    this.timeout    = null
-    this.hoverState = null
-    this.$element   = null
-    this.inState    = null
-
-    this.init('tooltip', element, options)
-  }
-
-  Tooltip.VERSION  = '3.3.7'
-
-  Tooltip.TRANSITION_DURATION = 150
-
-  Tooltip.DEFAULTS = {
-    animation: true,
-    placement: 'top',
-    selector: false,
-    template: '<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>',
-    trigger: 'hover focus',
-    title: '',
-    delay: 0,
-    html: false,
-    container: false,
-    viewport: {
-      selector: 'body',
-      padding: 0
-    }
-  }
-
-  Tooltip.prototype.init = function (type, element, options) {
-    this.enabled   = true
-    this.type      = type
-    this.$element  = $(element)
-    this.options   = this.getOptions(options)
-    this.$viewport = this.options.viewport && $($.isFunction(this.options.viewport) ? this.options.viewport.call(this, this.$element) : (this.options.viewport.selector || this.options.viewport))
-    this.inState   = { click: false, hover: false, focus: false }
-
-    if (this.$element[0] instanceof document.constructor && !this.options.selector) {
-      throw new Error('`selector` option must be specified when initializing ' + this.type + ' on the window.document object!')
-    }
-
-    var triggers = this.options.trigger.split(' ')
-
-    for (var i = triggers.length; i--;) {
-      var trigger = triggers[i]
-
-      if (trigger == 'click') {
-        this.$element.on('click.' + this.type, this.options.selector, $.proxy(this.toggle, this))
-      } else if (trigger != 'manual') {
-        var eventIn  = trigger == 'hover' ? 'mouseenter' : 'focusin'
-        var eventOut = trigger == 'hover' ? 'mouseleave' : 'focusout'
-
-        this.$element.on(eventIn  + '.' + this.type, this.options.selector, $.proxy(this.enter, this))
-        this.$element.on(eventOut + '.' + this.type, this.options.selector, $.proxy(this.leave, this))
-      }
-    }
-
-    this.options.selector ?
-      (this._options = $.extend({}, this.options, { trigger: 'manual', selector: '' })) :
-      this.fixTitle()
-  }
-
-  Tooltip.prototype.getDefaults = function () {
-    return Tooltip.DEFAULTS
-  }
-
-  Tooltip.prototype.getOptions = function (options) {
-    options = $.extend({}, this.getDefaults(), this.$element.data(), options)
-
-    if (options.delay && typeof options.delay == 'number') {
-      options.delay = {
-        show: options.delay,
-        hide: options.delay
-      }
-    }
-
-    return options
-  }
-
-  Tooltip.prototype.getDelegateOptions = function () {
-    var options  = {}
-    var defaults = this.getDefaults()
-
-    this._options && $.each(this._options, function (key, value) {
-      if (defaults[key] != value) options[key] = value
-    })
-
-    return options
-  }
-
-  Tooltip.prototype.enter = function (obj) {
-    var self = obj instanceof this.constructor ?
-      obj : $(obj.currentTarget).data('bs.' + this.type)
-
-    if (!self) {
-      self = new this.constructor(obj.currentTarget, this.getDelegateOptions())
-      $(obj.currentTarget).data('bs.' + this.type, self)
-    }
-
-    if (obj instanceof $.Event) {
-      self.inState[obj.type == 'focusin' ? 'focus' : 'hover'] = true
-    }
-
-    if (self.tip().hasClass('in') || self.hoverState == 'in') {
-      self.hoverState = 'in'
-      return
-    }
-
-    clearTimeout(self.timeout)
-
-    self.hoverState = 'in'
-
-    if (!self.options.delay || !self.options.delay.show) return self.show()
-
-    self.timeout = setTimeout(function () {
-      if (self.hoverState == 'in') self.show()
-    }, self.options.delay.show)
-  }
-
-  Tooltip.prototype.isInStateTrue = function () {
-    for (var key in this.inState) {
-      if (this.inState[key]) return true
-    }
-
-    return false
-  }
-
-  Tooltip.prototype.leave = function (obj) {
-    var self = obj instanceof this.constructor ?
-      obj : $(obj.currentTarget).data('bs.' + this.type)
-
-    if (!self) {
-      self = new this.constructor(obj.currentTarget, this.getDelegateOptions())
-      $(obj.currentTarget).data('bs.' + this.type, self)
-    }
-
-    if (obj instanceof $.Event) {
-      self.inState[obj.type == 'focusout' ? 'focus' : 'hover'] = false
-    }
-
-    if (self.isInStateTrue()) return
-
-    clearTimeout(self.timeout)
-
-    self.hoverState = 'out'
-
-    if (!self.options.delay || !self.options.delay.hide) return self.hide()
-
-    self.timeout = setTimeout(function () {
-      if (self.hoverState == 'out') self.hide()
-    }, self.options.delay.hide)
-  }
-
-  Tooltip.prototype.show = function () {
-    var e = $.Event('show.bs.' + this.type)
-
-    if (this.hasContent() && this.enabled) {
-      this.$element.trigger(e)
-
-      var inDom = $.contains(this.$element[0].ownerDocument.documentElement, this.$element[0])
-      if (e.isDefaultPrevented() || !inDom) return
-      var that = this
-
-      var $tip = this.tip()
-
-      var tipId = this.getUID(this.type)
-
-      this.setContent()
-      $tip.attr('id', tipId)
-      this.$element.attr('aria-describedby', tipId)
-
-      if (this.options.animation) $tip.addClass('fade')
-
-      var placement = typeof this.options.placement == 'function' ?
-        this.options.placement.call(this, $tip[0], this.$element[0]) :
-        this.options.placement
-
-      var autoToken = /\s?auto?\s?/i
-      var autoPlace = autoToken.test(placement)
-      if (autoPlace) placement = placement.replace(autoToken, '') || 'top'
-
-      $tip
-        .detach()
-        .css({ top: 0, left: 0, display: 'block' })
-        .addClass(placement)
-        .data('bs.' + this.type, this)
-
-      this.options.container ? $tip.appendTo(this.options.container) : $tip.insertAfter(this.$element)
-      this.$element.trigger('inserted.bs.' + this.type)
-
-      var pos          = this.getPosition()
-      var actualWidth  = $tip[0].offsetWidth
-      var actualHeight = $tip[0].offsetHeight
-
-      if (autoPlace) {
-        var orgPlacement = placement
-        var viewportDim = this.getPosition(this.$viewport)
-
-        placement = placement == 'bottom' && pos.bottom + actualHeight > viewportDim.bottom ? 'top'    :
-                    placement == 'top'    && pos.top    - actualHeight < viewportDim.top    ? 'bottom' :
-                    placement == 'right'  && pos.right  + actualWidth  > viewportDim.width  ? 'left'   :
-                    placement == 'left'   && pos.left   - actualWidth  < viewportDim.left   ? 'right'  :
-                    placement
-
-        $tip
-          .removeClass(orgPlacement)
-          .addClass(placement)
-      }
-
-      var calculatedOffset = this.getCalculatedOffset(placement, pos, actualWidth, actualHeight)
-
-      this.applyPlacement(calculatedOffset, placement)
-
-      var complete = function () {
-        var prevHoverState = that.hoverState
-        that.$element.trigger('shown.bs.' + that.type)
-        that.hoverState = null
-
-        if (prevHoverState == 'out') that.leave(that)
-      }
-
-      $.support.transition && this.$tip.hasClass('fade') ?
-        $tip
-          .one('bsTransitionEnd', complete)
-          .emulateTransitionEnd(Tooltip.TRANSITION_DURATION) :
-        complete()
-    }
-  }
-
-  Tooltip.prototype.applyPlacement = function (offset, placement) {
-    var $tip   = this.tip()
-    var width  = $tip[0].offsetWidth
-    var height = $tip[0].offsetHeight
-
-    // manually read margins because getBoundingClientRect includes difference
-    var marginTop = parseInt($tip.css('margin-top'), 10)
-    var marginLeft = parseInt($tip.css('margin-left'), 10)
-
-    // we must check for NaN for ie 8/9
-    if (isNaN(marginTop))  marginTop  = 0
-    if (isNaN(marginLeft)) marginLeft = 0
-
-    offset.top  += marginTop
-    offset.left += marginLeft
-
-    // $.fn.offset doesn't round pixel values
-    // so we use setOffset directly with our own function B-0
-    $.offset.setOffset($tip[0], $.extend({
-      using: function (props) {
-        $tip.css({
-          top: Math.round(props.top),
-          left: Math.round(props.left)
-        })
-      }
-    }, offset), 0)
-
-    $tip.addClass('in')
-
-    // check to see if placing tip in new offset caused the tip to resize itself
-    var actualWidth  = $tip[0].offsetWidth
-    var actualHeight = $tip[0].offsetHeight
-
-    if (placement == 'top' && actualHeight != height) {
-      offset.top = offset.top + height - actualHeight
-    }
-
-    var delta = this.getViewportAdjustedDelta(placement, offset, actualWidth, actualHeight)
-
-    if (delta.left) offset.left += delta.left
-    else offset.top += delta.top
-
-    var isVertical          = /top|bottom/.test(placement)
-    var arrowDelta          = isVertical ? delta.left * 2 - width + actualWidth : delta.top * 2 - height + actualHeight
-    var arrowOffsetPosition = isVertical ? 'offsetWidth' : 'offsetHeight'
-
-    $tip.offset(offset)
-    this.replaceArrow(arrowDelta, $tip[0][arrowOffsetPosition], isVertical)
-  }
-
-  Tooltip.prototype.replaceArrow = function (delta, dimension, isVertical) {
-    this.arrow()
-      .css(isVertical ? 'left' : 'top', 50 * (1 - delta / dimension) + '%')
-      .css(isVertical ? 'top' : 'left', '')
-  }
-
-  Tooltip.prototype.setContent = function () {
-    var $tip  = this.tip()
-    var title = this.getTitle()
-
-    $tip.find('.tooltip-inner')[this.options.html ? 'html' : 'text'](title)
-    $tip.removeClass('fade in top bottom left right')
-  }
-
-  Tooltip.prototype.hide = function (callback) {
-    var that = this
-    var $tip = $(this.$tip)
-    var e    = $.Event('hide.bs.' + this.type)
-
-    function complete() {
-      if (that.hoverState != 'in') $tip.detach()
-      if (that.$element) { // TODO: Check whether guarding this code with this `if` is really necessary.
-        that.$element
-          .removeAttr('aria-describedby')
-          .trigger('hidden.bs.' + that.type)
-      }
-      callback && callback()
-    }
-
-    this.$element.trigger(e)
-
-    if (e.isDefaultPrevented()) return
-
-    $tip.removeClass('in')
-
-    $.support.transition && $tip.hasClass('fade') ?
-      $tip
-        .one('bsTransitionEnd', complete)
-        .emulateTransitionEnd(Tooltip.TRANSITION_DURATION) :
-      complete()
-
-    this.hoverState = null
-
-    return this
-  }
-
-  Tooltip.prototype.fixTitle = function () {
-    var $e = this.$element
-    if ($e.attr('title') || typeof $e.attr('data-original-title') != 'string') {
-      $e.attr('data-original-title', $e.attr('title') || '').attr('title', '')
-    }
-  }
-
-  Tooltip.prototype.hasContent = function () {
-    return this.getTitle()
-  }
-
-  Tooltip.prototype.getPosition = function ($element) {
-    $element   = $element || this.$element
-
-    var el     = $element[0]
-    var isBody = el.tagName == 'BODY'
-
-    var elRect    = el.getBoundingClientRect()
-    if (elRect.width == null) {
-      // width and height are missing in IE8, so compute them manually; see https://github.com/twbs/bootstrap/issues/14093
-      elRect = $.extend({}, elRect, { width: elRect.right - elRect.left, height: elRect.bottom - elRect.top })
-    }
-    var isSvg = window.SVGElement && el instanceof window.SVGElement
-    // Avoid using $.offset() on SVGs since it gives incorrect results in jQuery 3.
-    // See https://github.com/twbs/bootstrap/issues/20280
-    var elOffset  = isBody ? { top: 0, left: 0 } : (isSvg ? null : $element.offset())
-    var scroll    = { scroll: isBody ? document.documentElement.scrollTop || document.body.scrollTop : $element.scrollTop() }
-    var outerDims = isBody ? { width: $(window).width(), height: $(window).height() } : null
-
-    return $.extend({}, elRect, scroll, outerDims, elOffset)
-  }
-
-  Tooltip.prototype.getCalculatedOffset = function (placement, pos, actualWidth, actualHeight) {
-    return placement == 'bottom' ? { top: pos.top + pos.height,   left: pos.left + pos.width / 2 - actualWidth / 2 } :
-           placement == 'top'    ? { top: pos.top - actualHeight, left: pos.left + pos.width / 2 - actualWidth / 2 } :
-           placement == 'left'   ? { top: pos.top + pos.height / 2 - actualHeight / 2, left: pos.left - actualWidth } :
-        /* placement == 'right' */ { top: pos.top + pos.height / 2 - actualHeight / 2, left: pos.left + pos.width }
-
-  }
-
-  Tooltip.prototype.getViewportAdjustedDelta = function (placement, pos, actualWidth, actualHeight) {
-    var delta = { top: 0, left: 0 }
-    if (!this.$viewport) return delta
-
-    var viewportPadding = this.options.viewport && this.options.viewport.padding || 0
-    var viewportDimensions = this.getPosition(this.$viewport)
-
-    if (/right|left/.test(placement)) {
-      var topEdgeOffset    = pos.top - viewportPadding - viewportDimensions.scroll
-      var bottomEdgeOffset = pos.top + viewportPadding - viewportDimensions.scroll + actualHeight
-      if (topEdgeOffset < viewportDimensions.top) { // top overflow
-        delta.top = viewportDimensions.top - topEdgeOffset
-      } else if (bottomEdgeOffset > viewportDimensions.top + viewportDimensions.height) { // bottom overflow
-        delta.top = viewportDimensions.top + viewportDimensions.height - bottomEdgeOffset
-      }
-    } else {
-      var leftEdgeOffset  = pos.left - viewportPadding
-      var rightEdgeOffset = pos.left + viewportPadding + actualWidth
-      if (leftEdgeOffset < viewportDimensions.left) { // left overflow
-        delta.left = viewportDimensions.left - leftEdgeOffset
-      } else if (rightEdgeOffset > viewportDimensions.right) { // right overflow
-        delta.left = viewportDimensions.left + viewportDimensions.width - rightEdgeOffset
-      }
-    }
-
-    return delta
-  }
-
-  Tooltip.prototype.getTitle = function () {
-    var title
-    var $e = this.$element
-    var o  = this.options
-
-    title = $e.attr('data-original-title')
-      || (typeof o.title == 'function' ? o.title.call($e[0]) :  o.title)
-
-    return title
-  }
-
-  Tooltip.prototype.getUID = function (prefix) {
-    do prefix += ~~(Math.random() * 1000000)
-    while (document.getElementById(prefix))
-    return prefix
-  }
-
-  Tooltip.prototype.tip = function () {
-    if (!this.$tip) {
-      this.$tip = $(this.options.template)
-      if (this.$tip.length != 1) {
-        throw new Error(this.type + ' `template` option must consist of exactly 1 top-level element!')
-      }
-    }
-    return this.$tip
-  }
-
-  Tooltip.prototype.arrow = function () {
-    return (this.$arrow = this.$arrow || this.tip().find('.tooltip-arrow'))
-  }
-
-  Tooltip.prototype.enable = function () {
-    this.enabled = true
-  }
-
-  Tooltip.prototype.disable = function () {
-    this.enabled = false
-  }
-
-  Tooltip.prototype.toggleEnabled = function () {
-    this.enabled = !this.enabled
-  }
-
-  Tooltip.prototype.toggle = function (e) {
-    var self = this
-    if (e) {
-      self = $(e.currentTarget).data('bs.' + this.type)
-      if (!self) {
-        self = new this.constructor(e.currentTarget, this.getDelegateOptions())
-        $(e.currentTarget).data('bs.' + this.type, self)
-      }
-    }
-
-    if (e) {
-      self.inState.click = !self.inState.click
-      if (self.isInStateTrue()) self.enter(self)
-      else self.leave(self)
-    } else {
-      self.tip().hasClass('in') ? self.leave(self) : self.enter(self)
-    }
-  }
-
-  Tooltip.prototype.destroy = function () {
-    var that = this
-    clearTimeout(this.timeout)
-    this.hide(function () {
-      that.$element.off('.' + that.type).removeData('bs.' + that.type)
-      if (that.$tip) {
-        that.$tip.detach()
-      }
-      that.$tip = null
-      that.$arrow = null
-      that.$viewport = null
-      that.$element = null
-    })
-  }
-
-
-  // TOOLTIP PLUGIN DEFINITION
-  // =========================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.tooltip')
-      var options = typeof option == 'object' && option
-
-      if (!data && /destroy|hide/.test(option)) return
-      if (!data) $this.data('bs.tooltip', (data = new Tooltip(this, options)))
-      if (typeof option == 'string') data[option]()
-    })
-  }
-
-  var old = $.fn.tooltip
-
-  $.fn.tooltip             = Plugin
-  $.fn.tooltip.Constructor = Tooltip
-
-
-  // TOOLTIP NO CONFLICT
-  // ===================
-
-  $.fn.tooltip.noConflict = function () {
-    $.fn.tooltip = old
-    return this
-  }
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: popover.js v3.3.7
- * http://getbootstrap.com/javascript/#popovers
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // POPOVER PUBLIC CLASS DEFINITION
-  // ===============================
-
-  var Popover = function (element, options) {
-    this.init('popover', element, options)
-  }
-
-  if (!$.fn.tooltip) throw new Error('Popover requires tooltip.js')
-
-  Popover.VERSION  = '3.3.7'
-
-  Popover.DEFAULTS = $.extend({}, $.fn.tooltip.Constructor.DEFAULTS, {
-    placement: 'right',
-    trigger: 'click',
-    content: '',
-    template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
-  })
-
-
-  // NOTE: POPOVER EXTENDS tooltip.js
-  // ================================
-
-  Popover.prototype = $.extend({}, $.fn.tooltip.Constructor.prototype)
-
-  Popover.prototype.constructor = Popover
-
-  Popover.prototype.getDefaults = function () {
-    return Popover.DEFAULTS
-  }
-
-  Popover.prototype.setContent = function () {
-    var $tip    = this.tip()
-    var title   = this.getTitle()
-    var content = this.getContent()
-
-    $tip.find('.popover-title')[this.options.html ? 'html' : 'text'](title)
-    $tip.find('.popover-content').children().detach().end()[ // we use append for html objects to maintain js events
-      this.options.html ? (typeof content == 'string' ? 'html' : 'append') : 'text'
-    ](content)
-
-    $tip.removeClass('fade top bottom left right in')
-
-    // IE8 doesn't accept hiding via the `:empty` pseudo selector, we have to do
-    // this manually by checking the contents.
-    if (!$tip.find('.popover-title').html()) $tip.find('.popover-title').hide()
-  }
-
-  Popover.prototype.hasContent = function () {
-    return this.getTitle() || this.getContent()
-  }
-
-  Popover.prototype.getContent = function () {
-    var $e = this.$element
-    var o  = this.options
-
-    return $e.attr('data-content')
-      || (typeof o.content == 'function' ?
-            o.content.call($e[0]) :
-            o.content)
-  }
-
-  Popover.prototype.arrow = function () {
-    return (this.$arrow = this.$arrow || this.tip().find('.arrow'))
-  }
-
-
-  // POPOVER PLUGIN DEFINITION
-  // =========================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.popover')
-      var options = typeof option == 'object' && option
-
-      if (!data && /destroy|hide/.test(option)) return
-      if (!data) $this.data('bs.popover', (data = new Popover(this, options)))
-      if (typeof option == 'string') data[option]()
-    })
-  }
-
-  var old = $.fn.popover
-
-  $.fn.popover             = Plugin
-  $.fn.popover.Constructor = Popover
-
-
-  // POPOVER NO CONFLICT
-  // ===================
-
-  $.fn.popover.noConflict = function () {
-    $.fn.popover = old
-    return this
-  }
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: scrollspy.js v3.3.7
- * http://getbootstrap.com/javascript/#scrollspy
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // SCROLLSPY CLASS DEFINITION
-  // ==========================
-
-  function ScrollSpy(element, options) {
-    this.$body          = $(document.body)
-    this.$scrollElement = $(element).is(document.body) ? $(window) : $(element)
-    this.options        = $.extend({}, ScrollSpy.DEFAULTS, options)
-    this.selector       = (this.options.target || '') + ' .nav li > a'
-    this.offsets        = []
-    this.targets        = []
-    this.activeTarget   = null
-    this.scrollHeight   = 0
-
-    this.$scrollElement.on('scroll.bs.scrollspy', $.proxy(this.process, this))
-    this.refresh()
-    this.process()
-  }
-
-  ScrollSpy.VERSION  = '3.3.7'
-
-  ScrollSpy.DEFAULTS = {
-    offset: 10
-  }
-
-  ScrollSpy.prototype.getScrollHeight = function () {
-    return this.$scrollElement[0].scrollHeight || Math.max(this.$body[0].scrollHeight, document.documentElement.scrollHeight)
-  }
-
-  ScrollSpy.prototype.refresh = function () {
-    var that          = this
-    var offsetMethod  = 'offset'
-    var offsetBase    = 0
-
-    this.offsets      = []
-    this.targets      = []
-    this.scrollHeight = this.getScrollHeight()
-
-    if (!$.isWindow(this.$scrollElement[0])) {
-      offsetMethod = 'position'
-      offsetBase   = this.$scrollElement.scrollTop()
-    }
-
-    this.$body
-      .find(this.selector)
-      .map(function () {
-        var $el   = $(this)
-        var href  = $el.data('target') || $el.attr('href')
-        var $href = /^#./.test(href) && $(href)
-
-        return ($href
-          && $href.length
-          && $href.is(':visible')
-          && [[$href[offsetMethod]().top + offsetBase, href]]) || null
-      })
-      .sort(function (a, b) { return a[0] - b[0] })
-      .each(function () {
-        that.offsets.push(this[0])
-        that.targets.push(this[1])
-      })
-  }
-
-  ScrollSpy.prototype.process = function () {
-    var scrollTop    = this.$scrollElement.scrollTop() + this.options.offset
-    var scrollHeight = this.getScrollHeight()
-    var maxScroll    = this.options.offset + scrollHeight - this.$scrollElement.height()
-    var offsets      = this.offsets
-    var targets      = this.targets
-    var activeTarget = this.activeTarget
-    var i
-
-    if (this.scrollHeight != scrollHeight) {
-      this.refresh()
-    }
-
-    if (scrollTop >= maxScroll) {
-      return activeTarget != (i = targets[targets.length - 1]) && this.activate(i)
-    }
-
-    if (activeTarget && scrollTop < offsets[0]) {
-      this.activeTarget = null
-      return this.clear()
-    }
-
-    for (i = offsets.length; i--;) {
-      activeTarget != targets[i]
-        && scrollTop >= offsets[i]
-        && (offsets[i + 1] === undefined || scrollTop < offsets[i + 1])
-        && this.activate(targets[i])
-    }
-  }
-
-  ScrollSpy.prototype.activate = function (target) {
-    this.activeTarget = target
-
-    this.clear()
-
-    var selector = this.selector +
-      '[data-target="' + target + '"],' +
-      this.selector + '[href="' + target + '"]'
-
-    var active = $(selector)
-      .parents('li')
-      .addClass('active')
-
-    if (active.parent('.dropdown-menu').length) {
-      active = active
-        .closest('li.dropdown')
-        .addClass('active')
-    }
-
-    active.trigger('activate.bs.scrollspy')
-  }
-
-  ScrollSpy.prototype.clear = function () {
-    $(this.selector)
-      .parentsUntil(this.options.target, '.active')
-      .removeClass('active')
-  }
-
-
-  // SCROLLSPY PLUGIN DEFINITION
-  // ===========================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.scrollspy')
-      var options = typeof option == 'object' && option
-
-      if (!data) $this.data('bs.scrollspy', (data = new ScrollSpy(this, options)))
-      if (typeof option == 'string') data[option]()
-    })
-  }
-
-  var old = $.fn.scrollspy
-
-  $.fn.scrollspy             = Plugin
-  $.fn.scrollspy.Constructor = ScrollSpy
-
-
-  // SCROLLSPY NO CONFLICT
-  // =====================
-
-  $.fn.scrollspy.noConflict = function () {
-    $.fn.scrollspy = old
-    return this
-  }
-
-
-  // SCROLLSPY DATA-API
-  // ==================
-
-  $(window).on('load.bs.scrollspy.data-api', function () {
-    $('[data-spy="scroll"]').each(function () {
-      var $spy = $(this)
-      Plugin.call($spy, $spy.data())
-    })
-  })
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: tab.js v3.3.7
- * http://getbootstrap.com/javascript/#tabs
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // TAB CLASS DEFINITION
-  // ====================
-
-  var Tab = function (element) {
-    // jscs:disable requireDollarBeforejQueryAssignment
-    this.element = $(element)
-    // jscs:enable requireDollarBeforejQueryAssignment
-  }
-
-  Tab.VERSION = '3.3.7'
-
-  Tab.TRANSITION_DURATION = 150
-
-  Tab.prototype.show = function () {
-    var $this    = this.element
-    var $ul      = $this.closest('ul:not(.dropdown-menu)')
-    var selector = $this.data('target')
-
-    if (!selector) {
-      selector = $this.attr('href')
-      selector = selector && selector.replace(/.*(?=#[^\s]*$)/, '') // strip for ie7
-    }
-
-    if ($this.parent('li').hasClass('active')) return
-
-    var $previous = $ul.find('.active:last a')
-    var hideEvent = $.Event('hide.bs.tab', {
-      relatedTarget: $this[0]
-    })
-    var showEvent = $.Event('show.bs.tab', {
-      relatedTarget: $previous[0]
-    })
-
-    $previous.trigger(hideEvent)
-    $this.trigger(showEvent)
-
-    if (showEvent.isDefaultPrevented() || hideEvent.isDefaultPrevented()) return
-
-    var $target = $(selector)
-
-    this.activate($this.closest('li'), $ul)
-    this.activate($target, $target.parent(), function () {
-      $previous.trigger({
-        type: 'hidden.bs.tab',
-        relatedTarget: $this[0]
-      })
-      $this.trigger({
-        type: 'shown.bs.tab',
-        relatedTarget: $previous[0]
-      })
-    })
-  }
-
-  Tab.prototype.activate = function (element, container, callback) {
-    var $active    = container.find('> .active')
-    var transition = callback
-      && $.support.transition
-      && ($active.length && $active.hasClass('fade') || !!container.find('> .fade').length)
-
-    function next() {
-      $active
-        .removeClass('active')
-        .find('> .dropdown-menu > .active')
-          .removeClass('active')
-        .end()
-        .find('[data-toggle="tab"]')
-          .attr('aria-expanded', false)
-
-      element
-        .addClass('active')
-        .find('[data-toggle="tab"]')
-          .attr('aria-expanded', true)
-
-      if (transition) {
-        element[0].offsetWidth // reflow for transition
-        element.addClass('in')
-      } else {
-        element.removeClass('fade')
-      }
-
-      if (element.parent('.dropdown-menu').length) {
-        element
-          .closest('li.dropdown')
-            .addClass('active')
-          .end()
-          .find('[data-toggle="tab"]')
-            .attr('aria-expanded', true)
-      }
-
-      callback && callback()
-    }
-
-    $active.length && transition ?
-      $active
-        .one('bsTransitionEnd', next)
-        .emulateTransitionEnd(Tab.TRANSITION_DURATION) :
-      next()
-
-    $active.removeClass('in')
-  }
-
-
-  // TAB PLUGIN DEFINITION
-  // =====================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this = $(this)
-      var data  = $this.data('bs.tab')
-
-      if (!data) $this.data('bs.tab', (data = new Tab(this)))
-      if (typeof option == 'string') data[option]()
-    })
-  }
-
-  var old = $.fn.tab
-
-  $.fn.tab             = Plugin
-  $.fn.tab.Constructor = Tab
-
-
-  // TAB NO CONFLICT
-  // ===============
-
-  $.fn.tab.noConflict = function () {
-    $.fn.tab = old
-    return this
-  }
-
-
-  // TAB DATA-API
-  // ============
-
-  var clickHandler = function (e) {
-    e.preventDefault()
-    Plugin.call($(this), 'show')
-  }
-
-  $(document)
-    .on('click.bs.tab.data-api', '[data-toggle="tab"]', clickHandler)
-    .on('click.bs.tab.data-api', '[data-toggle="pill"]', clickHandler)
-
-}(jQuery);
-
-/* ========================================================================
- * Bootstrap: affix.js v3.3.7
- * http://getbootstrap.com/javascript/#affix
- * ========================================================================
- * Copyright 2011-2016 Twitter, Inc.
- * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
- * ======================================================================== */
-
-
-+function ($) {
-  'use strict';
-
-  // AFFIX CLASS DEFINITION
-  // ======================
-
-  var Affix = function (element, options) {
-    this.options = $.extend({}, Affix.DEFAULTS, options)
-
-    this.$target = $(this.options.target)
-      .on('scroll.bs.affix.data-api', $.proxy(this.checkPosition, this))
-      .on('click.bs.affix.data-api',  $.proxy(this.checkPositionWithEventLoop, this))
-
-    this.$element     = $(element)
-    this.affixed      = null
-    this.unpin        = null
-    this.pinnedOffset = null
-
-    this.checkPosition()
-  }
-
-  Affix.VERSION  = '3.3.7'
-
-  Affix.RESET    = 'affix affix-top affix-bottom'
-
-  Affix.DEFAULTS = {
-    offset: 0,
-    target: window
-  }
-
-  Affix.prototype.getState = function (scrollHeight, height, offsetTop, offsetBottom) {
-    var scrollTop    = this.$target.scrollTop()
-    var position     = this.$element.offset()
-    var targetHeight = this.$target.height()
-
-    if (offsetTop != null && this.affixed == 'top') return scrollTop < offsetTop ? 'top' : false
-
-    if (this.affixed == 'bottom') {
-      if (offsetTop != null) return (scrollTop + this.unpin <= position.top) ? false : 'bottom'
-      return (scrollTop + targetHeight <= scrollHeight - offsetBottom) ? false : 'bottom'
-    }
-
-    var initializing   = this.affixed == null
-    var colliderTop    = initializing ? scrollTop : position.top
-    var colliderHeight = initializing ? targetHeight : height
-
-    if (offsetTop != null && scrollTop <= offsetTop) return 'top'
-    if (offsetBottom != null && (colliderTop + colliderHeight >= scrollHeight - offsetBottom)) return 'bottom'
-
-    return false
-  }
-
-  Affix.prototype.getPinnedOffset = function () {
-    if (this.pinnedOffset) return this.pinnedOffset
-    this.$element.removeClass(Affix.RESET).addClass('affix')
-    var scrollTop = this.$target.scrollTop()
-    var position  = this.$element.offset()
-    return (this.pinnedOffset = position.top - scrollTop)
-  }
-
-  Affix.prototype.checkPositionWithEventLoop = function () {
-    setTimeout($.proxy(this.checkPosition, this), 1)
-  }
-
-  Affix.prototype.checkPosition = function () {
-    if (!this.$element.is(':visible')) return
-
-    var height       = this.$element.height()
-    var offset       = this.options.offset
-    var offsetTop    = offset.top
-    var offsetBottom = offset.bottom
-    var scrollHeight = Math.max($(document).height(), $(document.body).height())
-
-    if (typeof offset != 'object')         offsetBottom = offsetTop = offset
-    if (typeof offsetTop == 'function')    offsetTop    = offset.top(this.$element)
-    if (typeof offsetBottom == 'function') offsetBottom = offset.bottom(this.$element)
-
-    var affix = this.getState(scrollHeight, height, offsetTop, offsetBottom)
-
-    if (this.affixed != affix) {
-      if (this.unpin != null) this.$element.css('top', '')
-
-      var affixType = 'affix' + (affix ? '-' + affix : '')
-      var e         = $.Event(affixType + '.bs.affix')
-
-      this.$element.trigger(e)
-
-      if (e.isDefaultPrevented()) return
-
-      this.affixed = affix
-      this.unpin = affix == 'bottom' ? this.getPinnedOffset() : null
-
-      this.$element
-        .removeClass(Affix.RESET)
-        .addClass(affixType)
-        .trigger(affixType.replace('affix', 'affixed') + '.bs.affix')
-    }
-
-    if (affix == 'bottom') {
-      this.$element.offset({
-        top: scrollHeight - height - offsetBottom
-      })
-    }
-  }
-
-
-  // AFFIX PLUGIN DEFINITION
-  // =======================
-
-  function Plugin(option) {
-    return this.each(function () {
-      var $this   = $(this)
-      var data    = $this.data('bs.affix')
-      var options = typeof option == 'object' && option
-
-      if (!data) $this.data('bs.affix', (data = new Affix(this, options)))
-      if (typeof option == 'string') data[option]()
-    })
-  }
-
-  var old = $.fn.affix
-
-  $.fn.affix             = Plugin
-  $.fn.affix.Constructor = Affix
-
-
-  // AFFIX NO CONFLICT
-  // =================
-
-  $.fn.affix.noConflict = function () {
-    $.fn.affix = old
-    return this
-  }
-
-
-  // AFFIX DATA-API
-  // ==============
-
-  $(window).on('load', function () {
-    $('[data-spy="affix"]').each(function () {
-      var $spy = $(this)
-      var data = $spy.data()
-
-      data.offset = data.offset || {}
-
-      if (data.offsetBottom != null) data.offset.bottom = data.offsetBottom
-      if (data.offsetTop    != null) data.offset.top    = data.offsetTop
-
-      Plugin.call($spy, data)
-    })
-  })
-
-}(jQuery);
-
-
-/***/ },
-/* 6 */
-/***/ function(module, exports) {
-
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-/* export default {
-     mounted() {
-         console.log('Component ready.')
-     }
- }*/
-
-
-/***/ },
-/* 7 */
-/***/ function(module, exports, __webpack_require__) {
-
-"use strict";
-//
-//
-//
-//
-//
-//
-//
-
-/* harmony default export */ exports["default"] = {
-    props: ['errors'],
-};
-
-
-/***/ },
-/* 8 */
-/***/ function(module, exports) {
-
-Vue.prototype.routeUrl = function(url, replacements){
-
-    url = url.replace(/\w+/g, function(all) { return replacements[all] || all; });
-    return url;
-}
-
-
-/***/ },
-/* 9 */
-/***/ function(module, exports) {
-
-/**
- * Created by admin1 on 26/12/16.
- */
-
-$(function() {
-
-    $("form.ajax-form").on("submit", function () {
-
-        var _this = $(this);
-
-             _this.find('.js-submit').attr('disabled', true).text('Loading..');
-
-            _this.ajaxSubmit({
-                success: function (data) {
-
-                    if(data.status == 'success')
-                    {
-                        if (data.redirect_url) {
-
-                            window.location = data.redirect_url
-                            return true;
-                        }
-
-                        _this[0].reset();
-                        _this.find('.js-error').removeClass('alert alert-danger');
-                        _this.find('.js-error').addClass('alert alert-success').html(data.details).show();
-                        _this.find('.js-submit').attr('disabled', false).text('Submit');
-                    }
-
-
-
-                    if (data.status == 'error') {
-                        _this.find('.js-submit').attr('disabled', false).text('Submit');
-
-                        //var errors = $.parseJSON(data.details);
-                        var errors = data.details;
-
-                        var errorString = '';
-                        $.each(errors, function (key, value) {
-                            errorString += '<li>' + value + '</li>';
-                        });
-                        errorString = '<ul>' + errorString + '</ul>';
-                        _this.find('.js-error').removeClass('alert alert-success');
-                        _this.find('.js-error').addClass('alert alert-danger').html(errorString).show();
-                    }
-
-                },
-                error: function (data) {
-
-                    var errors = $.parseJSON(data.responseText);
-
-                    var errorString = '';
-                    $.each(errors.details, function (key, value) {
-                        errorString += '<li>' + value + '</li>';
-                    });
-                    errorString = '<ul>' + errorString + '</ul>';
-                    _this.find('.js-error').removeClass('alert alert-success');
-                    _this.find('.js-error').addClass('alert alert-danger').html(errorString).show();
-                    _this.find('.js-submit').attr('disabled', false).text('Submit');
-                }
-
-            });
-            return false;
-
-    })
-
-});
-
-
-/***/ },
-/* 10 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
@@ -12966,7 +10291,12175 @@ return jQuery;
 
 
 /***/ },
+/* 1 */
+/***/ function(module, exports, __webpack_require__) {
+
+
+window._ = __webpack_require__(14);
+
+/**
+ * We'll load jQuery and the Bootstrap jQuery plugin which provides support
+ * for JavaScript based Bootstrap features such as modals and tabs. This
+ * code may be modified to fit the specific needs of your application.
+ */
+
+window.$ = window.jQuery = __webpack_require__(0);
+window.hammer = __webpack_require__(12);
+
+
+__webpack_require__(4);
+
+//require('../../../node_modules/jquery-form/jquery.form.js');
+//require('../../../node_modules/tinymce/tinymce.min.js');
+
+/**
+ * Vue is a modern JavaScript library for building interactive web interfaces
+ * using reactive data binding and reusable components. Vue's API is clean
+ * and simple, leaving you to focus on building your next great project.
+ */
+
+window.Vue = __webpack_require__(16);
+__webpack_require__(15);
+/*const config = {
+    errorBagName: 'vErrors', // change if property conflicts.
+    fieldsBagName: 'fields',
+    delay: 0,
+    locale: 'en',
+    dictionary: null,
+    strict: true
+};
+
+Vue.use(require('vee-validate'), config);*/
+
+
+/**
+ * We'll register a HTTP interceptor to attach the "CSRF" header to each of
+ * the outgoing requests issued by this application. The CSRF middleware
+ * included with Laravel will automatically verify the header's value.
+ */
+
+Vue.http.interceptors.push(function (request, next) {
+    request.headers.set('X-CSRF-TOKEN', Laravel.csrfToken);
+    next();
+});
+
+/**
+ * Echo exposes an expressive API for subscribing to channels and listening
+ * for events that are broadcast by Laravel. Echo and event broadcasting
+ * allows your team to easily build robust real-time web applications.
+ */
+
+// import Echo from "laravel-echo"
+
+// window.Echo = new Echo({
+//     broadcaster: 'pusher',
+//     key: 'your-pusher-key'
+// });
+
+
+/***/ },
+/* 2 */
+/***/ function(module, exports, __webpack_require__) {
+
+//require('./jquery.form');
+
+__webpack_require__(5);
+__webpack_require__(9);
+
+// Placeholdem = require('./placeholdem.min');
+//require("imports?window=>{}!hammer")
+//require("./rs-plugin/js/jquery.themepunch.plugins.min?window=>global!hammer")
+
+
+__webpack_require__(7);
+
+__webpack_require__(8);
+
+//require('./waypoints.min');
+//require('./scripts');
+// require('imports-loader?this=>window!./rs-plugin/js/jquery.themepunch.revolution.min');
+// require('imports-loader?this=>window!./waypoints.min');
+__webpack_require__(13);
+
+
+/*
+
+    <script src="assets/js/slick.min.js"></script>
+    <script src="assets/js/placeholdem.min.js"></script>
+    <script src="assets/js/rs-plugin/js/jquery.themepunch.plugins.min.js"></script>
+    <script src="assets/js/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
+    <script src="assets/js/waypoints.min.js"></script>
+    <script src="assets/js/scripts.js"></script>*/
+
+
+/***/ },
+/* 3 */
+/***/ function(module, exports, __webpack_require__) {
+
+__webpack_require__(11);
+
+
+/***/ },
+/* 4 */
+/***/ function(module, exports) {
+
+/*!
+ * Bootstrap v3.3.7 (http://getbootstrap.com)
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under the MIT license
+ */
+
+if (typeof jQuery === 'undefined') {
+  throw new Error('Bootstrap\'s JavaScript requires jQuery')
+}
+
++function ($) {
+  'use strict';
+  var version = $.fn.jquery.split(' ')[0].split('.')
+  if ((version[0] < 2 && version[1] < 9) || (version[0] == 1 && version[1] == 9 && version[2] < 1) || (version[0] > 3)) {
+    throw new Error('Bootstrap\'s JavaScript requires jQuery version 1.9.1 or higher, but lower than version 4')
+  }
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: transition.js v3.3.7
+ * http://getbootstrap.com/javascript/#transitions
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // CSS TRANSITION SUPPORT (Shoutout: http://www.modernizr.com/)
+  // ============================================================
+
+  function transitionEnd() {
+    var el = document.createElement('bootstrap')
+
+    var transEndEventNames = {
+      WebkitTransition : 'webkitTransitionEnd',
+      MozTransition    : 'transitionend',
+      OTransition      : 'oTransitionEnd otransitionend',
+      transition       : 'transitionend'
+    }
+
+    for (var name in transEndEventNames) {
+      if (el.style[name] !== undefined) {
+        return { end: transEndEventNames[name] }
+      }
+    }
+
+    return false // explicit for ie8 (  ._.)
+  }
+
+  // http://blog.alexmaccaw.com/css-transitions
+  $.fn.emulateTransitionEnd = function (duration) {
+    var called = false
+    var $el = this
+    $(this).one('bsTransitionEnd', function () { called = true })
+    var callback = function () { if (!called) $($el).trigger($.support.transition.end) }
+    setTimeout(callback, duration)
+    return this
+  }
+
+  $(function () {
+    $.support.transition = transitionEnd()
+
+    if (!$.support.transition) return
+
+    $.event.special.bsTransitionEnd = {
+      bindType: $.support.transition.end,
+      delegateType: $.support.transition.end,
+      handle: function (e) {
+        if ($(e.target).is(this)) return e.handleObj.handler.apply(this, arguments)
+      }
+    }
+  })
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: alert.js v3.3.7
+ * http://getbootstrap.com/javascript/#alerts
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // ALERT CLASS DEFINITION
+  // ======================
+
+  var dismiss = '[data-dismiss="alert"]'
+  var Alert   = function (el) {
+    $(el).on('click', dismiss, this.close)
+  }
+
+  Alert.VERSION = '3.3.7'
+
+  Alert.TRANSITION_DURATION = 150
+
+  Alert.prototype.close = function (e) {
+    var $this    = $(this)
+    var selector = $this.attr('data-target')
+
+    if (!selector) {
+      selector = $this.attr('href')
+      selector = selector && selector.replace(/.*(?=#[^\s]*$)/, '') // strip for ie7
+    }
+
+    var $parent = $(selector === '#' ? [] : selector)
+
+    if (e) e.preventDefault()
+
+    if (!$parent.length) {
+      $parent = $this.closest('.alert')
+    }
+
+    $parent.trigger(e = $.Event('close.bs.alert'))
+
+    if (e.isDefaultPrevented()) return
+
+    $parent.removeClass('in')
+
+    function removeElement() {
+      // detach from parent, fire event then clean up data
+      $parent.detach().trigger('closed.bs.alert').remove()
+    }
+
+    $.support.transition && $parent.hasClass('fade') ?
+      $parent
+        .one('bsTransitionEnd', removeElement)
+        .emulateTransitionEnd(Alert.TRANSITION_DURATION) :
+      removeElement()
+  }
+
+
+  // ALERT PLUGIN DEFINITION
+  // =======================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this = $(this)
+      var data  = $this.data('bs.alert')
+
+      if (!data) $this.data('bs.alert', (data = new Alert(this)))
+      if (typeof option == 'string') data[option].call($this)
+    })
+  }
+
+  var old = $.fn.alert
+
+  $.fn.alert             = Plugin
+  $.fn.alert.Constructor = Alert
+
+
+  // ALERT NO CONFLICT
+  // =================
+
+  $.fn.alert.noConflict = function () {
+    $.fn.alert = old
+    return this
+  }
+
+
+  // ALERT DATA-API
+  // ==============
+
+  $(document).on('click.bs.alert.data-api', dismiss, Alert.prototype.close)
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: button.js v3.3.7
+ * http://getbootstrap.com/javascript/#buttons
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // BUTTON PUBLIC CLASS DEFINITION
+  // ==============================
+
+  var Button = function (element, options) {
+    this.$element  = $(element)
+    this.options   = $.extend({}, Button.DEFAULTS, options)
+    this.isLoading = false
+  }
+
+  Button.VERSION  = '3.3.7'
+
+  Button.DEFAULTS = {
+    loadingText: 'loading...'
+  }
+
+  Button.prototype.setState = function (state) {
+    var d    = 'disabled'
+    var $el  = this.$element
+    var val  = $el.is('input') ? 'val' : 'html'
+    var data = $el.data()
+
+    state += 'Text'
+
+    if (data.resetText == null) $el.data('resetText', $el[val]())
+
+    // push to event loop to allow forms to submit
+    setTimeout($.proxy(function () {
+      $el[val](data[state] == null ? this.options[state] : data[state])
+
+      if (state == 'loadingText') {
+        this.isLoading = true
+        $el.addClass(d).attr(d, d).prop(d, true)
+      } else if (this.isLoading) {
+        this.isLoading = false
+        $el.removeClass(d).removeAttr(d).prop(d, false)
+      }
+    }, this), 0)
+  }
+
+  Button.prototype.toggle = function () {
+    var changed = true
+    var $parent = this.$element.closest('[data-toggle="buttons"]')
+
+    if ($parent.length) {
+      var $input = this.$element.find('input')
+      if ($input.prop('type') == 'radio') {
+        if ($input.prop('checked')) changed = false
+        $parent.find('.active').removeClass('active')
+        this.$element.addClass('active')
+      } else if ($input.prop('type') == 'checkbox') {
+        if (($input.prop('checked')) !== this.$element.hasClass('active')) changed = false
+        this.$element.toggleClass('active')
+      }
+      $input.prop('checked', this.$element.hasClass('active'))
+      if (changed) $input.trigger('change')
+    } else {
+      this.$element.attr('aria-pressed', !this.$element.hasClass('active'))
+      this.$element.toggleClass('active')
+    }
+  }
+
+
+  // BUTTON PLUGIN DEFINITION
+  // ========================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.button')
+      var options = typeof option == 'object' && option
+
+      if (!data) $this.data('bs.button', (data = new Button(this, options)))
+
+      if (option == 'toggle') data.toggle()
+      else if (option) data.setState(option)
+    })
+  }
+
+  var old = $.fn.button
+
+  $.fn.button             = Plugin
+  $.fn.button.Constructor = Button
+
+
+  // BUTTON NO CONFLICT
+  // ==================
+
+  $.fn.button.noConflict = function () {
+    $.fn.button = old
+    return this
+  }
+
+
+  // BUTTON DATA-API
+  // ===============
+
+  $(document)
+    .on('click.bs.button.data-api', '[data-toggle^="button"]', function (e) {
+      var $btn = $(e.target).closest('.btn')
+      Plugin.call($btn, 'toggle')
+      if (!($(e.target).is('input[type="radio"], input[type="checkbox"]'))) {
+        // Prevent double click on radios, and the double selections (so cancellation) on checkboxes
+        e.preventDefault()
+        // The target component still receive the focus
+        if ($btn.is('input,button')) $btn.trigger('focus')
+        else $btn.find('input:visible,button:visible').first().trigger('focus')
+      }
+    })
+    .on('focus.bs.button.data-api blur.bs.button.data-api', '[data-toggle^="button"]', function (e) {
+      $(e.target).closest('.btn').toggleClass('focus', /^focus(in)?$/.test(e.type))
+    })
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: carousel.js v3.3.7
+ * http://getbootstrap.com/javascript/#carousel
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // CAROUSEL CLASS DEFINITION
+  // =========================
+
+  var Carousel = function (element, options) {
+    this.$element    = $(element)
+    this.$indicators = this.$element.find('.carousel-indicators')
+    this.options     = options
+    this.paused      = null
+    this.sliding     = null
+    this.interval    = null
+    this.$active     = null
+    this.$items      = null
+
+    this.options.keyboard && this.$element.on('keydown.bs.carousel', $.proxy(this.keydown, this))
+
+    this.options.pause == 'hover' && !('ontouchstart' in document.documentElement) && this.$element
+      .on('mouseenter.bs.carousel', $.proxy(this.pause, this))
+      .on('mouseleave.bs.carousel', $.proxy(this.cycle, this))
+  }
+
+  Carousel.VERSION  = '3.3.7'
+
+  Carousel.TRANSITION_DURATION = 600
+
+  Carousel.DEFAULTS = {
+    interval: 5000,
+    pause: 'hover',
+    wrap: true,
+    keyboard: true
+  }
+
+  Carousel.prototype.keydown = function (e) {
+    if (/input|textarea/i.test(e.target.tagName)) return
+    switch (e.which) {
+      case 37: this.prev(); break
+      case 39: this.next(); break
+      default: return
+    }
+
+    e.preventDefault()
+  }
+
+  Carousel.prototype.cycle = function (e) {
+    e || (this.paused = false)
+
+    this.interval && clearInterval(this.interval)
+
+    this.options.interval
+      && !this.paused
+      && (this.interval = setInterval($.proxy(this.next, this), this.options.interval))
+
+    return this
+  }
+
+  Carousel.prototype.getItemIndex = function (item) {
+    this.$items = item.parent().children('.item')
+    return this.$items.index(item || this.$active)
+  }
+
+  Carousel.prototype.getItemForDirection = function (direction, active) {
+    var activeIndex = this.getItemIndex(active)
+    var willWrap = (direction == 'prev' && activeIndex === 0)
+                || (direction == 'next' && activeIndex == (this.$items.length - 1))
+    if (willWrap && !this.options.wrap) return active
+    var delta = direction == 'prev' ? -1 : 1
+    var itemIndex = (activeIndex + delta) % this.$items.length
+    return this.$items.eq(itemIndex)
+  }
+
+  Carousel.prototype.to = function (pos) {
+    var that        = this
+    var activeIndex = this.getItemIndex(this.$active = this.$element.find('.item.active'))
+
+    if (pos > (this.$items.length - 1) || pos < 0) return
+
+    if (this.sliding)       return this.$element.one('slid.bs.carousel', function () { that.to(pos) }) // yes, "slid"
+    if (activeIndex == pos) return this.pause().cycle()
+
+    return this.slide(pos > activeIndex ? 'next' : 'prev', this.$items.eq(pos))
+  }
+
+  Carousel.prototype.pause = function (e) {
+    e || (this.paused = true)
+
+    if (this.$element.find('.next, .prev').length && $.support.transition) {
+      this.$element.trigger($.support.transition.end)
+      this.cycle(true)
+    }
+
+    this.interval = clearInterval(this.interval)
+
+    return this
+  }
+
+  Carousel.prototype.next = function () {
+    if (this.sliding) return
+    return this.slide('next')
+  }
+
+  Carousel.prototype.prev = function () {
+    if (this.sliding) return
+    return this.slide('prev')
+  }
+
+  Carousel.prototype.slide = function (type, next) {
+    var $active   = this.$element.find('.item.active')
+    var $next     = next || this.getItemForDirection(type, $active)
+    var isCycling = this.interval
+    var direction = type == 'next' ? 'left' : 'right'
+    var that      = this
+
+    if ($next.hasClass('active')) return (this.sliding = false)
+
+    var relatedTarget = $next[0]
+    var slideEvent = $.Event('slide.bs.carousel', {
+      relatedTarget: relatedTarget,
+      direction: direction
+    })
+    this.$element.trigger(slideEvent)
+    if (slideEvent.isDefaultPrevented()) return
+
+    this.sliding = true
+
+    isCycling && this.pause()
+
+    if (this.$indicators.length) {
+      this.$indicators.find('.active').removeClass('active')
+      var $nextIndicator = $(this.$indicators.children()[this.getItemIndex($next)])
+      $nextIndicator && $nextIndicator.addClass('active')
+    }
+
+    var slidEvent = $.Event('slid.bs.carousel', { relatedTarget: relatedTarget, direction: direction }) // yes, "slid"
+    if ($.support.transition && this.$element.hasClass('slide')) {
+      $next.addClass(type)
+      $next[0].offsetWidth // force reflow
+      $active.addClass(direction)
+      $next.addClass(direction)
+      $active
+        .one('bsTransitionEnd', function () {
+          $next.removeClass([type, direction].join(' ')).addClass('active')
+          $active.removeClass(['active', direction].join(' '))
+          that.sliding = false
+          setTimeout(function () {
+            that.$element.trigger(slidEvent)
+          }, 0)
+        })
+        .emulateTransitionEnd(Carousel.TRANSITION_DURATION)
+    } else {
+      $active.removeClass('active')
+      $next.addClass('active')
+      this.sliding = false
+      this.$element.trigger(slidEvent)
+    }
+
+    isCycling && this.cycle()
+
+    return this
+  }
+
+
+  // CAROUSEL PLUGIN DEFINITION
+  // ==========================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.carousel')
+      var options = $.extend({}, Carousel.DEFAULTS, $this.data(), typeof option == 'object' && option)
+      var action  = typeof option == 'string' ? option : options.slide
+
+      if (!data) $this.data('bs.carousel', (data = new Carousel(this, options)))
+      if (typeof option == 'number') data.to(option)
+      else if (action) data[action]()
+      else if (options.interval) data.pause().cycle()
+    })
+  }
+
+  var old = $.fn.carousel
+
+  $.fn.carousel             = Plugin
+  $.fn.carousel.Constructor = Carousel
+
+
+  // CAROUSEL NO CONFLICT
+  // ====================
+
+  $.fn.carousel.noConflict = function () {
+    $.fn.carousel = old
+    return this
+  }
+
+
+  // CAROUSEL DATA-API
+  // =================
+
+  var clickHandler = function (e) {
+    var href
+    var $this   = $(this)
+    var $target = $($this.attr('data-target') || (href = $this.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '')) // strip for ie7
+    if (!$target.hasClass('carousel')) return
+    var options = $.extend({}, $target.data(), $this.data())
+    var slideIndex = $this.attr('data-slide-to')
+    if (slideIndex) options.interval = false
+
+    Plugin.call($target, options)
+
+    if (slideIndex) {
+      $target.data('bs.carousel').to(slideIndex)
+    }
+
+    e.preventDefault()
+  }
+
+  $(document)
+    .on('click.bs.carousel.data-api', '[data-slide]', clickHandler)
+    .on('click.bs.carousel.data-api', '[data-slide-to]', clickHandler)
+
+  $(window).on('load', function () {
+    $('[data-ride="carousel"]').each(function () {
+      var $carousel = $(this)
+      Plugin.call($carousel, $carousel.data())
+    })
+  })
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: collapse.js v3.3.7
+ * http://getbootstrap.com/javascript/#collapse
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+/* jshint latedef: false */
+
++function ($) {
+  'use strict';
+
+  // COLLAPSE PUBLIC CLASS DEFINITION
+  // ================================
+
+  var Collapse = function (element, options) {
+    this.$element      = $(element)
+    this.options       = $.extend({}, Collapse.DEFAULTS, options)
+    this.$trigger      = $('[data-toggle="collapse"][href="#' + element.id + '"],' +
+                           '[data-toggle="collapse"][data-target="#' + element.id + '"]')
+    this.transitioning = null
+
+    if (this.options.parent) {
+      this.$parent = this.getParent()
+    } else {
+      this.addAriaAndCollapsedClass(this.$element, this.$trigger)
+    }
+
+    if (this.options.toggle) this.toggle()
+  }
+
+  Collapse.VERSION  = '3.3.7'
+
+  Collapse.TRANSITION_DURATION = 350
+
+  Collapse.DEFAULTS = {
+    toggle: true
+  }
+
+  Collapse.prototype.dimension = function () {
+    var hasWidth = this.$element.hasClass('width')
+    return hasWidth ? 'width' : 'height'
+  }
+
+  Collapse.prototype.show = function () {
+    if (this.transitioning || this.$element.hasClass('in')) return
+
+    var activesData
+    var actives = this.$parent && this.$parent.children('.panel').children('.in, .collapsing')
+
+    if (actives && actives.length) {
+      activesData = actives.data('bs.collapse')
+      if (activesData && activesData.transitioning) return
+    }
+
+    var startEvent = $.Event('show.bs.collapse')
+    this.$element.trigger(startEvent)
+    if (startEvent.isDefaultPrevented()) return
+
+    if (actives && actives.length) {
+      Plugin.call(actives, 'hide')
+      activesData || actives.data('bs.collapse', null)
+    }
+
+    var dimension = this.dimension()
+
+    this.$element
+      .removeClass('collapse')
+      .addClass('collapsing')[dimension](0)
+      .attr('aria-expanded', true)
+
+    this.$trigger
+      .removeClass('collapsed')
+      .attr('aria-expanded', true)
+
+    this.transitioning = 1
+
+    var complete = function () {
+      this.$element
+        .removeClass('collapsing')
+        .addClass('collapse in')[dimension]('')
+      this.transitioning = 0
+      this.$element
+        .trigger('shown.bs.collapse')
+    }
+
+    if (!$.support.transition) return complete.call(this)
+
+    var scrollSize = $.camelCase(['scroll', dimension].join('-'))
+
+    this.$element
+      .one('bsTransitionEnd', $.proxy(complete, this))
+      .emulateTransitionEnd(Collapse.TRANSITION_DURATION)[dimension](this.$element[0][scrollSize])
+  }
+
+  Collapse.prototype.hide = function () {
+    if (this.transitioning || !this.$element.hasClass('in')) return
+
+    var startEvent = $.Event('hide.bs.collapse')
+    this.$element.trigger(startEvent)
+    if (startEvent.isDefaultPrevented()) return
+
+    var dimension = this.dimension()
+
+    this.$element[dimension](this.$element[dimension]())[0].offsetHeight
+
+    this.$element
+      .addClass('collapsing')
+      .removeClass('collapse in')
+      .attr('aria-expanded', false)
+
+    this.$trigger
+      .addClass('collapsed')
+      .attr('aria-expanded', false)
+
+    this.transitioning = 1
+
+    var complete = function () {
+      this.transitioning = 0
+      this.$element
+        .removeClass('collapsing')
+        .addClass('collapse')
+        .trigger('hidden.bs.collapse')
+    }
+
+    if (!$.support.transition) return complete.call(this)
+
+    this.$element
+      [dimension](0)
+      .one('bsTransitionEnd', $.proxy(complete, this))
+      .emulateTransitionEnd(Collapse.TRANSITION_DURATION)
+  }
+
+  Collapse.prototype.toggle = function () {
+    this[this.$element.hasClass('in') ? 'hide' : 'show']()
+  }
+
+  Collapse.prototype.getParent = function () {
+    return $(this.options.parent)
+      .find('[data-toggle="collapse"][data-parent="' + this.options.parent + '"]')
+      .each($.proxy(function (i, element) {
+        var $element = $(element)
+        this.addAriaAndCollapsedClass(getTargetFromTrigger($element), $element)
+      }, this))
+      .end()
+  }
+
+  Collapse.prototype.addAriaAndCollapsedClass = function ($element, $trigger) {
+    var isOpen = $element.hasClass('in')
+
+    $element.attr('aria-expanded', isOpen)
+    $trigger
+      .toggleClass('collapsed', !isOpen)
+      .attr('aria-expanded', isOpen)
+  }
+
+  function getTargetFromTrigger($trigger) {
+    var href
+    var target = $trigger.attr('data-target')
+      || (href = $trigger.attr('href')) && href.replace(/.*(?=#[^\s]+$)/, '') // strip for ie7
+
+    return $(target)
+  }
+
+
+  // COLLAPSE PLUGIN DEFINITION
+  // ==========================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.collapse')
+      var options = $.extend({}, Collapse.DEFAULTS, $this.data(), typeof option == 'object' && option)
+
+      if (!data && options.toggle && /show|hide/.test(option)) options.toggle = false
+      if (!data) $this.data('bs.collapse', (data = new Collapse(this, options)))
+      if (typeof option == 'string') data[option]()
+    })
+  }
+
+  var old = $.fn.collapse
+
+  $.fn.collapse             = Plugin
+  $.fn.collapse.Constructor = Collapse
+
+
+  // COLLAPSE NO CONFLICT
+  // ====================
+
+  $.fn.collapse.noConflict = function () {
+    $.fn.collapse = old
+    return this
+  }
+
+
+  // COLLAPSE DATA-API
+  // =================
+
+  $(document).on('click.bs.collapse.data-api', '[data-toggle="collapse"]', function (e) {
+    var $this   = $(this)
+
+    if (!$this.attr('data-target')) e.preventDefault()
+
+    var $target = getTargetFromTrigger($this)
+    var data    = $target.data('bs.collapse')
+    var option  = data ? 'toggle' : $this.data()
+
+    Plugin.call($target, option)
+  })
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: dropdown.js v3.3.7
+ * http://getbootstrap.com/javascript/#dropdowns
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // DROPDOWN CLASS DEFINITION
+  // =========================
+
+  var backdrop = '.dropdown-backdrop'
+  var toggle   = '[data-toggle="dropdown"]'
+  var Dropdown = function (element) {
+    $(element).on('click.bs.dropdown', this.toggle)
+  }
+
+  Dropdown.VERSION = '3.3.7'
+
+  function getParent($this) {
+    var selector = $this.attr('data-target')
+
+    if (!selector) {
+      selector = $this.attr('href')
+      selector = selector && /#[A-Za-z]/.test(selector) && selector.replace(/.*(?=#[^\s]*$)/, '') // strip for ie7
+    }
+
+    var $parent = selector && $(selector)
+
+    return $parent && $parent.length ? $parent : $this.parent()
+  }
+
+  function clearMenus(e) {
+    if (e && e.which === 3) return
+    $(backdrop).remove()
+    $(toggle).each(function () {
+      var $this         = $(this)
+      var $parent       = getParent($this)
+      var relatedTarget = { relatedTarget: this }
+
+      if (!$parent.hasClass('open')) return
+
+      if (e && e.type == 'click' && /input|textarea/i.test(e.target.tagName) && $.contains($parent[0], e.target)) return
+
+      $parent.trigger(e = $.Event('hide.bs.dropdown', relatedTarget))
+
+      if (e.isDefaultPrevented()) return
+
+      $this.attr('aria-expanded', 'false')
+      $parent.removeClass('open').trigger($.Event('hidden.bs.dropdown', relatedTarget))
+    })
+  }
+
+  Dropdown.prototype.toggle = function (e) {
+    var $this = $(this)
+
+    if ($this.is('.disabled, :disabled')) return
+
+    var $parent  = getParent($this)
+    var isActive = $parent.hasClass('open')
+
+    clearMenus()
+
+    if (!isActive) {
+      if ('ontouchstart' in document.documentElement && !$parent.closest('.navbar-nav').length) {
+        // if mobile we use a backdrop because click events don't delegate
+        $(document.createElement('div'))
+          .addClass('dropdown-backdrop')
+          .insertAfter($(this))
+          .on('click', clearMenus)
+      }
+
+      var relatedTarget = { relatedTarget: this }
+      $parent.trigger(e = $.Event('show.bs.dropdown', relatedTarget))
+
+      if (e.isDefaultPrevented()) return
+
+      $this
+        .trigger('focus')
+        .attr('aria-expanded', 'true')
+
+      $parent
+        .toggleClass('open')
+        .trigger($.Event('shown.bs.dropdown', relatedTarget))
+    }
+
+    return false
+  }
+
+  Dropdown.prototype.keydown = function (e) {
+    if (!/(38|40|27|32)/.test(e.which) || /input|textarea/i.test(e.target.tagName)) return
+
+    var $this = $(this)
+
+    e.preventDefault()
+    e.stopPropagation()
+
+    if ($this.is('.disabled, :disabled')) return
+
+    var $parent  = getParent($this)
+    var isActive = $parent.hasClass('open')
+
+    if (!isActive && e.which != 27 || isActive && e.which == 27) {
+      if (e.which == 27) $parent.find(toggle).trigger('focus')
+      return $this.trigger('click')
+    }
+
+    var desc = ' li:not(.disabled):visible a'
+    var $items = $parent.find('.dropdown-menu' + desc)
+
+    if (!$items.length) return
+
+    var index = $items.index(e.target)
+
+    if (e.which == 38 && index > 0)                 index--         // up
+    if (e.which == 40 && index < $items.length - 1) index++         // down
+    if (!~index)                                    index = 0
+
+    $items.eq(index).trigger('focus')
+  }
+
+
+  // DROPDOWN PLUGIN DEFINITION
+  // ==========================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this = $(this)
+      var data  = $this.data('bs.dropdown')
+
+      if (!data) $this.data('bs.dropdown', (data = new Dropdown(this)))
+      if (typeof option == 'string') data[option].call($this)
+    })
+  }
+
+  var old = $.fn.dropdown
+
+  $.fn.dropdown             = Plugin
+  $.fn.dropdown.Constructor = Dropdown
+
+
+  // DROPDOWN NO CONFLICT
+  // ====================
+
+  $.fn.dropdown.noConflict = function () {
+    $.fn.dropdown = old
+    return this
+  }
+
+
+  // APPLY TO STANDARD DROPDOWN ELEMENTS
+  // ===================================
+
+  $(document)
+    .on('click.bs.dropdown.data-api', clearMenus)
+    .on('click.bs.dropdown.data-api', '.dropdown form', function (e) { e.stopPropagation() })
+    .on('click.bs.dropdown.data-api', toggle, Dropdown.prototype.toggle)
+    .on('keydown.bs.dropdown.data-api', toggle, Dropdown.prototype.keydown)
+    .on('keydown.bs.dropdown.data-api', '.dropdown-menu', Dropdown.prototype.keydown)
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: modal.js v3.3.7
+ * http://getbootstrap.com/javascript/#modals
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // MODAL CLASS DEFINITION
+  // ======================
+
+  var Modal = function (element, options) {
+    this.options             = options
+    this.$body               = $(document.body)
+    this.$element            = $(element)
+    this.$dialog             = this.$element.find('.modal-dialog')
+    this.$backdrop           = null
+    this.isShown             = null
+    this.originalBodyPad     = null
+    this.scrollbarWidth      = 0
+    this.ignoreBackdropClick = false
+
+    if (this.options.remote) {
+      this.$element
+        .find('.modal-content')
+        .load(this.options.remote, $.proxy(function () {
+          this.$element.trigger('loaded.bs.modal')
+        }, this))
+    }
+  }
+
+  Modal.VERSION  = '3.3.7'
+
+  Modal.TRANSITION_DURATION = 300
+  Modal.BACKDROP_TRANSITION_DURATION = 150
+
+  Modal.DEFAULTS = {
+    backdrop: true,
+    keyboard: true,
+    show: true
+  }
+
+  Modal.prototype.toggle = function (_relatedTarget) {
+    return this.isShown ? this.hide() : this.show(_relatedTarget)
+  }
+
+  Modal.prototype.show = function (_relatedTarget) {
+    var that = this
+    var e    = $.Event('show.bs.modal', { relatedTarget: _relatedTarget })
+
+    this.$element.trigger(e)
+
+    if (this.isShown || e.isDefaultPrevented()) return
+
+    this.isShown = true
+
+    this.checkScrollbar()
+    this.setScrollbar()
+    this.$body.addClass('modal-open')
+
+    this.escape()
+    this.resize()
+
+    this.$element.on('click.dismiss.bs.modal', '[data-dismiss="modal"]', $.proxy(this.hide, this))
+
+    this.$dialog.on('mousedown.dismiss.bs.modal', function () {
+      that.$element.one('mouseup.dismiss.bs.modal', function (e) {
+        if ($(e.target).is(that.$element)) that.ignoreBackdropClick = true
+      })
+    })
+
+    this.backdrop(function () {
+      var transition = $.support.transition && that.$element.hasClass('fade')
+
+      if (!that.$element.parent().length) {
+        that.$element.appendTo(that.$body) // don't move modals dom position
+      }
+
+      that.$element
+        .show()
+        .scrollTop(0)
+
+      that.adjustDialog()
+
+      if (transition) {
+        that.$element[0].offsetWidth // force reflow
+      }
+
+      that.$element.addClass('in')
+
+      that.enforceFocus()
+
+      var e = $.Event('shown.bs.modal', { relatedTarget: _relatedTarget })
+
+      transition ?
+        that.$dialog // wait for modal to slide in
+          .one('bsTransitionEnd', function () {
+            that.$element.trigger('focus').trigger(e)
+          })
+          .emulateTransitionEnd(Modal.TRANSITION_DURATION) :
+        that.$element.trigger('focus').trigger(e)
+    })
+  }
+
+  Modal.prototype.hide = function (e) {
+    if (e) e.preventDefault()
+
+    e = $.Event('hide.bs.modal')
+
+    this.$element.trigger(e)
+
+    if (!this.isShown || e.isDefaultPrevented()) return
+
+    this.isShown = false
+
+    this.escape()
+    this.resize()
+
+    $(document).off('focusin.bs.modal')
+
+    this.$element
+      .removeClass('in')
+      .off('click.dismiss.bs.modal')
+      .off('mouseup.dismiss.bs.modal')
+
+    this.$dialog.off('mousedown.dismiss.bs.modal')
+
+    $.support.transition && this.$element.hasClass('fade') ?
+      this.$element
+        .one('bsTransitionEnd', $.proxy(this.hideModal, this))
+        .emulateTransitionEnd(Modal.TRANSITION_DURATION) :
+      this.hideModal()
+  }
+
+  Modal.prototype.enforceFocus = function () {
+    $(document)
+      .off('focusin.bs.modal') // guard against infinite focus loop
+      .on('focusin.bs.modal', $.proxy(function (e) {
+        if (document !== e.target &&
+            this.$element[0] !== e.target &&
+            !this.$element.has(e.target).length) {
+          this.$element.trigger('focus')
+        }
+      }, this))
+  }
+
+  Modal.prototype.escape = function () {
+    if (this.isShown && this.options.keyboard) {
+      this.$element.on('keydown.dismiss.bs.modal', $.proxy(function (e) {
+        e.which == 27 && this.hide()
+      }, this))
+    } else if (!this.isShown) {
+      this.$element.off('keydown.dismiss.bs.modal')
+    }
+  }
+
+  Modal.prototype.resize = function () {
+    if (this.isShown) {
+      $(window).on('resize.bs.modal', $.proxy(this.handleUpdate, this))
+    } else {
+      $(window).off('resize.bs.modal')
+    }
+  }
+
+  Modal.prototype.hideModal = function () {
+    var that = this
+    this.$element.hide()
+    this.backdrop(function () {
+      that.$body.removeClass('modal-open')
+      that.resetAdjustments()
+      that.resetScrollbar()
+      that.$element.trigger('hidden.bs.modal')
+    })
+  }
+
+  Modal.prototype.removeBackdrop = function () {
+    this.$backdrop && this.$backdrop.remove()
+    this.$backdrop = null
+  }
+
+  Modal.prototype.backdrop = function (callback) {
+    var that = this
+    var animate = this.$element.hasClass('fade') ? 'fade' : ''
+
+    if (this.isShown && this.options.backdrop) {
+      var doAnimate = $.support.transition && animate
+
+      this.$backdrop = $(document.createElement('div'))
+        .addClass('modal-backdrop ' + animate)
+        .appendTo(this.$body)
+
+      this.$element.on('click.dismiss.bs.modal', $.proxy(function (e) {
+        if (this.ignoreBackdropClick) {
+          this.ignoreBackdropClick = false
+          return
+        }
+        if (e.target !== e.currentTarget) return
+        this.options.backdrop == 'static'
+          ? this.$element[0].focus()
+          : this.hide()
+      }, this))
+
+      if (doAnimate) this.$backdrop[0].offsetWidth // force reflow
+
+      this.$backdrop.addClass('in')
+
+      if (!callback) return
+
+      doAnimate ?
+        this.$backdrop
+          .one('bsTransitionEnd', callback)
+          .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION) :
+        callback()
+
+    } else if (!this.isShown && this.$backdrop) {
+      this.$backdrop.removeClass('in')
+
+      var callbackRemove = function () {
+        that.removeBackdrop()
+        callback && callback()
+      }
+      $.support.transition && this.$element.hasClass('fade') ?
+        this.$backdrop
+          .one('bsTransitionEnd', callbackRemove)
+          .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION) :
+        callbackRemove()
+
+    } else if (callback) {
+      callback()
+    }
+  }
+
+  // these following methods are used to handle overflowing modals
+
+  Modal.prototype.handleUpdate = function () {
+    this.adjustDialog()
+  }
+
+  Modal.prototype.adjustDialog = function () {
+    var modalIsOverflowing = this.$element[0].scrollHeight > document.documentElement.clientHeight
+
+    this.$element.css({
+      paddingLeft:  !this.bodyIsOverflowing && modalIsOverflowing ? this.scrollbarWidth : '',
+      paddingRight: this.bodyIsOverflowing && !modalIsOverflowing ? this.scrollbarWidth : ''
+    })
+  }
+
+  Modal.prototype.resetAdjustments = function () {
+    this.$element.css({
+      paddingLeft: '',
+      paddingRight: ''
+    })
+  }
+
+  Modal.prototype.checkScrollbar = function () {
+    var fullWindowWidth = window.innerWidth
+    if (!fullWindowWidth) { // workaround for missing window.innerWidth in IE8
+      var documentElementRect = document.documentElement.getBoundingClientRect()
+      fullWindowWidth = documentElementRect.right - Math.abs(documentElementRect.left)
+    }
+    this.bodyIsOverflowing = document.body.clientWidth < fullWindowWidth
+    this.scrollbarWidth = this.measureScrollbar()
+  }
+
+  Modal.prototype.setScrollbar = function () {
+    var bodyPad = parseInt((this.$body.css('padding-right') || 0), 10)
+    this.originalBodyPad = document.body.style.paddingRight || ''
+    if (this.bodyIsOverflowing) this.$body.css('padding-right', bodyPad + this.scrollbarWidth)
+  }
+
+  Modal.prototype.resetScrollbar = function () {
+    this.$body.css('padding-right', this.originalBodyPad)
+  }
+
+  Modal.prototype.measureScrollbar = function () { // thx walsh
+    var scrollDiv = document.createElement('div')
+    scrollDiv.className = 'modal-scrollbar-measure'
+    this.$body.append(scrollDiv)
+    var scrollbarWidth = scrollDiv.offsetWidth - scrollDiv.clientWidth
+    this.$body[0].removeChild(scrollDiv)
+    return scrollbarWidth
+  }
+
+
+  // MODAL PLUGIN DEFINITION
+  // =======================
+
+  function Plugin(option, _relatedTarget) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.modal')
+      var options = $.extend({}, Modal.DEFAULTS, $this.data(), typeof option == 'object' && option)
+
+      if (!data) $this.data('bs.modal', (data = new Modal(this, options)))
+      if (typeof option == 'string') data[option](_relatedTarget)
+      else if (options.show) data.show(_relatedTarget)
+    })
+  }
+
+  var old = $.fn.modal
+
+  $.fn.modal             = Plugin
+  $.fn.modal.Constructor = Modal
+
+
+  // MODAL NO CONFLICT
+  // =================
+
+  $.fn.modal.noConflict = function () {
+    $.fn.modal = old
+    return this
+  }
+
+
+  // MODAL DATA-API
+  // ==============
+
+  $(document).on('click.bs.modal.data-api', '[data-toggle="modal"]', function (e) {
+    var $this   = $(this)
+    var href    = $this.attr('href')
+    var $target = $($this.attr('data-target') || (href && href.replace(/.*(?=#[^\s]+$)/, ''))) // strip for ie7
+    var option  = $target.data('bs.modal') ? 'toggle' : $.extend({ remote: !/#/.test(href) && href }, $target.data(), $this.data())
+
+    if ($this.is('a')) e.preventDefault()
+
+    $target.one('show.bs.modal', function (showEvent) {
+      if (showEvent.isDefaultPrevented()) return // only register focus restorer if modal will actually get shown
+      $target.one('hidden.bs.modal', function () {
+        $this.is(':visible') && $this.trigger('focus')
+      })
+    })
+    Plugin.call($target, option, this)
+  })
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: tooltip.js v3.3.7
+ * http://getbootstrap.com/javascript/#tooltip
+ * Inspired by the original jQuery.tipsy by Jason Frame
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // TOOLTIP PUBLIC CLASS DEFINITION
+  // ===============================
+
+  var Tooltip = function (element, options) {
+    this.type       = null
+    this.options    = null
+    this.enabled    = null
+    this.timeout    = null
+    this.hoverState = null
+    this.$element   = null
+    this.inState    = null
+
+    this.init('tooltip', element, options)
+  }
+
+  Tooltip.VERSION  = '3.3.7'
+
+  Tooltip.TRANSITION_DURATION = 150
+
+  Tooltip.DEFAULTS = {
+    animation: true,
+    placement: 'top',
+    selector: false,
+    template: '<div class="tooltip" role="tooltip"><div class="tooltip-arrow"></div><div class="tooltip-inner"></div></div>',
+    trigger: 'hover focus',
+    title: '',
+    delay: 0,
+    html: false,
+    container: false,
+    viewport: {
+      selector: 'body',
+      padding: 0
+    }
+  }
+
+  Tooltip.prototype.init = function (type, element, options) {
+    this.enabled   = true
+    this.type      = type
+    this.$element  = $(element)
+    this.options   = this.getOptions(options)
+    this.$viewport = this.options.viewport && $($.isFunction(this.options.viewport) ? this.options.viewport.call(this, this.$element) : (this.options.viewport.selector || this.options.viewport))
+    this.inState   = { click: false, hover: false, focus: false }
+
+    if (this.$element[0] instanceof document.constructor && !this.options.selector) {
+      throw new Error('`selector` option must be specified when initializing ' + this.type + ' on the window.document object!')
+    }
+
+    var triggers = this.options.trigger.split(' ')
+
+    for (var i = triggers.length; i--;) {
+      var trigger = triggers[i]
+
+      if (trigger == 'click') {
+        this.$element.on('click.' + this.type, this.options.selector, $.proxy(this.toggle, this))
+      } else if (trigger != 'manual') {
+        var eventIn  = trigger == 'hover' ? 'mouseenter' : 'focusin'
+        var eventOut = trigger == 'hover' ? 'mouseleave' : 'focusout'
+
+        this.$element.on(eventIn  + '.' + this.type, this.options.selector, $.proxy(this.enter, this))
+        this.$element.on(eventOut + '.' + this.type, this.options.selector, $.proxy(this.leave, this))
+      }
+    }
+
+    this.options.selector ?
+      (this._options = $.extend({}, this.options, { trigger: 'manual', selector: '' })) :
+      this.fixTitle()
+  }
+
+  Tooltip.prototype.getDefaults = function () {
+    return Tooltip.DEFAULTS
+  }
+
+  Tooltip.prototype.getOptions = function (options) {
+    options = $.extend({}, this.getDefaults(), this.$element.data(), options)
+
+    if (options.delay && typeof options.delay == 'number') {
+      options.delay = {
+        show: options.delay,
+        hide: options.delay
+      }
+    }
+
+    return options
+  }
+
+  Tooltip.prototype.getDelegateOptions = function () {
+    var options  = {}
+    var defaults = this.getDefaults()
+
+    this._options && $.each(this._options, function (key, value) {
+      if (defaults[key] != value) options[key] = value
+    })
+
+    return options
+  }
+
+  Tooltip.prototype.enter = function (obj) {
+    var self = obj instanceof this.constructor ?
+      obj : $(obj.currentTarget).data('bs.' + this.type)
+
+    if (!self) {
+      self = new this.constructor(obj.currentTarget, this.getDelegateOptions())
+      $(obj.currentTarget).data('bs.' + this.type, self)
+    }
+
+    if (obj instanceof $.Event) {
+      self.inState[obj.type == 'focusin' ? 'focus' : 'hover'] = true
+    }
+
+    if (self.tip().hasClass('in') || self.hoverState == 'in') {
+      self.hoverState = 'in'
+      return
+    }
+
+    clearTimeout(self.timeout)
+
+    self.hoverState = 'in'
+
+    if (!self.options.delay || !self.options.delay.show) return self.show()
+
+    self.timeout = setTimeout(function () {
+      if (self.hoverState == 'in') self.show()
+    }, self.options.delay.show)
+  }
+
+  Tooltip.prototype.isInStateTrue = function () {
+    for (var key in this.inState) {
+      if (this.inState[key]) return true
+    }
+
+    return false
+  }
+
+  Tooltip.prototype.leave = function (obj) {
+    var self = obj instanceof this.constructor ?
+      obj : $(obj.currentTarget).data('bs.' + this.type)
+
+    if (!self) {
+      self = new this.constructor(obj.currentTarget, this.getDelegateOptions())
+      $(obj.currentTarget).data('bs.' + this.type, self)
+    }
+
+    if (obj instanceof $.Event) {
+      self.inState[obj.type == 'focusout' ? 'focus' : 'hover'] = false
+    }
+
+    if (self.isInStateTrue()) return
+
+    clearTimeout(self.timeout)
+
+    self.hoverState = 'out'
+
+    if (!self.options.delay || !self.options.delay.hide) return self.hide()
+
+    self.timeout = setTimeout(function () {
+      if (self.hoverState == 'out') self.hide()
+    }, self.options.delay.hide)
+  }
+
+  Tooltip.prototype.show = function () {
+    var e = $.Event('show.bs.' + this.type)
+
+    if (this.hasContent() && this.enabled) {
+      this.$element.trigger(e)
+
+      var inDom = $.contains(this.$element[0].ownerDocument.documentElement, this.$element[0])
+      if (e.isDefaultPrevented() || !inDom) return
+      var that = this
+
+      var $tip = this.tip()
+
+      var tipId = this.getUID(this.type)
+
+      this.setContent()
+      $tip.attr('id', tipId)
+      this.$element.attr('aria-describedby', tipId)
+
+      if (this.options.animation) $tip.addClass('fade')
+
+      var placement = typeof this.options.placement == 'function' ?
+        this.options.placement.call(this, $tip[0], this.$element[0]) :
+        this.options.placement
+
+      var autoToken = /\s?auto?\s?/i
+      var autoPlace = autoToken.test(placement)
+      if (autoPlace) placement = placement.replace(autoToken, '') || 'top'
+
+      $tip
+        .detach()
+        .css({ top: 0, left: 0, display: 'block' })
+        .addClass(placement)
+        .data('bs.' + this.type, this)
+
+      this.options.container ? $tip.appendTo(this.options.container) : $tip.insertAfter(this.$element)
+      this.$element.trigger('inserted.bs.' + this.type)
+
+      var pos          = this.getPosition()
+      var actualWidth  = $tip[0].offsetWidth
+      var actualHeight = $tip[0].offsetHeight
+
+      if (autoPlace) {
+        var orgPlacement = placement
+        var viewportDim = this.getPosition(this.$viewport)
+
+        placement = placement == 'bottom' && pos.bottom + actualHeight > viewportDim.bottom ? 'top'    :
+                    placement == 'top'    && pos.top    - actualHeight < viewportDim.top    ? 'bottom' :
+                    placement == 'right'  && pos.right  + actualWidth  > viewportDim.width  ? 'left'   :
+                    placement == 'left'   && pos.left   - actualWidth  < viewportDim.left   ? 'right'  :
+                    placement
+
+        $tip
+          .removeClass(orgPlacement)
+          .addClass(placement)
+      }
+
+      var calculatedOffset = this.getCalculatedOffset(placement, pos, actualWidth, actualHeight)
+
+      this.applyPlacement(calculatedOffset, placement)
+
+      var complete = function () {
+        var prevHoverState = that.hoverState
+        that.$element.trigger('shown.bs.' + that.type)
+        that.hoverState = null
+
+        if (prevHoverState == 'out') that.leave(that)
+      }
+
+      $.support.transition && this.$tip.hasClass('fade') ?
+        $tip
+          .one('bsTransitionEnd', complete)
+          .emulateTransitionEnd(Tooltip.TRANSITION_DURATION) :
+        complete()
+    }
+  }
+
+  Tooltip.prototype.applyPlacement = function (offset, placement) {
+    var $tip   = this.tip()
+    var width  = $tip[0].offsetWidth
+    var height = $tip[0].offsetHeight
+
+    // manually read margins because getBoundingClientRect includes difference
+    var marginTop = parseInt($tip.css('margin-top'), 10)
+    var marginLeft = parseInt($tip.css('margin-left'), 10)
+
+    // we must check for NaN for ie 8/9
+    if (isNaN(marginTop))  marginTop  = 0
+    if (isNaN(marginLeft)) marginLeft = 0
+
+    offset.top  += marginTop
+    offset.left += marginLeft
+
+    // $.fn.offset doesn't round pixel values
+    // so we use setOffset directly with our own function B-0
+    $.offset.setOffset($tip[0], $.extend({
+      using: function (props) {
+        $tip.css({
+          top: Math.round(props.top),
+          left: Math.round(props.left)
+        })
+      }
+    }, offset), 0)
+
+    $tip.addClass('in')
+
+    // check to see if placing tip in new offset caused the tip to resize itself
+    var actualWidth  = $tip[0].offsetWidth
+    var actualHeight = $tip[0].offsetHeight
+
+    if (placement == 'top' && actualHeight != height) {
+      offset.top = offset.top + height - actualHeight
+    }
+
+    var delta = this.getViewportAdjustedDelta(placement, offset, actualWidth, actualHeight)
+
+    if (delta.left) offset.left += delta.left
+    else offset.top += delta.top
+
+    var isVertical          = /top|bottom/.test(placement)
+    var arrowDelta          = isVertical ? delta.left * 2 - width + actualWidth : delta.top * 2 - height + actualHeight
+    var arrowOffsetPosition = isVertical ? 'offsetWidth' : 'offsetHeight'
+
+    $tip.offset(offset)
+    this.replaceArrow(arrowDelta, $tip[0][arrowOffsetPosition], isVertical)
+  }
+
+  Tooltip.prototype.replaceArrow = function (delta, dimension, isVertical) {
+    this.arrow()
+      .css(isVertical ? 'left' : 'top', 50 * (1 - delta / dimension) + '%')
+      .css(isVertical ? 'top' : 'left', '')
+  }
+
+  Tooltip.prototype.setContent = function () {
+    var $tip  = this.tip()
+    var title = this.getTitle()
+
+    $tip.find('.tooltip-inner')[this.options.html ? 'html' : 'text'](title)
+    $tip.removeClass('fade in top bottom left right')
+  }
+
+  Tooltip.prototype.hide = function (callback) {
+    var that = this
+    var $tip = $(this.$tip)
+    var e    = $.Event('hide.bs.' + this.type)
+
+    function complete() {
+      if (that.hoverState != 'in') $tip.detach()
+      if (that.$element) { // TODO: Check whether guarding this code with this `if` is really necessary.
+        that.$element
+          .removeAttr('aria-describedby')
+          .trigger('hidden.bs.' + that.type)
+      }
+      callback && callback()
+    }
+
+    this.$element.trigger(e)
+
+    if (e.isDefaultPrevented()) return
+
+    $tip.removeClass('in')
+
+    $.support.transition && $tip.hasClass('fade') ?
+      $tip
+        .one('bsTransitionEnd', complete)
+        .emulateTransitionEnd(Tooltip.TRANSITION_DURATION) :
+      complete()
+
+    this.hoverState = null
+
+    return this
+  }
+
+  Tooltip.prototype.fixTitle = function () {
+    var $e = this.$element
+    if ($e.attr('title') || typeof $e.attr('data-original-title') != 'string') {
+      $e.attr('data-original-title', $e.attr('title') || '').attr('title', '')
+    }
+  }
+
+  Tooltip.prototype.hasContent = function () {
+    return this.getTitle()
+  }
+
+  Tooltip.prototype.getPosition = function ($element) {
+    $element   = $element || this.$element
+
+    var el     = $element[0]
+    var isBody = el.tagName == 'BODY'
+
+    var elRect    = el.getBoundingClientRect()
+    if (elRect.width == null) {
+      // width and height are missing in IE8, so compute them manually; see https://github.com/twbs/bootstrap/issues/14093
+      elRect = $.extend({}, elRect, { width: elRect.right - elRect.left, height: elRect.bottom - elRect.top })
+    }
+    var isSvg = window.SVGElement && el instanceof window.SVGElement
+    // Avoid using $.offset() on SVGs since it gives incorrect results in jQuery 3.
+    // See https://github.com/twbs/bootstrap/issues/20280
+    var elOffset  = isBody ? { top: 0, left: 0 } : (isSvg ? null : $element.offset())
+    var scroll    = { scroll: isBody ? document.documentElement.scrollTop || document.body.scrollTop : $element.scrollTop() }
+    var outerDims = isBody ? { width: $(window).width(), height: $(window).height() } : null
+
+    return $.extend({}, elRect, scroll, outerDims, elOffset)
+  }
+
+  Tooltip.prototype.getCalculatedOffset = function (placement, pos, actualWidth, actualHeight) {
+    return placement == 'bottom' ? { top: pos.top + pos.height,   left: pos.left + pos.width / 2 - actualWidth / 2 } :
+           placement == 'top'    ? { top: pos.top - actualHeight, left: pos.left + pos.width / 2 - actualWidth / 2 } :
+           placement == 'left'   ? { top: pos.top + pos.height / 2 - actualHeight / 2, left: pos.left - actualWidth } :
+        /* placement == 'right' */ { top: pos.top + pos.height / 2 - actualHeight / 2, left: pos.left + pos.width }
+
+  }
+
+  Tooltip.prototype.getViewportAdjustedDelta = function (placement, pos, actualWidth, actualHeight) {
+    var delta = { top: 0, left: 0 }
+    if (!this.$viewport) return delta
+
+    var viewportPadding = this.options.viewport && this.options.viewport.padding || 0
+    var viewportDimensions = this.getPosition(this.$viewport)
+
+    if (/right|left/.test(placement)) {
+      var topEdgeOffset    = pos.top - viewportPadding - viewportDimensions.scroll
+      var bottomEdgeOffset = pos.top + viewportPadding - viewportDimensions.scroll + actualHeight
+      if (topEdgeOffset < viewportDimensions.top) { // top overflow
+        delta.top = viewportDimensions.top - topEdgeOffset
+      } else if (bottomEdgeOffset > viewportDimensions.top + viewportDimensions.height) { // bottom overflow
+        delta.top = viewportDimensions.top + viewportDimensions.height - bottomEdgeOffset
+      }
+    } else {
+      var leftEdgeOffset  = pos.left - viewportPadding
+      var rightEdgeOffset = pos.left + viewportPadding + actualWidth
+      if (leftEdgeOffset < viewportDimensions.left) { // left overflow
+        delta.left = viewportDimensions.left - leftEdgeOffset
+      } else if (rightEdgeOffset > viewportDimensions.right) { // right overflow
+        delta.left = viewportDimensions.left + viewportDimensions.width - rightEdgeOffset
+      }
+    }
+
+    return delta
+  }
+
+  Tooltip.prototype.getTitle = function () {
+    var title
+    var $e = this.$element
+    var o  = this.options
+
+    title = $e.attr('data-original-title')
+      || (typeof o.title == 'function' ? o.title.call($e[0]) :  o.title)
+
+    return title
+  }
+
+  Tooltip.prototype.getUID = function (prefix) {
+    do prefix += ~~(Math.random() * 1000000)
+    while (document.getElementById(prefix))
+    return prefix
+  }
+
+  Tooltip.prototype.tip = function () {
+    if (!this.$tip) {
+      this.$tip = $(this.options.template)
+      if (this.$tip.length != 1) {
+        throw new Error(this.type + ' `template` option must consist of exactly 1 top-level element!')
+      }
+    }
+    return this.$tip
+  }
+
+  Tooltip.prototype.arrow = function () {
+    return (this.$arrow = this.$arrow || this.tip().find('.tooltip-arrow'))
+  }
+
+  Tooltip.prototype.enable = function () {
+    this.enabled = true
+  }
+
+  Tooltip.prototype.disable = function () {
+    this.enabled = false
+  }
+
+  Tooltip.prototype.toggleEnabled = function () {
+    this.enabled = !this.enabled
+  }
+
+  Tooltip.prototype.toggle = function (e) {
+    var self = this
+    if (e) {
+      self = $(e.currentTarget).data('bs.' + this.type)
+      if (!self) {
+        self = new this.constructor(e.currentTarget, this.getDelegateOptions())
+        $(e.currentTarget).data('bs.' + this.type, self)
+      }
+    }
+
+    if (e) {
+      self.inState.click = !self.inState.click
+      if (self.isInStateTrue()) self.enter(self)
+      else self.leave(self)
+    } else {
+      self.tip().hasClass('in') ? self.leave(self) : self.enter(self)
+    }
+  }
+
+  Tooltip.prototype.destroy = function () {
+    var that = this
+    clearTimeout(this.timeout)
+    this.hide(function () {
+      that.$element.off('.' + that.type).removeData('bs.' + that.type)
+      if (that.$tip) {
+        that.$tip.detach()
+      }
+      that.$tip = null
+      that.$arrow = null
+      that.$viewport = null
+      that.$element = null
+    })
+  }
+
+
+  // TOOLTIP PLUGIN DEFINITION
+  // =========================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.tooltip')
+      var options = typeof option == 'object' && option
+
+      if (!data && /destroy|hide/.test(option)) return
+      if (!data) $this.data('bs.tooltip', (data = new Tooltip(this, options)))
+      if (typeof option == 'string') data[option]()
+    })
+  }
+
+  var old = $.fn.tooltip
+
+  $.fn.tooltip             = Plugin
+  $.fn.tooltip.Constructor = Tooltip
+
+
+  // TOOLTIP NO CONFLICT
+  // ===================
+
+  $.fn.tooltip.noConflict = function () {
+    $.fn.tooltip = old
+    return this
+  }
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: popover.js v3.3.7
+ * http://getbootstrap.com/javascript/#popovers
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // POPOVER PUBLIC CLASS DEFINITION
+  // ===============================
+
+  var Popover = function (element, options) {
+    this.init('popover', element, options)
+  }
+
+  if (!$.fn.tooltip) throw new Error('Popover requires tooltip.js')
+
+  Popover.VERSION  = '3.3.7'
+
+  Popover.DEFAULTS = $.extend({}, $.fn.tooltip.Constructor.DEFAULTS, {
+    placement: 'right',
+    trigger: 'click',
+    content: '',
+    template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-title"></h3><div class="popover-content"></div></div>'
+  })
+
+
+  // NOTE: POPOVER EXTENDS tooltip.js
+  // ================================
+
+  Popover.prototype = $.extend({}, $.fn.tooltip.Constructor.prototype)
+
+  Popover.prototype.constructor = Popover
+
+  Popover.prototype.getDefaults = function () {
+    return Popover.DEFAULTS
+  }
+
+  Popover.prototype.setContent = function () {
+    var $tip    = this.tip()
+    var title   = this.getTitle()
+    var content = this.getContent()
+
+    $tip.find('.popover-title')[this.options.html ? 'html' : 'text'](title)
+    $tip.find('.popover-content').children().detach().end()[ // we use append for html objects to maintain js events
+      this.options.html ? (typeof content == 'string' ? 'html' : 'append') : 'text'
+    ](content)
+
+    $tip.removeClass('fade top bottom left right in')
+
+    // IE8 doesn't accept hiding via the `:empty` pseudo selector, we have to do
+    // this manually by checking the contents.
+    if (!$tip.find('.popover-title').html()) $tip.find('.popover-title').hide()
+  }
+
+  Popover.prototype.hasContent = function () {
+    return this.getTitle() || this.getContent()
+  }
+
+  Popover.prototype.getContent = function () {
+    var $e = this.$element
+    var o  = this.options
+
+    return $e.attr('data-content')
+      || (typeof o.content == 'function' ?
+            o.content.call($e[0]) :
+            o.content)
+  }
+
+  Popover.prototype.arrow = function () {
+    return (this.$arrow = this.$arrow || this.tip().find('.arrow'))
+  }
+
+
+  // POPOVER PLUGIN DEFINITION
+  // =========================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.popover')
+      var options = typeof option == 'object' && option
+
+      if (!data && /destroy|hide/.test(option)) return
+      if (!data) $this.data('bs.popover', (data = new Popover(this, options)))
+      if (typeof option == 'string') data[option]()
+    })
+  }
+
+  var old = $.fn.popover
+
+  $.fn.popover             = Plugin
+  $.fn.popover.Constructor = Popover
+
+
+  // POPOVER NO CONFLICT
+  // ===================
+
+  $.fn.popover.noConflict = function () {
+    $.fn.popover = old
+    return this
+  }
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: scrollspy.js v3.3.7
+ * http://getbootstrap.com/javascript/#scrollspy
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // SCROLLSPY CLASS DEFINITION
+  // ==========================
+
+  function ScrollSpy(element, options) {
+    this.$body          = $(document.body)
+    this.$scrollElement = $(element).is(document.body) ? $(window) : $(element)
+    this.options        = $.extend({}, ScrollSpy.DEFAULTS, options)
+    this.selector       = (this.options.target || '') + ' .nav li > a'
+    this.offsets        = []
+    this.targets        = []
+    this.activeTarget   = null
+    this.scrollHeight   = 0
+
+    this.$scrollElement.on('scroll.bs.scrollspy', $.proxy(this.process, this))
+    this.refresh()
+    this.process()
+  }
+
+  ScrollSpy.VERSION  = '3.3.7'
+
+  ScrollSpy.DEFAULTS = {
+    offset: 10
+  }
+
+  ScrollSpy.prototype.getScrollHeight = function () {
+    return this.$scrollElement[0].scrollHeight || Math.max(this.$body[0].scrollHeight, document.documentElement.scrollHeight)
+  }
+
+  ScrollSpy.prototype.refresh = function () {
+    var that          = this
+    var offsetMethod  = 'offset'
+    var offsetBase    = 0
+
+    this.offsets      = []
+    this.targets      = []
+    this.scrollHeight = this.getScrollHeight()
+
+    if (!$.isWindow(this.$scrollElement[0])) {
+      offsetMethod = 'position'
+      offsetBase   = this.$scrollElement.scrollTop()
+    }
+
+    this.$body
+      .find(this.selector)
+      .map(function () {
+        var $el   = $(this)
+        var href  = $el.data('target') || $el.attr('href')
+        var $href = /^#./.test(href) && $(href)
+
+        return ($href
+          && $href.length
+          && $href.is(':visible')
+          && [[$href[offsetMethod]().top + offsetBase, href]]) || null
+      })
+      .sort(function (a, b) { return a[0] - b[0] })
+      .each(function () {
+        that.offsets.push(this[0])
+        that.targets.push(this[1])
+      })
+  }
+
+  ScrollSpy.prototype.process = function () {
+    var scrollTop    = this.$scrollElement.scrollTop() + this.options.offset
+    var scrollHeight = this.getScrollHeight()
+    var maxScroll    = this.options.offset + scrollHeight - this.$scrollElement.height()
+    var offsets      = this.offsets
+    var targets      = this.targets
+    var activeTarget = this.activeTarget
+    var i
+
+    if (this.scrollHeight != scrollHeight) {
+      this.refresh()
+    }
+
+    if (scrollTop >= maxScroll) {
+      return activeTarget != (i = targets[targets.length - 1]) && this.activate(i)
+    }
+
+    if (activeTarget && scrollTop < offsets[0]) {
+      this.activeTarget = null
+      return this.clear()
+    }
+
+    for (i = offsets.length; i--;) {
+      activeTarget != targets[i]
+        && scrollTop >= offsets[i]
+        && (offsets[i + 1] === undefined || scrollTop < offsets[i + 1])
+        && this.activate(targets[i])
+    }
+  }
+
+  ScrollSpy.prototype.activate = function (target) {
+    this.activeTarget = target
+
+    this.clear()
+
+    var selector = this.selector +
+      '[data-target="' + target + '"],' +
+      this.selector + '[href="' + target + '"]'
+
+    var active = $(selector)
+      .parents('li')
+      .addClass('active')
+
+    if (active.parent('.dropdown-menu').length) {
+      active = active
+        .closest('li.dropdown')
+        .addClass('active')
+    }
+
+    active.trigger('activate.bs.scrollspy')
+  }
+
+  ScrollSpy.prototype.clear = function () {
+    $(this.selector)
+      .parentsUntil(this.options.target, '.active')
+      .removeClass('active')
+  }
+
+
+  // SCROLLSPY PLUGIN DEFINITION
+  // ===========================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.scrollspy')
+      var options = typeof option == 'object' && option
+
+      if (!data) $this.data('bs.scrollspy', (data = new ScrollSpy(this, options)))
+      if (typeof option == 'string') data[option]()
+    })
+  }
+
+  var old = $.fn.scrollspy
+
+  $.fn.scrollspy             = Plugin
+  $.fn.scrollspy.Constructor = ScrollSpy
+
+
+  // SCROLLSPY NO CONFLICT
+  // =====================
+
+  $.fn.scrollspy.noConflict = function () {
+    $.fn.scrollspy = old
+    return this
+  }
+
+
+  // SCROLLSPY DATA-API
+  // ==================
+
+  $(window).on('load.bs.scrollspy.data-api', function () {
+    $('[data-spy="scroll"]').each(function () {
+      var $spy = $(this)
+      Plugin.call($spy, $spy.data())
+    })
+  })
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: tab.js v3.3.7
+ * http://getbootstrap.com/javascript/#tabs
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // TAB CLASS DEFINITION
+  // ====================
+
+  var Tab = function (element) {
+    // jscs:disable requireDollarBeforejQueryAssignment
+    this.element = $(element)
+    // jscs:enable requireDollarBeforejQueryAssignment
+  }
+
+  Tab.VERSION = '3.3.7'
+
+  Tab.TRANSITION_DURATION = 150
+
+  Tab.prototype.show = function () {
+    var $this    = this.element
+    var $ul      = $this.closest('ul:not(.dropdown-menu)')
+    var selector = $this.data('target')
+
+    if (!selector) {
+      selector = $this.attr('href')
+      selector = selector && selector.replace(/.*(?=#[^\s]*$)/, '') // strip for ie7
+    }
+
+    if ($this.parent('li').hasClass('active')) return
+
+    var $previous = $ul.find('.active:last a')
+    var hideEvent = $.Event('hide.bs.tab', {
+      relatedTarget: $this[0]
+    })
+    var showEvent = $.Event('show.bs.tab', {
+      relatedTarget: $previous[0]
+    })
+
+    $previous.trigger(hideEvent)
+    $this.trigger(showEvent)
+
+    if (showEvent.isDefaultPrevented() || hideEvent.isDefaultPrevented()) return
+
+    var $target = $(selector)
+
+    this.activate($this.closest('li'), $ul)
+    this.activate($target, $target.parent(), function () {
+      $previous.trigger({
+        type: 'hidden.bs.tab',
+        relatedTarget: $this[0]
+      })
+      $this.trigger({
+        type: 'shown.bs.tab',
+        relatedTarget: $previous[0]
+      })
+    })
+  }
+
+  Tab.prototype.activate = function (element, container, callback) {
+    var $active    = container.find('> .active')
+    var transition = callback
+      && $.support.transition
+      && ($active.length && $active.hasClass('fade') || !!container.find('> .fade').length)
+
+    function next() {
+      $active
+        .removeClass('active')
+        .find('> .dropdown-menu > .active')
+          .removeClass('active')
+        .end()
+        .find('[data-toggle="tab"]')
+          .attr('aria-expanded', false)
+
+      element
+        .addClass('active')
+        .find('[data-toggle="tab"]')
+          .attr('aria-expanded', true)
+
+      if (transition) {
+        element[0].offsetWidth // reflow for transition
+        element.addClass('in')
+      } else {
+        element.removeClass('fade')
+      }
+
+      if (element.parent('.dropdown-menu').length) {
+        element
+          .closest('li.dropdown')
+            .addClass('active')
+          .end()
+          .find('[data-toggle="tab"]')
+            .attr('aria-expanded', true)
+      }
+
+      callback && callback()
+    }
+
+    $active.length && transition ?
+      $active
+        .one('bsTransitionEnd', next)
+        .emulateTransitionEnd(Tab.TRANSITION_DURATION) :
+      next()
+
+    $active.removeClass('in')
+  }
+
+
+  // TAB PLUGIN DEFINITION
+  // =====================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this = $(this)
+      var data  = $this.data('bs.tab')
+
+      if (!data) $this.data('bs.tab', (data = new Tab(this)))
+      if (typeof option == 'string') data[option]()
+    })
+  }
+
+  var old = $.fn.tab
+
+  $.fn.tab             = Plugin
+  $.fn.tab.Constructor = Tab
+
+
+  // TAB NO CONFLICT
+  // ===============
+
+  $.fn.tab.noConflict = function () {
+    $.fn.tab = old
+    return this
+  }
+
+
+  // TAB DATA-API
+  // ============
+
+  var clickHandler = function (e) {
+    e.preventDefault()
+    Plugin.call($(this), 'show')
+  }
+
+  $(document)
+    .on('click.bs.tab.data-api', '[data-toggle="tab"]', clickHandler)
+    .on('click.bs.tab.data-api', '[data-toggle="pill"]', clickHandler)
+
+}(jQuery);
+
+/* ========================================================================
+ * Bootstrap: affix.js v3.3.7
+ * http://getbootstrap.com/javascript/#affix
+ * ========================================================================
+ * Copyright 2011-2016 Twitter, Inc.
+ * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
+ * ======================================================================== */
+
+
++function ($) {
+  'use strict';
+
+  // AFFIX CLASS DEFINITION
+  // ======================
+
+  var Affix = function (element, options) {
+    this.options = $.extend({}, Affix.DEFAULTS, options)
+
+    this.$target = $(this.options.target)
+      .on('scroll.bs.affix.data-api', $.proxy(this.checkPosition, this))
+      .on('click.bs.affix.data-api',  $.proxy(this.checkPositionWithEventLoop, this))
+
+    this.$element     = $(element)
+    this.affixed      = null
+    this.unpin        = null
+    this.pinnedOffset = null
+
+    this.checkPosition()
+  }
+
+  Affix.VERSION  = '3.3.7'
+
+  Affix.RESET    = 'affix affix-top affix-bottom'
+
+  Affix.DEFAULTS = {
+    offset: 0,
+    target: window
+  }
+
+  Affix.prototype.getState = function (scrollHeight, height, offsetTop, offsetBottom) {
+    var scrollTop    = this.$target.scrollTop()
+    var position     = this.$element.offset()
+    var targetHeight = this.$target.height()
+
+    if (offsetTop != null && this.affixed == 'top') return scrollTop < offsetTop ? 'top' : false
+
+    if (this.affixed == 'bottom') {
+      if (offsetTop != null) return (scrollTop + this.unpin <= position.top) ? false : 'bottom'
+      return (scrollTop + targetHeight <= scrollHeight - offsetBottom) ? false : 'bottom'
+    }
+
+    var initializing   = this.affixed == null
+    var colliderTop    = initializing ? scrollTop : position.top
+    var colliderHeight = initializing ? targetHeight : height
+
+    if (offsetTop != null && scrollTop <= offsetTop) return 'top'
+    if (offsetBottom != null && (colliderTop + colliderHeight >= scrollHeight - offsetBottom)) return 'bottom'
+
+    return false
+  }
+
+  Affix.prototype.getPinnedOffset = function () {
+    if (this.pinnedOffset) return this.pinnedOffset
+    this.$element.removeClass(Affix.RESET).addClass('affix')
+    var scrollTop = this.$target.scrollTop()
+    var position  = this.$element.offset()
+    return (this.pinnedOffset = position.top - scrollTop)
+  }
+
+  Affix.prototype.checkPositionWithEventLoop = function () {
+    setTimeout($.proxy(this.checkPosition, this), 1)
+  }
+
+  Affix.prototype.checkPosition = function () {
+    if (!this.$element.is(':visible')) return
+
+    var height       = this.$element.height()
+    var offset       = this.options.offset
+    var offsetTop    = offset.top
+    var offsetBottom = offset.bottom
+    var scrollHeight = Math.max($(document).height(), $(document.body).height())
+
+    if (typeof offset != 'object')         offsetBottom = offsetTop = offset
+    if (typeof offsetTop == 'function')    offsetTop    = offset.top(this.$element)
+    if (typeof offsetBottom == 'function') offsetBottom = offset.bottom(this.$element)
+
+    var affix = this.getState(scrollHeight, height, offsetTop, offsetBottom)
+
+    if (this.affixed != affix) {
+      if (this.unpin != null) this.$element.css('top', '')
+
+      var affixType = 'affix' + (affix ? '-' + affix : '')
+      var e         = $.Event(affixType + '.bs.affix')
+
+      this.$element.trigger(e)
+
+      if (e.isDefaultPrevented()) return
+
+      this.affixed = affix
+      this.unpin = affix == 'bottom' ? this.getPinnedOffset() : null
+
+      this.$element
+        .removeClass(Affix.RESET)
+        .addClass(affixType)
+        .trigger(affixType.replace('affix', 'affixed') + '.bs.affix')
+    }
+
+    if (affix == 'bottom') {
+      this.$element.offset({
+        top: scrollHeight - height - offsetBottom
+      })
+    }
+  }
+
+
+  // AFFIX PLUGIN DEFINITION
+  // =======================
+
+  function Plugin(option) {
+    return this.each(function () {
+      var $this   = $(this)
+      var data    = $this.data('bs.affix')
+      var options = typeof option == 'object' && option
+
+      if (!data) $this.data('bs.affix', (data = new Affix(this, options)))
+      if (typeof option == 'string') data[option]()
+    })
+  }
+
+  var old = $.fn.affix
+
+  $.fn.affix             = Plugin
+  $.fn.affix.Constructor = Affix
+
+
+  // AFFIX NO CONFLICT
+  // =================
+
+  $.fn.affix.noConflict = function () {
+    $.fn.affix = old
+    return this
+  }
+
+
+  // AFFIX DATA-API
+  // ==============
+
+  $(window).on('load', function () {
+    $('[data-spy="affix"]').each(function () {
+      var $spy = $(this)
+      var data = $spy.data()
+
+      data.offset = data.offset || {}
+
+      if (data.offsetBottom != null) data.offset.bottom = data.offsetBottom
+      if (data.offsetTop    != null) data.offset.top    = data.offsetTop
+
+      Plugin.call($spy, data)
+    })
+  })
+
+}(jQuery);
+
+
+/***/ },
+/* 5 */
+/***/ function(module, exports) {
+
+/**
+ * Created by admin1 on 26/12/16.
+ */
+
+$(function() {
+
+    $("form.ajax-form").on("submit", function () {
+
+        var _this = $(this);
+
+             _this.find('.js-submit').attr('disabled', true).text('Loading..');
+
+            _this.ajaxSubmit({
+                success: function (data) {
+
+                    if(data.status == 'success')
+                    {
+                        if (data.redirect_url) {
+
+                            window.location = data.redirect_url
+                            return true;
+                        }
+
+                        _this[0].reset();
+                        _this.find('.js-error').removeClass('alert alert-danger');
+                        _this.find('.js-error').addClass('alert alert-success').html(data.details).show();
+                        _this.find('.js-submit').attr('disabled', false).text('Submit');
+                    }
+
+
+
+                    if (data.status == 'error') {
+                        _this.find('.js-submit').attr('disabled', false).text('Submit');
+
+                        //var errors = $.parseJSON(data.details);
+                        var errors = data.details;
+
+                        var errorString = '';
+                        $.each(errors, function (key, value) {
+                            errorString += '<li>' + value + '</li>';
+                        });
+                        errorString = '<ul>' + errorString + '</ul>';
+                        _this.find('.js-error').removeClass('alert alert-success');
+                        _this.find('.js-error').addClass('alert alert-danger').html(errorString).show();
+                    }
+
+                },
+                error: function (data) {
+
+                    var errors = $.parseJSON(data.responseText);
+
+                    var errorString = '';
+                    $.each(errors.details, function (key, value) {
+                        errorString += '<li>' + value + '</li>';
+                    });
+                    errorString = '<ul>' + errorString + '</ul>';
+                    _this.find('.js-error').removeClass('alert alert-success');
+                    _this.find('.js-error').addClass('alert alert-danger').html(errorString).show();
+                    _this.find('.js-submit').attr('disabled', false).text('Submit');
+                }
+
+            });
+            return false;
+
+    })
+
+});
+
+
+/***/ },
+/* 6 */
+/***/ function(module, exports) {
+
+/**
+ * Placeholdem - Placeholder Caret Animation
+ * v1.0.1 - MIT License
+ * http://placeholdem.jackrugile.com - git://github.com/jackrugile/placeholdem.git
+ * by Jack Rugile - @jackrugile
+ */
+
+module.exports = function Placeholdem(e){"use strict";!function(){for(var e=0,n=["ms","moz","webkit","o"],a=0;a<n.length&&!window.requestAnimationFrame;++a)window.requestAnimationFrame=window[n[a]+"RequestAnimationFrame"],window.cancelAnimationFrame=window[n[a]+"CancelAnimationFrame"]||window[n[a]+"CancelRequestAnimationFrame"];window.requestAnimationFrame||(window.requestAnimationFrame=function(n){var a=(new Date).getTime(),i=Math.max(0,16-(a-e)),l=window.setTimeout(function(){n(a+i)},i);return e=a+i,l}),window.cancelAnimationFrame||(window.cancelAnimationFrame=function(e){clearTimeout(e)})}();var n={};return n.init=function(){if(n.elems=[],e&&e.length)for(var a=0;a<e.length;a++)n.hasPlaceholder(e[a])&&n.elems.push(new n.PlaceholdemElem(e[a]));else e&&n.hasPlaceholder(e)&&n.elems.push(new n.PlaceholdemElem(e))},n.hasPlaceholder=function(e){return"function"==typeof e.hasAttribute&&e.hasAttribute("placeholder")},n.PlaceholdemElem=function(e){var n=this;n.init=function(){n.elem=e,n.placeholder=n.elem.getAttribute("placeholder"),n.elem.removeAttribute("placeholder"),n.rAF=null,n.animating=0,n.elem.value||(n.elem.value=n.placeholder),n.on(n.elem,"focus",n.onFocus),n.on(n.elem,"blur",n.onBlur),n.on(n.elem,"keydown",n.onKeydown)},n.on=function(e,n,a){e.addEventListener?e.addEventListener(n,a):e.attachEvent("on"+n,a)},n.onFocus=function(){(n.animating||n.elem.value===n.placeholder)&&(n.animating=1,window.cancelAnimationFrame(n.rAF),n.deletePlaceholder())},n.onBlur=function(){(n.animating||""===n.elem.value)&&(n.animating=1,window.cancelAnimationFrame(n.rAF),n.restorePlaceholder())},n.onKeydown=function(){n.animating&&(n.animating=0,window.cancelAnimationFrame(n.rAF),n.elem.value="")},n.deletePlaceholder=function(){n.elem.value.length>0?(n.elem.value=n.elem.value.slice(0,-1),n.rAF=window.requestAnimationFrame(n.deletePlaceholder)):n.animating=0},n.restorePlaceholder=function(){n.elem.value.length<n.placeholder.length?(n.elem.value+=n.placeholder[n.elem.value.length],n.rAF=window.requestAnimationFrame(n.restorePlaceholder)):n.animating=0},n.init()},n.init(),n}
+
+/***/ },
+/* 7 */
+/***/ function(module, exports, __webpack_require__) {
+
+var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/********************************************
+ -    THEMEPUNCH TOOLS Ver. 1.0     -
+ Last Update of Tools 22.01.2013
+ *********************************************/
+
+/*! Hammer.JS - v1.0.5 - 2013-04-07
+ * http://eightmedia.github.com/hammer.js
+ *
+ * Copyright (c) 2013 Jorik Tangelder <j.tangelder@gmail.com>;
+ * Licensed under the MIT license */
+
+/*!
+ * VERSION: 1.11.5
+ * DATE: 2014-02-20
+ * UPDATES AND DOCS AT: http://www.greensock.com
+ *
+ * @license Copyright (c) 2008-2014, GreenSock. All rights reserved.
+ * This work is subject to the terms at http://www.greensock.com/terms_of_use.html or for
+ * Club GreenSock members, the software agreement that was issued with your membership.
+ * 
+ * @author: Jack Doyle, jack@greensock.com
+ */
+(function (t) {
+    "use strict";
+    var e = t.GreenSockGlobals || t;
+    if (!e.TweenLite) {
+        var i, s, r, n, a, o = function (t) {
+            var i, s = t.split("."), r = e;
+            for (i = 0; s.length > i; i++)r[s[i]] = r = r[s[i]] || {};
+            return r
+        }, l = o("com.greensock"), h = 1e-10, _ = [].slice, u = function () {
+        }, m = function () {
+            var t = Object.prototype.toString, e = t.call([]);
+            return function (i) {
+                return null != i && (i instanceof Array || "object" == typeof i && !!i.push && t.call(i) === e)
+            }
+        }(), f = {}, p = function (i, s, r, n) {
+            this.sc = f[i] ? f[i].sc : [], f[i] = this, this.gsClass = null, this.func = r;
+            var a = [];
+            this.check = function (l) {
+                var this$1 = this;
+
+                for (var h, _, u, m, c = s.length, d = c; --c > -1;)(h = f[s[c]] || new p(s[c], [])).gsClass ? (a[c] = h.gsClass, d--) : l && h.sc.push(this$1);
+                if (0 === d && r)for (_ = ("com.greensock." + i).split("."), u = _.pop(), m = o(_.join("."))[u] = this.gsClass = r.apply(r, a), n && (e[u] = m,  true ? !(__WEBPACK_AMD_DEFINE_ARRAY__ = [], __WEBPACK_AMD_DEFINE_RESULT__ = function () {
+                    return m
+                }.apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__), __WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__)) : "undefined" != typeof module && module.exports && (module.exports = m)), c = 0; this.sc.length > c; c++)this$1.sc[c].check()
+            }, this.check(!0)
+        }, c = t._gsDefine = function (t, e, i, s) {
+            return new p(t, e, i, s)
+        }, d = l._class = function (t, e, i) {
+            return e = e || function () {
+                }, c(t, [], function () {
+                return e
+            }, i), e
+        };
+        c.globals = e;
+        var v = [0, 0, 1, 1], g = [], T = d("easing.Ease", function (t, e, i, s) {
+            this._func = t, this._type = i || 0, this._power = s || 0, this._params = e ? v.concat(e) : v
+        }, !0), w = T.map = {}, P = T.register = function (t, e, i, s) {
+            for (var r, n, a, o, h = e.split(","), _ = h.length, u = (i || "easeIn,easeOut,easeInOut").split(","); --_ > -1;)for (n = h[_], r = s ? d("easing." + n, null, !0) : l.easing[n] || {}, a = u.length; --a > -1;)o = u[a], w[n + "." + o] = w[o + n] = r[o] = t.getRatio ? t : t[o] || new t
+        };
+        for (r = T.prototype, r._calcEnd = !1, r.getRatio = function (t) {
+            if (this._func)return this._params[0] = t, this._func.apply(null, this._params);
+            var e = this._type, i = this._power, s = 1 === e ? 1 - t : 2 === e ? t : .5 > t ? 2 * t : 2 * (1 - t);
+            return 1 === i ? s *= s : 2 === i ? s *= s * s : 3 === i ? s *= s * s * s : 4 === i && (s *= s * s * s * s), 1 === e ? 1 - s : 2 === e ? s : .5 > t ? s / 2 : 1 - s / 2
+        }, i = ["Linear", "Quad", "Cubic", "Quart", "Quint,Strong"], s = i.length; --s > -1;)r = i[s] + ",Power" + s, P(new T(null, null, 1, s), r, "easeOut", !0), P(new T(null, null, 2, s), r, "easeIn" + (0 === s ? ",easeNone" : "")), P(new T(null, null, 3, s), r, "easeInOut");
+        w.linear = l.easing.Linear.easeIn, w.swing = l.easing.Quad.easeInOut;
+        var y = d("events.EventDispatcher", function (t) {
+            this._listeners = {}, this._eventTarget = t || this
+        });
+        r = y.prototype, r.addEventListener = function (t, e, i, s, r) {
+            r = r || 0;
+            var o, l, h = this._listeners[t], _ = 0;
+            for (null == h && (this._listeners[t] = h = []), l = h.length; --l > -1;)o = h[l], o.c === e && o.s === i ? h.splice(l, 1) : 0 === _ && r > o.pr && (_ = l + 1);
+            h.splice(_, 0, {c: e, s: i, up: s, pr: r}), this !== n || a || n.wake()
+        }, r.removeEventListener = function (t, e) {
+            var i, s = this._listeners[t];
+            if (s)for (i = s.length; --i > -1;)if (s[i].c === e)return s.splice(i, 1), void 0
+        }, r.dispatchEvent = function (t) {
+            var e, i, s, r = this._listeners[t];
+            if (r)for (e = r.length, i = this._eventTarget; --e > -1;)s = r[e], s.up ? s.c.call(s.s || i, {type: t, target: i}) : s.c.call(s.s || i)
+        };
+        var b = t.requestAnimationFrame, k = t.cancelAnimationFrame, A = Date.now || function () {
+                return (new Date).getTime()
+            }, S = A();
+        for (i = ["ms", "moz", "webkit", "o"], s = i.length; --s > -1 && !b;)b = t[i[s] + "RequestAnimationFrame"], k = t[i[s] + "CancelAnimationFrame"] || t[i[s] + "CancelRequestAnimationFrame"];
+        d("Ticker", function (t, e) {
+            var i, s, r, o, l, h = this, _ = A(), m = e !== !1 && b, f = function (t) {
+                S = A(), h.time = (S - _) / 1e3;
+                var e, n = h.time - l;
+                (!i || n > 0 || t === !0) && (h.frame++, l += n + (n >= o ? .004 : o - n), e = !0), t !== !0 && (r = s(f)), e && h.dispatchEvent("tick")
+            };
+            y.call(h), h.time = h.frame = 0, h.tick = function () {
+                f(!0)
+            }, h.sleep = function () {
+                null != r && (m && k ? k(r) : clearTimeout(r), s = u, r = null, h === n && (a = !1))
+            }, h.wake = function () {
+                null !== r && h.sleep(), s = 0 === i ? u : m && b ? b : function (t) {
+                    return setTimeout(t, 0 | 1e3 * (l - h.time) + 1)
+                }, h === n && (a = !0), f(2)
+            }, h.fps = function (t) {
+                return arguments.length ? (i = t, o = 1 / (i || 60), l = this.time + o, h.wake(), void 0) : i
+            }, h.useRAF = function (t) {
+                return arguments.length ? (h.sleep(), m = t, h.fps(i), void 0) : m
+            }, h.fps(t), setTimeout(function () {
+                m && (!r || 5 > h.frame) && h.useRAF(!1)
+            }, 1500)
+        }), r = l.Ticker.prototype = new l.events.EventDispatcher, r.constructor = l.Ticker;
+        var x = d("core.Animation", function (t, e) {
+            if (this.vars = e = e || {}, this._duration = this._totalDuration = t || 0, this._delay = Number(e.delay) || 0, this._timeScale = 1, this._active = e.immediateRender === !0, this.data = e.data, this._reversed = e.reversed === !0, Q) {
+                a || n.wake();
+                var i = this.vars.useFrames ? G : Q;
+                i.add(this, i._time), this.vars.paused && this.paused(!0)
+            }
+        });
+        n = x.ticker = new l.Ticker, r = x.prototype, r._dirty = r._gc = r._initted = r._paused = !1, r._totalTime = r._time = 0, r._rawPrevTime = -1, r._next = r._last = r._onUpdate = r._timeline = r.timeline = null, r._paused = !1;
+        var C = function () {
+            a && A() - S > 2e3 && n.wake(), setTimeout(C, 2e3)
+        };
+        C(), r.play = function (t, e) {
+            return arguments.length && this.seek(t, e), this.reversed(!1).paused(!1)
+        }, r.pause = function (t, e) {
+            return arguments.length && this.seek(t, e), this.paused(!0)
+        }, r.resume = function (t, e) {
+            return arguments.length && this.seek(t, e), this.paused(!1)
+        }, r.seek = function (t, e) {
+            return this.totalTime(Number(t), e !== !1)
+        }, r.restart = function (t, e) {
+            return this.reversed(!1).paused(!1).totalTime(t ? -this._delay : 0, e !== !1, !0)
+        }, r.reverse = function (t, e) {
+            return arguments.length && this.seek(t || this.totalDuration(), e), this.reversed(!0).paused(!1)
+        }, r.render = function () {
+        }, r.invalidate = function () {
+            return this
+        }, r.isActive = function () {
+            var t, e = this._timeline, i = this._startTime;
+            return !e || !this._gc && !this._paused && e.isActive() && (t = e.rawTime()) >= i && i + this.totalDuration() / this._timeScale > t
+        }, r._enabled = function (t, e) {
+            return a || n.wake(), this._gc = !t, this._active = this.isActive(), e !== !0 && (t && !this.timeline ? this._timeline.add(this, this._startTime - this._delay) : !t && this.timeline && this._timeline._remove(this, !0)), !1
+        }, r._kill = function () {
+            return this._enabled(!1, !1)
+        }, r.kill = function (t, e) {
+            return this._kill(t, e), this
+        }, r._uncache = function (t) {
+            for (var e = t ? this : this.timeline; e;)e._dirty = !0, e = e.timeline;
+            return this
+        }, r._swapSelfInParams = function (t) {
+            var this$1 = this;
+
+            for (var e = t.length, i = t.concat(); --e > -1;)"{self}" === t[e] && (i[e] = this$1);
+            return i
+        }, r.eventCallback = function (t, e, i, s) {
+            if ("on" === (t || "").substr(0, 2)) {
+                var r = this.vars;
+                if (1 === arguments.length)return r[t];
+                null == e ? delete r[t] : (r[t] = e, r[t + "Params"] = m(i) && -1 !== i.join("").indexOf("{self}") ? this._swapSelfInParams(i) : i, r[t + "Scope"] = s), "onUpdate" === t && (this._onUpdate = e)
+            }
+            return this
+        }, r.delay = function (t) {
+            return arguments.length ? (this._timeline.smoothChildTiming && this.startTime(this._startTime + t - this._delay), this._delay = t, this) : this._delay
+        }, r.duration = function (t) {
+            return arguments.length ? (this._duration = this._totalDuration = t, this._uncache(!0), this._timeline.smoothChildTiming && this._time > 0 && this._time < this._duration && 0 !== t && this.totalTime(this._totalTime * (t / this._duration), !0), this) : (this._dirty = !1, this._duration)
+        }, r.totalDuration = function (t) {
+            return this._dirty = !1, arguments.length ? this.duration(t) : this._totalDuration
+        }, r.time = function (t, e) {
+            return arguments.length ? (this._dirty && this.totalDuration(), this.totalTime(t > this._duration ? this._duration : t, e)) : this._time
+        }, r.totalTime = function (t, e, i) {
+            if (a || n.wake(), !arguments.length)return this._totalTime;
+            if (this._timeline) {
+                if (0 > t && !i && (t += this.totalDuration()), this._timeline.smoothChildTiming) {
+                    this._dirty && this.totalDuration();
+                    var s = this._totalDuration, r = this._timeline;
+                    if (t > s && !i && (t = s), this._startTime = (this._paused ? this._pauseTime : r._time) - (this._reversed ? s - t : t) / this._timeScale, r._dirty || this._uncache(!1), r._timeline)for (; r._timeline;)r._timeline._time !== (r._startTime + r._totalTime) / r._timeScale && r.totalTime(r._totalTime, !0), r = r._timeline
+                }
+                this._gc && this._enabled(!0, !1), (this._totalTime !== t || 0 === this._duration) && this.render(t, e, !1)
+            }
+            return this
+        }, r.progress = r.totalProgress = function (t, e) {
+            return arguments.length ? this.totalTime(this.duration() * t, e) : this._time / this.duration()
+        }, r.startTime = function (t) {
+            return arguments.length ? (t !== this._startTime && (this._startTime = t, this.timeline && this.timeline._sortChildren && this.timeline.add(this, t - this._delay)), this) : this._startTime
+        }, r.timeScale = function (t) {
+            if (!arguments.length)return this._timeScale;
+            if (t = t || h, this._timeline && this._timeline.smoothChildTiming) {
+                var e = this._pauseTime, i = e || 0 === e ? e : this._timeline.totalTime();
+                this._startTime = i - (i - this._startTime) * this._timeScale / t
+            }
+            return this._timeScale = t, this._uncache(!1)
+        }, r.reversed = function (t) {
+            return arguments.length ? (t != this._reversed && (this._reversed = t, this.totalTime(this._timeline && !this._timeline.smoothChildTiming ? this.totalDuration() - this._totalTime : this._totalTime, !0)), this) : this._reversed
+        }, r.paused = function (t) {
+            if (!arguments.length)return this._paused;
+            if (t != this._paused && this._timeline) {
+                a || t || n.wake();
+                var e = this._timeline, i = e.rawTime(), s = i - this._pauseTime;
+                !t && e.smoothChildTiming && (this._startTime += s, this._uncache(!1)), this._pauseTime = t ? i : null, this._paused = t, this._active = this.isActive(), !t && 0 !== s && this._initted && this.duration() && this.render(e.smoothChildTiming ? this._totalTime : (i - this._startTime) / this._timeScale, !0, !0)
+            }
+            return this._gc && !t && this._enabled(!0, !1), this
+        };
+        var R = d("core.SimpleTimeline", function (t) {
+            x.call(this, 0, t), this.autoRemoveChildren = this.smoothChildTiming = !0
+        });
+        r = R.prototype = new x, r.constructor = R, r.kill()._gc = !1, r._first = r._last = null, r._sortChildren = !1, r.add = r.insert = function (t, e) {
+            var i, s;
+            if (t._startTime = Number(e || 0) + t._delay, t._paused && this !== t._timeline && (t._pauseTime = t._startTime + (this.rawTime() - t._startTime) / t._timeScale), t.timeline && t.timeline._remove(t, !0), t.timeline = t._timeline = this, t._gc && t._enabled(!0, !0), i = this._last, this._sortChildren)for (s = t._startTime; i && i._startTime > s;)i = i._prev;
+            return i ? (t._next = i._next, i._next = t) : (t._next = this._first, this._first = t), t._next ? t._next._prev = t : this._last = t, t._prev = i, this._timeline && this._uncache(!0), this
+        }, r._remove = function (t, e) {
+            return t.timeline === this && (e || t._enabled(!1, !0), t.timeline = null, t._prev ? t._prev._next = t._next : this._first === t && (this._first = t._next), t._next ? t._next._prev = t._prev : this._last === t && (this._last = t._prev), this._timeline && this._uncache(!0)), this
+        }, r.render = function (t, e, i) {
+            var s, r = this._first;
+            for (this._totalTime = this._time = this._rawPrevTime = t; r;)s = r._next, (r._active || t >= r._startTime && !r._paused) && (r._reversed ? r.render((r._dirty ? r.totalDuration() : r._totalDuration) - (t - r._startTime) * r._timeScale, e, i) : r.render((t - r._startTime) * r._timeScale, e, i)), r = s
+        }, r.rawTime = function () {
+            return a || n.wake(), this._totalTime
+        };
+        var D = d("TweenLite", function (e, i, s) {
+            var this$1 = this;
+
+            if (x.call(this, i, s), this.render = D.prototype.render, null == e)throw"Cannot tween a null target.";
+            this.target = e = "string" != typeof e ? e : D.selector(e) || e;
+            var r, n, a, o = e.jquery || e.length && e !== t && e[0] && (e[0] === t || e[0].nodeType && e[0].style && !e.nodeType), l = this.vars.overwrite;
+            if (this._overwrite = l = null == l ? j[D.defaultOverwrite] : "number" == typeof l ? l >> 0 : j[l], (o || e instanceof Array || e.push && m(e)) && "number" != typeof e[0])for (this._targets = a = _.call(e, 0), this._propLookup = [], this._siblings = [], r = 0; a.length > r; r++)n = a[r], n ? "string" != typeof n ? n.length && n !== t && n[0] && (n[0] === t || n[0].nodeType && n[0].style && !n.nodeType) ? (a.splice(r--, 1), this$1._targets = a = a.concat(_.call(n, 0))) : (this$1._siblings[r] = B(n, this$1, !1), 1 === l && this$1._siblings[r].length > 1 && q(n, this$1, null, 1, this$1._siblings[r])) : (n = a[r--] = D.selector(n), "string" == typeof n && a.splice(r + 1, 1)) : a.splice(r--, 1); else this._propLookup = {}, this._siblings = B(e, this, !1), 1 === l && this._siblings.length > 1 && q(e, this, null, 1, this._siblings);
+            (this.vars.immediateRender || 0 === i && 0 === this._delay && this.vars.immediateRender !== !1) && this.render(-this._delay, !1, !0)
+        }, !0), E = function (e) {
+            return e.length && e !== t && e[0] && (e[0] === t || e[0].nodeType && e[0].style && !e.nodeType)
+        }, I = function (t, e) {
+            var i, s = {};
+            for (i in t)F[i] || i in e && "x" !== i && "y" !== i && "width" !== i && "height" !== i && "className" !== i && "border" !== i || !(!N[i] || N[i] && N[i]._autoCSS) || (s[i] = t[i], delete t[i]);
+            t.css = s
+        };
+        r = D.prototype = new x, r.constructor = D, r.kill()._gc = !1, r.ratio = 0, r._firstPT = r._targets = r._overwrittenProps = r._startAt = null, r._notifyPluginsOfEnabled = !1, D.version = "1.11.5", D.defaultEase = r._ease = new T(null, null, 1, 1), D.defaultOverwrite = "auto", D.ticker = n, D.autoSleep = !0, D.selector = t.$ || t.jQuery || function (e) {
+                return t.$ ? (D.selector = t.$, t.$(e)) : t.document ? t.document.getElementById("#" === e.charAt(0) ? e.substr(1) : e) : e
+            };
+        var O = D._internals = {isArray: m, isSelector: E}, N = D._plugins = {}, L = D._tweenLookup = {}, U = 0, F = O.reservedProps = {
+            ease: 1,
+            delay: 1,
+            overwrite: 1,
+            onComplete: 1,
+            onCompleteParams: 1,
+            onCompleteScope: 1,
+            useFrames: 1,
+            runBackwards: 1,
+            startAt: 1,
+            onUpdate: 1,
+            onUpdateParams: 1,
+            onUpdateScope: 1,
+            onStart: 1,
+            onStartParams: 1,
+            onStartScope: 1,
+            onReverseComplete: 1,
+            onReverseCompleteParams: 1,
+            onReverseCompleteScope: 1,
+            onRepeat: 1,
+            onRepeatParams: 1,
+            onRepeatScope: 1,
+            easeParams: 1,
+            yoyo: 1,
+            immediateRender: 1,
+            repeat: 1,
+            repeatDelay: 1,
+            data: 1,
+            paused: 1,
+            reversed: 1,
+            autoCSS: 1
+        }, j = {none: 0, all: 1, auto: 2, concurrent: 3, allOnStart: 4, preexisting: 5, "true": 1, "false": 0}, G = x._rootFramesTimeline = new R, Q = x._rootTimeline = new R;
+        Q._startTime = n.time, G._startTime = n.frame, Q._active = G._active = !0, x._updateRoot = function () {
+            if (Q.render((n.time - Q._startTime) * Q._timeScale, !1, !1), G.render((n.frame - G._startTime) * G._timeScale, !1, !1), !(n.frame % 120)) {
+                var t, e, i;
+                for (i in L) {
+                    for (e = L[i].tweens, t = e.length; --t > -1;)e[t]._gc && e.splice(t, 1);
+                    0 === e.length && delete L[i]
+                }
+                if (i = Q._first, (!i || i._paused) && D.autoSleep && !G._first && 1 === n._listeners.tick.length) {
+                    for (; i && i._paused;)i = i._next;
+                    i || n.sleep()
+                }
+            }
+        }, n.addEventListener("tick", x._updateRoot);
+        var B = function (t, e, i) {
+            var s, r, n = t._gsTweenID;
+            if (L[n || (t._gsTweenID = n = "t" + U++)] || (L[n] = {
+                    target: t,
+                    tweens: []
+                }), e && (s = L[n].tweens, s[r = s.length] = e, i))for (; --r > -1;)s[r] === e && s.splice(r, 1);
+            return L[n].tweens
+        }, q = function (t, e, i, s, r) {
+            var n, a, o, l;
+            if (1 === s || s >= 4) {
+                for (l = r.length, n = 0; l > n; n++)if ((o = r[n]) !== e)o._gc || o._enabled(!1, !1) && (a = !0); else if (5 === s)break;
+                return a
+            }
+            var _, u = e._startTime + h, m = [], f = 0, p = 0 === e._duration;
+            for (n = r.length; --n > -1;)(o = r[n]) === e || o._gc || o._paused || (o._timeline !== e._timeline ? (_ = _ || $(e, 0, p), 0 === $(o, _, p) && (m[f++] = o)) : u >= o._startTime && o._startTime + o.totalDuration() / o._timeScale > u && ((p || !o._initted) && 2e-10 >= u - o._startTime || (m[f++] = o)));
+            for (n = f; --n > -1;)o = m[n], 2 === s && o._kill(i, t) && (a = !0), (2 !== s || !o._firstPT && o._initted) && o._enabled(!1, !1) && (a = !0);
+            return a
+        }, $ = function (t, e, i) {
+            for (var s = t._timeline, r = s._timeScale, n = t._startTime; s._timeline;) {
+                if (n += s._startTime, r *= s._timeScale, s._paused)return -100;
+                s = s._timeline
+            }
+            return n /= r, n > e ? n - e : i && n === e || !t._initted && 2 * h > n - e ? h : (n += t.totalDuration() / t._timeScale / r) > e + h ? 0 : n - e - h
+        };
+        r._init = function () {
+            var this$1 = this;
+
+            var t, e, i, s, r = this.vars, n = this._overwrittenProps, a = this._duration, o = r.immediateRender, l = r.ease;
+            if (r.startAt) {
+                if (this._startAt && this._startAt.render(-1, !0), r.startAt.overwrite = 0, r.startAt.immediateRender = !0, this._startAt = D.to(this.target, 0, r.startAt), o)if (this._time > 0)this._startAt = null; else if (0 !== a)return
+            } else if (r.runBackwards && 0 !== a)if (this._startAt)this._startAt.render(-1, !0), this._startAt = null; else {
+                i = {};
+                for (s in r)F[s] && "autoCSS" !== s || (i[s] = r[s]);
+                if (i.overwrite = 0, i.data = "isFromStart", this._startAt = D.to(this.target, 0, i), r.immediateRender) {
+                    if (0 === this._time)return
+                } else this._startAt.render(-1, !0)
+            }
+            if (this._ease = l ? l instanceof T ? r.easeParams instanceof Array ? l.config.apply(l, r.easeParams) : l : "function" == typeof l ? new T(l, r.easeParams) : w[l] || D.defaultEase : D.defaultEase, this._easeType = this._ease._type, this._easePower = this._ease._power, this._firstPT = null, this._targets)for (t = this._targets.length; --t > -1;)this$1._initProps(this$1._targets[t], this$1._propLookup[t] = {}, this$1._siblings[t], n ? n[t] : null) && (e = !0); else e = this._initProps(this.target, this._propLookup, this._siblings, n);
+            if (e && D._onPluginEvent("_onInitAllProps", this), n && (this._firstPT || "function" != typeof this.target && this._enabled(!1, !1)), r.runBackwards)for (i = this._firstPT; i;)i.s += i.c, i.c = -i.c, i = i._next;
+            this._onUpdate = r.onUpdate, this._initted = !0
+        }, r._initProps = function (e, i, s, r) {
+            var this$1 = this;
+
+            var n, a, o, l, h, _;
+            if (null == e)return !1;
+            this.vars.css || e.style && e !== t && e.nodeType && N.css && this.vars.autoCSS !== !1 && I(this.vars, e);
+            for (n in this.vars) {
+                if (_ = this$1.vars[n], F[n])_ && (_ instanceof Array || _.push && m(_)) && -1 !== _.join("").indexOf("{self}") && (this$1.vars[n] = _ = this$1._swapSelfInParams(_, this$1)); else if (N[n] && (l = new N[n])._onInitTween(e, this$1.vars[n], this$1)) {
+                    for (this._firstPT = h = {
+                        _next: this._firstPT,
+                        t: l,
+                        p: "setRatio",
+                        s: 0,
+                        c: 1,
+                        f: !0,
+                        n: n,
+                        pg: !0,
+                        pr: l._priority
+                    }, a = l._overwriteProps.length; --a > -1;)i[l._overwriteProps[a]] = this$1._firstPT;
+                    (l._priority || l._onInitAllProps) && (o = !0), (l._onDisable || l._onEnable) && (this$1._notifyPluginsOfEnabled = !0)
+                } else this$1._firstPT = i[n] = h = {
+                    _next: this$1._firstPT,
+                    t: e,
+                    p: n,
+                    f: "function" == typeof e[n],
+                    n: n,
+                    pg: !1,
+                    pr: 0
+                }, h.s = h.f ? e[n.indexOf("set") || "function" != typeof e["get" + n.substr(3)] ? n : "get" + n.substr(3)]() : parseFloat(e[n]), h.c = "string" == typeof _ && "=" === _.charAt(1) ? parseInt(_.charAt(0) + "1", 10) * Number(_.substr(2)) : Number(_) - h.s || 0;
+                h && h._next && (h._next._prev = h)
+            }
+            return r && this._kill(r, e) ? this._initProps(e, i, s, r) : this._overwrite > 1 && this._firstPT && s.length > 1 && q(e, this, i, this._overwrite, s) ? (this._kill(i, e), this._initProps(e, i, s, r)) : o
+        }, r.render = function (t, e, i) {
+            var this$1 = this;
+
+            var s, r, n, a, o = this._time, l = this._duration;
+            if (t >= l)this._totalTime = this._time = l, this.ratio = this._ease._calcEnd ? this._ease.getRatio(1) : 1, this._reversed || (s = !0, r = "onComplete"), 0 === l && (a = this._rawPrevTime, (0 === t || 0 > a || a === h) && a !== t && (i = !0, a > h && (r = "onReverseComplete")), this._rawPrevTime = a = !e || t || 0 === a ? t : h); else if (1e-7 > t)this._totalTime = this._time = 0, this.ratio = this._ease._calcEnd ? this._ease.getRatio(0) : 0, (0 !== o || 0 === l && this._rawPrevTime > h) && (r = "onReverseComplete", s = this._reversed), 0 > t ? (this._active = !1, 0 === l && (this._rawPrevTime >= 0 && (i = !0), this._rawPrevTime = a = !e || t || 0 === this._rawPrevTime ? t : h)) : this._initted || (i = !0); else if (this._totalTime = this._time = t, this._easeType) {
+                var _ = t / l, u = this._easeType, m = this._easePower;
+                (1 === u || 3 === u && _ >= .5) && (_ = 1 - _), 3 === u && (_ *= 2), 1 === m ? _ *= _ : 2 === m ? _ *= _ * _ : 3 === m ? _ *= _ * _ * _ : 4 === m && (_ *= _ * _ * _ * _), this.ratio = 1 === u ? 1 - _ : 2 === u ? _ : .5 > t / l ? _ / 2 : 1 - _ / 2
+            } else this.ratio = this._ease.getRatio(t / l);
+            if (this._time !== o || i) {
+                if (!this._initted) {
+                    if (this._init(), !this._initted || this._gc)return;
+                    this._time && !s ? this.ratio = this._ease.getRatio(this._time / l) : s && this._ease._calcEnd && (this.ratio = this._ease.getRatio(0 === this._time ? 0 : 1))
+                }
+                for (this._active || !this._paused && this._time !== o && t >= 0 && (this._active = !0), 0 === o && (this._startAt && (t >= 0 ? this._startAt.render(t, e, i) : r || (r = "_dummyGS")), this.vars.onStart && (0 !== this._time || 0 === l) && (e || this.vars.onStart.apply(this.vars.onStartScope || this, this.vars.onStartParams || g))), n = this._firstPT; n;)n.f ? n.t[n.p](n.c * this$1.ratio + n.s) : n.t[n.p] = n.c * this$1.ratio + n.s, n = n._next;
+                this._onUpdate && (0 > t && this._startAt && this._startTime && this._startAt.render(t, e, i), e || (this._time !== o || s) && this._onUpdate.apply(this.vars.onUpdateScope || this, this.vars.onUpdateParams || g)), r && (this._gc || (0 > t && this._startAt && !this._onUpdate && this._startTime && this._startAt.render(t, e, i), s && (this._timeline.autoRemoveChildren && this._enabled(!1, !1), this._active = !1), !e && this.vars[r] && this.vars[r].apply(this.vars[r + "Scope"] || this, this.vars[r + "Params"] || g), 0 === l && this._rawPrevTime === h && a !== h && (this._rawPrevTime = 0)))
+            }
+        }, r._kill = function (t, e) {
+            var this$1 = this;
+
+            if ("all" === t && (t = null), null == t && (null == e || e === this.target))return this._enabled(!1, !1);
+            e = "string" != typeof e ? e || this._targets || this.target : D.selector(e) || e;
+            var i, s, r, n, a, o, l, h;
+            if ((m(e) || E(e)) && "number" != typeof e[0])for (i = e.length; --i > -1;)this$1._kill(t, e[i]) && (o = !0); else {
+                if (this._targets) {
+                    for (i = this._targets.length; --i > -1;)if (e === this$1._targets[i]) {
+                        a = this$1._propLookup[i] || {}, this$1._overwrittenProps = this$1._overwrittenProps || [], s = this$1._overwrittenProps[i] = t ? this$1._overwrittenProps[i] || {} : "all";
+                        break
+                    }
+                } else {
+                    if (e !== this.target)return !1;
+                    a = this._propLookup, s = this._overwrittenProps = t ? this._overwrittenProps || {} : "all"
+                }
+                if (a) {
+                    l = t || a, h = t !== s && "all" !== s && t !== a && ("object" != typeof t || !t._tempKill);
+                    for (r in l)(n = a[r]) && (n.pg && n.t._kill(l) && (o = !0), n.pg && 0 !== n.t._overwriteProps.length || (n._prev ? n._prev._next = n._next : n === this$1._firstPT && (this$1._firstPT = n._next), n._next && (n._next._prev = n._prev), n._next = n._prev = null), delete a[r]), h && (s[r] = 1);
+                    !this._firstPT && this._initted && this._enabled(!1, !1)
+                }
+            }
+            return o
+        }, r.invalidate = function () {
+            return this._notifyPluginsOfEnabled && D._onPluginEvent("_onDisable", this), this._firstPT = null, this._overwrittenProps = null, this._onUpdate = null, this._startAt = null, this._initted = this._active = this._notifyPluginsOfEnabled = !1, this._propLookup = this._targets ? {} : [], this
+        }, r._enabled = function (t, e) {
+            var this$1 = this;
+
+            if (a || n.wake(), t && this._gc) {
+                var i, s = this._targets;
+                if (s)for (i = s.length; --i > -1;)this$1._siblings[i] = B(s[i], this$1, !0); else this._siblings = B(this.target, this, !0)
+            }
+            return x.prototype._enabled.call(this, t, e), this._notifyPluginsOfEnabled && this._firstPT ? D._onPluginEvent(t ? "_onEnable" : "_onDisable", this) : !1
+        }, D.to = function (t, e, i) {
+            return new D(t, e, i)
+        }, D.from = function (t, e, i) {
+            return i.runBackwards = !0, i.immediateRender = 0 != i.immediateRender, new D(t, e, i)
+        }, D.fromTo = function (t, e, i, s) {
+            return s.startAt = i, s.immediateRender = 0 != s.immediateRender && 0 != i.immediateRender, new D(t, e, s)
+        }, D.delayedCall = function (t, e, i, s, r) {
+            return new D(e, 0, {
+                delay: t,
+                onComplete: e,
+                onCompleteParams: i,
+                onCompleteScope: s,
+                onReverseComplete: e,
+                onReverseCompleteParams: i,
+                onReverseCompleteScope: s,
+                immediateRender: !1,
+                useFrames: r,
+                overwrite: 0
+            })
+        }, D.set = function (t, e) {
+            return new D(t, 0, e)
+        }, D.getTweensOf = function (t, e) {
+            if (null == t)return [];
+            t = "string" != typeof t ? t : D.selector(t) || t;
+            var i, s, r, n;
+            if ((m(t) || E(t)) && "number" != typeof t[0]) {
+                for (i = t.length, s = []; --i > -1;)s = s.concat(D.getTweensOf(t[i], e));
+                for (i = s.length; --i > -1;)for (n = s[i], r = i; --r > -1;)n === s[r] && s.splice(i, 1)
+            } else for (s = B(t).concat(), i = s.length; --i > -1;)(s[i]._gc || e && !s[i].isActive()) && s.splice(i, 1);
+            return s
+        }, D.killTweensOf = D.killDelayedCallsTo = function (t, e, i) {
+            "object" == typeof e && (i = e, e = !1);
+            for (var s = D.getTweensOf(t, e), r = s.length; --r > -1;)s[r]._kill(i, t)
+        };
+        var M = d("plugins.TweenPlugin", function (t, e) {
+            this._overwriteProps = (t || "").split(","), this._propName = this._overwriteProps[0], this._priority = e || 0, this._super = M.prototype
+        }, !0);
+        if (r = M.prototype, M.version = "1.10.1", M.API = 2, r._firstPT = null, r._addTween = function (t, e, i, s, r, n) {
+                var a, o;
+                return null != s && (a = "number" == typeof s || "=" !== s.charAt(1) ? Number(s) - i : parseInt(s.charAt(0) + "1", 10) * Number(s.substr(2))) ? (this._firstPT = o = {
+                    _next: this._firstPT,
+                    t: t,
+                    p: e,
+                    s: i,
+                    c: a,
+                    f: "function" == typeof t[e],
+                    n: r || e,
+                    r: n
+                }, o._next && (o._next._prev = o), o) : void 0
+            }, r.setRatio = function (t) {
+                for (var e, i = this._firstPT, s = 1e-6; i;)e = i.c * t + i.s, i.r ? e = 0 | e + (e > 0 ? .5 : -.5) : s > e && e > -s && (e = 0), i.f ? i.t[i.p](e) : i.t[i.p] = e, i = i._next
+            }, r._kill = function (t) {
+                var this$1 = this;
+
+                var e, i = this._overwriteProps, s = this._firstPT;
+                if (null != t[this._propName])this._overwriteProps = []; else for (e = i.length; --e > -1;)null != t[i[e]] && i.splice(e, 1);
+                for (; s;)null != t[s.n] && (s._next && (s._next._prev = s._prev), s._prev ? (s._prev._next = s._next, s._prev = null) : this$1._firstPT === s && (this$1._firstPT = s._next)), s = s._next;
+                return !1
+            }, r._roundProps = function (t, e) {
+                var this$1 = this;
+
+                for (var i = this._firstPT; i;)(t[this$1._propName] || null != i.n && t[i.n.split(this$1._propName + "_").join("")]) && (i.r = e), i = i._next
+            }, D._onPluginEvent = function (t, e) {
+                var i, s, r, n, a, o = e._firstPT;
+                if ("_onInitAllProps" === t) {
+                    for (; o;) {
+                        for (a = o._next, s = r; s && s.pr > o.pr;)s = s._next;
+                        (o._prev = s ? s._prev : n) ? o._prev._next = o : r = o, (o._next = s) ? s._prev = o : n = o, o = a
+                    }
+                    o = e._firstPT = r
+                }
+                for (; o;)o.pg && "function" == typeof o.t[t] && o.t[t]() && (i = !0), o = o._next;
+                return i
+            }, M.activate = function (t) {
+                for (var e = t.length; --e > -1;)t[e].API === M.API && (N[(new t[e])._propName] = t[e]);
+                return !0
+            }, c.plugin = function (t) {
+                if (!(t && t.propName && t.init && t.API))throw"illegal plugin definition.";
+                var e, i = t.propName, s = t.priority || 0, r = t.overwriteProps, n = {
+                    init: "_onInitTween",
+                    set: "setRatio",
+                    kill: "_kill",
+                    round: "_roundProps",
+                    initAll: "_onInitAllProps"
+                }, a = d("plugins." + i.charAt(0).toUpperCase() + i.substr(1) + "Plugin", function () {
+                    M.call(this, i, s), this._overwriteProps = r || []
+                }, t.global === !0), o = a.prototype = new M(i);
+                o.constructor = a, a.API = t.API;
+                for (e in n)"function" == typeof t[e] && (o[n[e]] = t[e]);
+                return a.version = t.version, M.activate([a]), a
+            }, i = t._gsQueue) {
+            for (s = 0; i.length > s; s++)i[s]();
+            for (r in f)f[r].func || t.console.log("GSAP encountered missing dependency: com.greensock." + r)
+        }
+        a = !1
+    }
+})(window);
+
+
+/*!
+ * VERSION: 1.11.5
+ * DATE: 2014-02-20
+ * UPDATES AND DOCS AT: http://www.greensock.com
+ *
+ * @license Copyright (c) 2008-2014, GreenSock. All rights reserved.
+ * This work is subject to the terms at http://www.greensock.com/terms_of_use.html or for
+ * Club GreenSock members, the software agreement that was issued with your membership.
+ * 
+ * @author: Jack Doyle, jack@greensock.com
+ */
+(window._gsQueue || (window._gsQueue = [])).push(function () {
+    "use strict";
+    window._gsDefine("TimelineLite", ["core.Animation", "core.SimpleTimeline", "TweenLite"], function (t, e, i) {
+        var s = function (t) {
+            var this$1 = this;
+
+            e.call(this, t), this._labels = {}, this.autoRemoveChildren = this.vars.autoRemoveChildren === !0, this.smoothChildTiming = this.vars.smoothChildTiming === !0, this._sortChildren = !0, this._onUpdate = this.vars.onUpdate;
+            var i, s, r = this.vars;
+            for (s in r)i = r[s], a(i) && -1 !== i.join("").indexOf("{self}") && (r[s] = this$1._swapSelfInParams(i));
+            a(r.tweens) && this.add(r.tweens, 0, r.align, r.stagger)
+        }, r = 1e-10, n = i._internals.isSelector, a = i._internals.isArray, o = [], h = function (t) {
+            var e, i = {};
+            for (e in t)i[e] = t[e];
+            return i
+        }, l = function (t, e, i, s) {
+            t._timeline.pause(t._startTime), e && e.apply(s || t._timeline, i || o)
+        }, _ = o.slice, u = s.prototype = new e;
+        return s.version = "1.11.5", u.constructor = s, u.kill()._gc = !1, u.to = function (t, e, s, r) {
+            return e ? this.add(new i(t, e, s), r) : this.set(t, s, r)
+        }, u.from = function (t, e, s, r) {
+            return this.add(i.from(t, e, s), r)
+        }, u.fromTo = function (t, e, s, r, n) {
+            return e ? this.add(i.fromTo(t, e, s, r), n) : this.set(t, r, n)
+        }, u.staggerTo = function (t, e, r, a, o, l, u, p) {
+            var f, c = new s({onComplete: l, onCompleteParams: u, onCompleteScope: p, smoothChildTiming: this.smoothChildTiming});
+            for ("string" == typeof t && (t = i.selector(t) || t), n(t) && (t = _.call(t, 0)), a = a || 0, f = 0; t.length > f; f++)r.startAt && (r.startAt = h(r.startAt)), c.to(t[f], e, h(r), f * a);
+            return this.add(c, o)
+        }, u.staggerFrom = function (t, e, i, s, r, n, a, o) {
+            return i.immediateRender = 0 != i.immediateRender, i.runBackwards = !0, this.staggerTo(t, e, i, s, r, n, a, o)
+        }, u.staggerFromTo = function (t, e, i, s, r, n, a, o, h) {
+            return s.startAt = i, s.immediateRender = 0 != s.immediateRender && 0 != i.immediateRender, this.staggerTo(t, e, s, r, n, a, o, h)
+        }, u.call = function (t, e, s, r) {
+            return this.add(i.delayedCall(0, t, e, s), r)
+        }, u.set = function (t, e, s) {
+            return s = this._parseTimeOrLabel(s, 0, !0), null == e.immediateRender && (e.immediateRender = s === this._time && !this._paused), this.add(new i(t, 0, e), s)
+        }, s.exportRoot = function (t, e) {
+            t = t || {}, null == t.smoothChildTiming && (t.smoothChildTiming = !0);
+            var r, n, a = new s(t), o = a._timeline;
+            for (null == e && (e = !0), o._remove(a, !0), a._startTime = 0, a._rawPrevTime = a._time = a._totalTime = o._time, r = o._first; r;)n = r._next, e && r instanceof i && r.target === r.vars.onComplete || a.add(r, r._startTime - r._delay), r = n;
+            return o.add(a, 0), a
+        }, u.add = function (r, n, o, h) {
+            var this$1 = this;
+
+            var l, _, u, p, f, c;
+            if ("number" != typeof n && (n = this._parseTimeOrLabel(n, 0, !0, r)), !(r instanceof t)) {
+                if (r instanceof Array || r && r.push && a(r)) {
+                    for (o = o || "normal", h = h || 0, l = n, _ = r.length, u = 0; _ > u; u++)a(p = r[u]) && (p = new s({tweens: p})), this$1.add(p, l), "string" != typeof p && "function" != typeof p && ("sequence" === o ? l = p._startTime + p.totalDuration() / p._timeScale : "start" === o && (p._startTime -= p.delay())), l += h;
+                    return this._uncache(!0)
+                }
+                if ("string" == typeof r)return this.addLabel(r, n);
+                if ("function" != typeof r)throw"Cannot add " + r + " into the timeline; it is not a tween, timeline, function, or string.";
+                r = i.delayedCall(0, r)
+            }
+            if (e.prototype.add.call(this, r, n), (this._gc || this._time === this._duration) && !this._paused && this._duration < this.duration())for (f = this, c = f.rawTime() > r._startTime; f._timeline;)c && f._timeline.smoothChildTiming ? f.totalTime(f._totalTime, !0) : f._gc && f._enabled(!0, !1), f = f._timeline;
+            return this
+        }, u.remove = function (e) {
+            var this$1 = this;
+
+            if (e instanceof t)return this._remove(e, !1);
+            if (e instanceof Array || e && e.push && a(e)) {
+                for (var i = e.length; --i > -1;)this$1.remove(e[i]);
+                return this
+            }
+            return "string" == typeof e ? this.removeLabel(e) : this.kill(null, e)
+        }, u._remove = function (t, i) {
+            e.prototype._remove.call(this, t, i);
+            var s = this._last;
+            return s ? this._time > s._startTime + s._totalDuration / s._timeScale && (this._time = this.duration(), this._totalTime = this._totalDuration) : this._time = this._totalTime = this._duration = this._totalDuration = 0, this
+        }, u.append = function (t, e) {
+            return this.add(t, this._parseTimeOrLabel(null, e, !0, t))
+        }, u.insert = u.insertMultiple = function (t, e, i, s) {
+            return this.add(t, e || 0, i, s)
+        }, u.appendMultiple = function (t, e, i, s) {
+            return this.add(t, this._parseTimeOrLabel(null, e, !0, t), i, s)
+        }, u.addLabel = function (t, e) {
+            return this._labels[t] = this._parseTimeOrLabel(e), this
+        }, u.addPause = function (t, e, i, s) {
+            return this.call(l, ["{self}", e, i, s], this, t)
+        }, u.removeLabel = function (t) {
+            return delete this._labels[t], this
+        }, u.getLabelTime = function (t) {
+            return null != this._labels[t] ? this._labels[t] : -1
+        }, u._parseTimeOrLabel = function (e, i, s, r) {
+            var this$1 = this;
+
+            var n;
+            if (r instanceof t && r.timeline === this)this.remove(r); else if (r && (r instanceof Array || r.push && a(r)))for (n = r.length; --n > -1;)r[n]instanceof t && r[n].timeline === this$1 && this$1.remove(r[n]);
+            if ("string" == typeof i)return this._parseTimeOrLabel(i, s && "number" == typeof e && null == this._labels[i] ? e - this.duration() : 0, s);
+            if (i = i || 0, "string" != typeof e || !isNaN(e) && null == this._labels[e])null == e && (e = this.duration()); else {
+                if (n = e.indexOf("="), -1 === n)return null == this._labels[e] ? s ? this._labels[e] = this.duration() + i : i : this._labels[e] + i;
+                i = parseInt(e.charAt(n - 1) + "1", 10) * Number(e.substr(n + 1)), e = n > 1 ? this._parseTimeOrLabel(e.substr(0, n - 1), 0, s) : this.duration()
+            }
+            return Number(e) + i
+        }, u.seek = function (t, e) {
+            return this.totalTime("number" == typeof t ? t : this._parseTimeOrLabel(t), e !== !1)
+        }, u.stop = function () {
+            return this.paused(!0)
+        }, u.gotoAndPlay = function (t, e) {
+            return this.play(t, e)
+        }, u.gotoAndStop = function (t, e) {
+            return this.pause(t, e)
+        }, u.render = function (t, e, i) {
+            var this$1 = this;
+
+            this._gc && this._enabled(!0, !1);
+            var s, n, a, h, l, _ = this._dirty ? this.totalDuration() : this._totalDuration, u = this._time, p = this._startTime, f = this._timeScale, c = this._paused;
+            if (t >= _ ? (this._totalTime = this._time = _, this._reversed || this._hasPausedChild() || (n = !0, h = "onComplete", 0 === this._duration && (0 === t || 0 > this._rawPrevTime || this._rawPrevTime === r) && this._rawPrevTime !== t && this._first && (l = !0, this._rawPrevTime > r && (h = "onReverseComplete"))), this._rawPrevTime = this._duration || !e || t || 0 === this._rawPrevTime ? t : r, t = _ + 1e-4) : 1e-7 > t ? (this._totalTime = this._time = 0, (0 !== u || 0 === this._duration && (this._rawPrevTime > r || 0 > t && this._rawPrevTime >= 0)) && (h = "onReverseComplete", n = this._reversed), 0 > t ? (this._active = !1, 0 === this._duration && this._rawPrevTime >= 0 && this._first && (l = !0), this._rawPrevTime = t) : (this._rawPrevTime = this._duration || !e || t || 0 === this._rawPrevTime ? t : r, t = 0, this._initted || (l = !0))) : this._totalTime = this._time = this._rawPrevTime = t, this._time !== u && this._first || i || l) {
+                if (this._initted || (this._initted = !0), this._active || !this._paused && this._time !== u && t > 0 && (this._active = !0), 0 === u && this.vars.onStart && 0 !== this._time && (e || this.vars.onStart.apply(this.vars.onStartScope || this, this.vars.onStartParams || o)), this._time >= u)for (s = this._first; s && (a = s._next, !this._paused || c);)(s._active || s._startTime <= this$1._time && !s._paused && !s._gc) && (s._reversed ? s.render((s._dirty ? s.totalDuration() : s._totalDuration) - (t - s._startTime) * s._timeScale, e, i) : s.render((t - s._startTime) * s._timeScale, e, i)), s = a; else for (s = this._last; s && (a = s._prev, !this._paused || c);)(s._active || u >= s._startTime && !s._paused && !s._gc) && (s._reversed ? s.render((s._dirty ? s.totalDuration() : s._totalDuration) - (t - s._startTime) * s._timeScale, e, i) : s.render((t - s._startTime) * s._timeScale, e, i)), s = a;
+                this._onUpdate && (e || this._onUpdate.apply(this.vars.onUpdateScope || this, this.vars.onUpdateParams || o)), h && (this._gc || (p === this._startTime || f !== this._timeScale) && (0 === this._time || _ >= this.totalDuration()) && (n && (this._timeline.autoRemoveChildren && this._enabled(!1, !1), this._active = !1), !e && this.vars[h] && this.vars[h].apply(this.vars[h + "Scope"] || this, this.vars[h + "Params"] || o)))
+            }
+        }, u._hasPausedChild = function () {
+            for (var t = this._first; t;) {
+                if (t._paused || t instanceof s && t._hasPausedChild())return !0;
+                t = t._next
+            }
+            return !1
+        }, u.getChildren = function (t, e, s, r) {
+            r = r || -9999999999;
+            for (var n = [], a = this._first, o = 0; a;)r > a._startTime || (a instanceof i ? e !== !1 && (n[o++] = a) : (s !== !1 && (n[o++] = a), t !== !1 && (n = n.concat(a.getChildren(!0, e, s)), o = n.length))), a = a._next;
+            return n
+        }, u.getTweensOf = function (t, e) {
+            var this$1 = this;
+
+            for (var s = i.getTweensOf(t), r = s.length, n = [], a = 0; --r > -1;)(s[r].timeline === this$1 || e && this$1._contains(s[r])) && (n[a++] = s[r]);
+            return n
+        }, u._contains = function (t) {
+            var this$1 = this;
+
+            for (var e = t.timeline; e;) {
+                if (e === this$1)return !0;
+                e = e.timeline
+            }
+            return !1
+        }, u.shiftChildren = function (t, e, i) {
+            i = i || 0;
+            for (var s, r = this._first, n = this._labels; r;)r._startTime >= i && (r._startTime += t), r = r._next;
+            if (e)for (s in n)n[s] >= i && (n[s] += t);
+            return this._uncache(!0)
+        }, u._kill = function (t, e) {
+            if (!t && !e)return this._enabled(!1, !1);
+            for (var i = e ? this.getTweensOf(e) : this.getChildren(!0, !0, !1), s = i.length, r = !1; --s > -1;)i[s]._kill(t, e) && (r = !0);
+            return r
+        }, u.clear = function (t) {
+            var e = this.getChildren(!1, !0, !0), i = e.length;
+            for (this._time = this._totalTime = 0; --i > -1;)e[i]._enabled(!1, !1);
+            return t !== !1 && (this._labels = {}), this._uncache(!0)
+        }, u.invalidate = function () {
+            for (var t = this._first; t;)t.invalidate(), t = t._next;
+            return this
+        }, u._enabled = function (t, i) {
+            if (t === this._gc)for (var s = this._first; s;)s._enabled(t, !0), s = s._next;
+            return e.prototype._enabled.call(this, t, i)
+        }, u.duration = function (t) {
+            return arguments.length ? (0 !== this.duration() && 0 !== t && this.timeScale(this._duration / t), this) : (this._dirty && this.totalDuration(), this._duration)
+        }, u.totalDuration = function (t) {
+            var this$1 = this;
+
+            if (!arguments.length) {
+                if (this._dirty) {
+                    for (var e, i, s = 0, r = this._last, n = 999999999999; r;)e = r._prev, r._dirty && r.totalDuration(), r._startTime > n && this$1._sortChildren && !r._paused ? this$1.add(r, r._startTime - r._delay) : n = r._startTime, 0 > r._startTime && !r._paused && (s -= r._startTime, this$1._timeline.smoothChildTiming && (this$1._startTime += r._startTime / this$1._timeScale), this$1.shiftChildren(-r._startTime, !1, -9999999999), n = 0), i = r._startTime + r._totalDuration / r._timeScale, i > s && (s = i), r = e;
+                    this._duration = this._totalDuration = s, this._dirty = !1
+                }
+                return this._totalDuration
+            }
+            return 0 !== this.totalDuration() && 0 !== t && this.timeScale(this._totalDuration / t), this
+        }, u.usesFrames = function () {
+            for (var e = this._timeline; e._timeline;)e = e._timeline;
+            return e === t._rootFramesTimeline
+        }, u.rawTime = function () {
+            return this._paused ? this._totalTime : (this._timeline.rawTime() - this._startTime) * this._timeScale
+        }, s
+    }, !0)
+}), window._gsDefine && window._gsQueue.pop()();
+
+
+/*!
+ * VERSION: beta 1.9.3
+ * DATE: 2013-04-02
+ * UPDATES AND DOCS AT: http://www.greensock.com
+ *
+ * @license Copyright (c) 2008-2014, GreenSock. All rights reserved.
+ * This work is subject to the terms at http://www.greensock.com/terms_of_use.html or for
+ * Club GreenSock members, the software agreement that was issued with your membership.
+ * 
+ * @author: Jack Doyle, jack@greensock.com
+ **/
+(window._gsQueue || (window._gsQueue = [])).push(function () {
+    "use strict";
+    window._gsDefine("easing.Back", ["easing.Ease"], function (t) {
+        var e, i, s, r = window.GreenSockGlobals || window, n = r.com.greensock, a = 2 * Math.PI, o = Math.PI / 2, h = n._class, l = function (e, i) {
+            var s = h("easing." + e, function () {
+            }, !0), r = s.prototype = new t;
+            return r.constructor = s, r.getRatio = i, s
+        }, _ = t.register || function () {
+            }, u = function (t, e, i, s) {
+            var r = h("easing." + t, {easeOut: new e, easeIn: new i, easeInOut: new s}, !0);
+            return _(r, t), r
+        }, c = function (t, e, i) {
+            this.t = t, this.v = e, i && (this.next = i, i.prev = this, this.c = i.v - e, this.gap = i.t - t)
+        }, p = function (e, i) {
+            var s = h("easing." + e, function (t) {
+                this._p1 = t || 0 === t ? t : 1.70158, this._p2 = 1.525 * this._p1
+            }, !0), r = s.prototype = new t;
+            return r.constructor = s, r.getRatio = i, r.config = function (t) {
+                return new s(t)
+            }, s
+        }, f = u("Back", p("BackOut", function (t) {
+            return (t -= 1) * t * ((this._p1 + 1) * t + this._p1) + 1
+        }), p("BackIn", function (t) {
+            return t * t * ((this._p1 + 1) * t - this._p1)
+        }), p("BackInOut", function (t) {
+            return 1 > (t *= 2) ? .5 * t * t * ((this._p2 + 1) * t - this._p2) : .5 * ((t -= 2) * t * ((this._p2 + 1) * t + this._p2) + 2)
+        })), m = h("easing.SlowMo", function (t, e, i) {
+            e = e || 0 === e ? e : .7, null == t ? t = .7 : t > 1 && (t = 1), this._p = 1 !== t ? e : 0, this._p1 = (1 - t) / 2, this._p2 = t, this._p3 = this._p1 + this._p2, this._calcEnd = i === !0
+        }, !0), d = m.prototype = new t;
+        return d.constructor = m, d.getRatio = function (t) {
+            var e = t + (.5 - t) * this._p;
+            return this._p1 > t ? this._calcEnd ? 1 - (t = 1 - t / this._p1) * t : e - (t = 1 - t / this._p1) * t * t * t * e : t > this._p3 ? this._calcEnd ? 1 - (t = (t - this._p3) / this._p1) * t : e + (t - e) * (t = (t - this._p3) / this._p1) * t * t * t : this._calcEnd ? 1 : e
+        }, m.ease = new m(.7, .7), d.config = m.config = function (t, e, i) {
+            return new m(t, e, i)
+        }, e = h("easing.SteppedEase", function (t) {
+            t = t || 1, this._p1 = 1 / t, this._p2 = t + 1
+        }, !0), d = e.prototype = new t, d.constructor = e, d.getRatio = function (t) {
+            return 0 > t ? t = 0 : t >= 1 && (t = .999999999), (this._p2 * t >> 0) * this._p1
+        }, d.config = e.config = function (t) {
+            return new e(t)
+        }, i = h("easing.RoughEase", function (e) {
+            e = e || {};
+            for (var i, s, r, n, a, o, h = e.taper || "none", l = [], _ = 0, u = 0 | (e.points || 20), p = u, f = e.randomize !== !1, m = e.clamp === !0, d = e.template instanceof t ? e.template : null, g = "number" == typeof e.strength ? .4 * e.strength : .4; --p > -1;)i = f ? Math.random() : 1 / u * p, s = d ? d.getRatio(i) : i, "none" === h ? r = g : "out" === h ? (n = 1 - i, r = n * n * g) : "in" === h ? r = i * i * g : .5 > i ? (n = 2 * i, r = .5 * n * n * g) : (n = 2 * (1 - i), r = .5 * n * n * g), f ? s += Math.random() * r - .5 * r : p % 2 ? s += .5 * r : s -= .5 * r, m && (s > 1 ? s = 1 : 0 > s && (s = 0)), l[_++] = {
+                x: i,
+                y: s
+            };
+            for (l.sort(function (t, e) {
+                return t.x - e.x
+            }), o = new c(1, 1, null), p = u; --p > -1;)a = l[p], o = new c(a.x, a.y, o);
+            this._prev = new c(0, 0, 0 !== o.t ? o : o.next)
+        }, !0), d = i.prototype = new t, d.constructor = i, d.getRatio = function (t) {
+            var e = this._prev;
+            if (t > e.t) {
+                for (; e.next && t >= e.t;)e = e.next;
+                e = e.prev
+            } else for (; e.prev && e.t >= t;)e = e.prev;
+            return this._prev = e, e.v + (t - e.t) / e.gap * e.c
+        }, d.config = function (t) {
+            return new i(t)
+        }, i.ease = new i, u("Bounce", l("BounceOut", function (t) {
+            return 1 / 2.75 > t ? 7.5625 * t * t : 2 / 2.75 > t ? 7.5625 * (t -= 1.5 / 2.75) * t + .75 : 2.5 / 2.75 > t ? 7.5625 * (t -= 2.25 / 2.75) * t + .9375 : 7.5625 * (t -= 2.625 / 2.75) * t + .984375
+        }), l("BounceIn", function (t) {
+            return 1 / 2.75 > (t = 1 - t) ? 1 - 7.5625 * t * t : 2 / 2.75 > t ? 1 - (7.5625 * (t -= 1.5 / 2.75) * t + .75) : 2.5 / 2.75 > t ? 1 - (7.5625 * (t -= 2.25 / 2.75) * t + .9375) : 1 - (7.5625 * (t -= 2.625 / 2.75) * t + .984375)
+        }), l("BounceInOut", function (t) {
+            var e = .5 > t;
+            return t = e ? 1 - 2 * t : 2 * t - 1, t = 1 / 2.75 > t ? 7.5625 * t * t : 2 / 2.75 > t ? 7.5625 * (t -= 1.5 / 2.75) * t + .75 : 2.5 / 2.75 > t ? 7.5625 * (t -= 2.25 / 2.75) * t + .9375 : 7.5625 * (t -= 2.625 / 2.75) * t + .984375, e ? .5 * (1 - t) : .5 * t + .5
+        })), u("Circ", l("CircOut", function (t) {
+            return Math.sqrt(1 - (t -= 1) * t)
+        }), l("CircIn", function (t) {
+            return -(Math.sqrt(1 - t * t) - 1)
+        }), l("CircInOut", function (t) {
+            return 1 > (t *= 2) ? -.5 * (Math.sqrt(1 - t * t) - 1) : .5 * (Math.sqrt(1 - (t -= 2) * t) + 1)
+        })), s = function (e, i, s) {
+            var r = h("easing." + e, function (t, e) {
+                this._p1 = t || 1, this._p2 = e || s, this._p3 = this._p2 / a * (Math.asin(1 / this._p1) || 0)
+            }, !0), n = r.prototype = new t;
+            return n.constructor = r, n.getRatio = i, n.config = function (t, e) {
+                return new r(t, e)
+            }, r
+        }, u("Elastic", s("ElasticOut", function (t) {
+            return this._p1 * Math.pow(2, -10 * t) * Math.sin((t - this._p3) * a / this._p2) + 1
+        }, .3), s("ElasticIn", function (t) {
+            return -(this._p1 * Math.pow(2, 10 * (t -= 1)) * Math.sin((t - this._p3) * a / this._p2))
+        }, .3), s("ElasticInOut", function (t) {
+            return 1 > (t *= 2) ? -.5 * this._p1 * Math.pow(2, 10 * (t -= 1)) * Math.sin((t - this._p3) * a / this._p2) : .5 * this._p1 * Math.pow(2, -10 * (t -= 1)) * Math.sin((t - this._p3) * a / this._p2) + 1
+        }, .45)), u("Expo", l("ExpoOut", function (t) {
+            return 1 - Math.pow(2, -10 * t)
+        }), l("ExpoIn", function (t) {
+            return Math.pow(2, 10 * (t - 1)) - .001
+        }), l("ExpoInOut", function (t) {
+            return 1 > (t *= 2) ? .5 * Math.pow(2, 10 * (t - 1)) : .5 * (2 - Math.pow(2, -10 * (t - 1)))
+        })), u("Sine", l("SineOut", function (t) {
+            return Math.sin(t * o)
+        }), l("SineIn", function (t) {
+            return -Math.cos(t * o) + 1
+        }), l("SineInOut", function (t) {
+            return -.5 * (Math.cos(Math.PI * t) - 1)
+        })), h("easing.EaseLookup", {
+            find: function (e) {
+                return t.map[e]
+            }
+        }, !0), _(r.SlowMo, "SlowMo", "ease,"), _(i, "RoughEase", "ease,"), _(e, "SteppedEase", "ease,"), f
+    }, !0)
+}), window._gsDefine && window._gsQueue.pop()();
+
+
+/*!
+ * VERSION: 1.11.5
+ * DATE: 2014-02-20
+ * UPDATES AND DOCS AT: http://www.greensock.com
+ *
+ * @license Copyright (c) 2008-2014, GreenSock. All rights reserved.
+ * This work is subject to the terms at http://www.greensock.com/terms_of_use.html or for
+ * Club GreenSock members, the software agreement that was issued with your membership.
+ * 
+ * @author: Jack Doyle, jack@greensock.com
+ */
+(window._gsQueue || (window._gsQueue = [])).push(function () {
+    "use strict";
+    window._gsDefine("plugins.CSSPlugin", ["plugins.TweenPlugin", "TweenLite"], function (t, e) {
+        var i, r, s, n, a = function () {
+            t.call(this, "css"), this._overwriteProps.length = 0, this.setRatio = a.prototype.setRatio
+        }, o = {}, l = a.prototype = new t("css");
+        l.constructor = a, a.version = "1.11.5", a.API = 2, a.defaultTransformPerspective = 0, l = "px", a.suffixMap = {
+            top: l,
+            right: l,
+            bottom: l,
+            left: l,
+            width: l,
+            height: l,
+            fontSize: l,
+            padding: l,
+            margin: l,
+            perspective: l,
+            lineHeight: ""
+        };
+        var h, u, _, p, f, c, d = /(?:\d|\-\d|\.\d|\-\.\d)+/g, m = /(?:\d|\-\d|\.\d|\-\.\d|\+=\d|\-=\d|\+=.\d|\-=\.\d)+/g, g = /(?:\+=|\-=|\-|\b)[\d\-\.]+[a-zA-Z0-9]*(?:%|\b)/gi, v = /[^\d\-\.]/g, y = /(?:\d|\-|\+|=|#|\.)*/g, T = /opacity *= *([^)]*)/, x = /opacity:([^;]*)/, w = /alpha\(opacity *=.+?\)/i, b = /^(rgb|hsl)/, P = /([A-Z])/g, S = /-([a-z])/gi, R = /(^(?:url\(\"|url\())|(?:(\"\))$|\)$)/gi, k = function (t, e) {
+            return e.toUpperCase()
+        }, C = /(?:Left|Right|Width)/i, A = /(M11|M12|M21|M22)=[\d\-\.e]+/gi, O = /progid\:DXImageTransform\.Microsoft\.Matrix\(.+?\)/i, D = /,(?=[^\)]*(?:\(|$))/gi, M = Math.PI / 180, L = 180 / Math.PI, N = {}, X = document, I = X.createElement("div"), E = X.createElement("img"), F = a._internals = {_specialProps: o}, Y = navigator.userAgent, z = function () {
+            var t, e = Y.indexOf("Android"), i = X.createElement("div");
+            return _ = -1 !== Y.indexOf("Safari") && -1 === Y.indexOf("Chrome") && (-1 === e || Number(Y.substr(e + 8, 1)) > 3), f = _ && 6 > Number(Y.substr(Y.indexOf("Version/") + 8, 1)), p = -1 !== Y.indexOf("Firefox"), /MSIE ([0-9]{1,}[\.0-9]{0,})/.exec(Y) && (c = parseFloat(RegExp.$1)), i.innerHTML = "<a style='top:1px;opacity:.55;'>a</a>", t = i.getElementsByTagName("a")[0], t ? /^0.55/.test(t.style.opacity) : !1
+        }(), U = function (t) {
+            return T.test("string" == typeof t ? t : (t.currentStyle ? t.currentStyle.filter : t.style.filter) || "") ? parseFloat(RegExp.$1) / 100 : 1
+        }, B = function (t) {
+            window.console && console.log(t)
+        }, j = "", W = "", V = function (t, e) {
+            e = e || I;
+            var i, r, s = e.style;
+            if (void 0 !== s[t])return t;
+            for (t = t.charAt(0).toUpperCase() + t.substr(1), i = ["O", "Moz", "ms", "Ms", "Webkit"], r = 5; --r > -1 && void 0 === s[i[r] + t];);
+            return r >= 0 ? (W = 3 === r ? "ms" : i[r], j = "-" + W.toLowerCase() + "-", W + t) : null
+        }, q = X.defaultView ? X.defaultView.getComputedStyle : function () {
+        }, H = a.getStyle = function (t, e, i, r, s) {
+            var n;
+            return z || "opacity" !== e ? (!r && t.style[e] ? n = t.style[e] : (i = i || q(t, null)) ? (t = i.getPropertyValue(e.replace(P, "-$1").toLowerCase()), n = t || i.length ? t : i[e]) : t.currentStyle && (n = t.currentStyle[e]), null == s || n && "none" !== n && "auto" !== n && "auto auto" !== n ? n : s) : U(t)
+        }, Q = function (t, e, i, r, s) {
+            if ("px" === r || !r)return i;
+            if ("auto" === r || !i)return 0;
+            var n, a = C.test(e), o = t, l = I.style, h = 0 > i;
+            return h && (i = -i), "%" === r && -1 !== e.indexOf("border") ? n = i / 100 * (a ? t.clientWidth : t.clientHeight) : (l.cssText = "border:0 solid red;position:" + H(t, "position") + ";line-height:0;", "%" !== r && o.appendChild ? l[a ? "borderLeftWidth" : "borderTopWidth"] = i + r : (o = t.parentNode || X.body, l[a ? "width" : "height"] = i + r), o.appendChild(I), n = parseFloat(I[a ? "offsetWidth" : "offsetHeight"]), o.removeChild(I), 0 !== n || s || (n = Q(t, e, i, r, !0))), h ? -n : n
+        }, Z = function (t, e, i) {
+            if ("absolute" !== H(t, "position", i))return 0;
+            var r = "left" === e ? "Left" : "Top", s = H(t, "margin" + r, i);
+            return t["offset" + r] - (Q(t, e, parseFloat(s), s.replace(y, "")) || 0)
+        }, $ = function (t, e) {
+            var i, r, s = {};
+            if (e = e || q(t, null))if (i = e.length)for (; --i > -1;)s[e[i].replace(S, k)] = e.getPropertyValue(e[i]); else for (i in e)s[i] = e[i]; else if (e = t.currentStyle || t.style)for (i in e)"string" == typeof i && void 0 === s[i] && (s[i.replace(S, k)] = e[i]);
+            return z || (s.opacity = U(t)), r = be(t, e, !1), s.rotation = r.rotation, s.skewX = r.skewX, s.scaleX = r.scaleX, s.scaleY = r.scaleY, s.x = r.x, s.y = r.y, we && (s.z = r.z, s.rotationX = r.rotationX, s.rotationY = r.rotationY, s.scaleZ = r.scaleZ), s.filters && delete s.filters, s
+        }, G = function (t, e, i, r, s) {
+            var n, a, o, l = {}, h = t.style;
+            for (a in i)"cssText" !== a && "length" !== a && isNaN(a) && (e[a] !== (n = i[a]) || s && s[a]) && -1 === a.indexOf("Origin") && ("number" == typeof n || "string" == typeof n) && (l[a] = "auto" !== n || "left" !== a && "top" !== a ? "" !== n && "auto" !== n && "none" !== n || "string" != typeof e[a] || "" === e[a].replace(v, "") ? n : 0 : Z(t, a), void 0 !== h[a] && (o = new _e(h, a, h[a], o)));
+            if (r)for (a in r)"className" !== a && (l[a] = r[a]);
+            return {difs: l, firstMPT: o}
+        }, K = {width: ["Left", "Right"], height: ["Top", "Bottom"]}, J = ["marginLeft", "marginRight", "marginTop", "marginBottom"], te = function (t, e, i) {
+            var r = parseFloat("width" === e ? t.offsetWidth : t.offsetHeight), s = K[e], n = s.length;
+            for (i = i || q(t, null); --n > -1;)r -= parseFloat(H(t, "padding" + s[n], i, !0)) || 0, r -= parseFloat(H(t, "border" + s[n] + "Width", i, !0)) || 0;
+            return r
+        }, ee = function (t, e) {
+            (null == t || "" === t || "auto" === t || "auto auto" === t) && (t = "0 0");
+            var i = t.split(" "), r = -1 !== t.indexOf("left") ? "0%" : -1 !== t.indexOf("right") ? "100%" : i[0], s = -1 !== t.indexOf("top") ? "0%" : -1 !== t.indexOf("bottom") ? "100%" : i[1];
+            return null == s ? s = "0" : "center" === s && (s = "50%"), ("center" === r || isNaN(parseFloat(r)) && -1 === (r + "").indexOf("=")) && (r = "50%"), e && (e.oxp = -1 !== r.indexOf("%"), e.oyp = -1 !== s.indexOf("%"), e.oxr = "=" === r.charAt(1), e.oyr = "=" === s.charAt(1), e.ox = parseFloat(r.replace(v, "")), e.oy = parseFloat(s.replace(v, ""))), r + " " + s + (i.length > 2 ? " " + i[2] : "")
+        }, ie = function (t, e) {
+            return "string" == typeof t && "=" === t.charAt(1) ? parseInt(t.charAt(0) + "1", 10) * parseFloat(t.substr(2)) : parseFloat(t) - parseFloat(e)
+        }, re = function (t, e) {
+            return null == t ? e : "string" == typeof t && "=" === t.charAt(1) ? parseInt(t.charAt(0) + "1", 10) * Number(t.substr(2)) + e : parseFloat(t)
+        }, se = function (t, e, i, r) {
+            var s, n, a, o, l = 1e-6;
+            return null == t ? o = e : "number" == typeof t ? o = t : (s = 360, n = t.split("_"), a = Number(n[0].replace(v, "")) * (-1 === t.indexOf("rad") ? 1 : L) - ("=" === t.charAt(1) ? 0 : e), n.length && (r && (r[i] = e + a), -1 !== t.indexOf("short") && (a %= s, a !== a % (s / 2) && (a = 0 > a ? a + s : a - s)), -1 !== t.indexOf("_cw") && 0 > a ? a = (a + 9999999999 * s) % s - (0 | a / s) * s : -1 !== t.indexOf("ccw") && a > 0 && (a = (a - 9999999999 * s) % s - (0 | a / s) * s)), o = e + a), l > o && o > -l && (o = 0), o
+        }, ne = {
+            aqua: [0, 255, 255],
+            lime: [0, 255, 0],
+            silver: [192, 192, 192],
+            black: [0, 0, 0],
+            maroon: [128, 0, 0],
+            teal: [0, 128, 128],
+            blue: [0, 0, 255],
+            navy: [0, 0, 128],
+            white: [255, 255, 255],
+            fuchsia: [255, 0, 255],
+            olive: [128, 128, 0],
+            yellow: [255, 255, 0],
+            orange: [255, 165, 0],
+            gray: [128, 128, 128],
+            purple: [128, 0, 128],
+            green: [0, 128, 0],
+            red: [255, 0, 0],
+            pink: [255, 192, 203],
+            cyan: [0, 255, 255],
+            transparent: [255, 255, 255, 0]
+        }, ae = function (t, e, i) {
+            return t = 0 > t ? t + 1 : t > 1 ? t - 1 : t, 0 | 255 * (1 > 6 * t ? e + 6 * (i - e) * t : .5 > t ? i : 2 > 3 * t ? e + 6 * (i - e) * (2 / 3 - t) : e) + .5
+        }, oe = function (t) {
+            var e, i, r, s, n, a;
+            return t && "" !== t ? "number" == typeof t ? [t >> 16, 255 & t >> 8, 255 & t] : ("," === t.charAt(t.length - 1) && (t = t.substr(0, t.length - 1)), ne[t] ? ne[t] : "#" === t.charAt(0) ? (4 === t.length && (e = t.charAt(1), i = t.charAt(2), r = t.charAt(3), t = "#" + e + e + i + i + r + r), t = parseInt(t.substr(1), 16), [t >> 16, 255 & t >> 8, 255 & t]) : "hsl" === t.substr(0, 3) ? (t = t.match(d), s = Number(t[0]) % 360 / 360, n = Number(t[1]) / 100, a = Number(t[2]) / 100, i = .5 >= a ? a * (n + 1) : a + n - a * n, e = 2 * a - i, t.length > 3 && (t[3] = Number(t[3])), t[0] = ae(s + 1 / 3, e, i), t[1] = ae(s, e, i), t[2] = ae(s - 1 / 3, e, i), t) : (t = t.match(d) || ne.transparent, t[0] = Number(t[0]), t[1] = Number(t[1]), t[2] = Number(t[2]), t.length > 3 && (t[3] = Number(t[3])), t)) : ne.black
+        }, le = "(?:\\b(?:(?:rgb|rgba|hsl|hsla)\\(.+?\\))|\\B#.+?\\b";
+        for (l in ne)le += "|" + l + "\\b";
+        le = RegExp(le + ")", "gi");
+        var he = function (t, e, i, r) {
+            if (null == t)return function (t) {
+                return t
+            };
+            var s, n = e ? (t.match(le) || [""])[0] : "", a = t.split(n).join("").match(g) || [], o = t.substr(0, t.indexOf(a[0])), l = ")" === t.charAt(t.length - 1) ? ")" : "", h = -1 !== t.indexOf(" ") ? " " : ",", u = a.length, _ = u > 0 ? a[0].replace(d, "") : "";
+            return u ? s = e ? function (t) {
+                var e, p, f, c;
+                if ("number" == typeof t)t += _; else if (r && D.test(t)) {
+                    for (c = t.replace(D, "|").split("|"), f = 0; c.length > f; f++)c[f] = s(c[f]);
+                    return c.join(",")
+                }
+                if (e = (t.match(le) || [n])[0], p = t.split(e).join("").match(g) || [], f = p.length, u > f--)for (; u > ++f;)p[f] = i ? p[0 | (f - 1) / 2] : a[f];
+                return o + p.join(h) + h + e + l + (-1 !== t.indexOf("inset") ? " inset" : "")
+            } : function (t) {
+                var e, n, p;
+                if ("number" == typeof t)t += _; else if (r && D.test(t)) {
+                    for (n = t.replace(D, "|").split("|"), p = 0; n.length > p; p++)n[p] = s(n[p]);
+                    return n.join(",")
+                }
+                if (e = t.match(g) || [], p = e.length, u > p--)for (; u > ++p;)e[p] = i ? e[0 | (p - 1) / 2] : a[p];
+                return o + e.join(h) + l
+            } : function (t) {
+                return t
+            }
+        }, ue = function (t) {
+            return t = t.split(","), function (e, i, r, s, n, a, o) {
+                var l, h = (i + "").split(" ");
+                for (o = {}, l = 0; 4 > l; l++)o[t[l]] = h[l] = h[l] || h[(l - 1) / 2 >> 0];
+                return s.parse(e, o, n, a)
+            }
+        }, _e = (F._setPluginRatio = function (t) {
+            this.plugin.setRatio(t);
+            for (var e, i, r, s, n = this.data, a = n.proxy, o = n.firstMPT, l = 1e-6; o;)e = a[o.v], o.r ? e = e > 0 ? 0 | e + .5 : 0 | e - .5 : l > e && e > -l && (e = 0), o.t[o.p] = e, o = o._next;
+            if (n.autoRotate && (n.autoRotate.rotation = a.rotation), 1 === t)for (o = n.firstMPT; o;) {
+                if (i = o.t, i.type) {
+                    if (1 === i.type) {
+                        for (s = i.xs0 + i.s + i.xs1, r = 1; i.l > r; r++)s += i["xn" + r] + i["xs" + (r + 1)];
+                        i.e = s
+                    }
+                } else i.e = i.s + i.xs0;
+                o = o._next
+            }
+        }, function (t, e, i, r, s) {
+            this.t = t, this.p = e, this.v = i, this.r = s, r && (r._prev = this, this._next = r)
+        }), pe = (F._parseToProxy = function (t, e, i, r, s, n) {
+            var a, o, l, h, u, _ = r, p = {}, f = {}, c = i._transform, d = N;
+            for (i._transform = null, N = e, r = u = i.parse(t, e, r, s), N = d, n && (i._transform = c, _ && (_._prev = null, _._prev && (_._prev._next = null))); r && r !== _;) {
+                if (1 >= r.type && (o = r.p, f[o] = r.s + r.c, p[o] = r.s, n || (h = new _e(r, "s", o, h, r.r), r.c = 0), 1 === r.type))for (a = r.l; --a > 0;)l = "xn" + a, o = r.p + "_" + l, f[o] = r.data[l], p[o] = r[l], n || (h = new _e(r, l, o, h, r.rxp[l]));
+                r = r._next
+            }
+            return {proxy: p, end: f, firstMPT: h, pt: u}
+        }, F.CSSPropTween = function (t, e, r, s, a, o, l, h, u, _, p) {
+            this.t = t, this.p = e, this.s = r, this.c = s, this.n = l || e, t instanceof pe || n.push(this.n), this.r = h, this.type = o || 0, u && (this.pr = u, i = !0), this.b = void 0 === _ ? r : _, this.e = void 0 === p ? r + s : p, a && (this._next = a, a._prev = this)
+        }), fe = a.parseComplex = function (t, e, i, r, s, n, a, o, l, u) {
+            i = i || n || "", a = new pe(t, e, 0, 0, a, u ? 2 : 1, null, !1, o, i, r), r += "";
+            var _, p, f, c, g, v, y, T, x, w, P, S, R = i.split(", ").join(",").split(" "), k = r.split(", ").join(",").split(" "), C = R.length, A = h !== !1;
+            for ((-1 !== r.indexOf(",") || -1 !== i.indexOf(",")) && (R = R.join(" ").replace(D, ", ").split(" "), k = k.join(" ").replace(D, ", ").split(" "), C = R.length), C !== k.length && (R = (n || "").split(" "), C = R.length), a.plugin = l, a.setRatio = u, _ = 0; C > _; _++)if (c = R[_], g = k[_], T = parseFloat(c), T || 0 === T)a.appendXtra("", T, ie(g, T), g.replace(m, ""), A && -1 !== g.indexOf("px"), !0); else if (s && ("#" === c.charAt(0) || ne[c] || b.test(c)))S = "," === g.charAt(g.length - 1) ? ")," : ")", c = oe(c), g = oe(g), x = c.length + g.length > 6, x && !z && 0 === g[3] ? (a["xs" + a.l] += a.l ? " transparent" : "transparent", a.e = a.e.split(k[_]).join("transparent")) : (z || (x = !1), a.appendXtra(x ? "rgba(" : "rgb(", c[0], g[0] - c[0], ",", !0, !0).appendXtra("", c[1], g[1] - c[1], ",", !0).appendXtra("", c[2], g[2] - c[2], x ? "," : S, !0), x && (c = 4 > c.length ? 1 : c[3], a.appendXtra("", c, (4 > g.length ? 1 : g[3]) - c, S, !1))); else if (v = c.match(d)) {
+                if (y = g.match(m), !y || y.length !== v.length)return a;
+                for (f = 0, p = 0; v.length > p; p++)P = v[p], w = c.indexOf(P, f), a.appendXtra(c.substr(f, w - f), Number(P), ie(y[p], P), "", A && "px" === c.substr(w + P.length, 2), 0 === p), f = w + P.length;
+                a["xs" + a.l] += c.substr(f)
+            } else a["xs" + a.l] += a.l ? " " + c : c;
+            if (-1 !== r.indexOf("=") && a.data) {
+                for (S = a.xs0 + a.data.s, _ = 1; a.l > _; _++)S += a["xs" + _] + a.data["xn" + _];
+                a.e = S + a["xs" + _]
+            }
+            return a.l || (a.type = -1, a.xs0 = a.e), a.xfirst || a
+        }, ce = 9;
+        for (l = pe.prototype, l.l = l.pr = 0; --ce > 0;)l["xn" + ce] = 0, l["xs" + ce] = "";
+        l.xs0 = "", l._next = l._prev = l.xfirst = l.data = l.plugin = l.setRatio = l.rxp = null, l.appendXtra = function (t, e, i, r, s, n) {
+            var a = this, o = a.l;
+            return a["xs" + o] += n && o ? " " + t : t || "", i || 0 === o || a.plugin ? (a.l++, a.type = a.setRatio ? 2 : 1, a["xs" + a.l] = r || "", o > 0 ? (a.data["xn" + o] = e + i, a.rxp["xn" + o] = s, a["xn" + o] = e, a.plugin || (a.xfirst = new pe(a, "xn" + o, e, i, a.xfirst || a, 0, a.n, s, a.pr), a.xfirst.xs0 = 0), a) : (a.data = {s: e + i}, a.rxp = {}, a.s = e, a.c = i, a.r = s, a)) : (a["xs" + o] += e + (r || ""), a)
+        };
+        var de = function (t, e) {
+            e = e || {}, this.p = e.prefix ? V(t) || t : t, o[t] = o[this.p] = this, this.format = e.formatter || he(e.defaultValue, e.color, e.collapsible, e.multi), e.parser && (this.parse = e.parser), this.clrs = e.color, this.multi = e.multi, this.keyword = e.keyword, this.dflt = e.defaultValue, this.pr = e.priority || 0
+        }, me = F._registerComplexSpecialProp = function (t, e, i) {
+            "object" != typeof e && (e = {parser: i});
+            var r, s, n = t.split(","), a = e.defaultValue;
+            for (i = i || [a], r = 0; n.length > r; r++)e.prefix = 0 === r && e.prefix, e.defaultValue = i[r] || a, s = new de(n[r], e)
+        }, ge = function (t) {
+            if (!o[t]) {
+                var e = t.charAt(0).toUpperCase() + t.substr(1) + "Plugin";
+                me(t, {
+                    parser: function (t, i, r, s, n, a, l) {
+                        var h = (window.GreenSockGlobals || window).com.greensock.plugins[e];
+                        return h ? (h._cssRegister(), o[r].parse(t, i, r, s, n, a, l)) : (B("Error: " + e + " js file not loaded."), n)
+                    }
+                })
+            }
+        };
+        l = de.prototype, l.parseComplex = function (t, e, i, r, s, n) {
+            var this$1 = this;
+
+            var a, o, l, h, u, _, p = this.keyword;
+            if (this.multi && (D.test(i) || D.test(e) ? (o = e.replace(D, "|").split("|"), l = i.replace(D, "|").split("|")) : p && (o = [e], l = [i])), l) {
+                for (h = l.length > o.length ? l.length : o.length, a = 0; h > a; a++)e = o[a] = o[a] || this$1.dflt, i = l[a] = l[a] || this$1.dflt, p && (u = e.indexOf(p), _ = i.indexOf(p), u !== _ && (i = -1 === _ ? l : o, i[a] += " " + p));
+                e = o.join(", "), i = l.join(", ")
+            }
+            return fe(t, this.p, e, i, this.clrs, this.dflt, r, this.pr, s, n)
+        }, l.parse = function (t, e, i, r, n, a) {
+            return this.parseComplex(t.style, this.format(H(t, this.p, s, !1, this.dflt)), this.format(e), n, a)
+        }, a.registerSpecialProp = function (t, e, i) {
+            me(t, {
+                parser: function (t, r, s, n, a, o) {
+                    var l = new pe(t, s, 0, 0, a, 2, s, !1, i);
+                    return l.plugin = o, l.setRatio = e(t, r, n._tween, s), l
+                }, priority: i
+            })
+        };
+        var ve = "scaleX,scaleY,scaleZ,x,y,z,skewX,rotation,rotationX,rotationY,perspective".split(","), ye = V("transform"), Te = j + "transform", xe = V("transformOrigin"), we = null !== V("perspective"), be = function (t, e, i, r) {
+            if (t._gsTransform && i && !r)return t._gsTransform;
+            var s, n, o, l, h, u, _, p, f, c, d, m, g, v = i ? t._gsTransform || {skewY: 0} : {skewY: 0}, y = 0 > v.scaleX, T = 2e-5, x = 1e5, w = 179.99, b = w * M, P = we ? parseFloat(H(t, xe, e, !1, "0 0 0").split(" ")[2]) || v.zOrigin || 0 : 0;
+            for (ye ? s = H(t, Te, e, !0) : t.currentStyle && (s = t.currentStyle.filter.match(A), s = s && 4 === s.length ? [s[0].substr(4), Number(s[2].substr(4)), Number(s[1].substr(4)), s[3].substr(4), v.x || 0, v.y || 0].join(",") : ""), n = (s || "").match(/(?:\-|\b)[\d\-\.e]+\b/gi) || [], o = n.length; --o > -1;)l = Number(n[o]), n[o] = (h = l - (l |= 0)) ? (0 | h * x + (0 > h ? -.5 : .5)) / x + l : l;
+            if (16 === n.length) {
+                var S = n[8], R = n[9], k = n[10], C = n[12], O = n[13], D = n[14];
+                if (v.zOrigin && (D = -v.zOrigin, C = S * D - n[12], O = R * D - n[13], D = k * D + v.zOrigin - n[14]), !i || r || null == v.rotationX) {
+                    var N, X, I, E, F, Y, z, U = n[0], B = n[1], j = n[2], W = n[3], V = n[4], q = n[5], Q = n[6], Z = n[7], $ = n[11], G = Math.atan2(Q, k), K = -b > G || G > b;
+                    v.rotationX = G * L, G && (E = Math.cos(-G), F = Math.sin(-G), N = V * E + S * F, X = q * E + R * F, I = Q * E + k * F, S = V * -F + S * E, R = q * -F + R * E, k = Q * -F + k * E, $ = Z * -F + $ * E, V = N, q = X, Q = I), G = Math.atan2(S, U), v.rotationY = G * L, G && (Y = -b > G || G > b, E = Math.cos(-G), F = Math.sin(-G), N = U * E - S * F, X = B * E - R * F, I = j * E - k * F, R = B * F + R * E, k = j * F + k * E, $ = W * F + $ * E, U = N, B = X, j = I), G = Math.atan2(B, q), v.rotation = G * L, G && (z = -b > G || G > b, E = Math.cos(-G), F = Math.sin(-G), U = U * E + V * F, X = B * E + q * F, q = B * -F + q * E, Q = j * -F + Q * E, B = X), z && K ? v.rotation = v.rotationX = 0 : z && Y ? v.rotation = v.rotationY = 0 : Y && K && (v.rotationY = v.rotationX = 0), v.scaleX = (0 | Math.sqrt(U * U + B * B) * x + .5) / x, v.scaleY = (0 | Math.sqrt(q * q + R * R) * x + .5) / x, v.scaleZ = (0 | Math.sqrt(Q * Q + k * k) * x + .5) / x, v.skewX = 0, v.perspective = $ ? 1 / (0 > $ ? -$ : $) : 0, v.x = C, v.y = O, v.z = D
+                }
+            } else if (!(we && !r && n.length && v.x === n[4] && v.y === n[5] && (v.rotationX || v.rotationY) || void 0 !== v.x && "none" === H(t, "display", e))) {
+                var J = n.length >= 6, te = J ? n[0] : 1, ee = n[1] || 0, ie = n[2] || 0, re = J ? n[3] : 1;
+                v.x = n[4] || 0, v.y = n[5] || 0, u = Math.sqrt(te * te + ee * ee), _ = Math.sqrt(re * re + ie * ie), p = te || ee ? Math.atan2(ee, te) * L : v.rotation || 0, f = ie || re ? Math.atan2(ie, re) * L + p : v.skewX || 0, c = u - Math.abs(v.scaleX || 0), d = _ - Math.abs(v.scaleY || 0), Math.abs(f) > 90 && 270 > Math.abs(f) && (y ? (u *= -1, f += 0 >= p ? 180 : -180, p += 0 >= p ? 180 : -180) : (_ *= -1, f += 0 >= f ? 180 : -180)), m = (p - v.rotation) % 180, g = (f - v.skewX) % 180, (void 0 === v.skewX || c > T || -T > c || d > T || -T > d || m > -w && w > m && false | m * x || g > -w && w > g && false | g * x) && (v.scaleX = u, v.scaleY = _, v.rotation = p, v.skewX = f), we && (v.rotationX = v.rotationY = v.z = 0, v.perspective = parseFloat(a.defaultTransformPerspective) || 0, v.scaleZ = 1)
+            }
+            v.zOrigin = P;
+            for (o in v)T > v[o] && v[o] > -T && (v[o] = 0);
+            return i && (t._gsTransform = v), v
+        }, Pe = function (t) {
+            var this$1 = this;
+
+            var e, i, r = this.data, s = -r.rotation * M, n = s + r.skewX * M, a = 1e5, o = (0 | Math.cos(s) * r.scaleX * a) / a, l = (0 | Math.sin(s) * r.scaleX * a) / a, h = (0 | Math.sin(n) * -r.scaleY * a) / a, u = (0 | Math.cos(n) * r.scaleY * a) / a, _ = this.t.style, p = this.t.currentStyle;
+            if (p) {
+                i = l, l = -h, h = -i, e = p.filter, _.filter = "";
+                var f, d, m = this.t.offsetWidth, g = this.t.offsetHeight, v = "absolute" !== p.position, x = "progid:DXImageTransform.Microsoft.Matrix(M11=" + o + ", M12=" + l + ", M21=" + h + ", M22=" + u, w = r.x, b = r.y;
+                if (null != r.ox && (f = (r.oxp ? .01 * m * r.ox : r.ox) - m / 2, d = (r.oyp ? .01 * g * r.oy : r.oy) - g / 2, w += f - (f * o + d * l), b += d - (f * h + d * u)), v ? (f = m / 2, d = g / 2, x += ", Dx=" + (f - (f * o + d * l) + w) + ", Dy=" + (d - (f * h + d * u) + b) + ")") : x += ", sizingMethod='auto expand')", _.filter = -1 !== e.indexOf("DXImageTransform.Microsoft.Matrix(") ? e.replace(O, x) : x + " " + e, (0 === t || 1 === t) && 1 === o && 0 === l && 0 === h && 1 === u && (v && -1 === x.indexOf("Dx=0, Dy=0") || T.test(e) && 100 !== parseFloat(RegExp.$1) || -1 === e.indexOf("gradient(" && e.indexOf("Alpha")) && _.removeAttribute("filter")), !v) {
+                    var P, S, R, k = 8 > c ? 1 : -1;
+                    for (f = r.ieOffsetX || 0, d = r.ieOffsetY || 0, r.ieOffsetX = Math.round((m - ((0 > o ? -o : o) * m + (0 > l ? -l : l) * g)) / 2 + w), r.ieOffsetY = Math.round((g - ((0 > u ? -u : u) * g + (0 > h ? -h : h) * m)) / 2 + b), ce = 0; 4 > ce; ce++)S = J[ce], P = p[S], i = -1 !== P.indexOf("px") ? parseFloat(P) : Q(this$1.t, S, parseFloat(P), P.replace(y, "")) || 0, R = i !== r[S] ? 2 > ce ? -r.ieOffsetX : -r.ieOffsetY : 2 > ce ? f - r.ieOffsetX : d - r.ieOffsetY, _[S] = (r[S] = Math.round(i - R * (0 === ce || 2 === ce ? 1 : k))) + "px"
+                }
+            }
+        }, Se = function () {
+            var t, e, i, r, s, n, a, o, l, h, u, _, f, c, d, m, g, v, y, T, x, w, b, P = this.data, S = this.t.style, R = P.rotation * M, k = P.scaleX, C = P.scaleY, A = P.scaleZ, O = P.perspective;
+            if (p) {
+                var D = 1e-4;
+                D > k && k > -D && (k = A = 2e-5), D > C && C > -D && (C = A = 2e-5), !O || P.z || P.rotationX || P.rotationY || (O = 0)
+            }
+            if (R || P.skewX)v = Math.cos(R), y = Math.sin(R), t = v, s = y, P.skewX && (R -= P.skewX * M, v = Math.cos(R), y = Math.sin(R)), e = -y, n = v; else {
+                if (!(P.rotationY || P.rotationX || 1 !== A || O))return S[ye] = "translate3d(" + P.x + "px," + P.y + "px," + P.z + "px)" + (1 !== k || 1 !== C ? " scale(" + k + "," + C + ")" : ""), void 0;
+                t = n = 1, e = s = 0
+            }
+            u = 1, i = r = a = o = l = h = _ = f = c = 0, d = O ? -1 / O : 0, m = P.zOrigin, g = 1e5, R = P.rotationY * M, R && (v = Math.cos(R), y = Math.sin(R), l = u * -y, f = d * -y, i = t * y, a = s * y, u *= v, d *= v, t *= v, s *= v), R = P.rotationX * M, R && (v = Math.cos(R), y = Math.sin(R), T = e * v + i * y, x = n * v + a * y, w = h * v + u * y, b = c * v + d * y, i = e * -y + i * v, a = n * -y + a * v, u = h * -y + u * v, d = c * -y + d * v, e = T, n = x, h = w, c = b), 1 !== A && (i *= A, a *= A, u *= A, d *= A), 1 !== C && (e *= C, n *= C, h *= C, c *= C), 1 !== k && (t *= k, s *= k, l *= k, f *= k), m && (_ -= m, r = i * _, o = a * _, _ = u * _ + m), r = (T = (r += P.x) - (r |= 0)) ? (0 | T * g + (0 > T ? -.5 : .5)) / g + r : r, o = (T = (o += P.y) - (o |= 0)) ? (0 | T * g + (0 > T ? -.5 : .5)) / g + o : o, _ = (T = (_ += P.z) - (_ |= 0)) ? (0 | T * g + (0 > T ? -.5 : .5)) / g + _ : _, S[ye] = "matrix3d(" + [(0 | t * g) / g, (0 | s * g) / g, (0 | l * g) / g, (0 | f * g) / g, (0 | e * g) / g, (0 | n * g) / g, (0 | h * g) / g, (0 | c * g) / g, (0 | i * g) / g, (0 | a * g) / g, (0 | u * g) / g, (0 | d * g) / g, r, o, _, O ? 1 + -_ / O : 1].join(",") + ")"
+        }, Re = function (t) {
+            var e, i, r, s, n, a = this.data, o = this.t, l = o.style;
+            return a.rotationX || a.rotationY || a.z || a.force3D ? (this.setRatio = Se, Se.call(this, t), void 0) : (a.rotation || a.skewX ? (e = a.rotation * M, i = e - a.skewX * M, r = 1e5, s = a.scaleX * r, n = a.scaleY * r, l[ye] = "matrix(" + (0 | Math.cos(e) * s) / r + "," + (0 | Math.sin(e) * s) / r + "," + (0 | Math.sin(i) * -n) / r + "," + (0 | Math.cos(i) * n) / r + "," + a.x + "," + a.y + ")") : l[ye] = "matrix(" + a.scaleX + ",0,0," + a.scaleY + "," + a.x + "," + a.y + ")", void 0)
+        };
+        me("transform,scale,scaleX,scaleY,scaleZ,x,y,z,rotation,rotationX,rotationY,rotationZ,skewX,skewY,shortRotation,shortRotationX,shortRotationY,shortRotationZ,transformOrigin,transformPerspective,directionalRotation,parseTransform,force3D", {
+            parser: function (t, e, i, r, n, a, o) {
+                if (r._transform)return n;
+                var l, h, u, _, p, f, c, d = r._transform = be(t, s, !0, o.parseTransform), m = t.style, g = 1e-6, v = ve.length, y = o, T = {};
+                if ("string" == typeof y.transform && ye)u = m.cssText, m[ye] = y.transform, m.display = "block", l = be(t, null, !1), m.cssText = u; else if ("object" == typeof y) {
+                    if (l = {
+                            scaleX: re(null != y.scaleX ? y.scaleX : y.scale, d.scaleX),
+                            scaleY: re(null != y.scaleY ? y.scaleY : y.scale, d.scaleY),
+                            scaleZ: re(y.scaleZ, d.scaleZ),
+                            x: re(y.x, d.x),
+                            y: re(y.y, d.y),
+                            z: re(y.z, d.z),
+                            perspective: re(y.transformPerspective, d.perspective)
+                        }, c = y.directionalRotation, null != c)if ("object" == typeof c)for (u in c)y[u] = c[u]; else y.rotation = c;
+                    l.rotation = se("rotation"in y ? y.rotation : "shortRotation"in y ? y.shortRotation + "_short" : "rotationZ"in y ? y.rotationZ : d.rotation, d.rotation, "rotation", T), we && (l.rotationX = se("rotationX"in y ? y.rotationX : "shortRotationX"in y ? y.shortRotationX + "_short" : d.rotationX || 0, d.rotationX, "rotationX", T), l.rotationY = se("rotationY"in y ? y.rotationY : "shortRotationY"in y ? y.shortRotationY + "_short" : d.rotationY || 0, d.rotationY, "rotationY", T)), l.skewX = null == y.skewX ? d.skewX : se(y.skewX, d.skewX), l.skewY = null == y.skewY ? d.skewY : se(y.skewY, d.skewY), (h = l.skewY - d.skewY) && (l.skewX += h, l.rotation += h)
+                }
+                for (we && null != y.force3D && (d.force3D = y.force3D, f = !0), p = d.force3D || d.z || d.rotationX || d.rotationY || l.z || l.rotationX || l.rotationY || l.perspective, p || null == y.scale || (l.scaleZ = 1); --v > -1;)i = ve[v], _ = l[i] - d[i], (_ > g || -g > _ || null != N[i]) && (f = !0, n = new pe(d, i, d[i], _, n), i in T && (n.e = T[i]), n.xs0 = 0, n.plugin = a, r._overwriteProps.push(n.n));
+                return _ = y.transformOrigin, (_ || we && p && d.zOrigin) && (ye ? (f = !0, i = xe, _ = (_ || H(t, i, s, !1, "50% 50%")) + "", n = new pe(m, i, 0, 0, n, -1, "transformOrigin"), n.b = m[i], n.plugin = a, we ? (u = d.zOrigin, _ = _.split(" "), d.zOrigin = (_.length > 2 && (0 === u || "0px" !== _[2]) ? parseFloat(_[2]) : u) || 0, n.xs0 = n.e = m[i] = _[0] + " " + (_[1] || "50%") + " 0px", n = new pe(d, "zOrigin", 0, 0, n, -1, n.n), n.b = u, n.xs0 = n.e = d.zOrigin) : n.xs0 = n.e = m[i] = _) : ee(_ + "", d)), f && (r._transformType = p || 3 === this._transformType ? 3 : 2), n
+            }, prefix: !0
+        }), me("boxShadow", {defaultValue: "0px 0px 0px 0px #999", prefix: !0, color: !0, multi: !0, keyword: "inset"}), me("borderRadius", {
+            defaultValue: "0px",
+            parser: function (t, e, i, n, a) {
+                var this$1 = this;
+
+                e = this.format(e);
+                var o, l, h, u, _, p, f, c, d, m, g, v, y, T, x, w, b = ["borderTopLeftRadius", "borderTopRightRadius", "borderBottomRightRadius", "borderBottomLeftRadius"], P = t.style;
+                for (d = parseFloat(t.offsetWidth), m = parseFloat(t.offsetHeight), o = e.split(" "), l = 0; b.length > l; l++)this$1.p.indexOf("border") && (b[l] = V(b[l])), _ = u = H(t, b[l], s, !1, "0px"), -1 !== _.indexOf(" ") && (u = _.split(" "), _ = u[0], u = u[1]), p = h = o[l], f = parseFloat(_), v = _.substr((f + "").length), y = "=" === p.charAt(1), y ? (c = parseInt(p.charAt(0) + "1", 10), p = p.substr(2), c *= parseFloat(p), g = p.substr((c + "").length - (0 > c ? 1 : 0)) || "") : (c = parseFloat(p), g = p.substr((c + "").length)), "" === g && (g = r[i] || v), g !== v && (T = Q(t, "borderLeft", f, v), x = Q(t, "borderTop", f, v), "%" === g ? (_ = 100 * (T / d) + "%", u = 100 * (x / m) + "%") : "em" === g ? (w = Q(t, "borderLeft", 1, "em"), _ = T / w + "em", u = x / w + "em") : (_ = T + "px", u = x + "px"), y && (p = parseFloat(_) + c + g, h = parseFloat(u) + c + g)), a = fe(P, b[l], _ + " " + u, p + " " + h, !1, "0px", a);
+                return a
+            },
+            prefix: !0,
+            formatter: he("0px 0px 0px 0px", !1, !0)
+        }), me("backgroundPosition", {
+            defaultValue: "0 0", parser: function (t, e, i, r, n, a) {
+                var o, l, h, u, _, p, f = "background-position", d = s || q(t, null), m = this.format((d ? c ? d.getPropertyValue(f + "-x") + " " + d.getPropertyValue(f + "-y") : d.getPropertyValue(f) : t.currentStyle.backgroundPositionX + " " + t.currentStyle.backgroundPositionY) || "0 0"), g = this.format(e);
+                if (-1 !== m.indexOf("%") != (-1 !== g.indexOf("%")) && (p = H(t, "backgroundImage").replace(R, ""), p && "none" !== p)) {
+                    for (o = m.split(" "), l = g.split(" "), E.setAttribute("src", p), h = 2; --h > -1;)m = o[h], u = -1 !== m.indexOf("%"), u !== (-1 !== l[h].indexOf("%")) && (_ = 0 === h ? t.offsetWidth - E.width : t.offsetHeight - E.height, o[h] = u ? parseFloat(m) / 100 * _ + "px" : 100 * (parseFloat(m) / _) + "%");
+                    m = o.join(" ")
+                }
+                return this.parseComplex(t.style, m, g, n, a)
+            }, formatter: ee
+        }), me("backgroundSize", {defaultValue: "0 0", formatter: ee}), me("perspective", {defaultValue: "0px", prefix: !0}), me("perspectiveOrigin", {
+            defaultValue: "50% 50%",
+            prefix: !0
+        }), me("transformStyle", {prefix: !0}), me("backfaceVisibility", {prefix: !0}), me("userSelect", {prefix: !0}), me("margin", {parser: ue("marginTop,marginRight,marginBottom,marginLeft")}), me("padding", {parser: ue("paddingTop,paddingRight,paddingBottom,paddingLeft")}), me("clip", {
+            defaultValue: "rect(0px,0px,0px,0px)",
+            parser: function (t, e, i, r, n, a) {
+                var o, l, h;
+                return 9 > c ? (l = t.currentStyle, h = 8 > c ? " " : ",", o = "rect(" + l.clipTop + h + l.clipRight + h + l.clipBottom + h + l.clipLeft + ")", e = this.format(e).split(",").join(h)) : (o = this.format(H(t, this.p, s, !1, this.dflt)), e = this.format(e)), this.parseComplex(t.style, o, e, n, a)
+            }
+        }), me("textShadow", {defaultValue: "0px 0px 0px #999", color: !0, multi: !0}), me("autoRound,strictUnits", {
+            parser: function (t, e, i, r, s) {
+                return s
+            }
+        }), me("border", {
+            defaultValue: "0px solid #000", parser: function (t, e, i, r, n, a) {
+                return this.parseComplex(t.style, this.format(H(t, "borderTopWidth", s, !1, "0px") + " " + H(t, "borderTopStyle", s, !1, "solid") + " " + H(t, "borderTopColor", s, !1, "#000")), this.format(e), n, a)
+            }, color: !0, formatter: function (t) {
+                var e = t.split(" ");
+                return e[0] + " " + (e[1] || "solid") + " " + (t.match(le) || ["#000"])[0]
+            }
+        }), me("borderWidth", {parser: ue("borderTopWidth,borderRightWidth,borderBottomWidth,borderLeftWidth")}), me("float,cssFloat,styleFloat", {
+            parser: function (t, e, i, r, s) {
+                var n = t.style, a = "cssFloat"in n ? "cssFloat" : "styleFloat";
+                return new pe(n, a, 0, 0, s, -1, i, !1, 0, n[a], e)
+            }
+        });
+        var ke = function (t) {
+            var e, i = this.t, r = i.filter || H(this.data, "filter"), s = 0 | this.s + this.c * t;
+            100 === s && (-1 === r.indexOf("atrix(") && -1 === r.indexOf("radient(") && -1 === r.indexOf("oader(") ? (i.removeAttribute("filter"), e = !H(this.data, "filter")) : (i.filter = r.replace(w, ""), e = !0)), e || (this.xn1 && (i.filter = r = r || "alpha(opacity=" + s + ")"), -1 === r.indexOf("opacity") ? 0 === s && this.xn1 || (i.filter = r + " alpha(opacity=" + s + ")") : i.filter = r.replace(T, "opacity=" + s))
+        };
+        me("opacity,alpha,autoAlpha", {
+            defaultValue: "1", parser: function (t, e, i, r, n, a) {
+                var o = parseFloat(H(t, "opacity", s, !1, "1")), l = t.style, h = "autoAlpha" === i;
+                return "string" == typeof e && "=" === e.charAt(1) && (e = ("-" === e.charAt(0) ? -1 : 1) * parseFloat(e.substr(2)) + o), h && 1 === o && "hidden" === H(t, "visibility", s) && 0 !== e && (o = 0), z ? n = new pe(l, "opacity", o, e - o, n) : (n = new pe(l, "opacity", 100 * o, 100 * (e - o), n), n.xn1 = h ? 1 : 0, l.zoom = 1, n.type = 2, n.b = "alpha(opacity=" + n.s + ")", n.e = "alpha(opacity=" + (n.s + n.c) + ")", n.data = t, n.plugin = a, n.setRatio = ke), h && (n = new pe(l, "visibility", 0, 0, n, -1, null, !1, 0, 0 !== o ? "inherit" : "hidden", 0 === e ? "hidden" : "inherit"), n.xs0 = "inherit", r._overwriteProps.push(n.n), r._overwriteProps.push(i)), n
+            }
+        });
+        var Ce = function (t, e) {
+            e && (t.removeProperty ? t.removeProperty(e.replace(P, "-$1").toLowerCase()) : t.removeAttribute(e))
+        }, Ae = function (t) {
+            if (this.t._gsClassPT = this, 1 === t || 0 === t) {
+                this.t.className = 0 === t ? this.b : this.e;
+                for (var e = this.data, i = this.t.style; e;)e.v ? i[e.p] = e.v : Ce(i, e.p), e = e._next;
+                1 === t && this.t._gsClassPT === this && (this.t._gsClassPT = null)
+            } else this.t.className !== this.e && (this.t.className = this.e)
+        };
+        me("className", {
+            parser: function (t, e, r, n, a, o, l) {
+                var h, u, _, p, f, c = t.className, d = t.style.cssText;
+                if (a = n._classNamePT = new pe(t, r, 0, 0, a, 2), a.setRatio = Ae, a.pr = -11, i = !0, a.b = c, u = $(t, s), _ = t._gsClassPT) {
+                    for (p = {}, f = _.data; f;)p[f.p] = 1, f = f._next;
+                    _.setRatio(1)
+                }
+                return t._gsClassPT = a, a.e = "=" !== e.charAt(1) ? e : c.replace(RegExp("\\s*\\b" + e.substr(2) + "\\b"), "") + ("+" === e.charAt(0) ? " " + e.substr(2) : ""), n._tween._duration && (t.className = a.e, h = G(t, u, $(t), l, p), t.className = c, a.data = h.firstMPT, t.style.cssText = d, a = a.xfirst = n.parse(t, h.difs, a, o)), a
+            }
+        });
+        var Oe = function (t) {
+            if ((1 === t || 0 === t) && this.data._totalTime === this.data._totalDuration && "isFromStart" !== this.data.data) {
+                var e, i, r, s, n = this.t.style, a = o.transform.parse;
+                if ("all" === this.e)n.cssText = "", s = !0; else for (e = this.e.split(","), r = e.length; --r > -1;)i = e[r], o[i] && (o[i].parse === a ? s = !0 : i = "transformOrigin" === i ? xe : o[i].p), Ce(n, i);
+                s && (Ce(n, ye), this.t._gsTransform && delete this.t._gsTransform)
+            }
+        };
+        for (me("clearProps", {
+            parser: function (t, e, r, s, n) {
+                return n = new pe(t, r, 0, 0, n, 2), n.setRatio = Oe, n.e = e, n.pr = -10, n.data = s._tween, i = !0, n
+            }
+        }), l = "bezier,throwProps,physicsProps,physics2D".split(","), ce = l.length; ce--;)ge(l[ce]);
+        l = a.prototype, l._firstPT = null, l._onInitTween = function (t, e, o) {
+            if (!t.nodeType)return !1;
+            this._target = t, this._tween = o, this._vars = e, h = e.autoRound, i = !1, r = e.suffixMap || a.suffixMap, s = q(t, ""), n = this._overwriteProps;
+            var l, p, c, d, m, g, v, y, T, w = t.style;
+            if (u && "" === w.zIndex && (l = H(t, "zIndex", s), ("auto" === l || "" === l) && (w.zIndex = 0)), "string" == typeof e && (d = w.cssText, l = $(t, s), w.cssText = d + ";" + e, l = G(t, l, $(t)).difs, !z && x.test(e) && (l.opacity = parseFloat(RegExp.$1)), e = l, w.cssText = d), this._firstPT = p = this.parse(t, e, null), this._transformType) {
+                for (T = 3 === this._transformType, ye ? _ && (u = !0, "" === w.zIndex && (v = H(t, "zIndex", s), ("auto" === v || "" === v) && (w.zIndex = 0)), f && (w.WebkitBackfaceVisibility = this._vars.WebkitBackfaceVisibility || (T ? "visible" : "hidden"))) : w.zoom = 1, c = p; c && c._next;)c = c._next;
+                y = new pe(t, "transform", 0, 0, null, 2), this._linkCSSP(y, null, c), y.setRatio = T && we ? Se : ye ? Re : Pe, y.data = this._transform || be(t, s, !0), n.pop()
+            }
+            if (i) {
+                for (; p;) {
+                    for (g = p._next, c = d; c && c.pr > p.pr;)c = c._next;
+                    (p._prev = c ? c._prev : m) ? p._prev._next = p : d = p, (p._next = c) ? c._prev = p : m = p, p = g
+                }
+                this._firstPT = d
+            }
+            return !0
+        }, l.parse = function (t, e, i, n) {
+            var this$1 = this;
+
+            var a, l, u, _, p, f, c, d, m, g, v = t.style;
+            for (a in e)f = e[a], l = o[a], l ? i = l.parse(t, f, a, this$1, i, n, e) : (p = H(t, a, s) + "", m = "string" == typeof f, "color" === a || "fill" === a || "stroke" === a || -1 !== a.indexOf("Color") || m && b.test(f) ? (m || (f = oe(f), f = (f.length > 3 ? "rgba(" : "rgb(") + f.join(",") + ")"), i = fe(v, a, p, f, !0, "transparent", i, 0, n)) : !m || -1 === f.indexOf(" ") && -1 === f.indexOf(",") ? (u = parseFloat(p), c = u || 0 === u ? p.substr((u + "").length) : "", ("" === p || "auto" === p) && ("width" === a || "height" === a ? (u = te(t, a, s), c = "px") : "left" === a || "top" === a ? (u = Z(t, a, s), c = "px") : (u = "opacity" !== a ? 0 : 1, c = "")), g = m && "=" === f.charAt(1), g ? (_ = parseInt(f.charAt(0) + "1", 10), f = f.substr(2), _ *= parseFloat(f), d = f.replace(y, "")) : (_ = parseFloat(f), d = m ? f.substr((_ + "").length) || "" : ""), "" === d && (d = a in r ? r[a] : c), f = _ || 0 === _ ? (g ? _ + u : _) + d : e[a], c !== d && "" !== d && (_ || 0 === _) && (u || 0 === u) && (u = Q(t, a, u, c), "%" === d ? (u /= Q(t, a, 100, "%") / 100, e.strictUnits !== !0 && (p = u + "%")) : "em" === d ? u /= Q(t, a, 1, "em") : (_ = Q(t, a, _, d), d = "px"), g && (_ || 0 === _) && (f = _ + u + d)), g && (_ += u), !u && 0 !== u || !_ && 0 !== _ ? void 0 !== v[a] && (f || "NaN" != f + "" && null != f) ? (i = new pe(v, a, _ || u || 0, 0, i, -1, a, !1, 0, p, f), i.xs0 = "none" !== f || "display" !== a && -1 === a.indexOf("Style") ? f : p) : B("invalid " + a + " tween value: " + e[a]) : (i = new pe(v, a, u, _ - u, i, 0, a, h !== !1 && ("px" === d || "zIndex" === a), 0, p, f), i.xs0 = d)) : i = fe(v, a, p, f, !0, null, i, 0, n)), n && i && !i.plugin && (i.plugin = n);
+            return i
+        }, l.setRatio = function (t) {
+            var e, i, r, s = this._firstPT, n = 1e-6;
+            if (1 !== t || this._tween._time !== this._tween._duration && 0 !== this._tween._time)if (t || this._tween._time !== this._tween._duration && 0 !== this._tween._time || this._tween._rawPrevTime === -1e-6)for (; s;) {
+                if (e = s.c * t + s.s, s.r ? e = e > 0 ? 0 | e + .5 : 0 | e - .5 : n > e && e > -n && (e = 0), s.type)if (1 === s.type)if (r = s.l, 2 === r)s.t[s.p] = s.xs0 + e + s.xs1 + s.xn1 + s.xs2; else if (3 === r)s.t[s.p] = s.xs0 + e + s.xs1 + s.xn1 + s.xs2 + s.xn2 + s.xs3; else if (4 === r)s.t[s.p] = s.xs0 + e + s.xs1 + s.xn1 + s.xs2 + s.xn2 + s.xs3 + s.xn3 + s.xs4; else if (5 === r)s.t[s.p] = s.xs0 + e + s.xs1 + s.xn1 + s.xs2 + s.xn2 + s.xs3 + s.xn3 + s.xs4 + s.xn4 + s.xs5; else {
+                    for (i = s.xs0 + e + s.xs1, r = 1; s.l > r; r++)i += s["xn" + r] + s["xs" + (r + 1)];
+                    s.t[s.p] = i
+                } else-1 === s.type ? s.t[s.p] = s.xs0 : s.setRatio && s.setRatio(t); else s.t[s.p] = e + s.xs0;
+                s = s._next
+            } else for (; s;)2 !== s.type ? s.t[s.p] = s.b : s.setRatio(t), s = s._next; else for (; s;)2 !== s.type ? s.t[s.p] = s.e : s.setRatio(t), s = s._next
+        }, l._enableTransforms = function (t) {
+            this._transformType = t || 3 === this._transformType ? 3 : 2, this._transform = this._transform || be(this._target, s, !0)
+        }, l._linkCSSP = function (t, e, i, r) {
+            return t && (e && (e._prev = t), t._next && (t._next._prev = t._prev), t._prev ? t._prev._next = t._next : this._firstPT === t && (this._firstPT = t._next, r = !0), i ? i._next = t : r || null !== this._firstPT || (this._firstPT = t), t._next = e, t._prev = i), t
+        }, l._kill = function (e) {
+            var i, r, s, n = e;
+            if (e.autoAlpha || e.alpha) {
+                n = {};
+                for (r in e)n[r] = e[r];
+                n.opacity = 1, n.autoAlpha && (n.visibility = 1)
+            }
+            return e.className && (i = this._classNamePT) && (s = i.xfirst, s && s._prev ? this._linkCSSP(s._prev, i._next, s._prev._prev) : s === this._firstPT && (this._firstPT = i._next), i._next && this._linkCSSP(i._next, i._next._next, s._prev), this._classNamePT = null), t.prototype._kill.call(this, n)
+        };
+        var De = function (t, e, i) {
+            var r, s, n, a;
+            if (t.slice)for (s = t.length; --s > -1;)De(t[s], e, i); else for (r = t.childNodes, s = r.length; --s > -1;)n = r[s], a = n.type, n.style && (e.push($(n)), i && i.push(n)), 1 !== a && 9 !== a && 11 !== a || !n.childNodes.length || De(n, e, i)
+        };
+        return a.cascadeTo = function (t, i, r) {
+            var s, n, a, o = e.to(t, i, r), l = [o], h = [], u = [], _ = [], p = e._internals.reservedProps;
+            for (t = o._targets || o.target, De(t, h, _), o.render(i, !0), De(t, u), o.render(0, !0), o._enabled(!0), s = _.length; --s > -1;)if (n = G(_[s], h[s], u[s]), n.firstMPT) {
+                n = n.difs;
+                for (a in r)p[a] && (n[a] = r[a]);
+                l.push(e.to(_[s], i, n))
+            }
+            return l
+        }, t.activate([a]), a
+    }, !0)
+}), window._gsDefine && window._gsQueue.pop()();
+
+// WAIT FOR IMAGES
+/*
+ * waitForImages 1.4
+ * -----------------
+ * Provides a callback when all images have loaded in your given selector.
+ * http://www.alexanderdickson.com/
+ *
+ *
+ * Copyright (c) 2011 Alex Dickson
+ * Licensed under the MIT licenses.
+ * See website for more info.
+ *
+ */
+
+(function (e, t) {
+    e.waitForImages = {hasImageProperties: ["backgroundImage", "listStyleImage", "borderImage", "borderCornerImage"]};
+    e.expr[":"].uncached = function (t) {
+        var n = document.createElement("img");
+        n.src = t.src;
+        return e(t).is('img[src!=""]') && !n.complete
+    };
+    e.fn.waitForImages = function (t, n, r) {
+        if (e.isPlainObject(arguments[0])) {
+            n = t.each;
+            r = t.waitForAll;
+            t = t.finished
+        }
+        t = t || e.noop;
+        n = n || e.noop;
+        r = !!r;
+        if (!e.isFunction(t) || !e.isFunction(n)) {
+            throw new TypeError("An invalid callback was supplied.")
+        }
+        return this.each(function () {
+            var i = e(this), s = [];
+            if (r) {
+                var o = e.waitForImages.hasImageProperties || [], u = /url\((['"]?)(.*?)\1\)/g;
+                i.find("*").each(function () {
+                    var t = e(this);
+                    if (t.is("img:uncached")) {
+                        s.push({src: t.attr("src"), element: t[0]})
+                    }
+                    e.each(o, function (e, n) {
+                        var r = t.css(n);
+                        if (!r) {
+                            return true
+                        }
+                        var i;
+                        while (i = u.exec(r)) {
+                            s.push({src: i[2], element: t[0]})
+                        }
+                    })
+                })
+            } else {
+                i.find("img:uncached").each(function () {
+                    s.push({src: this.src, element: this})
+                })
+            }
+            var f = s.length, l = 0;
+            if (f == 0) {
+                t.call(i[0])
+            }
+            e.each(s, function (r, s) {
+                var o = new Image;
+                e(o).bind("load error", function (e) {
+                    l++;
+                    n.call(s.element, l, f, e.type == "load");
+                    if (l == f) {
+                        t.call(i[0]);
+                        return false
+                    }
+                });
+                o.src = s.src
+            })
+        })
+    };
+})(jQuery)
+
+
+/***/ },
+/* 8 */
+/***/ function(module, exports) {
+
+
+/**************************************************************************
+ * jquery.themepunch.revolution.js - jQuery Plugin for Revolution Slider
+ * @version: 4.3.2 (25.03.2013)
+ * @requires jQuery v1.7 or later (tested on 1.9)
+ * @author ThemePunch
+**************************************************************************/
+(function(jQuery,undefined){
+
+
+	////////////////////////////////////////
+	// THE REVOLUTION PLUGIN STARTS HERE //
+	///////////////////////////////////////
+
+	jQuery.fn.extend({
+
+		// OUR PLUGIN HERE :)
+		revolution: function(options) {
+
+
+
+				////////////////////////////////
+				// SET DEFAULT VALUES OF ITEM //
+				////////////////////////////////
+				jQuery.fn.revolution.defaults = {
+					delay:9000,
+					startheight:500,
+					startwidth:960,
+					fullScreenAlignForce:"off",
+					autoHeight:"off",
+					hideTimerBar:"off",
+					hideThumbs:200,
+					hideNavDelayOnMobile:1500,
+
+					thumbWidth:100,							// Thumb With and Height and Amount (only if navigation Tyope set to thumb !)
+					thumbHeight:50,
+					thumbAmount:3,
+
+					navigationType:"bullet",				// bullet, thumb, none
+					navigationArrows:"solo",			// nextto, solo, none
+
+					hideThumbsOnMobile:"off",
+					hideBulletsOnMobile:"off",
+					hideArrowsOnMobile:"off",
+					hideThumbsUnderResoluition:0,
+
+					navigationStyle:"round",				// round,square,navbar,round-old,square-old,navbar-old, or any from the list in the docu (choose between 50+ different item),
+
+					navigationHAlign:"center",				// Vertical Align top,center,bottom
+					navigationVAlign:"bottom",					// Horizontal Align left,center,right
+					navigationHOffset:0,
+					navigationVOffset:20,
+
+					soloArrowLeftHalign:"left",
+					soloArrowLeftValign:"center",
+					soloArrowLeftHOffset:20,
+					soloArrowLeftVOffset:0,
+
+					soloArrowRightHalign:"right",
+					soloArrowRightValign:"center",
+					soloArrowRightHOffset:20,
+					soloArrowRightVOffset:0,
+
+					keyboardNavigation:"on",
+
+					touchenabled:"on",						// Enable Swipe Function : on/off
+					onHoverStop:"on",						// Stop Banner Timet at Hover on Slide on/off
+
+
+					stopAtSlide:-1,							// Stop Timer if Slide "x" has been Reached. If stopAfterLoops set to 0, then it stops already in the first Loop at slide X which defined. -1 means do not stop at any slide. stopAfterLoops has no sinn in this case.
+					stopAfterLoops:-1,						// Stop Timer if All slides has been played "x" times. IT will stop at THe slide which is defined via stopAtSlide:x, if set to -1 slide never stop automatic
+
+					hideCaptionAtLimit:0,					// It Defines if a caption should be shown under a Screen Resolution ( Basod on The Width of Browser)
+					hideAllCaptionAtLimit:0,				// Hide all The Captions if Width of Browser is less then this value
+					hideSliderAtLimit:0,					// Hide the whole slider, and stop also functions if Width of Browser is less than this value
+
+					shadow:0,								//0 = no Shadow, 1,2,3 = 3 Different Art of Shadows  (No Shadow in Fullwidth Version !)
+					fullWidth:"off",						// Turns On or Off the Fullwidth Image Centering in FullWidth Modus
+					fullScreen:"off",
+					minFullScreenHeight:0,					// The Minimum FullScreen Height
+					fullScreenOffsetContainer:"",
+					dottedOverlay:"none",					//twoxtwo, threexthree, twoxtwowhite, threexthreewhite
+
+					forceFullWidth:"off",						// Force The FullWidth
+
+					spinner:"spinner0",
+
+					swipe_velocity : 0.4,					// Touch Sensibility between 0 - 1. Less the number is, higher the sensibility
+					swipe_max_touches : 1,					// Max Finger (touch) used for swipe
+					swipe_min_touches : 1,					// Min Finger (touch) used for swipe
+					drag_block_vertical:false				// Prevent Vertical Scroll during Swipe
+
+
+				};
+
+					options = jQuery.extend({}, jQuery.fn.revolution.defaults, options);
+
+
+
+
+
+					return this.each(function() {
+
+						var opt=options;
+
+						if (opt.fullWidth!="on" && opt.fullScreen!="on") opt.autoHeight = "off";
+						if (opt.fullScreen=="on") opt.autoHeight = "on";
+						if (opt.fullWidth!="on" && opt.fullScreen!="on") forceFulWidth="off";
+
+						var container=jQuery(this);
+
+						if (opt.fullWidth=="on" && opt.autoHeight=="off")
+							container.css({maxHeight:opt.startheight+"px"});
+
+						if (is_mobile() && opt.hideThumbsOnMobile=="on" && opt.navigationType=="thumb")
+						   opt.navigationType = "none"
+
+						if (is_mobile() && opt.hideBulletsOnMobile=="on" && opt.navigationType=="bullet")
+						   opt.navigationType = "none"
+
+						if (is_mobile() && opt.hideBulletsOnMobile=="on" && opt.navigationType=="both")
+						   opt.navigationType = "none"
+
+						if (is_mobile() && opt.hideArrowsOnMobile=="on")
+						   opt.navigationArrows = "none"
+
+						if (opt.forceFullWidth=="on") {
+
+							var loff = container.parent().offset().left;
+							var mb = container.parent().css('marginBottom');
+							var mt = container.parent().css('marginTop');
+							if (mb==undefined) mb=0;
+							if (mt==undefined) mt=0;
+
+							container.parent().wrap('<div style="position:relative;width:100%;height:auto;margin-top:'+mt+';margin-bottom:'+mb+'" class="forcefullwidth_wrapper_tp_banner"></div>');
+							container.closest('.forcefullwidth_wrapper_tp_banner').append('<div class="tp-fullwidth-forcer" style="width:100%;height:'+container.height()+'px"></div>');
+							container.css({'backgroundColor':container.parent().css('backgroundColor'),'backgroundImage':container.parent().css('backgroundImage')});
+							//container.parent().css({'position':'absolute','width':jQuery(window).width()});
+							container.parent().css({'left':(0-loff)+"px",position:'absolute','width':jQuery(window).width()});
+							opt.width=jQuery(window).width();
+						}
+
+						// HIDE THUMBS UNDER RESOLUTION
+						try{
+							if (opt.hideThumbsUnderResolution>jQuery(window).width() && opt.hideThumbsUnderResolution!=0) {
+								container.parent().find('.tp-bullets.tp-thumbs').css({display:"none"});
+							} else {
+								container.parent().find('.tp-bullets.tp-thumbs').css({display:"block"});
+							}
+						} catch(e) {}
+
+						if (!container.hasClass("revslider-initialised")) {
+
+									container.addClass("revslider-initialised");
+									if (container.attr('id')==undefined) container.attr('id',"revslider-"+Math.round(Math.random()*1000+5));
+
+									// CHECK IF FIREFOX 13 IS ON WAY.. IT HAS A STRANGE BUG, CSS ANIMATE SHOULD NOT BE USED
+
+
+
+									opt.firefox13 = false;
+									opt.ie = !jQuery.support.opacity;
+									opt.ie9 = (document.documentMode == 9);
+
+									opt.origcd=opt.delay;
+
+									// CHECK THE jQUERY VERSION
+									var version = jQuery.fn.jquery.split('.'),
+										versionTop = parseFloat(version[0]),
+										versionMinor = parseFloat(version[1]),
+										versionIncrement = parseFloat(version[2] || '0');
+
+									if (versionTop==1 && versionMinor < 7) {
+										container.html('<div style="text-align:center; padding:40px 0px; font-size:20px; color:#992222;"> The Current Version of jQuery:'+version+' <br>Please update your jQuery Version to min. 1.7 in Case you wish to use the Revolution Slider Plugin</div>');
+									}
+
+									if (versionTop>1) opt.ie=false;
+
+
+									// Delegate .transition() calls to .animate()
+									// if the browser can't do CSS transitions.
+									if (!jQuery.support.transition)
+										jQuery.fn.transition = jQuery.fn.animate;
+
+									// CATCH THE CONTAINER
+
+
+									 // LOAD THE YOUTUBE API IF NECESSARY
+
+									container.find('.caption').each(function() { jQuery(this).addClass('tp-caption')});
+
+									if (is_mobile()) {
+										container.find('.tp-caption').each(function() {
+											if (jQuery(this).data('autoplay')==true)
+												 jQuery(this).data('autoplay',false);
+											// && jQuery(this).data('forcecover')!=1)
+										})
+									}
+
+
+									var addedyt=0;
+									var addedvim=0;
+									var addedvid=0;
+									var httpprefix = "http";
+
+									if (location.protocol === 'https:') {
+											httpprefix = "https";
+									}
+									container.find('.tp-caption iframe').each(function(i) {
+										try {
+
+												if (jQuery(this).attr('src').indexOf('you')>0 && addedyt==0) {
+													addedyt=1;
+													var s = document.createElement("script");
+													var httpprefix2 = "https";
+													s.src = httpprefix2+"://www.youtube.com/iframe_api"; /* Load Player API*/
+
+													var before = document.getElementsByTagName("script")[0];
+													var loadit = true;
+													jQuery('head').find('*').each(function(){
+														if (jQuery(this).attr('src') == httpprefix2+"://www.youtube.com/iframe_api")
+														   loadit = false;
+													});
+													if (loadit) {
+														before.parentNode.insertBefore(s, before);
+													
+
+													}
+												}
+											} catch(e) {}
+									});
+
+
+
+									 // LOAD THE VIMEO API
+									 container.find('.tp-caption iframe').each(function(i) {
+										try{
+												if (jQuery(this).attr('src').indexOf('vim')>0 && addedvim==0) {
+													addedvim=1;
+													var f = document.createElement("script");
+													f.src = httpprefix+"://a.vimeocdn.com/js/froogaloop2.min.js"; /* Load Player API*/
+													var before = document.getElementsByTagName("script")[0];
+
+													var loadit = true;
+													jQuery('head').find('*').each(function(){
+														if (jQuery(this).attr('src') == httpprefix+"://a.vimeocdn.com/js/froogaloop2.min.js")
+														   loadit = false;
+													});
+													if (loadit)
+														before.parentNode.insertBefore(f, before);
+												}
+											} catch(e) {}
+									});
+
+
+
+
+
+									// LOAD THE VIDEO.JS API IF NEEDED
+									container.find('.tp-caption video').each(function(i) {
+										jQuery(this).removeClass("video-js").removeClass("vjs-default-skin");
+										jQuery(this).attr("preload","");
+										jQuery(this).css({display:"none"});										
+									});
+
+									// SHUFFLE MODE
+									if (opt.shuffle=="on") {
+										for (var u=0;u<container.find('>ul:first-child >li').length;u++) {
+											var it = Math.round(Math.random()*container.find('>ul:first-child >li').length);
+											container.find('>ul:first-child >li:eq('+it+')').prependTo(container.find('>ul:first-child'));
+										}
+									}
+
+
+									// CREATE SOME DEFAULT OPTIONS FOR LATER
+									opt.slots=4;
+									opt.act=-1;
+									opt.next=0;
+
+									// IF START SLIDE IS SET
+									if (opt.startWithSlide !=undefined) opt.next=opt.startWithSlide;
+
+									// IF DEEPLINK HAS BEEN SET
+									var deeplink = getUrlVars("#")[0];
+									if (deeplink.length<9) {
+										if (deeplink.split('slide').length>1) {
+											var dslide=parseInt(deeplink.split('slide')[1],0);
+											if (dslide<1) dslide=1;
+											if (dslide>container.find('>ul:first >li').length) dslide=container.find('>ul:first >li').length;
+											opt.next=dslide-1;
+										}
+									}
+
+
+									opt.firststart=1;
+
+									// BASIC OFFSET POSITIONS OF THE BULLETS
+									if (opt.navigationHOffset==undefined) opt.navOffsetHorizontal=0;
+									if (opt.navigationVOffset==undefined) opt.navOffsetVertical=0;
+
+
+									container.append('<div class="tp-loader '+opt.spinner+'">'+
+												  		'<div class="dot1"></div>'+
+												  	    '<div class="dot2"></div>'+
+												  	    '<div class="bounce1"></div>'+
+														'<div class="bounce2"></div>'+
+														'<div class="bounce3"></div>'+
+													 '</div>');
+
+									// RESET THE TIMER
+									if (container.find('.tp-bannertimer').length==0) container.append('<div class="tp-bannertimer" style="visibility:hidden"></div>');
+									var bt=container.find('.tp-bannertimer');
+									if (bt.length>0) {
+										bt.css({'width':'0%'});
+									};
+
+
+									// WE NEED TO ADD A BASIC CLASS FOR SETTINGS.CSS
+									container.addClass("tp-simpleresponsive");
+									opt.container=container;
+
+									//if (container.height()==0) container.height(opt.startheight);
+
+									// AMOUNT OF THE SLIDES
+									opt.slideamount = container.find('>ul:first >li').length;
+
+
+									// A BASIC GRID MUST BE DEFINED. IF NO DEFAULT GRID EXIST THAN WE NEED A DEFAULT VALUE, ACTUAL SIZE OF CONAINER
+									if (container.height()==0) container.height(opt.startheight);
+									if (opt.startwidth==undefined || opt.startwidth==0) opt.startwidth=container.width();
+									if (opt.startheight==undefined || opt.startheight==0) opt.startheight=container.height();
+
+									// OPT WIDTH && HEIGHT SHOULD BE SET
+									opt.width=container.width();
+									opt.height=container.height();
+
+
+									// DEFAULT DEPENDECIES
+									opt.bw= opt.startwidth / container.width();
+									opt.bh = opt.startheight / container.height();
+
+									// IF THE ITEM ALREADY IN A RESIZED FORM
+									if (opt.width!=opt.startwidth) {
+
+										opt.height = Math.round(opt.startheight * (opt.width/opt.startwidth));
+
+										container.height(opt.height);
+
+									}
+
+									// LETS SEE IF THERE IS ANY SHADOW
+									if (opt.shadow!=0) {
+										container.parent().append('<div class="tp-bannershadow tp-shadow'+opt.shadow+'"></div>');
+										var loff=0;
+										if (opt.forceFullWidth=="on")
+													loff = 0-opt.container.parent().offset().left;
+										container.parent().find('.tp-bannershadow').css({'width':opt.width,'left':loff});
+									}
+
+
+									container.find('ul').css({'display':'none'});
+
+									var fliparent = container;
+
+
+									// PREPARE THE SLIDES
+									container.find('ul').css({'display':'block'});
+									prepareSlides(container,opt);
+
+									// CREATE BULLETS
+									if (opt.slideamount >1) createBullets(container,opt);
+									if (opt.slideamount >1) createThumbs(container,opt);
+									if (opt.slideamount >1) createArrows(container,opt);
+									if (opt.keyboardNavigation=="on") createKeyboard(container,opt);
+
+									swipeAction(container,opt);
+
+									if (opt.hideThumbs>0) hideThumbs(container,opt);
+
+									swapSlide(container,opt);
+									// START COUNTDOWN
+									if (opt.slideamount >1) countDown(container,opt);
+									setTimeout(function() {
+										container.trigger('revolution.slide.onloaded');
+									},500);
+
+
+
+									// IF RESIZED, NEED TO STOP ACTUAL TRANSITION AND RESIZE ACTUAL IMAGES
+									jQuery(window).resize(function() {
+										if (jQuery('body').find(container)!=0)
+											if (opt.forceFullWidth=="on" ) {
+
+												var loff = opt.container.closest('.forcefullwidth_wrapper_tp_banner').offset().left;
+												//opt.container.parent().css({'width':jQuery(window).width()});
+												opt.container.parent().css({'left':(0-loff)+"px",'width':jQuery(window).width()});
+											}
+
+											if (container.outerWidth(true)!=opt.width || container.is(":hidden")) {
+													containerResized(container,opt);
+											}
+
+
+
+									});
+
+									// HIDE THUMBS UNDER SIZE...
+									try{
+										if (opt.hideThumbsUnderResoluition!=0 && opt.navigationType=="thumb") {
+											if (opt.hideThumbsUnderResoluition>jQuery(window).width())
+												jQuery('.tp-bullets').css({display:"none"});
+											 else
+											 	jQuery('.tp-bullets').css({display:"block"});
+										}
+									} catch(e) {}
+
+
+
+									// CHECK IF THE CAPTION IS A "SCROLL ME TO POSITION" CAPTION IS
+									//if (opt.fullScreen=="on") {
+										container.find('.tp-scrollbelowslider').on('click',function() {
+												var off=0;
+												try{
+												 	off = jQuery('body').find(opt.fullScreenOffsetContainer).height();
+												 } catch(e) {}
+												try{
+												 	off = off - jQuery(this).data('scrolloffset');
+												 } catch(e) {}
+
+												jQuery('body,html').animate(
+													{scrollTop:(container.offset().top+(container.find('>ul >li').height())-off)+"px"},{duration:400});
+											});
+									//}
+
+
+									// FIRST TIME STOP/START HIDE / SHOW SLIDER
+									//REMOVE AND SHOW SLIDER ON DEMAND
+									var contpar= container.parent();
+									if (jQuery(window).width()<opt.hideSliderAtLimit) {
+										container.trigger('stoptimer');
+										if (contpar.css('display')!="none")
+											contpar.data('olddisplay',contpar.css('display'));
+										contpar.css({display:"none"});
+									}
+						}
+
+					})
+				},
+
+
+		// METHODE PAUSE
+		revscroll: function(oy) {
+					return this.each(function() {
+						var container=jQuery(this);
+						jQuery('body,html').animate(
+							{scrollTop:(container.offset().top+(container.find('>ul >li').height())-oy)+"px"},{duration:400});
+					})
+				},
+
+		// METHODE PAUSE
+		revredraw: function(oy) {
+					return this.each(function() {
+						var container=jQuery(this);
+						var bt = container.parent().find('.tp-bannertimer');
+						var opt = bt.data('opt');
+						containerResized(container,opt);
+
+					})
+				},
+
+		// METHODE PAUSE
+		revpause: function(options) {
+
+					return this.each(function() {
+						var container=jQuery(this);
+						container.data('conthover',1);
+						container.data('conthover-changed',1);
+						container.trigger('revolution.slide.onpause');
+						var bt = container.parent().find('.tp-bannertimer');
+						var opt = bt.data('opt');
+						opt.bannertimeronpause = true;
+						container.trigger('stoptimer');
+
+					})
+
+
+				},
+
+		// METHODE RESUME
+		revresume: function(options) {
+					return this.each(function() {
+						var container=jQuery(this);
+						container.data('conthover',0);
+						container.data('conthover-changed',1);
+						container.trigger('revolution.slide.onresume');
+						var bt = container.parent().find('.tp-bannertimer');
+						var opt = bt.data('opt');
+						opt.bannertimeronpause = false;
+						container.trigger('starttimer');
+
+					})
+
+				},
+
+		// METHODE NEXT
+		revnext: function(options) {
+					return this.each(function() {
+						// CATCH THE CONTAINER
+						var container=jQuery(this);
+						container.parent().find('.tp-rightarrow').click();
+
+
+					})
+
+				},
+
+		// METHODE RESUME
+		revprev: function(options) {
+					return this.each(function() {
+						// CATCH THE CONTAINER
+						var container=jQuery(this);
+						container.parent().find('.tp-leftarrow').click();
+					})
+
+				},
+
+		// METHODE LENGTH
+		revmaxslide: function(options) {
+						// CATCH THE CONTAINER
+						return jQuery(this).find('>ul:first-child >li').length;
+				},
+
+
+		// METHODE CURRENT
+		revcurrentslide: function(options) {
+						// CATCH THE CONTAINER
+						var container=jQuery(this);
+						var bt = container.parent().find('.tp-bannertimer');
+						var opt = bt.data('opt');
+						return opt.act;
+				},
+
+		// METHODE CURRENT
+		revlastslide: function(options) {
+						// CATCH THE CONTAINER
+						var container=jQuery(this);
+						var bt = container.parent().find('.tp-bannertimer');
+						var opt = bt.data('opt');
+						return opt.lastslide;
+				},
+
+
+		// METHODE JUMP TO SLIDE
+		revshowslide: function(slide) {
+					return this.each(function() {
+						// CATCH THE CONTAINER
+						var container=jQuery(this);
+						container.data('showus',slide);
+						container.parent().find('.tp-rightarrow').click();
+					})
+
+				}
+
+
+})
+
+
+		///////////////////////////
+		// GET THE URL PARAMETER //
+		///////////////////////////
+		function getUrlVars(hashdivider)
+			{
+				var vars = [], hash;
+				var hashes = window.location.href.slice(window.location.href.indexOf(hashdivider) + 1).split('_');
+				for(var i = 0; i < hashes.length; i++)
+				{
+					hashes[i] = hashes[i].replace('%3D',"=");
+					hash = hashes[i].split('=');
+					vars.push(hash[0]);
+					vars[hash[0]] = hash[1];
+				}
+				return vars;
+			}
+
+		//////////////////////////
+		//	CONTAINER RESIZED	//
+		/////////////////////////
+		function containerResized(container,opt) {
+
+			// HIDE THUMBS UNDER SIZE...
+			try{
+				if (opt.hideThumbsUnderResoluition!=0 && opt.navigationType=="thumb") {
+					if (opt.hideThumbsUnderResoluition>jQuery(window).width())
+						jQuery('.tp-bullets').css({display:"none"});
+					 else
+					 	jQuery('.tp-bullets').css({display:"block"});
+				}
+			} catch(e) {}
+
+
+
+			container.find('.defaultimg').each(function(i) {
+					setSize(jQuery(this),opt);
+			});
+
+
+			//REMOVE AND SHOW SLIDER ON DEMAND
+			var contpar= container.parent();
+			if (jQuery(window).width()<opt.hideSliderAtLimit) {
+				container.trigger('stoptimer');
+				if (contpar.css('display')!="none")
+					contpar.data('olddisplay',contpar.css('display'));
+				contpar.css({display:"none"});
+
+			} else {
+
+				if (container.is(":hidden")) {
+					if (contpar.data('olddisplay')!=undefined && contpar.data('olddisplay')!="undefined" && contpar.data('olddisplay') != "none")
+						contpar.css({display:contpar.data('olddisplay')});
+					else
+						contpar.css({display:"block"});
+					container.trigger('restarttimer');
+					setTimeout(function() {
+						containerResized(container,opt);
+					},150)
+				}
+			}
+
+
+			var loff=0;
+			if (opt.forceFullWidth=="on")
+						loff = 0-opt.container.parent().offset().left;
+			try{
+				container.parent().find('.tp-bannershadow').css({'width':opt.width,'left':loff});
+			} catch(e) {}
+
+			var actsh = container.find('>ul >li:eq('+opt.act+') .slotholder');
+			var nextsh = container.find('>ul >li:eq('+opt.next+') .slotholder');
+			removeSlots(container,opt);
+			nextsh.find('.defaultimg').css({'opacity':0});
+			actsh.find('.defaultimg').css({'opacity':1});
+
+			nextsh.find('.defaultimg').each(function() {
+				var dimg = jQuery(this);
+				if (dimg.data('kenburn')!=undefined)
+				   dimg.data('kenburn').restart();
+			});
+
+			var nextli = container.find('>ul >li:eq('+opt.next+')');
+
+			animateTheCaptions(nextli, opt,true);
+			//restartBannerTimer(opt,container);
+			setBulPos(container,opt);
+
+		}
+
+
+		//////////////////
+		// IS MOBILE ?? //
+		//////////////////
+		function is_mobile() {
+		    var agents = ['android', 'webos', 'iphone', 'ipad', 'blackberry','Android', 'webos', ,'iPod', 'iPhone', 'iPad', 'Blackberry', 'BlackBerry'];
+			var ismobile=false;
+		    for(i in agents) {
+
+			    if (navigator.userAgent.split(agents[i]).length>1) {
+		            ismobile = true;
+
+		          }
+		    }
+		    return ismobile;
+		}
+
+		/*********************************
+			-	CHECK IF BROWSER IS IE	-
+		********************************/
+		function isIE( version, comparison ){
+		    var $div = jQuery('<div style="display:none;"/>').appendTo(jQuery('body'));
+		    $div.html('<!--[if '+(comparison||'')+' IE '+(version||'')+']><a>&nbsp;</a><![endif]-->');
+		    var ieTest = $div.find('a').length;
+		    $div.remove();
+		    return ieTest;
+		}
+
+
+		function callingNewSlide(opt,container) {
+
+						swapSlide(container,opt);
+
+		}
+
+
+		////////////////////////////////
+		//	-	CREATE THE BULLETS -  //
+		////////////////////////////////
+		function createThumbs(container,opt) {
+
+			var cap=container.parent();
+
+			if (opt.navigationType=="thumb" || opt.navsecond=="both") {
+						cap.append('<div class="tp-bullets tp-thumbs '+opt.navigationStyle+'"><div class="tp-mask"><div class="tp-thumbcontainer"></div></div></div>');
+			}
+			var bullets = cap.find('.tp-bullets.tp-thumbs .tp-mask .tp-thumbcontainer');
+			var bup = bullets.parent();
+
+			bup.width(opt.thumbWidth*opt.thumbAmount);
+			bup.height(opt.thumbHeight);
+			bup.parent().width(opt.thumbWidth*opt.thumbAmount);
+			bup.parent().height(opt.thumbHeight);
+
+			container.find('>ul:first >li').each(function(i) {
+							var li= container.find(">ul:first >li:eq("+i+")");
+							var bgcolor = li.find(".defaultimg").css("backgroundColor");
+							if (li.data('thumb') !=undefined)
+								var src= li.data('thumb')
+							else
+								var src=li.find("img:first").attr('src');
+
+
+							bullets.append('<div class="bullet thumb" style="background-color:'+bgcolor+';position:relative;width:'+opt.thumbWidth+'px;height:'+opt.thumbHeight+'px;background-image:url('+src+') !important;background-size:cover;background-position:center center;"></div>');
+							var bullet= bullets.find('.bullet:first');
+				});
+			//bullets.append('<div style="clear:both"></div>');
+			var minwidth=10;
+
+
+			// ADD THE BULLET CLICK FUNCTION HERE
+			bullets.find('.bullet').each(function(i) {
+				var bul = jQuery(this);
+
+				if (i==opt.slideamount-1) bul.addClass('last');
+				if (i==0) bul.addClass('first');
+				bul.width(opt.thumbWidth);
+				bul.height(opt.thumbHeight);
+
+				if (minwidth<bul.outerWidth(true)) minwidth=bul.outerWidth(true);
+				bul.click(function() {
+					if (opt.transition==0 && bul.index() != opt.act) {
+						opt.next = bul.index();
+						callingNewSlide(opt,container);
+					}
+				});
+			});
+
+
+			var max=minwidth*container.find('>ul:first >li').length;
+
+			var thumbconwidth=bullets.parent().width();
+			opt.thumbWidth = minwidth;
+
+
+
+				////////////////////////
+				// SLIDE TO POSITION  //
+				////////////////////////
+				if (thumbconwidth<max) {
+					jQuery(document).mousemove(function(e) {
+						jQuery('body').data('mousex',e.pageX);
+					});
+
+
+
+					// ON MOUSE MOVE ON THE THUMBNAILS EVERYTHING SHOULD MOVE :)
+
+					bullets.parent().mouseenter(function() {
+							var $this=jQuery(this);
+							$this.addClass("over");
+							var offset = $this.offset();
+							var x = jQuery('body').data('mousex')-offset.left;
+							var thumbconwidth=$this.width();
+							var minwidth=$this.find('.bullet:first').outerWidth(true);
+							var max=minwidth*container.find('>ul:first >li').length;
+							var diff=(max- thumbconwidth)+15;
+							var steps = diff / thumbconwidth;
+							x=x-30;
+							//if (x<30) x=0;
+							//if (x>thumbconwidth-30) x=thumbconwidth;
+
+							//ANIMATE TO POSITION
+							var pos=(0-((x)*steps));
+							if (pos>0) pos =0;
+							if (pos<0-max+thumbconwidth) pos=0-max+thumbconwidth;
+							moveThumbSliderToPosition($this,pos,200);
+					});
+
+					bullets.parent().mousemove(function() {
+
+									var $this=jQuery(this);
+
+									//if (!$this.hasClass("over")) {
+											var offset = $this.offset();
+											var x = jQuery('body').data('mousex')-offset.left;
+											var thumbconwidth=$this.width();
+											var minwidth=$this.find('.bullet:first').outerWidth(true);
+											var max=minwidth*container.find('>ul:first >li').length-1;
+											var diff=(max- thumbconwidth)+15;
+											var steps = diff / thumbconwidth;
+											x=x-3;
+											if (x<6) x=0;
+											if (x+3>thumbconwidth-6) x=thumbconwidth;
+
+											//ANIMATE TO POSITION
+											var pos=(0-((x)*steps));
+											if (pos>0) pos =0;
+											if (pos<0-max+thumbconwidth) pos=0-max+thumbconwidth;
+											moveThumbSliderToPosition($this,pos,0);
+									//} else {
+										//$this.removeClass("over");
+									//}
+
+					});
+
+					bullets.parent().mouseleave(function() {
+									var $this=jQuery(this);
+									$this.removeClass("over");
+									moveSelectedThumb(container);
+					});
+				}
+
+
+		}
+
+
+		///////////////////////////////
+		//	SelectedThumbInPosition //
+		//////////////////////////////
+		function moveSelectedThumb(container) {
+
+									var bullets=container.parent().find('.tp-bullets.tp-thumbs .tp-mask .tp-thumbcontainer');
+									var $this=bullets.parent();
+									var offset = $this.offset();
+									var minwidth=$this.find('.bullet:first').outerWidth(true);
+
+									var x = $this.find('.bullet.selected').index() * minwidth;
+									var thumbconwidth=$this.width();
+									var minwidth=$this.find('.bullet:first').outerWidth(true);
+									var max=minwidth*container.find('>ul:first >li').length;
+									var diff=(max- thumbconwidth);
+									var steps = diff / thumbconwidth;
+
+									//ANIMATE TO POSITION
+									var pos=0-x;
+
+									if (pos>0) pos =0;
+									if (pos<0-max+thumbconwidth) pos=0-max+thumbconwidth;
+									if (!$this.hasClass("over")) {
+										moveThumbSliderToPosition($this,pos,200);
+									}
+		}
+
+
+		////////////////////////////////////
+		//	MOVE THUMB SLIDER TO POSITION //
+		///////////////////////////////////
+		function moveThumbSliderToPosition($this,pos,speed) {
+			//$this.stop();
+			//$this.find('.tp-thumbcontainer').animate({'left':pos+'px'},{duration:speed,queue:false});
+			TweenLite.to($this.find('.tp-thumbcontainer'),0.2,{left:pos,ease:Power3.easeOut,overwrite:"auto"});
+		}
+
+
+
+		////////////////////////////////
+		//	-	CREATE THE BULLETS -  //
+		////////////////////////////////
+		function createBullets(container,opt) {
+
+			if (opt.navigationType=="bullet"  || opt.navigationType=="both") {
+						container.parent().append('<div class="tp-bullets simplebullets '+opt.navigationStyle+'"></div>');
+			}
+
+
+			var bullets = container.parent().find('.tp-bullets');
+
+			container.find('>ul:first >li').each(function(i) {
+							var src=container.find(">ul:first >li:eq("+i+") img:first").attr('src');
+							bullets.append('<div class="bullet"></div>');
+							var bullet= bullets.find('.bullet:first');
+
+
+				});
+
+			// ADD THE BULLET CLICK FUNCTION HERE
+			bullets.find('.bullet').each(function(i) {
+				var bul = jQuery(this);
+				if (i==opt.slideamount-1) bul.addClass('last');
+				if (i==0) bul.addClass('first');
+
+				bul.click(function() {
+					var sameslide = false;
+					if (opt.navigationArrows=="withbullet" || opt.navigationArrows=="nexttobullets") {
+						if (bul.index()-1 == opt.act) sameslide=true;
+					} else {
+						if (bul.index() == opt.act) sameslide=true;
+					}
+
+					if (opt.transition==0 && !sameslide) {
+
+					if (opt.navigationArrows=="withbullet" || opt.navigationArrows=="nexttobullets") {
+							opt.next = bul.index()-1;
+					} else {
+							opt.next = bul.index();
+					}
+
+						callingNewSlide(opt,container);
+					}
+				});
+
+			});
+
+			bullets.append('<div class="tpclear"></div>');
+
+
+
+			setBulPos(container,opt);
+
+
+
+
+
+		}
+
+		//////////////////////
+		//	CREATE ARROWS	//
+		/////////////////////
+		function createArrows(container,opt) {
+
+						var bullets = container.find('.tp-bullets');
+
+						var hidden="";
+						var arst= opt.navigationStyle;
+						if (opt.navigationArrows=="none") hidden="visibility:hidden;display:none";
+						opt.soloArrowStyle = "default";
+
+						if (opt.navigationArrows!="none" && opt.navigationArrows!="nexttobullets") arst = opt.soloArrowStyle;
+
+						container.parent().append('<div style="'+hidden+'" class="tp-leftarrow tparrows '+arst+'"></div>');
+						container.parent().append('<div style="'+hidden+'" class="tp-rightarrow tparrows '+arst+'"></div>');
+
+						// 	THE LEFT / RIGHT BUTTON CLICK !	 //
+						container.parent().find('.tp-rightarrow').click(function() {
+
+							if (opt.transition==0) {
+									if (container.data('showus') !=undefined && container.data('showus') != -1)
+										opt.next = container.data('showus')-1;
+									else
+										opt.next = opt.next+1;
+									container.data('showus',-1);
+									if (opt.next >= opt.slideamount) opt.next=0;
+									if (opt.next<0) opt.next=0;
+
+									if (opt.act !=opt.next)
+										callingNewSlide(opt,container);
+							}
+						});
+
+						container.parent().find('.tp-leftarrow').click(function() {
+							if (opt.transition==0) {
+									opt.next = opt.next-1;
+									opt.leftarrowpressed=1;
+									if (opt.next < 0) opt.next=opt.slideamount-1;
+									callingNewSlide(opt,container);
+							}
+						});
+
+						setBulPos(container,opt);
+
+		}
+
+		//////////////////////
+		//	CREATE ARROWS	//
+		/////////////////////
+		function createKeyboard(container,opt) {
+
+
+						// 	THE LEFT / RIGHT BUTTON CLICK !	 //
+						jQuery(document).keydown(function(e){
+							if (opt.transition==0 && e.keyCode == 39) {
+									if (container.data('showus') !=undefined && container.data('showus') != -1)
+										opt.next = container.data('showus')-1;
+									else
+										opt.next = opt.next+1;
+									container.data('showus',-1);
+									if (opt.next >= opt.slideamount) opt.next=0;
+									if (opt.next<0) opt.next=0;
+
+									if (opt.act !=opt.next)
+										callingNewSlide(opt,container);
+							}
+
+							if (opt.transition==0 && e.keyCode == 37) {
+									opt.next = opt.next-1;
+									opt.leftarrowpressed=1;
+									if (opt.next < 0) opt.next=opt.slideamount-1;
+									callingNewSlide(opt,container);
+							}
+						});
+
+						setBulPos(container,opt);
+
+		}
+
+		////////////////////////////
+		// SET THE SWIPE FUNCTION //
+		////////////////////////////
+		function swipeAction(container,opt) {
+			// TOUCH ENABLED SCROLL
+
+				if (opt.touchenabled=="on") {
+						var hammertime = Hammer(container, {
+							drag_block_vertical : opt.drag_block_vertical,
+							swipe_velocity : opt.swipe_velocity,
+							swipe_max_touches : opt.swipe_max_touches,
+							swipe_min_touches : opt.swipe_min_touches,
+							prevent_default:true
+						});
+
+
+						hammertime.on("swipeleft", function() {
+						    if (opt.transition==0) {
+															opt.next = opt.next+1;
+															if (opt.next == opt.slideamount) opt.next=0;
+															callingNewSlide(opt,container);
+													}
+						});
+						hammertime.on("swiperight", function() {
+						    if (opt.transition==0) {
+															opt.next = opt.next-1;
+															opt.leftarrowpressed=1;
+															if (opt.next < 0) opt.next=opt.slideamount-1;
+															callingNewSlide(opt,container);
+													}
+						});
+				}
+
+		}
+
+
+
+
+		////////////////////////////////////////////////////////////////
+		// SHOW AND HIDE THE THUMBS IF MOUE GOES OUT OF THE BANNER  ///
+		//////////////////////////////////////////////////////////////
+		function hideThumbs(container,opt) {
+
+			var bullets = container.parent().find('.tp-bullets');
+			var ca = container.parent().find('.tparrows');
+
+			if (bullets==null) {
+				container.append('<div class=".tp-bullets"></div>');
+				var bullets = container.parent().find('.tp-bullets');
+			}
+
+			if (ca==null) {
+				container.append('<div class=".tparrows"></div>');
+				var ca = container.parent().find('.tparrows');
+			}
+
+
+			//var bp = (thumbs.parent().outerHeight(true) - opt.height)/2;
+
+			//	ADD THUMBNAIL IMAGES FOR THE BULLETS //
+			container.data('hidethumbs',opt.hideThumbs);
+
+			bullets.addClass("hidebullets");
+			ca.addClass("hidearrows");
+
+			if (is_mobile()) {
+				container.hammer().on('touch', function() {
+					container.addClass("hovered");
+					if (opt.onHoverStop=="on")
+						container.trigger('stoptimer');
+					clearTimeout(container.data('hidethumbs'));
+					bullets.removeClass("hidebullets");
+					ca.removeClass("hidearrows");
+
+
+				});
+
+				container.hammer().on('release', function() {
+					container.removeClass("hovered");
+					container.trigger('playtimer');
+					if (!container.hasClass("hovered") && !bullets.hasClass("hovered"))
+						container.data('hidethumbs', setTimeout(function() {
+								bullets.addClass("hidebullets");
+								ca.addClass("hidearrows");
+								container.trigger('playtimer');
+						},opt.hideNavDelayOnMobile));
+				});
+
+			} else {
+				bullets.hover(function() {
+				opt.overnav = true;
+				if (opt.onHoverStop=="on")
+					container.trigger('stoptimer');
+				bullets.addClass("hovered");
+				clearTimeout(container.data('hidethumbs'));
+				bullets.removeClass("hidebullets");
+				ca.removeClass("hidearrows");
+					},
+				function() {
+					opt.overnav = false;
+					container.trigger('playtimer');
+					bullets.removeClass("hovered");
+					if (!container.hasClass("hovered") && !bullets.hasClass("hovered"))
+						container.data('hidethumbs', setTimeout(function() {
+						bullets.addClass("hidebullets");
+						ca.addClass("hidearrows");
+						},opt.hideThumbs));
+				});
+
+
+				ca.hover(function() {
+					opt.overnav = true;
+					if (opt.onHoverStop=="on")
+						container.trigger('stoptimer');
+					bullets.addClass("hovered");
+					clearTimeout(container.data('hidethumbs'));
+					bullets.removeClass("hidebullets");
+					ca.removeClass("hidearrows");
+
+				},
+				function() {
+					opt.overnav = false;
+					container.trigger('playtimer');
+					bullets.removeClass("hovered");
+					});
+
+
+
+				container.on('mouseenter', function() {
+					container.addClass("hovered");
+					if (opt.onHoverStop=="on")
+						container.trigger('stoptimer');
+					clearTimeout(container.data('hidethumbs'));
+					bullets.removeClass("hidebullets");
+					ca.removeClass("hidearrows");
+
+
+				});
+
+				container.on('mouseleave', function() {
+					container.removeClass("hovered");
+					container.trigger('playtimer');
+					if (!container.hasClass("hovered") && !bullets.hasClass("hovered"))
+						container.data('hidethumbs', setTimeout(function() {
+								bullets.addClass("hidebullets");
+								ca.addClass("hidearrows");
+						},opt.hideThumbs));
+				});
+			}
+
+
+		}
+
+
+
+
+
+
+
+		//////////////////////////////
+		//	SET POSITION OF BULLETS	//
+		//////////////////////////////
+		function setBulPos(container,opt) {
+			var topcont=container.parent();
+			var bullets=topcont.find('.tp-bullets');
+
+			if (opt.navigationType=="thumb") {
+				bullets.find('.thumb').each(function(i) {
+					var thumb = jQuery(this);
+
+					thumb.css({'width':opt.thumbWidth * opt.bw+"px", 'height':opt.thumbHeight*opt.bh+"px"});
+
+				})
+				var bup = bullets.find('.tp-mask');
+
+				bup.width(opt.thumbWidth*opt.thumbAmount * opt.bw);
+				bup.height(opt.thumbHeight * opt.bh);
+				bup.parent().width(opt.thumbWidth*opt.thumbAmount * opt.bw);
+				bup.parent().height(opt.thumbHeight * opt.bh);
+			}
+
+
+			var tl = topcont.find('.tp-leftarrow');
+			var tr = topcont.find('.tp-rightarrow');
+
+			if (opt.navigationType=="thumb" && opt.navigationArrows=="nexttobullets") opt.navigationArrows="solo";
+			// IM CASE WE HAVE NAVIGATION BULLETS TOGETHER WITH ARROWS
+			if (opt.navigationArrows=="nexttobullets") {
+				tl.prependTo(bullets).css({'float':'left'});
+				tr.insertBefore(bullets.find('.tpclear')).css({'float':'left'});
+			}
+			var loff=0;
+			if (opt.forceFullWidth=="on")
+						loff = 0-opt.container.parent().offset().left;
+
+			if (opt.navigationArrows!="none" && opt.navigationArrows!="nexttobullets") {
+
+				tl.css({'position':'absolute'});
+				tr.css({'position':'absolute'});
+
+
+				if (opt.soloArrowLeftValign=="center")	tl.css({'top':'50%','marginTop':(opt.soloArrowLeftVOffset-Math.round(tl.innerHeight()/2))+"px"});
+				if (opt.soloArrowLeftValign=="bottom")	tl.css({'top':'auto','bottom':(0+opt.soloArrowLeftVOffset)+"px"});
+				if (opt.soloArrowLeftValign=="top")	 	tl.css({'bottom':'auto','top':(0+opt.soloArrowLeftVOffset)+"px"});
+				if (opt.soloArrowLeftHalign=="center")	tl.css({'left':'50%','marginLeft':(loff+opt.soloArrowLeftHOffset-Math.round(tl.innerWidth()/2))+"px"});
+				if (opt.soloArrowLeftHalign=="left")	tl.css({'left':(0+opt.soloArrowLeftHOffset+loff)+"px"});
+				if (opt.soloArrowLeftHalign=="right")	tl.css({'right':(0+opt.soloArrowLeftHOffset-loff)+"px"});
+
+				if (opt.soloArrowRightValign=="center")	tr.css({'top':'50%','marginTop':(opt.soloArrowRightVOffset-Math.round(tr.innerHeight()/2))+"px"});
+				if (opt.soloArrowRightValign=="bottom")	tr.css({'top':'auto','bottom':(0+opt.soloArrowRightVOffset)+"px"});
+				if (opt.soloArrowRightValign=="top")	tr.css({'bottom':'auto','top':(0+opt.soloArrowRightVOffset)+"px"});
+				if (opt.soloArrowRightHalign=="center")	tr.css({'left':'50%','marginLeft':(loff+opt.soloArrowRightHOffset-Math.round(tr.innerWidth()/2))+"px"});
+				if (opt.soloArrowRightHalign=="left")	tr.css({'left':(0+opt.soloArrowRightHOffset+loff)+"px"});
+				if (opt.soloArrowRightHalign=="right")	tr.css({'right':(0+opt.soloArrowRightHOffset-loff)+"px"});
+
+
+				if (tl.position()!=null)
+					tl.css({'top':Math.round(parseInt(tl.position().top,0))+"px"});
+
+				if (tr.position()!=null)
+					tr.css({'top':Math.round(parseInt(tr.position().top,0))+"px"});
+			}
+
+			if (opt.navigationArrows=="none") {
+				tl.css({'visibility':'hidden'});
+				tr.css({'visibility':'hidden'});
+			}
+
+			// SET THE POSITIONS OF THE BULLETS // THUMBNAILS
+
+
+			if (opt.navigationVAlign=="center")	 bullets.css({'top':'50%','marginTop':(opt.navigationVOffset-Math.round(bullets.innerHeight()/2))+"px"});
+			if (opt.navigationVAlign=="bottom")	 bullets.css({'bottom':(0+opt.navigationVOffset)+"px"});
+			if (opt.navigationVAlign=="top")	 bullets.css({'top':(0+opt.navigationVOffset)+"px"});
+
+
+
+			if (opt.navigationHAlign=="center")	bullets.css({'left':'50%','marginLeft':(loff+opt.navigationHOffset-Math.round(bullets.innerWidth()/2))+"px"});
+			if (opt.navigationHAlign=="left")	bullets.css({'left':(0+opt.navigationHOffset+loff)+"px"});
+			if (opt.navigationHAlign=="right")	bullets.css({'right':(0+opt.navigationHOffset-loff)+"px"});
+
+
+
+		}
+
+
+
+		//////////////////////////////////////////////////////////
+		//	-	SET THE IMAGE SIZE TO FIT INTO THE CONTIANER -  //
+		////////////////////////////////////////////////////////
+		function setSize(img,opt) {
+
+
+				opt.container.closest('.forcefullwidth_wrapper_tp_banner').find('.tp-fullwidth-forcer').css({'height':opt.container.height()});
+				opt.container.closest('.rev_slider_wrapper').css({'height':opt.container.height()});
+
+
+				opt.width=parseInt(opt.container.width(),0);
+				opt.height=parseInt(opt.container.height(),0);
+
+
+
+				opt.bw= (opt.width / opt.startwidth);
+				opt.bh = (opt.height / opt.startheight);
+
+				if (opt.bh>opt.bw) opt.bh=opt.bw;
+				if (opt.bh<opt.bw) opt.bw = opt.bh;
+				if (opt.bw<opt.bh) opt.bh = opt.bw;
+				if (opt.bh>1) { opt.bw=1; opt.bh=1; }
+				if (opt.bw>1) {opt.bw=1; opt.bh=1; }
+
+
+				//opt.height= opt.startheight * opt.bh;
+				opt.height = Math.round(opt.startheight * (opt.width/opt.startwidth));
+
+
+
+
+
+				if (opt.height>opt.startheight && opt.autoHeight!="on") opt.height=opt.startheight;
+
+
+
+				if (opt.fullScreen=="on") {
+						opt.height = opt.bw * opt.startheight;
+						var cow = opt.container.parent().width();
+						var coh = jQuery(window).height();
+						if (opt.fullScreenOffsetContainer!=undefined) {
+							try{
+								var offcontainers = opt.fullScreenOffsetContainer.split(",");
+								jQuery.each(offcontainers,function(index,searchedcont) {
+									coh = coh - jQuery(searchedcont).outerHeight(true);
+									if (coh<opt.minFullScreenHeight) coh=opt.minFullScreenHeight;
+								});
+							} catch(e) {}
+						}
+
+						opt.container.parent().height(coh);
+						opt.container.css({'height':'100%'});
+
+						opt.height=coh;
+
+				} else {
+										opt.container.height(opt.height);
+				}
+
+
+				opt.slotw=Math.ceil(opt.width/opt.slots);
+
+				if (opt.fullSreen=="on")
+					opt.sloth=Math.ceil(jQuery(window).height()/opt.slots);
+				else
+					opt.sloth=Math.ceil(opt.height/opt.slots);
+
+				if (opt.autoHeight=="on")
+				 	opt.sloth=Math.ceil(img.height()/opt.slots);
+
+
+
+
+		}
+
+
+
+
+		/////////////////////////////////////////
+		//	-	PREPARE THE SLIDES / SLOTS -  //
+		///////////////////////////////////////
+		function prepareSlides(container,opt) {
+
+			container.find('.tp-caption').each(function() { jQuery(this).addClass(jQuery(this).data('transition')); jQuery(this).addClass('start') });
+
+			// PREPARE THE UL CONTAINER TO HAVEING MAX HEIGHT AND HEIGHT FOR ANY SITUATION
+			container.find('>ul:first').css({overflow:'hidden',width:'100%',height:'100%',maxHeight:container.parent().css('maxHeight')});
+			if (opt.autoHeight=="on") {
+			   container.find('>ul:first').css({overflow:'hidden',width:'100%',height:'100%',maxHeight:"none"});
+			   container.css({'maxHeight':'none'});
+			   container.parent().css({'maxHeight':'none'});
+			 }
+
+			container.find('>ul:first >li').each(function(j) {
+				var li=jQuery(this);
+
+				// MAKE LI OVERFLOW HIDDEN FOR FURTHER ISSUES
+				li.css({'width':'100%','height':'100%','overflow':'hidden'});
+
+				if (li.data('link')!=undefined) {
+					var link = li.data('link');
+					var target="_self";
+					var zindex=60;
+					if (li.data('slideindex')=="back") zindex=0;
+
+					var linktoslide=li.data('linktoslide');
+					if (li.data('target')!=undefined) target=li.data('target');
+
+					if (link=="slide") {
+						li.append('<div class="tp-caption sft slidelink" style="width:100%;height:100%;z-index:'+zindex+';" data-x="0" data-y="0" data-linktoslide="'+linktoslide+'" data-start="0"><a style="width:100%;height:100%;display:block"><span style="width:100%;height:100%;display:block"></span></a></div>');
+					} else {
+						linktoslide="no";
+						li.append('<div class="tp-caption sft slidelink" style="width:100%;height:100%;z-index:'+zindex+';" data-x="0" data-y="0" data-linktoslide="'+linktoslide+'" data-start="0"><a style="width:100%;height:100%;display:block" target="'+target+'" href="'+link+'"><span style="width:100%;height:100%;display:block"></span></a></div>');
+					}
+
+				}
+			});
+
+			// RESOLVE OVERFLOW HIDDEN OF MAIN CONTAINER
+			container.parent().css({'overflow':'visible'});
+
+
+			container.find('>ul:first >li >img').each(function(j) {
+
+				var img=jQuery(this);
+
+				img.addClass('defaultimg');
+				if (img.data('lazyload')!=undefined && img.data('lazydone') != 1) {
+
+				} else {
+					setSize(img,opt);
+				}
+
+
+
+				img.wrap('<div class="slotholder" style="width:100%;height:100%;"'+
+						  'data-duration="'+img.data('duration')+'"'+
+						  'data-zoomstart="'+img.data("zoomstart")+'"'+
+						  'data-zoomend="'+img.data("zoomend")+'"'+
+						  'data-rotationstart="'+img.data("rotationstart")+'"'+
+						  'data-rotationend="'+img.data("rotationend")+'"'+
+						  'data-ease="'+img.data("ease")+'"'+
+						  'data-duration="'+img.data("duration")+'"'+
+						  'data-bgpositionend="'+img.data("bgpositionend")+'"'+
+						  'data-bgposition="'+img.data("bgposition")+'"'+
+						  'data-duration="'+img.data("duration")+'"'+
+						  'data-kenburns="'+img.data("kenburns")+'"'+
+						  'data-easeme="'+img.data("ease")+'"'+
+						  'data-bgfit="'+img.data("bgfit")+'"'+
+						  'data-bgfitend="'+img.data("bgfitend")+'"'+
+						  'data-owidth="'+img.data("owidth")+'"'+
+						  'data-oheight="'+img.data("oheight")+'"'+
+						  '></div>');
+
+				if (opt.dottedOverlay!="none" && opt.dottedOverlay!=undefined)
+						img.closest('.slotholder').append('<div class="tp-dottedoverlay '+opt.dottedOverlay+'"></div>');
+
+				var src=img.attr('src');
+				var ll = img.data('lazyload');
+				var bgfit = img.data('bgfit');
+				var bgrepeat = img.data('bgrepeat');
+				var bgposition = img.data('bgposition');
+
+
+				if (bgfit==undefined) bgfit="cover";
+				if (bgrepeat==undefined) bgrepeat="no-repeat";
+				if (bgposition==undefined) bgposition="center center"
+
+
+				var pari = img.closest('.slotholder');
+				img.replaceWith('<div class="tp-bgimg defaultimg" data-lazyload="'+img.data('lazyload')+'" data-bgfit="'+bgfit+'"data-bgposition="'+bgposition+'" data-bgrepeat="'+bgrepeat+'" data-lazydone="'+img.data('lazydone')+'" src="'+src+'" data-src="'+src+'" style="background-color:'+img.css("backgroundColor")+';background-repeat:'+bgrepeat+';background-image:url('+src+');background-size:'+bgfit+';background-position:'+bgposition+';width:100%;height:100%;"></div>');
+
+				if (isIE(8)) {
+					pari.find('.tp-bgimg').css({backgroundImage:"none",'background-image':'none'});
+					pari.find('.tp-bgimg').append('<img class="ieeightfallbackimage defaultimg" src="'+src+'" style="width:100%">');
+				}
+
+
+
+
+				img.css({'opacity':0});
+				img.data('li-id',j);
+
+			});
+		}
+
+
+
+
+
+		///////////////////////
+		// PREPARE THE SLIDE //
+		//////////////////////
+		function prepareOneSlideSlot(slotholder,opt,visible,vorh) {
+
+
+				var sh=slotholder;
+				var img = sh.find('.defaultimg')
+
+				var scalestart = sh.data('zoomstart');
+				var rotatestart = sh.data('rotationstart');
+
+				if (img.data('currotate')!=undefined)
+					rotatestart = img.data('currotate');
+				if (img.data('curscale')!=undefined)
+					scalestart = img.data('curscale');
+
+
+				setSize(img,opt)
+				var src = img.data('src');
+
+				var bgcolor=img.css('background-color');
+
+				var w = opt.width;
+				var h = opt.height;
+				if (opt.autoHeight=="on")
+				  h = opt.container.height();
+
+				var fulloff = img.data("fxof");
+				if (fulloff==undefined) fulloff=0;
+
+				fullyoff=0;
+
+				var off=0;
+
+				var bgfit = img.data('bgfit');
+				var bgrepeat = img.data('bgrepeat');
+				var bgposition = img.data('bgposition');
+
+				if (bgfit==undefined) bgfit="cover";
+				if (bgrepeat==undefined) bgrepeat="no-repeat";
+				if (bgposition==undefined) bgposition="center center";
+
+
+
+				if (sh.data('kenburns')=="on") {
+				   bgfit=scalestart;
+				   if (bgfit.toString().length<4)
+					   bgfit = calculateKenBurnScales(bgfit,sh,opt);
+				 }
+
+			   if (isIE(8)) {
+					var imgsrc=src;
+			    	src="";
+				}
+
+				if (vorh == "horizontal") {
+
+					if (!visible) var off=0-opt.slotw;
+
+					for (var i=0;i<opt.slots;i++) {
+							sh.append('<div class="slot" style="position:absolute;'+
+															'top:'+(0+fullyoff)+'px;'+
+															'left:'+(fulloff+i*opt.slotw)+'px;'+
+															'overflow:hidden;width:'+opt.slotw+'px;'+
+															'height:'+h+'px">'+
+							'<div class="slotslide" style="position:absolute;'+
+															'top:0px;left:'+off+'px;'+
+															'width:'+opt.slotw+'px;'+
+															'height:'+h+'px;overflow:hidden;">'+
+							'<div style="background-color:'+bgcolor+';'+
+															'position:absolute;top:0px;'+
+															'left:'+(0-(i*opt.slotw))+'px;'+
+															'width:'+w+'px;height:'+h+'px;'+
+															'background-image:url('+src+');'+
+															'background-repeat:'+bgrepeat+';'+
+															'background-size:'+bgfit+';background-position:'+bgposition+';">'+
+							'</div></div></div>');
+							if (scalestart!=undefined && rotatestart!=undefined)
+								TweenLite.set(sh.find('.slot').last(),{rotationZ:rotatestart});
+							if (isIE(8)) {
+							   sh.find('.slot ').last().find('.slotslide').append('<img class="ieeightfallbackimage" src="'+imgsrc+'" style="width:100%;height:auto">');
+							   ieimgposition(sh,opt);
+
+						}
+					}
+				} else {
+
+					if (!visible) var off=0-opt.sloth;
+
+					for (var i=0;i<opt.slots+2;i++) {
+						sh.append('<div class="slot" style="position:absolute;'+
+												 'top:'+(fullyoff+(i*opt.sloth))+'px;'+
+												 'left:'+(fulloff)+'px;'+
+												 'overflow:hidden;'+
+												 'width:'+w+'px;'+
+												 'height:'+(opt.sloth)+'px">'+
+
+									 '<div class="slotslide" style="position:absolute;'+
+														 'top:'+(off)+'px;'+
+														 'left:0px;width:'+w+'px;'+
+														 'height:'+opt.sloth+'px;'+
+														 'overflow:hidden;">'+
+									'<div style="background-color:'+bgcolor+';'+
+															'position:absolute;'+
+															'top:'+(0-(i*opt.sloth))+'px;'+
+															'left:0px;'+
+															'width:'+w+'px;height:'+h+'px;'+
+															'background-image:url('+src+');'+
+															'background-repeat:'+bgrepeat+';'+
+															'background-size:'+bgfit+';background-position:'+bgposition+';">'+
+
+									'</div></div></div>');
+							if (scalestart!=undefined && rotatestart!=undefined)
+								TweenLite.set(sh.find('.slot').last(),{rotationZ:rotatestart});
+							if (isIE(8)) {
+						    	sh.find('.slot ').last().find('.slotslide').append('<img class="ieeightfallbackimage" src="'+imgsrc+'" style="width:100%;height:auto;">');
+						    	ieimgposition(sh,opt);
+							}
+					}
+				}
+
+
+
+
+		}
+
+
+
+		///////////////////////
+		// PREPARE THE SLIDE //
+		//////////////////////
+		function prepareOneSlideBox(slotholder,opt,visible) {
+
+				var sh=slotholder;
+				var img = sh.find('.defaultimg');
+
+				var scalestart = sh.data('zoomstart');
+				var rotatestart = sh.data('rotationstart');
+
+				if (img.data('currotate')!=undefined)
+					rotatestart = img.data('currotate');
+				if (img.data('curscale')!=undefined)
+					scalestart = img.data('curscale')*100;
+
+
+
+
+				setSize(img,opt)
+				var src = img.data('src');
+				var bgcolor=img.css('backgroundColor');
+
+				var w = opt.width;
+				var h = opt.height;
+				if (opt.autoHeight=="on")
+				  h = opt.container.height();
+
+				var fulloff = img.data("fxof");
+				if (fulloff==undefined) fulloff=0;
+
+				fullyoff=0;
+
+
+
+				var off=0;
+
+
+				if (isIE(8)) {
+					var imgsrc=src;
+			    	src="";
+				}
+
+				// SET THE MINIMAL SIZE OF A BOX
+				var basicsize = 0;
+				if (opt.sloth>opt.slotw)
+					basicsize=opt.sloth
+				else
+					basicsize=opt.slotw;
+
+
+				if (!visible) {
+					var off=0-basicsize;
+				}
+
+				opt.slotw = basicsize;
+				opt.sloth = basicsize;
+				var x=0;
+				var y=0;
+
+				var bgfit = img.data('bgfit');
+				var bgrepeat = img.data('bgrepeat');
+				var bgposition = img.data('bgposition');
+
+				if (bgfit==undefined) bgfit="cover";
+				if (bgrepeat==undefined) bgrepeat="no-repeat";
+				if (bgposition==undefined) bgposition="center center";
+
+				if (sh.data('kenburns')=="on") {
+				   bgfit=scalestart;
+				   if (bgfit.toString().length<4)
+					   bgfit = calculateKenBurnScales(bgfit,sh,opt);
+				 }
+
+				for (var j=0;j<opt.slots;j++) {
+
+					y=0;
+					for (var i=0;i<opt.slots;i++) 	{
+
+
+						sh.append('<div class="slot" '+
+								  'style="position:absolute;'+
+											'top:'+(fullyoff+y)+'px;'+
+											'left:'+(fulloff+x)+'px;'+
+											'width:'+basicsize+'px;'+
+											'height:'+basicsize+'px;'+
+											'overflow:hidden;">'+
+
+								  '<div class="slotslide" data-x="'+x+'" data-y="'+y+'" '+
+								  			'style="position:absolute;'+
+											'top:'+(0)+'px;'+
+											'left:'+(0)+'px;'+
+											'width:'+basicsize+'px;'+
+											'height:'+basicsize+'px;'+
+											'overflow:hidden;">'+
+
+								  '<div style="position:absolute;'+
+											'top:'+(0-y)+'px;'+
+											'left:'+(0-x)+'px;'+
+											'width:'+w+'px;'+
+											'height:'+h+'px;'+
+											'background-color:'+bgcolor+';'+
+											'background-image:url('+src+');'+
+											'background-repeat:'+bgrepeat+';'+
+											'background-size:'+bgfit+';background-position:'+bgposition+';">'+
+								  '</div></div></div>');
+						y=y+basicsize;
+
+						if (isIE(8)) {
+
+							sh.find('.slot ').last().find('.slotslide').append('<img src="'+imgsrc+'">');
+							ieimgposition(sh,opt);
+						}
+
+						if (scalestart!=undefined && rotatestart!=undefined)
+								TweenLite.set(sh.find('.slot').last(),{rotationZ:rotatestart});
+					}
+					x=x+basicsize;
+				}
+		}
+
+		/***********************************************
+			-	MOVE IE8 IMAGE IN RIGHT POSITION	-
+		***********************************************/
+
+		function ieimgposition(nextsh,opt) {
+
+			if (isIE(8)) {
+
+					var ie8img = nextsh.find('.ieeightfallbackimage');
+
+					var ie8w = ie8img.width(),
+						ie8h = ie8img.height();
+
+
+
+					if (opt.startwidth/opt.startheight <nextsh.data('owidth')/nextsh.data('oheight'))
+						ie8img.css({width:"auto",height:"100%"})
+					else
+						ie8img.css({width:"100%",height:"auto"})
+
+
+					setTimeout(function() {
+
+
+						var ie8w = ie8img.width(),
+						    ie8h = ie8img.height();
+
+
+
+						if (nextsh.data('bgposition')=="center center")
+							ie8img.css({position:"absolute",top:opt.height/2 - ie8h/2+"px", left:opt.width/2-ie8w/2+"px"});
+
+						if (nextsh.data('bgposition')=="center top" || nextsh.data('bgposition')=="top center")
+							ie8img.css({position:"absolute",top:"0px", left:opt.width/2-ie8w/2+"px"});
+
+						if (nextsh.data('bgposition')=="center bottom" || nextsh.data('bgposition')=="bottom center")
+							ie8img.css({position:"absolute",bottom:"0px", left:opt.width/2-ie8w/2+"px"});
+
+
+						if (nextsh.data('bgposition')=="right top" || nextsh.data('bgposition')=="top right")
+							ie8img.css({position:"absolute",top:"0px", right:"0px"});
+
+						if (nextsh.data('bgposition')=="right bottom" || nextsh.data('bgposition')=="bottom right")
+							ie8img.css({position:"absolute",bottom:"0px", right:"0px"});
+
+						if (nextsh.data('bgposition')=="right center" || nextsh.data('bgposition')=="center right")
+							ie8img.css({position:"absolute",top:opt.height/2 - ie8h/2+"px", right:"0px"});
+
+						if (nextsh.data('bgposition')=="left bottom" || nextsh.data('bgposition')=="bottom left")
+							ie8img.css({position:"absolute",bottom:"0px", left:"0px"});
+
+						if (nextsh.data('bgposition')=="left center" || nextsh.data('bgposition')=="center left")
+							ie8img.css({position:"absolute",top:opt.height/2 - ie8h/2+"px", left:"0px"});
+					},20);
+				}
+		}
+
+
+
+
+		///////////////////////
+		//	REMOVE SLOTS	//
+		/////////////////////
+		function removeSlots(container,opt,time) {
+			if (time==undefined)
+				time==80
+
+			setTimeout(function() {
+				container.find('.slotholder .slot').each(function() {
+					clearTimeout(jQuery(this).data('tout'));
+					jQuery(this).remove();
+				});
+				opt.transition = 0;
+			},time);
+		}
+
+
+		/*******************************************
+			-	PREPARE LOADING OF IMAGES	-
+		********************************************/
+		function loadAllPrepared(container,alreadyinload) {
+
+			container.find('img, .defaultimg').each(function(i) {
+				var img = jQuery(this);
+
+				if (img.data('lazyload')!=img.attr('src') && alreadyinload<3 && img.data('lazyload')!=undefined && img.data('lazyload')!='undefined') {
+
+					if (img.data('lazyload') !=undefined && img.data('lazyload') !='undefined') {
+						img.attr('src',img.data('lazyload'));
+
+						var limg = new Image();
+
+						limg.onload = function(i) {
+							img.data('lazydone',1);
+							if (img.hasClass("defaultimg")) setDefImg(img,limg);
+						}
+						limg.error = function() {
+							img.data('lazydone',1);
+						}
+
+						limg.src=img.attr('src');
+						if (limg.complete) {
+								if (img.hasClass("defaultimg")) setDefImg(img,limg);
+								img.data('lazydone',1);
+						}
+
+					}
+				} else {
+
+					if ((img.data('lazyload') === undefined || img.data('lazyload') === 'undefined') && img.data('lazydone')!=1) {
+						var limg = new Image();
+						limg.onload = function() {
+							if (img.hasClass("defaultimg")) setDefImg(img,limg);
+							img.data('lazydone',1);
+						}
+						limg.error = function() {
+							img.data('lazydone',1);
+						}
+
+
+						if (img.attr('src')!=undefined && img.attr('src')!='undefined') 	{
+							limg.src = img.attr('src');
+						} else
+							limg.src = img.data('src');
+
+						if (limg.complete) {
+								if (img.hasClass("defaultimg")) {
+									setDefImg(img,limg);
+								}
+								img.data('lazydone',1);
+						}
+					}
+				}
+			})
+		}
+
+		function setDefImg(img,limg) {
+			var nextli = img.closest('li');
+			var ww = limg.width;
+			var hh = limg.height;
+			nextli.data('owidth',ww);
+			nextli.data('oheight',hh);
+			nextli.find('.slotholder').data('owidth',ww);
+			nextli.find('.slotholder').data('oheight',hh);
+			nextli.data('loadeddone',1);
+		}
+
+		var waitForLoads = function(element,call,opt) {
+
+			loadAllPrepared(element,0)
+			var inter = setInterval(function() {
+				opt.bannertimeronpause = true;
+				opt.container.trigger('stoptimer');
+				opt.cd=0;
+				 var found = 0;
+				 element.find('img, .defaultimg').each(function(i) {
+				 	if (jQuery(this).data('lazydone')!=1) {
+				 		found++;
+
+				 	}
+				 });
+
+				 if (found>0)
+					 loadAllPrepared(element,found);
+				 else {
+					 clearInterval(inter);
+					 if (call!=undefined) call();
+				 }
+
+			},100)
+		}
+
+
+		//////////////////////////////
+		//                         //
+		//	-	SWAP THE SLIDES -  //
+		//                        //
+		////////////////////////////
+		function swapSlide(container,opt) {
+			try{
+				var actli = container.find('>ul:first-child >li:eq('+opt.act+')');
+			} catch(e) {
+				var actli=container.find('>ul:first-child >li:eq(1)');
+			}
+			opt.lastslide=opt.act;
+			var nextli = container.find('>ul:first-child >li:eq('+opt.next+')');
+
+			var defimg= nextli.find('.defaultimg');
+
+
+			opt.bannertimeronpause = true;
+			container.trigger('stoptimer');
+			opt.cd=0;
+
+			if (defimg.data('lazyload') !=undefined && defimg.data('lazyload') !="undefined" && defimg.data('lazydone') !=1 ) {
+
+				if (!isIE(8))
+					defimg.css({backgroundImage:'url("'+nextli.find('.defaultimg').data('lazyload')+'")'});
+				else {
+					defimg.attr('src',nextli.find('.defaultimg').data('lazyload'));
+				}
+
+				defimg.data('src',nextli.find('.defaultimg').data('lazyload'));
+				defimg.data('lazydone',1);
+				defimg.data('orgw',0);
+				nextli.data('loadeddone',1);
+
+				TweenLite.set(container.find('.tp-loader'),{display:"block",opacity:0});
+				TweenLite.to(container.find('.tp-loader'),0.3,{autoAlpha:1});
+
+				waitForLoads(nextli,function() {
+						 swapSlideCall(opt,defimg,container)
+				},opt);
+
+			} else {
+
+				if (nextli.data('loadeddone')===undefined) {
+					nextli.data('loadeddone',1);
+					waitForLoads(nextli,function() {
+						  swapSlideCall(opt,defimg,container)
+						},opt);
+				} else
+
+				 swapSlideCall(opt,defimg,container)
+			}
+		}
+
+		function swapSlideCall(opt,defimg,container) {
+			opt.bannertimeronpause = false;
+
+		    opt.cd=0;
+		    container.trigger('nulltimer');
+		    TweenLite.to(container.find('.tp-loader'),0.3,{autoAlpha:0});
+		    setSize(defimg,opt);
+			setBulPos(container,opt);
+			setSize(defimg,opt);
+		   	swapSlideProgress(container,opt);
+
+		}
+
+		/******************************
+			-	SWAP SLIDE PROGRESS	-
+		********************************/
+		/*!SWAP SLIDE*/
+		function swapSlideProgress(container,opt) {
+
+
+			container.trigger('revolution.slide.onbeforeswap');
+
+			opt.transition = 1;
+			opt.videoplaying = false;
+			//konsole.log("VideoPlay set to False due swapSlideProgress");
+
+			try{
+				var actli = container.find('>ul:first-child >li:eq('+opt.act+')');
+			} catch(e) {
+				var actli=container.find('>ul:first-child >li:eq(1)');
+			}
+
+			opt.lastslide=opt.act;
+
+			var nextli = container.find('>ul:first-child >li:eq('+opt.next+')');
+
+
+			var actsh = actli.find('.slotholder');
+			var nextsh = nextli.find('.slotholder');
+			actli.css({'visibility':'visible'});
+			nextli.css({'visibility':'visible'});
+
+			if (nextsh.data('kenburns')=="on")
+				stopKenBurn(container,opt);
+
+
+			if (opt.ie) {
+				if (comingtransition=="boxfade") comingtransition = "boxslide";
+				if (comingtransition=="slotfade-vertical") comingtransition = "slotzoom-vertical";
+				if (comingtransition=="slotfade-horizontal") comingtransition = "slotzoom-horizontal";
+			}
+
+
+			// IF DELAY HAS BEEN SET VIA THE SLIDE, WE TAKE THE NEW VALUE, OTHER WAY THE OLD ONE...
+			if (nextli.data('delay')!=undefined) {
+						opt.cd=0;
+						opt.delay=nextli.data('delay');
+			} else {
+				opt.delay=opt.origcd;
+			}
+
+			container.trigger('restarttimer');
+
+			// RESET POSITION AND FADES OF LI'S
+			actli.css({'left':'0px','top':'0px'});
+			nextli.css({'left':'0px','top':'0px'});
+
+
+			// IF THERE IS AN OTHER FIRST SLIDE START HAS BEED SELECTED
+			if (nextli.data('differentissplayed') =='prepared') {
+				nextli.data('differentissplayed','done');
+				nextli.data('transition',nextli.data('savedtransition'));
+				nextli.data('slotamount',nextli.data('savedslotamount'));
+				nextli.data('masterspeed',nextli.data('savedmasterspeed'));
+			}
+
+
+			if (nextli.data('fstransition') != undefined && nextli.data('differentissplayed') !="done") {
+				nextli.data('savedtransition',nextli.data('transition'));
+				nextli.data('savedslotamount',nextli.data('slotamount'));
+				nextli.data('savedmasterspeed',nextli.data('masterspeed'));
+
+				nextli.data('transition',nextli.data('fstransition'));
+				nextli.data('slotamount',nextli.data('fsslotamount'));
+				nextli.data('masterspeed',nextli.data('fsmasterspeed'));
+
+				nextli.data('differentissplayed','prepared');
+			}
+
+			///////////////////////////////////////
+			// TRANSITION CHOOSE - RANDOM EFFECTS//
+			///////////////////////////////////////
+			var nexttrans = 0;
+
+
+			var transtext = nextli.data('transition').split(",");
+			var curtransid = nextli.data('nexttransid');
+			if (curtransid == undefined) {
+			  curtransid=0;
+			  nextli.data('nexttransid',curtransid);
+			} else {
+				curtransid=curtransid+1;
+				if (curtransid==transtext.length) curtransid=0;
+				nextli.data('nexttransid',curtransid);
+
+			}
+
+
+
+			var comingtransition = transtext[curtransid];
+			var specials = 0;
+
+			/*if (opt.ffnn == undefined) opt.ffnn=0;
+			comingtransition=opt.ffnn;
+			opt.ffnn=opt.ffnn+1;
+			if (opt.ffnn>46) opt.ffnn=0;*/
+
+
+			/* Transition Name ,
+			   Transition Code,
+			   Transition Sub Code,
+			   Max Slots,
+			   MasterSpeed Delays,
+			   Preparing Slots (box,slideh, slidev),
+			   Call on nextsh (null = no, true/false for visibility first preparing),
+			   Call on actsh (null = no, true/false for visibility first preparing),
+			*/
+
+			if (comingtransition=="slidehorizontal") {
+						comingtransition = "slideleft"
+					if (opt.leftarrowpressed==1)
+						comingtransition = "slideright"
+				}
+
+			if (comingtransition=="slidevertical") {
+						comingtransition = "slideup"
+					if (opt.leftarrowpressed==1)
+						comingtransition = "slidedown"
+				}
+
+
+			var transitionsArray = [ ['boxslide' , 0, 1, 10, 0,'box',false,null,0],
+									 ['boxfade', 1, 0, 10, 0,'box',false,null,1],
+									 ['slotslide-horizontal', 2, 0, 0, 200,'horizontal',true,false,2],
+									 ['slotslide-vertical', 3, 0,0,200,'vertical',true,false,3],
+									 ['curtain-1', 4, 3,0,0,'horizontal',true,true,4],
+									 ['curtain-2', 5, 3,0,0,'horizontal',true,true,5],
+									 ['curtain-3', 6, 3,25,0,'horizontal',true,true,6],
+									 ['slotzoom-horizontal', 7, 0,0,400,'horizontal',true,true,7],
+									 ['slotzoom-vertical', 8, 0,0,0,'vertical',true,true,8],
+									 ['slotfade-horizontal', 9, 0,0,500,'horizontal',true,null,9],
+									 ['slotfade-vertical', 10, 0,0 ,500,'vertical',true,null,10],
+									 ['fade', 11, 0, 1 ,300,'horizontal',true,null,11],
+									 ['slideleft', 12, 0,1,0,'horizontal',true,true,12],
+									 ['slideup', 13, 0,1,0,'horizontal',true,true,13],
+									 ['slidedown', 14, 0,1,0,'horizontal',true,true,14],
+									 ['slideright', 15, 0,1,0,'horizontal',true,true,15],
+									 ['papercut', 16, 0,0,600,'',null,null,16],
+									 ['3dcurtain-horizontal', 17, 0,20,100,'vertical',false,true,17],
+									 ['3dcurtain-vertical', 18, 0,10,100,'horizontal',false,true,18],
+									 ['cubic', 19, 0,20,600,'horizontal',false,true,19],
+									 ['cube',19,0,20,600,'horizontal',false,true,20],
+									 ['flyin', 20, 0,4,600,'vertical',false,true,21],
+									 ['turnoff', 21, 0,1,1600,'horizontal',false,true,22],
+									 ['incube', 22, 0,20,600,'horizontal',false,true,23],
+									 ['cubic-horizontal', 23, 0,20,500,'vertical',false,true,24],
+									 ['cube-horizontal', 23, 0,20,500,'vertical',false,true,25],
+									 ['incube-horizontal', 24, 0,20,500,'vertical',false,true,26],
+									 ['turnoff-vertical', 25, 0,1,1600,'horizontal',false,true,27],
+									 ['fadefromright', 12, 1,1,0,'horizontal',true,true,28],
+									 ['fadefromleft', 15, 1,1,0,'horizontal',true,true,29],
+									 ['fadefromtop', 14, 1,1,0,'horizontal',true,true,30],
+									 ['fadefrombottom', 13, 1,1,0,'horizontal',true,true,31],
+									 ['fadetoleftfadefromright', 12, 2,1,0,'horizontal',true,true,32],
+									 ['fadetorightfadetoleft', 15, 2,1,0,'horizontal',true,true,33],
+									 ['fadetobottomfadefromtop', 14, 2,1,0,'horizontal',true,true,34],
+									 ['fadetotopfadefrombottom', 13, 2,1,0,'horizontal',true,true,35],
+									 ['parallaxtoright', 12, 3,1,0,'horizontal',true,true,36],
+									 ['parallaxtoleft', 15, 3,1,0,'horizontal',true,true,37],
+									 ['parallaxtotop', 14, 3,1,0,'horizontal',true,true,38],
+									 ['parallaxtobottom', 13, 3,1,0,'horizontal',true,true,39],
+									 ['scaledownfromright', 12, 4,1,0,'horizontal',true,true,40],
+									 ['scaledownfromleft', 15, 4,1,0,'horizontal',true,true,41],
+									 ['scaledownfromtop', 14, 4,1,0,'horizontal',true,true,42],
+									 ['scaledownfrombottom', 13, 4,1,0,'horizontal',true,true,43],
+									 ['zoomout', 13, 5,1,0,'horizontal',true,true,44],
+									 ['zoomin', 13, 6,1,0,'horizontal',true,true,45],
+									 ['notransition',26,0,1,0,'horizontal',true,null,46]
+								   ];
+
+
+			var flatTransitions = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45];
+			var premiumTransitions = [16,17,18,19,20,21,22,23,24,25,26,27]
+
+			var nexttrans =0;
+			var specials = 1;
+			var STAindex = 0;
+			var indexcounter =0;
+			var STA = new Array;
+
+
+			// RANDOM TRANSITIONS
+			if (comingtransition == "random") {
+				comingtransition = Math.round(Math.random()*transitionsArray.length-1);
+				if (comingtransition>transitionsArray.length-1) comingtransition=transitionsArray.length-1;
+			}
+
+			// RANDOM FLAT TRANSITIONS
+			if (comingtransition == "random-static") {
+				comingtransition = Math.round(Math.random()*flatTransitions.length-1);
+				if (comingtransition>flatTransitions.length-1) comingtransition=flatTransitions.length-1;
+				comingtransition = flatTransitions[comingtransition];
+			}
+
+			// RANDOM PREMIUM TRANSITIONS
+			if (comingtransition == "random-premium") {
+				comingtransition = Math.round(Math.random()*premiumTransitions.length-1);
+				if (comingtransition>premiumTransitions.length-1) comingtransition=premiumTransitions.length-1;
+				comingtransition = premiumTransitions[comingtransition];
+			}
+
+			findTransition();
+
+			// CHECK IF WE HAVE IE8 AND THAN FALL BACK ON FLAT TRANSITIONS
+			if (isIE(8) && nexttrans>15 && nexttrans<28) {
+				comingtransition = Math.round(Math.random()*flatTransitions.length-1);
+				if (comingtransition>flatTransitions.length-1) comingtransition=flatTransitions.length-1;
+				comingtransition = flatTransitions[comingtransition];
+				indexcounter =0;
+				findTransition();
+			}
+
+			function findTransition() {
+				// FIND THE RIGHT TRANSITION PARAMETERS HERE
+				jQuery.each(transitionsArray,function(inde,trans) {
+					if (trans[0] == comingtransition || trans[8] == comingtransition) {
+						nexttrans = trans[1];
+						specials = trans[2];
+						STAindex = indexcounter;
+					}
+					indexcounter = indexcounter+1;
+				})
+			}
+
+
+
+		    var direction=-1;
+			if (opt.leftarrowpressed==1 || opt.act>opt.next) direction=1;
+
+
+
+			opt.leftarrowpressed=0;
+
+			if (nexttrans>26) nexttrans = 26;
+			if (nexttrans<0) nexttrans = 0;
+
+
+			// DEFINE THE MASTERSPEED FOR THE SLIDE //
+			var masterspeed=300;
+			if (nextli.data('masterspeed')!=undefined && nextli.data('masterspeed')>99 && nextli.data('masterspeed')<4001)
+				masterspeed = nextli.data('masterspeed');
+
+			// PREPARED DEFAULT SETTINGS PER TRANSITION
+			STA = transitionsArray[STAindex];
+
+
+
+
+
+			/////////////////////////////////////////////
+			// SET THE BULLETS SELECTED OR UNSELECTED  //
+			/////////////////////////////////////////////
+
+
+			container.parent().find(".bullet").each(function() {
+				var bul = jQuery(this);
+				bul.removeClass("selected");
+
+				if (opt.navigationArrows=="withbullet" || opt.navigationArrows=="nexttobullets") {
+					if (bul.index()-1 == opt.next) bul.addClass('selected');
+
+				} else {
+
+					if (bul.index() == opt.next)  bul.addClass('selected');
+
+				}
+			});
+
+
+
+			//////////////////////////////////////////////////////////////////
+			// 		SET THE NEXT CAPTION AND REMOVE THE LAST CAPTION		//
+			//////////////////////////////////////////////////////////////////
+
+					container.find('>li').each(function() {
+						var li = jQuery(this);
+						if (li.index!=opt.act && li.index!=opt.next) li.css({'z-index':16});
+					});
+
+					actli.css({'z-index':18});
+					nextli.css({'z-index':20});
+					nextli.css({'opacity':0});
+
+
+			///////////////////////////
+			//	ANIMATE THE CAPTIONS //
+			///////////////////////////
+
+			if (actli.index() != nextli.index() && opt.firststart!=1) {
+				removeTheCaptions(actli,opt);
+
+			}
+			animateTheCaptions(nextli, opt);
+
+
+
+
+			/////////////////////////////////////////////
+			//	SET THE ACTUAL AMOUNT OF SLIDES !!     //
+			//  SET A RANDOM AMOUNT OF SLOTS          //
+			///////////////////////////////////////////
+						if (nextli.data('slotamount')==undefined || nextli.data('slotamount')<1) {
+							opt.slots=Math.round(Math.random()*12+4);
+							if (comingtransition=="boxslide")
+								opt.slots=Math.round(Math.random()*6+3);
+							else
+							if (comingtransition=="flyin")
+								opt.slots=Math.round(Math.random()*4+1);
+						 } else {
+							opt.slots=nextli.data('slotamount');
+
+						}
+
+			/////////////////////////////////////////////
+			//	SET THE ACTUAL AMOUNT OF SLIDES !!     //
+			//  SET A RANDOM AMOUNT OF SLOTS          //
+			///////////////////////////////////////////
+						if (nextli.data('rotate')==undefined)
+							opt.rotate = 0
+						 else
+							if (nextli.data('rotate')==999)
+								opt.rotate=Math.round(Math.random()*360);
+							 else
+							    opt.rotate=nextli.data('rotate');
+						if (!jQuery.support.transition  || opt.ie || opt.ie9) opt.rotate=0;
+
+
+
+			//////////////////////////////
+			//	FIRST START 			//
+			//////////////////////////////
+
+			if (opt.firststart==1) {
+					actli.css({'opacity':0});
+					opt.firststart=0;
+			}
+
+
+			// HERE COMES THE TRANSITION ENGINE
+
+			// ADJUST MASTERSPEED
+			masterspeed = masterspeed + STA[4];
+
+			if ((nexttrans==4 || nexttrans==5 || nexttrans==6) && opt.slots<3 ) opt.slots=3;
+
+			// ADJUST SLOTS
+			if (STA[3] != 0) opt.slots = Math.min(opt.slots,STA[3]);
+			if (nexttrans==9) opt.slots = opt.width/20;
+			if (nexttrans==10) opt.slots = opt.height/20;
+
+
+
+
+			// PREPAREONESLIDEBOX
+			if (STA[5] == "box") {
+				if (STA[7] !=null) prepareOneSlideBox(actsh,opt,STA[7]);
+				if (STA[6] !=null) prepareOneSlideBox(nextsh,opt,STA[6]);
+			} else
+
+			if (STA[5] == "vertical" || STA[5] == "horizontal") {
+				if (STA[7] !=null) prepareOneSlideSlot(actsh,opt,STA[7],STA[5]);
+				if (STA[6] !=null) prepareOneSlideSlot(nextsh,opt,STA[6],STA[5]);
+			}
+
+			// SHOW FIRST LI
+			if (nexttrans<12 || nexttrans>16)  nextli.css({'opacity':1});
+
+
+			/////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION I.  //
+			////////////////////////////////////
+			if (nexttrans==0) {								// BOXSLIDE
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+
+						var maxz = Math.ceil(opt.height/opt.sloth);
+						var curz = 0;
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+							curz=curz+1;
+							if (curz==maxz) curz=0;
+
+							TweenLite.fromTo(ss,(masterspeed)/600,
+												{opacity:0,top:(0-opt.sloth),left:(0-opt.slotw),rotation:opt.rotate},
+												{opacity:1,transformPerspective:600,top:0,left:0,scale:1,rotation:0,delay:((j)*15 + (curz)*30)/1500, ease:Power2.easeOut,onComplete:function() {
+																if (j==(opt.slots*opt.slots)-1) {
+																		letItFree(container,opt,nextsh,actsh,nextli,actli)
+																	}
+
+												}});
+						});
+			}
+			/////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION I.  //
+			////////////////////////////////////
+			if (nexttrans==1) {
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+
+						var maxtime;
+
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+
+							rand=Math.random()*masterspeed+300;
+							rand2=Math.random()*500+200;
+
+							if (rand+rand2>maxtime) maxtime = rand2+rand2;
+
+
+							TweenLite.fromTo(ss,rand/1000,
+										{opacity:0,transformPerspective:600,rotation:opt.rotate},
+										{opacity:1, ease:Power2.easeInOut,rotation:0,delay:rand2/1000})
+
+
+
+						});
+
+						setTimeout(function() {
+											letItFree(container,opt,nextsh,actsh,nextli,actli)
+								},masterspeed+300);
+
+			}
+
+
+			/////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION I.  //
+			////////////////////////////////////
+			if (nexttrans==2) {
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+						// ALL OLD SLOTS SHOULD BE SLIDED TO THE RIGHT
+						actsh.find('.slotslide').each(function() {
+							var ss=jQuery(this);
+
+									TweenLite.to(ss,masterspeed/1000,{left:opt.slotw, rotation:(0-opt.rotate),onComplete:function() {
+															letItFree(container,opt,nextsh,actsh,nextli,actli)
+
+									}});
+
+						});
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						nextsh.find('.slotslide').each(function() {
+							var ss=jQuery(this);
+
+								TweenLite.fromTo(ss,masterspeed/1000,
+												{left:0-opt.slotw, rotation:opt.rotate,transformPerspective:600},
+												{left:0, rotation:0,ease:Power2.easeOut,onComplete:function() {
+															letItFree(container,opt,nextsh,actsh,nextli,actli)
+														}
+									});
+
+						});
+			}
+
+
+
+			/////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION I.  //
+			////////////////////////////////////
+			if (nexttrans==3) {
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+						// ALL OLD SLOTS SHOULD BE SLIDED TO THE RIGHT
+						actsh.find('.slotslide').each(function() {
+							var ss=jQuery(this);
+									TweenLite.to(ss,masterspeed/1000,{top:opt.sloth,rotation:opt.rotate,transformPerspective:600,onComplete:function() {
+															letItFree(container,opt,nextsh,actsh,nextli,actli)
+									}});
+
+						});
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						nextsh.find('.slotslide').each(function() {
+							var ss=jQuery(this);
+
+								TweenLite.fromTo(ss,masterspeed/1000,
+												{top:0-opt.sloth,rotation:opt.rotate,transformPerspective:600},
+												{top:0,rotation:0,ease:Power2.easeOut,onComplete:function() {
+													letItFree(container,opt,nextsh,actsh,nextli,actli)
+								}});
+
+						});
+			}
+
+
+
+			/////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION I.  //
+			////////////////////////////////////
+			if (nexttrans==4 || nexttrans==5) {
+
+						//SET DEFAULT IMG UNVISIBLE
+
+
+
+
+						nextsh.find('.defaultimg').css({'opacity':0});
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+
+
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						var cspeed = (masterspeed)/1000;
+						var ticker = cspeed;
+
+
+
+						actsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this);
+							var del = (i*cspeed)/opt.slots;
+							if (nexttrans==5) del = ((opt.slots-i-1)*cspeed)/(opt.slots)/1.5;
+							TweenLite.to(ss,cspeed*3,{transformPerspective:600,top:0+opt.height,opacity:0.5,rotation:opt.rotate,ease:Power2.easeInOut,delay:del});
+						});
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						nextsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this);
+							var del = (i*cspeed)/opt.slots;
+							if (nexttrans==5) del = ((opt.slots-i-1)*cspeed)/(opt.slots)/1.5;
+							TweenLite.fromTo(ss,cspeed*3,
+											{top:(0-opt.height),opacity:0.5,rotation:opt.rotate,transformPerspective:600},
+											{top:0,opacity:1,rotation:0,ease:Power2.easeInOut,delay:del,onComplete:function() {
+													if (i==opt.slots-1) {
+																letItFree(container,opt,nextsh,actsh,nextli,actli)
+													}
+							}});
+
+						});
+
+
+			}
+
+
+
+
+			/////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION I.  //
+			////////////////////////////////////
+			if (nexttrans==6) {
+
+
+						if (opt.slots<2) opt.slots=2;
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+
+						actsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this);
+
+							if (i<opt.slots/2)
+								var tempo = (i+2)*60;
+							else
+								var tempo = (2+opt.slots-i)*60;
+
+							TweenLite.to(ss,(masterspeed+tempo)/1000,{top:0+opt.height,opacity:1,rotation:opt.rotate,transformPerspective:600,ease:Power2.easeInOut});
+
+
+						});
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						nextsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this);
+
+							if (i<opt.slots/2)
+								var tempo = (i+2)*60;
+							else
+								var tempo = (2+opt.slots-i)*60;
+
+									TweenLite.fromTo(ss,(masterspeed+tempo)/1000,
+													{top:(0-opt.height),opacity:1,rotation:opt.rotate,transformPerspective:600},
+													{top:(0),opacity:1,rotation:0,ease:Power2.easeInOut,onComplete:function() {
+															if (i==Math.round(opt.slots/2)) {
+																letItFree(container,opt,nextsh,actsh,nextli,actli)
+															}
+									}});
+
+
+
+
+						});
+			}
+
+
+			////////////////////////////////////
+			// THE SLOTSZOOM - TRANSITION II. //
+			////////////////////////////////////
+			if (nexttrans==7) {
+
+						masterspeed = masterspeed *2;
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+						// ALL OLD SLOTS SHOULD BE SLIDED TO THE RIGHT
+						actsh.find('.slotslide').each(function() {
+							var ss=jQuery(this).find('div');
+							TweenLite.to(ss,masterspeed/1000,{
+									left:(0-opt.slotw/2)+'px',
+									top:(0-opt.height/2)+'px',
+									width:(opt.slotw*2)+"px",
+									height:(opt.height*2)+"px",
+									opacity:0,
+									rotation:opt.rotate,
+									transformPerspective:600,
+									ease:Power2.easeOut});
+
+						});
+
+						//////////////////////////////////////////////////////////////
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT //
+						///////////////////////////////////////////////////////////////
+						nextsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this).find('div');
+
+							TweenLite.fromTo(ss,masterspeed/1000,
+										{left:0,top:0,opacity:0,transformPerspective:600},
+										{left:(0-i*opt.slotw)+'px',
+										 ease:Power2.easeOut,
+									     top:(0)+'px',
+									     width:opt.width,
+									     height:opt.height,
+										 opacity:1,rotation:0,
+										 delay:0.1,
+										 onComplete:function() {
+												letItFree(container,opt,nextsh,actsh,nextli,actli)
+										 }
+										});
+						});
+			}
+
+
+
+
+			////////////////////////////////////
+			// THE SLOTSZOOM - TRANSITION II. //
+			////////////////////////////////////
+			if (nexttrans==8) {
+
+						masterspeed = masterspeed * 3;
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+
+						// ALL OLD SLOTS SHOULD BE SLIDED TO THE RIGHT
+						actsh.find('.slotslide').each(function() {
+							var ss=jQuery(this).find('div');
+
+									TweenLite.to(ss,masterspeed/1000,
+												  {left:(0-opt.width/2)+'px',
+												   top:(0-opt.sloth/2)+'px',
+												   width:(opt.width*2)+"px",
+												   height:(opt.sloth*2)+"px",
+												   transformPerspective:600,
+												   opacity:0,rotation:opt.rotate
+
+													});
+
+						});
+
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT //
+						///////////////////////////////////////////////////////////////
+						nextsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this).find('div');
+
+									TweenLite.fromTo(ss,masterspeed/1000,
+												  {left:0, top:0,opacity:0,transformPerspective:600},
+												  {'left':(0)+'px',
+												   'top':(0-i*opt.sloth)+'px',
+												   'width':(nextsh.find('.defaultimg').data('neww'))+"px",
+												   'height':(nextsh.find('.defaultimg').data('newh'))+"px",
+												   opacity:1,rotation:0,
+												   onComplete:function() {
+															letItFree(container,opt,nextsh,actsh,nextli,actli)
+													}});
+
+						});
+			}
+
+
+			////////////////////////////////////////
+			// THE SLOTSFADE - TRANSITION III.   //
+			//////////////////////////////////////
+			if (nexttrans==9 || nexttrans==10) {
+
+
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+						var ssamount=0;
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						nextsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this);
+							ssamount++;
+							TweenLite.fromTo(ss,masterspeed/1000,{opacity:0,transformPerspective:600,left:0,top:0},{opacity:1,ease:Power2.easeInOut,delay:(i*4)/1000});
+
+						});
+
+						//nextsh.find('.defaultimg').transition({'opacity':1},(masterspeed+(ssamount*4)));
+
+						setTimeout(function() {
+									letItFree(container,opt,nextsh,actsh,nextli,actli)
+							},(masterspeed+(ssamount*4)));
+			}
+
+
+			///////////////////////////
+			// SIMPLE FADE ANIMATION //
+			///////////////////////////
+
+			if (nexttrans==11 || nexttrans==26) {
+
+
+						nextsh.find('.defaultimg').css({'opacity':0,'position':'relative'});
+
+						var ssamount=0;
+						if (nexttrans==26) masterspeed=0;
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						nextsh.find('.slotslide').each(function(i) {
+							var ss=jQuery(this);
+							TweenLite.fromTo(ss,masterspeed/1000,{opacity:0},{opacity:1,ease:Power2.easeInOut});
+						});
+
+						setTimeout(function() {
+									letItFree(container,opt,nextsh,actsh,nextli,actli)
+							},masterspeed+15);
+			}
+
+
+
+
+
+
+			if (nexttrans==12 || nexttrans==13 || nexttrans==14 || nexttrans==15) {
+
+						//masterspeed = masterspeed * 3;
+
+
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+					//	kill();
+
+						var oow = opt.width;
+						var ooh = opt.height;
+
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						var ssn=nextsh.find('.slotslide')
+
+						if (opt.fullWidth=="on" || opt.fullSreen=="on") {
+							oow=ssn.width();
+							ooh=ssn.height();
+						}
+						var twx = 0;
+						var twy = 0;
+
+						if (nexttrans==12)
+							twx = oow;
+						else
+						if (nexttrans==15)
+							twx = 0-oow;
+						else
+						if (nexttrans==13)
+							twy = ooh;
+						else
+						if (nexttrans==14)
+							twy = 0-ooh;
+
+						// SPECIALS FOR EXTENDED ANIMATIONS
+						var op = 1;
+						var scal = 1;
+						var fromscale = 1;
+						var easeitout = Power2.easeInOut;
+						var easeitin = Power2.easeInOut;
+						var speedy = masterspeed/1000;
+						var speedy2 = speedy;
+
+						// DEPENDING ON EXTENDED SPECIALS, DIFFERENT SCALE AND OPACITY FUNCTIONS NEED TO BE ADDED
+						if (specials == 1) op = 0;
+						if (specials == 2) op = 0;
+						if (specials == 3) {
+								easeitout = Power2.easeInOut;
+								easeitin = Power1.easeInOut;
+								actli.css({'position':'absolute','z-index':20});
+								nextli.css({'position':'absolute','z-index':15});
+								speedy = masterspeed / 1200;
+						}
+
+						if (specials==4 || specials==5)
+							scal=0.6;
+						if (specials==6 )
+							scal=1.4;
+
+
+						if (specials==5 || specials==6) {
+						    fromscale=1.4;
+						    op=0;
+						    oow=0;
+						    ooh=0;twx=0;twy=0;
+						 }
+						if (specials==6) fromscale=0.6;
+
+
+
+						TweenLite.fromTo(ssn,speedy,
+										{left:twx, top:twy, scale:fromscale, opacity:op,rotation:opt.rotate},
+										{opacity:1,rotation:0,left:0,top:0,scale:1,ease:easeitin,onComplete:function() {
+														letItFree(container,opt,nextsh,actsh,nextli,actli);
+														actli.css({'position':'absolute','z-index':18});
+														nextli.css({'position':'absolute','z-index':20});
+												}
+
+										});
+
+						var ssa=actsh.find('.slotslide');
+
+						if (specials==4 || specials==5) {
+							oow = 0; ooh=0;
+						}
+
+						if (specials!=1) {
+								if (nexttrans==12)
+									TweenLite.to(ssa,speedy2,{'left':(0-oow)+'px',scale:scal,opacity:op,rotation:opt.rotate,ease:easeitout});
+								else
+								if (nexttrans==15)
+									TweenLite.to(ssa,speedy2,{'left':(oow)+'px',scale:scal,opacity:op,rotation:opt.rotate,ease:easeitout});
+								else
+								if (nexttrans==13)
+									TweenLite.to(ssa,speedy2,{'top':(0-ooh)+'px',scale:scal,opacity:op,rotation:opt.rotate,ease:easeitout});
+								else
+								if (nexttrans==14)
+									TweenLite.to(ssa,speedy2,{'top':(ooh)+'px',scale:scal,opacity:op,rotation:opt.rotate,ease:easeitout});
+						}
+						nextli.css({'opacity':1});
+
+			}
+
+
+			//////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION XVI.  //
+			//////////////////////////////////////
+			if (nexttrans==16) {						// PAPERCUT
+
+
+
+					actli.css({'position':'absolute','z-index':20});
+					nextli.css({'position':'absolute','z-index':15});
+
+
+					// PREPARE THE CUTS
+					actli.wrapInner('<div class="tp-half-one" style="position:relative; width:100%;height:100%"></div>');
+
+					actli.find('.tp-half-one').clone(true).appendTo(actli).addClass("tp-half-two");
+					actli.find('.tp-half-two').removeClass('tp-half-one');
+
+					var oow = opt.width;
+					var ooh = opt.height;
+					if (opt.autoHeight=="on")
+						ooh = container.height();
+
+
+					actli.find('.tp-half-one .defaultimg').wrap('<div class="tp-papercut" style="width:'+oow+'px;height:'+ooh+'px;"></div>')
+
+					actli.find('.tp-half-two .defaultimg').wrap('<div class="tp-papercut" style="width:'+oow+'px;height:'+ooh+'px;"></div>')
+
+					actli.find('.tp-half-two .defaultimg').css({position:'absolute',top:'-50%'});
+
+					actli.find('.tp-half-two .tp-caption').wrapAll('<div style="position:absolute;top:-50%;left:0px"></div>');
+
+					TweenLite.set(actli.find('.tp-half-two'),
+					                 {width:oow,height:ooh,overflow:'hidden',zIndex:15,position:'absolute',top:ooh/2,left:'0px',transformPerspective:600,transformOrigin:"center bottom"});
+
+					TweenLite.set(actli.find('.tp-half-one'),
+					                 {width:oow,height:ooh/2,overflow:'visible',zIndex:10,position:'absolute',top:'0px',left:'0px',transformPerspective:600,transformOrigin:"center top"});
+
+
+
+					// ANIMATE THE CUTS
+					var img=actli.find('.defaultimg');
+
+
+					var ro1=Math.round(Math.random()*20-10);
+					var ro2=Math.round(Math.random()*20-10);
+					var ro3=Math.round(Math.random()*20-10);
+					var xof = Math.random()*0.4-0.2;
+					var yof = Math.random()*0.4-0.2;
+					var sc1=Math.random()*1+1;
+					var sc2=Math.random()*1+1;
+
+
+					TweenLite.fromTo(actli.find('.tp-half-one'),masterspeed/1000,
+					                 {width:oow,height:ooh/2,position:'absolute',top:'0px',left:'0px',transformPerspective:600,transformOrigin:"center top"},
+					                 {scale:sc1,rotation:ro1,y:(0-ooh-ooh/4),ease:Power2.easeInOut});
+					setTimeout(function() {
+						TweenLite.set(actli.find('.tp-half-one'),{overflow:'hidden'});
+					},50);
+					TweenLite.fromTo(actli.find('.tp-half-one'),masterspeed/2000,{opacity:1,transformPerspective:600,transformOrigin:"center center"},{opacity:0,delay:masterspeed/2000});
+
+					TweenLite.fromTo(actli.find('.tp-half-two'),masterspeed/1000,
+					                 {width:oow,height:ooh,overflow:'hidden',position:'absolute',top:ooh/2,left:'0px',transformPerspective:600,transformOrigin:"center bottom"},
+					                 {scale:sc2,rotation:ro2,y:ooh+ooh/4,ease:Power2.easeInOut});
+
+					TweenLite.fromTo(actli.find('.tp-half-two'),masterspeed/2000,{opacity:1,transformPerspective:600,transformOrigin:"center center"},{opacity:0,delay:masterspeed/2000});
+
+					if (actli.html()!=null)
+						TweenLite.fromTo(nextli,(masterspeed-200)/1000,{opacity:0,scale:0.8,x:opt.width*xof, y:ooh*yof,rotation:ro3,transformPerspective:600,transformOrigin:"center center"},{rotation:0,scale:1,x:0,y:0,opacity:1,ease:Power2.easeInOut});
+
+					nextsh.find('.defaultimg').css({'opacity':1});
+					setTimeout(function() {
+
+
+								// CLEAN UP BEFORE WE START
+								actli.css({'position':'absolute','z-index':18});
+								nextli.css({'position':'absolute','z-index':20});
+								nextsh.find('.defaultimg').css({'opacity':1});
+								actsh.find('.defaultimg').css({'opacity':0});
+								if (actli.find('.tp-half-one').length>0)  {
+									actli.find('.tp-half-one .defaultimg').unwrap();
+									actli.find('.tp-half-one .slotholder').unwrap();
+
+								}
+								actli.find('.tp-half-two').remove();
+								opt.transition = 0;
+								opt.act = opt.next;
+
+					},masterspeed);
+					nextli.css({'opacity':1});
+
+			}
+
+			////////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION XVII.  //
+			///////////////////////////////////////
+			if (nexttrans==17) {								// 3D CURTAIN HORIZONTAL
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+
+
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+
+							TweenLite.fromTo(ss,(masterspeed)/800,
+											{opacity:0,rotationY:0,scale:0.9,rotationX:-110,transformPerspective:600,transformOrigin:"center center"},
+											{opacity:1,top:0,left:0,scale:1,rotation:0,rotationX:0,rotationY:0,ease:Power3.easeOut,delay:j*0.06,onComplete:function() {
+													if (j==opt.slots-1) letItFree(container,opt,nextsh,actsh,nextli,actli)
+											}});
+
+						});
+			}
+
+
+
+			////////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION XVIII.  //
+			///////////////////////////////////////
+			if (nexttrans==18) {								// 3D CURTAIN VERTICAL
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+
+							TweenLite.fromTo(ss,(masterspeed)/500,
+											{opacity:0,rotationY:310,scale:0.9,rotationX:10,transformPerspective:600,transformOrigin:"center center"},
+											{opacity:1,top:0,left:0,scale:1,rotation:0,rotationX:0,rotationY:0,ease:Power3.easeOut,delay:j*0.06,onComplete:function() {
+													if (j==opt.slots-1)
+														letItFree(container,opt,nextsh,actsh,nextli,actli)
+											}});
+
+						});
+
+
+
+			}
+
+
+			////////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION XIX.  //
+			///////////////////////////////////////
+
+
+			if (nexttrans==19 || nexttrans==22) {								// IN CUBE
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+						var chix=nextli.css('z-index');
+						var chix2=actli.css('z-index');
+
+						var rot = 90;
+						var op = 1;
+						if (direction==1) rot = -90;
+
+						if (nexttrans==19) {
+							var torig = "center center -"+opt.height/2;
+							op=0;
+
+						} else {
+							var torig = "center center "+opt.height/2;
+
+						}
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+
+						//if (nexttrans==129) {
+							TweenLite.fromTo(nextsh,masterspeed/2000,{transformPerspective:600,z:0,x:0,rotationY:0},{rotationY:1,ease:Power1.easeInOut,z:-40});
+							TweenLite.fromTo(nextsh,masterspeed/2000,{transformPerspective:600,z:-40,rotationY:1},{rotationY:0,z:0,ease:Power1.easeInOut,x:0,delay:3*(masterspeed/4000)});
+							TweenLite.fromTo(actsh,masterspeed/2000,{transformPerspective:600,z:0,x:0,rotationY:0},{rotationY:1,x:0,ease:Power1.easeInOut,z:-40});
+							TweenLite.fromTo(actsh,masterspeed/2000,{transformPerspective:600,z:-40,x:0,rotationY:1},{rotationY:0,z:0,x:0,ease:Power1.easeInOut,delay:3*(masterspeed/4000)});
+						//}
+
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+
+							TweenLite.fromTo(ss,masterspeed/1000,
+											{left:0,rotationY:opt.rotate,opacity:op,top:0,scale:0.8,transformPerspective:600,transformOrigin:torig,rotationX:rot},
+											{left:0,rotationY:0,opacity:1,top:0,z:0, scale:1,rotationX:0, delay:(j*50)/1000,ease:Power2.easeInOut,onComplete: function() {
+
+																	if (j==opt.slots-1)
+																		letItFree(container,opt,nextsh,actsh,nextli,actli)
+															}
+											});
+							TweenLite.to(ss,0.1,{opacity:1,delay:(j*50)/1000+masterspeed/3000});
+
+						});
+
+						actsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+							var rot = -90;
+							if (direction==1) rot = 90;
+
+							TweenLite.fromTo(ss,masterspeed/1000,
+											{opacity:1,rotationY:0,top:0,z:0,scale:1,transformPerspective:600,transformOrigin:torig, rotationX:0},
+											{opacity:1,rotationY:opt.rotate,top:0, scale:0.8,rotationX:rot, delay:(j*50)/1000,ease:Power2.easeInOut,onComplete: function() {
+
+																	if (j==opt.slots-1)
+																		letItFree(container,opt,nextsh,actsh,nextli,actli)
+															}
+											});
+							TweenLite.to(ss,0.1,{opacity:0,delay:(j*50)/1000+(masterspeed/1000 - (masterspeed/10000))});
+
+
+						});
+			}
+
+
+
+
+			////////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION XX.  //
+			///////////////////////////////////////
+			if (nexttrans==20 ) {								// FLYIN
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+						var chix=nextli.css('z-index');
+						var chix2=actli.css('z-index');
+
+
+						if (direction==1) {
+						   var ofx = -opt.width
+						   var rot  =70;
+						   var torig = "left center -"+opt.height/2;
+						} else {
+							var ofx = opt.width;
+							var rot = -70;
+							var torig = "right center -"+opt.height/2;
+						}
+
+
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+							//ss.css({overflow:'visible'});
+							TweenLite.fromTo(ss,masterspeed/1500,
+											{left:ofx,rotationX:40,z:-600, opacity:op,top:0,transformPerspective:600,transformOrigin:torig,rotationY:rot},
+											{left:0, delay:(j*50)/1000,ease:Power2.easeInOut});
+
+							TweenLite.fromTo(ss,masterspeed/1000,
+											{rotationX:40,z:-600, opacity:op,top:0,scale:1,transformPerspective:600,transformOrigin:torig,rotationY:rot},
+											{rotationX:0,opacity:1,top:0,z:0, scale:1,rotationY:0, delay:(j*50)/1000,ease:Power2.easeInOut,onComplete: function() {
+
+																	if (j==opt.slots-1)
+																		letItFree(container,opt,nextsh,actsh,nextli,actli)
+															}
+											});
+							TweenLite.to(ss,0.1,{opacity:1,delay:(j*50)/1000+masterspeed/2000});
+
+						});
+
+
+
+						actsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+							//ss.css({overflow:'visible'});
+							if (direction!=1) {
+							   var ofx = -opt.width
+							   var rot  =70;
+							   var torig = "left center -"+opt.height/2;
+							} else {
+								var ofx = opt.width;
+								var rot = -70;
+								var torig = "right center -"+opt.height/2;
+							}
+							TweenLite.fromTo(ss,masterspeed/1000,
+											{opacity:1,rotationX:0,top:0,z:0,scale:1,left:0, transformPerspective:600,transformOrigin:torig, rotationY:0},
+											{opacity:1,rotationX:40,top:0, z:-600, left:ofx, scale:0.8,rotationY:rot, delay:(j*50)/1000,ease:Power2.easeInOut,onComplete: function() {
+
+																if (j==opt.slots-1)
+																	letItFree(container,opt,nextsh,actsh,nextli,actli)																	}
+											});
+							TweenLite.to(ss,0.1,{opacity:0,delay:(j*50)/1000+(masterspeed/1000 - (masterspeed/10000))});
+
+
+						});
+			}
+
+
+
+
+
+
+			////////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION XX.  //
+			///////////////////////////////////////
+			if (nexttrans==21 || nexttrans==25) {								// TURNOFF
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+						var chix=nextli.css('z-index');
+						var chix2=actli.css('z-index');
+
+
+						if (direction==1) {
+						   var ofx = -opt.width
+						   var rot  =110;
+
+						   if (nexttrans==25) {
+						   	 var torig = "center top 0"
+						   	 rot2 = -rot;
+						   	 rot = opt.rotate;
+						   } else {
+						     var torig = "left center 0";
+						     rot2 = opt.rotate;
+						   }
+
+						} else {
+							var ofx = opt.width;
+							var rot = -110;
+							if (nexttrans==25) {
+						   	 var torig = "center bottom 0"
+						   	 rot2 = -rot;
+						   	 rot = opt.rotate;
+						   } else {
+						     var torig = "right center 0";
+						     rot2 = opt.rotate;
+						   }
+						}
+
+
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+
+
+							TweenLite.fromTo(ss,masterspeed/1500,
+											{left:0,rotationX:rot2,z:0, opacity:0,top:0,scale:1,transformPerspective:600,transformOrigin:torig,rotationY:rot},
+											{left:0,rotationX:0,top:0,z:0, scale:1,rotationY:0, delay:(j*100)/1000+masterspeed/10000,ease:Power2.easeInOut,onComplete: function() {
+
+																	if (j==opt.slots-1)
+																		letItFree(container,opt,nextsh,actsh,nextli,actli)
+															}
+											});
+							TweenLite.to(ss,0.3,{opacity:1,delay:(j*100)/1000+(masterspeed*0.2)/2000+masterspeed/10000});
+
+						});
+
+
+
+						if (direction!=1) {
+						   var ofx = -opt.width
+						   var rot  = 90;
+
+						   if (nexttrans==25) {
+						   	 var torig = "center top 0"
+						   	 rot2 = -rot;
+						   	 rot = opt.rotate;
+						   } else {
+						     var torig = "left center 0";
+						     rot2 = opt.rotate;
+						   }
+
+						} else {
+							var ofx = opt.width;
+							var rot = -90;
+							if (nexttrans==25) {
+						   	 var torig = "center bottom 0"
+						   	 rot2 = -rot;
+						   	 rot = opt.rotate;
+						   } else {
+						     var torig = "right center 0";
+						     rot2 = opt.rotate;
+						   }
+						}
+
+						actsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+
+
+							TweenLite.fromTo(ss,masterspeed/3000,
+											{left:0,rotationX:0,z:0, opacity:1,top:0,scale:1,transformPerspective:600,transformOrigin:torig,rotationY:0},
+											{left:0,rotationX:rot2,top:0,z:0, scale:1,rotationY:rot, delay:(j*100)/1000,ease:Power1.easeInOut});
+							TweenLite.to(ss,0.2,{opacity:0,delay:(j*50)/1000+(masterspeed/3000 - (masterspeed/10000))});
+
+
+						});
+			}
+
+
+
+			////////////////////////////////////////
+			// THE SLOTSLIDE - TRANSITION XX.  //
+			///////////////////////////////////////
+			if (nexttrans==23 || nexttrans == 24) {								// cube-horizontal - inboxhorizontal
+
+
+						//SET DEFAULT IMG UNVISIBLE
+						nextsh.find('.defaultimg').css({'opacity':0});
+						setTimeout(function() {
+							actsh.find('.defaultimg').css({opacity:0});
+						},100);
+						var chix=nextli.css('z-index');
+						var chix2=actli.css('z-index');
+
+						var rot = -90;
+						if (direction==1)
+							  rot = 90;
+
+						var op = 1;
+
+
+						if (nexttrans==23) {
+							var torig = "center center -"+opt.width/2;
+							op=0;
+
+						} else {
+							var torig = "center center "+opt.width/2;
+
+						}
+
+
+						var opx=0;
+
+						// ALL NEW SLOTS SHOULD BE SLIDED FROM THE LEFT TO THE RIGHT
+						TweenLite.fromTo(nextsh,masterspeed/2000,{transformPerspective:600,z:0,x:0,rotationY:0},{rotationY:1,ease:Power1.easeInOut,z:-90});
+						TweenLite.fromTo(nextsh,masterspeed/2000,{transformPerspective:600,z:-90,rotationY:1},{rotationY:0,z:0,ease:Power1.easeInOut,x:0,delay:3*(masterspeed/4000)});
+						TweenLite.fromTo(actsh,masterspeed/2000,{transformPerspective:600,z:0,x:0,rotationY:0},{rotationY:1,x:0,ease:Power1.easeInOut,z:-90});
+						TweenLite.fromTo(actsh,masterspeed/2000,{transformPerspective:600,z:-90,x:0,rotationY:1},{rotationY:0,z:0,x:0,ease:Power1.easeInOut,delay:3*(masterspeed/4000)});
+
+						nextsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+
+							TweenLite.fromTo(ss,masterspeed/1000,
+											{left:opx,rotationX:opt.rotate,opacity:op,top:0,scale:1,transformPerspective:600,transformOrigin:torig,rotationY:rot},
+											{left:0,rotationX:0,opacity:1,top:0,z:0, scale:1,rotationY:0, delay:(j*50)/1000,ease:Power2.easeInOut,onComplete: function() {
+
+																	if (j==opt.slots-1)
+																		letItFree(container,opt,nextsh,actsh,nextli,actli);
+
+															}
+											});
+							TweenLite.to(ss,0.1,{opacity:1,delay:(j*50)/1000+masterspeed/3000});
+
+						});
+
+						rot = 90;
+						if (direction==1)
+							  rot = -90;
+
+
+
+
+						actsh.find('.slotslide').each(function(j) {
+							var ss=jQuery(this);
+							TweenLite.fromTo(ss,masterspeed/1000,
+											{left:0,opacity:1,rotationX:0,top:0,z:0,scale:1,transformPerspective:600,transformOrigin:torig, rotationY:0},
+											{left:opx,opacity:1,rotationX:opt.rotate,top:0, scale:1,rotationY:rot, delay:(j*50)/1000,ease:Power2.easeInOut,onComplete: function() {
+
+																	if (j==opt.slots-1)
+																		letItFree(container,opt,nextsh,actsh,nextli,actli)
+
+															}
+											});
+							TweenLite.to(ss,0.1,{opacity:0,delay:(j*50)/1000+(masterspeed/1000 - (masterspeed/10000))});
+
+
+						});
+			}
+
+
+			var data={};
+			data.slideIndex=opt.next+1;
+			container.trigger('revolution.slide.onchange',data);
+			setTimeout(function() { container.trigger('revolution.slide.onafterswap'); },masterspeed);
+			container.trigger('revolution.slide.onvideostop');
+		}
+
+
+		/******************************
+			-	STOP KEN BURN	-
+		********************************/
+		function stopKenBurn(container,opt) {
+			try{
+				var actli = container.find('>ul:first-child >li:eq('+opt.act+')');
+			} catch(e) {
+				var actli=container.find('>ul:first-child >li:eq(1)');
+			}
+
+			opt.lastslide=opt.act;
+
+			var nextli = container.find('>ul:first-child >li:eq('+opt.next+')');
+
+
+			var actsh = actli.find('.slotholder');
+			var nextsh = nextli.find('.slotholder');
+
+			nextsh.find('.defaultimg').each(function() {
+				var defimg = jQuery(this);
+				if (defimg.data('kenburn')!=undefined)
+					defimg.data('kenburn').restart();
+				TweenLite.killTweensOf(defimg,false);
+				TweenLite.set(defimg,{scale:1,rotationZ:0});
+
+				defimg.data('bgposition',nextsh.data('bgposition'));
+				defimg.data('currotate',nextsh.data('rotationstart'));
+				defimg.data('curscale',nextsh.data('bgfit'));
+
+				});
+			/*actsh.find('.defaultimg').each(function() {
+				var defimg = jQuery(this);
+				TweenLite.killTweensOf(defimg,false);
+				TweenLite.set(defimg,{scale:1,rotationZ:0});
+				if (defimg.data('oldbgposition')!=undefined)
+					defimg.data('bgposition',defimg.data('oldbgposition'));
+
+				defimg.data('currotate',nextsh.data('rotationstart'));
+				defimg.data('curscale',nextsh.data('zoomstart')/100);
+
+				});*/
+
+		}
+
+
+		/******************************
+			-	startKenBurn	-
+		********************************/
+		function startKenBurn(container,opt) {
+
+			try{
+				var actli = container.find('>ul:first-child >li:eq('+opt.act+')');
+			} catch(e) {
+				var actli=container.find('>ul:first-child >li:eq(1)');
+			}
+
+			opt.lastslide=opt.act;
+
+			var nextli = container.find('>ul:first-child >li:eq('+opt.next+')');
+
+
+			var actsh = actli.find('.slotholder');
+			var nextsh = nextli.find('.slotholder');
+
+			var
+				bgps = nextsh.data('bgposition'),
+				bgpe = nextsh.data('bgpositionend'),
+				zos = nextsh.data('zoomstart')/100,
+				zoe = nextsh.data('zoomend')/100,
+				ros = nextsh.data('rotationstart'),
+				roe = nextsh.data('rotationend'),
+				bgfs = nextsh.data('bgfit'),
+				bgfe = nextsh.data('bgfitend'),
+				easeme = nextsh.data('easeme'),
+				dur = nextsh.data('duration')/1000;
+
+				if (bgfs==undefined) bgfs=100;
+				if (bgfe==undefined) bgfe=100;
+
+				bgfs = calculateKenBurnScales(bgfs,nextsh,opt);
+				bgfe = calculateKenBurnScales(bgfe,nextsh,opt);
+
+
+				if (zos==undefined) zos=1;
+				if (zoe==undefined) zoe=1;
+				if (ros==undefined) ros=0;
+				if (roe==undefined) roe=0;
+
+				if (zos<1) zos=1;
+				if (zoe<1) zoe=1;
+
+
+
+				nextsh.find('.defaultimg').each(function() {
+					var defimg = jQuery(this);
+
+					defimg.data('kenburn',TweenLite.fromTo(defimg,dur,{transformPerspective:1200, backgroundSize:bgfs, z:0,backgroundPosition:bgps,rotationZ:ros},{yoyo:2,rotationZ:roe,ease:easeme,backgroundSize:bgfe,backgroundPosition:bgpe,onUpdate:function() {
+									defimg.data('bgposition',defimg.css('backgroundPosition'));
+									if (!isIE(8)) defimg.data('currotate',getRotationDegrees(defimg));
+									if (!isIE(8)) defimg.data('curscale',defimg.css('backgroundSize'));
+								}})
+					);
+
+			})
+		}
+
+
+		/***********************************************
+			-	KEN BURN BACKGROUND FIT CALCULATOR	-
+		***********************************************/
+		function calculateKenBurnScales(proc,sloth,opt) {
+			var ow = sloth.data('owidth');
+			var oh = sloth.data('oheight');
+
+			var factor = (opt.container.width() /ow);
+			var nheight = oh * factor;
+
+			var hfactor = (nheight / opt.container.height())*proc;
+
+
+
+			return (proc+"% "+hfactor+"%");
+		}
+
+
+		/******************************************************
+			-	CALCULATE CURRENT SCALE AND ROTATION	-
+		*******************************************************/
+
+		function getMatrix(obj) {
+		    var matrix = obj.css("-webkit-transform") ||
+		                 obj.css("-moz-transform")    ||
+		                 obj.css("-ms-transform")     ||
+		                 obj.css("-o-transform")      ||
+		                 obj.css("transform");
+		    return matrix;
+		};
+
+		function parseMatrix(_str) {
+			    return _str.replace(/^matrix(3d)?\((.*)\)$/,'$2').split(/, /);
+			}
+
+		function getScaleDegrees(obj) {
+			    var matrix = parseMatrix(getMatrix(obj)),
+			        scale = 1;
+
+			    if(matrix[0] !== 'none') {
+			        var a = matrix[0],
+			            b = matrix[1],
+			            d = 10;
+			        scale = Math.round( Math.sqrt( a*a + b*b ) * d ) / d;
+			    }
+
+			    return scale;
+			};
+
+		function getRotationDegrees(obj) {
+			    var matrix = obj.css("-webkit-transform") ||
+			    obj.css("-moz-transform")    ||
+			    obj.css("-ms-transform")     ||
+			    obj.css("-o-transform")      ||
+			    obj.css("transform");
+			    if(matrix !== 'none') {
+			        var values = matrix.split('(')[1].split(')')[0].split(',');
+			        var a = values[0];
+			        var b = values[1];
+			        var angle = Math.round(Math.atan2(b, a) * (180/Math.PI));
+			    } else { var angle = 0; }
+			    return (angle < 0) ? angle +=360 : angle;
+			}
+
+		/**************************************
+			-	GIVE FREE THE TRANSITIOSN	-
+		**************************************/
+		function letItFree(container,opt,nextsh,actsh,nextli,actli) {
+					removeSlots(container,opt);
+					nextsh.find('.defaultimg').css({'opacity':1});
+					if (nextli.index()!=actli.index()) actsh.find('.defaultimg').css({'opacity':0});
+					opt.act=opt.next;
+					moveSelectedThumb(container);
+					if (nextsh.data('kenburns')=="on")
+						startKenBurn(container,opt);
+		}
+
+
+				//////////////////////////////////////////
+				// CHANG THE YOUTUBE PLAYER STATE HERE //
+				////////////////////////////////////////
+				 function onPlayerStateChange(event) {
+
+					 var embedCode = event.target.getVideoEmbedCode();
+					 var ytcont = jQuery('#'+embedCode.split('id="')[1].split('"')[0])
+					 var container = ytcont.closest('.tp-simpleresponsive');
+					 var player = ytcont.parent().data('player');
+
+					if (event.data == YT.PlayerState.PLAYING) {
+
+						var bt = container.find('.tp-bannertimer');
+						var opt = bt.data('opt');
+
+
+						if (ytcont.closest('.tp-caption').data('volume')=="mute")
+							  player.mute();
+
+						opt.videoplaying=true;
+						container.trigger('stoptimer');
+						//konsole.log("VideoPlay set to True due onPlayerStateChange PLAYING");
+						container.trigger('revolution.slide.onvideoplay'); //opt.videostartednow=1;
+
+
+					} else {
+
+						var bt = container.find('.tp-bannertimer');
+						var opt = bt.data('opt');
+
+						if (event.data!=-1) {
+							opt.videoplaying=false;
+							container.trigger('playtimer');
+							container.trigger('revolution.slide.onvideostop'); //opt.videostoppednow=1;
+
+						}
+
+					}
+					if (event.data==0 && opt.nextslideatend==true)
+						opt.container.revnext();
+
+
+				  }
+
+
+
+				 ////////////////////////
+				// VIMEO ADD EVENT /////
+				////////////////////////
+				function addEvent(element, eventName, callback) {
+
+							if (element.addEventListener)  element.addEventListener(eventName, callback, false);
+								else
+							element.attachEvent(eventName, callback, false);
+				}
+
+
+
+				/////////////////////////////////////
+				// EVENT HANDLING FOR VIMEO VIDEOS //
+				/////////////////////////////////////
+
+					function vimeoready_auto(player_id,autoplay) {
+
+						var froogaloop = $f(player_id);
+						var vimcont = jQuery('#'+player_id);
+						var container = vimcont.closest('.tp-simpleresponsive');
+
+
+						froogaloop.addEvent('ready', function(data) {
+								if(autoplay) froogaloop.api('play');
+
+								froogaloop.addEvent('play', function(data) {
+									var bt = container.find('.tp-bannertimer');
+									var opt = bt.data('opt');
+
+									opt.videoplaying=true;
+									container.trigger('stoptimer');
+									if (vimcont.closest('.tp-caption').data('volume')=="mute")
+									  froogaloop.api('setVolume',"0");
+									//konsole.log("VideoPlay set to True due vimeoready_auto PLAYING");
+								});
+
+								froogaloop.addEvent('finish', function(data) {
+										var bt = container.find('.tp-bannertimer');
+										var opt = bt.data('opt');
+										opt.videoplaying=false;
+										container.trigger('playtimer');
+									//konsole.log("VideoPlay set to False due vimeoready_auto FINISH");
+										container.trigger('revolution.slide.onvideoplay'); //opt.videostartednow=1;
+										if (opt.nextslideatend==true)
+											opt.container.revnext();
+
+								});
+
+								froogaloop.addEvent('pause', function(data) {
+										var bt = container.find('.tp-bannertimer');
+										var opt = bt.data('opt');
+										opt.videoplaying=false;
+										container.trigger('playtimer');
+									//konsole.log("VideoPlay set to False due vimeoready_auto PAUSE");
+										container.trigger('revolution.slide.onvideostop'); //opt.videostoppednow=1;
+								});
+						});
+					}
+
+
+					
+				/////////////////////////////////////
+				// RESIZE HTML5VIDEO FOR FULLSCREEN//
+				/////////////////////////////////////
+				function updateHTML5Size(pc,container) {
+						var windowW = container.width();
+						var windowH = container.height();
+						var mediaAspect = pc.data('mediaAspect');
+
+
+						var windowAspect = windowW/windowH;
+
+						pc.css({position:"absolute"});
+						var video = pc.find('video');
+						
+						if (windowAspect < mediaAspect) {
+							// taller
+								pc
+									.width(windowH*mediaAspect)
+									.height(windowH);
+								pc
+									.css('top',0)
+									.css('left',-(windowH*mediaAspect-windowW)/2)
+									.css('height',windowH);
+								
+							/*	video
+									.width(windowH*mediaAspect)
+									.height(windowH);
+								video
+									.css('top',0)
+									.css('left',-(windowH*mediaAspect-windowW)/2)
+									.css('height',windowH);			*/					
+								
+
+						} else {
+							// wider
+								pc
+									.width(windowW)
+									.height(windowW/mediaAspect);
+								pc
+									.css('top',-(windowW/mediaAspect-windowH)/2)
+									.css('left',0)
+									.css('height',windowW/mediaAspect);
+									
+							/*	video
+									.width(windowW)
+									.height(windowW/mediaAspect);
+								video
+									.css('top',-(windowW/mediaAspect-windowH)/2)
+									.css('left',0)
+									.css('height',windowW/mediaAspect);*/
+
+						}
+						
+						
+					}
+
+
+
+				/////////////////////////////////////
+				//	-	CREATE ANIMATION OBJECT	-  //
+				/////////////////////////////////////
+
+				function newAnimObject() {
+										var a = new Object();
+										a.x=0;
+										a.y=0;
+										a.rotationX = 0;
+										a.rotationY = 0;
+										a.rotationZ = 0;
+										a.scale = 1;
+										a.scaleX = 1;
+										a.scaleY = 1;
+										a.skewX = 0;
+										a.skewY = 0;
+										a.opacity=0;
+										a.transformOrigin = "center, center";
+										a.transformPerspective = 400;
+										a.rotation = 0;
+										return a;
+									}
+
+				///////////////////////////////////////////////////
+				// ANALYSE AND READ OUT DATAS FROM HTML CAPTIONS //
+				///////////////////////////////////////////////////
+				function getAnimDatas(frm,data) {
+
+									var customarray = data.split(';');
+									jQuery.each(customarray,function(index,param) {
+
+										param = param.split(":")
+
+										var w = param[0],
+											v = param[1];
+										if (w=="rotationX") frm.rotationX = parseInt(v,0);
+										if (w=="rotationY") frm.rotationY = parseInt(v,0);
+										if (w=="rotationZ") frm.rotationZ = parseInt(v,0);
+										if (w=="rotationZ") frm.rotation = parseInt(v,0);
+										if (w=="scaleX")  frm.scaleX = parseFloat(v);
+										if (w=="scaleY")  frm.scaleY = parseFloat(v);
+										if (w=="opacity") frm.opacity = parseFloat(v);
+										if (w=="skewX")   frm.skewX = parseInt(v,0);
+										if (w=="skewY")   frm.skewY = parseInt(v,0);
+										if (w=="x") frm.x = parseInt(v,0);
+										if (w=="y") frm.y = parseInt(v,0);
+										if (w=="z") frm.z = parseInt(v,0);
+										if (w=="transformOrigin") frm.transformOrigin = v.toString();
+										if (w=="transformPerspective") frm.transformPerspective=parseInt(v,0);
+									})
+
+									return frm;
+								}
+				///////////////////////////////////////////////////////////////////
+				// ANALYSE AND READ OUT DATAS FROM HTML CAPTIONS ANIMATION STEPS //
+				///////////////////////////////////////////////////////////////////
+				function getAnimSteps(data) {
+
+						var paramarray = data.split("animation:");
+						var params = new Object();
+
+						params.animation = getAnimDatas(newAnimObject(),paramarray[1]);
+						var customarray = paramarray[0].split(';');
+
+						jQuery.each(customarray,function(index,param) {
+							param = param.split(":")
+							var w = param[0],
+								v = param[1];
+							if (w=="typ") params.typ = v;
+							if (w=="speed") params.speed = parseInt(v,0)/1000;
+							if (w=="start") params.start = parseInt(v,0)/1000;
+							if (w=="elementdelay")  params.elementdelay = parseFloat(v);
+							if (w=="ease")  params.ease = v;
+						})
+
+					return params;
+				}
+
+
+
+
+				////////////////////////
+				// SHOW THE CAPTION  //
+				///////////////////////
+				function animateTheCaptions(nextli, opt,recalled) {
+
+						var offsetx=0;
+						var offsety=0;
+
+						nextli.find('.tp-caption').each(function(i) {
+
+
+								offsetx = opt.width/2 - (opt.startwidth*opt.bw)/2;
+
+
+
+								var xbw = opt.bw;
+								var xbh = opt.bh;
+
+
+								if (opt.fullScreen=="on")
+									  offsety = opt.height/2 - (opt.startheight*opt.bh)/2;
+
+								if (opt.autoHeight=="on")
+									  offsety = opt.container.height()/2 - (opt.startheight*opt.bh)/2;;
+
+								if (offsety<0) offsety=0;
+
+								var nextcaption=jQuery(this);//nextli.find('.tp-caption:eq('+i+')');
+
+								var handlecaption=0;
+
+								// HIDE CAPTION IF RESOLUTION IS TOO LOW
+								if (opt.width<opt.hideCaptionAtLimit && nextcaption.data('captionhidden')=="on") {
+									nextcaption.addClass("tp-hidden-caption")
+									handlecaption=1;
+								} else {
+									if (opt.width<opt.hideAllCaptionAtLimit || opt.width<opt.hideAllCaptionAtLilmit)	{
+										nextcaption.addClass("tp-hidden-caption")
+										handlecaption=1;
+									} else {
+										nextcaption.removeClass("tp-hidden-caption")
+									}
+								}
+
+
+
+								if (handlecaption==0) {
+
+									// ADD A CLICK LISTENER TO THE CAPTION
+									if (nextcaption.data('linktoslide')!=undefined && !nextcaption.hasClass("hasclicklistener")) {
+										nextcaption.addClass("hasclicklistener")
+										nextcaption.css({'cursor':'pointer'});
+										if (nextcaption.data('linktoslide')!="no") {
+											nextcaption.click(function() {
+												var nextcaption=jQuery(this);
+												var dir = nextcaption.data('linktoslide');
+												if (dir!="next" && dir!="prev") {
+													opt.container.data('showus',dir);
+													opt.container.parent().find('.tp-rightarrow').click();
+												} else
+													if (dir=="next")
+														opt.container.parent().find('.tp-rightarrow').click();
+												else
+													if (dir=="prev")
+														opt.container.parent().find('.tp-leftarrow').click();
+											});
+										}
+									}// END OF CLICK LISTENER
+
+
+									if (offsetx<0) offsetx=0;
+
+
+									// YOUTUBE AND VIMEO LISTENRES INITIALISATION
+
+									var frameID = "iframe"+Math.round(Math.random()*1000+1);
+
+									if (nextcaption.find('iframe').length>0 || nextcaption.find('video').length>0) {
+
+
+										if (nextcaption.data('autoplayonlyfirsttime') == true || nextcaption.data('autoplayonlyfirsttime')=="true" ) {
+											nextcaption.data('autoplay',true);
+										}
+
+										nextcaption.find('iframe').each(function() {
+												var ifr=jQuery(this);
+
+												if (is_mobile()) {
+													var oldsrc = ifr.attr('src');
+													ifr.attr('src',"");
+													ifr.attr('src',oldsrc);
+												}
+
+
+												// START YOUTUBE HANDLING
+												opt.nextslideatend = nextcaption.data('nextslideatend');
+												if (nextcaption.data('thumbimage')!=undefined && nextcaption.data('thumbimage').length>2 && nextcaption.data('autoplay')!=true && !recalled) {
+													nextcaption.find('.tp-thumb-image').remove();
+													nextcaption.append('<div class="tp-thumb-image" style="cursor:pointer; position:absolute;top:0px;left:0px;width:100%;height:100%;background-image:url('+nextcaption.data('thumbimage')+'); background-size:cover"></div>');
+												}
+
+													if (ifr.attr('src').toLowerCase().indexOf('youtube')>=0) {
+
+													//	if (is_mobile()) ifr.attr('src',ifr.attr('src').replace("enablejsapi=1",""));
+
+														 if (!ifr.hasClass("HasListener")) {
+															try {
+																ifr.attr('id',frameID);
+
+																var player;
+																var ytint = setInterval(function() {
+																	if (YT !=undefined)
+																	if (typeof YT.Player != undefined && typeof YT.Player !="undefined") {
+
+																		if (nextcaption.data('autoplay')==true) {
+																			player = new YT.Player(frameID, {
+																				events: {
+																					"onStateChange": onPlayerStateChange,
+																					'onReady': function(event) {
+																						event.target.playVideo();
+																					}
+																				}
+																			});
+																		} else
+																			player = new YT.Player(frameID, {
+																				events: {
+																					"onStateChange": onPlayerStateChange
+																				}
+																			});
+																		ifr.addClass("HasListener");
+
+																		nextcaption.data('player',player);
+																		clearInterval(ytint);
+																	}
+																}
+																, 100)
+
+
+
+															} catch(e) {}
+													 } else {
+
+														if (nextcaption.data('autoplay')==true) {
+																var player=nextcaption.data('player');
+																nextcaption.data('timerplay',setTimeout(function() {
+																	if (nextcaption.data('forcerewind')=="on")
+																		player.seekTo(0);
+																	player.playVideo();
+																},nextcaption.data('start')));
+														}
+													 } // END YOUTUBE HANDLING
+
+													 // PLAY VIDEO IF THUMBNAIL HAS BEEN CLICKED
+															 nextcaption.find('.tp-thumb-image').click(function() {
+																 TweenLite.to(jQuery(this),0.3,{opacity:0,ease:Power3.easeInOut,onComplete: function() {
+																	 nextcaption.find('.tp-thumb-image').remove();
+																	}
+																 })
+																 var player=nextcaption.data('player');
+																 player.playVideo();
+															 })
+												} else {
+													// START VIMEO HANDLING
+													if (ifr.attr('src').toLowerCase().indexOf('vimeo')>=0) {
+
+														   if (!ifr.hasClass("HasListener")) {
+																ifr.addClass("HasListener");
+																ifr.attr('id',frameID);
+																var isrc = ifr.attr('src');
+																var queryParameters = {}, queryString = isrc,
+																re = /([^&=]+)=([^&]*)/g, m;
+																// Creates a map with the query string parameters
+																while (m = re.exec(queryString)) {
+																	queryParameters[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
+																}
+
+																if (queryParameters['player_id']!=undefined)
+																	isrc = isrc.replace(queryParameters['player_id'],frameID);
+																else
+																	isrc=isrc+"&player_id="+frameID;
+
+																try{ isrc = isrc.replace('api=0','api=1'); } catch(e) {}
+
+																isrc=isrc+"&api=1";
+
+																ifr.attr('src',isrc);
+																var player = nextcaption.find('iframe')[0];
+																var vimint = setInterval(function() {
+																	if ($f !=undefined)
+																	if (typeof $f(frameID).api != undefined && typeof $f(frameID).api !="undefined") {
+																		$f(player).addEvent('ready', function(){
+																			vimeoready_auto(frameID,nextcaption.data('autoplay'))
+																		});
+																		clearInterval(vimint);
+																	}
+																},100);
+
+															 } else {
+																	if (nextcaption.data('autoplay')==true) {
+
+																		var ifr = nextcaption.find('iframe');
+																		var id = ifr.attr('id');
+																		var vimint = setInterval(function() {
+																			if ($f !=undefined)
+																				if (typeof $f(id).api != undefined && typeof $f(id).api !="undefined") {
+																					var froogaloop = $f(id);
+																					nextcaption.data('timerplay',setTimeout(function() {
+																						if (nextcaption.data('forcerewind')=="on")
+																							froogaloop.api("seekTo",0);
+																						froogaloop.api("play");
+																					},nextcaption.data('start')));
+																					clearInterval(vimint);
+																				}
+																			},100);
+																	}
+															 }// END HAS LISTENER HANDLING
+
+															 // PLAY VIDEO IF THUMBNAIL HAS BEEN CLICKED
+															 nextcaption.find('.tp-thumb-image').click(function() {
+																 TweenLite.to(jQuery(this),0.3,{opacity:0,ease:Power3.easeInOut,onComplete: function() {
+																	 nextcaption.find('.tp-thumb-image').remove();
+																	}
+																 })
+																 var ifr = nextcaption.find('iframe');
+																 var id = ifr.attr('id');
+																 var vimint = setInterval(function() {
+																			if ($f !=undefined)
+																				if (typeof $f(id).api != undefined && typeof $f(id).api !="undefined") {
+																					 var froogaloop = $f(id);
+																					 froogaloop.api("play");
+																					 clearInterval(vimint);
+																				}
+																 },100);
+															 })
+
+
+													}  // END OF VIMEO HANDLING
+											}  // END OF CHOOSE BETWEEN YOUTUBE AND VIMEO
+										}); // END OF LOOP THROUGH IFRAMES
+
+										// START OF VIDEO JS
+										if (nextcaption.find('video').length>0) {
+
+
+											nextcaption.find('video').each(function(i) {
+												
+												var jvideo = jQuery(this);
+												var video = this;
+												
+												if (!jvideo.parent().hasClass("html5vid")) {
+													jvideo.wrap('<div class="html5vid" style="position:relative;top:0px;left:0px;width:auto;height:auto"></div>');
+													
+												}
+												var html5vid = jQuery(this).parent();
+																														
+												if (video.addEventListener)
+													video.addEventListener("loadedmetadata",function() {
+														html5vid.data('metaloaded',1);																																																		
+													});
+												else
+													video.attachEvent("loadedmetadata",function() {
+														html5vid.data('metaloaded',1);																																																		
+													});
+												
+												
+												if (!jvideo.hasClass("HasListener")) {
+												
+														jvideo.addClass("HasListener")
+														video.addEventListener("play",function() {
+															html5vid.addClass("videoisplaying");
+															html5vid.find('.tp-poster').remove();							
+															if (nextcaption.data('volume')=="mute")
+																  video.muted=true;
+															opt.container.trigger('revolution.slide.onvideoplay');
+															opt.videoplaying=true;
+															opt.container.trigger('stoptimer');
+								
+														});
+								
+														video.addEventListener("pause",function() {
+																html5vid.removeClass("videoisplaying");
+																opt.videoplaying=false;
+																opt.container.trigger('playtimer');
+																opt.container.trigger('revolution.slide.onvideostop'); 
+														});
+								
+														video.addEventListener("ended",function() {
+																html5vid.removeClass("videoisplaying");
+																opt.videoplaying=false;
+																opt.container.trigger('playtimer');
+																opt.container.trigger('revolution.slide.onvideostop'); 
+																if (opt.nextslideatend==true)
+																	opt.container.revnext();
+														});
+												}
+												
+	
+												if (jvideo.attr('poster')!=undefined && html5vid.find('.tp-poster').length==0) 													
+														html5vid.append('<div class="tp-poster" style="position:absolute;z-index:1;width:100%;height:100%;top:0px;left:0px;background:url('+jvideo.attr('poster')+'); background-position:center center;background-size:100%;background-repeat:no-repeat;"></div>');
+											
+												if (jvideo.attr('control') == undefined && html5vid.find('.tp-video-play-button').length==0) {
+													html5vid.append('<div class="tp-video-play-button"><i class="revicon-right-dir"></i><div class="tp-revstop"></div></div>');
+													html5vid.find('.tp-video-play-button').click(function() {
+														if (html5vid.hasClass("videoisplaying")) 
+															video.pause();
+														else
+															video.play();
+													})
+												}
+												
+												if (jvideo.attr('control') == undefined) {
+													html5vid.find('video, .tp-poster').click(function() {
+														if (html5vid.hasClass("videoisplaying")) 
+															video.pause();
+														else
+															video.play();
+													})
+												}
+												
+																									
+												
+												if (nextcaption.data('forcecover')==1)  {
+														updateHTML5Size(html5vid,opt.container);
+														html5vid.addClass("fullcoveredvideo");
+														nextcaption.addClass("fullcoveredvideo");
+												}
+												
+												if (nextcaption.data('forcecover')==1 || nextcaption.hasClass('fullscreenvideo')) {
+													html5vid.css({width:"100%", height:"100%"});
+												}
+													
+
+												var autoplaywason = false;
+												if (nextcaption.data('autoplayonlyfirsttime') == true || nextcaption.data('autoplayonlyfirsttime')=="true")
+													autoplaywason = true;
+												
+												clearInterval(html5vid.data('interval'));																									
+												html5vid.data('interval',setInterval(function() {
+
+													if (html5vid.data('metaloaded')==1 || video.duration!=NaN) {
+
+														clearInterval(html5vid.data('interval'));
+
+														
+														if (nextcaption.data('dottedoverlay')!="none" && nextcaption.data('dottedoverlay')!=undefined)
+														if (nextcaption.find('.tp-dottedoverlay').length!=1)
+															html5vid.append('<div class="tp-dottedoverlay '+nextcaption.data('dottedoverlay')+'"></div>');
+	
+														var mediaaspect=16/9;
+														if (nextcaption.data('aspectratio')=="4:3") mediaaspect=4/3;
+														html5vid.data('mediaAspect',mediaaspect);
+													
+		
+		
+														if (html5vid.closest('.tp-caption').data('forcecover')==1) {
+															updateHTML5Size(html5vid,opt.container);
+															html5vid.addClass("fullcoveredvideo");
+														}
+														
+														jvideo.css({display:"block"});
+															
+														opt.nextslideatend = nextcaption.data('nextslideatend');
+
+														// IF VIDEO SHOULD BE AUTOPLAYED
+														if (nextcaption.data('autoplay')==true || autoplaywason==true) {
+															var bt=jQuery('body').find('#'+opt.container.attr('id')).find('.tp-bannertimer');
+															setTimeout(function(){
+																opt.videoplaying=true;
+																opt.container.trigger('stoptimer');
+															},200);
+															
+
+													
+
+															if (nextcaption.data('forcerewind')=="on" && !html5vid.hasClass("videoisplaying"))
+																if (video.currentTime>0) video.currentTime=0;
+
+															if (nextcaption.data('volume')=="mute")
+																video.muted = true;
+
+															html5vid.data('timerplay',setTimeout(function() {
+															
+																if (nextcaption.data('forcerewind')=="on" && !html5vid.hasClass("videoisplaying"))
+																	if (video.currentTime>0) video.currentTime=0;
+																
+																if (nextcaption.data('volume')=="mute")
+																		video.muted = true;
+																
+																setTimeout(function() {			
+
+																	video.play();
+																	
+																},500);
+															},10+nextcaption.data('start')));
+														}
+														
+
+														if (html5vid.data('ww') == undefined) html5vid.data('ww',jvideo.attr('width'));
+														if (html5vid.data('hh') == undefined) html5vid.data('hh',jvideo.attr('height'));
+																																										
+														if (!nextcaption.hasClass("fullscreenvideo") && nextcaption.data('forcecover')==1) {															
+															try{
+																html5vid.width(html5vid.data('ww')*opt.bw);
+																html5vid.height(html5vid.data('hh')*opt.bh);
+															} catch(e) {}
+														}
+
+														clearInterval(html5vid.data('interval'));
+													}
+												}),100);
+
+											});
+										} // END OF VIDEO JS FUNCTIONS
+
+											// IF AUTOPLAY IS ON, WE NEED SOME STOP FUNCTION ON
+												if (nextcaption.data('autoplay')==true) {
+													var bt=jQuery('body').find('#'+opt.container.attr('id')).find('.tp-bannertimer');
+
+													setTimeout(function() {
+
+														opt.videoplaying=true;
+														opt.container.trigger('stoptimer');
+
+													},200)
+													opt.videoplaying=true;
+													opt.container.trigger('stoptimer');
+
+													if (nextcaption.data('autoplayonlyfirsttime') == true || nextcaption.data('autoplayonlyfirsttime')=="true" ) {
+														nextcaption.data('autoplay',false);
+														nextcaption.data('autoplayonlyfirsttime',false);
+													}
+												}
+									}
+
+
+
+
+									// NEW ENGINE
+									//if (nextcaption.hasClass("randomrotate") && (opt.ie || opt.ie9)) nextcaption.removeClass("randomrotate").addClass("sfb");
+									//	nextcaption.removeClass('noFilterClass');
+
+
+
+								    var imw =0;
+								    var imh = 0;
+
+									if (nextcaption.find('img').length>0) {
+														var im = nextcaption.find('img');
+														if (im.data('ww') == undefined) im.data('ww',im.width());
+														if (im.data('hh') == undefined) im.data('hh',im.height());
+
+														var ww = im.data('ww');
+														var hh = im.data('hh');
+
+
+														im.width(ww*opt.bw);
+														im.height(hh*opt.bh);
+														imw = im.width();
+														imh = im.height();
+									} else {
+
+									if (nextcaption.find('iframe').length>0 || nextcaption.find('video').length>0) {
+															
+															var html5vid = false;
+															var im = nextcaption.find('iframe');
+															if (im.length==0) {
+																	im = nextcaption.find('video');
+																	html5vid = true;
+															}
+															im.css({display:"block"});
+															
+															if (nextcaption.data('ww') == undefined) nextcaption.data('ww',im.width());															
+															if (nextcaption.data('hh') == undefined) nextcaption.data('hh',im.height());
+
+															var ww = nextcaption.data('ww');
+															var hh = nextcaption.data('hh');
+
+															var nc =nextcaption;
+																if (nc.data('fsize') == undefined) nc.data('fsize',parseInt(nc.css('font-size'),0) || 0);
+																if (nc.data('pt') == undefined) nc.data('pt',parseInt(nc.css('paddingTop'),0) || 0);
+																if (nc.data('pb') == undefined) nc.data('pb',parseInt(nc.css('paddingBottom'),0) || 0);
+																if (nc.data('pl') == undefined) nc.data('pl',parseInt(nc.css('paddingLeft'),0) || 0);
+																if (nc.data('pr') == undefined) nc.data('pr',parseInt(nc.css('paddingRight'),0) || 0);
+
+																if (nc.data('mt') == undefined) nc.data('mt',parseInt(nc.css('marginTop'),0) || 0);
+																if (nc.data('mb') == undefined) nc.data('mb',parseInt(nc.css('marginBottom'),0) || 0);
+																if (nc.data('ml') == undefined) nc.data('ml',parseInt(nc.css('marginLeft'),0) || 0);
+																if (nc.data('mr') == undefined) nc.data('mr',parseInt(nc.css('marginRight'),0) || 0);
+
+																if (nc.data('bt') == undefined) nc.data('bt',parseInt(nc.css('borderTop'),0) || 0);
+																if (nc.data('bb') == undefined) nc.data('bb',parseInt(nc.css('borderBottom'),0) || 0);
+																if (nc.data('bl') == undefined) nc.data('bl',parseInt(nc.css('borderLeft'),0) || 0);
+																if (nc.data('br') == undefined) nc.data('br',parseInt(nc.css('borderRight'),0) || 0);
+
+																if (nc.data('lh') == undefined) nc.data('lh',parseInt(nc.css('lineHeight'),0) || 0);
+
+																var fvwidth=opt.width;
+																var fvheight=opt.height;
+																if (fvwidth>opt.startwidth) fvwidth=opt.startwidth;
+																if (fvheight>opt.startheight) fvheight=opt.startheight;
+
+
+
+																if (!nextcaption.hasClass('fullscreenvideo'))
+																			nextcaption.css({
+
+																				 'font-size': (nc.data('fsize') * opt.bw)+"px",
+
+																				 'padding-top': (nc.data('pt') * opt.bh) + "px",
+																				 'padding-bottom': (nc.data('pb') * opt.bh) + "px",
+																				 'padding-left': (nc.data('pl') * opt.bw) + "px",
+																				 'padding-right': (nc.data('pr') * opt.bw) + "px",
+
+																				 'margin-top': (nc.data('mt') * opt.bh) + "px",
+																				 'margin-bottom': (nc.data('mb') * opt.bh) + "px",
+																				 'margin-left': (nc.data('ml') * opt.bw) + "px",
+																				 'margin-right': (nc.data('mr') * opt.bw) + "px",
+
+																				 'border-top': (nc.data('bt') * opt.bh) + "px",
+																				 'border-bottom': (nc.data('bb') * opt.bh) + "px",
+																				 'border-left': (nc.data('bl') * opt.bw) + "px",
+																				 'border-right': (nc.data('br') * opt.bw) + "px",
+
+																				 'line-height': (nc.data('lh') * opt.bh) + "px",
+																				 'height':(hh*opt.bh)+'px',
+																				});
+																	else  {
+
+																		   offsetx=0; offsety=0;
+																		   nextcaption.data('x',0)
+																		   nextcaption.data('y',0)
+
+																		   var ovhh = opt.height
+																		   if (opt.autoHeight=="on")
+																		   		ovhh = opt.container.height()
+																			nextcaption.css({
+
+																				'width':opt.width,
+																				'height':ovhh
+																			});
+																		}
+
+															if (html5vid == false) {
+																im.width(ww*opt.bw);
+																im.height(hh*opt.bh);
+															} 
+															
+															else 																
+															
+															if (nextcaption.data('forcecover')!=1 && !nextcaption.hasClass('fullscreenvideo')) {
+																im.width(ww*opt.bw);
+																im.height(hh*opt.bh);
+															}
+															
+															
+															imw = im.width();
+															imh = im.height();
+														}
+
+											else {
+
+
+												nextcaption.find('.tp-resizeme, .tp-resizeme *').each(function() {
+														calcCaptionResponsive(jQuery(this),opt);
+												});
+
+												if (nextcaption.hasClass("tp-resizeme")) {
+													nextcaption.find('*').each(function() {
+														calcCaptionResponsive(jQuery(this),opt);
+													});
+												}
+
+												calcCaptionResponsive(nextcaption,opt);
+
+												imh=nextcaption.outerHeight(true);
+												imw=nextcaption.outerWidth(true);
+
+												// NEXTCAPTION FRONTCORNER CHANGES
+												var ncch = nextcaption.outerHeight();
+												var bgcol = nextcaption.css('backgroundColor');
+												nextcaption.find('.frontcorner').css({
+																'borderWidth':ncch+"px",
+																'left':(0-ncch)+'px',
+																'borderRight':'0px solid transparent',
+																'borderTopColor':bgcol
+												});
+
+												nextcaption.find('.frontcornertop').css({
+																'borderWidth':ncch+"px",
+																'left':(0-ncch)+'px',
+																'borderRight':'0px solid transparent',
+																'borderBottomColor':bgcol
+												});
+
+												// NEXTCAPTION BACKCORNER CHANGES
+												nextcaption.find('.backcorner').css({
+																'borderWidth':ncch+"px",
+																'right':(0-ncch)+'px',
+																'borderLeft':'0px solid transparent',
+																'borderBottomColor':bgcol
+												});
+
+												// NEXTCAPTION BACKCORNER CHANGES
+												nextcaption.find('.backcornertop').css({
+																'borderWidth':ncch+"px",
+																'right':(0-ncch)+'px',
+																'borderLeft':'0px solid transparent',
+																'borderTopColor':bgcol
+												});
+
+											 }
+
+
+									}
+
+									if (opt.fullScreenAlignForce == "on") {
+										//xbw = 1;
+										//xbh = 1;
+										offsetx=0;
+										offsety=0;
+									}
+
+
+
+									if (nextcaption.data('voffset')==undefined) nextcaption.data('voffset',0);
+									if (nextcaption.data('hoffset')==undefined) nextcaption.data('hoffset',0);
+
+									var vofs= nextcaption.data('voffset')*xbw;
+									var hofs= nextcaption.data('hoffset')*xbw;
+
+									var crw = opt.startwidth*xbw;
+									var crh = opt.startheight*xbw;
+
+									if (opt.fullScreenAlignForce == "on") {
+										crw = opt.container.width();
+										crh = opt.container.height();
+									}
+
+
+
+									// CENTER THE CAPTION HORIZONTALLY
+									if (nextcaption.data('x')=="center" || nextcaption.data('xcenter')=='center') {
+										nextcaption.data('xcenter','center');
+										//nextcaption.data('x',(crw/2 - nextcaption.outerWidth(true)/2)/xbw+  hofs);
+										nextcaption.data('x',(crw/2 - nextcaption.outerWidth(true)/2) +  hofs);
+
+
+									}
+
+									// ALIGN LEFT THE CAPTION HORIZONTALLY
+									if (nextcaption.data('x')=="left" || nextcaption.data('xleft')=='left') {
+										nextcaption.data('xleft','left');
+
+										nextcaption.data('x',(0)/xbw+hofs);
+
+									}
+
+									// ALIGN RIGHT THE CAPTION HORIZONTALLY
+									if (nextcaption.data('x')=="right" || nextcaption.data('xright')=='right') {
+										nextcaption.data('xright','right');
+										nextcaption.data('x',((crw - nextcaption.outerWidth(true))+hofs)/xbw);
+										//konsole.log("crw:"+crw+"  width:"+nextcaption.outerWidth(true)+"  xbw:"+xbw);
+										//konsole.log("x-pos:"+nextcaption.data('x'))
+									}
+
+
+									// CENTER THE CAPTION VERTICALLY
+									if (nextcaption.data('y')=="center" || nextcaption.data('ycenter')=='center') {
+										nextcaption.data('ycenter','center');
+										nextcaption.data('y',(crh/2 - nextcaption.outerHeight(true)/2) + vofs);
+									}
+
+									// ALIGN TOP THE CAPTION VERTICALLY
+									if (nextcaption.data('y')=="top" || nextcaption.data('ytop')=='top') {
+										nextcaption.data('ytop','top');
+										nextcaption.data('y',(0)/opt.bh+vofs);
+
+									}
+
+									// ALIGN BOTTOM THE CAPTION VERTICALLY
+									if (nextcaption.data('y')=="bottom" || nextcaption.data('ybottom')=='bottom') {
+										nextcaption.data('ybottom','bottom');
+										nextcaption.data('y',((crh - nextcaption.outerHeight(true))+vofs)/xbw);
+
+									}
+
+
+
+									// THE TRANSITIONS OF CAPTIONS
+									// MDELAY AND MSPEED
+									if (nextcaption.data('start') == undefined) nextcaption.data('start',1000);
+
+
+
+									var easedata=nextcaption.data('easing');
+									if (easedata==undefined) easedata="Power1.easeOut";
+
+
+									var mdelay = nextcaption.data('start')/1000;
+									var mspeed = nextcaption.data('speed')/1000;
+
+
+									if (nextcaption.data('x')=="center" || nextcaption.data('xcenter')=='center')
+										var calcx = (nextcaption.data('x')+offsetx);
+									else {
+
+										var calcx = (xbw*nextcaption.data('x')+offsetx);
+									}
+
+
+									if (nextcaption.data('y')=="center" || nextcaption.data('ycenter')=='center')
+										var calcy = (nextcaption.data('y')+offsety);
+									else {
+										//if (opt.fullScreenAlignForce == "on" && (nextcaption.data('y')=="bottom" || nextcaption.data('ybottom')=='bottom'))
+										//	opt.bh = 1;
+
+										var calcy = (opt.bh*nextcaption.data('y')+offsety);
+									}
+
+
+
+
+							TweenLite.set(nextcaption,{top:calcy,left:calcx,overwrite:"auto"});
+
+							if (!recalled) {
+
+
+
+									// CLEAR THE TIMELINE, SINCE IT CAN BE DAMAGED, OR PAUSED AT A FEW PART
+									if (nextcaption.data('timeline')!=undefined)
+									   nextcaption.data('timeline').clear();
+
+									// MAKE SURE THE ANIMATION ENDS WITH A CLEANING ON MOZ TRANSFORMS
+									function animcompleted() {
+										setTimeout(function() {
+											nextcaption.css({transform:"none",'-moz-transform':'none','-webkit-transform':'none'});
+										},100)
+									}
+
+
+								   function tlstart() {
+									   nextcaption.data('timer',setTimeout(function() {
+										if (nextcaption.hasClass("fullscreenvideo"))
+											nextcaption.css({'display':'block'});
+
+									   },nextcaption.data('start')));
+								   }
+
+									var tl = new TimelineLite({smoothChildTiming:true,onStart:tlstart});
+
+
+
+									if (opt.fullScreenAlignForce == "on") {
+										//calcy = nextcaption.data('y')+offsety;
+									}
+
+									var animobject = nextcaption;
+									if (nextcaption.data('mySplitText') !=undefined) nextcaption.data('mySplitText').revert();
+
+
+									if (nextcaption.data('splitin') == "chars" || nextcaption.data('splitin') == "words" || nextcaption.data('splitin') == "lines" || nextcaption.data('splitout') == "chars" || nextcaption.data('splitout') == "words" || nextcaption.data('splitout') == "lines") {
+										if (nextcaption.find('a').length>0)
+											nextcaption.data('mySplitText',new SplitText(nextcaption.find('a'),{type:"lines,words,chars",charsClass:"tp-splitted",wordsClass:"tp-splitted",linesClass:"tp-splitted"}));
+										 else
+											nextcaption.data('mySplitText',new SplitText(nextcaption,{type:"lines,words,chars",charsClass:"tp-splitted",wordsClass:"tp-splitted",linesClass:"tp-splitted"}));
+
+										nextcaption.addClass("splitted");
+									}
+
+									if (nextcaption.data('splitin') == "chars")
+										animobject = nextcaption.data('mySplitText').chars;
+
+
+									if (nextcaption.data('splitin') == "words")
+										animobject = nextcaption.data('mySplitText').words;
+
+
+									if (nextcaption.data('splitin') == "lines")
+										animobject = nextcaption.data('mySplitText').lines;
+
+
+
+									var frm = newAnimObject();
+									var endfrm = newAnimObject();
+
+
+									if (nextcaption.data('repeat')!=undefined) repeatV = nextcaption.data('repeat');
+									if (nextcaption.data('yoyo')!=undefined) yoyoV = nextcaption.data('yoyo');
+									if (nextcaption.data('repeatdelay')!=undefined) repeatdelayV = nextcaption.data('repeatdelay');
+
+									// WHICH ANIMATION TYPE SHOULD BE USED
+									if (nextcaption.hasClass("customin")) frm = getAnimDatas(frm,nextcaption.data('customin'));
+									else
+									if (nextcaption.hasClass("randomrotate")) {
+
+												frm.scale = Math.random()*3+1;
+												frm.rotation = Math.round(Math.random()*200-100);
+												frm.x = Math.round(Math.random()*200-100);
+												frm.y = Math.round(Math.random()*200-100);
+									}
+									else
+									if (nextcaption.hasClass('lfr') || nextcaption.hasClass('skewfromright')) frm.x = 15+opt.width;
+									else
+									if (nextcaption.hasClass('lfl') || nextcaption.hasClass('skewfromleft')) frm.x = -15-imw;
+									else
+									if (nextcaption.hasClass('sfl') || nextcaption.hasClass('skewfromleftshort')) frm.x = -50;
+									else
+									if (nextcaption.hasClass('sfr') || nextcaption.hasClass('skewfromrightshort')) frm.x = 50;
+									else
+									if (nextcaption.hasClass('lft')) frm.y = -25 - imh;
+									else
+									if (nextcaption.hasClass('lfb')) frm.y = 25 + opt.height;
+									else
+									if (nextcaption.hasClass('sft')) frm.y = -50;
+									else
+									if (nextcaption.hasClass('sfb')) frm.y = 50;
+
+
+									if (nextcaption.hasClass('skewfromright') || nextcaption.hasClass('skewfromrightshort')) frm.skewX = -85
+									else
+									if (nextcaption.hasClass('skewfromleft') || nextcaption.hasClass('skewfromleftshort')) frm.skewX =  85
+
+
+									if (nextcaption.hasClass("fade") || nextcaption.hasClass('sft') || nextcaption.hasClass('sfl') || nextcaption.hasClass('sfb') || nextcaption.hasClass('skewfromleftshort')  || nextcaption.hasClass('sfr') || nextcaption.hasClass('skewfromrightshort'))
+										frm.opacity = 0;
+									
+									// FOR SAFARI WE NEED TO REMOVE 3D ROTATIONS
+									if (get_browser().toLowerCase()=="safari") {
+										frm.rotationX=0;frm.rotationY=0;
+									}
+
+									var elemdelay = (nextcaption.data('elementdelay') == undefined) ? 0 : nextcaption.data('elementdelay');
+									endfrm.ease = frm.ease = (nextcaption.data('easing') == undefined) ? Power1.easeInOut : nextcaption.data('easing');
+
+
+									// DISTANCES SHOULD BE RESIZED ALSO
+
+									frm.data = new Object();
+									frm.data.oldx = frm.x;
+									frm.data.oldy = frm.y;
+
+									endfrm.data = new Object();
+									endfrm.data.oldx = endfrm.x;
+									endfrm.data.oldy = endfrm.y;
+
+									frm.x = frm.x * xbw;
+									frm.y = frm.y * xbw;
+
+									var newtl = new TimelineLite();
+
+
+
+									// CHANGE to TweenLite.  if Yoyo and Repeat is used. Dont forget to laod the Right Tools for it !!
+									if (nextcaption.hasClass("customin")) {
+										  if (animobject != nextcaption)
+											  tl.add(TweenLite.set(nextcaption, { opacity:1,scaleX:1,scaleY:1,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,z:0,x:0,y:0,visibility:'visible',opacity:1,delay:0,overwrite:"all"}));
+										  frm.visibility = "hidden";
+										  endfrm.visibility = "visible";
+										  endfrm.overwrite = "all";
+										  endfrm.opacity = 1;
+										  endfrm.onComplete = animcompleted();
+										  endfrm.delay = mdelay;
+
+										  tl.add(newtl.staggerFromTo(animobject,mspeed,frm,endfrm,elemdelay),"frame0");
+
+									} else {
+
+											frm.visibility = "visible";
+											frm.transformPerspective = 600;
+											if (animobject != nextcaption)
+											  tl.add(TweenLite.set(nextcaption, { opacity:1,scaleX:1,scaleY:1,rotationX:0,rotationY:0,rotationZ:0,skewX:0,skewY:0,z:0,x:0,y:0,visibility:'visible',opacity:1,delay:0,overwrite:"all"}));
+
+											endfrm.visibility = "visible";
+											endfrm.delay = mdelay;
+											endfrm.onComplete = animcompleted();
+											endfrm.opacity = 1;
+											if (nextcaption.hasClass("randomrotate") && animobject != nextcaption) {
+
+												for (var i=0;i<animobject.length;i++) {
+													var obj =new Object();
+													var endobj = new Object();
+													jQuery.extend(obj,frm);
+													jQuery.extend(endobj,endfrm);
+													frm.scale = Math.random()*3+1;
+													frm.rotation = Math.round(Math.random()*200-100);
+													frm.x = Math.round(Math.random()*200-100);
+													frm.y = Math.round(Math.random()*200-100);
+
+													if (i!=0) endobj.delay = mdelay + (i*elemdelay);
+
+													
+													tl.append(TweenLite.fromTo(animobject[i],mspeed,obj,endobj),"frame0");
+												}
+
+
+
+											}	else
+											tl.add(newtl.staggerFromTo(animobject,mspeed,frm,endfrm,elemdelay),"frame0");
+											//tl.add(TweenLite.fromTo(nextcaption,mspeed,frm,endfrm),"frame0");
+									}
+
+									// SAVE IT TO NCAPTION BEFORE NEW STEPS WILL BE ADDED
+									nextcaption.data('timeline',tl);
+
+									// FURTHER ANIMATIONS IN CASE THERE ARE MORE THAN ONE STEP IN THE ANIMATION CHAIN
+									var frames = new Array();
+									if (nextcaption.data('frames')!=undefined) {
+										var rowtext = nextcaption.data('frames');
+										rowtext = rowtext.replace(/\s+/g, '');
+										rowtext = rowtext.replace("{","");
+										var spframes = rowtext.split('}');
+										jQuery.each(spframes,function(index,spframe){
+											if (spframe.length>0) {
+												var params = getAnimSteps(spframe);
+
+												addMoveCaption(nextcaption,opt,params,"frame"+(index+10),xbw)
+
+											}
+										})
+									} // END OF ANIMATION STEPS
+
+									tl = nextcaption.data('timeline');
+
+									// IF THERE IS ANY EXIT ANIM DEFINED
+									if (nextcaption.data('end')!=undefined) {
+
+										endMoveCaption(nextcaption,opt,nextcaption.data('end')/1000,frm,"frame99",xbw);
+									} else {
+										endMoveCaption(nextcaption,opt,999999,frm,"frame99",xbw);
+									}
+
+									// SAVE THE TIMELINE IN DOM ELEMENT
+									tl = nextcaption.data('timeline');
+									nextcaption.data('timeline',tl);
+
+
+							 }
+						  }
+
+						  if (recalled) {
+							  		if (nextcaption.data('timeline') != undefined) {
+								  		var tweens = nextcaption.data('timeline').getTweensOf();
+								  		jQuery.each(tweens,function(index,tween) {
+									  		if (tween.vars.data != undefined) {
+									  			var newx =  tween.vars.data.oldx * xbw;
+									  			var newy =  tween.vars.data.oldy * xbw;
+									  			if (tween.progress() !=1 && tween.progress()!=0) {
+									  				try{
+											  			//tween.updateTo({x:newx, y:newy},true);
+											  			tween.vars.x = newx;
+											  			tween.vary.y = newy;
+											  		  } catch(e) {
+
+											  		  }
+										  		} else {
+										  			if (tween.progress()==1) {
+											  				TweenLite.set(tween.target,{x:newx,y:newy});
+											  		}
+											  	}
+									  		}
+								  		})
+								  	}
+						  }
+					})
+
+						var bt=jQuery('body').find('#'+opt.container.attr('id')).find('.tp-bannertimer');
+						bt.data('opt',opt);
+
+
+				}
+
+
+				function get_browser(){
+				    var N=navigator.appName, ua=navigator.userAgent, tem;
+				    var M=ua.match(/(opera|chrome|safari|firefox|msie)\/?\s*(\.?\d+(\.\d+)*)/i);
+				    if(M && (tem= ua.match(/version\/([\.\d]+)/i))!= null) M[2]= tem[1];
+				    M=M? [M[1], M[2]]: [N, navigator.appVersion, '-?'];
+				    return M[0];
+				    }
+				function get_browser_version(){
+				    var N=navigator.appName, ua=navigator.userAgent, tem;
+				    var M=ua.match(/(opera|chrome|safari|firefox|msie)\/?\s*(\.?\d+(\.\d+)*)/i);
+				    if(M && (tem= ua.match(/version\/([\.\d]+)/i))!= null) M[2]= tem[1];
+				    M=M? [M[1], M[2]]: [N, navigator.appVersion, '-?'];
+				    return M[1];
+				    }
+
+				/////////////////////////////////////////////////////////////////
+				//	-	CALCULATE THE RESPONSIVE SIZES OF THE CAPTIONS	-	  //
+				/////////////////////////////////////////////////////////////////
+				function calcCaptionResponsive(nc,opt) {
+								if (nc.data('fsize') == undefined) nc.data('fsize',parseInt(nc.css('font-size'),0) || 0);
+								if (nc.data('pt') == undefined) nc.data('pt',parseInt(nc.css('paddingTop'),0) || 0);
+								if (nc.data('pb') == undefined) nc.data('pb',parseInt(nc.css('paddingBottom'),0) || 0);
+								if (nc.data('pl') == undefined) nc.data('pl',parseInt(nc.css('paddingLeft'),0) || 0);
+								if (nc.data('pr') == undefined) nc.data('pr',parseInt(nc.css('paddingRight'),0) || 0);
+
+								if (nc.data('mt') == undefined) nc.data('mt',parseInt(nc.css('marginTop'),0) || 0);
+								if (nc.data('mb') == undefined) nc.data('mb',parseInt(nc.css('marginBottom'),0) || 0);
+								if (nc.data('ml') == undefined) nc.data('ml',parseInt(nc.css('marginLeft'),0) || 0);
+								if (nc.data('mr') == undefined) nc.data('mr',parseInt(nc.css('marginRight'),0) || 0);
+
+								if (nc.data('bt') == undefined) nc.data('bt',parseInt(nc.css('borderTopWidth'),0) || 0);
+								if (nc.data('bb') == undefined) nc.data('bb',parseInt(nc.css('borderBottomWidth'),0) || 0);
+								if (nc.data('bl') == undefined) nc.data('bl',parseInt(nc.css('borderLeftWidth'),0) || 0);
+								if (nc.data('br') == undefined) nc.data('br',parseInt(nc.css('borderRightWidth'),0) || 0);
+
+								if (nc.data('ls') == undefined) nc.data('ls',parseInt(nc.css('letterSpacing'),0) || 0);
+
+								if (nc.data('lh') == undefined) nc.data('lh',parseInt(nc.css('lineHeight'),0) || 0);
+								if (nc.data('minwidth') == undefined) nc.data('minwidth',parseInt(nc.css('minWidth'),0) || 0);
+								if (nc.data('minheight') == undefined) nc.data('minheight',parseInt(nc.css('minHeight'),0) || 0);
+								if (nc.data('maxwidth') == undefined) nc.data('maxwidth',parseInt(nc.css('maxWidth'),0) || "none");
+								if (nc.data('maxheight') == undefined) nc.data('maxheight',parseInt(nc.css('maxHeight'),0) || "none");
+
+								if (nc.data('wan') == undefined) nc.data('wan',nc.css("-webkit-transition"));
+								if (nc.data('moan') == undefined) nc.data('moan',nc.css("-moz-animation-transition"));
+								if (nc.data('man') == undefined) nc.data('man',nc.css("-ms-animation-transition"));
+								if (nc.data('ani') == undefined) nc.data('ani',nc.css("transition"));
+
+
+
+
+
+								if (!nc.hasClass("tp-splitted")) {
+
+
+										nc.css("-webkit-transition", "none");
+									    nc.css("-moz-transition", "none");
+									    nc.css("-ms-transition", "none");
+									    nc.css("transition", "none");
+
+										TweenLite.set(nc,{
+														 fontSize: Math.round((nc.data('fsize') * opt.bw))+"px",
+
+														 letterSpacing:Math.floor((nc.data('ls') * opt.bw))+"px",
+
+														 paddingTop: Math.round((nc.data('pt') * opt.bh)) + "px",
+														 paddingBottom: Math.round((nc.data('pb') * opt.bh)) + "px",
+														 paddingLeft: Math.round((nc.data('pl') * opt.bw)) + "px",
+														 paddingRight: Math.round((nc.data('pr') * opt.bw)) + "px",
+
+														 marginTop: (nc.data('mt') * opt.bh) + "px",
+														 marginBottom: (nc.data('mb') * opt.bh) + "px",
+														 marginLeft: (nc.data('ml') * opt.bw) + "px",
+														 marginRight: (nc.data('mr') * opt.bw) + "px",
+
+														 borderTopWidth: Math.round((nc.data('bt') * opt.bh)) + "px",
+														 borderBottomWidth: Math.round((nc.data('bb') * opt.bh)) + "px",
+														 borderLeftWidth: Math.round((nc.data('bl') * opt.bw)) + "px",
+														 borderRightWidth: Math.round((nc.data('br') * opt.bw)) + "px",
+
+														 lineHeight: Math.round((nc.data('lh') * opt.bh)) + "px",
+														 minWidth:(nc.data('minwidth') * opt.bw) + "px",
+														 minHeight:(nc.data('minheight') * opt.bh) + "px",
+														 overwrite:"auto"
+										});
+										setTimeout(function() {
+											nc.css("-webkit-transition", nc.data('wan'));
+										    nc.css("-moz-transition", nc.data('moan'));
+										    nc.css("-ms-transition", nc.data('man'));
+										    nc.css("transition", nc.data('ani'));
+
+										},30);
+
+										//konsole.log(nc.data('maxwidth')+"  "+nc.data('maxheight'));
+										if (nc.data('maxheight')!='none')
+											nc.css({'maxHeight':(nc.data('maxheight') * opt.bh) + "px"});
+
+
+										if (nc.data('maxwidth')!='none')
+											nc.css({'maxWidth':(nc.data('maxwidth') * opt.bw) + "px"});
+								}
+						}
+
+
+				//////////////////////////
+				//	REMOVE THE CAPTIONS //
+				/////////////////////////
+				function removeTheCaptions(actli,opt) {
+
+
+						actli.find('.tp-caption').each(function(i) {
+							var nextcaption=jQuery(this); //actli.find('.tp-caption:eq('+i+')');
+
+							if (nextcaption.find('iframe').length>0) {
+															// VIMEO VIDEO PAUSE
+															try {
+																var ifr = nextcaption.find('iframe');
+																var id = ifr.attr('id');
+																var froogaloop = $f(id);
+																froogaloop.api("pause");
+																clearTimeout(nextcaption.data('timerplay'));
+															} catch(e) {}
+															//YOU TUBE PAUSE
+															try {
+																var player=nextcaption.data('player');
+																player.stopVideo();
+																clearTimeout(nextcaption.data('timerplay'));
+															} catch(e) {}
+														}
+
+							// IF HTML5 VIDEO IS EMBEDED
+							if (nextcaption.find('video').length>0) {
+											try{
+												nextcaption.find('video').each(function(i) {
+													var html5vid = jQuery(this).parent();
+													var videoID =html5vid.attr('id');
+													clearTimeout(html5vid.data('timerplay'));
+													var video = this;
+													video.pause();
+												})
+											}catch(e) {}
+										} // END OF VIDEO JS FUNCTIONS
+							try {
+
+									//var tl = TimelineLite.exportRoot();
+									var tl = nextcaption.data('timeline');
+									var endstarts = tl.getLabelTime("frame99");
+									var curtime = tl.time();
+									if (endstarts>curtime) {
+
+										// WE NEED TO STOP ALL OTHER NIMATIONS
+										var tweens = tl.getTweensOf(nextcaption);
+										jQuery.each(tweens,function(index,tw) {
+
+											if (index!=0)
+												tw.pause();
+										});
+										tl.play("frame99");
+									}
+
+								} catch(e) {}
+
+
+
+						});
+				}
+
+				//////////////////////////////
+				//	MOVE THE CAPTIONS  //
+				////////////////////////////
+				function addMoveCaption(nextcaption,opt,params,frame,downscale) {
+							var tl = nextcaption.data('timeline');
+
+							var newtl = new TimelineLite();
+
+							var animobject = nextcaption;
+
+							if (params.typ == "chars") animobject = nextcaption.data('mySplitText').chars;
+							else
+							if (params.typ == "words") animobject = nextcaption.data('mySplitText').words;
+							else
+							if (params.typ == "lines") animobject = nextcaption.data('mySplitText').lines;
+							params.animation.ease = params.ease;
+
+							if (params.animation.rotationZ !=undefined) params.animation.rotation = params.animation.rotationZ;
+							params.animation.data = new Object();
+							params.animation.data.oldx = params.animation.x;
+							params.animation.data.oldy = params.animation.y;
+
+							params.animation.x = params.animation.x * downscale;
+							params.animation.y = params.animation.y * downscale;
+
+
+							tl.add(newtl.staggerTo(animobject,params.speed,params.animation,params.elementdelay),params.start);
+							tl.addLabel(frame,params.start);
+
+							nextcaption.data('timeline',tl);
+
+				}
+				//////////////////////////////
+				//	MOVE OUT THE CAPTIONS  //
+				////////////////////////////
+				function endMoveCaption(nextcaption,opt,mdelay,backwards,frame,downscale) {
+
+									var tl = nextcaption.data('timeline');
+									var newtl = new TimelineLite();
+
+									var frm = newAnimObject();
+									var mspeed= (nextcaption.data('endspeed') == undefined) ? nextcaption.data('speed') : nextcaption.data('endspeed');
+									frm.ease = (nextcaption.data('endeasing') == undefined) ? Power1.easeInOut : nextcaption.data('endeasing');
+
+									mspeed = mspeed/1000;
+
+
+									if (nextcaption.hasClass('ltr') ||
+										nextcaption.hasClass('ltl') ||
+										nextcaption.hasClass('str') ||
+										nextcaption.hasClass('stl') ||
+										nextcaption.hasClass('ltt') ||
+										nextcaption.hasClass('ltb') ||
+										nextcaption.hasClass('stt') ||
+										nextcaption.hasClass('stb') ||
+										nextcaption.hasClass('skewtoright') ||
+										nextcaption.hasClass('skewtorightshort') ||
+										nextcaption.hasClass('skewtoleft') ||
+										nextcaption.hasClass('skewtoleftshort') ||
+										nextcaption.hasClass('fadeout') ||
+										nextcaption.hasClass("randomrotateout"))
+									{
+
+										if (nextcaption.hasClass('skewtoright') || nextcaption.hasClass('skewtorightshort')) frm.skewX = 35
+										else
+										if (nextcaption.hasClass('skewtoleft') || nextcaption.hasClass('skewtoleftshort')) frm.skewX =  -35
+
+
+										if (nextcaption.hasClass('ltr') || nextcaption.hasClass('skewtoright'))
+											frm.x=opt.width+60;
+										else if (nextcaption.hasClass('ltl') || nextcaption.hasClass('skewtoleft'))
+											frm.x=0-(opt.width+60);
+										else if (nextcaption.hasClass('ltt'))
+											frm.y=0-(opt.height+60);
+										else if (nextcaption.hasClass('ltb'))
+											frm.y=opt.height+60;
+										else if (nextcaption.hasClass('str') || nextcaption.hasClass('skewtorightshort')) {
+											frm.x=50;frm.opacity=0;
+										} else if (nextcaption.hasClass('stl') || nextcaption.hasClass('skewtoleftshort')) {
+											frm.x=-50;frm.opacity=0;
+										} else if (nextcaption.hasClass('stt')) {
+											frm.y=-50;frm.opacity=0;
+										} else if (nextcaption.hasClass('stb')) {
+											frm.y=50;frm.opacity=0;
+										} else if (nextcaption.hasClass("randomrotateout")) {
+											frm.x = Math.random()*opt.width;
+											frm.y = Math.random()*opt.height;
+											frm.scale = Math.random()*2+0.3;
+											frm.rotation = Math.random()*360-180;
+											frm.opacity = 0;
+										} else if (nextcaption.hasClass('fadeout')) {
+											frm.opacity = 0;
+										}
+
+										if (nextcaption.hasClass('skewtorightshort')) frm.x = 270;
+										else
+										if (nextcaption.hasClass('skewtoleftshort')) frm.x =  -270
+										frm.data = new Object();
+										frm.data.oldx = frm.x;
+										frm.data.oldy = frm.y;
+										frm.x = frm.x * downscale;
+										frm.y = frm.y * downscale;
+
+										frm.overwrite="auto";
+										var animobject = nextcaption;
+										var animobject = nextcaption;
+										if (nextcaption.data('splitout') == "chars") animobject = nextcaption.data('mySplitText').chars;
+										else
+										if (nextcaption.data('splitout') == "words") animobject = nextcaption.data('mySplitText').words;
+										else
+										if (nextcaption.data('splitout') == "lines") animobject = nextcaption.data('mySplitText').lines;
+										var elemdelay = (nextcaption.data('endelementdelay') == undefined) ? 0 : nextcaption.data('endelementdelay');
+										//tl.add(TweenLite.to(nextcaption,mspeed,frm),mdelay);
+										tl.add(newtl.staggerTo(animobject,mspeed,frm,elemdelay),mdelay);
+
+									}
+
+									else
+
+									if (nextcaption.hasClass("customout")) {
+
+										frm = getAnimDatas(frm,nextcaption.data('customout'));
+										var animobject = nextcaption;
+										if (nextcaption.data('splitout') == "chars") animobject = nextcaption.data('mySplitText').chars;
+										else
+										if (nextcaption.data('splitout') == "words") animobject = nextcaption.data('mySplitText').words;
+										else
+										if (nextcaption.data('splitout') == "lines") animobject = nextcaption.data('mySplitText').lines;
+
+										var elemdelay = (nextcaption.data('endelementdelay') == undefined) ? 0 : nextcaption.data('endelementdelay');
+										frm.onStart = function() {
+
+																 TweenLite.set(nextcaption,{
+																	  transformPerspective:frm.transformPerspective,
+																	  transformOrigin:frm.transformOrigin,
+																	  overwrite:"auto"
+																  });
+										}
+
+										frm.data = new Object();
+										frm.data.oldx = frm.x;
+										frm.data.oldy = frm.y;
+
+										frm.x = frm.x * downscale;
+										frm.y = frm.y * downscale;
+
+										tl.add(newtl.staggerTo(animobject,mspeed,frm,elemdelay),mdelay);
+									}
+
+									else {
+										backwards.delay = 0;
+										tl.add(TweenLite.to(nextcaption,mspeed,backwards),mdelay);
+									}
+
+
+								tl.addLabel(frame,mdelay);
+								nextcaption.data('timeline',tl);
+			}
+
+		///////////////////////////
+		//	REMOVE THE LISTENERS //
+		///////////////////////////
+		function removeAllListeners(container,opt) {
+			container.children().each(function() {
+			  try{ jQuery(this).die('click'); } catch(e) {}
+			  try{ jQuery(this).die('mouseenter');} catch(e) {}
+			  try{ jQuery(this).die('mouseleave');} catch(e) {}
+			  try{ jQuery(this).unbind('hover');} catch(e) {}
+			})
+			try{ container.die('click','mouseenter','mouseleave');} catch(e) {}
+			clearInterval(opt.cdint);
+			container=null;
+
+
+
+		}
+
+		///////////////////////////
+		//	-	COUNTDOWN	-	//
+		/////////////////////////
+		function countDown(container,opt) {
+			opt.cd=0;
+			opt.loop=0;
+			if (opt.stopAfterLoops!=undefined && opt.stopAfterLoops>-1)
+					opt.looptogo=opt.stopAfterLoops;
+			else
+				opt.looptogo=9999999;
+
+			if (opt.stopAtSlide!=undefined && opt.stopAtSlide>-1)
+					opt.lastslidetoshow=opt.stopAtSlide;
+			else
+					opt.lastslidetoshow=999;
+
+			opt.stopLoop="off";
+
+			if (opt.looptogo==0) opt.stopLoop="on";
+
+
+			if (opt.slideamount >1 && !(opt.stopAfterLoops==0 && opt.stopAtSlide==1) ) {
+					var bt=container.find('.tp-bannertimer');
+
+
+					// LISTENERS  //container.trigger('stoptimer');
+					container.on('stoptimer',function() {
+						bt.data('tween').pause();
+						if (opt.hideTimerBar=="on") bt.css({visibility:"hidden"});
+
+					});
+					container.on('starttimer',function() {
+						if (opt.conthover!=1 && opt.videoplaying!=true && opt.width>opt.hideSliderAtLimit && opt.bannertimeronpause != true && opt.overnav !=true)
+							if (opt.stopLoop=="on" && opt.next==opt.lastslidetoshow-1)
+							{
+							   // NOTHING
+							}
+							else {
+								bt.css({visibility:"visible"});
+								bt.data('tween').play();
+							}
+
+							if (opt.hideTimerBar=="on") bt.css({visibility:"hidden"});
+					});
+					container.on('restarttimer',function() {
+						if (opt.stopLoop=="on" && opt.next==opt.lastslidetoshow-1)
+							{
+							   // NOTHING
+							}
+							else {
+								bt.css({visibility:"visible"});
+								bt.data('tween',TweenLite.fromTo(bt,opt.delay/1000,{width:"0%"},{width:"100%",ease:Linear.easeNone,onComplete:countDownNext,delay:1}));
+
+							}
+							if (opt.hideTimerBar=="on") bt.css({visibility:"hidden"});
+					});
+
+					container.on('nulltimer',function() {
+
+							bt.data('tween').pause(0);
+							if (opt.hideTimerBar=="on") bt.css({visibility:"hidden"});
+
+					});
+
+
+
+					function countDownNext() {
+						if (jQuery('body').find(container).length==0) {
+							removeAllListeners(container,opt);
+							clearInterval(opt.cdint);
+						}
+
+						//STATE OF API CHANGED -> MOVE TO AIP BETTER
+						if (container.data('conthover-changed') == 1) {
+							opt.conthover=	container.data('conthover');
+							container.data('conthover-changed',0);
+						}
+
+						// SWAP TO NEXT BANNER
+						opt.act=opt.next;
+						opt.next=opt.next+1;
+						if (opt.next>container.find('>ul >li').length-1) {
+								opt.next=0;
+								opt.looptogo=opt.looptogo-1;
+
+								if (opt.looptogo<=0) {
+										opt.stopLoop="on";
+
+								}
+							}
+
+						// STOP TIMER IF NO LOOP NO MORE NEEDED.
+
+						if (opt.stopLoop=="on" && opt.next==opt.lastslidetoshow-1) {
+								container.find('.tp-bannertimer').css({'visibility':'hidden'});
+								container.trigger('revolution.slide.onstop');
+						} else {
+							bt.data('tween').restart();
+						}
+
+						// SWAP THE SLIDES
+						swapSlide(container,opt);
+
+					}
+
+					bt.data('tween',TweenLite.fromTo(bt,opt.delay/1000,{width:"0%"},{width:"100%",ease:Linear.easeNone,onComplete:countDownNext,delay:1}));
+					bt.data('opt',opt);
+
+
+					container.hover(
+						function() {
+
+							if (opt.onHoverStop=="on" && (!is_mobile())) {
+								container.trigger('stoptimer');
+
+								container.trigger('revolution.slide.onpause');
+								var nextsh = container.find('>ul >li:eq('+opt.next+') .slotholder');
+								nextsh.find('.defaultimg').each(function() {
+									var dimg = jQuery(this);
+									if (dimg.data('kenburn')!=undefined)
+									   dimg.data('kenburn').pause();
+								});
+							}
+						},
+						function() {
+							if (container.data('conthover')!=1) {
+								container.trigger('revolution.slide.onresume');
+								container.trigger('starttimer');
+
+								var nextsh = container.find('>ul >li:eq('+opt.next+') .slotholder');
+								nextsh.find('.defaultimg').each(function() {
+									var dimg = jQuery(this);
+									if (dimg.data('kenburn')!=undefined)
+									   dimg.data('kenburn').play();
+								});
+							}
+						});
+			}
+		}
+
+
+
+})(jQuery);
+
+
+// SOME ERROR MESSAGES IN CASE THE PLUGIN CAN NOT BE LOADED
+function revslider_showDoubleJqueryError(sliderID) {
+	var errorMessage = "Revolution Slider Error: You have some jquery.js library include that comes after the revolution files js include.";
+	errorMessage += "<br> This includes make eliminates the revolution slider libraries, and make it not work.";
+	errorMessage += "<br><br> To fix it you can:<br>&nbsp;&nbsp;&nbsp; 1. In the Slider Settings -> Troubleshooting set option:  <strong><b>Put JS Includes To Body</b></strong> option to true.";
+	errorMessage += "<br>&nbsp;&nbsp;&nbsp; 2. Find the double jquery.js include and remove it.";
+	errorMessage = "<span style='font-size:16px;color:#BC0C06;'>" + errorMessage + "</span>"
+		jQuery(sliderID).show().html(errorMessage);
+}
+
+/*!
+ * VERSION: beta 0.2.3
+ * DATE: 2013-07-10
+ * UPDATES AND DOCS AT: http://www.greensock.com
+ *
+ * @license Copyright (c) 2008-2013, GreenSock. All rights reserved.
+ * SplitText is a Club GreenSock membership benefit; You must have a valid membership to use
+ * this code without violating the terms of use. Visit http://www.greensock.com/club/ to sign up or get more details.
+ * This work is subject to the software agreement that was issued with your membership.
+ *
+ * @author: Jack Doyle, jack@greensock.com
+ */
+(function(t){"use strict";var e=t.GreenSockGlobals||t,i=function(t){var i,s=t.split("."),r=e;for(i=0;s.length>i;i++)r[s[i]]=r=r[s[i]]||{};return r},s=i("com.greensock.utils"),r=function(t){var e=t.nodeType,i="";if(1===e||9===e||11===e){if("string"==typeof t.textContent)return t.textContent;for(t=t.firstChild;t;t=t.nextSibling)i+=r(t)}else if(3===e||4===e)return t.nodeValue;return i},n=document,a=n.defaultView?n.defaultView.getComputedStyle:function(){},o=/([A-Z])/g,h=function(t,e,i,s){var r;return(i=i||a(t,null))?(t=i.getPropertyValue(e.replace(o,"-$1").toLowerCase()),r=t||i.length?t:i[e]):t.currentStyle&&(i=t.currentStyle,r=i[e]),s?r:parseInt(r,10)||0},l=function(t){return t.length&&t[0]&&(t[0].nodeType&&t[0].style&&!t.nodeType||t[0].length&&t[0][0])?!0:!1},_=function(t){var e,i,s,r=[],n=t.length;for(e=0;n>e;e++)if(i=t[e],l(i))for(s=i.length,s=0;i.length>s;s++)r.push(i[s]);else r.push(i);return r},u=")eefec303079ad17405c",c=/(?:<br>|<br\/>|<br \/>)/gi,p=n.all&&!n.addEventListener,f="<div style='position:relative;display:inline-block;"+(p?"*display:inline;*zoom:1;'":"'"),m=function(t){t=t||"";var e=-1!==t.indexOf("++"),i=1;return e&&(t=t.split("++").join("")),function(){return f+(t?" class='"+t+(e?i++:"")+"'>":">")}},d=s.SplitText=e.SplitText=function(t,e){if("string"==typeof t&&(t=d.selector(t)),!t)throw"cannot split a null element.";this.elements=l(t)?_(t):[t],this.chars=[],this.words=[],this.lines=[],this._originals=[],this.vars=e||{},this.split(e)},g=function(t,e,i,s,o){c.test(t.innerHTML)&&(t.innerHTML=t.innerHTML.replace(c,u));var l,_,p,f,d,g,v,y,T,w,b,x,P,S=r(t),C=e.type||e.split||"chars,words,lines",k=-1!==C.indexOf("lines")?[]:null,R=-1!==C.indexOf("words"),A=-1!==C.indexOf("chars"),D="absolute"===e.position||e.absolute===!0,O=D?"&#173; ":" ",M=-999,L=a(t),I=h(t,"paddingLeft",L),E=h(t,"borderBottomWidth",L)+h(t,"borderTopWidth",L),N=h(t,"borderLeftWidth",L)+h(t,"borderRightWidth",L),F=h(t,"paddingTop",L)+h(t,"paddingBottom",L),U=h(t,"paddingLeft",L)+h(t,"paddingRight",L),X=h(t,"textAlign",L,!0),z=t.clientHeight,B=t.clientWidth,j=S.length,Y="</div>",q=m(e.wordsClass),V=m(e.charsClass),Q=-1!==(e.linesClass||"").indexOf("++"),G=e.linesClass;for(Q&&(G=G.split("++").join("")),p=q(),f=0;j>f;f++)g=S.charAt(f),")"===g&&S.substr(f,20)===u?(p+=Y+"<BR/>",f!==j-1&&(p+=" "+q()),f+=19):" "===g&&" "!==S.charAt(f-1)&&f!==j-1?(p+=Y,f!==j-1&&(p+=O+q())):p+=A&&" "!==g?V()+g+"</div>":g;for(t.innerHTML=p+Y,d=t.getElementsByTagName("*"),j=d.length,v=[],f=0;j>f;f++)v[f]=d[f];if(k||D)for(f=0;j>f;f++)y=v[f],_=y.parentNode===t,(_||D||A&&!R)&&(T=y.offsetTop,k&&_&&T!==M&&"BR"!==y.nodeName&&(l=[],k.push(l),M=T),D&&(y._x=y.offsetLeft,y._y=T,y._w=y.offsetWidth,y._h=y.offsetHeight),k&&(R!==_&&A||(l.push(y),y._x-=I),_&&f&&(v[f-1]._wordEnd=!0)));for(f=0;j>f;f++)y=v[f],_=y.parentNode===t,"BR"!==y.nodeName?(D&&(b=y.style,R||_||(y._x+=y.parentNode._x,y._y+=y.parentNode._y),b.left=y._x+"px",b.top=y._y+"px",b.position="absolute",b.display="block",b.width=y._w+1+"px",b.height=y._h+"px"),R?_?s.push(y):A&&i.push(y):_?(t.removeChild(y),v.splice(f--,1),j--):!_&&A&&(T=!k&&!D&&y.nextSibling,t.appendChild(y),T||t.appendChild(n.createTextNode(" ")),i.push(y))):k||D?(t.removeChild(y),v.splice(f--,1),j--):R||t.appendChild(y);if(k){for(D&&(w=n.createElement("div"),t.appendChild(w),x=w.offsetWidth+"px",T=w.offsetParent===t?0:t.offsetLeft,t.removeChild(w)),b=t.style.cssText,t.style.cssText="display:none;";t.firstChild;)t.removeChild(t.firstChild);for(P=!D||!R&&!A,f=0;k.length>f;f++){for(l=k[f],w=n.createElement("div"),w.style.cssText="display:block;text-align:"+X+";position:"+(D?"absolute;":"relative;"),G&&(w.className=G+(Q?f+1:"")),o.push(w),j=l.length,d=0;j>d;d++)"BR"!==l[d].nodeName&&(y=l[d],w.appendChild(y),P&&(y._wordEnd||R)&&w.appendChild(n.createTextNode(" ")),D&&(0===d&&(w.style.top=y._y+"px",w.style.left=I+T+"px"),y.style.top="0px",T&&(y.style.left=y._x-T+"px")));R||A||(w.innerHTML=r(w).split(String.fromCharCode(160)).join(" ")),D&&(w.style.width=x,w.style.height=y._h+"px"),t.appendChild(w)}t.style.cssText=b}D&&(z>t.clientHeight&&(t.style.height=z-F+"px",z>t.clientHeight&&(t.style.height=z+E+"px")),B>t.clientWidth&&(t.style.width=B-U+"px",B>t.clientWidth&&(t.style.width=B+N+"px")))},v=d.prototype;v.split=function(t){
+var this$1 = this;
+this.isSplit&&this.revert(),this.vars=t||this.vars,this._originals.length=this.chars.length=this.words.length=this.lines.length=0;for(var e=0;this.elements.length>e;e++)this$1._originals[e]=this$1.elements[e].innerHTML,g(this$1.elements[e],this$1.vars,this$1.chars,this$1.words,this$1.lines);return this.isSplit=!0,this},v.revert=function(){
+var this$1 = this;
+if(!this._originals)throw"revert() call wasn't scoped properly.";for(var t=this._originals.length;--t>-1;)this$1.elements[t].innerHTML=this$1._originals[t];return this.chars=[],this.words=[],this.lines=[],this.isSplit=!1,this},d.selector=t.$||t.jQuery||function(e){return t.$?(d.selector=t.$,t.$(e)):n?n.getElementById("#"===e.charAt(0)?e.substr(1):e):e}})(window||{});
+
+
+/***/ },
+/* 9 */
+/***/ function(module, exports, __webpack_require__) {
+
+var __WEBPACK_AMD_DEFINE_FACTORY__, __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;!function(a){"use strict"; true?!(__WEBPACK_AMD_DEFINE_ARRAY__ = [__webpack_require__(0)], __WEBPACK_AMD_DEFINE_FACTORY__ = (a), __WEBPACK_AMD_DEFINE_RESULT__ = (typeof __WEBPACK_AMD_DEFINE_FACTORY__ === 'function' ? (__WEBPACK_AMD_DEFINE_FACTORY__.apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__)) : __WEBPACK_AMD_DEFINE_FACTORY__), __WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__)):a(jQuery)}(function(a){"use strict";var b=window.Slick||{};b=function(){function c(c,d){var f,g,e=this;if(e.defaults={accessibility:!0,arrows:!0,autoplay:!1,autoplaySpeed:3e3,centerMode:!1,centerPadding:"50px",cssEase:"ease",customPaging:function(a,b){return'<button type="button">'+(b+1)+"</button>"},dots:!1,draggable:!0,easing:"linear",fade:!1,infinite:!0,lazyLoad:"ondemand",onBeforeChange:null,onAfterChange:null,onInit:null,onReInit:null,pauseOnHover:!0,responsive:null,slide:"div",slidesToShow:1,slidesToScroll:1,speed:300,swipe:!0,touchMove:!0,touchThreshold:5,useCSS:!0,vertical:!1},e.initials={animating:!1,autoPlayTimer:null,currentSlide:0,currentLeft:null,direction:1,$dots:null,listWidth:null,listHeight:null,loadIndex:0,$nextArrow:null,$prevArrow:null,slideCount:null,slideWidth:null,$slideTrack:null,$slides:null,sliding:!1,slideOffset:0,swipeLeft:null,$list:null,touchObject:{},transformsEnabled:!1},a.extend(e,e.initials),e.activeBreakpoint=null,e.animType=null,e.animProp=null,e.breakpoints=[],e.breakpointSettings=[],e.cssTransitions=!1,e.paused=!1,e.positionProp=null,e.$slider=a(c),e.$slidesCache=null,e.transformType=null,e.transitionType=null,e.windowWidth=0,e.windowTimer=null,e.options=a.extend({},e.defaults,d),e.originalSettings=e.options,f=e.options.responsive||null,f&&f.length>-1){for(g in f)f.hasOwnProperty(g)&&(e.breakpoints.push(f[g].breakpoint),e.breakpointSettings[f[g].breakpoint]=f[g].settings);e.breakpoints.sort(function(a,b){return b-a})}e.autoPlay=a.proxy(e.autoPlay,e),e.autoPlayClear=a.proxy(e.autoPlayClear,e),e.changeSlide=a.proxy(e.changeSlide,e),e.setPosition=a.proxy(e.setPosition,e),e.swipeHandler=a.proxy(e.swipeHandler,e),e.dragHandler=a.proxy(e.dragHandler,e),e.keyHandler=a.proxy(e.keyHandler,e),e.autoPlayIterator=a.proxy(e.autoPlayIterator,e),e.instanceUid=b++,e.init()}var b=0;return c}(),b.prototype.addSlide=function(b,c,d){var e=this;if("boolean"==typeof c)d=c,c=null;else if(0>c||c>=e.slideCount)return!1;e.unload(),"number"==typeof c?0===c&&0===e.$slides.length?a(b).appendTo(e.$slideTrack):d?a(b).insertBefore(e.$slides.eq(c)):a(b).insertAfter(e.$slides.eq(c)):d===!0?a(b).prependTo(e.$slideTrack):a(b).appendTo(e.$slideTrack),e.$slides=e.$slideTrack.children(this.options.slide),e.$slideTrack.children(this.options.slide).remove(),e.$slideTrack.append(e.$slides),e.$slidesCache=e.$slides,e.reinit()},b.prototype.animateSlide=function(b,c){var d={},e=this;e.transformsEnabled===!1?e.options.vertical===!1?e.$slideTrack.animate({left:b},e.options.speed,e.options.easing,c):e.$slideTrack.animate({top:b},e.options.speed,e.options.easing,c):e.cssTransitions===!1?a({animStart:e.currentLeft}).animate({animStart:b},{duration:e.options.speed,easing:e.options.easing,step:function(a){e.options.vertical===!1?(d[e.animType]="translate("+a+"px, 0px)",e.$slideTrack.css(d)):(d[e.animType]="translate(0px,"+a+"px)",e.$slideTrack.css(d))},complete:function(){c&&c.call()}}):(e.applyTransition(),d[e.animType]=e.options.vertical===!1?"translate3d("+b+"px, 0px, 0px)":"translate3d(0px,"+b+"px, 0px)",e.$slideTrack.css(d),c&&setTimeout(function(){e.disableTransition(),c.call()},e.options.speed))},b.prototype.applyTransition=function(a){var b=this,c={};c[b.transitionType]=b.options.fade===!1?b.transformType+" "+b.options.speed+"ms "+b.options.cssEase:"opacity "+b.options.speed+"ms "+b.options.cssEase,b.options.fade===!1?b.$slideTrack.css(c):b.$slides.eq(a).css(c)},b.prototype.autoPlay=function(){var a=this;a.autoPlayTimer&&clearInterval(a.autoPlayTimer),a.slideCount>a.options.slidesToShow&&a.paused!==!0&&(a.autoPlayTimer=setInterval(a.autoPlayIterator,a.options.autoplaySpeed))},b.prototype.autoPlayClear=function(){var a=this;a.autoPlayTimer&&clearInterval(a.autoPlayTimer)},b.prototype.autoPlayIterator=function(){var a=this;a.options.infinite===!1?1===a.direction?(a.currentSlide+1===a.slideCount-1&&(a.direction=0),a.slideHandler(a.currentSlide+a.options.slidesToScroll)):(0===a.currentSlide-1&&(a.direction=1),a.slideHandler(a.currentSlide-a.options.slidesToScroll)):a.slideHandler(a.currentSlide+a.options.slidesToScroll)},b.prototype.buildArrows=function(){var b=this;b.options.arrows===!0&&b.slideCount>b.options.slidesToShow&&(b.$prevArrow=a('<button type="button" class="slick-prev">Previous</button>').appendTo(b.$slider),b.$nextArrow=a('<button type="button" class="slick-next">Next</button>').appendTo(b.$slider),b.options.infinite!==!0&&b.$prevArrow.addClass("slick-disabled"))},b.prototype.buildDots=function(){
+var this$1 = this;
+var c,d,b=this;if(b.options.dots===!0&&b.slideCount>b.options.slidesToShow){for(d='<ul class="slick-dots">',c=0;c<=b.getDotCount();c+=1)d+="<li>"+b.options.customPaging.call(this$1,b,c)+"</li>";d+="</ul>",b.$dots=a(d).appendTo(b.$slider),b.$dots.find("li").first().addClass("slick-active")}},b.prototype.buildOut=function(){var b=this;b.$slides=b.$slider.children(b.options.slide+":not(.slick-cloned)").addClass("slick-slide"),b.slideCount=b.$slides.length,b.$slidesCache=b.$slides,b.$slider.addClass("slick-slider"),b.$slideTrack=0===b.slideCount?a('<div class="slick-track"/>').appendTo(b.$slider):b.$slides.wrapAll('<div class="slick-track"/>').parent(),b.$list=b.$slideTrack.wrap('<div class="slick-list"/>').parent(),b.$slideTrack.css("opacity",0),b.options.centerMode===!0&&(b.options.infinite=!0,b.options.slidesToScroll=1,0===b.options.slidesToShow%2&&(b.options.slidesToShow=3)),a("img[data-lazy]",b.$slider).not("[src]").addClass("slick-loading"),b.setupInfinite(),b.buildArrows(),b.buildDots(),b.options.accessibility===!0&&b.$list.prop("tabIndex",0),b.setSlideClasses(0),b.options.draggable===!0&&b.$list.addClass("draggable")},b.prototype.checkResponsive=function(){var c,d,b=this;if(b.originalSettings.responsive&&b.originalSettings.responsive.length>-1&&null!==b.originalSettings.responsive){d=null;for(c in b.breakpoints)b.breakpoints.hasOwnProperty(c)&&a(window).width()<b.breakpoints[c]&&(d=b.breakpoints[c]);null!==d?null!==b.activeBreakpoint?d!==b.activeBreakpoint&&(b.activeBreakpoint=d,b.options=a.extend({},b.defaults,b.breakpointSettings[d]),b.refresh()):(b.activeBreakpoint=d,b.options=a.extend({},b.defaults,b.breakpointSettings[d]),b.refresh()):null!==b.activeBreakpoint&&(b.activeBreakpoint=null,b.options=a.extend({},b.defaults,b.originalSettings),b.refresh())}},b.prototype.changeSlide=function(b){var c=this;switch(b.data.message){case"previous":c.slideHandler(c.currentSlide-c.options.slidesToScroll);break;case"next":c.slideHandler(c.currentSlide+c.options.slidesToScroll);break;case"index":c.slideHandler(a(b.target).parent().index()*c.options.slidesToScroll);break;default:return!1}},b.prototype.destroy=function(){var b=this;b.autoPlayClear(),b.touchObject={},a(".slick-cloned",b.$slider).remove(),b.$dots&&b.$dots.remove(),b.$prevArrow&&(b.$prevArrow.remove(),b.$nextArrow.remove()),b.$slides.unwrap().unwrap(),b.$slides.removeClass("slick-slide slick-active slick-visible").removeAttr("style"),b.$slider.removeClass("slick-slider"),b.$slider.removeClass("slick-initialized"),b.$list.off(".slick"),a(window).off(".slick-"+b.instanceUid)},b.prototype.disableTransition=function(a){var b=this,c={};c[b.transitionType]="",b.options.fade===!1?b.$slideTrack.css(c):b.$slides.eq(a).css(c)},b.prototype.fadeSlide=function(a,b){var c=this;c.cssTransitions===!1?(c.$slides.eq(a).css({zIndex:1e3}),c.$slides.eq(a).animate({opacity:1},c.options.speed,c.options.easing,b)):(c.applyTransition(a),c.$slides.eq(a).css({opacity:1,zIndex:1e3}),b&&setTimeout(function(){c.disableTransition(a),b.call()},c.options.speed))},b.prototype.filterSlides=function(a){var b=this;null!==a&&(b.unload(),b.$slideTrack.children(this.options.slide).remove(),b.$slidesCache.filter(a).appendTo(b.$slideTrack),b.reinit())},b.prototype.getCurrent=function(){var a=this;return a.currentSlide},b.prototype.getDotCount=function(){var e,a=this,b=0,c=0,d=0;for(e=a.options.infinite===!0?a.slideCount+a.options.slidesToShow-a.options.slidesToScroll:a.slideCount;e>b;)d++,c+=a.options.slidesToScroll,b=c+a.options.slidesToShow;return d},b.prototype.getLeft=function(a){var c,d,b=this,e=0;return b.slideOffset=0,d=b.$slides.first().outerHeight(),b.options.infinite===!0?(b.slideCount>b.options.slidesToShow&&(b.slideOffset=-1*b.slideWidth*b.options.slidesToShow,e=-1*d*b.options.slidesToShow),0!==b.slideCount%b.options.slidesToScroll&&a+b.options.slidesToScroll>b.slideCount&&b.slideCount>b.options.slidesToShow&&(b.slideOffset=-1*b.slideCount%b.options.slidesToShow*b.slideWidth,e=-1*b.slideCount%b.options.slidesToShow*d)):0!==b.slideCount%b.options.slidesToShow&&a+b.options.slidesToScroll>b.slideCount&&b.slideCount>b.options.slidesToShow&&(b.slideOffset=b.options.slidesToShow*b.slideWidth-b.slideCount%b.options.slidesToShow*b.slideWidth,e=b.slideCount%b.options.slidesToShow*d),b.options.centerMode===!0&&(b.slideOffset+=b.slideWidth*Math.floor(b.options.slidesToShow/2)-b.slideWidth),c=b.options.vertical===!1?-1*a*b.slideWidth+b.slideOffset:-1*a*d+e},b.prototype.init=function(){var b=this;a(b.$slider).hasClass("slick-initialized")||(a(b.$slider).addClass("slick-initialized"),b.buildOut(),b.setProps(),b.startLoad(),b.loadSlider(),b.initializeEvents(),b.checkResponsive()),null!==b.options.onInit&&b.options.onInit.call(this,b)},b.prototype.initArrowEvents=function(){var a=this;a.options.arrows===!0&&a.slideCount>a.options.slidesToShow&&(a.$prevArrow.on("click.slick",{message:"previous"},a.changeSlide),a.$nextArrow.on("click.slick",{message:"next"},a.changeSlide))},b.prototype.initDotEvents=function(){var b=this;b.options.dots===!0&&b.slideCount>b.options.slidesToShow&&a("li",b.$dots).on("click.slick",{message:"index"},b.changeSlide)},b.prototype.initializeEvents=function(){var b=this;b.initArrowEvents(),b.initDotEvents(),b.$list.on("touchstart.slick mousedown.slick",{action:"start"},b.swipeHandler),b.$list.on("touchmove.slick mousemove.slick",{action:"move"},b.swipeHandler),b.$list.on("touchend.slick mouseup.slick",{action:"end"},b.swipeHandler),b.$list.on("touchcancel.slick mouseleave.slick",{action:"end"},b.swipeHandler),b.options.pauseOnHover===!0&&b.options.autoplay===!0&&(b.$list.on("mouseenter.slick",b.autoPlayClear),b.$list.on("mouseleave.slick",b.autoPlay)),b.options.accessibility===!0&&b.$list.on("keydown.slick",b.keyHandler),a(window).on("orientationchange.slick.slick-"+b.instanceUid,function(){b.checkResponsive(),b.setPosition()}),a(window).on("resize.slick.slick-"+b.instanceUid,function(){a(window).width!==b.windowWidth&&(clearTimeout(b.windowDelay),b.windowDelay=window.setTimeout(function(){b.windowWidth=a(window).width(),b.checkResponsive(),b.setPosition()},50))}),a(window).on("load.slick.slick-"+b.instanceUid,b.setPosition)},b.prototype.initUI=function(){var a=this;a.options.arrows===!0&&a.slideCount>a.options.slidesToShow&&(a.$prevArrow.show(),a.$nextArrow.show()),a.options.dots===!0&&a.slideCount>a.options.slidesToShow&&a.$dots.show(),a.options.autoplay===!0&&a.autoPlay()},b.prototype.keyHandler=function(a){var b=this;37===a.keyCode?b.changeSlide({data:{message:"previous"}}):39===a.keyCode&&b.changeSlide({data:{message:"next"}})},b.prototype.lazyLoad=function(){var c,d,e,f,b=this;b.options.centerMode===!0?(e=b.options.slidesToShow+b.currentSlide-1,f=e+b.options.slidesToShow+2):(e=b.options.infinite?b.options.slidesToShow+b.currentSlide:b.currentSlide,f=e+b.options.slidesToShow),c=b.$slider.find(".slick-slide").slice(e,f),a("img[data-lazy]",c).not("[src]").each(function(){a(this).css({opacity:0}).attr("src",a(this).attr("data-lazy")).removeClass("slick-loading").load(function(){a(this).animate({opacity:1},200)})}),b.currentSlide>=b.slideCount-b.options.slidesToShow?(d=b.$slider.find(".slick-cloned").slice(0,b.options.slidesToShow),a("img[data-lazy]",d).not("[src]").each(function(){a(this).css({opacity:0}).attr("src",a(this).attr("data-lazy")).removeClass("slick-loading").load(function(){a(this).animate({opacity:1},200)})})):0===b.currentSlide&&(d=b.$slider.find(".slick-cloned").slice(-1*b.options.slidesToShow),a("img[data-lazy]",d).not("[src]").each(function(){a(this).css({opacity:0}).attr("src",a(this).attr("data-lazy")).removeClass("slick-loading").load(function(){a(this).animate({opacity:1},200)})}))},b.prototype.loadSlider=function(){var a=this;a.setPosition(),a.$slideTrack.css({opacity:1}),a.$slider.removeClass("slick-loading"),a.initUI(),"progressive"===a.options.lazyLoad&&a.progressiveLazyLoad()},b.prototype.postSlide=function(a){var b=this;null!==b.options.onAfterChange&&b.options.onAfterChange.call(this,b,a),b.animating=!1,b.setPosition(),b.swipeLeft=null,b.options.autoplay===!0&&b.paused===!1&&b.autoPlay()},b.prototype.progressiveLazyLoad=function(){var c,d,b=this;c=a("img[data-lazy]").not("[src]").length,c>0&&(d=a(a("img[data-lazy]",b.$slider).not("[src]").get(0)),d.attr("src",d.attr("data-lazy")).removeClass("slick-loading").load(function(){b.progressiveLazyLoad()}))},b.prototype.refresh=function(){var b=this;b.destroy(),a.extend(b,b.initials),b.init()},b.prototype.reinit=function(){var a=this;a.$slides=a.$slideTrack.children(a.options.slide).addClass("slick-slide"),a.slideCount=a.$slides.length,a.currentSlide>=a.slideCount&&0!==a.currentSlide&&(a.currentSlide=a.currentSlide-a.options.slidesToScroll),a.setProps(),a.setupInfinite(),a.buildArrows(),a.updateArrows(),a.initArrowEvents(),a.buildDots(),a.updateDots(),a.initDotEvents(),a.setSlideClasses(0),a.setPosition(),null!==a.options.onReInit&&a.options.onReInit.call(this,a)},b.prototype.removeSlide=function(a,b){var c=this;return"boolean"==typeof a?(b=a,a=b===!0?0:c.slideCount-1):a=b===!0?--a:a,c.slideCount<1||0>a||a>c.slideCount-1?!1:(c.unload(),c.$slideTrack.children(this.options.slide).eq(a).remove(),c.$slides=c.$slideTrack.children(this.options.slide),c.$slideTrack.children(this.options.slide).remove(),c.$slideTrack.append(c.$slides),c.$slidesCache=c.$slides,c.reinit(),void 0)},b.prototype.setCSS=function(a){var d,e,b=this,c={};d="left"==b.positionProp?a+"px":"0px",e="top"==b.positionProp?a+"px":"0px",c[b.positionProp]=a,b.transformsEnabled===!1?b.$slideTrack.css(c):(c={},b.cssTransitions===!1?(c[b.animType]="translate("+d+", "+e+")",b.$slideTrack.css(c)):(c[b.animType]="translate3d("+d+", "+e+", 0px)",b.$slideTrack.css(c)))},b.prototype.setDimensions=function(){var a=this;a.options.centerMode===!0?a.$slideTrack.children(".slick-slide").width(a.slideWidth):a.$slideTrack.children(".slick-slide").width(a.slideWidth),a.options.vertical===!1?(a.$slideTrack.width(Math.ceil(a.slideWidth*a.$slideTrack.children(".slick-slide").length)),a.options.centerMode===!0&&a.$list.css({padding:"0px "+a.options.centerPadding})):(a.$list.height(a.$slides.first().outerHeight()*a.options.slidesToShow),a.$slideTrack.height(Math.ceil(a.$slides.first().outerHeight()*a.$slideTrack.children(".slick-slide").length)),a.options.centerMode===!0&&a.$list.css({padding:a.options.centerPadding+" 0px"}))},b.prototype.setFade=function(){var c,b=this;b.$slides.each(function(d,e){c=-1*b.slideWidth*d,a(e).css({position:"relative",left:c,top:0,zIndex:800,opacity:0})}),b.$slides.eq(b.currentSlide).css({zIndex:900,opacity:1})},b.prototype.setPosition=function(){var a=this;a.setValues(),a.setDimensions(),a.options.fade===!1?a.setCSS(a.getLeft(a.currentSlide)):a.setFade()},b.prototype.setProps=function(){var a=this;a.positionProp=a.options.vertical===!0?"top":"left","top"===a.positionProp?a.$slider.addClass("slick-vertical"):a.$slider.removeClass("slick-vertical"),(void 0!==document.body.style.WebkitTransition||void 0!==document.body.style.MozTransition||void 0!==document.body.style.msTransition)&&a.options.useCSS===!0&&(a.cssTransitions=!0),void 0!==document.body.style.MozTransform&&(a.animType="MozTransform",a.transformType="-moz-transform",a.transitionType="MozTransition"),void 0!==document.body.style.webkitTransform&&(a.animType="webkitTransform",a.transformType="-webkit-transform",a.transitionType="webkitTransition"),void 0!==document.body.style.msTransform&&(a.animType="transform",a.transformType="transform",a.transitionType="transition"),a.transformsEnabled=null!==a.animType},b.prototype.setValues=function(){var a=this;a.listWidth=a.$list.width(),a.listHeight=a.$list.height(),a.slideWidth=a.options.vertical===!1?Math.ceil(a.listWidth/a.options.slidesToShow):Math.ceil(a.listWidth)},b.prototype.setSlideClasses=function(a){var c,d,e,b=this;b.$slider.find(".slick-slide").removeClass("slick-active").removeClass("slick-center"),d=b.$slider.find(".slick-slide"),b.options.centerMode===!0?(c=Math.floor(b.options.slidesToShow/2),a>=c&&a<=b.slideCount-1-c?b.$slides.slice(a-c,a+c+1).addClass("slick-active"):(e=b.options.slidesToShow+a,d.slice(e-c+1,e+c+2).addClass("slick-active")),0===a?d.eq(d.length-1-b.options.slidesToShow).addClass("slick-center"):a===b.slideCount-1&&d.eq(b.options.slidesToShow).addClass("slick-center"),b.$slides.eq(a).addClass("slick-center")):a>0&&a<b.slideCount-b.options.slidesToShow?b.$slides.slice(a,a+b.options.slidesToShow).addClass("slick-active"):(e=b.options.infinite===!0?b.options.slidesToShow+a:a,d.slice(e,e+b.options.slidesToShow).addClass("slick-active")),"ondemand"===b.options.lazyLoad&&b.lazyLoad()},b.prototype.setupInfinite=function(){var c,d,e,b=this;if((b.options.fade===!0||b.options.vertical===!0)&&(b.options.centerMode=!1),b.options.infinite===!0&&b.options.fade===!1&&(d=null,b.slideCount>b.options.slidesToShow)){for(e=b.options.centerMode===!0?b.options.slidesToShow+1:b.options.slidesToShow,c=b.slideCount;c>b.slideCount-e;c-=1)d=c-1,a(b.$slides[d]).clone().attr("id","").prependTo(b.$slideTrack).addClass("slick-cloned");for(c=0;e>c;c+=1)d=c,a(b.$slides[d]).clone().attr("id","").appendTo(b.$slideTrack).addClass("slick-cloned");b.$slideTrack.find(".slick-cloned").find("[id]").each(function(){a(this).attr("id","")})}},b.prototype.slideHandler=function(a){var b,c,d,e,f=null,g=this;return g.animating===!0?!1:(b=a,f=g.getLeft(b),d=g.getLeft(g.currentSlide),e=0!==g.slideCount%g.options.slidesToScroll?g.options.slidesToScroll:0,g.currentLeft=null===g.swipeLeft?d:g.swipeLeft,g.options.infinite===!1&&(0>a||a>g.slideCount-g.options.slidesToShow+e)?(g.options.fade===!1&&(b=g.currentSlide,g.animateSlide(d,function(){g.postSlide(b)})),!1):(g.options.autoplay===!0&&clearInterval(g.autoPlayTimer),c=0>b?0!==g.slideCount%g.options.slidesToScroll?g.slideCount-g.slideCount%g.options.slidesToScroll:g.slideCount-g.options.slidesToScroll:b>g.slideCount-1?0:b,g.animating=!0,null!==g.options.onBeforeChange&&a!==g.currentSlide&&g.options.onBeforeChange.call(this,g,g.currentSlide,c),g.currentSlide=c,g.setSlideClasses(g.currentSlide),g.updateDots(),g.updateArrows(),g.options.fade===!0?(g.fadeSlide(c,function(){g.postSlide(c)}),!1):(g.animateSlide(f,function(){g.postSlide(c)}),void 0)))},b.prototype.startLoad=function(){var a=this;a.options.arrows===!0&&a.slideCount>a.options.slidesToShow&&(a.$prevArrow.hide(),a.$nextArrow.hide()),a.options.dots===!0&&a.slideCount>a.options.slidesToShow&&a.$dots.hide(),a.$slider.addClass("slick-loading")},b.prototype.swipeDirection=function(){var a,b,c,d,e=this;return a=e.touchObject.startX-e.touchObject.curX,b=e.touchObject.startY-e.touchObject.curY,c=Math.atan2(b,a),d=Math.round(180*c/Math.PI),0>d&&(d=360-Math.abs(d)),45>=d&&d>=0?"left":360>=d&&d>=315?"left":d>=135&&225>=d?"right":"vertical"},b.prototype.swipeEnd=function(b){var c=this;if(c.$list.removeClass("dragging"),void 0===c.touchObject.curX)return!1;if(c.touchObject.swipeLength>=c.touchObject.minSwipe)switch(a(b.target).on("click.slick",function(b){b.stopImmediatePropagation(),b.stopPropagation(),b.preventDefault(),a(b.target).off("click.slick")}),c.swipeDirection()){case"left":c.slideHandler(c.currentSlide+c.options.slidesToScroll),c.touchObject={};break;case"right":c.slideHandler(c.currentSlide-c.options.slidesToScroll),c.touchObject={}}else c.touchObject.startX!==c.touchObject.curX&&(c.slideHandler(c.currentSlide),c.touchObject={})},b.prototype.swipeHandler=function(a){var b=this;if("ontouchend"in document&&b.options.swipe===!1)return!1;if(b.options.draggable===!1&&!a.originalEvent.touches)return!0;switch(b.touchObject.fingerCount=a.originalEvent&&void 0!==a.originalEvent.touches?a.originalEvent.touches.length:1,b.touchObject.minSwipe=b.listWidth/b.options.touchThreshold,a.data.action){case"start":b.swipeStart(a);break;case"move":b.swipeMove(a);break;case"end":b.swipeEnd(a)}},b.prototype.swipeMove=function(a){var c,d,e,f,b=this;return f=void 0!==a.originalEvent?a.originalEvent.touches:null,c=b.getLeft(b.currentSlide),!b.$list.hasClass("dragging")||f&&1!==f.length?!1:(b.touchObject.curX=void 0!==f?f[0].pageX:a.clientX,b.touchObject.curY=void 0!==f?f[0].pageY:a.clientY,b.touchObject.swipeLength=Math.round(Math.sqrt(Math.pow(b.touchObject.curX-b.touchObject.startX,2))),d=b.swipeDirection(),"vertical"!==d?(void 0!==a.originalEvent&&b.touchObject.swipeLength>4&&a.preventDefault(),e=b.touchObject.curX>b.touchObject.startX?1:-1,b.swipeLeft=b.options.vertical===!1?c+b.touchObject.swipeLength*e:c+b.touchObject.swipeLength*(b.$list.height()/b.listWidth)*e,b.options.fade===!0||b.options.touchMove===!1?!1:b.animating===!0?(b.swipeLeft=null,!1):(b.setCSS(b.swipeLeft),void 0)):void 0)},b.prototype.swipeStart=function(a){var c,b=this;return 1!==b.touchObject.fingerCount||b.slideCount<=b.options.slidesToShow?(b.touchObject={},!1):(void 0!==a.originalEvent&&void 0!==a.originalEvent.touches&&(c=a.originalEvent.touches[0]),b.touchObject.startX=b.touchObject.curX=void 0!==c?c.pageX:a.clientX,b.touchObject.startY=b.touchObject.curY=void 0!==c?c.pageY:a.clientY,b.$list.addClass("dragging"),void 0)},b.prototype.unfilterSlides=function(){var a=this;null!==a.$slidesCache&&(a.unload(),a.$slideTrack.children(this.options.slide).remove(),a.$slidesCache.appendTo(a.$slideTrack),a.reinit())},b.prototype.unload=function(){var b=this;a(".slick-cloned",b.$slider).remove(),b.$dots&&b.$dots.remove(),b.$prevArrow&&(b.$prevArrow.remove(),b.$nextArrow.remove()),b.$slides.removeClass("slick-slide slick-active slick-visible").removeAttr("style")},b.prototype.updateArrows=function(){var a=this;a.options.arrows===!0&&a.options.infinite!==!0&&a.slideCount>a.options.slidesToShow&&(a.$prevArrow.removeClass("slick-disabled"),a.$nextArrow.removeClass("slick-disabled"),0===a.currentSlide?(a.$prevArrow.addClass("slick-disabled"),a.$nextArrow.removeClass("slick-disabled")):a.currentSlide>=a.slideCount-a.options.slidesToShow&&(a.$nextArrow.addClass("slick-disabled"),a.$prevArrow.removeClass("slick-disabled")))},b.prototype.updateDots=function(){var a=this;null!==a.$dots&&(a.$dots.find("li").removeClass("slick-active"),a.$dots.find("li").eq(a.currentSlide/a.options.slidesToScroll).addClass("slick-active"))},a.fn.slick=function(a){var c=this;return c.each(function(c,d){d.slick=new b(d,a)})},a.fn.slickAdd=function(a,b,c){var d=this;return d.each(function(d,e){e.slick.addSlide(a,b,c)})},a.fn.slickCurrentSlide=function(){var a=this;return a.get(0).slick.getCurrent()},a.fn.slickFilter=function(a){var b=this;return b.each(function(b,c){c.slick.filterSlides(a)})},a.fn.slickGoTo=function(a){var b=this;return b.each(function(b,c){c.slick.slideHandler(a)})},a.fn.slickNext=function(){var a=this;return a.each(function(a,b){b.slick.changeSlide({data:{message:"next"}})})},a.fn.slickPause=function(){var a=this;return a.each(function(a,b){b.slick.autoPlayClear(),b.slick.paused=!0})},a.fn.slickPlay=function(){var a=this;return a.each(function(a,b){b.slick.paused=!1,b.slick.autoPlay()})},a.fn.slickPrev=function(){var a=this;return a.each(function(a,b){b.slick.changeSlide({data:{message:"previous"}})})},a.fn.slickRemove=function(a,b){var c=this;return c.each(function(c,d){d.slick.removeSlide(a,b)})},a.fn.slickSetOption=function(a,b,c){var d=this;return d.each(function(d,e){e.slick.options[a]=b,c===!0&&(e.slick.unload(),e.slick.reinit())})},a.fn.slickUnfilter=function(){var a=this;return a.each(function(a,b){b.slick.unfilterSlides()})},a.fn.unslick=function(){var a=this;return a.each(function(a,b){b.slick.destroy()})}});
+
+/***/ },
+/* 10 */
+/***/ function(module, exports) {
+
+/*
+ jQuery Waypoints - v1.1.6
+ Copyright (c) 2011-2012 Caleb Troughton
+ Dual licensed under the MIT license and GPL license.
+ https://github.com/imakewebthings/jquery-waypoints/blob/master/MIT-license.txt
+ https://github.com/imakewebthings/jquery-waypoints/blob/master/GPL-license.txt
+ */
+
+module.exports = (function ($, k, m, i, d) {
+    var e = $(i), g = "waypoint.reached", b = function (o, n) {
+        o.element.trigger(g, n);
+        if (o.options.triggerOnce) {
+            o.element[k]("destroy")
+        }
+    }, h = function (p, o) {
+        if (!o) {
+            return -1
+        }
+        var n = o.waypoints.length - 1;
+        while (n >= 0 && o.waypoints[n].element[0] !== p[0]) {
+            n -= 1
+        }
+        return n
+    }, f = [], l = function (n) {
+        $.extend(this, {
+            element: $(n),
+            oldScroll: 0,
+            waypoints: [],
+            didScroll: false,
+            didResize: false,
+            doScroll: $.proxy(function () {
+                var q = this.element.scrollTop(), p = q > this.oldScroll, s = this, r = $.grep(this.waypoints, function (u, t) {
+                    return p ? (u.offset > s.oldScroll && u.offset <= q) : (u.offset <= s.oldScroll && u.offset > q)
+                }), o = r.length;
+                if (!this.oldScroll || !q) {
+                    $[m]("refresh")
+                }
+                this.oldScroll = q;
+                if (!o) {
+                    return
+                }
+                if (!p) {
+                    r.reverse()
+                }
+                $.each(r, function (u, t) {
+                    if (t.options.continuous || u === o - 1) {
+                        b(t, [p ? "down" : "up"])
+                    }
+                })
+            }, this)
+        });
+        $(n).bind("scroll.waypoints", $.proxy(function () {
+            if (!this.didScroll) {
+                this.didScroll = true;
+                i.setTimeout($.proxy(function () {
+                    this.doScroll();
+                    this.didScroll = false
+                }, this), $[m].settings.scrollThrottle)
+            }
+        }, this)).bind("resize.waypoints", $.proxy(function () {
+            if (!this.didResize) {
+                this.didResize = true;
+                i.setTimeout($.proxy(function () {
+                    $[m]("refresh");
+                    this.didResize = false
+                }, this), $[m].settings.resizeThrottle)
+            }
+        }, this));
+        e.on('load', $.proxy(function () {
+            this.doScroll()
+        }, this))
+    }, j = function (n) {
+        var o = null;
+        $.each(f, function (p, q) {
+            if (q.element[0] === n) {
+                o = q;
+                return false
+            }
+        });
+        return o
+    }, c = {
+        init: function (o, n) {
+            this.each(function () {
+                var u = $.fn[k].defaults.context, q, t = $(this);
+                if (n && n.context) {
+                    u = n.context
+                }
+                if (!$.isWindow(u)) {
+                    u = t.closest(u)[0]
+                }
+                q = j(u);
+                if (!q) {
+                    q = new l(u);
+                    f.push(q)
+                }
+                var p = h(t, q), s = p < 0 ? $.fn[k].defaults : q.waypoints[p].options, r = $.extend({}, s, n);
+                r.offset = r.offset === "bottom-in-view" ? function () {
+                        var v = $.isWindow(u) ? $[m]("viewportHeight") : $(u).height();
+                        return v - $(this).outerHeight()
+                    } : r.offset;
+                if (p < 0) {
+                    q.waypoints.push({element: t, offset: null, options: r})
+                } else {
+                    q.waypoints[p].options = r
+                }
+                if (o) {
+                    t.bind(g, o)
+                }
+                if (n && n.handler) {
+                    t.bind(g, n.handler)
+                }
+            });
+            $[m]("refresh");
+            return this
+        }, remove: function () {
+            return this.each(function (o, p) {
+                var n = $(p);
+                $.each(f, function (r, s) {
+                    var q = h(n, s);
+                    if (q >= 0) {
+                        s.waypoints.splice(q, 1);
+                        if (!s.waypoints.length) {
+                            s.element.unbind("scroll.waypoints resize.waypoints");
+                            f.splice(r, 1)
+                        }
+                    }
+                })
+            })
+        }, destroy: function () {
+            return this.unbind(g)[k]("remove")
+        }
+    }, a = {
+        refresh: function () {
+            $.each(f, function (r, s) {
+                var q = $.isWindow(s.element[0]), n = q ? 0 : s.element.offset().top, p = q ? $[m]("viewportHeight") : s.element.height(), o = q ? 0 : s.element.scrollTop();
+                $.each(s.waypoints, function (u, x) {
+                    if (!x) {
+                        return
+                    }
+                    var t = x.options.offset, w = x.offset;
+                    if (typeof x.options.offset === "function") {
+                        t = x.options.offset.apply(x.element)
+                    } else {
+                        if (typeof x.options.offset === "string") {
+                            var v = parseFloat(x.options.offset);
+                            t = x.options.offset.indexOf("%") ? Math.ceil(p * (v / 100)) : v
+                        }
+                    }
+                    x.offset = x.element.offset().top - n + o - t;
+                    if (x.options.onlyOnScroll) {
+                        return
+                    }
+                    if (w !== null && s.oldScroll > w && s.oldScroll <= x.offset) {
+                        b(x, ["up"])
+                    } else {
+                        if (w !== null && s.oldScroll < w && s.oldScroll >= x.offset) {
+                            b(x, ["down"])
+                        } else {
+                            if (!w && o > x.offset) {
+                                b(x, ["down"])
+                            }
+                        }
+                    }
+                });
+                s.waypoints.sort(function (u, t) {
+                    return u.offset - t.offset
+                })
+            })
+        }, viewportHeight: function () {
+            return (i.innerHeight ? i.innerHeight : e.height())
+        }, aggregate: function () {
+            var n = $();
+            $.each(f, function (o, p) {
+                $.each(p.waypoints, function (q, r) {
+                    n = n.add(r.element)
+                })
+            });
+            return n
+        }
+    };
+    $.fn[k] = function (n) {
+        if (c[n]) {
+            return c[n].apply(this, Array.prototype.slice.call(arguments, 1))
+        } else {
+            if (typeof n === "function" || !n) {
+                return c.init.apply(this, arguments)
+            } else {
+                if (typeof n === "object") {
+                    return c.init.apply(this, [null, n])
+                } else {
+                    $.error("Method " + n + " does not exist on jQuery " + k)
+                }
+            }
+        }
+    };
+    $.fn[k].defaults = {continuous: true, offset: 0, triggerOnce: false, context: i};
+    $[m] = function (n) {
+        if (a[n]) {
+            return a[n].apply(this)
+        } else {
+            return a.aggregate()
+        }
+    };
+    $[m].settings = {resizeThrottle: 200, scrollThrottle: 100};
+    e.on('load',function () {
+        $[m]("refresh")
+    })
+})(jQuery, "waypoint", "waypoints", window);
+
+/***/ },
 /* 11 */
+/***/ function(module, exports) {
+
+Vue.prototype.routeUrl = function(url, replacements){
+
+    url = url.replace(/\w+/g, function(all) { return replacements[all] || all; });
+    return url;
+}
+
+
+/***/ },
+/* 12 */
+/***/ function(module, exports, __webpack_require__) {
+
+var __WEBPACK_AMD_DEFINE_RESULT__;/*! Hammer.JS - v2.0.7 - 2016-04-22
+ * http://hammerjs.github.io/
+ *
+ * Copyright (c) 2016 Jorik Tangelder;
+ * Licensed under the MIT license */
+(function(window, document, exportName, undefined) {
+  'use strict';
+
+var VENDOR_PREFIXES = ['', 'webkit', 'Moz', 'MS', 'ms', 'o'];
+var TEST_ELEMENT = document.createElement('div');
+
+var TYPE_FUNCTION = 'function';
+
+var round = Math.round;
+var abs = Math.abs;
+var now = Date.now;
+
+/**
+ * set a timeout with a given scope
+ * @param {Function} fn
+ * @param {Number} timeout
+ * @param {Object} context
+ * @returns {number}
+ */
+function setTimeoutContext(fn, timeout, context) {
+    return setTimeout(bindFn(fn, context), timeout);
+}
+
+/**
+ * if the argument is an array, we want to execute the fn on each entry
+ * if it aint an array we don't want to do a thing.
+ * this is used by all the methods that accept a single and array argument.
+ * @param {*|Array} arg
+ * @param {String} fn
+ * @param {Object} [context]
+ * @returns {Boolean}
+ */
+function invokeArrayArg(arg, fn, context) {
+    if (Array.isArray(arg)) {
+        each(arg, context[fn], context);
+        return true;
+    }
+    return false;
+}
+
+/**
+ * walk objects and arrays
+ * @param {Object} obj
+ * @param {Function} iterator
+ * @param {Object} context
+ */
+function each(obj, iterator, context) {
+    var i;
+
+    if (!obj) {
+        return;
+    }
+
+    if (obj.forEach) {
+        obj.forEach(iterator, context);
+    } else if (obj.length !== undefined) {
+        i = 0;
+        while (i < obj.length) {
+            iterator.call(context, obj[i], i, obj);
+            i++;
+        }
+    } else {
+        for (i in obj) {
+            obj.hasOwnProperty(i) && iterator.call(context, obj[i], i, obj);
+        }
+    }
+}
+
+/**
+ * wrap a method with a deprecation warning and stack trace
+ * @param {Function} method
+ * @param {String} name
+ * @param {String} message
+ * @returns {Function} A new function wrapping the supplied method.
+ */
+function deprecate(method, name, message) {
+    var deprecationMessage = 'DEPRECATED METHOD: ' + name + '\n' + message + ' AT \n';
+    return function() {
+        var e = new Error('get-stack-trace');
+        var stack = e && e.stack ? e.stack.replace(/^[^\(]+?[\n$]/gm, '')
+            .replace(/^\s+at\s+/gm, '')
+            .replace(/^Object.<anonymous>\s*\(/gm, '{anonymous}()@') : 'Unknown Stack Trace';
+
+        var log = window.console && (window.console.warn || window.console.log);
+        if (log) {
+            log.call(window.console, deprecationMessage, stack);
+        }
+        return method.apply(this, arguments);
+    };
+}
+
+/**
+ * extend object.
+ * means that properties in dest will be overwritten by the ones in src.
+ * @param {Object} target
+ * @param {...Object} objects_to_assign
+ * @returns {Object} target
+ */
+var assign;
+if (typeof Object.assign !== 'function') {
+    assign = function assign(target) {
+        if (target === undefined || target === null) {
+            throw new TypeError('Cannot convert undefined or null to object');
+        }
+
+        var output = Object(target);
+        for (var index = 1; index < arguments.length; index++) {
+            var source = arguments[index];
+            if (source !== undefined && source !== null) {
+                for (var nextKey in source) {
+                    if (source.hasOwnProperty(nextKey)) {
+                        output[nextKey] = source[nextKey];
+                    }
+                }
+            }
+        }
+        return output;
+    };
+} else {
+    assign = Object.assign;
+}
+
+/**
+ * extend object.
+ * means that properties in dest will be overwritten by the ones in src.
+ * @param {Object} dest
+ * @param {Object} src
+ * @param {Boolean} [merge=false]
+ * @returns {Object} dest
+ */
+var extend = deprecate(function extend(dest, src, merge) {
+    var keys = Object.keys(src);
+    var i = 0;
+    while (i < keys.length) {
+        if (!merge || (merge && dest[keys[i]] === undefined)) {
+            dest[keys[i]] = src[keys[i]];
+        }
+        i++;
+    }
+    return dest;
+}, 'extend', 'Use `assign`.');
+
+/**
+ * merge the values from src in the dest.
+ * means that properties that exist in dest will not be overwritten by src
+ * @param {Object} dest
+ * @param {Object} src
+ * @returns {Object} dest
+ */
+var merge = deprecate(function merge(dest, src) {
+    return extend(dest, src, true);
+}, 'merge', 'Use `assign`.');
+
+/**
+ * simple class inheritance
+ * @param {Function} child
+ * @param {Function} base
+ * @param {Object} [properties]
+ */
+function inherit(child, base, properties) {
+    var baseP = base.prototype,
+        childP;
+
+    childP = child.prototype = Object.create(baseP);
+    childP.constructor = child;
+    childP._super = baseP;
+
+    if (properties) {
+        assign(childP, properties);
+    }
+}
+
+/**
+ * simple function bind
+ * @param {Function} fn
+ * @param {Object} context
+ * @returns {Function}
+ */
+function bindFn(fn, context) {
+    return function boundFn() {
+        return fn.apply(context, arguments);
+    };
+}
+
+/**
+ * let a boolean value also be a function that must return a boolean
+ * this first item in args will be used as the context
+ * @param {Boolean|Function} val
+ * @param {Array} [args]
+ * @returns {Boolean}
+ */
+function boolOrFn(val, args) {
+    if (typeof val == TYPE_FUNCTION) {
+        return val.apply(args ? args[0] || undefined : undefined, args);
+    }
+    return val;
+}
+
+/**
+ * use the val2 when val1 is undefined
+ * @param {*} val1
+ * @param {*} val2
+ * @returns {*}
+ */
+function ifUndefined(val1, val2) {
+    return (val1 === undefined) ? val2 : val1;
+}
+
+/**
+ * addEventListener with multiple events at once
+ * @param {EventTarget} target
+ * @param {String} types
+ * @param {Function} handler
+ */
+function addEventListeners(target, types, handler) {
+    each(splitStr(types), function(type) {
+        target.addEventListener(type, handler, false);
+    });
+}
+
+/**
+ * removeEventListener with multiple events at once
+ * @param {EventTarget} target
+ * @param {String} types
+ * @param {Function} handler
+ */
+function removeEventListeners(target, types, handler) {
+    each(splitStr(types), function(type) {
+        target.removeEventListener(type, handler, false);
+    });
+}
+
+/**
+ * find if a node is in the given parent
+ * @method hasParent
+ * @param {HTMLElement} node
+ * @param {HTMLElement} parent
+ * @return {Boolean} found
+ */
+function hasParent(node, parent) {
+    while (node) {
+        if (node == parent) {
+            return true;
+        }
+        node = node.parentNode;
+    }
+    return false;
+}
+
+/**
+ * small indexOf wrapper
+ * @param {String} str
+ * @param {String} find
+ * @returns {Boolean} found
+ */
+function inStr(str, find) {
+    return str.indexOf(find) > -1;
+}
+
+/**
+ * split string on whitespace
+ * @param {String} str
+ * @returns {Array} words
+ */
+function splitStr(str) {
+    return str.trim().split(/\s+/g);
+}
+
+/**
+ * find if a array contains the object using indexOf or a simple polyFill
+ * @param {Array} src
+ * @param {String} find
+ * @param {String} [findByKey]
+ * @return {Boolean|Number} false when not found, or the index
+ */
+function inArray(src, find, findByKey) {
+    if (src.indexOf && !findByKey) {
+        return src.indexOf(find);
+    } else {
+        var i = 0;
+        while (i < src.length) {
+            if ((findByKey && src[i][findByKey] == find) || (!findByKey && src[i] === find)) {
+                return i;
+            }
+            i++;
+        }
+        return -1;
+    }
+}
+
+/**
+ * convert array-like objects to real arrays
+ * @param {Object} obj
+ * @returns {Array}
+ */
+function toArray(obj) {
+    return Array.prototype.slice.call(obj, 0);
+}
+
+/**
+ * unique array with objects based on a key (like 'id') or just by the array's value
+ * @param {Array} src [{id:1},{id:2},{id:1}]
+ * @param {String} [key]
+ * @param {Boolean} [sort=False]
+ * @returns {Array} [{id:1},{id:2}]
+ */
+function uniqueArray(src, key, sort) {
+    var results = [];
+    var values = [];
+    var i = 0;
+
+    while (i < src.length) {
+        var val = key ? src[i][key] : src[i];
+        if (inArray(values, val) < 0) {
+            results.push(src[i]);
+        }
+        values[i] = val;
+        i++;
+    }
+
+    if (sort) {
+        if (!key) {
+            results = results.sort();
+        } else {
+            results = results.sort(function sortUniqueArray(a, b) {
+                return a[key] > b[key];
+            });
+        }
+    }
+
+    return results;
+}
+
+/**
+ * get the prefixed property
+ * @param {Object} obj
+ * @param {String} property
+ * @returns {String|Undefined} prefixed
+ */
+function prefixed(obj, property) {
+    var prefix, prop;
+    var camelProp = property[0].toUpperCase() + property.slice(1);
+
+    var i = 0;
+    while (i < VENDOR_PREFIXES.length) {
+        prefix = VENDOR_PREFIXES[i];
+        prop = (prefix) ? prefix + camelProp : property;
+
+        if (prop in obj) {
+            return prop;
+        }
+        i++;
+    }
+    return undefined;
+}
+
+/**
+ * get a unique id
+ * @returns {number} uniqueId
+ */
+var _uniqueId = 1;
+function uniqueId() {
+    return _uniqueId++;
+}
+
+/**
+ * get the window object of an element
+ * @param {HTMLElement} element
+ * @returns {DocumentView|Window}
+ */
+function getWindowForElement(element) {
+    var doc = element.ownerDocument || element;
+    return (doc.defaultView || doc.parentWindow || window);
+}
+
+var MOBILE_REGEX = /mobile|tablet|ip(ad|hone|od)|android/i;
+
+var SUPPORT_TOUCH = ('ontouchstart' in window);
+var SUPPORT_POINTER_EVENTS = prefixed(window, 'PointerEvent') !== undefined;
+var SUPPORT_ONLY_TOUCH = SUPPORT_TOUCH && MOBILE_REGEX.test(navigator.userAgent);
+
+var INPUT_TYPE_TOUCH = 'touch';
+var INPUT_TYPE_PEN = 'pen';
+var INPUT_TYPE_MOUSE = 'mouse';
+var INPUT_TYPE_KINECT = 'kinect';
+
+var COMPUTE_INTERVAL = 25;
+
+var INPUT_START = 1;
+var INPUT_MOVE = 2;
+var INPUT_END = 4;
+var INPUT_CANCEL = 8;
+
+var DIRECTION_NONE = 1;
+var DIRECTION_LEFT = 2;
+var DIRECTION_RIGHT = 4;
+var DIRECTION_UP = 8;
+var DIRECTION_DOWN = 16;
+
+var DIRECTION_HORIZONTAL = DIRECTION_LEFT | DIRECTION_RIGHT;
+var DIRECTION_VERTICAL = DIRECTION_UP | DIRECTION_DOWN;
+var DIRECTION_ALL = DIRECTION_HORIZONTAL | DIRECTION_VERTICAL;
+
+var PROPS_XY = ['x', 'y'];
+var PROPS_CLIENT_XY = ['clientX', 'clientY'];
+
+/**
+ * create new input type manager
+ * @param {Manager} manager
+ * @param {Function} callback
+ * @returns {Input}
+ * @constructor
+ */
+function Input(manager, callback) {
+    var self = this;
+    this.manager = manager;
+    this.callback = callback;
+    this.element = manager.element;
+    this.target = manager.options.inputTarget;
+
+    // smaller wrapper around the handler, for the scope and the enabled state of the manager,
+    // so when disabled the input events are completely bypassed.
+    this.domHandler = function(ev) {
+        if (boolOrFn(manager.options.enable, [manager])) {
+            self.handler(ev);
+        }
+    };
+
+    this.init();
+
+}
+
+Input.prototype = {
+    /**
+     * should handle the inputEvent data and trigger the callback
+     * @virtual
+     */
+    handler: function() { },
+
+    /**
+     * bind the events
+     */
+    init: function() {
+        this.evEl && addEventListeners(this.element, this.evEl, this.domHandler);
+        this.evTarget && addEventListeners(this.target, this.evTarget, this.domHandler);
+        this.evWin && addEventListeners(getWindowForElement(this.element), this.evWin, this.domHandler);
+    },
+
+    /**
+     * unbind the events
+     */
+    destroy: function() {
+        this.evEl && removeEventListeners(this.element, this.evEl, this.domHandler);
+        this.evTarget && removeEventListeners(this.target, this.evTarget, this.domHandler);
+        this.evWin && removeEventListeners(getWindowForElement(this.element), this.evWin, this.domHandler);
+    }
+};
+
+/**
+ * create new input type manager
+ * called by the Manager constructor
+ * @param {Hammer} manager
+ * @returns {Input}
+ */
+function createInputInstance(manager) {
+    var Type;
+    var inputClass = manager.options.inputClass;
+
+    if (inputClass) {
+        Type = inputClass;
+    } else if (SUPPORT_POINTER_EVENTS) {
+        Type = PointerEventInput;
+    } else if (SUPPORT_ONLY_TOUCH) {
+        Type = TouchInput;
+    } else if (!SUPPORT_TOUCH) {
+        Type = MouseInput;
+    } else {
+        Type = TouchMouseInput;
+    }
+    return new (Type)(manager, inputHandler);
+}
+
+/**
+ * handle input events
+ * @param {Manager} manager
+ * @param {String} eventType
+ * @param {Object} input
+ */
+function inputHandler(manager, eventType, input) {
+    var pointersLen = input.pointers.length;
+    var changedPointersLen = input.changedPointers.length;
+    var isFirst = (eventType & INPUT_START && (pointersLen - changedPointersLen === 0));
+    var isFinal = (eventType & (INPUT_END | INPUT_CANCEL) && (pointersLen - changedPointersLen === 0));
+
+    input.isFirst = !!isFirst;
+    input.isFinal = !!isFinal;
+
+    if (isFirst) {
+        manager.session = {};
+    }
+
+    // source event is the normalized value of the domEvents
+    // like 'touchstart, mouseup, pointerdown'
+    input.eventType = eventType;
+
+    // compute scale, rotation etc
+    computeInputData(manager, input);
+
+    // emit secret event
+    manager.emit('hammer.input', input);
+
+    manager.recognize(input);
+    manager.session.prevInput = input;
+}
+
+/**
+ * extend the data with some usable properties like scale, rotate, velocity etc
+ * @param {Object} manager
+ * @param {Object} input
+ */
+function computeInputData(manager, input) {
+    var session = manager.session;
+    var pointers = input.pointers;
+    var pointersLength = pointers.length;
+
+    // store the first input to calculate the distance and direction
+    if (!session.firstInput) {
+        session.firstInput = simpleCloneInputData(input);
+    }
+
+    // to compute scale and rotation we need to store the multiple touches
+    if (pointersLength > 1 && !session.firstMultiple) {
+        session.firstMultiple = simpleCloneInputData(input);
+    } else if (pointersLength === 1) {
+        session.firstMultiple = false;
+    }
+
+    var firstInput = session.firstInput;
+    var firstMultiple = session.firstMultiple;
+    var offsetCenter = firstMultiple ? firstMultiple.center : firstInput.center;
+
+    var center = input.center = getCenter(pointers);
+    input.timeStamp = now();
+    input.deltaTime = input.timeStamp - firstInput.timeStamp;
+
+    input.angle = getAngle(offsetCenter, center);
+    input.distance = getDistance(offsetCenter, center);
+
+    computeDeltaXY(session, input);
+    input.offsetDirection = getDirection(input.deltaX, input.deltaY);
+
+    var overallVelocity = getVelocity(input.deltaTime, input.deltaX, input.deltaY);
+    input.overallVelocityX = overallVelocity.x;
+    input.overallVelocityY = overallVelocity.y;
+    input.overallVelocity = (abs(overallVelocity.x) > abs(overallVelocity.y)) ? overallVelocity.x : overallVelocity.y;
+
+    input.scale = firstMultiple ? getScale(firstMultiple.pointers, pointers) : 1;
+    input.rotation = firstMultiple ? getRotation(firstMultiple.pointers, pointers) : 0;
+
+    input.maxPointers = !session.prevInput ? input.pointers.length : ((input.pointers.length >
+        session.prevInput.maxPointers) ? input.pointers.length : session.prevInput.maxPointers);
+
+    computeIntervalInputData(session, input);
+
+    // find the correct target
+    var target = manager.element;
+    if (hasParent(input.srcEvent.target, target)) {
+        target = input.srcEvent.target;
+    }
+    input.target = target;
+}
+
+function computeDeltaXY(session, input) {
+    var center = input.center;
+    var offset = session.offsetDelta || {};
+    var prevDelta = session.prevDelta || {};
+    var prevInput = session.prevInput || {};
+
+    if (input.eventType === INPUT_START || prevInput.eventType === INPUT_END) {
+        prevDelta = session.prevDelta = {
+            x: prevInput.deltaX || 0,
+            y: prevInput.deltaY || 0
+        };
+
+        offset = session.offsetDelta = {
+            x: center.x,
+            y: center.y
+        };
+    }
+
+    input.deltaX = prevDelta.x + (center.x - offset.x);
+    input.deltaY = prevDelta.y + (center.y - offset.y);
+}
+
+/**
+ * velocity is calculated every x ms
+ * @param {Object} session
+ * @param {Object} input
+ */
+function computeIntervalInputData(session, input) {
+    var last = session.lastInterval || input,
+        deltaTime = input.timeStamp - last.timeStamp,
+        velocity, velocityX, velocityY, direction;
+
+    if (input.eventType != INPUT_CANCEL && (deltaTime > COMPUTE_INTERVAL || last.velocity === undefined)) {
+        var deltaX = input.deltaX - last.deltaX;
+        var deltaY = input.deltaY - last.deltaY;
+
+        var v = getVelocity(deltaTime, deltaX, deltaY);
+        velocityX = v.x;
+        velocityY = v.y;
+        velocity = (abs(v.x) > abs(v.y)) ? v.x : v.y;
+        direction = getDirection(deltaX, deltaY);
+
+        session.lastInterval = input;
+    } else {
+        // use latest velocity info if it doesn't overtake a minimum period
+        velocity = last.velocity;
+        velocityX = last.velocityX;
+        velocityY = last.velocityY;
+        direction = last.direction;
+    }
+
+    input.velocity = velocity;
+    input.velocityX = velocityX;
+    input.velocityY = velocityY;
+    input.direction = direction;
+}
+
+/**
+ * create a simple clone from the input used for storage of firstInput and firstMultiple
+ * @param {Object} input
+ * @returns {Object} clonedInputData
+ */
+function simpleCloneInputData(input) {
+    // make a simple copy of the pointers because we will get a reference if we don't
+    // we only need clientXY for the calculations
+    var pointers = [];
+    var i = 0;
+    while (i < input.pointers.length) {
+        pointers[i] = {
+            clientX: round(input.pointers[i].clientX),
+            clientY: round(input.pointers[i].clientY)
+        };
+        i++;
+    }
+
+    return {
+        timeStamp: now(),
+        pointers: pointers,
+        center: getCenter(pointers),
+        deltaX: input.deltaX,
+        deltaY: input.deltaY
+    };
+}
+
+/**
+ * get the center of all the pointers
+ * @param {Array} pointers
+ * @return {Object} center contains `x` and `y` properties
+ */
+function getCenter(pointers) {
+    var pointersLength = pointers.length;
+
+    // no need to loop when only one touch
+    if (pointersLength === 1) {
+        return {
+            x: round(pointers[0].clientX),
+            y: round(pointers[0].clientY)
+        };
+    }
+
+    var x = 0, y = 0, i = 0;
+    while (i < pointersLength) {
+        x += pointers[i].clientX;
+        y += pointers[i].clientY;
+        i++;
+    }
+
+    return {
+        x: round(x / pointersLength),
+        y: round(y / pointersLength)
+    };
+}
+
+/**
+ * calculate the velocity between two points. unit is in px per ms.
+ * @param {Number} deltaTime
+ * @param {Number} x
+ * @param {Number} y
+ * @return {Object} velocity `x` and `y`
+ */
+function getVelocity(deltaTime, x, y) {
+    return {
+        x: x / deltaTime || 0,
+        y: y / deltaTime || 0
+    };
+}
+
+/**
+ * get the direction between two points
+ * @param {Number} x
+ * @param {Number} y
+ * @return {Number} direction
+ */
+function getDirection(x, y) {
+    if (x === y) {
+        return DIRECTION_NONE;
+    }
+
+    if (abs(x) >= abs(y)) {
+        return x < 0 ? DIRECTION_LEFT : DIRECTION_RIGHT;
+    }
+    return y < 0 ? DIRECTION_UP : DIRECTION_DOWN;
+}
+
+/**
+ * calculate the absolute distance between two points
+ * @param {Object} p1 {x, y}
+ * @param {Object} p2 {x, y}
+ * @param {Array} [props] containing x and y keys
+ * @return {Number} distance
+ */
+function getDistance(p1, p2, props) {
+    if (!props) {
+        props = PROPS_XY;
+    }
+    var x = p2[props[0]] - p1[props[0]],
+        y = p2[props[1]] - p1[props[1]];
+
+    return Math.sqrt((x * x) + (y * y));
+}
+
+/**
+ * calculate the angle between two coordinates
+ * @param {Object} p1
+ * @param {Object} p2
+ * @param {Array} [props] containing x and y keys
+ * @return {Number} angle
+ */
+function getAngle(p1, p2, props) {
+    if (!props) {
+        props = PROPS_XY;
+    }
+    var x = p2[props[0]] - p1[props[0]],
+        y = p2[props[1]] - p1[props[1]];
+    return Math.atan2(y, x) * 180 / Math.PI;
+}
+
+/**
+ * calculate the rotation degrees between two pointersets
+ * @param {Array} start array of pointers
+ * @param {Array} end array of pointers
+ * @return {Number} rotation
+ */
+function getRotation(start, end) {
+    return getAngle(end[1], end[0], PROPS_CLIENT_XY) + getAngle(start[1], start[0], PROPS_CLIENT_XY);
+}
+
+/**
+ * calculate the scale factor between two pointersets
+ * no scale is 1, and goes down to 0 when pinched together, and bigger when pinched out
+ * @param {Array} start array of pointers
+ * @param {Array} end array of pointers
+ * @return {Number} scale
+ */
+function getScale(start, end) {
+    return getDistance(end[0], end[1], PROPS_CLIENT_XY) / getDistance(start[0], start[1], PROPS_CLIENT_XY);
+}
+
+var MOUSE_INPUT_MAP = {
+    mousedown: INPUT_START,
+    mousemove: INPUT_MOVE,
+    mouseup: INPUT_END
+};
+
+var MOUSE_ELEMENT_EVENTS = 'mousedown';
+var MOUSE_WINDOW_EVENTS = 'mousemove mouseup';
+
+/**
+ * Mouse events input
+ * @constructor
+ * @extends Input
+ */
+function MouseInput() {
+    this.evEl = MOUSE_ELEMENT_EVENTS;
+    this.evWin = MOUSE_WINDOW_EVENTS;
+
+    this.pressed = false; // mousedown state
+
+    Input.apply(this, arguments);
+}
+
+inherit(MouseInput, Input, {
+    /**
+     * handle mouse events
+     * @param {Object} ev
+     */
+    handler: function MEhandler(ev) {
+        var eventType = MOUSE_INPUT_MAP[ev.type];
+
+        // on start we want to have the left mouse button down
+        if (eventType & INPUT_START && ev.button === 0) {
+            this.pressed = true;
+        }
+
+        if (eventType & INPUT_MOVE && ev.which !== 1) {
+            eventType = INPUT_END;
+        }
+
+        // mouse must be down
+        if (!this.pressed) {
+            return;
+        }
+
+        if (eventType & INPUT_END) {
+            this.pressed = false;
+        }
+
+        this.callback(this.manager, eventType, {
+            pointers: [ev],
+            changedPointers: [ev],
+            pointerType: INPUT_TYPE_MOUSE,
+            srcEvent: ev
+        });
+    }
+});
+
+var POINTER_INPUT_MAP = {
+    pointerdown: INPUT_START,
+    pointermove: INPUT_MOVE,
+    pointerup: INPUT_END,
+    pointercancel: INPUT_CANCEL,
+    pointerout: INPUT_CANCEL
+};
+
+// in IE10 the pointer types is defined as an enum
+var IE10_POINTER_TYPE_ENUM = {
+    2: INPUT_TYPE_TOUCH,
+    3: INPUT_TYPE_PEN,
+    4: INPUT_TYPE_MOUSE,
+    5: INPUT_TYPE_KINECT // see https://twitter.com/jacobrossi/status/480596438489890816
+};
+
+var POINTER_ELEMENT_EVENTS = 'pointerdown';
+var POINTER_WINDOW_EVENTS = 'pointermove pointerup pointercancel';
+
+// IE10 has prefixed support, and case-sensitive
+if (window.MSPointerEvent && !window.PointerEvent) {
+    POINTER_ELEMENT_EVENTS = 'MSPointerDown';
+    POINTER_WINDOW_EVENTS = 'MSPointerMove MSPointerUp MSPointerCancel';
+}
+
+/**
+ * Pointer events input
+ * @constructor
+ * @extends Input
+ */
+function PointerEventInput() {
+    this.evEl = POINTER_ELEMENT_EVENTS;
+    this.evWin = POINTER_WINDOW_EVENTS;
+
+    Input.apply(this, arguments);
+
+    this.store = (this.manager.session.pointerEvents = []);
+}
+
+inherit(PointerEventInput, Input, {
+    /**
+     * handle mouse events
+     * @param {Object} ev
+     */
+    handler: function PEhandler(ev) {
+        var store = this.store;
+        var removePointer = false;
+
+        var eventTypeNormalized = ev.type.toLowerCase().replace('ms', '');
+        var eventType = POINTER_INPUT_MAP[eventTypeNormalized];
+        var pointerType = IE10_POINTER_TYPE_ENUM[ev.pointerType] || ev.pointerType;
+
+        var isTouch = (pointerType == INPUT_TYPE_TOUCH);
+
+        // get index of the event in the store
+        var storeIndex = inArray(store, ev.pointerId, 'pointerId');
+
+        // start and mouse must be down
+        if (eventType & INPUT_START && (ev.button === 0 || isTouch)) {
+            if (storeIndex < 0) {
+                store.push(ev);
+                storeIndex = store.length - 1;
+            }
+        } else if (eventType & (INPUT_END | INPUT_CANCEL)) {
+            removePointer = true;
+        }
+
+        // it not found, so the pointer hasn't been down (so it's probably a hover)
+        if (storeIndex < 0) {
+            return;
+        }
+
+        // update the event in the store
+        store[storeIndex] = ev;
+
+        this.callback(this.manager, eventType, {
+            pointers: store,
+            changedPointers: [ev],
+            pointerType: pointerType,
+            srcEvent: ev
+        });
+
+        if (removePointer) {
+            // remove from the store
+            store.splice(storeIndex, 1);
+        }
+    }
+});
+
+var SINGLE_TOUCH_INPUT_MAP = {
+    touchstart: INPUT_START,
+    touchmove: INPUT_MOVE,
+    touchend: INPUT_END,
+    touchcancel: INPUT_CANCEL
+};
+
+var SINGLE_TOUCH_TARGET_EVENTS = 'touchstart';
+var SINGLE_TOUCH_WINDOW_EVENTS = 'touchstart touchmove touchend touchcancel';
+
+/**
+ * Touch events input
+ * @constructor
+ * @extends Input
+ */
+function SingleTouchInput() {
+    this.evTarget = SINGLE_TOUCH_TARGET_EVENTS;
+    this.evWin = SINGLE_TOUCH_WINDOW_EVENTS;
+    this.started = false;
+
+    Input.apply(this, arguments);
+}
+
+inherit(SingleTouchInput, Input, {
+    handler: function TEhandler(ev) {
+        var type = SINGLE_TOUCH_INPUT_MAP[ev.type];
+
+        // should we handle the touch events?
+        if (type === INPUT_START) {
+            this.started = true;
+        }
+
+        if (!this.started) {
+            return;
+        }
+
+        var touches = normalizeSingleTouches.call(this, ev, type);
+
+        // when done, reset the started state
+        if (type & (INPUT_END | INPUT_CANCEL) && touches[0].length - touches[1].length === 0) {
+            this.started = false;
+        }
+
+        this.callback(this.manager, type, {
+            pointers: touches[0],
+            changedPointers: touches[1],
+            pointerType: INPUT_TYPE_TOUCH,
+            srcEvent: ev
+        });
+    }
+});
+
+/**
+ * @this {TouchInput}
+ * @param {Object} ev
+ * @param {Number} type flag
+ * @returns {undefined|Array} [all, changed]
+ */
+function normalizeSingleTouches(ev, type) {
+    var all = toArray(ev.touches);
+    var changed = toArray(ev.changedTouches);
+
+    if (type & (INPUT_END | INPUT_CANCEL)) {
+        all = uniqueArray(all.concat(changed), 'identifier', true);
+    }
+
+    return [all, changed];
+}
+
+var TOUCH_INPUT_MAP = {
+    touchstart: INPUT_START,
+    touchmove: INPUT_MOVE,
+    touchend: INPUT_END,
+    touchcancel: INPUT_CANCEL
+};
+
+var TOUCH_TARGET_EVENTS = 'touchstart touchmove touchend touchcancel';
+
+/**
+ * Multi-user touch events input
+ * @constructor
+ * @extends Input
+ */
+function TouchInput() {
+    this.evTarget = TOUCH_TARGET_EVENTS;
+    this.targetIds = {};
+
+    Input.apply(this, arguments);
+}
+
+inherit(TouchInput, Input, {
+    handler: function MTEhandler(ev) {
+        var type = TOUCH_INPUT_MAP[ev.type];
+        var touches = getTouches.call(this, ev, type);
+        if (!touches) {
+            return;
+        }
+
+        this.callback(this.manager, type, {
+            pointers: touches[0],
+            changedPointers: touches[1],
+            pointerType: INPUT_TYPE_TOUCH,
+            srcEvent: ev
+        });
+    }
+});
+
+/**
+ * @this {TouchInput}
+ * @param {Object} ev
+ * @param {Number} type flag
+ * @returns {undefined|Array} [all, changed]
+ */
+function getTouches(ev, type) {
+    var allTouches = toArray(ev.touches);
+    var targetIds = this.targetIds;
+
+    // when there is only one touch, the process can be simplified
+    if (type & (INPUT_START | INPUT_MOVE) && allTouches.length === 1) {
+        targetIds[allTouches[0].identifier] = true;
+        return [allTouches, allTouches];
+    }
+
+    var i,
+        targetTouches,
+        changedTouches = toArray(ev.changedTouches),
+        changedTargetTouches = [],
+        target = this.target;
+
+    // get target touches from touches
+    targetTouches = allTouches.filter(function(touch) {
+        return hasParent(touch.target, target);
+    });
+
+    // collect touches
+    if (type === INPUT_START) {
+        i = 0;
+        while (i < targetTouches.length) {
+            targetIds[targetTouches[i].identifier] = true;
+            i++;
+        }
+    }
+
+    // filter changed touches to only contain touches that exist in the collected target ids
+    i = 0;
+    while (i < changedTouches.length) {
+        if (targetIds[changedTouches[i].identifier]) {
+            changedTargetTouches.push(changedTouches[i]);
+        }
+
+        // cleanup removed touches
+        if (type & (INPUT_END | INPUT_CANCEL)) {
+            delete targetIds[changedTouches[i].identifier];
+        }
+        i++;
+    }
+
+    if (!changedTargetTouches.length) {
+        return;
+    }
+
+    return [
+        // merge targetTouches with changedTargetTouches so it contains ALL touches, including 'end' and 'cancel'
+        uniqueArray(targetTouches.concat(changedTargetTouches), 'identifier', true),
+        changedTargetTouches
+    ];
+}
+
+/**
+ * Combined touch and mouse input
+ *
+ * Touch has a higher priority then mouse, and while touching no mouse events are allowed.
+ * This because touch devices also emit mouse events while doing a touch.
+ *
+ * @constructor
+ * @extends Input
+ */
+
+var DEDUP_TIMEOUT = 2500;
+var DEDUP_DISTANCE = 25;
+
+function TouchMouseInput() {
+    Input.apply(this, arguments);
+
+    var handler = bindFn(this.handler, this);
+    this.touch = new TouchInput(this.manager, handler);
+    this.mouse = new MouseInput(this.manager, handler);
+
+    this.primaryTouch = null;
+    this.lastTouches = [];
+}
+
+inherit(TouchMouseInput, Input, {
+    /**
+     * handle mouse and touch events
+     * @param {Hammer} manager
+     * @param {String} inputEvent
+     * @param {Object} inputData
+     */
+    handler: function TMEhandler(manager, inputEvent, inputData) {
+        var isTouch = (inputData.pointerType == INPUT_TYPE_TOUCH),
+            isMouse = (inputData.pointerType == INPUT_TYPE_MOUSE);
+
+        if (isMouse && inputData.sourceCapabilities && inputData.sourceCapabilities.firesTouchEvents) {
+            return;
+        }
+
+        // when we're in a touch event, record touches to  de-dupe synthetic mouse event
+        if (isTouch) {
+            recordTouches.call(this, inputEvent, inputData);
+        } else if (isMouse && isSyntheticEvent.call(this, inputData)) {
+            return;
+        }
+
+        this.callback(manager, inputEvent, inputData);
+    },
+
+    /**
+     * remove the event listeners
+     */
+    destroy: function destroy() {
+        this.touch.destroy();
+        this.mouse.destroy();
+    }
+});
+
+function recordTouches(eventType, eventData) {
+    if (eventType & INPUT_START) {
+        this.primaryTouch = eventData.changedPointers[0].identifier;
+        setLastTouch.call(this, eventData);
+    } else if (eventType & (INPUT_END | INPUT_CANCEL)) {
+        setLastTouch.call(this, eventData);
+    }
+}
+
+function setLastTouch(eventData) {
+    var touch = eventData.changedPointers[0];
+
+    if (touch.identifier === this.primaryTouch) {
+        var lastTouch = {x: touch.clientX, y: touch.clientY};
+        this.lastTouches.push(lastTouch);
+        var lts = this.lastTouches;
+        var removeLastTouch = function() {
+            var i = lts.indexOf(lastTouch);
+            if (i > -1) {
+                lts.splice(i, 1);
+            }
+        };
+        setTimeout(removeLastTouch, DEDUP_TIMEOUT);
+    }
+}
+
+function isSyntheticEvent(eventData) {
+    var x = eventData.srcEvent.clientX, y = eventData.srcEvent.clientY;
+    for (var i = 0; i < this.lastTouches.length; i++) {
+        var t = this.lastTouches[i];
+        var dx = Math.abs(x - t.x), dy = Math.abs(y - t.y);
+        if (dx <= DEDUP_DISTANCE && dy <= DEDUP_DISTANCE) {
+            return true;
+        }
+    }
+    return false;
+}
+
+var PREFIXED_TOUCH_ACTION = prefixed(TEST_ELEMENT.style, 'touchAction');
+var NATIVE_TOUCH_ACTION = PREFIXED_TOUCH_ACTION !== undefined;
+
+// magical touchAction value
+var TOUCH_ACTION_COMPUTE = 'compute';
+var TOUCH_ACTION_AUTO = 'auto';
+var TOUCH_ACTION_MANIPULATION = 'manipulation'; // not implemented
+var TOUCH_ACTION_NONE = 'none';
+var TOUCH_ACTION_PAN_X = 'pan-x';
+var TOUCH_ACTION_PAN_Y = 'pan-y';
+var TOUCH_ACTION_MAP = getTouchActionProps();
+
+/**
+ * Touch Action
+ * sets the touchAction property or uses the js alternative
+ * @param {Manager} manager
+ * @param {String} value
+ * @constructor
+ */
+function TouchAction(manager, value) {
+    this.manager = manager;
+    this.set(value);
+}
+
+TouchAction.prototype = {
+    /**
+     * set the touchAction value on the element or enable the polyfill
+     * @param {String} value
+     */
+    set: function(value) {
+        // find out the touch-action by the event handlers
+        if (value == TOUCH_ACTION_COMPUTE) {
+            value = this.compute();
+        }
+
+        if (NATIVE_TOUCH_ACTION && this.manager.element.style && TOUCH_ACTION_MAP[value]) {
+            this.manager.element.style[PREFIXED_TOUCH_ACTION] = value;
+        }
+        this.actions = value.toLowerCase().trim();
+    },
+
+    /**
+     * just re-set the touchAction value
+     */
+    update: function() {
+        this.set(this.manager.options.touchAction);
+    },
+
+    /**
+     * compute the value for the touchAction property based on the recognizer's settings
+     * @returns {String} value
+     */
+    compute: function() {
+        var actions = [];
+        each(this.manager.recognizers, function(recognizer) {
+            if (boolOrFn(recognizer.options.enable, [recognizer])) {
+                actions = actions.concat(recognizer.getTouchAction());
+            }
+        });
+        return cleanTouchActions(actions.join(' '));
+    },
+
+    /**
+     * this method is called on each input cycle and provides the preventing of the browser behavior
+     * @param {Object} input
+     */
+    preventDefaults: function(input) {
+        var srcEvent = input.srcEvent;
+        var direction = input.offsetDirection;
+
+        // if the touch action did prevented once this session
+        if (this.manager.session.prevented) {
+            srcEvent.preventDefault();
+            return;
+        }
+
+        var actions = this.actions;
+        var hasNone = inStr(actions, TOUCH_ACTION_NONE) && !TOUCH_ACTION_MAP[TOUCH_ACTION_NONE];
+        var hasPanY = inStr(actions, TOUCH_ACTION_PAN_Y) && !TOUCH_ACTION_MAP[TOUCH_ACTION_PAN_Y];
+        var hasPanX = inStr(actions, TOUCH_ACTION_PAN_X) && !TOUCH_ACTION_MAP[TOUCH_ACTION_PAN_X];
+
+        if (hasNone) {
+            //do not prevent defaults if this is a tap gesture
+
+            var isTapPointer = input.pointers.length === 1;
+            var isTapMovement = input.distance < 2;
+            var isTapTouchTime = input.deltaTime < 250;
+
+            if (isTapPointer && isTapMovement && isTapTouchTime) {
+                return;
+            }
+        }
+
+        if (hasPanX && hasPanY) {
+            // `pan-x pan-y` means browser handles all scrolling/panning, do not prevent
+            return;
+        }
+
+        if (hasNone ||
+            (hasPanY && direction & DIRECTION_HORIZONTAL) ||
+            (hasPanX && direction & DIRECTION_VERTICAL)) {
+            return this.preventSrc(srcEvent);
+        }
+    },
+
+    /**
+     * call preventDefault to prevent the browser's default behavior (scrolling in most cases)
+     * @param {Object} srcEvent
+     */
+    preventSrc: function(srcEvent) {
+        this.manager.session.prevented = true;
+        srcEvent.preventDefault();
+    }
+};
+
+/**
+ * when the touchActions are collected they are not a valid value, so we need to clean things up. *
+ * @param {String} actions
+ * @returns {*}
+ */
+function cleanTouchActions(actions) {
+    // none
+    if (inStr(actions, TOUCH_ACTION_NONE)) {
+        return TOUCH_ACTION_NONE;
+    }
+
+    var hasPanX = inStr(actions, TOUCH_ACTION_PAN_X);
+    var hasPanY = inStr(actions, TOUCH_ACTION_PAN_Y);
+
+    // if both pan-x and pan-y are set (different recognizers
+    // for different directions, e.g. horizontal pan but vertical swipe?)
+    // we need none (as otherwise with pan-x pan-y combined none of these
+    // recognizers will work, since the browser would handle all panning
+    if (hasPanX && hasPanY) {
+        return TOUCH_ACTION_NONE;
+    }
+
+    // pan-x OR pan-y
+    if (hasPanX || hasPanY) {
+        return hasPanX ? TOUCH_ACTION_PAN_X : TOUCH_ACTION_PAN_Y;
+    }
+
+    // manipulation
+    if (inStr(actions, TOUCH_ACTION_MANIPULATION)) {
+        return TOUCH_ACTION_MANIPULATION;
+    }
+
+    return TOUCH_ACTION_AUTO;
+}
+
+function getTouchActionProps() {
+    if (!NATIVE_TOUCH_ACTION) {
+        return false;
+    }
+    var touchMap = {};
+    var cssSupports = window.CSS && window.CSS.supports;
+    ['auto', 'manipulation', 'pan-y', 'pan-x', 'pan-x pan-y', 'none'].forEach(function(val) {
+
+        // If css.supports is not supported but there is native touch-action assume it supports
+        // all values. This is the case for IE 10 and 11.
+        touchMap[val] = cssSupports ? window.CSS.supports('touch-action', val) : true;
+    });
+    return touchMap;
+}
+
+/**
+ * Recognizer flow explained; *
+ * All recognizers have the initial state of POSSIBLE when a input session starts.
+ * The definition of a input session is from the first input until the last input, with all it's movement in it. *
+ * Example session for mouse-input: mousedown -> mousemove -> mouseup
+ *
+ * On each recognizing cycle (see Manager.recognize) the .recognize() method is executed
+ * which determines with state it should be.
+ *
+ * If the recognizer has the state FAILED, CANCELLED or RECOGNIZED (equals ENDED), it is reset to
+ * POSSIBLE to give it another change on the next cycle.
+ *
+ *               Possible
+ *                  |
+ *            +-----+---------------+
+ *            |                     |
+ *      +-----+-----+               |
+ *      |           |               |
+ *   Failed      Cancelled          |
+ *                          +-------+------+
+ *                          |              |
+ *                      Recognized       Began
+ *                                         |
+ *                                      Changed
+ *                                         |
+ *                                  Ended/Recognized
+ */
+var STATE_POSSIBLE = 1;
+var STATE_BEGAN = 2;
+var STATE_CHANGED = 4;
+var STATE_ENDED = 8;
+var STATE_RECOGNIZED = STATE_ENDED;
+var STATE_CANCELLED = 16;
+var STATE_FAILED = 32;
+
+/**
+ * Recognizer
+ * Every recognizer needs to extend from this class.
+ * @constructor
+ * @param {Object} options
+ */
+function Recognizer(options) {
+    this.options = assign({}, this.defaults, options || {});
+
+    this.id = uniqueId();
+
+    this.manager = null;
+
+    // default is enable true
+    this.options.enable = ifUndefined(this.options.enable, true);
+
+    this.state = STATE_POSSIBLE;
+
+    this.simultaneous = {};
+    this.requireFail = [];
+}
+
+Recognizer.prototype = {
+    /**
+     * @virtual
+     * @type {Object}
+     */
+    defaults: {},
+
+    /**
+     * set options
+     * @param {Object} options
+     * @return {Recognizer}
+     */
+    set: function(options) {
+        assign(this.options, options);
+
+        // also update the touchAction, in case something changed about the directions/enabled state
+        this.manager && this.manager.touchAction.update();
+        return this;
+    },
+
+    /**
+     * recognize simultaneous with an other recognizer.
+     * @param {Recognizer} otherRecognizer
+     * @returns {Recognizer} this
+     */
+    recognizeWith: function(otherRecognizer) {
+        if (invokeArrayArg(otherRecognizer, 'recognizeWith', this)) {
+            return this;
+        }
+
+        var simultaneous = this.simultaneous;
+        otherRecognizer = getRecognizerByNameIfManager(otherRecognizer, this);
+        if (!simultaneous[otherRecognizer.id]) {
+            simultaneous[otherRecognizer.id] = otherRecognizer;
+            otherRecognizer.recognizeWith(this);
+        }
+        return this;
+    },
+
+    /**
+     * drop the simultaneous link. it doesnt remove the link on the other recognizer.
+     * @param {Recognizer} otherRecognizer
+     * @returns {Recognizer} this
+     */
+    dropRecognizeWith: function(otherRecognizer) {
+        if (invokeArrayArg(otherRecognizer, 'dropRecognizeWith', this)) {
+            return this;
+        }
+
+        otherRecognizer = getRecognizerByNameIfManager(otherRecognizer, this);
+        delete this.simultaneous[otherRecognizer.id];
+        return this;
+    },
+
+    /**
+     * recognizer can only run when an other is failing
+     * @param {Recognizer} otherRecognizer
+     * @returns {Recognizer} this
+     */
+    requireFailure: function(otherRecognizer) {
+        if (invokeArrayArg(otherRecognizer, 'requireFailure', this)) {
+            return this;
+        }
+
+        var requireFail = this.requireFail;
+        otherRecognizer = getRecognizerByNameIfManager(otherRecognizer, this);
+        if (inArray(requireFail, otherRecognizer) === -1) {
+            requireFail.push(otherRecognizer);
+            otherRecognizer.requireFailure(this);
+        }
+        return this;
+    },
+
+    /**
+     * drop the requireFailure link. it does not remove the link on the other recognizer.
+     * @param {Recognizer} otherRecognizer
+     * @returns {Recognizer} this
+     */
+    dropRequireFailure: function(otherRecognizer) {
+        if (invokeArrayArg(otherRecognizer, 'dropRequireFailure', this)) {
+            return this;
+        }
+
+        otherRecognizer = getRecognizerByNameIfManager(otherRecognizer, this);
+        var index = inArray(this.requireFail, otherRecognizer);
+        if (index > -1) {
+            this.requireFail.splice(index, 1);
+        }
+        return this;
+    },
+
+    /**
+     * has require failures boolean
+     * @returns {boolean}
+     */
+    hasRequireFailures: function() {
+        return this.requireFail.length > 0;
+    },
+
+    /**
+     * if the recognizer can recognize simultaneous with an other recognizer
+     * @param {Recognizer} otherRecognizer
+     * @returns {Boolean}
+     */
+    canRecognizeWith: function(otherRecognizer) {
+        return !!this.simultaneous[otherRecognizer.id];
+    },
+
+    /**
+     * You should use `tryEmit` instead of `emit` directly to check
+     * that all the needed recognizers has failed before emitting.
+     * @param {Object} input
+     */
+    emit: function(input) {
+        var self = this;
+        var state = this.state;
+
+        function emit(event) {
+            self.manager.emit(event, input);
+        }
+
+        // 'panstart' and 'panmove'
+        if (state < STATE_ENDED) {
+            emit(self.options.event + stateStr(state));
+        }
+
+        emit(self.options.event); // simple 'eventName' events
+
+        if (input.additionalEvent) { // additional event(panleft, panright, pinchin, pinchout...)
+            emit(input.additionalEvent);
+        }
+
+        // panend and pancancel
+        if (state >= STATE_ENDED) {
+            emit(self.options.event + stateStr(state));
+        }
+    },
+
+    /**
+     * Check that all the require failure recognizers has failed,
+     * if true, it emits a gesture event,
+     * otherwise, setup the state to FAILED.
+     * @param {Object} input
+     */
+    tryEmit: function(input) {
+        if (this.canEmit()) {
+            return this.emit(input);
+        }
+        // it's failing anyway
+        this.state = STATE_FAILED;
+    },
+
+    /**
+     * can we emit?
+     * @returns {boolean}
+     */
+    canEmit: function() {
+        var i = 0;
+        while (i < this.requireFail.length) {
+            if (!(this.requireFail[i].state & (STATE_FAILED | STATE_POSSIBLE))) {
+                return false;
+            }
+            i++;
+        }
+        return true;
+    },
+
+    /**
+     * update the recognizer
+     * @param {Object} inputData
+     */
+    recognize: function(inputData) {
+        // make a new copy of the inputData
+        // so we can change the inputData without messing up the other recognizers
+        var inputDataClone = assign({}, inputData);
+
+        // is is enabled and allow recognizing?
+        if (!boolOrFn(this.options.enable, [this, inputDataClone])) {
+            this.reset();
+            this.state = STATE_FAILED;
+            return;
+        }
+
+        // reset when we've reached the end
+        if (this.state & (STATE_RECOGNIZED | STATE_CANCELLED | STATE_FAILED)) {
+            this.state = STATE_POSSIBLE;
+        }
+
+        this.state = this.process(inputDataClone);
+
+        // the recognizer has recognized a gesture
+        // so trigger an event
+        if (this.state & (STATE_BEGAN | STATE_CHANGED | STATE_ENDED | STATE_CANCELLED)) {
+            this.tryEmit(inputDataClone);
+        }
+    },
+
+    /**
+     * return the state of the recognizer
+     * the actual recognizing happens in this method
+     * @virtual
+     * @param {Object} inputData
+     * @returns {Const} STATE
+     */
+    process: function(inputData) { }, // jshint ignore:line
+
+    /**
+     * return the preferred touch-action
+     * @virtual
+     * @returns {Array}
+     */
+    getTouchAction: function() { },
+
+    /**
+     * called when the gesture isn't allowed to recognize
+     * like when another is being recognized or it is disabled
+     * @virtual
+     */
+    reset: function() { }
+};
+
+/**
+ * get a usable string, used as event postfix
+ * @param {Const} state
+ * @returns {String} state
+ */
+function stateStr(state) {
+    if (state & STATE_CANCELLED) {
+        return 'cancel';
+    } else if (state & STATE_ENDED) {
+        return 'end';
+    } else if (state & STATE_CHANGED) {
+        return 'move';
+    } else if (state & STATE_BEGAN) {
+        return 'start';
+    }
+    return '';
+}
+
+/**
+ * direction cons to string
+ * @param {Const} direction
+ * @returns {String}
+ */
+function directionStr(direction) {
+    if (direction == DIRECTION_DOWN) {
+        return 'down';
+    } else if (direction == DIRECTION_UP) {
+        return 'up';
+    } else if (direction == DIRECTION_LEFT) {
+        return 'left';
+    } else if (direction == DIRECTION_RIGHT) {
+        return 'right';
+    }
+    return '';
+}
+
+/**
+ * get a recognizer by name if it is bound to a manager
+ * @param {Recognizer|String} otherRecognizer
+ * @param {Recognizer} recognizer
+ * @returns {Recognizer}
+ */
+function getRecognizerByNameIfManager(otherRecognizer, recognizer) {
+    var manager = recognizer.manager;
+    if (manager) {
+        return manager.get(otherRecognizer);
+    }
+    return otherRecognizer;
+}
+
+/**
+ * This recognizer is just used as a base for the simple attribute recognizers.
+ * @constructor
+ * @extends Recognizer
+ */
+function AttrRecognizer() {
+    Recognizer.apply(this, arguments);
+}
+
+inherit(AttrRecognizer, Recognizer, {
+    /**
+     * @namespace
+     * @memberof AttrRecognizer
+     */
+    defaults: {
+        /**
+         * @type {Number}
+         * @default 1
+         */
+        pointers: 1
+    },
+
+    /**
+     * Used to check if it the recognizer receives valid input, like input.distance > 10.
+     * @memberof AttrRecognizer
+     * @param {Object} input
+     * @returns {Boolean} recognized
+     */
+    attrTest: function(input) {
+        var optionPointers = this.options.pointers;
+        return optionPointers === 0 || input.pointers.length === optionPointers;
+    },
+
+    /**
+     * Process the input and return the state for the recognizer
+     * @memberof AttrRecognizer
+     * @param {Object} input
+     * @returns {*} State
+     */
+    process: function(input) {
+        var state = this.state;
+        var eventType = input.eventType;
+
+        var isRecognized = state & (STATE_BEGAN | STATE_CHANGED);
+        var isValid = this.attrTest(input);
+
+        // on cancel input and we've recognized before, return STATE_CANCELLED
+        if (isRecognized && (eventType & INPUT_CANCEL || !isValid)) {
+            return state | STATE_CANCELLED;
+        } else if (isRecognized || isValid) {
+            if (eventType & INPUT_END) {
+                return state | STATE_ENDED;
+            } else if (!(state & STATE_BEGAN)) {
+                return STATE_BEGAN;
+            }
+            return state | STATE_CHANGED;
+        }
+        return STATE_FAILED;
+    }
+});
+
+/**
+ * Pan
+ * Recognized when the pointer is down and moved in the allowed direction.
+ * @constructor
+ * @extends AttrRecognizer
+ */
+function PanRecognizer() {
+    AttrRecognizer.apply(this, arguments);
+
+    this.pX = null;
+    this.pY = null;
+}
+
+inherit(PanRecognizer, AttrRecognizer, {
+    /**
+     * @namespace
+     * @memberof PanRecognizer
+     */
+    defaults: {
+        event: 'pan',
+        threshold: 10,
+        pointers: 1,
+        direction: DIRECTION_ALL
+    },
+
+    getTouchAction: function() {
+        var direction = this.options.direction;
+        var actions = [];
+        if (direction & DIRECTION_HORIZONTAL) {
+            actions.push(TOUCH_ACTION_PAN_Y);
+        }
+        if (direction & DIRECTION_VERTICAL) {
+            actions.push(TOUCH_ACTION_PAN_X);
+        }
+        return actions;
+    },
+
+    directionTest: function(input) {
+        var options = this.options;
+        var hasMoved = true;
+        var distance = input.distance;
+        var direction = input.direction;
+        var x = input.deltaX;
+        var y = input.deltaY;
+
+        // lock to axis?
+        if (!(direction & options.direction)) {
+            if (options.direction & DIRECTION_HORIZONTAL) {
+                direction = (x === 0) ? DIRECTION_NONE : (x < 0) ? DIRECTION_LEFT : DIRECTION_RIGHT;
+                hasMoved = x != this.pX;
+                distance = Math.abs(input.deltaX);
+            } else {
+                direction = (y === 0) ? DIRECTION_NONE : (y < 0) ? DIRECTION_UP : DIRECTION_DOWN;
+                hasMoved = y != this.pY;
+                distance = Math.abs(input.deltaY);
+            }
+        }
+        input.direction = direction;
+        return hasMoved && distance > options.threshold && direction & options.direction;
+    },
+
+    attrTest: function(input) {
+        return AttrRecognizer.prototype.attrTest.call(this, input) &&
+            (this.state & STATE_BEGAN || (!(this.state & STATE_BEGAN) && this.directionTest(input)));
+    },
+
+    emit: function(input) {
+
+        this.pX = input.deltaX;
+        this.pY = input.deltaY;
+
+        var direction = directionStr(input.direction);
+
+        if (direction) {
+            input.additionalEvent = this.options.event + direction;
+        }
+        this._super.emit.call(this, input);
+    }
+});
+
+/**
+ * Pinch
+ * Recognized when two or more pointers are moving toward (zoom-in) or away from each other (zoom-out).
+ * @constructor
+ * @extends AttrRecognizer
+ */
+function PinchRecognizer() {
+    AttrRecognizer.apply(this, arguments);
+}
+
+inherit(PinchRecognizer, AttrRecognizer, {
+    /**
+     * @namespace
+     * @memberof PinchRecognizer
+     */
+    defaults: {
+        event: 'pinch',
+        threshold: 0,
+        pointers: 2
+    },
+
+    getTouchAction: function() {
+        return [TOUCH_ACTION_NONE];
+    },
+
+    attrTest: function(input) {
+        return this._super.attrTest.call(this, input) &&
+            (Math.abs(input.scale - 1) > this.options.threshold || this.state & STATE_BEGAN);
+    },
+
+    emit: function(input) {
+        if (input.scale !== 1) {
+            var inOut = input.scale < 1 ? 'in' : 'out';
+            input.additionalEvent = this.options.event + inOut;
+        }
+        this._super.emit.call(this, input);
+    }
+});
+
+/**
+ * Press
+ * Recognized when the pointer is down for x ms without any movement.
+ * @constructor
+ * @extends Recognizer
+ */
+function PressRecognizer() {
+    Recognizer.apply(this, arguments);
+
+    this._timer = null;
+    this._input = null;
+}
+
+inherit(PressRecognizer, Recognizer, {
+    /**
+     * @namespace
+     * @memberof PressRecognizer
+     */
+    defaults: {
+        event: 'press',
+        pointers: 1,
+        time: 251, // minimal time of the pointer to be pressed
+        threshold: 9 // a minimal movement is ok, but keep it low
+    },
+
+    getTouchAction: function() {
+        return [TOUCH_ACTION_AUTO];
+    },
+
+    process: function(input) {
+        var options = this.options;
+        var validPointers = input.pointers.length === options.pointers;
+        var validMovement = input.distance < options.threshold;
+        var validTime = input.deltaTime > options.time;
+
+        this._input = input;
+
+        // we only allow little movement
+        // and we've reached an end event, so a tap is possible
+        if (!validMovement || !validPointers || (input.eventType & (INPUT_END | INPUT_CANCEL) && !validTime)) {
+            this.reset();
+        } else if (input.eventType & INPUT_START) {
+            this.reset();
+            this._timer = setTimeoutContext(function() {
+                this.state = STATE_RECOGNIZED;
+                this.tryEmit();
+            }, options.time, this);
+        } else if (input.eventType & INPUT_END) {
+            return STATE_RECOGNIZED;
+        }
+        return STATE_FAILED;
+    },
+
+    reset: function() {
+        clearTimeout(this._timer);
+    },
+
+    emit: function(input) {
+        if (this.state !== STATE_RECOGNIZED) {
+            return;
+        }
+
+        if (input && (input.eventType & INPUT_END)) {
+            this.manager.emit(this.options.event + 'up', input);
+        } else {
+            this._input.timeStamp = now();
+            this.manager.emit(this.options.event, this._input);
+        }
+    }
+});
+
+/**
+ * Rotate
+ * Recognized when two or more pointer are moving in a circular motion.
+ * @constructor
+ * @extends AttrRecognizer
+ */
+function RotateRecognizer() {
+    AttrRecognizer.apply(this, arguments);
+}
+
+inherit(RotateRecognizer, AttrRecognizer, {
+    /**
+     * @namespace
+     * @memberof RotateRecognizer
+     */
+    defaults: {
+        event: 'rotate',
+        threshold: 0,
+        pointers: 2
+    },
+
+    getTouchAction: function() {
+        return [TOUCH_ACTION_NONE];
+    },
+
+    attrTest: function(input) {
+        return this._super.attrTest.call(this, input) &&
+            (Math.abs(input.rotation) > this.options.threshold || this.state & STATE_BEGAN);
+    }
+});
+
+/**
+ * Swipe
+ * Recognized when the pointer is moving fast (velocity), with enough distance in the allowed direction.
+ * @constructor
+ * @extends AttrRecognizer
+ */
+function SwipeRecognizer() {
+    AttrRecognizer.apply(this, arguments);
+}
+
+inherit(SwipeRecognizer, AttrRecognizer, {
+    /**
+     * @namespace
+     * @memberof SwipeRecognizer
+     */
+    defaults: {
+        event: 'swipe',
+        threshold: 10,
+        velocity: 0.3,
+        direction: DIRECTION_HORIZONTAL | DIRECTION_VERTICAL,
+        pointers: 1
+    },
+
+    getTouchAction: function() {
+        return PanRecognizer.prototype.getTouchAction.call(this);
+    },
+
+    attrTest: function(input) {
+        var direction = this.options.direction;
+        var velocity;
+
+        if (direction & (DIRECTION_HORIZONTAL | DIRECTION_VERTICAL)) {
+            velocity = input.overallVelocity;
+        } else if (direction & DIRECTION_HORIZONTAL) {
+            velocity = input.overallVelocityX;
+        } else if (direction & DIRECTION_VERTICAL) {
+            velocity = input.overallVelocityY;
+        }
+
+        return this._super.attrTest.call(this, input) &&
+            direction & input.offsetDirection &&
+            input.distance > this.options.threshold &&
+            input.maxPointers == this.options.pointers &&
+            abs(velocity) > this.options.velocity && input.eventType & INPUT_END;
+    },
+
+    emit: function(input) {
+        var direction = directionStr(input.offsetDirection);
+        if (direction) {
+            this.manager.emit(this.options.event + direction, input);
+        }
+
+        this.manager.emit(this.options.event, input);
+    }
+});
+
+/**
+ * A tap is ecognized when the pointer is doing a small tap/click. Multiple taps are recognized if they occur
+ * between the given interval and position. The delay option can be used to recognize multi-taps without firing
+ * a single tap.
+ *
+ * The eventData from the emitted event contains the property `tapCount`, which contains the amount of
+ * multi-taps being recognized.
+ * @constructor
+ * @extends Recognizer
+ */
+function TapRecognizer() {
+    Recognizer.apply(this, arguments);
+
+    // previous time and center,
+    // used for tap counting
+    this.pTime = false;
+    this.pCenter = false;
+
+    this._timer = null;
+    this._input = null;
+    this.count = 0;
+}
+
+inherit(TapRecognizer, Recognizer, {
+    /**
+     * @namespace
+     * @memberof PinchRecognizer
+     */
+    defaults: {
+        event: 'tap',
+        pointers: 1,
+        taps: 1,
+        interval: 300, // max time between the multi-tap taps
+        time: 250, // max time of the pointer to be down (like finger on the screen)
+        threshold: 9, // a minimal movement is ok, but keep it low
+        posThreshold: 10 // a multi-tap can be a bit off the initial position
+    },
+
+    getTouchAction: function() {
+        return [TOUCH_ACTION_MANIPULATION];
+    },
+
+    process: function(input) {
+        var options = this.options;
+
+        var validPointers = input.pointers.length === options.pointers;
+        var validMovement = input.distance < options.threshold;
+        var validTouchTime = input.deltaTime < options.time;
+
+        this.reset();
+
+        if ((input.eventType & INPUT_START) && (this.count === 0)) {
+            return this.failTimeout();
+        }
+
+        // we only allow little movement
+        // and we've reached an end event, so a tap is possible
+        if (validMovement && validTouchTime && validPointers) {
+            if (input.eventType != INPUT_END) {
+                return this.failTimeout();
+            }
+
+            var validInterval = this.pTime ? (input.timeStamp - this.pTime < options.interval) : true;
+            var validMultiTap = !this.pCenter || getDistance(this.pCenter, input.center) < options.posThreshold;
+
+            this.pTime = input.timeStamp;
+            this.pCenter = input.center;
+
+            if (!validMultiTap || !validInterval) {
+                this.count = 1;
+            } else {
+                this.count += 1;
+            }
+
+            this._input = input;
+
+            // if tap count matches we have recognized it,
+            // else it has began recognizing...
+            var tapCount = this.count % options.taps;
+            if (tapCount === 0) {
+                // no failing requirements, immediately trigger the tap event
+                // or wait as long as the multitap interval to trigger
+                if (!this.hasRequireFailures()) {
+                    return STATE_RECOGNIZED;
+                } else {
+                    this._timer = setTimeoutContext(function() {
+                        this.state = STATE_RECOGNIZED;
+                        this.tryEmit();
+                    }, options.interval, this);
+                    return STATE_BEGAN;
+                }
+            }
+        }
+        return STATE_FAILED;
+    },
+
+    failTimeout: function() {
+        this._timer = setTimeoutContext(function() {
+            this.state = STATE_FAILED;
+        }, this.options.interval, this);
+        return STATE_FAILED;
+    },
+
+    reset: function() {
+        clearTimeout(this._timer);
+    },
+
+    emit: function() {
+        if (this.state == STATE_RECOGNIZED) {
+            this._input.tapCount = this.count;
+            this.manager.emit(this.options.event, this._input);
+        }
+    }
+});
+
+/**
+ * Simple way to create a manager with a default set of recognizers.
+ * @param {HTMLElement} element
+ * @param {Object} [options]
+ * @constructor
+ */
+function Hammer(element, options) {
+    options = options || {};
+    options.recognizers = ifUndefined(options.recognizers, Hammer.defaults.preset);
+    return new Manager(element, options);
+}
+
+/**
+ * @const {string}
+ */
+Hammer.VERSION = '2.0.7';
+
+/**
+ * default settings
+ * @namespace
+ */
+Hammer.defaults = {
+    /**
+     * set if DOM events are being triggered.
+     * But this is slower and unused by simple implementations, so disabled by default.
+     * @type {Boolean}
+     * @default false
+     */
+    domEvents: false,
+
+    /**
+     * The value for the touchAction property/fallback.
+     * When set to `compute` it will magically set the correct value based on the added recognizers.
+     * @type {String}
+     * @default compute
+     */
+    touchAction: TOUCH_ACTION_COMPUTE,
+
+    /**
+     * @type {Boolean}
+     * @default true
+     */
+    enable: true,
+
+    /**
+     * EXPERIMENTAL FEATURE -- can be removed/changed
+     * Change the parent input target element.
+     * If Null, then it is being set the to main element.
+     * @type {Null|EventTarget}
+     * @default null
+     */
+    inputTarget: null,
+
+    /**
+     * force an input class
+     * @type {Null|Function}
+     * @default null
+     */
+    inputClass: null,
+
+    /**
+     * Default recognizer setup when calling `Hammer()`
+     * When creating a new Manager these will be skipped.
+     * @type {Array}
+     */
+    preset: [
+        // RecognizerClass, options, [recognizeWith, ...], [requireFailure, ...]
+        [RotateRecognizer, {enable: false}],
+        [PinchRecognizer, {enable: false}, ['rotate']],
+        [SwipeRecognizer, {direction: DIRECTION_HORIZONTAL}],
+        [PanRecognizer, {direction: DIRECTION_HORIZONTAL}, ['swipe']],
+        [TapRecognizer],
+        [TapRecognizer, {event: 'doubletap', taps: 2}, ['tap']],
+        [PressRecognizer]
+    ],
+
+    /**
+     * Some CSS properties can be used to improve the working of Hammer.
+     * Add them to this method and they will be set when creating a new Manager.
+     * @namespace
+     */
+    cssProps: {
+        /**
+         * Disables text selection to improve the dragging gesture. Mainly for desktop browsers.
+         * @type {String}
+         * @default 'none'
+         */
+        userSelect: 'none',
+
+        /**
+         * Disable the Windows Phone grippers when pressing an element.
+         * @type {String}
+         * @default 'none'
+         */
+        touchSelect: 'none',
+
+        /**
+         * Disables the default callout shown when you touch and hold a touch target.
+         * On iOS, when you touch and hold a touch target such as a link, Safari displays
+         * a callout containing information about the link. This property allows you to disable that callout.
+         * @type {String}
+         * @default 'none'
+         */
+        touchCallout: 'none',
+
+        /**
+         * Specifies whether zooming is enabled. Used by IE10>
+         * @type {String}
+         * @default 'none'
+         */
+        contentZooming: 'none',
+
+        /**
+         * Specifies that an entire element should be draggable instead of its contents. Mainly for desktop browsers.
+         * @type {String}
+         * @default 'none'
+         */
+        userDrag: 'none',
+
+        /**
+         * Overrides the highlight color shown when the user taps a link or a JavaScript
+         * clickable element in iOS. This property obeys the alpha value, if specified.
+         * @type {String}
+         * @default 'rgba(0,0,0,0)'
+         */
+        tapHighlightColor: 'rgba(0,0,0,0)'
+    }
+};
+
+var STOP = 1;
+var FORCED_STOP = 2;
+
+/**
+ * Manager
+ * @param {HTMLElement} element
+ * @param {Object} [options]
+ * @constructor
+ */
+function Manager(element, options) {
+    this.options = assign({}, Hammer.defaults, options || {});
+
+    this.options.inputTarget = this.options.inputTarget || element;
+
+    this.handlers = {};
+    this.session = {};
+    this.recognizers = [];
+    this.oldCssProps = {};
+
+    this.element = element;
+    this.input = createInputInstance(this);
+    this.touchAction = new TouchAction(this, this.options.touchAction);
+
+    toggleCssProps(this, true);
+
+    each(this.options.recognizers, function(item) {
+        var recognizer = this.add(new (item[0])(item[1]));
+        item[2] && recognizer.recognizeWith(item[2]);
+        item[3] && recognizer.requireFailure(item[3]);
+    }, this);
+}
+
+Manager.prototype = {
+    /**
+     * set options
+     * @param {Object} options
+     * @returns {Manager}
+     */
+    set: function(options) {
+        assign(this.options, options);
+
+        // Options that need a little more setup
+        if (options.touchAction) {
+            this.touchAction.update();
+        }
+        if (options.inputTarget) {
+            // Clean up existing event listeners and reinitialize
+            this.input.destroy();
+            this.input.target = options.inputTarget;
+            this.input.init();
+        }
+        return this;
+    },
+
+    /**
+     * stop recognizing for this session.
+     * This session will be discarded, when a new [input]start event is fired.
+     * When forced, the recognizer cycle is stopped immediately.
+     * @param {Boolean} [force]
+     */
+    stop: function(force) {
+        this.session.stopped = force ? FORCED_STOP : STOP;
+    },
+
+    /**
+     * run the recognizers!
+     * called by the inputHandler function on every movement of the pointers (touches)
+     * it walks through all the recognizers and tries to detect the gesture that is being made
+     * @param {Object} inputData
+     */
+    recognize: function(inputData) {
+        var session = this.session;
+        if (session.stopped) {
+            return;
+        }
+
+        // run the touch-action polyfill
+        this.touchAction.preventDefaults(inputData);
+
+        var recognizer;
+        var recognizers = this.recognizers;
+
+        // this holds the recognizer that is being recognized.
+        // so the recognizer's state needs to be BEGAN, CHANGED, ENDED or RECOGNIZED
+        // if no recognizer is detecting a thing, it is set to `null`
+        var curRecognizer = session.curRecognizer;
+
+        // reset when the last recognizer is recognized
+        // or when we're in a new session
+        if (!curRecognizer || (curRecognizer && curRecognizer.state & STATE_RECOGNIZED)) {
+            curRecognizer = session.curRecognizer = null;
+        }
+
+        var i = 0;
+        while (i < recognizers.length) {
+            recognizer = recognizers[i];
+
+            // find out if we are allowed try to recognize the input for this one.
+            // 1.   allow if the session is NOT forced stopped (see the .stop() method)
+            // 2.   allow if we still haven't recognized a gesture in this session, or the this recognizer is the one
+            //      that is being recognized.
+            // 3.   allow if the recognizer is allowed to run simultaneous with the current recognized recognizer.
+            //      this can be setup with the `recognizeWith()` method on the recognizer.
+            if (session.stopped !== FORCED_STOP && ( // 1
+                    !curRecognizer || recognizer == curRecognizer || // 2
+                    recognizer.canRecognizeWith(curRecognizer))) { // 3
+                recognizer.recognize(inputData);
+            } else {
+                recognizer.reset();
+            }
+
+            // if the recognizer has been recognizing the input as a valid gesture, we want to store this one as the
+            // current active recognizer. but only if we don't already have an active recognizer
+            if (!curRecognizer && recognizer.state & (STATE_BEGAN | STATE_CHANGED | STATE_ENDED)) {
+                curRecognizer = session.curRecognizer = recognizer;
+            }
+            i++;
+        }
+    },
+
+    /**
+     * get a recognizer by its event name.
+     * @param {Recognizer|String} recognizer
+     * @returns {Recognizer|Null}
+     */
+    get: function(recognizer) {
+        if (recognizer instanceof Recognizer) {
+            return recognizer;
+        }
+
+        var recognizers = this.recognizers;
+        for (var i = 0; i < recognizers.length; i++) {
+            if (recognizers[i].options.event == recognizer) {
+                return recognizers[i];
+            }
+        }
+        return null;
+    },
+
+    /**
+     * add a recognizer to the manager
+     * existing recognizers with the same event name will be removed
+     * @param {Recognizer} recognizer
+     * @returns {Recognizer|Manager}
+     */
+    add: function(recognizer) {
+        if (invokeArrayArg(recognizer, 'add', this)) {
+            return this;
+        }
+
+        // remove existing
+        var existing = this.get(recognizer.options.event);
+        if (existing) {
+            this.remove(existing);
+        }
+
+        this.recognizers.push(recognizer);
+        recognizer.manager = this;
+
+        this.touchAction.update();
+        return recognizer;
+    },
+
+    /**
+     * remove a recognizer by name or instance
+     * @param {Recognizer|String} recognizer
+     * @returns {Manager}
+     */
+    remove: function(recognizer) {
+        if (invokeArrayArg(recognizer, 'remove', this)) {
+            return this;
+        }
+
+        recognizer = this.get(recognizer);
+
+        // let's make sure this recognizer exists
+        if (recognizer) {
+            var recognizers = this.recognizers;
+            var index = inArray(recognizers, recognizer);
+
+            if (index !== -1) {
+                recognizers.splice(index, 1);
+                this.touchAction.update();
+            }
+        }
+
+        return this;
+    },
+
+    /**
+     * bind event
+     * @param {String} events
+     * @param {Function} handler
+     * @returns {EventEmitter} this
+     */
+    on: function(events, handler) {
+        if (events === undefined) {
+            return;
+        }
+        if (handler === undefined) {
+            return;
+        }
+
+        var handlers = this.handlers;
+        each(splitStr(events), function(event) {
+            handlers[event] = handlers[event] || [];
+            handlers[event].push(handler);
+        });
+        return this;
+    },
+
+    /**
+     * unbind event, leave emit blank to remove all handlers
+     * @param {String} events
+     * @param {Function} [handler]
+     * @returns {EventEmitter} this
+     */
+    off: function(events, handler) {
+        if (events === undefined) {
+            return;
+        }
+
+        var handlers = this.handlers;
+        each(splitStr(events), function(event) {
+            if (!handler) {
+                delete handlers[event];
+            } else {
+                handlers[event] && handlers[event].splice(inArray(handlers[event], handler), 1);
+            }
+        });
+        return this;
+    },
+
+    /**
+     * emit event to the listeners
+     * @param {String} event
+     * @param {Object} data
+     */
+    emit: function(event, data) {
+        // we also want to trigger dom events
+        if (this.options.domEvents) {
+            triggerDomEvent(event, data);
+        }
+
+        // no handlers, so skip it all
+        var handlers = this.handlers[event] && this.handlers[event].slice();
+        if (!handlers || !handlers.length) {
+            return;
+        }
+
+        data.type = event;
+        data.preventDefault = function() {
+            data.srcEvent.preventDefault();
+        };
+
+        var i = 0;
+        while (i < handlers.length) {
+            handlers[i](data);
+            i++;
+        }
+    },
+
+    /**
+     * destroy the manager and unbinds all events
+     * it doesn't unbind dom events, that is the user own responsibility
+     */
+    destroy: function() {
+        this.element && toggleCssProps(this, false);
+
+        this.handlers = {};
+        this.session = {};
+        this.input.destroy();
+        this.element = null;
+    }
+};
+
+/**
+ * add/remove the css properties as defined in manager.options.cssProps
+ * @param {Manager} manager
+ * @param {Boolean} add
+ */
+function toggleCssProps(manager, add) {
+    var element = manager.element;
+    if (!element.style) {
+        return;
+    }
+    var prop;
+    each(manager.options.cssProps, function(value, name) {
+        prop = prefixed(element.style, name);
+        if (add) {
+            manager.oldCssProps[prop] = element.style[prop];
+            element.style[prop] = value;
+        } else {
+            element.style[prop] = manager.oldCssProps[prop] || '';
+        }
+    });
+    if (!add) {
+        manager.oldCssProps = {};
+    }
+}
+
+/**
+ * trigger dom event
+ * @param {String} event
+ * @param {Object} data
+ */
+function triggerDomEvent(event, data) {
+    var gestureEvent = document.createEvent('Event');
+    gestureEvent.initEvent(event, true, true);
+    gestureEvent.gesture = data;
+    data.target.dispatchEvent(gestureEvent);
+}
+
+assign(Hammer, {
+    INPUT_START: INPUT_START,
+    INPUT_MOVE: INPUT_MOVE,
+    INPUT_END: INPUT_END,
+    INPUT_CANCEL: INPUT_CANCEL,
+
+    STATE_POSSIBLE: STATE_POSSIBLE,
+    STATE_BEGAN: STATE_BEGAN,
+    STATE_CHANGED: STATE_CHANGED,
+    STATE_ENDED: STATE_ENDED,
+    STATE_RECOGNIZED: STATE_RECOGNIZED,
+    STATE_CANCELLED: STATE_CANCELLED,
+    STATE_FAILED: STATE_FAILED,
+
+    DIRECTION_NONE: DIRECTION_NONE,
+    DIRECTION_LEFT: DIRECTION_LEFT,
+    DIRECTION_RIGHT: DIRECTION_RIGHT,
+    DIRECTION_UP: DIRECTION_UP,
+    DIRECTION_DOWN: DIRECTION_DOWN,
+    DIRECTION_HORIZONTAL: DIRECTION_HORIZONTAL,
+    DIRECTION_VERTICAL: DIRECTION_VERTICAL,
+    DIRECTION_ALL: DIRECTION_ALL,
+
+    Manager: Manager,
+    Input: Input,
+    TouchAction: TouchAction,
+
+    TouchInput: TouchInput,
+    MouseInput: MouseInput,
+    PointerEventInput: PointerEventInput,
+    TouchMouseInput: TouchMouseInput,
+    SingleTouchInput: SingleTouchInput,
+
+    Recognizer: Recognizer,
+    AttrRecognizer: AttrRecognizer,
+    Tap: TapRecognizer,
+    Pan: PanRecognizer,
+    Swipe: SwipeRecognizer,
+    Pinch: PinchRecognizer,
+    Rotate: RotateRecognizer,
+    Press: PressRecognizer,
+
+    on: addEventListeners,
+    off: removeEventListeners,
+    each: each,
+    merge: merge,
+    extend: extend,
+    assign: assign,
+    inherit: inherit,
+    bindFn: bindFn,
+    prefixed: prefixed
+});
+
+// this prevents errors when Hammer is loaded in the presence of an AMD
+//  style loader but by script tag, not by the loader.
+var freeGlobal = (typeof window !== 'undefined' ? window : (typeof self !== 'undefined' ? self : {})); // jshint ignore:line
+freeGlobal.Hammer = Hammer;
+
+if (true) {
+    !(__WEBPACK_AMD_DEFINE_RESULT__ = function() {
+        return Hammer;
+    }.call(exports, __webpack_require__, exports, module), __WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__));
+} else if (typeof module != 'undefined' && module.exports) {
+    module.exports = Hammer;
+} else {
+    window[exportName] = Hammer;
+}
+
+})(window, document, 'Hammer');
+
+
+/***/ },
+/* 13 */
+/***/ function(module, exports, __webpack_require__) {
+
+/*** IMPORTS FROM imports-loader ***/
+var $ = __webpack_require__(0);
+
+var waypoint  = __webpack_require__(10);
+var Placeholdem = __webpack_require__(6);
+var appMaster = {
+
+    preLoader: function(){
+        imageSources = []
+        $('img').each(function() {
+            var sources = $(this).attr('src');
+            imageSources.push(sources);
+        });
+        if($(imageSources).load()){
+            $('.pre-loader').fadeOut('slow');
+        }
+    },
+
+    smoothScroll: function() {
+        // Smooth Scrolling
+        $('a[href*="#"]:not([href="#carousel-example-generic"])').click(function() {
+            if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
+
+                var target = $(this.hash);
+                target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+                if (target.length) {
+                    $('html,body').animate({
+                        scrollTop: target.offset().top
+                    }, 1000);
+                    return false;
+                }
+            }
+        });
+    },
+
+    reviewsCarousel: function() {
+        // Reviews Carousel
+        $('.review-filtering').slick({
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            dots: true,
+            arrows: false,
+            autoplay: true,
+            autoplaySpeed: 5000
+        });
+    },
+
+    screensCarousel: function() {
+        // Screens Carousel
+        $('.filtering').slick({
+            slidesToShow: 4,
+            slidesToScroll: 4,
+            dots: false,
+            responsive: [{
+                breakpoint: 1024,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 2,
+                    infinite: true,
+                    dots: true
+                }
+            }, {
+                breakpoint: 600,
+                settings: {
+                    slidesToShow: 2,
+                    slidesToScroll: 2
+                }
+            }, {
+                breakpoint: 480,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                }
+            }]
+        });
+
+        $('.js-filter-all').on('click', function() {
+            $('.filtering').slickUnfilter();
+            $('.filter a').removeClass('active');
+            $(this).addClass('active');
+        });
+
+        $('.js-filter-one').on('click', function() {
+            $('.filtering').slickFilter('.one');
+            $('.filter a').removeClass('active');
+            $(this).addClass('active');
+        });
+
+        $('.js-filter-two').on('click', function() {
+            $('.filtering').slickFilter('.two');
+            $('.filter a').removeClass('active');
+            $(this).addClass('active');
+        });
+
+        $('.js-filter-three').on('click', function() {
+            $('.filtering').slickFilter('.three');
+            $('.filter a').removeClass('active');
+            $(this).addClass('active');
+        });
+
+    },
+
+    animateScript: function() {
+        $('.scrollpoint.sp-effect1').waypoint(function(){$(this).toggleClass('active');$(this).toggleClass('animated fadeInLeft');},{offset:'100%'});
+        $('.scrollpoint.sp-effect2').waypoint(function(){$(this).toggleClass('active');$(this).toggleClass('animated fadeInRight');},{offset:'100%'});
+        $('.scrollpoint.sp-effect3').waypoint(function(){$(this).toggleClass('active');$(this).toggleClass('animated fadeInDown');},{offset:'100%'});
+        $('.scrollpoint.sp-effect4').waypoint(function(){$(this).toggleClass('active');$(this).toggleClass('animated fadeIn');},{offset:'100%'});
+        $('.scrollpoint.sp-effect5').waypoint(function(){$(this).toggleClass('active');$(this).toggleClass('animated fadeInUp');},{offset:'100%'});
+    },
+
+    revSlider: function() {
+
+        var docHeight = $(window).height();
+
+
+        var mainSlider = $('.tp-banner').revolution({
+            delay: 9000,
+            startwidth: 1170,
+            startheight: docHeight,
+            hideThumbs: 10,
+            touchenabled: false,
+            fullWidth: "on",
+            hideTimerBar: "on",
+            fullScreen: "on",
+            onHoverStop: "off",
+            fullScreenOffsetContainer: ""
+        });
+        
+    },
+
+    scrollMenu: function(){
+        var num = 50; //number of pixels before modifying styles
+        if ($(window).scrollTop() > num) {
+            $('nav').addClass('scrolled');
+        }
+        $(window).bind('scroll', function () {
+            if ($(window).scrollTop() > num) {
+                $('nav').addClass('scrolled');
+
+            } else {
+                $('nav').removeClass('scrolled');
+            }
+        });
+
+        $('ul.navbar-nav li a').bind('click', function(){
+            if($(this).closest('.navbar-collapse').hasClass('in')){
+                $(this).closest('.navbar-collapse').removeClass('in');
+            }
+        });
+        
+    },
+    placeHold: function(){
+        // run Placeholdem on all elements with placeholders
+        Placeholdem(document.querySelectorAll('[placeholder]'));
+    }
+
+}; // AppMaster
+
+
+$(document).ready(function() {
+
+    appMaster.smoothScroll();
+
+    appMaster.reviewsCarousel();
+
+    appMaster.screensCarousel();
+
+    appMaster.animateScript();
+
+    appMaster.revSlider();
+
+    appMaster.scrollMenu();
+
+    appMaster.placeHold();
+
+});
+
+
+
+/***/ },
+/* 14 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(module) {var __WEBPACK_AMD_DEFINE_RESULT__;/**
@@ -30035,40 +39528,10 @@ return jQuery;
   }
 }.call(this));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(16)(module)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(17)(module)))
 
 /***/ },
-/* 12 */
-/***/ function(module, exports) {
-
-module.exports={render:function (){var _vm=this;var _h=_vm.$createElement;var _c=_vm._c;
-  return _c('div', {
-    staticClass: "container"
-  }, [_c('div', {
-    staticClass: "row"
-  }, [_c('div', {
-    staticClass: "col-md-8 col-md-offset-2"
-  }, [_c('div', {
-    staticClass: "panel panel-default"
-  }, [_c('div', {
-    staticClass: "panel-heading"
-  }, [_vm._v("Example Component")]), _vm._v(" "), _c('div', {
-    staticClass: "panel-body"
-  }, [_vm._v("\n                    I'm an example component!\n                ")]), _vm._v(" "), _c('h5', [_vm._v("Create an instance of the todo-item component")]), _vm._v(" "), _c('ol', [_c('todo-item')])])])])])
-},staticRenderFns: []}
-
-/***/ },
-/* 13 */
-/***/ function(module, exports) {
-
-module.exports={render:function (){var _vm=this;var _h=_vm.$createElement;var _c=_vm._c;
-  return _c('span', {
-    staticClass: "help-block"
-  }, [_vm._v("\n    // "), _vm._v(" "), _vm._t("default")], true)
-},staticRenderFns: []}
-
-/***/ },
-/* 14 */
+/* 15 */
 /***/ function(module, exports) {
 
 "use strict";
@@ -31592,12 +41055,12 @@ if (typeof window !== 'undefined' && window.Vue) {
 module.exports = plugin;
 
 /***/ },
-/* 15 */
+/* 16 */
 /***/ function(module, exports, __webpack_require__) {
 
 /*!
- * Vue.js v2.1.6
- * (c) 2014-2016 Evan You
+ * Vue.js v2.1.10
+ * (c) 2014-2017 Evan You
  * Released under the MIT License.
  */
 (function (global, factory) {
@@ -31624,8 +41087,8 @@ function _toString (val) {
  * If the conversion fails, return original string.
  */
 function toNumber (val) {
-  var n = parseFloat(val, 10);
-  return (n || n === 0) ? n : val
+  var n = parseFloat(val);
+  return isNaN(n) ? val : n
 }
 
 /**
@@ -31683,14 +41146,14 @@ function isPrimitive (value) {
  */
 function cached (fn) {
   var cache = Object.create(null);
-  return function cachedFn (str) {
+  return (function cachedFn (str) {
     var hit = cache[str];
     return hit || (cache[str] = fn(str))
-  }
+  })
 }
 
 /**
- * Camelize a hyphen-delmited string.
+ * Camelize a hyphen-delimited string.
  */
 var camelizeRE = /-(\w)/g;
 var camelize = cached(function (str) {
@@ -31816,13 +41279,15 @@ function genStaticKeys (modules) {
  * if they are plain objects, do they have the same shape?
  */
 function looseEqual (a, b) {
-  /* eslint-disable eqeqeq */
-  return a == b || (
-    isObject(a) && isObject(b)
-      ? JSON.stringify(a) === JSON.stringify(b)
-      : false
-  )
-  /* eslint-enable eqeqeq */
+  var isObjectA = isObject(a);
+  var isObjectB = isObject(b);
+  if (isObjectA && isObjectB) {
+    return JSON.stringify(a) === JSON.stringify(b)
+  } else if (!isObjectA && !isObjectB) {
+    return String(a) === String(b)
+  } else {
+    return false
+  }
 }
 
 function looseIndexOf (arr, val) {
@@ -31858,7 +41323,7 @@ var config = {
   /**
    * Ignore certain custom elements
    */
-  ignoredElements: null,
+  ignoredElements: [],
 
   /**
    * Custom user key aliases for v-on
@@ -32331,7 +41796,7 @@ function copyAugment (target, src, keys) {
  * returns the new observer if successfully observed,
  * or the existing observer if the value already has one.
  */
-function observe (value) {
+function observe (value, asRootData) {
   if (!isObject(value)) {
     return
   }
@@ -32346,6 +41811,9 @@ function observe (value) {
     !value._isVue
   ) {
     ob = new Observer(value);
+  }
+  if (asRootData && ob) {
+    ob.vmCount++;
   }
   return ob
 }
@@ -32813,10 +42281,10 @@ function validateProp (
   var absent = !hasOwn(propsData, key);
   var value = propsData[key];
   // handle boolean props
-  if (isBooleanType(prop.type)) {
+  if (isType(Boolean, prop.type)) {
     if (absent && !hasOwn(prop, 'default')) {
       value = false;
-    } else if (value === '' || value === hyphenate(key)) {
+    } else if (!isType(String, prop.type) && (value === '' || value === hyphenate(key))) {
       value = true;
     }
   }
@@ -32896,7 +42364,7 @@ function assertProp (
     }
     for (var i = 0; i < type.length && !valid; i++) {
       var assertedType = assertType(value, type[i]);
-      expectedTypes.push(assertedType.expectedType);
+      expectedTypes.push(assertedType.expectedType || '');
       valid = assertedType.valid;
     }
   }
@@ -32957,12 +42425,12 @@ function getType (fn) {
   return match && match[1]
 }
 
-function isBooleanType (fn) {
+function isType (type, fn) {
   if (!Array.isArray(fn)) {
-    return getType(fn) === 'Boolean'
+    return getType(fn) === getType(type)
   }
   for (var i = 0, len = fn.length; i < len; i++) {
-    if (getType(fn[i]) === 'Boolean') {
+    if (getType(fn[i]) === getType(type)) {
       return true
     }
   }
@@ -33095,570 +42563,6 @@ var initProxy;
 
 /*  */
 
-
-var queue = [];
-var has$1 = {};
-var circular = {};
-var waiting = false;
-var flushing = false;
-var index = 0;
-
-/**
- * Reset the scheduler's state.
- */
-function resetSchedulerState () {
-  queue.length = 0;
-  has$1 = {};
-  {
-    circular = {};
-  }
-  waiting = flushing = false;
-}
-
-/**
- * Flush both queues and run the watchers.
- */
-function flushSchedulerQueue () {
-  flushing = true;
-
-  // Sort queue before flush.
-  // This ensures that:
-  // 1. Components are updated from parent to child. (because parent is always
-  //    created before the child)
-  // 2. A component's user watchers are run before its render watcher (because
-  //    user watchers are created before the render watcher)
-  // 3. If a component is destroyed during a parent component's watcher run,
-  //    its watchers can be skipped.
-  queue.sort(function (a, b) { return a.id - b.id; });
-
-  // do not cache length because more watchers might be pushed
-  // as we run existing watchers
-  for (index = 0; index < queue.length; index++) {
-    var watcher = queue[index];
-    var id = watcher.id;
-    has$1[id] = null;
-    watcher.run();
-    // in dev build, check and stop circular updates.
-    if ("development" !== 'production' && has$1[id] != null) {
-      circular[id] = (circular[id] || 0) + 1;
-      if (circular[id] > config._maxUpdateCount) {
-        warn(
-          'You may have an infinite update loop ' + (
-            watcher.user
-              ? ("in watcher with expression \"" + (watcher.expression) + "\"")
-              : "in a component render function."
-          ),
-          watcher.vm
-        );
-        break
-      }
-    }
-  }
-
-  // devtool hook
-  /* istanbul ignore if */
-  if (devtools && config.devtools) {
-    devtools.emit('flush');
-  }
-
-  resetSchedulerState();
-}
-
-/**
- * Push a watcher into the watcher queue.
- * Jobs with duplicate IDs will be skipped unless it's
- * pushed when the queue is being flushed.
- */
-function queueWatcher (watcher) {
-  var id = watcher.id;
-  if (has$1[id] == null) {
-    has$1[id] = true;
-    if (!flushing) {
-      queue.push(watcher);
-    } else {
-      // if already flushing, splice the watcher based on its id
-      // if already past its id, it will be run next immediately.
-      var i = queue.length - 1;
-      while (i >= 0 && queue[i].id > watcher.id) {
-        i--;
-      }
-      queue.splice(Math.max(i, index) + 1, 0, watcher);
-    }
-    // queue the flush
-    if (!waiting) {
-      waiting = true;
-      nextTick(flushSchedulerQueue);
-    }
-  }
-}
-
-/*  */
-
-var uid$2 = 0;
-
-/**
- * A watcher parses an expression, collects dependencies,
- * and fires callback when the expression value changes.
- * This is used for both the $watch() api and directives.
- */
-var Watcher = function Watcher (
-  vm,
-  expOrFn,
-  cb,
-  options
-) {
-  if ( options === void 0 ) options = {};
-
-  this.vm = vm;
-  vm._watchers.push(this);
-  // options
-  this.deep = !!options.deep;
-  this.user = !!options.user;
-  this.lazy = !!options.lazy;
-  this.sync = !!options.sync;
-  this.expression = expOrFn.toString();
-  this.cb = cb;
-  this.id = ++uid$2; // uid for batching
-  this.active = true;
-  this.dirty = this.lazy; // for lazy watchers
-  this.deps = [];
-  this.newDeps = [];
-  this.depIds = new _Set();
-  this.newDepIds = new _Set();
-  // parse expression for getter
-  if (typeof expOrFn === 'function') {
-    this.getter = expOrFn;
-  } else {
-    this.getter = parsePath(expOrFn);
-    if (!this.getter) {
-      this.getter = function () {};
-      "development" !== 'production' && warn(
-        "Failed watching path: \"" + expOrFn + "\" " +
-        'Watcher only accepts simple dot-delimited paths. ' +
-        'For full control, use a function instead.',
-        vm
-      );
-    }
-  }
-  this.value = this.lazy
-    ? undefined
-    : this.get();
-};
-
-/**
- * Evaluate the getter, and re-collect dependencies.
- */
-Watcher.prototype.get = function get () {
-  pushTarget(this);
-  var value = this.getter.call(this.vm, this.vm);
-  // "touch" every property so they are all tracked as
-  // dependencies for deep watching
-  if (this.deep) {
-    traverse(value);
-  }
-  popTarget();
-  this.cleanupDeps();
-  return value
-};
-
-/**
- * Add a dependency to this directive.
- */
-Watcher.prototype.addDep = function addDep (dep) {
-  var id = dep.id;
-  if (!this.newDepIds.has(id)) {
-    this.newDepIds.add(id);
-    this.newDeps.push(dep);
-    if (!this.depIds.has(id)) {
-      dep.addSub(this);
-    }
-  }
-};
-
-/**
- * Clean up for dependency collection.
- */
-Watcher.prototype.cleanupDeps = function cleanupDeps () {
-    var this$1 = this;
-
-  var i = this.deps.length;
-  while (i--) {
-    var dep = this$1.deps[i];
-    if (!this$1.newDepIds.has(dep.id)) {
-      dep.removeSub(this$1);
-    }
-  }
-  var tmp = this.depIds;
-  this.depIds = this.newDepIds;
-  this.newDepIds = tmp;
-  this.newDepIds.clear();
-  tmp = this.deps;
-  this.deps = this.newDeps;
-  this.newDeps = tmp;
-  this.newDeps.length = 0;
-};
-
-/**
- * Subscriber interface.
- * Will be called when a dependency changes.
- */
-Watcher.prototype.update = function update () {
-  /* istanbul ignore else */
-  if (this.lazy) {
-    this.dirty = true;
-  } else if (this.sync) {
-    this.run();
-  } else {
-    queueWatcher(this);
-  }
-};
-
-/**
- * Scheduler job interface.
- * Will be called by the scheduler.
- */
-Watcher.prototype.run = function run () {
-  if (this.active) {
-    var value = this.get();
-      if (
-        value !== this.value ||
-      // Deep watchers and watchers on Object/Arrays should fire even
-      // when the value is the same, because the value may
-      // have mutated.
-      isObject(value) ||
-      this.deep
-    ) {
-      // set new value
-      var oldValue = this.value;
-      this.value = value;
-      if (this.user) {
-        try {
-          this.cb.call(this.vm, value, oldValue);
-        } catch (e) {
-          /* istanbul ignore else */
-          if (config.errorHandler) {
-            config.errorHandler.call(null, e, this.vm);
-          } else {
-            "development" !== 'production' && warn(
-              ("Error in watcher \"" + (this.expression) + "\""),
-              this.vm
-            );
-            throw e
-          }
-        }
-      } else {
-        this.cb.call(this.vm, value, oldValue);
-      }
-    }
-  }
-};
-
-/**
- * Evaluate the value of the watcher.
- * This only gets called for lazy watchers.
- */
-Watcher.prototype.evaluate = function evaluate () {
-  this.value = this.get();
-  this.dirty = false;
-};
-
-/**
- * Depend on all deps collected by this watcher.
- */
-Watcher.prototype.depend = function depend () {
-    var this$1 = this;
-
-  var i = this.deps.length;
-  while (i--) {
-    this$1.deps[i].depend();
-  }
-};
-
-/**
- * Remove self from all dependencies' subscriber list.
- */
-Watcher.prototype.teardown = function teardown () {
-    var this$1 = this;
-
-  if (this.active) {
-    // remove self from vm's watcher list
-    // this is a somewhat expensive operation so we skip it
-    // if the vm is being destroyed or is performing a v-for
-    // re-render (the watcher list is then filtered by v-for).
-    if (!this.vm._isBeingDestroyed && !this.vm._vForRemoving) {
-      remove$1(this.vm._watchers, this);
-    }
-    var i = this.deps.length;
-    while (i--) {
-      this$1.deps[i].removeSub(this$1);
-    }
-    this.active = false;
-  }
-};
-
-/**
- * Recursively traverse an object to evoke all converted
- * getters, so that every nested property inside the object
- * is collected as a "deep" dependency.
- */
-var seenObjects = new _Set();
-function traverse (val) {
-  seenObjects.clear();
-  _traverse(val, seenObjects);
-}
-
-function _traverse (val, seen) {
-  var i, keys;
-  var isA = Array.isArray(val);
-  if ((!isA && !isObject(val)) || !Object.isExtensible(val)) {
-    return
-  }
-  if (val.__ob__) {
-    var depId = val.__ob__.dep.id;
-    if (seen.has(depId)) {
-      return
-    }
-    seen.add(depId);
-  }
-  if (isA) {
-    i = val.length;
-    while (i--) { _traverse(val[i], seen); }
-  } else {
-    keys = Object.keys(val);
-    i = keys.length;
-    while (i--) { _traverse(val[keys[i]], seen); }
-  }
-}
-
-/*  */
-
-function initState (vm) {
-  vm._watchers = [];
-  initProps(vm);
-  initMethods(vm);
-  initData(vm);
-  initComputed(vm);
-  initWatch(vm);
-}
-
-var isReservedProp = { key: 1, ref: 1, slot: 1 };
-
-function initProps (vm) {
-  var props = vm.$options.props;
-  if (props) {
-    var propsData = vm.$options.propsData || {};
-    var keys = vm.$options._propKeys = Object.keys(props);
-    var isRoot = !vm.$parent;
-    // root instance props should be converted
-    observerState.shouldConvert = isRoot;
-    var loop = function ( i ) {
-      var key = keys[i];
-      /* istanbul ignore else */
-      {
-        if (isReservedProp[key]) {
-          warn(
-            ("\"" + key + "\" is a reserved attribute and cannot be used as component prop."),
-            vm
-          );
-        }
-        defineReactive$$1(vm, key, validateProp(key, props, propsData, vm), function () {
-          if (vm.$parent && !observerState.isSettingProps) {
-            warn(
-              "Avoid mutating a prop directly since the value will be " +
-              "overwritten whenever the parent component re-renders. " +
-              "Instead, use a data or computed property based on the prop's " +
-              "value. Prop being mutated: \"" + key + "\"",
-              vm
-            );
-          }
-        });
-      }
-    };
-
-    for (var i = 0; i < keys.length; i++) loop( i );
-    observerState.shouldConvert = true;
-  }
-}
-
-function initData (vm) {
-  var data = vm.$options.data;
-  data = vm._data = typeof data === 'function'
-    ? data.call(vm)
-    : data || {};
-  if (!isPlainObject(data)) {
-    data = {};
-    "development" !== 'production' && warn(
-      'data functions should return an object:\n' +
-      'https://vuejs.org/v2/guide/components.html#data-Must-Be-a-Function',
-      vm
-    );
-  }
-  // proxy data on instance
-  var keys = Object.keys(data);
-  var props = vm.$options.props;
-  var i = keys.length;
-  while (i--) {
-    if (props && hasOwn(props, keys[i])) {
-      "development" !== 'production' && warn(
-        "The data property \"" + (keys[i]) + "\" is already declared as a prop. " +
-        "Use prop default value instead.",
-        vm
-      );
-    } else {
-      proxy(vm, keys[i]);
-    }
-  }
-  // observe data
-  observe(data);
-  data.__ob__ && data.__ob__.vmCount++;
-}
-
-var computedSharedDefinition = {
-  enumerable: true,
-  configurable: true,
-  get: noop,
-  set: noop
-};
-
-function initComputed (vm) {
-  var computed = vm.$options.computed;
-  if (computed) {
-    for (var key in computed) {
-      var userDef = computed[key];
-      if (typeof userDef === 'function') {
-        computedSharedDefinition.get = makeComputedGetter(userDef, vm);
-        computedSharedDefinition.set = noop;
-      } else {
-        computedSharedDefinition.get = userDef.get
-          ? userDef.cache !== false
-            ? makeComputedGetter(userDef.get, vm)
-            : bind$1(userDef.get, vm)
-          : noop;
-        computedSharedDefinition.set = userDef.set
-          ? bind$1(userDef.set, vm)
-          : noop;
-      }
-      Object.defineProperty(vm, key, computedSharedDefinition);
-    }
-  }
-}
-
-function makeComputedGetter (getter, owner) {
-  var watcher = new Watcher(owner, getter, noop, {
-    lazy: true
-  });
-  return function computedGetter () {
-    if (watcher.dirty) {
-      watcher.evaluate();
-    }
-    if (Dep.target) {
-      watcher.depend();
-    }
-    return watcher.value
-  }
-}
-
-function initMethods (vm) {
-  var methods = vm.$options.methods;
-  if (methods) {
-    for (var key in methods) {
-      vm[key] = methods[key] == null ? noop : bind$1(methods[key], vm);
-      if ("development" !== 'production' && methods[key] == null) {
-        warn(
-          "method \"" + key + "\" has an undefined value in the component definition. " +
-          "Did you reference the function correctly?",
-          vm
-        );
-      }
-    }
-  }
-}
-
-function initWatch (vm) {
-  var watch = vm.$options.watch;
-  if (watch) {
-    for (var key in watch) {
-      var handler = watch[key];
-      if (Array.isArray(handler)) {
-        for (var i = 0; i < handler.length; i++) {
-          createWatcher(vm, key, handler[i]);
-        }
-      } else {
-        createWatcher(vm, key, handler);
-      }
-    }
-  }
-}
-
-function createWatcher (vm, key, handler) {
-  var options;
-  if (isPlainObject(handler)) {
-    options = handler;
-    handler = handler.handler;
-  }
-  if (typeof handler === 'string') {
-    handler = vm[handler];
-  }
-  vm.$watch(key, handler, options);
-}
-
-function stateMixin (Vue) {
-  // flow somehow has problems with directly declared definition object
-  // when using Object.defineProperty, so we have to procedurally build up
-  // the object here.
-  var dataDef = {};
-  dataDef.get = function () {
-    return this._data
-  };
-  {
-    dataDef.set = function (newData) {
-      warn(
-        'Avoid replacing instance root $data. ' +
-        'Use nested data properties instead.',
-        this
-      );
-    };
-  }
-  Object.defineProperty(Vue.prototype, '$data', dataDef);
-
-  Vue.prototype.$set = set$1;
-  Vue.prototype.$delete = del;
-
-  Vue.prototype.$watch = function (
-    expOrFn,
-    cb,
-    options
-  ) {
-    var vm = this;
-    options = options || {};
-    options.user = true;
-    var watcher = new Watcher(vm, expOrFn, cb, options);
-    if (options.immediate) {
-      cb.call(vm, watcher.value);
-    }
-    return function unwatchFn () {
-      watcher.teardown();
-    }
-  };
-}
-
-function proxy (vm, key) {
-  if (!isReserved(key)) {
-    Object.defineProperty(vm, key, {
-      configurable: true,
-      enumerable: true,
-      get: function proxyGetter () {
-        return vm._data[key]
-      },
-      set: function proxySetter (val) {
-        vm._data[key] = val;
-      }
-    });
-  }
-}
-
-/*  */
-
 var VNode = function VNode (
   tag,
   data,
@@ -33678,7 +42582,7 @@ var VNode = function VNode (
   this.functionalContext = undefined;
   this.key = data && data.key;
   this.componentOptions = componentOptions;
-  this.child = undefined;
+  this.componentInstance = undefined;
   this.parent = undefined;
   this.raw = false;
   this.isStatic = false;
@@ -33687,6 +42591,16 @@ var VNode = function VNode (
   this.isCloned = false;
   this.isOnce = false;
 };
+
+var prototypeAccessors = { child: {} };
+
+// DEPRECATED: alias for componentInstance for backwards compat.
+/* istanbul ignore next */
+prototypeAccessors.child.get = function () {
+  return this.componentInstance
+};
+
+Object.defineProperties( VNode.prototype, prototypeAccessors );
 
 var createEmptyVNode = function () {
   var node = new VNode();
@@ -33726,215 +42640,6 @@ function cloneVNodes (vnodes) {
     res[i] = cloneVNode(vnodes[i]);
   }
   return res
-}
-
-/*  */
-
-var activeInstance = null;
-
-function initLifecycle (vm) {
-  var options = vm.$options;
-
-  // locate first non-abstract parent
-  var parent = options.parent;
-  if (parent && !options.abstract) {
-    while (parent.$options.abstract && parent.$parent) {
-      parent = parent.$parent;
-    }
-    parent.$children.push(vm);
-  }
-
-  vm.$parent = parent;
-  vm.$root = parent ? parent.$root : vm;
-
-  vm.$children = [];
-  vm.$refs = {};
-
-  vm._watcher = null;
-  vm._inactive = false;
-  vm._isMounted = false;
-  vm._isDestroyed = false;
-  vm._isBeingDestroyed = false;
-}
-
-function lifecycleMixin (Vue) {
-  Vue.prototype._mount = function (
-    el,
-    hydrating
-  ) {
-    var vm = this;
-    vm.$el = el;
-    if (!vm.$options.render) {
-      vm.$options.render = createEmptyVNode;
-      {
-        /* istanbul ignore if */
-        if (vm.$options.template && vm.$options.template.charAt(0) !== '#') {
-          warn(
-            'You are using the runtime-only build of Vue where the template ' +
-            'option is not available. Either pre-compile the templates into ' +
-            'render functions, or use the compiler-included build.',
-            vm
-          );
-        } else {
-          warn(
-            'Failed to mount component: template or render function not defined.',
-            vm
-          );
-        }
-      }
-    }
-    callHook(vm, 'beforeMount');
-    vm._watcher = new Watcher(vm, function () {
-      vm._update(vm._render(), hydrating);
-    }, noop);
-    hydrating = false;
-    // manually mounted instance, call mounted on self
-    // mounted is called for render-created child components in its inserted hook
-    if (vm.$vnode == null) {
-      vm._isMounted = true;
-      callHook(vm, 'mounted');
-    }
-    return vm
-  };
-
-  Vue.prototype._update = function (vnode, hydrating) {
-    var vm = this;
-    if (vm._isMounted) {
-      callHook(vm, 'beforeUpdate');
-    }
-    var prevEl = vm.$el;
-    var prevVnode = vm._vnode;
-    var prevActiveInstance = activeInstance;
-    activeInstance = vm;
-    vm._vnode = vnode;
-    // Vue.prototype.__patch__ is injected in entry points
-    // based on the rendering backend used.
-    if (!prevVnode) {
-      // initial render
-      vm.$el = vm.__patch__(
-        vm.$el, vnode, hydrating, false /* removeOnly */,
-        vm.$options._parentElm,
-        vm.$options._refElm
-      );
-    } else {
-      // updates
-      vm.$el = vm.__patch__(prevVnode, vnode);
-    }
-    activeInstance = prevActiveInstance;
-    // update __vue__ reference
-    if (prevEl) {
-      prevEl.__vue__ = null;
-    }
-    if (vm.$el) {
-      vm.$el.__vue__ = vm;
-    }
-    // if parent is an HOC, update its $el as well
-    if (vm.$vnode && vm.$parent && vm.$vnode === vm.$parent._vnode) {
-      vm.$parent.$el = vm.$el;
-    }
-    if (vm._isMounted) {
-      callHook(vm, 'updated');
-    }
-  };
-
-  Vue.prototype._updateFromParent = function (
-    propsData,
-    listeners,
-    parentVnode,
-    renderChildren
-  ) {
-    var vm = this;
-    var hasChildren = !!(vm.$options._renderChildren || renderChildren);
-    vm.$options._parentVnode = parentVnode;
-    vm.$vnode = parentVnode; // update vm's placeholder node without re-render
-    if (vm._vnode) { // update child tree's parent
-      vm._vnode.parent = parentVnode;
-    }
-    vm.$options._renderChildren = renderChildren;
-    // update props
-    if (propsData && vm.$options.props) {
-      observerState.shouldConvert = false;
-      {
-        observerState.isSettingProps = true;
-      }
-      var propKeys = vm.$options._propKeys || [];
-      for (var i = 0; i < propKeys.length; i++) {
-        var key = propKeys[i];
-        vm[key] = validateProp(key, vm.$options.props, propsData, vm);
-      }
-      observerState.shouldConvert = true;
-      {
-        observerState.isSettingProps = false;
-      }
-      vm.$options.propsData = propsData;
-    }
-    // update listeners
-    if (listeners) {
-      var oldListeners = vm.$options._parentListeners;
-      vm.$options._parentListeners = listeners;
-      vm._updateListeners(listeners, oldListeners);
-    }
-    // resolve slots + force update if has children
-    if (hasChildren) {
-      vm.$slots = resolveSlots(renderChildren, parentVnode.context);
-      vm.$forceUpdate();
-    }
-  };
-
-  Vue.prototype.$forceUpdate = function () {
-    var vm = this;
-    if (vm._watcher) {
-      vm._watcher.update();
-    }
-  };
-
-  Vue.prototype.$destroy = function () {
-    var vm = this;
-    if (vm._isBeingDestroyed) {
-      return
-    }
-    callHook(vm, 'beforeDestroy');
-    vm._isBeingDestroyed = true;
-    // remove self from parent
-    var parent = vm.$parent;
-    if (parent && !parent._isBeingDestroyed && !vm.$options.abstract) {
-      remove$1(parent.$children, vm);
-    }
-    // teardown watchers
-    if (vm._watcher) {
-      vm._watcher.teardown();
-    }
-    var i = vm._watchers.length;
-    while (i--) {
-      vm._watchers[i].teardown();
-    }
-    // remove reference from data ob
-    // frozen object may not have observer.
-    if (vm._data.__ob__) {
-      vm._data.__ob__.vmCount--;
-    }
-    // call the last hook...
-    vm._isDestroyed = true;
-    callHook(vm, 'destroyed');
-    // turn off all instance listeners.
-    vm.$off();
-    // remove __vue__ reference
-    if (vm.$el) {
-      vm.$el.__vue__ = null;
-    }
-    // invoke destroy hooks on current rendered tree
-    vm.__patch__(vm._vnode, null);
-  };
-}
-
-function callHook (vm, hook) {
-  var handlers = vm.$options[hook];
-  if (handlers) {
-    for (var i = 0, j = handlers.length; i < j; i++) {
-      handlers[i].call(vm);
-    }
-  }
-  vm.$emit('hook:' + hook);
 }
 
 /*  */
@@ -34089,8 +42794,8 @@ function init (
   parentElm,
   refElm
 ) {
-  if (!vnode.child || vnode.child._isDestroyed) {
-    var child = vnode.child = createComponentInstanceForVnode(
+  if (!vnode.componentInstance || vnode.componentInstance._isDestroyed) {
+    var child = vnode.componentInstance = createComponentInstanceForVnode(
       vnode,
       activeInstance,
       parentElm,
@@ -34109,7 +42814,7 @@ function prepatch (
   vnode
 ) {
   var options = vnode.componentOptions;
-  var child = vnode.child = oldVnode.child;
+  var child = vnode.componentInstance = oldVnode.componentInstance;
   child._updateFromParent(
     options.propsData, // updated props
     options.listeners, // updated listeners
@@ -34119,23 +42824,23 @@ function prepatch (
 }
 
 function insert (vnode) {
-  if (!vnode.child._isMounted) {
-    vnode.child._isMounted = true;
-    callHook(vnode.child, 'mounted');
+  if (!vnode.componentInstance._isMounted) {
+    vnode.componentInstance._isMounted = true;
+    callHook(vnode.componentInstance, 'mounted');
   }
   if (vnode.data.keepAlive) {
-    vnode.child._inactive = false;
-    callHook(vnode.child, 'activated');
+    vnode.componentInstance._inactive = false;
+    callHook(vnode.componentInstance, 'activated');
   }
 }
 
 function destroy$1 (vnode) {
-  if (!vnode.child._isDestroyed) {
+  if (!vnode.componentInstance._isDestroyed) {
     if (!vnode.data.keepAlive) {
-      vnode.child.$destroy();
+      vnode.componentInstance.$destroy();
     } else {
-      vnode.child._inactive = true;
-      callHook(vnode.child, 'deactivated');
+      vnode.componentInstance._inactive = true;
+      callHook(vnode.componentInstance, 'deactivated');
     }
   }
 }
@@ -34276,6 +42981,37 @@ function mergeVNodeHook (def, hookKey, hook, key) {
 
 /*  */
 
+var normalizeEvent = cached(function (name) {
+  var once = name.charAt(0) === '~'; // Prefixed last, checked first
+  name = once ? name.slice(1) : name;
+  var capture = name.charAt(0) === '!';
+  name = capture ? name.slice(1) : name;
+  return {
+    name: name,
+    once: once,
+    capture: capture
+  }
+});
+
+function createEventHandle (fn) {
+  var handle = {
+    fn: fn,
+    invoker: function () {
+      var arguments$1 = arguments;
+
+      var fn = handle.fn;
+      if (Array.isArray(fn)) {
+        for (var i = 0; i < fn.length; i++) {
+          fn[i].apply(null, arguments$1);
+        }
+      } else {
+        fn.apply(null, arguments);
+      }
+    }
+  };
+  return handle
+}
+
 function updateListeners (
   on,
   oldOn,
@@ -34283,73 +43019,61 @@ function updateListeners (
   remove$$1,
   vm
 ) {
-  var name, cur, old, fn, event, capture, once;
+  var name, cur, old, event;
   for (name in on) {
     cur = on[name];
     old = oldOn[name];
+    event = normalizeEvent(name);
     if (!cur) {
       "development" !== 'production' && warn(
-        "Invalid handler for event \"" + name + "\": got " + String(cur),
+        "Invalid handler for event \"" + (event.name) + "\": got " + String(cur),
         vm
       );
     } else if (!old) {
-      once = name.charAt(0) === '~'; // Prefixed last, checked first
-      event = once ? name.slice(1) : name;
-      capture = event.charAt(0) === '!';
-      event = capture ? event.slice(1) : event;
-      if (Array.isArray(cur)) {
-        add(event, (cur.invoker = arrInvoker(cur)), once, capture);
-      } else {
-        if (!cur.invoker) {
-          fn = cur;
-          cur = on[name] = {};
-          cur.fn = fn;
-          cur.invoker = fnInvoker(cur);
-        }
-        add(event, cur.invoker, once, capture);
+      if (!cur.invoker) {
+        cur = on[name] = createEventHandle(cur);
       }
+      add(event.name, cur.invoker, event.once, event.capture);
     } else if (cur !== old) {
-      if (Array.isArray(old)) {
-        old.length = cur.length;
-        for (var i = 0; i < old.length; i++) { old[i] = cur[i]; }
-        on[name] = old;
-      } else {
-        old.fn = cur;
-        on[name] = old;
-      }
+      old.fn = cur;
+      on[name] = old;
     }
   }
   for (name in oldOn) {
     if (!on[name]) {
-      once = name.charAt(0) === '~'; // Prefixed last, checked first
-      event = once ? name.slice(1) : name;
-      capture = event.charAt(0) === '!';
-      event = capture ? event.slice(1) : event;
-      remove$$1(event, oldOn[name].invoker, capture);
+      event = normalizeEvent(name);
+      remove$$1(event.name, oldOn[name].invoker, event.capture);
     }
-  }
-}
-
-function arrInvoker (arr) {
-  return function (ev) {
-    var arguments$1 = arguments;
-
-    var single = arguments.length === 1;
-    for (var i = 0; i < arr.length; i++) {
-      single ? arr[i](ev) : arr[i].apply(null, arguments$1);
-    }
-  }
-}
-
-function fnInvoker (o) {
-  return function (ev) {
-    var single = arguments.length === 1;
-    single ? o.fn(ev) : o.fn.apply(null, arguments);
   }
 }
 
 /*  */
 
+// The template compiler attempts to minimize the need for normalization by
+// statically analyzing the template at compile time.
+//
+// For plain HTML markup, normalization can be completely skipped because the
+// generated render function is guaranteed to return Array<VNode>. There are
+// two cases where extra normalization is needed:
+
+// 1. When the children contains components - because a functional component
+// may return an Array instead of a single root. In this case, just a simple
+// nomralization is needed - if any child is an Array, we flatten the whole
+// thing with Array.prototype.concat. It is guaranteed to be only 1-level deep
+// because functional components already normalize their own children.
+function simpleNormalizeChildren (children) {
+  for (var i = 0; i < children.length; i++) {
+    if (Array.isArray(children[i])) {
+      return Array.prototype.concat.apply([], children)
+    }
+  }
+  return children
+}
+
+// 2. When the children contains constrcuts that always generated nested Arrays,
+// e.g. <template>, <slot>, v-for, or when the children is provided by user
+// with hand-written render functions / JSX. In such cases a full normalization
+// is needed to cater to all possible types of children values.
 function normalizeChildren (children) {
   return isPrimitive(children)
     ? [createTextVNode(children)]
@@ -34398,6 +43122,9 @@ function getFirstComponentChild (children) {
 
 /*  */
 
+var SIMPLE_NORMALIZE = 1;
+var ALWAYS_NORMALIZE = 2;
+
 // wrapper function for providing a more flexible interface
 // without getting yelled at by flow
 function createElement (
@@ -34405,16 +43132,16 @@ function createElement (
   tag,
   data,
   children,
-  needNormalization,
+  normalizationType,
   alwaysNormalize
 ) {
   if (Array.isArray(data) || isPrimitive(data)) {
-    needNormalization = children;
+    normalizationType = children;
     children = data;
     data = undefined;
   }
-  if (alwaysNormalize) { needNormalization = true; }
-  return _createElement(context, tag, data, children, needNormalization)
+  if (alwaysNormalize) { normalizationType = ALWAYS_NORMALIZE; }
+  return _createElement(context, tag, data, children, normalizationType)
 }
 
 function _createElement (
@@ -34422,7 +43149,7 @@ function _createElement (
   tag,
   data,
   children,
-  needNormalization
+  normalizationType
 ) {
   if (data && data.__ob__) {
     "development" !== 'production' && warn(
@@ -34443,8 +43170,10 @@ function _createElement (
     data.scopedSlots = { default: children[0] };
     children.length = 0;
   }
-  if (needNormalization) {
+  if (normalizationType === ALWAYS_NORMALIZE) {
     children = normalizeChildren(children);
+  } else if (normalizationType === SIMPLE_NORMALIZE) {
+    children = simpleNormalizeChildren(children);
   }
   var vnode, ns;
   if (typeof tag === 'string') {
@@ -34463,7 +43192,6 @@ function _createElement (
       // unknown or unlisted namespaced elements
       // check at runtime because it may get assigned a namespace when its
       // parent normalizes children
-      ns = tag === 'foreignObject' ? 'xhtml' : ns;
       vnode = new VNode(
         tag, data, children,
         undefined, undefined, context
@@ -34483,6 +43211,10 @@ function _createElement (
 
 function applyNS (vnode, ns) {
   vnode.ns = ns;
+  if (vnode.tag === 'foreignObject') {
+    // use default namespace inside foreignObject
+    return
+  }
   if (vnode.children) {
     for (var i = 0, l = vnode.children.length; i < l; i++) {
       var child = vnode.children[i];
@@ -34505,15 +43237,12 @@ function initRender (vm) {
   vm.$scopedSlots = {};
   // bind the createElement fn to this instance
   // so that we get proper render context inside it.
-  // args order: tag, data, children, needNormalization, alwaysNormalize
+  // args order: tag, data, children, normalizationType, alwaysNormalize
   // internal version is used by render functions compiled from templates
   vm._c = function (a, b, c, d) { return createElement(vm, a, b, c, d, false); };
   // normalization is always applied for the public version, used in
   // user-written render functions.
   vm.$createElement = function (a, b, c, d) { return createElement(vm, a, b, c, d, true); };
-  if (vm.$options.el) {
-    vm.$mount(vm.$options.el);
-  }
 }
 
 function renderMixin (Vue) {
@@ -34649,7 +43378,7 @@ function renderMixin (Vue) {
     render
   ) {
     var ret, i, l, keys, key;
-    if (Array.isArray(val)) {
+    if (Array.isArray(val) || typeof val === 'string') {
       ret = new Array(val.length);
       for (i = 0, l = val.length; i < l; i++) {
         ret[i] = render(val[i], i);
@@ -34674,11 +43403,16 @@ function renderMixin (Vue) {
   Vue.prototype._t = function (
     name,
     fallback,
-    props
+    props,
+    bindObject
   ) {
     var scopedSlotFn = this.$scopedSlots[name];
     if (scopedSlotFn) { // scoped slot
-      return scopedSlotFn(props || {}) || fallback
+      props = props || {};
+      if (bindObject) {
+        extend(props, bindObject);
+      }
+      return scopedSlotFn(props) || fallback
     } else {
       var slotNodes = this.$slots[name];
       // warn duplicate slot usage
@@ -34715,7 +43449,8 @@ function renderMixin (Vue) {
           if (key === 'class' || key === 'style') {
             data[key] = value[key];
           } else {
-            var hash = asProp || config.mustUseProp(tag, key)
+            var type = data.attrs && data.attrs.type;
+            var hash = asProp || config.mustUseProp(tag, type, key)
               ? data.domProps || (data.domProps = {})
               : data.attrs || (data.attrs = {});
             hash[key] = value[key];
@@ -34781,23 +43516,46 @@ function resolveSlots (
 
 function initEvents (vm) {
   vm._events = Object.create(null);
+  vm._hasHookEvent = false;
   // init parent attached events
   var listeners = vm.$options._parentListeners;
-  var add = function (event, fn, once) {
-    once ? vm.$once(event, fn) : vm.$on(event, fn);
-  };
-  var remove$$1 = bind$1(vm.$off, vm);
-  vm._updateListeners = function (listeners, oldListeners) {
-    updateListeners(listeners, oldListeners || {}, add, remove$$1, vm);
-  };
   if (listeners) {
-    vm._updateListeners(listeners);
+    updateComponentListeners(vm, listeners);
   }
 }
 
+var target;
+
+function add$1 (event, fn, once) {
+  if (once) {
+    target.$once(event, fn);
+  } else {
+    target.$on(event, fn);
+  }
+}
+
+function remove$2 (event, fn) {
+  target.$off(event, fn);
+}
+
+function updateComponentListeners (
+  vm,
+  listeners,
+  oldListeners
+) {
+  target = vm;
+  updateListeners(listeners, oldListeners || {}, add$1, remove$2, vm);
+}
+
 function eventsMixin (Vue) {
+  var hookRE = /^hook:/;
   Vue.prototype.$on = function (event, fn) {
     var vm = this;(vm._events[event] || (vm._events[event] = [])).push(fn);
+    // optimize hook:event cost by using a boolean flag marked at registration
+    // instead of a hash lookup
+    if (hookRE.test(event)) {
+      vm._hasHookEvent = true;
+    }
     return vm
   };
 
@@ -34857,6 +43615,792 @@ function eventsMixin (Vue) {
 
 /*  */
 
+var activeInstance = null;
+
+function initLifecycle (vm) {
+  var options = vm.$options;
+
+  // locate first non-abstract parent
+  var parent = options.parent;
+  if (parent && !options.abstract) {
+    while (parent.$options.abstract && parent.$parent) {
+      parent = parent.$parent;
+    }
+    parent.$children.push(vm);
+  }
+
+  vm.$parent = parent;
+  vm.$root = parent ? parent.$root : vm;
+
+  vm.$children = [];
+  vm.$refs = {};
+
+  vm._watcher = null;
+  vm._inactive = false;
+  vm._isMounted = false;
+  vm._isDestroyed = false;
+  vm._isBeingDestroyed = false;
+}
+
+function lifecycleMixin (Vue) {
+  Vue.prototype._mount = function (
+    el,
+    hydrating
+  ) {
+    var vm = this;
+    vm.$el = el;
+    if (!vm.$options.render) {
+      vm.$options.render = createEmptyVNode;
+      {
+        /* istanbul ignore if */
+        if (vm.$options.template && vm.$options.template.charAt(0) !== '#') {
+          warn(
+            'You are using the runtime-only build of Vue where the template ' +
+            'option is not available. Either pre-compile the templates into ' +
+            'render functions, or use the compiler-included build.',
+            vm
+          );
+        } else {
+          warn(
+            'Failed to mount component: template or render function not defined.',
+            vm
+          );
+        }
+      }
+    }
+    callHook(vm, 'beforeMount');
+    vm._watcher = new Watcher(vm, function updateComponent () {
+      vm._update(vm._render(), hydrating);
+    }, noop);
+    hydrating = false;
+    // manually mounted instance, call mounted on self
+    // mounted is called for render-created child components in its inserted hook
+    if (vm.$vnode == null) {
+      vm._isMounted = true;
+      callHook(vm, 'mounted');
+    }
+    return vm
+  };
+
+  Vue.prototype._update = function (vnode, hydrating) {
+    var vm = this;
+    if (vm._isMounted) {
+      callHook(vm, 'beforeUpdate');
+    }
+    var prevEl = vm.$el;
+    var prevVnode = vm._vnode;
+    var prevActiveInstance = activeInstance;
+    activeInstance = vm;
+    vm._vnode = vnode;
+    // Vue.prototype.__patch__ is injected in entry points
+    // based on the rendering backend used.
+    if (!prevVnode) {
+      // initial render
+      vm.$el = vm.__patch__(
+        vm.$el, vnode, hydrating, false /* removeOnly */,
+        vm.$options._parentElm,
+        vm.$options._refElm
+      );
+    } else {
+      // updates
+      vm.$el = vm.__patch__(prevVnode, vnode);
+    }
+    activeInstance = prevActiveInstance;
+    // update __vue__ reference
+    if (prevEl) {
+      prevEl.__vue__ = null;
+    }
+    if (vm.$el) {
+      vm.$el.__vue__ = vm;
+    }
+    // if parent is an HOC, update its $el as well
+    if (vm.$vnode && vm.$parent && vm.$vnode === vm.$parent._vnode) {
+      vm.$parent.$el = vm.$el;
+    }
+    // updated hook is called by the scheduler to ensure that children are
+    // updated in a parent's updated hook.
+  };
+
+  Vue.prototype._updateFromParent = function (
+    propsData,
+    listeners,
+    parentVnode,
+    renderChildren
+  ) {
+    var vm = this;
+    var hasChildren = !!(vm.$options._renderChildren || renderChildren);
+    vm.$options._parentVnode = parentVnode;
+    vm.$vnode = parentVnode; // update vm's placeholder node without re-render
+    if (vm._vnode) { // update child tree's parent
+      vm._vnode.parent = parentVnode;
+    }
+    vm.$options._renderChildren = renderChildren;
+    // update props
+    if (propsData && vm.$options.props) {
+      observerState.shouldConvert = false;
+      {
+        observerState.isSettingProps = true;
+      }
+      var propKeys = vm.$options._propKeys || [];
+      for (var i = 0; i < propKeys.length; i++) {
+        var key = propKeys[i];
+        vm[key] = validateProp(key, vm.$options.props, propsData, vm);
+      }
+      observerState.shouldConvert = true;
+      {
+        observerState.isSettingProps = false;
+      }
+      vm.$options.propsData = propsData;
+    }
+    // update listeners
+    if (listeners) {
+      var oldListeners = vm.$options._parentListeners;
+      vm.$options._parentListeners = listeners;
+      updateComponentListeners(vm, listeners, oldListeners);
+    }
+    // resolve slots + force update if has children
+    if (hasChildren) {
+      vm.$slots = resolveSlots(renderChildren, parentVnode.context);
+      vm.$forceUpdate();
+    }
+  };
+
+  Vue.prototype.$forceUpdate = function () {
+    var vm = this;
+    if (vm._watcher) {
+      vm._watcher.update();
+    }
+  };
+
+  Vue.prototype.$destroy = function () {
+    var vm = this;
+    if (vm._isBeingDestroyed) {
+      return
+    }
+    callHook(vm, 'beforeDestroy');
+    vm._isBeingDestroyed = true;
+    // remove self from parent
+    var parent = vm.$parent;
+    if (parent && !parent._isBeingDestroyed && !vm.$options.abstract) {
+      remove$1(parent.$children, vm);
+    }
+    // teardown watchers
+    if (vm._watcher) {
+      vm._watcher.teardown();
+    }
+    var i = vm._watchers.length;
+    while (i--) {
+      vm._watchers[i].teardown();
+    }
+    // remove reference from data ob
+    // frozen object may not have observer.
+    if (vm._data.__ob__) {
+      vm._data.__ob__.vmCount--;
+    }
+    // call the last hook...
+    vm._isDestroyed = true;
+    callHook(vm, 'destroyed');
+    // turn off all instance listeners.
+    vm.$off();
+    // remove __vue__ reference
+    if (vm.$el) {
+      vm.$el.__vue__ = null;
+    }
+    // invoke destroy hooks on current rendered tree
+    vm.__patch__(vm._vnode, null);
+  };
+}
+
+function callHook (vm, hook) {
+  var handlers = vm.$options[hook];
+  if (handlers) {
+    for (var i = 0, j = handlers.length; i < j; i++) {
+      handlers[i].call(vm);
+    }
+  }
+  if (vm._hasHookEvent) {
+    vm.$emit('hook:' + hook);
+  }
+}
+
+/*  */
+
+
+var queue = [];
+var has$1 = {};
+var circular = {};
+var waiting = false;
+var flushing = false;
+var index = 0;
+
+/**
+ * Reset the scheduler's state.
+ */
+function resetSchedulerState () {
+  queue.length = 0;
+  has$1 = {};
+  {
+    circular = {};
+  }
+  waiting = flushing = false;
+}
+
+/**
+ * Flush both queues and run the watchers.
+ */
+function flushSchedulerQueue () {
+  flushing = true;
+  var watcher, id, vm;
+
+  // Sort queue before flush.
+  // This ensures that:
+  // 1. Components are updated from parent to child. (because parent is always
+  //    created before the child)
+  // 2. A component's user watchers are run before its render watcher (because
+  //    user watchers are created before the render watcher)
+  // 3. If a component is destroyed during a parent component's watcher run,
+  //    its watchers can be skipped.
+  queue.sort(function (a, b) { return a.id - b.id; });
+
+  // do not cache length because more watchers might be pushed
+  // as we run existing watchers
+  for (index = 0; index < queue.length; index++) {
+    watcher = queue[index];
+    id = watcher.id;
+    has$1[id] = null;
+    watcher.run();
+    // in dev build, check and stop circular updates.
+    if ("development" !== 'production' && has$1[id] != null) {
+      circular[id] = (circular[id] || 0) + 1;
+      if (circular[id] > config._maxUpdateCount) {
+        warn(
+          'You may have an infinite update loop ' + (
+            watcher.user
+              ? ("in watcher with expression \"" + (watcher.expression) + "\"")
+              : "in a component render function."
+          ),
+          watcher.vm
+        );
+        break
+      }
+    }
+  }
+
+  // call updated hooks
+  index = queue.length;
+  while (index--) {
+    watcher = queue[index];
+    vm = watcher.vm;
+    if (vm._watcher === watcher && vm._isMounted) {
+      callHook(vm, 'updated');
+    }
+  }
+
+  // devtool hook
+  /* istanbul ignore if */
+  if (devtools && config.devtools) {
+    devtools.emit('flush');
+  }
+
+  resetSchedulerState();
+}
+
+/**
+ * Push a watcher into the watcher queue.
+ * Jobs with duplicate IDs will be skipped unless it's
+ * pushed when the queue is being flushed.
+ */
+function queueWatcher (watcher) {
+  var id = watcher.id;
+  if (has$1[id] == null) {
+    has$1[id] = true;
+    if (!flushing) {
+      queue.push(watcher);
+    } else {
+      // if already flushing, splice the watcher based on its id
+      // if already past its id, it will be run next immediately.
+      var i = queue.length - 1;
+      while (i >= 0 && queue[i].id > watcher.id) {
+        i--;
+      }
+      queue.splice(Math.max(i, index) + 1, 0, watcher);
+    }
+    // queue the flush
+    if (!waiting) {
+      waiting = true;
+      nextTick(flushSchedulerQueue);
+    }
+  }
+}
+
+/*  */
+
+var uid$2 = 0;
+
+/**
+ * A watcher parses an expression, collects dependencies,
+ * and fires callback when the expression value changes.
+ * This is used for both the $watch() api and directives.
+ */
+var Watcher = function Watcher (
+  vm,
+  expOrFn,
+  cb,
+  options
+) {
+  this.vm = vm;
+  vm._watchers.push(this);
+  // options
+  if (options) {
+    this.deep = !!options.deep;
+    this.user = !!options.user;
+    this.lazy = !!options.lazy;
+    this.sync = !!options.sync;
+  } else {
+    this.deep = this.user = this.lazy = this.sync = false;
+  }
+  this.cb = cb;
+  this.id = ++uid$2; // uid for batching
+  this.active = true;
+  this.dirty = this.lazy; // for lazy watchers
+  this.deps = [];
+  this.newDeps = [];
+  this.depIds = new _Set();
+  this.newDepIds = new _Set();
+  this.expression = expOrFn.toString();
+  // parse expression for getter
+  if (typeof expOrFn === 'function') {
+    this.getter = expOrFn;
+  } else {
+    this.getter = parsePath(expOrFn);
+    if (!this.getter) {
+      this.getter = function () {};
+      "development" !== 'production' && warn(
+        "Failed watching path: \"" + expOrFn + "\" " +
+        'Watcher only accepts simple dot-delimited paths. ' +
+        'For full control, use a function instead.',
+        vm
+      );
+    }
+  }
+  this.value = this.lazy
+    ? undefined
+    : this.get();
+};
+
+/**
+ * Evaluate the getter, and re-collect dependencies.
+ */
+Watcher.prototype.get = function get () {
+  pushTarget(this);
+  var value = this.getter.call(this.vm, this.vm);
+  // "touch" every property so they are all tracked as
+  // dependencies for deep watching
+  if (this.deep) {
+    traverse(value);
+  }
+  popTarget();
+  this.cleanupDeps();
+  return value
+};
+
+/**
+ * Add a dependency to this directive.
+ */
+Watcher.prototype.addDep = function addDep (dep) {
+  var id = dep.id;
+  if (!this.newDepIds.has(id)) {
+    this.newDepIds.add(id);
+    this.newDeps.push(dep);
+    if (!this.depIds.has(id)) {
+      dep.addSub(this);
+    }
+  }
+};
+
+/**
+ * Clean up for dependency collection.
+ */
+Watcher.prototype.cleanupDeps = function cleanupDeps () {
+    var this$1 = this;
+
+  var i = this.deps.length;
+  while (i--) {
+    var dep = this$1.deps[i];
+    if (!this$1.newDepIds.has(dep.id)) {
+      dep.removeSub(this$1);
+    }
+  }
+  var tmp = this.depIds;
+  this.depIds = this.newDepIds;
+  this.newDepIds = tmp;
+  this.newDepIds.clear();
+  tmp = this.deps;
+  this.deps = this.newDeps;
+  this.newDeps = tmp;
+  this.newDeps.length = 0;
+};
+
+/**
+ * Subscriber interface.
+ * Will be called when a dependency changes.
+ */
+Watcher.prototype.update = function update () {
+  /* istanbul ignore else */
+  if (this.lazy) {
+    this.dirty = true;
+  } else if (this.sync) {
+    this.run();
+  } else {
+    queueWatcher(this);
+  }
+};
+
+/**
+ * Scheduler job interface.
+ * Will be called by the scheduler.
+ */
+Watcher.prototype.run = function run () {
+  if (this.active) {
+    var value = this.get();
+    if (
+      value !== this.value ||
+      // Deep watchers and watchers on Object/Arrays should fire even
+      // when the value is the same, because the value may
+      // have mutated.
+      isObject(value) ||
+      this.deep
+    ) {
+      // set new value
+      var oldValue = this.value;
+      this.value = value;
+      if (this.user) {
+        try {
+          this.cb.call(this.vm, value, oldValue);
+        } catch (e) {
+          /* istanbul ignore else */
+          if (config.errorHandler) {
+            config.errorHandler.call(null, e, this.vm);
+          } else {
+            "development" !== 'production' && warn(
+              ("Error in watcher \"" + (this.expression) + "\""),
+              this.vm
+            );
+            throw e
+          }
+        }
+      } else {
+        this.cb.call(this.vm, value, oldValue);
+      }
+    }
+  }
+};
+
+/**
+ * Evaluate the value of the watcher.
+ * This only gets called for lazy watchers.
+ */
+Watcher.prototype.evaluate = function evaluate () {
+  this.value = this.get();
+  this.dirty = false;
+};
+
+/**
+ * Depend on all deps collected by this watcher.
+ */
+Watcher.prototype.depend = function depend () {
+    var this$1 = this;
+
+  var i = this.deps.length;
+  while (i--) {
+    this$1.deps[i].depend();
+  }
+};
+
+/**
+ * Remove self from all dependencies' subscriber list.
+ */
+Watcher.prototype.teardown = function teardown () {
+    var this$1 = this;
+
+  if (this.active) {
+    // remove self from vm's watcher list
+    // this is a somewhat expensive operation so we skip it
+    // if the vm is being destroyed.
+    if (!this.vm._isBeingDestroyed) {
+      remove$1(this.vm._watchers, this);
+    }
+    var i = this.deps.length;
+    while (i--) {
+      this$1.deps[i].removeSub(this$1);
+    }
+    this.active = false;
+  }
+};
+
+/**
+ * Recursively traverse an object to evoke all converted
+ * getters, so that every nested property inside the object
+ * is collected as a "deep" dependency.
+ */
+var seenObjects = new _Set();
+function traverse (val) {
+  seenObjects.clear();
+  _traverse(val, seenObjects);
+}
+
+function _traverse (val, seen) {
+  var i, keys;
+  var isA = Array.isArray(val);
+  if ((!isA && !isObject(val)) || !Object.isExtensible(val)) {
+    return
+  }
+  if (val.__ob__) {
+    var depId = val.__ob__.dep.id;
+    if (seen.has(depId)) {
+      return
+    }
+    seen.add(depId);
+  }
+  if (isA) {
+    i = val.length;
+    while (i--) { _traverse(val[i], seen); }
+  } else {
+    keys = Object.keys(val);
+    i = keys.length;
+    while (i--) { _traverse(val[keys[i]], seen); }
+  }
+}
+
+/*  */
+
+function initState (vm) {
+  vm._watchers = [];
+  var opts = vm.$options;
+  if (opts.props) { initProps(vm, opts.props); }
+  if (opts.methods) { initMethods(vm, opts.methods); }
+  if (opts.data) {
+    initData(vm);
+  } else {
+    observe(vm._data = {}, true /* asRootData */);
+  }
+  if (opts.computed) { initComputed(vm, opts.computed); }
+  if (opts.watch) { initWatch(vm, opts.watch); }
+}
+
+var isReservedProp = { key: 1, ref: 1, slot: 1 };
+
+function initProps (vm, props) {
+  var propsData = vm.$options.propsData || {};
+  var keys = vm.$options._propKeys = Object.keys(props);
+  var isRoot = !vm.$parent;
+  // root instance props should be converted
+  observerState.shouldConvert = isRoot;
+  var loop = function ( i ) {
+    var key = keys[i];
+    /* istanbul ignore else */
+    {
+      if (isReservedProp[key]) {
+        warn(
+          ("\"" + key + "\" is a reserved attribute and cannot be used as component prop."),
+          vm
+        );
+      }
+      defineReactive$$1(vm, key, validateProp(key, props, propsData, vm), function () {
+        if (vm.$parent && !observerState.isSettingProps) {
+          warn(
+            "Avoid mutating a prop directly since the value will be " +
+            "overwritten whenever the parent component re-renders. " +
+            "Instead, use a data or computed property based on the prop's " +
+            "value. Prop being mutated: \"" + key + "\"",
+            vm
+          );
+        }
+      });
+    }
+  };
+
+  for (var i = 0; i < keys.length; i++) loop( i );
+  observerState.shouldConvert = true;
+}
+
+function initData (vm) {
+  var data = vm.$options.data;
+  data = vm._data = typeof data === 'function'
+    ? data.call(vm)
+    : data || {};
+  if (!isPlainObject(data)) {
+    data = {};
+    "development" !== 'production' && warn(
+      'data functions should return an object:\n' +
+      'https://vuejs.org/v2/guide/components.html#data-Must-Be-a-Function',
+      vm
+    );
+  }
+  // proxy data on instance
+  var keys = Object.keys(data);
+  var props = vm.$options.props;
+  var i = keys.length;
+  while (i--) {
+    if (props && hasOwn(props, keys[i])) {
+      "development" !== 'production' && warn(
+        "The data property \"" + (keys[i]) + "\" is already declared as a prop. " +
+        "Use prop default value instead.",
+        vm
+      );
+    } else {
+      proxy(vm, keys[i]);
+    }
+  }
+  // observe data
+  observe(data, true /* asRootData */);
+}
+
+var computedSharedDefinition = {
+  enumerable: true,
+  configurable: true,
+  get: noop,
+  set: noop
+};
+
+function initComputed (vm, computed) {
+  for (var key in computed) {
+    /* istanbul ignore if */
+    if ("development" !== 'production' && key in vm) {
+      warn(
+        "existing instance property \"" + key + "\" will be " +
+        "overwritten by a computed property with the same name.",
+        vm
+      );
+    }
+    var userDef = computed[key];
+    if (typeof userDef === 'function') {
+      computedSharedDefinition.get = makeComputedGetter(userDef, vm);
+      computedSharedDefinition.set = noop;
+    } else {
+      computedSharedDefinition.get = userDef.get
+        ? userDef.cache !== false
+          ? makeComputedGetter(userDef.get, vm)
+          : bind$1(userDef.get, vm)
+        : noop;
+      computedSharedDefinition.set = userDef.set
+        ? bind$1(userDef.set, vm)
+        : noop;
+    }
+    Object.defineProperty(vm, key, computedSharedDefinition);
+  }
+}
+
+function makeComputedGetter (getter, owner) {
+  var watcher = new Watcher(owner, getter, noop, {
+    lazy: true
+  });
+  return function computedGetter () {
+    if (watcher.dirty) {
+      watcher.evaluate();
+    }
+    if (Dep.target) {
+      watcher.depend();
+    }
+    return watcher.value
+  }
+}
+
+function initMethods (vm, methods) {
+  for (var key in methods) {
+    vm[key] = methods[key] == null ? noop : bind$1(methods[key], vm);
+    if ("development" !== 'production' && methods[key] == null) {
+      warn(
+        "method \"" + key + "\" has an undefined value in the component definition. " +
+        "Did you reference the function correctly?",
+        vm
+      );
+    }
+  }
+}
+
+function initWatch (vm, watch) {
+  for (var key in watch) {
+    var handler = watch[key];
+    if (Array.isArray(handler)) {
+      for (var i = 0; i < handler.length; i++) {
+        createWatcher(vm, key, handler[i]);
+      }
+    } else {
+      createWatcher(vm, key, handler);
+    }
+  }
+}
+
+function createWatcher (vm, key, handler) {
+  var options;
+  if (isPlainObject(handler)) {
+    options = handler;
+    handler = handler.handler;
+  }
+  if (typeof handler === 'string') {
+    handler = vm[handler];
+  }
+  vm.$watch(key, handler, options);
+}
+
+function stateMixin (Vue) {
+  // flow somehow has problems with directly declared definition object
+  // when using Object.defineProperty, so we have to procedurally build up
+  // the object here.
+  var dataDef = {};
+  dataDef.get = function () {
+    return this._data
+  };
+  {
+    dataDef.set = function (newData) {
+      warn(
+        'Avoid replacing instance root $data. ' +
+        'Use nested data properties instead.',
+        this
+      );
+    };
+  }
+  Object.defineProperty(Vue.prototype, '$data', dataDef);
+
+  Vue.prototype.$set = set$1;
+  Vue.prototype.$delete = del;
+
+  Vue.prototype.$watch = function (
+    expOrFn,
+    cb,
+    options
+  ) {
+    var vm = this;
+    options = options || {};
+    options.user = true;
+    var watcher = new Watcher(vm, expOrFn, cb, options);
+    if (options.immediate) {
+      cb.call(vm, watcher.value);
+    }
+    return function unwatchFn () {
+      watcher.teardown();
+    }
+  };
+}
+
+function proxy (vm, key) {
+  if (!isReserved(key)) {
+    Object.defineProperty(vm, key, {
+      configurable: true,
+      enumerable: true,
+      get: function proxyGetter () {
+        return vm._data[key]
+      },
+      set: function proxySetter (val) {
+        vm._data[key] = val;
+      }
+    });
+  }
+}
+
+/*  */
+
 var uid = 0;
 
 function initMixin (Vue) {
@@ -34887,10 +44431,13 @@ function initMixin (Vue) {
     vm._self = vm;
     initLifecycle(vm);
     initEvents(vm);
+    initRender(vm);
     callHook(vm, 'beforeCreate');
     initState(vm);
     callHook(vm, 'created');
-    initRender(vm);
+    if (vm.$options.el) {
+      vm.$mount(vm.$options.el);
+    }
   };
 }
 
@@ -35083,6 +44630,10 @@ function initAssetRegisters (Vue) {
 
 var patternTypes = [String, RegExp];
 
+function getComponentName (opts) {
+  return opts && (opts.Ctor.options.name || opts.tag)
+}
+
 function matches (pattern, name) {
   if (typeof pattern === 'string') {
     return pattern.split(',').indexOf(name) > -1
@@ -35091,22 +44642,64 @@ function matches (pattern, name) {
   }
 }
 
+function pruneCache (cache, filter) {
+  for (var key in cache) {
+    var cachedNode = cache[key];
+    if (cachedNode) {
+      var name = getComponentName(cachedNode.componentOptions);
+      if (name && !filter(name)) {
+        pruneCacheEntry(cachedNode);
+        cache[key] = null;
+      }
+    }
+  }
+}
+
+function pruneCacheEntry (vnode) {
+  if (vnode) {
+    if (!vnode.componentInstance._inactive) {
+      callHook(vnode.componentInstance, 'deactivated');
+    }
+    vnode.componentInstance.$destroy();
+  }
+}
+
 var KeepAlive = {
   name: 'keep-alive',
   abstract: true,
+
   props: {
     include: patternTypes,
     exclude: patternTypes
   },
+
   created: function created () {
     this.cache = Object.create(null);
   },
+
+  destroyed: function destroyed () {
+    var this$1 = this;
+
+    for (var key in this.cache) {
+      pruneCacheEntry(this$1.cache[key]);
+    }
+  },
+
+  watch: {
+    include: function include (val) {
+      pruneCache(this.cache, function (name) { return matches(val, name); });
+    },
+    exclude: function exclude (val) {
+      pruneCache(this.cache, function (name) { return !matches(val, name); });
+    }
+  },
+
   render: function render () {
     var vnode = getFirstComponentChild(this.$slots.default);
-    if (vnode && vnode.componentOptions) {
-      var opts = vnode.componentOptions;
+    var componentOptions = vnode && vnode.componentOptions;
+    if (componentOptions) {
       // check pattern
-      var name = opts.Ctor.options.name || opts.tag;
+      var name = getComponentName(componentOptions);
       if (name && (
         (this.include && !matches(this.include, name)) ||
         (this.exclude && matches(this.exclude, name))
@@ -35116,25 +44709,16 @@ var KeepAlive = {
       var key = vnode.key == null
         // same constructor may get registered as different local components
         // so cid alone is not enough (#3269)
-        ? opts.Ctor.cid + (opts.tag ? ("::" + (opts.tag)) : '')
+        ? componentOptions.Ctor.cid + (componentOptions.tag ? ("::" + (componentOptions.tag)) : '')
         : vnode.key;
       if (this.cache[key]) {
-        vnode.child = this.cache[key].child;
+        vnode.componentInstance = this.cache[key].componentInstance;
       } else {
         this.cache[key] = vnode;
       }
       vnode.data.keepAlive = true;
     }
     return vnode
-  },
-  destroyed: function destroyed () {
-    var this$1 = this;
-
-    for (var key in this.cache) {
-      var vnode = this$1.cache[key];
-      callHook(vnode.child, 'deactivated');
-      vnode.child.$destroy();
-    }
   }
 };
 
@@ -35184,15 +44768,15 @@ Object.defineProperty(Vue$3.prototype, '$isServer', {
   get: isServerRendering
 });
 
-Vue$3.version = '2.1.6';
+Vue$3.version = '2.1.10';
 
 /*  */
 
 // attributes that should be using props for binding
 var acceptValue = makeMap('input,textarea,option,select');
-var mustUseProp = function (tag, attr) {
+var mustUseProp = function (tag, type, attr) {
   return (
-    (attr === 'value' && acceptValue(tag)) ||
+    (attr === 'value' && acceptValue(tag)) && type !== 'button' ||
     (attr === 'selected' && tag === 'option') ||
     (attr === 'checked' && tag === 'input') ||
     (attr === 'muted' && tag === 'video')
@@ -35230,8 +44814,8 @@ function genClassForVnode (vnode) {
   var data = vnode.data;
   var parentNode = vnode;
   var childNode = vnode;
-  while (childNode.child) {
-    childNode = childNode.child._vnode;
+  while (childNode.componentInstance) {
+    childNode = childNode.componentInstance._vnode;
     if (childNode.data) {
       data = mergeClassData(childNode.data, data);
     }
@@ -35300,8 +44884,7 @@ function stringifyClass (value) {
 
 var namespaceMap = {
   svg: 'http://www.w3.org/2000/svg',
-  math: 'http://www.w3.org/1998/Math/MathML',
-  xhtml: 'http://www.w3.org/1999/xhtml'
+  math: 'http://www.w3.org/1998/Math/MathML'
 };
 
 var isHTMLTag = makeMap(
@@ -35484,7 +45067,7 @@ function registerRef (vnode, isRemoval) {
   if (!key) { return }
 
   var vm = vnode.context;
-  var ref = vnode.child || vnode.elm;
+  var ref = vnode.componentInstance || vnode.elm;
   var refs = vm.$refs;
   if (isRemoval) {
     if (Array.isArray(refs[key])) {
@@ -35571,16 +45154,16 @@ function createPatchFunction (backend) {
   function createRmCb (childElm, listeners) {
     function remove$$1 () {
       if (--remove$$1.listeners === 0) {
-        removeElement(childElm);
+        removeNode(childElm);
       }
     }
     remove$$1.listeners = listeners;
     return remove$$1
   }
 
-  function removeElement (el) {
+  function removeNode (el) {
     var parent = nodeOps.parentNode(el);
-    // element may have already been removed due to v-html
+    // element may have already been removed due to v-html / v-text
     if (parent) {
       nodeOps.removeChild(parent, el);
     }
@@ -35604,7 +45187,7 @@ function createPatchFunction (backend) {
         if (
           !inPre &&
           !vnode.ns &&
-          !(config.ignoredElements && config.ignoredElements.indexOf(tag) > -1) &&
+          !(config.ignoredElements.length && config.ignoredElements.indexOf(tag) > -1) &&
           config.isUnknownElement(tag)
         ) {
           warn(
@@ -35644,7 +45227,7 @@ function createPatchFunction (backend) {
   function createComponent (vnode, insertedVnodeQueue, parentElm, refElm) {
     var i = vnode.data;
     if (isDef(i)) {
-      var isReactivated = isDef(vnode.child) && i.keepAlive;
+      var isReactivated = isDef(vnode.componentInstance) && i.keepAlive;
       if (isDef(i = i.hook) && isDef(i = i.init)) {
         i(vnode, false /* hydrating */, parentElm, refElm);
       }
@@ -35652,13 +45235,30 @@ function createPatchFunction (backend) {
       // it should've created a child instance and mounted it. the child
       // component also has set the placeholder vnode's elm.
       // in that case we can just return the element and be done.
-      if (isDef(vnode.child)) {
+      if (isDef(vnode.componentInstance)) {
         initComponent(vnode, insertedVnodeQueue);
         if (isReactivated) {
           reactivateComponent(vnode, insertedVnodeQueue, parentElm, refElm);
         }
         return true
       }
+    }
+  }
+
+  function initComponent (vnode, insertedVnodeQueue) {
+    if (vnode.data.pendingInsert) {
+      insertedVnodeQueue.push.apply(insertedVnodeQueue, vnode.data.pendingInsert);
+    }
+    vnode.elm = vnode.componentInstance.$el;
+    if (isPatchable(vnode)) {
+      invokeCreateHooks(vnode, insertedVnodeQueue);
+      setScope(vnode);
+    } else {
+      // empty component root.
+      // skip all element-related modules except for ref (#3455)
+      registerRef(vnode);
+      // make sure to invoke the insert hook
+      insertedVnodeQueue.push(vnode);
     }
   }
 
@@ -35669,8 +45269,8 @@ function createPatchFunction (backend) {
     // again. It's not ideal to involve module-specific logic in here but
     // there doesn't seem to be a better way to do it.
     var innerNode = vnode;
-    while (innerNode.child) {
-      innerNode = innerNode.child._vnode;
+    while (innerNode.componentInstance) {
+      innerNode = innerNode.componentInstance._vnode;
       if (isDef(i = innerNode.data) && isDef(i = i.transition)) {
         for (i = 0; i < cbs.activate.length; ++i) {
           cbs.activate[i](emptyNode, innerNode);
@@ -35705,8 +45305,8 @@ function createPatchFunction (backend) {
   }
 
   function isPatchable (vnode) {
-    while (vnode.child) {
-      vnode = vnode.child._vnode;
+    while (vnode.componentInstance) {
+      vnode = vnode.componentInstance._vnode;
     }
     return isDef(vnode.tag)
   }
@@ -35719,23 +45319,6 @@ function createPatchFunction (backend) {
     if (isDef(i)) {
       if (i.create) { i.create(emptyNode, vnode); }
       if (i.insert) { insertedVnodeQueue.push(vnode); }
-    }
-  }
-
-  function initComponent (vnode, insertedVnodeQueue) {
-    if (vnode.data.pendingInsert) {
-      insertedVnodeQueue.push.apply(insertedVnodeQueue, vnode.data.pendingInsert);
-    }
-    vnode.elm = vnode.child.$el;
-    if (isPatchable(vnode)) {
-      invokeCreateHooks(vnode, insertedVnodeQueue);
-      setScope(vnode);
-    } else {
-      // empty component root.
-      // skip all element-related modules except for ref (#3455)
-      registerRef(vnode);
-      // make sure to invoke the insert hook
-      insertedVnodeQueue.push(vnode);
     }
   }
 
@@ -35782,7 +45365,7 @@ function createPatchFunction (backend) {
           removeAndInvokeRemoveHook(ch);
           invokeDestroyHook(ch);
         } else { // Text node
-          nodeOps.removeChild(parentElm, ch.elm);
+          removeNode(ch.elm);
         }
       }
     }
@@ -35800,7 +45383,7 @@ function createPatchFunction (backend) {
         rm.listeners += listeners;
       }
       // recursively invoke hooks on child component root node
-      if (isDef(i = vnode.child) && isDef(i = i._vnode) && isDef(i.data)) {
+      if (isDef(i = vnode.componentInstance) && isDef(i = i._vnode) && isDef(i.data)) {
         removeAndInvokeRemoveHook(i, rm);
       }
       for (i = 0; i < cbs.remove.length; ++i) {
@@ -35812,7 +45395,7 @@ function createPatchFunction (backend) {
         rm();
       }
     } else {
-      removeElement(vnode.elm);
+      removeNode(vnode.elm);
     }
   }
 
@@ -35904,7 +45487,7 @@ function createPatchFunction (backend) {
         vnode.key === oldVnode.key &&
         (vnode.isCloned || vnode.isOnce)) {
       vnode.elm = oldVnode.elm;
-      vnode.child = oldVnode.child;
+      vnode.componentInstance = oldVnode.componentInstance;
       return
     }
     var i;
@@ -35969,7 +45552,7 @@ function createPatchFunction (backend) {
     var children = vnode.children;
     if (isDef(data)) {
       if (isDef(i = data.hook) && isDef(i = i.init)) { i(vnode, true /* hydrating */); }
-      if (isDef(i = vnode.child)) {
+      if (isDef(i = vnode.componentInstance)) {
         // child component. it should have hydrated its own tree.
         initComponent(vnode, insertedVnodeQueue);
         return true
@@ -36012,6 +45595,8 @@ function createPatchFunction (backend) {
           }
         }
       }
+    } else if (elm.data !== vnode.text) {
+      elm.data = vnode.text;
     }
     return true
   }
@@ -36023,7 +45608,7 @@ function createPatchFunction (backend) {
         vnode.tag.toLowerCase() === (node.tagName && node.tagName.toLowerCase())
       )
     } else {
-      return _toString(vnode.text) === node.data
+      return node.nodeType === (vnode.isComment ? 8 : 3)
     }
   }
 
@@ -36033,7 +45618,6 @@ function createPatchFunction (backend) {
       return
     }
 
-    var elm, parent;
     var isInitialPatch = false;
     var insertedVnodeQueue = [];
 
@@ -36073,11 +45657,18 @@ function createPatchFunction (backend) {
           // create an empty node and replace it
           oldVnode = emptyNodeAt(oldVnode);
         }
-
         // replacing existing element
-        elm = oldVnode.elm;
-        parent = nodeOps.parentNode(elm);
-        createElm(vnode, insertedVnodeQueue, parent, nodeOps.nextSibling(elm));
+        var oldElm = oldVnode.elm;
+        var parentElm$1 = nodeOps.parentNode(oldElm);
+        createElm(
+          vnode,
+          insertedVnodeQueue,
+          // extremely rare edge case: do not insert if old element is in a
+          // leaving transition. Only happens when combining transition +
+          // keep-alive + HOCs. (#4590)
+          oldElm._leaveCb ? null : parentElm$1,
+          nodeOps.nextSibling(oldElm)
+        );
 
         if (vnode.parent) {
           // component root element replaced.
@@ -36094,8 +45685,8 @@ function createPatchFunction (backend) {
           }
         }
 
-        if (parent !== null) {
-          removeVnodes(parent, [oldVnode], 0, 0);
+        if (parentElm$1 !== null) {
+          removeVnodes(parentElm$1, [oldVnode], 0, 0);
         } else if (isDef(oldVnode.tag)) {
           invokeDestroyHook(oldVnode);
         }
@@ -36125,6 +45716,7 @@ function updateDirectives (oldVnode, vnode) {
 
 function _update (oldVnode, vnode) {
   var isCreate = oldVnode === emptyNode;
+  var isDestroy = vnode === emptyNode;
   var oldDirs = normalizeDirectives$1(oldVnode.data.directives, oldVnode.context);
   var newDirs = normalizeDirectives$1(vnode.data.directives, vnode.context);
 
@@ -36176,7 +45768,7 @@ function _update (oldVnode, vnode) {
     for (key in oldDirs) {
       if (!newDirs[key]) {
         // no longer present, unbind
-        callHook$1(oldDirs[key], 'unbind', oldVnode);
+        callHook$1(oldDirs[key], 'unbind', oldVnode, oldVnode, isDestroy);
       }
     }
   }
@@ -36208,10 +45800,10 @@ function getRawDirName (dir) {
   return dir.rawName || ((dir.name) + "." + (Object.keys(dir.modifiers || {}).join('.')))
 }
 
-function callHook$1 (dir, hook, vnode, oldVnode) {
+function callHook$1 (dir, hook, vnode, oldVnode, isDestroy) {
   var fn = dir.def && dir.def[hook];
   if (fn) {
-    fn(vnode.elm, dir, vnode, oldVnode);
+    fn(vnode.elm, dir, vnode, oldVnode, isDestroy);
   }
 }
 
@@ -36322,23 +45914,34 @@ var klass = {
 
 /*  */
 
-var target;
+var target$1;
 
-function add$1 (event, handler, once, capture) {
+function add$2 (
+  event,
+  handler,
+  once,
+  capture
+) {
   if (once) {
     var oldHandler = handler;
+    var _target = target$1; // save current target element in closure
     handler = function (ev) {
-      remove$2(event, handler, capture);
+      remove$3(event, handler, capture, _target);
       arguments.length === 1
         ? oldHandler(ev)
         : oldHandler.apply(null, arguments);
     };
   }
-  target.addEventListener(event, handler, capture);
+  target$1.addEventListener(event, handler, capture);
 }
 
-function remove$2 (event, handler, capture) {
-  target.removeEventListener(event, handler, capture);
+function remove$3 (
+  event,
+  handler,
+  capture,
+  _target
+) {
+  (_target || target$1).removeEventListener(event, handler, capture);
 }
 
 function updateDOMListeners (oldVnode, vnode) {
@@ -36347,8 +45950,8 @@ function updateDOMListeners (oldVnode, vnode) {
   }
   var on = vnode.data.on || {};
   var oldOn = oldVnode.data.on || {};
-  target = vnode.elm;
-  updateListeners(on, oldOn, add$1, remove$2, vnode.context);
+  target$1 = vnode.elm;
+  updateListeners(on, oldOn, add$2, remove$3, vnode.context);
 }
 
 var events = {
@@ -36385,16 +45988,14 @@ function updateDOMProps (oldVnode, vnode) {
       if (vnode.children) { vnode.children.length = 0; }
       if (cur === oldProps[key]) { continue }
     }
+
     if (key === 'value') {
       // store value as _value as well since
       // non-string values will be stringified
       elm._value = cur;
       // avoid resetting cursor position when value is the same
       var strCur = cur == null ? '' : String(cur);
-      if (!elm.composing && (
-        (document.activeElement !== elm && elm.value !== strCur) ||
-        isValueChanged(vnode, strCur)
-      )) {
+      if (shouldUpdateValue(elm, vnode, strCur)) {
         elm.value = strCur;
       }
     } else {
@@ -36403,7 +46004,27 @@ function updateDOMProps (oldVnode, vnode) {
   }
 }
 
-function isValueChanged (vnode, newVal) {
+// check platforms/web/util/attrs.js acceptValue
+
+
+function shouldUpdateValue (
+  elm,
+  vnode,
+  checkVal
+) {
+  return (!elm.composing && (
+    vnode.tag === 'option' ||
+    isDirty(elm, checkVal) ||
+    isInputChanged(vnode, checkVal)
+  ))
+}
+
+function isDirty (elm, checkVal) {
+  // return true when textbox (.number and .trim) loses focus and its value is not equal to the updated value
+  return document.activeElement !== elm && elm.value !== checkVal
+}
+
+function isInputChanged (vnode, newVal) {
   var value = vnode.elm.value;
   var modifiers = vnode.elm._vModifiers; // injected by v-model runtime
   if ((modifiers && modifiers.number) || vnode.elm.type === 'number') {
@@ -36466,8 +46087,8 @@ function getStyle (vnode, checkChild) {
 
   if (checkChild) {
     var childNode = vnode;
-    while (childNode.child) {
-      childNode = childNode.child._vnode;
+    while (childNode.componentInstance) {
+      childNode = childNode.componentInstance._vnode;
       if (childNode.data && (styleData = normalizeStyleData(childNode.data))) {
         extend(res, styleData);
       }
@@ -36641,7 +46262,11 @@ if (hasTransition) {
   }
 }
 
-var raf = (inBrowser && window.requestAnimationFrame) || setTimeout;
+// binding to window is necessary to make hot reload work in IE in strict mode
+var raf = inBrowser && window.requestAnimationFrame
+  ? window.requestAnimationFrame.bind(window)
+  : setTimeout;
+
 function nextFrame (fn) {
   raf(function () {
     raf(fn);
@@ -36781,8 +46406,10 @@ function enter (vnode, toggleDisplay) {
   var css = data.css;
   var type = data.type;
   var enterClass = data.enterClass;
+  var enterToClass = data.enterToClass;
   var enterActiveClass = data.enterActiveClass;
   var appearClass = data.appearClass;
+  var appearToClass = data.appearToClass;
   var appearActiveClass = data.appearActiveClass;
   var beforeEnter = data.beforeEnter;
   var enter = data.enter;
@@ -36812,6 +46439,7 @@ function enter (vnode, toggleDisplay) {
 
   var startClass = isAppear ? appearClass : enterClass;
   var activeClass = isAppear ? appearActiveClass : enterActiveClass;
+  var toClass = isAppear ? appearToClass : enterToClass;
   var beforeEnterHook = isAppear ? (beforeAppear || beforeEnter) : beforeEnter;
   var enterHook = isAppear ? (typeof appear === 'function' ? appear : enter) : enter;
   var afterEnterHook = isAppear ? (afterAppear || afterEnter) : afterEnter;
@@ -36826,6 +46454,7 @@ function enter (vnode, toggleDisplay) {
 
   var cb = el._enterCb = once(function () {
     if (expectsCSS) {
+      removeTransitionClass(el, toClass);
       removeTransitionClass(el, activeClass);
     }
     if (cb.cancelled) {
@@ -36845,7 +46474,6 @@ function enter (vnode, toggleDisplay) {
       var parent = el.parentNode;
       var pendingNode = parent && parent._pending && parent._pending[vnode.key];
       if (pendingNode &&
-          pendingNode.context === vnode.context &&
           pendingNode.tag === vnode.tag &&
           pendingNode.elm._leaveCb) {
         pendingNode.elm._leaveCb();
@@ -36860,6 +46488,7 @@ function enter (vnode, toggleDisplay) {
     addTransitionClass(el, startClass);
     addTransitionClass(el, activeClass);
     nextFrame(function () {
+      addTransitionClass(el, toClass);
       removeTransitionClass(el, startClass);
       if (!cb.cancelled && !userWantsControl) {
         whenTransitionEnds(el, type, cb);
@@ -36899,6 +46528,7 @@ function leave (vnode, rm) {
   var css = data.css;
   var type = data.type;
   var leaveClass = data.leaveClass;
+  var leaveToClass = data.leaveToClass;
   var leaveActiveClass = data.leaveActiveClass;
   var beforeLeave = data.beforeLeave;
   var leave = data.leave;
@@ -36918,6 +46548,7 @@ function leave (vnode, rm) {
       el.parentNode._pending[vnode.key] = null;
     }
     if (expectsCSS) {
+      removeTransitionClass(el, leaveToClass);
       removeTransitionClass(el, leaveActiveClass);
     }
     if (cb.cancelled) {
@@ -36952,6 +46583,7 @@ function leave (vnode, rm) {
       addTransitionClass(el, leaveClass);
       addTransitionClass(el, leaveActiveClass);
       nextFrame(function () {
+        addTransitionClass(el, leaveToClass);
         removeTransitionClass(el, leaveClass);
         if (!cb.cancelled && !userWantsControl) {
           whenTransitionEnds(el, type, cb);
@@ -36987,6 +46619,9 @@ var autoCssTransition = cached(function (name) {
     enterClass: (name + "-enter"),
     leaveClass: (name + "-leave"),
     appearClass: (name + "-enter"),
+    enterToClass: (name + "-enter-to"),
+    leaveToClass: (name + "-leave-to"),
+    appearToClass: (name + "-enter-to"),
     enterActiveClass: (name + "-enter-active"),
     leaveActiveClass: (name + "-leave-active"),
     appearActiveClass: (name + "-enter-active")
@@ -37176,8 +46811,8 @@ function trigger (el, type) {
 
 // recursively search for possible transition defined inside the component root
 function locateNode (vnode) {
-  return vnode.child && (!vnode.data || !vnode.data.transition)
-    ? locateNode(vnode.child._vnode)
+  return vnode.componentInstance && (!vnode.data || !vnode.data.transition)
+    ? locateNode(vnode.componentInstance._vnode)
     : vnode
 }
 
@@ -37198,6 +46833,7 @@ var show = {
       el.style.display = value ? originalDisplay : 'none';
     }
   },
+
   update: function update (el, ref, vnode) {
     var value = ref.value;
     var oldValue = ref.oldValue;
@@ -37220,6 +46856,18 @@ var show = {
     } else {
       el.style.display = value ? el.__vOriginalDisplay : 'none';
     }
+  },
+
+  unbind: function unbind (
+    el,
+    binding,
+    vnode,
+    oldVnode,
+    isDestroy
+  ) {
+    if (!isDestroy) {
+      el.style.display = el.__vOriginalDisplay;
+    }
   }
 };
 
@@ -37241,10 +46889,13 @@ var transitionProps = {
   type: String,
   enterClass: String,
   leaveClass: String,
+  enterToClass: String,
+  leaveToClass: String,
   enterActiveClass: String,
   leaveActiveClass: String,
   appearClass: String,
-  appearActiveClass: String
+  appearActiveClass: String,
+  appearToClass: String
 };
 
 // in case the child is also an abstract component, e.g. <keep-alive>
@@ -37288,10 +46939,15 @@ function hasParentTransition (vnode) {
   }
 }
 
+function isSameChild (child, oldChild) {
+  return oldChild.key === child.key && oldChild.tag === child.tag
+}
+
 var Transition = {
   name: 'transition',
   props: transitionProps,
   abstract: true,
+
   render: function render (h) {
     var this$1 = this;
 
@@ -37347,9 +47003,15 @@ var Transition = {
       return placeholder(h, rawChild)
     }
 
-    var key = child.key = child.key == null || child.isStatic
-      ? ("__v" + (child.tag + this._uid) + "__")
-      : child.key;
+    // ensure a key that is unique to the vnode type and to this transition
+    // component instance. This key will be used to remove pending leaving nodes
+    // during entering.
+    var id = "__transition-" + (this._uid) + "-";
+    var key = child.key = child.key == null
+      ? id + child.tag
+      : isPrimitive(child.key)
+        ? (String(child.key).indexOf(id) === 0 ? child.key : id + child.key)
+        : child.key;
     var data = (child.data || (child.data = {})).transition = extractTransitionData(this);
     var oldRawChild = this._vnode;
     var oldChild = getRealChild(oldRawChild);
@@ -37360,11 +47022,10 @@ var Transition = {
       child.data.show = true;
     }
 
-    if (oldChild && oldChild.data && oldChild.key !== key) {
+    if (oldChild && oldChild.data && !isSameChild(child, oldChild)) {
       // replace old child transition data with fresh one
       // important for dynamic transitions!
-      var oldData = oldChild.data.transition = extend({}, data);
-
+      var oldData = oldChild && (oldChild.data.transition = extend({}, data));
       // handle transition mode
       if (mode === 'out-in') {
         // return placeholder node and queue update when leave finishes
@@ -37575,6 +47236,15 @@ Vue$3.prototype.$mount = function (
   return this._mount(el, hydrating)
 };
 
+if ("development" !== 'production' &&
+    inBrowser && typeof console !== 'undefined') {
+  console[console.info ? 'info' : 'log'](
+    "You are running Vue in development mode.\n" +
+    "Make sure to turn on production mode when deploying for production.\n" +
+    "See more tips at https://vuejs.org/guide/deployment.html"
+  );
+}
+
 // devtools global hook
 /* istanbul ignore next */
 setTimeout(function () {
@@ -37585,8 +47255,8 @@ setTimeout(function () {
       "development" !== 'production' &&
       inBrowser && !isEdge && /Chrome\/\d+/.test(window.navigator.userAgent)
     ) {
-      console.log(
-        'Download the Vue Devtools for a better development experience:\n' +
+      console[console.info ? 'info' : 'log'](
+        'Download the Vue Devtools extension for a better development experience:\n' +
         'https://github.com/vuejs/vue-devtools'
       );
     }
@@ -37688,22 +47358,6 @@ var IS_REGEX_CAPTURING_BROKEN = false;
 
 // Special Elements (can contain anything)
 var isScriptOrStyle = makeMap('script,style', true);
-var hasLang = function (attr) { return attr.name === 'lang' && attr.value !== 'html'; };
-var isSpecialTag = function (tag, isSFC, stack) {
-  if (isScriptOrStyle(tag)) {
-    return true
-  }
-  if (isSFC && stack.length === 1) {
-    // top-level template that has no pre-processor
-    if (tag === 'template' && !stack[0].attrs.some(hasLang)) {
-      return false
-    } else {
-      return true
-    }
-  }
-  return false
-};
-
 var reCache = {};
 
 var ltRE = /&lt;/g;
@@ -37732,7 +47386,7 @@ function parseHTML (html, options) {
   while (html) {
     last = html;
     // Make sure we're not in a script or style element
-    if (!lastTag || !isSpecialTag(lastTag, options.sfc, stack)) {
+    if (!lastTag || !isScriptOrStyle(lastTag)) {
       var textEnd = html.indexOf('<');
       if (textEnd === 0) {
         // Comment:
@@ -37767,7 +47421,7 @@ function parseHTML (html, options) {
         if (endTagMatch) {
           var curIndex = index;
           advance(endTagMatch[0].length);
-          parseEndTag(endTagMatch[0], endTagMatch[1], curIndex, index);
+          parseEndTag(endTagMatch[1], curIndex, index);
           continue
         }
 
@@ -37824,7 +47478,7 @@ function parseHTML (html, options) {
       });
       index += html.length - rest.length;
       html = rest;
-      parseEndTag('</' + stackedTag + '>', stackedTag, index - endTagLength, index);
+      parseEndTag(stackedTag, index - endTagLength, index);
     }
 
     if (html === last && options.chars) {
@@ -37870,10 +47524,10 @@ function parseHTML (html, options) {
 
     if (expectHTML) {
       if (lastTag === 'p' && isNonPhrasingTag(tagName)) {
-        parseEndTag('', lastTag);
+        parseEndTag(lastTag);
       }
       if (canBeLeftOpenTag(tagName) && lastTag === tagName) {
-        parseEndTag('', tagName);
+        parseEndTag(tagName);
       }
     }
 
@@ -37900,7 +47554,7 @@ function parseHTML (html, options) {
     }
 
     if (!unary) {
-      stack.push({ tag: tagName, attrs: attrs });
+      stack.push({ tag: tagName, lowerCasedTag: tagName.toLowerCase(), attrs: attrs });
       lastTag = tagName;
       unarySlash = '';
     }
@@ -37910,16 +47564,19 @@ function parseHTML (html, options) {
     }
   }
 
-  function parseEndTag (tag, tagName, start, end) {
-    var pos;
+  function parseEndTag (tagName, start, end) {
+    var pos, lowerCasedTagName;
     if (start == null) { start = index; }
     if (end == null) { end = index; }
 
+    if (tagName) {
+      lowerCasedTagName = tagName.toLowerCase();
+    }
+
     // Find the closest opened tag of the same type
     if (tagName) {
-      var needle = tagName.toLowerCase();
       for (pos = stack.length - 1; pos >= 0; pos--) {
-        if (stack[pos].tag.toLowerCase() === needle) {
+        if (stack[pos].lowerCasedTag === lowerCasedTagName) {
           break
         }
       }
@@ -37939,11 +47596,11 @@ function parseHTML (html, options) {
       // Remove the open elements from the stack
       stack.length = pos;
       lastTag = pos && stack[pos - 1].tag;
-    } else if (tagName.toLowerCase() === 'br') {
+    } else if (lowerCasedTagName === 'br') {
       if (options.start) {
         options.start(tagName, [], true, start, end);
       }
-    } else if (tagName.toLowerCase() === 'p') {
+    } else if (lowerCasedTagName === 'p') {
       if (options.start) {
         options.start(tagName, [], false, start, end);
       }
@@ -38053,7 +47710,7 @@ function wrapFilter (exp, filter) {
 /*  */
 
 var defaultTagRE = /\{\{((?:.|\n)+?)\}\}/g;
-var regexEscapeRE = /[-.*+?^${}()|[\]/\\]/g;
+var regexEscapeRE = /[-.*+?^${}()|[\]\/\\]/g;
 
 var buildRegex = cached(function (delimiters) {
   var open = delimiters[0].replace(regexEscapeRE, '\\$&');
@@ -38355,7 +48012,7 @@ function parse (
         "development" !== 'production' && warn$1(
           'Templates should only be responsible for mapping the state to the ' +
           'UI. Avoid placing tags with side-effects in your templates, such as ' +
-          "<" + tag + ">."
+          "<" + tag + ">" + ', as they will not be parsed.'
         );
       }
 
@@ -38492,19 +48149,20 @@ function parse (
           currentParent.attrsMap.placeholder === text) {
         return
       }
+      var children = currentParent.children;
       text = inPre || text.trim()
         ? decodeHTMLCached(text)
         // only preserve whitespace if its not right after a starting tag
-        : preserveWhitespace && currentParent.children.length ? ' ' : '';
+        : preserveWhitespace && children.length ? ' ' : '';
       if (text) {
         var expression;
         if (!inVPre && text !== ' ' && (expression = parseText(text, delimiters))) {
-          currentParent.children.push({
+          children.push({
             type: 2,
             expression: expression,
             text: text
           });
-        } else {
+        } else if (text !== ' ' || children[children.length - 1].text !== ' ') {
           currentParent.children.push({
             type: 3,
             text: text
@@ -38615,6 +48273,23 @@ function processIfConditions (el, parent) {
   }
 }
 
+function findPrevElement (children) {
+  var i = children.length;
+  while (i--) {
+    if (children[i].type === 1) {
+      return children[i]
+    } else {
+      if ("development" !== 'production' && children[i].text !== ' ') {
+        warn$1(
+          "text \"" + (children[i].text.trim()) + "\" between v-if and v-else(-if) " +
+          "will be ignored."
+        );
+      }
+      children.pop();
+    }
+  }
+}
+
 function addIfCondition (el, condition) {
   if (!el.ifConditions) {
     el.ifConditions = [];
@@ -38688,7 +48363,7 @@ function processAttrs (el) {
             name = camelize(name);
           }
         }
-        if (isProp || platformMustUseProp(el.tag, name)) {
+        if (isProp || platformMustUseProp(el.tag, el.attrsMap.type, name)) {
           addProp(el, name, value);
         } else {
           addAttr(el, name, value);
@@ -38755,13 +48430,6 @@ function makeAttrsMap (attrs) {
     map[attrs[i].name] = attrs[i].value;
   }
   return map
-}
-
-function findPrevElement (children) {
-  var i = children.length;
-  while (i--) {
-    if (children[i].tag) { return children[i] }
-  }
 }
 
 function isForbiddenTag (el) {
@@ -39017,6 +48685,8 @@ function bind$2 (el, dir) {
   };
 }
 
+/*  */
+
 var baseDirectives = {
   bind: bind$2,
   cloak: noop
@@ -39029,6 +48699,7 @@ var warn$2;
 var transforms$1;
 var dataGenFns;
 var platformDirectives$1;
+var isPlatformReservedTag$1;
 var staticRenderFns;
 var onceCount;
 var currentOptions;
@@ -39047,6 +48718,7 @@ function generate (
   transforms$1 = pluckModuleFunction(options.modules, 'transformCode');
   dataGenFns = pluckModuleFunction(options.modules, 'genData');
   platformDirectives$1 = options.directives || {};
+  isPlatformReservedTag$1 = options.isReservedTag || no;
   var code = ast ? genElement(ast) : '_c("div")';
   staticRenderFns = prevStaticRenderFns;
   onceCount = prevOnceCount;
@@ -39286,25 +48958,43 @@ function genChildren (el, checkSkip) {
         el$1.tag !== 'slot') {
       return genElement(el$1)
     }
+    var normalizationType = getNormalizationType(children);
     return ("[" + (children.map(genNode).join(',')) + "]" + (checkSkip
-        ? canSkipNormalization(children) ? '' : ',true'
+        ? normalizationType ? ("," + normalizationType) : ''
         : ''))
   }
 }
 
-function canSkipNormalization (children) {
+// determine the normalization needed for the children array.
+// 0: no normalization needed
+// 1: simple normalization needed (possible 1-level deep nested array)
+// 2: full normalization needed
+function getNormalizationType (children) {
+  var res = 0;
   for (var i = 0; i < children.length; i++) {
     var el = children[i];
+    if (el.type !== 1) {
+      continue
+    }
     if (needsNormalization(el) ||
-        (el.if && el.ifConditions.some(function (c) { return needsNormalization(c.block); }))) {
-      return false
+        (el.ifConditions && el.ifConditions.some(function (c) { return needsNormalization(c.block); }))) {
+      res = 2;
+      break
+    }
+    if (maybeComponent(el) ||
+        (el.ifConditions && el.ifConditions.some(function (c) { return maybeComponent(c.block); }))) {
+      res = 1;
     }
   }
-  return true
+  return res
 }
 
 function needsNormalization (el) {
-  return el.for || el.tag === 'template' || el.tag === 'slot'
+  return el.for !== undefined || el.tag === 'template' || el.tag === 'slot'
+}
+
+function maybeComponent (el) {
+  return !isPlatformReservedTag$1(el.tag)
 }
 
 function genNode (node) {
@@ -39324,7 +49014,19 @@ function genText (text) {
 function genSlot (el) {
   var slotName = el.slotName || '"default"';
   var children = genChildren(el);
-  return ("_t(" + slotName + (children ? ("," + children) : '') + (el.attrs ? ((children ? '' : ',null') + ",{" + (el.attrs.map(function (a) { return ((camelize(a.name)) + ":" + (a.value)); }).join(',')) + "}") : '') + ")")
+  var res = "_t(" + slotName + (children ? ("," + children) : '');
+  var attrs = el.attrs && ("{" + (el.attrs.map(function (a) { return ((camelize(a.name)) + ":" + (a.value)); }).join(',')) + "}");
+  var bind$$1 = el.attrsMap['v-bind'];
+  if ((attrs || bind$$1) && !children) {
+    res += ",null";
+  }
+  if (attrs) {
+    res += "," + attrs;
+  }
+  if (bind$$1) {
+    res += (attrs ? '' : ',null') + "," + bind$$1;
+  }
+  return res + ')'
 }
 
 // componentName is el.component, take it as argument to shun flow's pessimistic refinement
@@ -39589,10 +49291,13 @@ function genCheckboxModel (
   var falseValueBinding = getBindingAttr(el, 'false-value') || 'false';
   addProp(el, 'checked',
     "Array.isArray(" + value + ")" +
-      "?_i(" + value + "," + valueBinding + ")>-1" +
-      ":_q(" + value + "," + trueValueBinding + ")"
+      "?_i(" + value + "," + valueBinding + ")>-1" + (
+        trueValueBinding === 'true'
+          ? (":(" + value + ")")
+          : (":_q(" + value + "," + trueValueBinding + ")")
+      )
   );
-  addHandler(el, 'change',
+  addHandler(el, 'click',
     "var $$a=" + value + "," +
         '$$el=$event.target,' +
         "$$c=$$el.checked?(" + trueValueBinding + "):(" + falseValueBinding + ");" +
@@ -39623,7 +49328,7 @@ function genRadioModel (
   var valueBinding = getBindingAttr(el, 'value') || 'null';
   valueBinding = number ? ("_n(" + valueBinding + ")") : valueBinding;
   addProp(el, 'checked', ("_q(" + value + "," + valueBinding + ")"));
-  addHandler(el, 'change', genAssignmentCode(value, valueBinding), null, true);
+  addHandler(el, 'click', genAssignmentCode(value, valueBinding), null, true);
 }
 
 function genDefaultModel (
@@ -39924,7 +49629,7 @@ return Vue$3;
 
 
 /***/ },
-/* 16 */
+/* 17 */
 /***/ function(module, exports) {
 
 module.exports = function(module) {
@@ -39950,7 +49655,7 @@ module.exports = function(module) {
 
 
 /***/ },
-/* 17 */
+/* 18 */
 /***/ function(module, exports, __webpack_require__) {
 
 
@@ -39959,26 +49664,30 @@ module.exports = function(module) {
  * include Vue and Vue Resource. This gives a great starting point for
  * building robust, powerful web applications using Vue and Laravel.
  */
+
 __webpack_require__(1);
+
+__webpack_require__(3);
+__webpack_require__(2);
 
 /**
  * Next, we will create a fresh Vue application instance and attach it to
  * the body of the page. From here, you may begin adding components to
  * the application, or feel free to tweak this setup for your needs.
  */
-
-__webpack_require__(0);
-__webpack_require__(2);
+//require('./test2');
+//require('../../core/js/main');
+//require('./main');
 //require('../../../../ticket/src/public/frontend/js/main');
 
 
 
-
-Vue.component('todo-item', {
-    template: '<li>This is a todo</li>'
-})
-Vue.component('FormError', __webpack_require__(4));
-Vue.component('example', __webpack_require__(3));
+//
+// Vue.component('todo-item', {
+//     template: '<li>This is a todo</li>'
+// })
+// Vue.component('FormError', require('./components/FormError.vue'));
+// Vue.component('example', require('./components/Example.vue'));
 
 
 /***/ }

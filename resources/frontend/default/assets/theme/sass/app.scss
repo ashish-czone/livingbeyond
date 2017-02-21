@@ -6,9 +6,9 @@
 @import "variables";
 
 // Bootstrap
-@import "../../../../node_modules/bootstrap-sass/assets/stylesheets/bootstrap";
+@import "../../../../../../node_modules/bootstrap-sass/assets/stylesheets/bootstrap";
 
-@import "../../core/sass/main";
+@import "../../../../../lib/sass/main";
 
 @import "./animate";
 @import "./font-awesome.min";
@@ -17,9 +17,9 @@
 @import "./styles";
 @import "./livingbeyond";
 
-@import "../../ticket/frontend/sass/main";
-@import "../../users/frontend/sass/main";
-@import "../../subscriptions/frontend/sass/main";
+@import "../../ticket/sass/main";
+@import "../../users/sass/main";
+@import "../../subscriptions/sass/main";
 
 /*@import "../../../../users/src/public/frontend/css/main";
 @import "../../../../subscriptions/src/public/frontend/css/main";*/
