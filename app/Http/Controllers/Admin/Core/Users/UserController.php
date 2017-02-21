@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Users;
+namespace App\Http\Controllers\Admin\Core\Users;
 
 use App\Http\Controllers\AdminController;
 use Czone\Core\Authorization\Services\AuthorizationService;

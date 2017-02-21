@@ -6,7 +6,7 @@
  * Time: 4:19 PM
  */
 
-namespace App\Http\Controllers\Admin\Users;
+namespace App\Http\Controllers\Admin\Core\Users;
 use App\Http\Controllers\AdminController;
 use Session;
 

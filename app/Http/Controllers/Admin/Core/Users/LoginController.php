@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Users;
+namespace App\Http\Controllers\Admin\Core\Users;
 use App\Http\Controllers\AdminController;
 use Czone\Core\Users\Requests\LoginRequest;
 use Czone\Core\Users\Services\UserService;
