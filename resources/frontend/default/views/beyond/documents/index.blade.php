@@ -122,7 +122,7 @@
                                 <div class="col-md-8">
                                     <label class="input-group-btn">
                                         <span class="btn btn-default btn-image">
-                                    <input type="file" name="file" @change="onFileChange" style="display: none;" multiple/>Brows image
+                                            <input type="file" name="file" @change="onFileChange" style="display: none;" multiple/>Browse image
                                             </span>
                                     </label>
                                     <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
@@ -131,8 +131,8 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-2">The Epilouge</label>
-                                <div class="col-md-10">
+                                <label class="control-label col-md-4">The Epilouge</label>
+                                <div class="col-md-8">
                                     <input type="radio" v-model="document.epilouge" value="yes">Yes
                                     <input type="radio" v-model="document.epilouge" value="no">No
                                 </div>

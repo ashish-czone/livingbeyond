@@ -3,11 +3,7 @@
 
                     <table border="1" class="table table-bordered table-responsive">
                         <tbody>
-                        <tr>
-                            <td>
-                                <div class="text-center"><h4 class=" text-center form-heading-top"><input v-model="selected_account_type" type="radio" value="bank_account">&nbsp;Bank Accounts</h4></div>
-                            </td>
-                        </tr>
+
                         <tr v-if="selected_account_type=='bank_account'">
                             <td>
                                 <div class="form-group">
