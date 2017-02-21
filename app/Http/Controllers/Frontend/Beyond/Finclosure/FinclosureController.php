@@ -34,9 +34,9 @@
         {
             $data = (array) $finclosureRequest->all();
             $data['user_id'] = Auth::user()->id;
-            $finclosureAccount = $this->_finclosureService->save($data);
+            $financialAccounts = $this->_finclosureService->save($data);
 
-            return response()->json(['success' => 1, 'data' => $finclosureAccount]);
+            return response()->json(['success' => 1, 'data' => $financialAccounts]);
         }
 
         public function list_accounts()

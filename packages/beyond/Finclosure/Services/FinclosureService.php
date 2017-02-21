@@ -38,30 +38,26 @@
             switch($account->type)
             {
                 case 'bank_account':
-                    FinancialAccount::join('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->join('joint_account_holders', 'joint_account_holders.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
-                        ->delete();
+                    FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
+                    BankAccount::where('financial_account_id', $account->financial_account_id)->delete();
+                    Nominee::where('financial_account_id', $account->financial_account_id)->delete();
+                    JointAccountHolder::where('financial_account_id', $account->financial_account_id)->delete();
                     break;
                 case 'demat_account':
-                    FinancialAccount::join('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->join('joint_account_holders', 'joint_account_holders.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
-                        ->delete();
+                    FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
+                    DematAccount::where('financial_account_id', $account->financial_account_id)->delete();
+                    Nominee::where('financial_account_id', $account->financial_account_id)->delete();
+                    JointAccountHolder::where('financial_account_id', $account->financial_account_id)->delete();
                     break;
                 case 'mutual_fund':
-                    FinancialAccount::join('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
-                        ->delete();
+                    FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
+                    MutualFund::where('financial_account_id', $account->financial_account_id)->delete();
+                    Nominee::where('financial_account_id', $account->financial_account_id)->delete();
                     break;
                 case 'locker':
-                    FinancialAccount::join('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->join('nominees', 'nominees.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                        ->where('financial_accounts.financial_account_id', $account->financial_account_id)
-                        ->delete();
+                    FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
+                    Locker::where('financial_account_id', $account->financial_account_id)->delete();
+                    Nominee::where('financial_account_id', $account->financial_account_id)->delete();
                     break;
             }
         }
@@ -145,7 +141,7 @@
                     break;
 
                 case 'locker':
-                    $locker = Locker::findOrFail($data['locker']);
+                    $locker = Locker::findOrFail($data['locker_id']);
                     $locker->fill($data);
                     $locker->save();
                     $this->saveNominee($data);
