@@ -162,6 +162,11 @@
                     $nominee->save();
                 }
             }
+
+            if(!empty($data['delete_nominees']))
+            {
+                Nominee::whereIn('nominee_id', $data['delete_nominees'])->delete();
+            }
         }
 
         private function saveJointAccountHolder(array $data)
@@ -175,6 +180,11 @@
                     $joint_account_holder->financial_account_id = $data['financial_account_id'];
                     $joint_account_holder->save();
                 }
+            }
+
+            if(!empty($data['delete_joint_account_holders']))
+            {
+                JointAccountHolder::whereIn('joint_account_id', $data['delete_joint_account_holders'])->delete();
             }
         }
     }
