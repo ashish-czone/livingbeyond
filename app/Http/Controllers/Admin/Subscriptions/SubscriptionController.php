@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Subscriptions\Admin;
+namespace App\Http\Controllers\Admin\Subscriptions;
 
 use App\Http\Controllers\AdminController;
 use Czone\Subscriptions\Models\Subscription;
@@ -25,7 +25,7 @@ class SubscriptionController extends AdminController
 
         $subscriptions = $this->_subscriptionService->getSubscriptions();
         $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
-        return view('subscriptions.admin.index', compact('subscriptions', 'subscriptionTypes'));
+        return view('subscriptions.index', compact('subscriptions', 'subscriptionTypes'));
     }
 
     public function create(){

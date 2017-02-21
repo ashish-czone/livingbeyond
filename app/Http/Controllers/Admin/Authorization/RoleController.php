@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Authorization\Admin;
+namespace App\Http\Controllers\Admin\Authorization;
 
 use App\Http\Controllers\AdminController;
 use Czone\Core\Authorization\Requests\AuthorizationRequest;
@@ -25,7 +25,7 @@ class RoleController extends AdminController
     public function roleList()
     {
         $roles = $this->_authorizationService->getRoles();
-        return view('authorization.roles.index', compact('roles'));
+        return view('core.authorization.roles.index', compact('roles'));
     }
 
     public function create()

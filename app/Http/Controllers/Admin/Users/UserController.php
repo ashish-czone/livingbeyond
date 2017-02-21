@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin\Users\Admin;
+namespace App\Http\Controllers\Admin\Users;
 
 use App\Http\Controllers\AdminController;
 use Czone\Core\Authorization\Services\AuthorizationService;
@@ -38,7 +38,7 @@ class UserController extends AdminController
             $roles = $this->_authorizationService->getAdminRoles();
         }
 
-        return view('users.admin.list', compact('users', 'type', 'roles'));
+        return view('users.list', compact('users', 'type', 'roles'));
     }
 
     public function edit(User $user){

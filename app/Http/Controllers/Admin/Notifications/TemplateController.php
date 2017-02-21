@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Notifications\Admin;
+namespace App\Http\Controllers\Admin\Notifications;
 
 use App\Http\Controllers\AdminController;
 use Czone\Core\Notifications\Models\NotificationTemplate;
@@ -20,7 +20,7 @@ class TemplateController extends AdminController
     public function index(){
 
         $templates = $this->_templateService->getTemplates();
-        return view('templates.admin.index', compact('templates'));
+        return view('templates.index', compact('templates'));
     }
 
     public function edit(NotificationTemplate $notificationTemplate){

@@ -1,0 +1,34 @@
+<?php
+
+Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend'], 'namespace' => 'Frontend'], function () {
+
+    Route::group(['middleware' => ['auth']], function () {
+
+        //  URLS TO MANAGE FRONTEND
+
+        /*
+         * frontend user is not assigned to any user group thats why middleware, permissions are not getting used
+         * although its ready for use
+         *
+         * */
+
+        Route::get('documents', ['as' => 'documents', 'uses' => 'Beyond\Documents\DocumentsController@index']);
+
+        Route::post('documents/store', ['as' => 'documents.store', 'uses' => 'Beyond\Documents\DocumentsController@store']);
+
+        Route::get('documents/edit/{document}', ['as' => 'documents.edit', 'uses' => 'Beyond\Documents\DocumentsController@edit']);
+
+        Route::post('documents/update/{document}', ['as' => 'documents.update', 'uses' => 'Beyond\Documents\DocumentsController@update']);
+
+        Route::post('documents/delete/{document}', ['as' => 'documents.delete', 'uses' => 'Beyond\Documents\DocumentsController@delete']);
+
+        //   URLS TO MANAGE ADMIN
+
+
+
+    });
+
+
+
+});
+

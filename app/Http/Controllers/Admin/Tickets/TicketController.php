@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Tickets\Admin;
+namespace App\Http\Controllers\Admin\Tickets;
 
 use App\Http\Controllers\AdminController;
 use Czone\Ticket\Services\TicketService;
@@ -22,7 +22,7 @@ class TicketController extends AdminController
     {
         $tickets = $this->_ticketService->getTickets();
 
-        return view('tickets.admin.index', compact('tickets'));
+        return view('tickets.index', compact('tickets'));
     }
 
     public function destroy(Ticket $ticket)

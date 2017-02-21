@@ -1,6 +1,6 @@
 <?php
 
-        Route::group(['middleware' => ['web']], function(){
+        Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend'], 'namespace' => 'Frontend'], function(){
 
             Route::group(['middleware' => ['auth']], function (){
 

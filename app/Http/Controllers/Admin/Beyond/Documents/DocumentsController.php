@@ -1,70 +1,85 @@
 <?php
-namespace App\Http\Controllers\Beyond\Documents;
+    namespace App\Http\Controllers\Admin\Beyond\Documents;
 
-use App\Http\Controllers\AdminController;
-use Beyond\Documents\Requests\DocumentRequest;
-use Beyond\Documents\Requests\DocumentUpdateRequest;
-use Beyond\Documents\Services\DocumentService;
-use Beyond\Documents\Models\Document;
+    use App\Http\Controllers\AdminController;
+    use Beyond\Documents\Models\Document;
+    use Beyond\Documents\Services\DocumentService;
+    use Beyond\Documents\Requests\Admin\DocumentRequest;
+    use Beyond\Documents\Requests\Admin\DocumentUpdateRequest;
 
 
-class DocumentsController extends AdminController
-{
-    protected $_documentService;
-
-    public function __construct(DocumentService $documentService)
+    class DocumentsController extends AdminController
     {
-        $this->_documentService = $documentService;
-    }
+        protected $_documentService;
 
-    public function index()
-    {
-        $documentTypes = $this->_documentService->getDocumentTypes();
-        $documents = $this->_documentService->getDocumentsOfUser(\Auth::id());
-        foreach($documents as $document)
+        public function __construct(DocumentService $documentService)
         {
-            $document['meta_data'] = json_decode($document['meta_data']);
+            $this->_documentService = $documentService;
         }
 
-        return view('beyond.documents.index', compact('documentTypes','documents'));
+        /*
+         * calls Admin/index(view) sends two variables 'documentTypes' which contains types array, and 'documents'
+         *  which contains documents array
+         *
+         * */
+
+        public function index()
+        {
+            $documentTypes = $this->_documentService->getDocumentTypes();
+            $documents = $this->_documentService->getDocuments();
+            $users = $this->_documentService->getAllCustomers();
+
+            return view('beyond.documents.index', compact('documentTypes','documents','users'));
+        }
+
+        public function store(DocumentRequest $documentRequest)
+        {
+            $documentData = $documentRequest->all();
+            $documentData['owner_id']   = isset($documentData['user']) ? $documentData['user'] : \Auth::id();
+            $documentData['created_by'] = \Auth::id();
+            $documentData['updated_by'] = \Auth::id();
+            $document=$this->_documentService->addDocument($documentData);
+
+            return response()->json(['success' => 1, 'document' => $document]);
+        }
+
+        public function edit(Document $document)
+        {
+            $document = $this->_documentService->getDocumentById($document->document_id);
+
+            return response()->json(['success' => 1, 'document' => $document]);
+        }
+
+        public function update(Document $document, DocumentUpdateRequest $documentUpdateRequest)
+        {
+            $updates = $documentUpdateRequest->all();
+
+            $aboutToUpdate=[
+                'type'          => $updates['type'],
+                'title'         => $updates['title']
+            ];
+
+            if(isset($updates['file']))
+            {
+                $aboutToUpdate['file']=$updates['file'];
+            }
+
+            if(isset($updates['user']))
+            {
+                // only for admin case
+                $aboutToUpdate['owner_id'] = $updates['user'];
+            }
+            $aboutToUpdate['updated_by'] = \Auth::id();
+
+            $document = $this->_documentService->updateDocument($document->document_id,  $aboutToUpdate);
+
+            return response()->json(['success' => 1, 'document' => $document]);
+        }
+
+        public function destroy(Document $document)
+        {
+            $this->_documentService->deleteDocument($document->document_id);
+
+            return response()->json(['success' => 1]);
+        }
     }
-
-
-
-    public function store(DocumentRequest $documentRequest)
-    {
-        $documentData = $documentRequest->all();
-        $documentData['owner_id']   = \Auth::id();
-        $documentData['created_by'] = \Auth::id();
-        $documentData['updated_by'] = \Auth::id();
-        $document=$this->_documentService->addDocument($documentData);
-
-        return response()->json(['success' => 1, 'document' => $document]);
-    }
-
-    public function edit(Document $document)
-    {
-        $document = $this->_documentService->getDocumentById($document->document_id);
-
-        return response()->json(['success' => 1, 'document' => $document]);
-    }
-
-    public function update(Document $document, DocumentUpdateRequest $documentUpdateRequest)
-    {
-
-        $updates = $documentUpdateRequest->all();
-        $updates['updated_by'] = \Auth::id();
-        $document = $this->_documentService->updateDocument($document->document_id, $updates);
-
-        return response()->json(['success' => 1, 'document' => $document]);
-    }
-
-    public function delete(Document $document)
-    {
-        $this->_documentService->deleteDocument($document->document_id);
-
-        return response()->json(['success' => 1]);
-    }
-
-
-}

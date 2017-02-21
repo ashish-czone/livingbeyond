@@ -23,7 +23,7 @@ class DashboardController extends AdminController
         if ($isAdmin) {
             //dd($isAdmin);
         }
-        return view('users.admin.index');
+        return view('users.index');
     }
 
 }

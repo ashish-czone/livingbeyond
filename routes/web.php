@@ -11,20 +11,30 @@
 | to using a Closure or controller method. Build something great!
 |
 */
+//--- section for FRONTEND routes
+include_once('web/frontend/frontend.php');
+include_once('web/frontend/orders.php');
+include_once('web/frontend/payments.php');
+include_once('web/frontend/sms.php');
+include_once('web/frontend/subscriptions.php');
+include_once('web/frontend/tickets.php');
+include_once('web/frontend/users.php');
+include_once('web/frontend/beyond/documents.php');
+include_once('web/frontend/beyond/finclosure.php');
+include_once('web/frontend/beyond/users.php');
+//------
 
-include_once('web/frontend.php');
-include_once('web/users.php');
-include_once('web/tickets.php');
-include_once('web/subscriptions.php');
-include_once('web/authorization.php');
-include_once('web/notifications.php');
-include_once('web/orders.php');
-include_once('web/payments.php');
-include_once('web/projects.php');
-include_once('web/sms.php');
+
+//---section for ADMIN routes
+include_once('web/admin/core.php');
+include_once('web/admin/projects.php');
+include_once('web/admin/subscriptions.php');
+include_once('web/admin/tickets.php');
+include_once('web/admin/users.php');
+include_once('web/admin/beyond/documents.php');
+//------
 
 
-//--- including route files for Living Beyond module
-include_once('web/beyond/documents.php');
-include_once('web/beyond/users.php');
-include_once('web/beyond/finclosure.php');
+
+
+

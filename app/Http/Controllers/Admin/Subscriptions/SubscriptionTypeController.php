@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Subscriptions\Admin;
+namespace App\Http\Controllers\Admin\Subscriptions;
 
 use App\Http\Controllers\AdminController;
 use Czone\Subscriptions\Models\SubscriptionType;
@@ -24,7 +24,7 @@ class SubscriptionTypeController extends AdminController
     {
         $subscription_types = $this->_subscriptionTypeService->getSubscriptionTypes([]);
         $durationTypes = json_encode($this->_subscriptionTypeService->getDurationTypeOptions());
-        return view('subscriptions.admin.subscription_types', compact('subscription_types', 'durationTypes'));
+        return view('subscriptions.subscription_types', compact('subscription_types', 'durationTypes'));
     }
 
     public function create(){
