@@ -1,3 +1,8 @@
+
+.inner-layout-style{ background:#F2F5E5;}
+.form-background{border: 1px solid #ffffff; background: rgba(217, 225, 182, 0.13);}
+
+
 .nopadding {
   padding: 0;
   margin: 0;
@@ -8,7 +13,7 @@
     text-transform: uppercase;margin-top: 0px;
 
     &:before {
-      background: #ccc;
+      background: #CED4B1;
       content: '';
       min-width: 20%;
       display: inline-block;
@@ -17,7 +22,7 @@
       margin-right: 2%;
     }
     &:after {
-      background: #ccc;
+      background: #CED4B1;
       content: '';
       min-width: 20%;
       display: inline-block;
@@ -135,7 +140,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 
-.form-heading-top{border-bottom: 1px solid #ddd;padding:0px 0px 14px 0px; text-transform: uppercase;}
+.form-heading-top{padding:0px 0px 7px 0px; text-transform: uppercase;border-bottom: 1px solid #CED4B1;}
 .no-margin{ margin:0px;}
 
 section#login .form-horizontal .control-label{ text-align:left;}
@@ -147,7 +152,7 @@ section#login #edit-profile .btn.btn-default.btn-image{ background:#fff; border:
 
 /*****************************login-page*******************************/
 
-section#login .form-horizontal .checkbox, .form-horizontal .radio{margin-left:22px;}
+//section#login .form-horizontal .checkbox, .form-horizontal .radio{margin-left:22px;}
 section#login #login h3.heading{ margin-bottom:0px;}
 
 

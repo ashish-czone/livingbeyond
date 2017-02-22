@@ -22596,16 +22596,16 @@ section::after {
   background: #ffffff;
   /* Old browsers */
   /* FF3.6+ */
-  background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #ffffff), color-stop(100%, #cccccc));
+  background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #ffffff), color-stop(100%, #CED4B1));
   /* Chrome,Safari4+ */
-  background: -webkit-linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  background: -webkit-linear-gradient(180deg, #ffffff 0%, #CED4B1 100%);
   /* Chrome10+,Safari5.1+ */
   /* Opera 11.10+ */
   /* IE10+ */
-  background: -webkit-linear-gradient(top, #ffffff 0%, #cccccc 100%);
-  background: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  background: -webkit-linear-gradient(top, #ffffff 0%, #CED4B1 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #CED4B1 100%);
   /* W3C */
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ffffff, endColorstr=#cccccc, GradientType=1);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ffffff, endColorstr=#CED4B1, GradientType=1);
   /* IE6-9 fallback on horizontal gradient */
 }
 
@@ -22625,7 +22625,7 @@ form .form-control {
   line-height: 40px;
   padding: 10px 20px;
   color: #000000;
-  border: 1px solid #cccccc;
+  border: 1px solid #CED4B1;
   font-weight: 300;
 }
 
@@ -22808,14 +22808,14 @@ header .navbar-default ul.navbar-nav li a.getApp:hover {
   background: #ffffff;
   /* Old browsers */
   /* FF3.6+ */
-  background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #ffffff), color-stop(100%, #cccccc));
+  background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #ffffff), color-stop(100%, #CED4B1));
   /* Chrome,Safari4+ */
-  background: -webkit-linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  background: -webkit-linear-gradient(180deg, #ffffff 0%, #CED4B1 100%);
   /* Chrome10+,Safari5.1+ */
   /* Opera 11.10+ */
   /* IE10+ */
-  background: -webkit-linear-gradient(top, #ffffff 0%, #cccccc 100%);
-  background: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  background: -webkit-linear-gradient(top, #ffffff 0%, #CED4B1 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #CED4B1 100%);
   /* W3C */
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ffffff, endColorstr=#cccccc, GradientType=1);
   /* IE6-9 fallback on horizontal gradient */
@@ -22960,7 +22960,7 @@ section#screens .slider .slick-dots li.slick-active button {
 }
 
 section#screens .filter a {
-  border: 2px solid #cccccc;
+  border: 2px solid #CED4B1;
   color: #999999;
 }
 
@@ -23118,16 +23118,16 @@ footer .rights a {
   background: #ffffff;
   /* Old browsers */
   /* FF3.6+ */
-  background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #ffffff), color-stop(100%, #cccccc));
+  background: -webkit-gradient(linear, left top, right bottom, color-stop(0%, #ffffff), color-stop(100%, #CED4B1));
   /* Chrome,Safari4+ */
-  background: -webkit-linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  background: -webkit-linear-gradient(180deg, #ffffff 0%, #CED4B1 100%);
   /* Chrome10+,Safari5.1+ */
   /* Opera 11.10+ */
   /* IE10+ */
-  background: -webkit-linear-gradient(top, #ffffff 0%, #cccccc 100%);
-  background: linear-gradient(180deg, #ffffff 0%, #cccccc 100%);
+  background: -webkit-linear-gradient(top, #ffffff 0%, #CED4B1 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #CED4B1 100%);
   /* W3C */
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ffffff, endColorstr=#cccccc, GradientType=1);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ffffff, endColorstr=#CED4B1, GradientType=1);
   /* IE6-9 fallback on horizontal gradient */
   color: #336799;
 }
@@ -23298,7 +23298,7 @@ section#features .media.active i.fa {
 }
 
 .heading:before {
-  background: #ccc;
+  background: #CED4B1;
   content: '';
   min-width: 20%;
   display: inline-block;
@@ -23308,7 +23308,7 @@ section#features .media.active i.fa {
 }
 
 .heading:after {
-  background: #ccc;
+  background: #CED4B1;
   content: '';
   min-width: 20%;
   display: inline-block;
@@ -23471,8 +23471,9 @@ section#login .Remember-margin-left {
 
 .form-heading-top {
   border-bottom: 1px solid #ddd;
-  padding: 0px 0px 14px 0px;
+  padding:  0px 0px 7px 0px;
   text-transform: uppercase;
+  border-bottom: 1px solid #CED4B1;
 }
 
 .no-margin {
