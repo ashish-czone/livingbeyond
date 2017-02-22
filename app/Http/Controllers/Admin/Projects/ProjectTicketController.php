@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Projects;
+namespace App\Http\Controllers\Admin\Projects;
 
 use App\Http\Controllers\AdminController;
 use Czone\Pms\Projects\Models\Project;

@@ -16,25 +16,5 @@ class Project extends Model
 
     protected $fillable = ['title', 'description', 'client_id', 'created_by', 'repository', 'completed'];
 
-    protected $appends = ['create_url', 'edit_url', 'save_url', 'delete_url', 'update_url'];
 
-    public function getDeleteUrlAttribute(){
-        return route('admin.project.delete', $this->id);
-    }
-
-    public function getEditUrlAttribute(){
-        return route('admin.project.edit', $this->id);
-    }
-
-    public function getSaveUrlAttribute(){
-        return route('admin.project.store');
-    }
-
-    public function getCreateUrlAttribute(){
-        return route('admin.project.create');
-    }
-
-    public function getUpdateUrlAttribute(){
-        return route('admin.project.update', ['project' => $this->id]);
-    }
 }
