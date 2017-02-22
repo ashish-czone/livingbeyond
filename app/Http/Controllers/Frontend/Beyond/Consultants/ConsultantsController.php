@@ -1,0 +1,53 @@
+<?php
+namespace App\Http\Controllers\Frontend\Beyond\Consultants;
+
+use App\Http\Controllers\FrontendController;
+use Beyond\Consultants\Models\Consultant;
+use Beyond\Consultants\Services\ConsultantService;
+use Beyond\Consultants\Requests\ConsultantRequest;
+use Illuminate\Support\Facades\Auth;
+
+class ConsultantsController extends FrontendController
+{
+    protected $_consultantService;
+
+    public function __construct(ConsultantService $consultantService)
+    {
+        parent::__construct();
+        $this->_consultantService = $consultantService;
+    }
+
+    public function index()
+    {
+        $bSection = $this->_consultantService->getBSectionByUserId(Auth::user()->id);
+        return view('beyond.consultants.b_section', compact('bSection'));
+    }
+
+    public function save(ConsultantRequest $consultantRequest)
+    {
+        $data = (array) $consultantRequest->all();
+        $data['user_id']    =   Auth::user()->id;
+        $bSection = $this->_consultantService->save($data);
+        return response()->json(['success' => 1, 'data' => $bSection]);
+    }
+
+    public function edit(Consultant $consultant)
+    {
+        $bSection = $this->_consultantService->getBSectionById($consultant->b_section_id);
+        return response()->json(['success' => 1, 'data' => $bSection]);
+    }
+
+    public function update(Consultant $consultant, ConsultantRequest $consultantRequest)
+    {
+        $data = (array) $consultantRequest->all();
+        $bSection = $this->_consultantService->update($consultant->b_section_id, $data);
+        return response()->json(['success' => 1, 'data' => $bSection]);
+    }
+
+    public function delete(Consultant $consultant)
+    {
+        $this->_consultantService->delete($consultant->b_section_id);
+        return response()->json(['success' => 1]);
+    }
+
+}

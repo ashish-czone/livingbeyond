@@ -5,7 +5,9 @@
     use App\Http\Controllers\FrontendController;
     use Illuminate\Http\Request;
     use Beyond\Finclosure\Requests\FinclosureRequest;
+    use Beyond\Finclosure\Requests\FinclosureBSectionRequest;
     use Beyond\Finclosure\Services\FinclosureService;
+    use Beyond\Finclosure\Services\FinclosureBSectionService;
     use Illuminate\Support\Facades\Auth;
 
     class FinclosureController extends FrontendController
@@ -14,13 +16,15 @@
 
         public function __construct(FinclosureService $finclosureService)
         {
+            parent::__construct();
             $this->_finclosureService = $finclosureService;
+
         }
 
         public function index()
         {
-            //$financial_account = $this->_finclosureService->getAccountByUserId(Auth::user()->id);
-            return view('beyond.finclosure.index');
+            $financialAccounts = $this->_finclosureService->getAccountsListByUserId(Auth::user()->id);
+            return view('beyond.finclosure.list_accounts', compact('financialAccounts'));
         }
 
         public function editFinclosure(Request $request)
@@ -39,12 +43,6 @@
             return response()->json(['success' => 1, 'data' => $financialAccounts]);
         }
 
-        public function list_accounts()
-        {
-            $financialAccounts = $this->_finclosureService->getAccountsListByUserId(Auth::user()->id);
-
-            return view('beyond.finclosure.list_accounts', compact('financialAccounts'));
-        }
 
         public function updateFinclosure(FinclosureRequest $finclosureRequest)
         {

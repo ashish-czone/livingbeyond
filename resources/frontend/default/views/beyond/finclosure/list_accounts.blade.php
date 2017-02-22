@@ -481,6 +481,7 @@
                     this.bank_account.joint_account_holders.splice(index, 1);
                     if(id)
                     {
+                        this.bank_account.delete_joint_account_holders = this.bank_account.delete_joint_account_holders instanceof Array  ? this.bank_account.delete_joint_account_holders : [] ;
                         this.bank_account.delete_joint_account_holders.push(id);
                     }
                     break;
@@ -488,6 +489,7 @@
                     this.demat_account.joint_account_holders.splice(index, 1);
                     if(id)
                     {
+                        this.demat_account.delete_joint_account_holders = this.demat_account.delete_joint_account_holders instanceof Array  ? this.demat_account.delete_joint_account_holders : [] ;
                         this.demat_account.delete_joint_account_holders.push(id);
                     }
                     break;
