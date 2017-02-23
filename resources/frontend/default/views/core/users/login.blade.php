@@ -1,7 +1,7 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
 <section id="login">
-<div class="container">
+    <div class="container">
 
         <div class="row" id="login-container">
             <?php
@@ -10,59 +10,62 @@
             //--
             ?>
 
-            <div class="col-md-9">
-              <!--  <h3 class="heading">USER LOGIN </h3>-->
+            <div class="col-md-offset-1 col-md-7 form-background">
+                <!--  <h3 class="heading">USER LOGIN </h3>-->
+                <fieldset class="padding-fieldset heading-margin-top">
                 <div class="row">
                     <div class=" col-md-offset-2 col-md-10">
                         <h3 class="heading">Login</h3>
                     </div>
                 </div>
-
+                </fieldset>
                 <form method="POST" @submit.prevent="login" class="form-horizontal">
-                <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
-                <br>
-
-                <div class="form-group">
-                    <label class="control-label col-md-2">Email:</label>
-                    <div class="col-md-10">
-                      <input class="form-control " id="" name="email" placeholder="Email *" type="text" v-model="user.email">
-
-                </div>
-
-
-                </div>
-
-
-                <div class="form-group">
-                    <label class="control-label col-md-2">Password:</label>
-                    <div class="col-md-10">
-                    <input class="form-control" id="" name="password" placeholder="Password *" type="password" v-model="user.password">
-                    </div>
-
-                </div>
-                <div class="form-group Remember-margin-left">
-                    <div class="col-md-offset-2 col-md-2">
-                        <div class="checkbox">
-                        <lable><input type="checkbox" class="form-check-input"> Remember me?</lable>
-                            <div class="forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></div>
+                    <fieldset class="padding-fieldset">
+                    <div class="row">
+                    <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2" for="email">Email:</label>
+                        <div class="col-md-10">
+                            <input class="form-control " id="email" name="email" placeholder="Email *" type="text" v-model="user.email">
                         </div>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-3">
-                    <button type="submit" class="btn btn-default btn-block">Submit</button>
-                    </div>
-                </div>
+
                     <div class="form-group">
-                        <div class="col-md-offset-2 col-md-10 signin">
-                            <p>Don't Have Account
+                        <label class="control-label col-md-2" for="password">Password:</label>
+                        <div class="col-md-10">
+                            <input class="form-control" id="password" name="password" placeholder="Password *" type="password" v-model="user.password">
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-3">
+                            <div class="checkbox">
+                                <label class="checkbox" for="remember"><input type="checkbox" class="form-check-input" id="remember"> Remember me?</label>
+                                <div class="forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-3">
+                            <button type="submit" class="btn btn-default btn-block">Submit</button>
+                        </div>
+                    </div>
+                    </div>
+                    </fieldset>
+                        <fieldset class="padding-fieldset">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-md-offset-2 col-md-10">
+                                <p class="signin">Don't Have Account
                             <span class="login"><a href="<?php echo route('registration');?>" >
                                     Sign Up</a>
                             </span>
-                            </p>
+                                </p>
+                            </div>
                         </div>
                     </div>
+                    </fieldset>
                 </form>
             </div>
         </div>

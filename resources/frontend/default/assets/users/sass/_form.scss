@@ -2,6 +2,10 @@
 .inner-layout-style{ background:#F2F5E5;}
 .form-background{border: 1px solid #ffffff; background: rgba(217, 225, 182, 0.13);}
 
+.padding-fieldset{padding: 20px;}
+.heading-margin-top{ margin-top:20px;}
+.heading-margin-bottom{ margin-bottom:20px;}
+.margin-top{ margin-top:15px;}
 
 .nopadding {
   padding: 0;
@@ -9,8 +13,8 @@
 }
   .heading {
     text-align: center;
-    margin-bottom: 20px;
-    text-transform: uppercase;margin-top: 0px;
+    //margin-bottom: 20px;
+    text-transform: uppercase;
 
     &:before {
       background: #CED4B1;
@@ -57,7 +61,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 
 
 
-      .signin{ text-align: center; background:#eeeeee; padding: 2px;color:#333;
+      .signin{text-align: center; background:#eeeeee; padding: 10px;color:#333; min-height: 40px;
         border-radius: 5px;
 
                p{margin:8px 0 8px}

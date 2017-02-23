@@ -22817,7 +22817,7 @@ header .navbar-default ul.navbar-nav li a.getApp:hover {
   background: -webkit-linear-gradient(top, #ffffff 0%, #CED4B1 100%);
   background: linear-gradient(180deg, #ffffff 0%, #CED4B1 100%);
   /* W3C */
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ffffff, endColorstr=#cccccc, GradientType=1);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#ffffff, endColorstr=#CED4B1, GradientType=1);
   /* IE6-9 fallback on horizontal gradient */
   -webkit-transition: all 0.25s ease-in-out;
   transition: all 0.25s ease-in-out;
@@ -23275,14 +23275,35 @@ section#features .media.active i.fa {
   color: #ffffff;
 }
 
-.margin-top {
-  margin-top: 15px;
-}
-
 .back-image {
   background-image: url(../images/ticket/default.png);
   height: 115px;
   background-repeat: no-repeat;
+}
+
+.inner-layout-style {
+  background: #F2F5E5;
+}
+
+.form-background {
+  border: 1px solid #ffffff;
+  background: rgba(217, 225, 182, 0.13);
+}
+
+.padding-fieldset {
+  padding: 20px;
+}
+
+.heading-margin-top {
+  margin-top: 20px;
+}
+
+.heading-margin-bottom {
+  margin-bottom: 20px;
+}
+
+.margin-top {
+  margin-top: 15px;
 }
 
 .nopadding {
@@ -23292,9 +23313,7 @@ section#features .media.active i.fa {
 
 .heading {
   text-align: center;
-  margin-bottom: 20px;
   text-transform: uppercase;
-  margin-top: 0px;
 }
 
 .heading:before {
@@ -23373,8 +23392,9 @@ section#login .Remember-margin-left {
 .signin {
   text-align: center;
   background: #eeeeee;
-  padding: 2px;
+  padding: 10px;
   color: #333;
+  min-height: 40px;
   border-radius: 5px;
 }
 
@@ -23470,8 +23490,7 @@ section#login .Remember-margin-left {
 }
 
 .form-heading-top {
-  border-bottom: 1px solid #ddd;
-  padding:  0px 0px 7px 0px;
+  padding: 0px 0px 7px 0px;
   text-transform: uppercase;
   border-bottom: 1px solid #CED4B1;
 }
@@ -23504,10 +23523,6 @@ section#login #edit-profile .btn.btn-default.btn-image {
 }
 
 /*****************************login-page*******************************/
-section#login .form-horizontal .checkbox, .form-horizontal .radio {
-  margin-left: 22px;
-}
-
 section#login #login h3.heading {
   margin-bottom: 0px;
 }
