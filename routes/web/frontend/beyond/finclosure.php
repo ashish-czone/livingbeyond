@@ -9,11 +9,11 @@
                 Route::post('holding_accounts/store', ['as' => 'finclosure.save', 'uses' => 'Beyond\Finclosure\FinclosureController@saveFinclosure']);
 
 
-                Route::get('holding_accounts/edit', ['as' => 'finclosure.edit', 'uses' => 'Beyond\Finclosure\FinclosureController@editFinclosure']);
+                Route::get('holding_accounts/edit/{financialAccount}', ['as' => 'finclosure.edit', 'uses' => 'Beyond\Finclosure\FinclosureController@editFinclosure']);
 
-                Route::post('holding_accounts/delete', ['as' => 'finclosure.delete', 'uses' => 'Beyond\Finclosure\FinclosureController@deleteFinclosure']);
+                Route::post('holding_accounts/delete/{financialAccount}', ['as' => 'finclosure.delete', 'uses' => 'Beyond\Finclosure\FinclosureController@deleteFinclosure']);
 
-                Route::post('holding_accounts/update/', ['as' => 'finclosure.update', 'uses' => 'Beyond\Finclosure\FinclosureController@updateFinclosure']);
+                Route::post('holding_accounts/update/{financialAccount}', ['as' => 'finclosure.update', 'uses' => 'Beyond\Finclosure\FinclosureController@updateFinclosure']);
 
 
             }); // end of middleware auth

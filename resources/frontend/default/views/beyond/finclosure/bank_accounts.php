@@ -62,16 +62,16 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <div class=" col-md-offset-3 col-md-9">
-                                        <p>Joint Account Holders, if any:</p>
-                                        <div v-for="(joint_account, index) in bank_account.joint_account_holders">
+
+                                        <label class="control-label col-md-3">Joint Account Holders, if any:</label>
+                                        <div class="col-md-9" v-for="(joint_account, index) in bank_account.joint_account_holders">
                                             <input type="text" v-model="bank_account.joint_account_holders[index].name">
                                             <button type="button" @click="removeJointAccount(joint_account.joint_account_id, index, 'bank')" class="btn btn-default">X</button>
                                         </div>
 
                                         <button type="button" @click="addJointAccount('bank')" class="btn btn-default">Add Detail</button>
                                     </div>
-                                </div>
+
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Nominee Updated</label>
                                     <div class="col-md-9">

@@ -107,9 +107,9 @@
             return $this->getDetialsByFinancialAccountId($financialAccount->financial_account_id);
         }
 
-        public function update(array $data)
+        public function update(int $financial_account_id, array $data)
         {
-            $finclosureAccount = FinancialAccount::findOrFail($data['financial_account_id']);
+            $finclosureAccount = FinancialAccount::findOrFail($financial_account_id);
             $finclosureAccount->fill($data);
             $finclosureAccount->save();
 
