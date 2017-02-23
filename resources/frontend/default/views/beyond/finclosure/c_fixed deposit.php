@@ -21,9 +21,9 @@
                                 </div>
                             </div>
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3">Name of the Bank:</label>
+                                <label class="control-label col-md-3" for="bank">Name of the Bank:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control">
+                                    <select class="form-control" id="bank">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -33,41 +33,41 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Certificate/Deposit No:</label>
+                                <label class="control-label col-md-3" for="certificate">Certificate/Deposit No:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Certificate/Deposit No" placeholder="Certificate/Deposit No:" class="form-control">
+                                    <input type="text" name="certificate" placeholder="Certificate/Deposit No:" class="form-control" id="certificate">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Name of Deposit Holder:</label>
+                                <label class="control-label col-md-3" for="depositeholder">Name of Deposit Holder:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Name of Deposit Holder" placeholder="Name of Deposit Holder" class="form-control">
+                                    <input type="text" name="depositeholder" placeholder="Name of Deposit Holder" class="form-control" id="depositeholder">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Date of Maturity:</label>
+                                <label class="control-label col-md-3" for="date">Date of Maturity:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    <input type="text" name="date" placeholder="Date of Maturity:" class="form-control" id="date">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Nominee Updated</label>
+                                <label class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
                                 <div class="col-md-9">
-                                    <label class="checkbox-inline"><input type="checkbox"> YES</label>
-                                    <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Amount:</label>
+                                <label class="control-label col-md-3" for="amount">Amount:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Amount" placeholder="Amount:" class="form-control">
+                                    <input type="text" name="amount" placeholder="Amount:" class="form-control" id="amount">
                                 </div>
                             </div>
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3">Name of the Bank:</label>
+                                <label class="control-label col-md-3" for="nameofthebank">Name of the Bank:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control">
+                                    <select class="form-control" id="nameofthebank">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -87,11 +87,11 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">
+                                <label class="control-label col-md-3" for="mode">
                                     Mode:
                                 </label>
                                 <div class="col-md-9">
-                                    <select class="form-control">
+                                    <select class="form-control" id="mode">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -101,21 +101,21 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of the Corporate">Name of the Corporate:</label>
+                                <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Name of the Corporate" placeholder="Name of the Corporate:" class="form-control">
+                                    <input type="text" name="nameofthecorporate" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Certificate/Deposit No">
+                                <label class="control-label col-md-3" for="certificatedeposit">
                                     Certificate/Deposit No:
                                 </label>
                                 <div class="col-md-9">
                                     <div class="form-group multiple-form-group input-group">
                                         <div class="input-group-btn input-group-select">
-                                            <input type="hidden" class="input-group-select-val" name="Certificate/Deposit No" value="Certificate/Deposit No" id="Certificate/Deposit No">
+                                            <input type="hidden" class="input-group-select-val" name="certificatedeposit"  id="certificatedeposit">
                                         </div>
-                                        <input type="text" name="Certificate/Deposit No" class="form-control">
+                                        <input type="text" name="certificatedeposit" class="form-control">
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-success btn-add">+</button>
                         </span>
@@ -123,15 +123,15 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Certificate Amount">
+                                <label class="control-label col-md-3" for="certificateamount">
                                     Certificate Amount:
                                 </label>
                                 <div class="col-md-9">
                                     <div class="form-group multiple-form-group input-group">
                                         <div class="input-group-btn input-group-select">
-                                            <input type="hidden" class="input-group-select-val" name="Certificate/Deposit No" value="Certificate/Deposit No" id="Certificate Amount">
+                                            <input type="hidden" class="input-group-select-val" name="certificateamount" id="certificateamount">
                                         </div>
-                                        <input type="text" name="Certificate/Deposit No" class="form-control">
+                                        <input type="text" name="certificateamount" class="form-control">
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-success btn-add">+</button>
                         </span>
@@ -140,28 +140,28 @@
 
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of Deposit Holder"> Name of Deposit Holder:</label>
+                                <label class="control-label col-md-3" for="nameofdepositholder"> Name of Deposit Holder:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Name of Deposit Holder" placeholder="Name of Deposit Holder:" class="form-control">
+                                    <input type="text" name="'nameofdepositholder" id="nameofdepositholder" placeholder="Name of Deposit Holder:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Date of Booking:</label>
+                                <label class="control-label col-md-3" for="dateofbooking">Date of Booking:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Date of Booking" placeholder="Date of Booking:" name="Date of Booking" class="form-control">
+                                    <input type="text" id="dateofbooking" placeholder="Date of Booking:" name="dateofbooking" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Date of Maturity">Date of Maturity:</label>
+                                <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Date of Maturity" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    <input type="text" id="dateofmaturity" name="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Nominee Updated</label>
+                                <label class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
                                 <div class="col-md-9">
-                                    <label class="checkbox-inline"><input type="checkbox"> YES</label>
-                                    <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
                                 </div>
                             </div>
                         </div>
@@ -175,11 +175,11 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">
+                                <label class="control-label col-md-3" for="mode">
                                     Mode:
                                 </label>
                                 <div class="col-md-9">
-                                    <select class="form-control">
+                                    <select class="form-control" id="mode">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -189,21 +189,21 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of the Corporate">Name of the Corporate:</label>
+                                <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Name of the Corporate" placeholder="Name of the Corporate:" class="form-control">
+                                    <input type="text" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control" name="nameofthecorporate">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Certificate/Deposit No">
+                                <label class="control-label col-md-3" for="certificatedeposit">
                                     Certificate/Deposit No:
                                 </label>
                                 <div class="col-md-9">
                                     <div class="form-group multiple-form-group input-group">
                                         <div class="input-group-btn input-group-select">
-                                            <input type="hidden" class="input-group-select-val" name="Certificate/Deposit No" value="Certificate/Deposit No" id="Certificate/Deposit No">
+                                            <input type="hidden" class="input-group-select-val" name="certificatedeposit" value="certificatedeposit" id="Certificate/Deposit No">
                                         </div>
-                                        <input type="text" name="Certificate/Deposit No" class="form-control">
+                                        <input type="text" name="certificatedeposit" class="form-control">
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-success btn-add">+</button>
                         </span>
@@ -211,15 +211,15 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Certificate Amount">
+                                <label class="control-label col-md-3" for="certificateamount">
                                     Certificate Amount:
                                 </label>
                                 <div class="col-md-9">
                                     <div class="form-group multiple-form-group input-group">
                                         <div class="input-group-btn input-group-select">
-                                            <input type="hidden" class="input-group-select-val" name="Certificate/Deposit No" value="Certificate/Deposit No" id="Certificate Amount">
+                                            <input type="hidden" class="input-group-select-val" name="certificateamount"  id="certificateamount">
                                         </div>
-                                        <input type="text" name="Certificate/Deposit No" class="form-control">
+                                        <input type="text" name="certificateamount" class="form-control">
                         <span class="input-group-btn">
                             <button type="button" class="btn btn-success btn-add">+</button>
                         </span>
@@ -228,28 +228,28 @@
 
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of Deposit Holder"> Name of Deposit Holder:</label>
+                                <label class="control-label col-md-3" for="nameofdepositholder"> Name of Deposit Holder:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Name of Deposit Holder" placeholder="Name of Deposit Holder:" class="form-control">
+                                    <input type="text" name="nameofdepositholder" id="nameofdepositholder" placeholder="Name of Deposit Holder:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Date of Booking:</label>
+                                <label class="control-label col-md-3" for="dateofbooking">Date of Booking:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Date of Booking" placeholder="Date of Booking:" name="Date of Booking" class="form-control">
+                                    <input type="text" id="dateofbooking" placeholder="Date of Booking:" name="dateofbooking" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Date of Maturity">Date of Maturity:</label>
+                                <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity:</label>
                                 <div class="col-md-9">
-                                    <input type="text" id="Date of Maturity" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    <input type="text" id="dateofmaturity" name="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-3">Nominee Updated</label>
                                 <div class="col-md-9">
-                                    <label class="checkbox-inline"><input type="checkbox"> YES</label>
-                                    <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
                                 </div>
                             </div>
                         </div>
@@ -263,9 +263,9 @@
                                 </div>
                             </div>
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3">Name of the Bank:</label>
+                                <label class="control-label col-md-3" for="nameofthebank">Name of the Bank:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control">
+                                    <select class="form-control" id="nameofthebank">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -275,41 +275,41 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Certificate/Deposit No:</label>
+                                <label class="control-label col-md-3" for="certificatedepositno">Certificate/Deposit No:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Certificate/Deposit No" placeholder="Certificate/Deposit No:" class="form-control">
+                                    <input type="text" name="certificatedepositno" id="certificatedepositno" placeholder="Certificate/Deposit No:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Name of Deposit Holder:</label>
+                                <label class="control-label col-md-3" for="nameofdepositholder">Name of Deposit Holder:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Name of Deposit Holder" placeholder="Name of Deposit Holder" class="form-control">
+                                    <input type="text" name="nameofdepositholder" id="nameofdepositholder" placeholder="Name of Deposit Holder" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Date of Maturity:</label>
+                                <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Date of Maturity" placeholder="Date of Maturity:" class="form-control">
+                                    <input type="text" name="dateofmaturity" id="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3">Nominee Updated</label>
+                                <label class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
                                 <div class="col-md-9">
-                                    <label class="checkbox-inline"><input type="checkbox"> YES</label>
-                                    <label class="checkbox-inline"><input type="checkbox"> NO</label>
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Amount:</label>
+                                <label class="control-label col-md-3" for="amount">Amount:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Amount" placeholder="Amount:" class="form-control">
+                                    <input type="text" name="amount" id="amount" placeholder="Amount:" class="form-control">
                                 </div>
                             </div>
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3">Name of the Bank:</label>
+                                <label class="control-label col-md-3" for="nameofthebank">Name of the Bank:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control">
+                                    <select class="form-control" id="nameofthebank">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -329,22 +329,22 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of the Share">Name of the Share:</label>
+                                <label class="control-label col-md-3" for="nameoftheshare">Name of the Share:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Name of the Share" placeholder="Name of the Share:" class="form-control" id="Name of the Share">
+                                    <input type="text" name="nameoftheshare" placeholder="Name of the Share:" class="form-control" id="nameoftheshare">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="No of Shares held">No of Shares held:</label>
+                                <label class="control-label col-md-3" for="noofsharesheld">No of Shares held:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="No of Shares held" placeholder="No of Shares held:" class="form-control" id="No of Shares held">
+                                    <input type="text" name="noofsharesheld" placeholder="No of Shares held:" class="form-control" id="noofsharesheld">
                                 </div>
                             </div>
 
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3" for="Demat A/c No">Demat A/c No:</label>
+                                <label class="control-label col-md-3" for="dematno">Demat A/c No:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control" id="Demat A/c No">
+                                    <select class="form-control" id="dematno">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -364,34 +364,34 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of the Company">Name of the Company:</label>
+                                <label class="control-label col-md-3" for="nameofthecompany">Name of the Company:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Name of the Company:" placeholder="Name of the Company:" class="form-control" id="No of Shares held">
+                                    <input type="text" name="nameofthecompany" placeholder="Name of the Company:" class="form-control" id="nameofthecompany">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Corporate Identification No(CIN)">Corporate Identification No(CIN):</label>
+                                <label class="control-label col-md-3" for="corporateidentificationno">Corporate Identification No(CIN):</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Corporate Identification No(CIN)" placeholder="Corporate Identification No(CIN)" class="form-control" id="Corporate Identification No(CIN)">
+                                    <input type="text" name="corporateidentificationno" placeholder="Corporate Identification No(CIN)" class="form-control" id="corporateidentificationno">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="No of Shares Held">No of Shares Held:</label>
+                                <label class="control-label col-md-3" for="noofsharesheld">No of Shares Held:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="No of Shares Held" placeholder="No of Shares Held:" class="form-control" id="No of Shares Held">
+                                    <input type="text" name="noofsharesheld" placeholder="No of Shares Held:" class="form-control" id="noofsharesheld">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="No of Shares Held">Share Certificate Nos:</label>
+                                <label class="control-label col-md-3" for="noofsharesheld">Share Certificate Nos:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Share Certificate Nos" placeholder="Share Certificate Nos:" class="form-control" id="Share Certificate Nos">
+                                    <input type="text" name="noofsharesheld" placeholder="Share Certificate Nos:" class="form-control" id="noofsharesheld">
                                 </div>
                             </div>
 
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3" for="Demat A/c No">Stored At/With:</label>
+                                <label class="control-label col-md-3" for="dematno">Stored At/With:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control" id="Demat A/c No">
+                                    <select class="form-control" id="dematno">
                                         <option>Select Service Provider Type:</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -411,27 +411,27 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of Fund House">Name of Fund House:</label>
+                                <label class="control-label col-md-3" for="nameoffundhouse">Name of Fund House:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Name of Fund House" placeholder="Name of Fund House:" class="form-control" id="Name of Fund House">
+                                    <input type="text" name="nameoffundhouse" placeholder="Name of Fund House:" class="form-control" id="nameoffundhouse">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Name of the Scheme">Name of the Scheme:</label>
+                                <label class="control-label col-md-3" for="nameofthescheme">Name of the Scheme:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Name of the Scheme" placeholder="Name of the Scheme:" class="form-control" id="Name of the Scheme">
+                                    <input type="text" name="nameofthescheme" placeholder="Name of the Scheme:" class="form-control" id="nameofthescheme">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="No of Units Held">No of Units Held:</label>
+                                <label class="control-label col-md-3" for="noofunitsheld">No of Units Held:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="No of Units Held" placeholder="No of Units Held:" class="form-control" id="No of Units Held">
+                                    <input type="text" name="noofunitsheld" placeholder="No of Units Held:" class="form-control" id="noofunitsheld">
                                 </div>
                             </div>
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3" for="Mode">Name of Issuer Bank:</label>
+                                <label class="control-label col-md-3" for="nameofissuerbank">Name of Issuer Bank:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control" id="Mode">
+                                    <select class="form-control" id="nameofissuerbank">
                                         <option>Select Online/Demat/Physical</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -441,10 +441,10 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Nominee Updated">Nominee Updated</label>
+                                <label class="control-label col-md-3" for="nomineeupdated">Nominee Updated</label>
                                 <div class="col-md-9">
                                     <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
-                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> NO</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
                                 </div>
                             </div>
                         </div>
@@ -458,9 +458,9 @@
                                 </div>
                             </div>
                             <div class="form-group margin-top">
-                                <label class="control-label col-md-3" for="Name of Issuer Bank">Name of Issuer Bank:</label>
+                                <label class="control-label col-md-3" for="nameofissuerbank">Name of Issuer Bank:</label>
                                 <div class="col-md-9">
-                                    <select class="form-control" id="Name of Issuer Bank">
+                                    <select class="form-control" id="nameofissuerbank">
                                         <option>Select Online/Demat/Physical</option>
                                         <option>Savings</option>
                                         <option>Current</option>
@@ -471,15 +471,15 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Credit Card No:">Credit Card No:</label>
+                                <label class="control-label col-md-3" for="creditcardno">Credit Card No:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="No of Units Held" placeholder="Credit Card No:" class="form-control" id="Credit Card No">
+                                    <input type="text" name="creditcardno" placeholder="Credit Card No:" class="form-control" id="creditcardno">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Credit Card Type:">Credit Card Type:</label>
+                                <label class="control-label col-md-3" for="creditcardtype">Credit Card Type:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Credit Card Type" placeholder="Credit Card Type:" class="form-control" id="Credit Card Type">
+                                    <input type="text" name="creditcardtype" placeholder="Credit Card Type:" class="form-control" id="creditcardtype">
                                 </div>
                             </div>
 
@@ -494,37 +494,403 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Borrower Name">Borrower Name:</label>
+                                <label class="control-label col-md-3" for="borrowername">Borrower Name:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Borrower Name" placeholder="Borrower Name:" class="form-control" id="Borrower Name">
+                                    <input type="text" name="borrowername" placeholder="Borrower Name:" class="form-control" id="borrowername">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Amount Due">Amount Due:</label>
+                                <label class="control-label col-md-3" for="amountdue">Amount Due:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Amount Due" placeholder="Amount Due:" class="form-control" id="Amount Due">
+                                    <input type="text" name="amountdue" placeholder="Amount Due:" class="form-control" id="amountdue">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Date of Giving Loan">Date of Giving Loan:</label>
+                                <label class="control-label col-md-3" for="dateofgivingloan">Date of Giving Loan:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Date of Giving Loan" placeholder="Date of Giving Loan:" class="form-control" id="Date of Giving Loan">
+                                    <input type="text" name="dateofgivingloan" placeholder="Date of Giving Loan:" class="form-control" id="dateofgivingloan">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Rate of Interest ...... p.a./p.m">Rate of Interest ...... p.a./p.m.</label>
+                                <label class="control-label col-md-3" for="rateofinterest">Rate of Interest ...... p.a./p.m.</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Rate of Interest ...... p.a./p.m." placeholder="Rate of Interest ...... p.a./p.m" class="form-control" id="Rate of Interest ...... p.a./p.m">
+                                    <input type="text" name="rateofinterest" placeholder="Rate of Interest ...... p.a./p.m" class="form-control" id="rateofinterest">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="Interest Calculation Method">Interest Calculation Method:</label>
+                                <label class="control-label col-md-3" for="interestcalculationmethod">Interest Calculation Method:</label>
                                 <div class="col-md-9">
-                                    <input type="text" name="Interest Calculation Method" placeholder="Interest Calculation Method:" class="form-control" id="Interest Calculation Method">
+                                    <input type="text" name="interestcalculationmethod" placeholder="Interest Calculation Method:" class="form-control" id="interestcalculationmethod">
                                 </div>
                             </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="witness">Witness:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="witness" placeholder="Witness:" class="form-control" id="witness">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <h4 class=" text-center form-heading-top">Loans	Taken:</h4>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="nameoflender">Name of Lender</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="nameoflender" placeholder="Name of Lender:" class="form-control" id="nameoflender">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="amountdue">Date of Loan Start:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="amountdue" placeholder="Date of Loan Start:" class="form-control" id="amountdue">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="rateofinterest">Rate of Interest:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="rateofinterest" placeholder="Rate of Interest:" class="form-control" id="rateofinterest">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="interestcalculationmethod">Interest Calculation Method:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="interestcalculationmethod" placeholder="Interest Calculation Method:" class="form-control" id="interestcalculationmethod">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="witness">Witness:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="witness" placeholder="Witness:" class="form-control" id="witness">
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <h4 class=" text-center form-heading-top">Insurance	Products</h4>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="nameoftheinsuranceco">Name of the Insurance Co:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="nameoftheinsuranceco" placeholder="Name of the Insurance Co:" class="form-control" id="nameoftheinsuranceco">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="nameoftheinsured">Name of the Insured:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="nameoftheinsured" placeholder="Name of the Insured:" class="form-control" id="nameoftheinsured">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="policytype">Policy Type:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="policytype" placeholder="Policy Type:" class="form-control" id="policytype">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="policyno">Policy No:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="policyno" placeholder="Policy No:" class="form-control" id="policyno">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="policycommencementdate" placeholder="Policy Commencement Date:" class="form-control" id="policycommencementdate">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="sumassured">Sum Assured:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="sumassured" placeholder="Sum Assured:" class="form-control" id="sumassured">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="issuingbranchaddress">Issuing Branch Address:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="issuingbranchaddress" placeholder="Issuing Branch Address:" class="form-control" id="issuingbranchaddress">
+                                </div>
+                            </div>
+
+                            <div class="form-group margin-top">
+                                <label class="control-label col-md-3" for="serviceproviderpersonnel">Service Provider Personnel:</label>
+                                <div class="col-md-9">
+                                    <select class="form-control" id="serviceproviderpersonnel">
+                                        <option>Select Service Provider Personnel</option>
+                                        <option>Savings</option>
+                                        <option>Current</option>
+                                        <option>Overdraft</option>
+                                        <option>Cash Credit</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="nominee">Nominee:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="nominee" placeholder="Nominee:" class="form-control" id="nominee">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="mode">Mode:</label>
+                                <div class="col-md-9">
+                                    <select class="form-control" id="mode">
+                                        <option>Select Online/Demat/Physical</option>
+                                        <option>Savings</option>
+                                        <option>Current</option>
+                                        <option>Overdraft</option>
+                                        <option>Cash Credit</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <h4 class="text-center form-heading-top">National Savings Certificates (NSC’s)</h4>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="nameoftheholder">Name of the Holder:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="nameoftheholder" placeholder="Name of the Holder:" class="form-control" id="nameoftheholder">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="certificateno">Certificate No.:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="certificateno" placeholder="Certificate No.:" class="form-control" id="certificateno">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="certificateamount">Certificate Amount:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="certificateamount" placeholder="Certificate Amount:" class="form-control" id="certificateamount">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="dateofmaturity" placeholder="Date of Maturity:" class="form-control" id="dateofmaturity">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="issuinginstitution">Issuing Institution:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="issuinginstitution" placeholder="Issuing Institution:" class="form-control" id="issuinginstitution">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="sumassured">Issuing Institution Address:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="sumassured" placeholder="Issuing Institution Address:" class="form-control" id="sumassured">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="nominee Updated">Nominee Updated:</label>
+                                <div class="col-md-9">
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <h4 class="text-center form-heading-top">Provident Fund:</h4>
+                                </div>
+                            </div>
+
+                            <div class="form-group margin-top">
+                                <label class="control-label col-md-3" for="typeofpf">Type of PF:</label>
+                                <div class="col-md-9">
+                                    <select class="form-control" id="typeofpf">
+                                        <option>Select Type of PF</option>
+                                        <option>EPF</option>
+                                        <option>PPF</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="nameofaccountholder">Name of Account Holder:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="nameofaccountholder" placeholder="Name of Account Holder:" class="form-control" id="nameofaccountholder">
+                                </div>
+                            </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="pfmembershipno">PF Membership No:</label>
+                            <div class="col-md-9">
+                                <input type="text" name="pfmembershipno" placeholder="Name of Account Holder:" class="form-control" id="pfmembershipno">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="nameofaccountholder">PF Membership No:</label>
+                            <div class="col-md-9">
+                                <input type="text" name="nameofaccountholder" placeholder="Name of Account Holder:" class="form-control" id="nameofaccountholder">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="dateofcommencement">Date of Commencement of PF Membership:</label>
+                            <div class="col-md-9">
+                                <input type="text" name="dateofcommencement" placeholder="Date of Commencement of PF Membership:" class="form-control" id="dateofcommencement">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="epsmembershipno">EPS Membership No:</label>
+                            <div class="col-md-9">
+                                <input type="text" name="epsmembershipno" placeholder="EPS Membership No:" class="form-control" id="epsmembershipno">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="universalaccountno">Universal Account No:</label>
+                            <div class="col-md-9">
+                                <input type="text" name="universalaccountno" placeholder="Universal Account No:" class="form-control" id="universalaccountno">
+                            </div>
+                        </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="Nominee Updated">Nominee Updated:</label>
+                                <div class="col-md-9">
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <h4 class="text-center form-heading-top">National Pension Scheme(NPS):</h4>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="accountholder">Name	of the Account holder:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="accountholder" placeholder="Nameof Account Holder:" class="form-control" id="accountholder">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="permanentretirement">Permanent Retirement Account No(PRAN):</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="permanent" placeholder="Name of Account Holder:" class="form-control" id="permanentretirement">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="pfmembershipno">PF Membership No:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="pfmembershipno" placeholder="Name of Account Holder:" class="form-control" id="pfmembershipno">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="pensionfundmanager">Pension Fund Manager:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="pensionfundmanager" placeholder="Pension Fund Manager:" class="form-control" id="pensionfundmanager">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="Nominee Updated">Nominee Updated:</label>
+                                <div class="col-md-9">
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="text-center">
+                                    <h4 class="text-center form-heading-top">Others</h4>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="typeofinvestment">Type of Investment:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="typeofinvestment" placeholder="Nameof Account Holder:" class="form-control" id="typeofinvestment">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="investorname">Investor Name:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="investorname" placeholder="Investor Name:" class="form-control" id="investorname">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="documentno">Document No:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="documentno" placeholder="Document No:" class="form-control" id="documentno">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="investmentamount">Investment Amount:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="investmentamount" placeholder="Investment Amount:" class="form-control" id="investmentamount">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity, if any:</label>
+                                <div class="col-md-9">
+                                    <input type="text" name="dateofmaturity" placeholder="Date of Maturity, if any:" class="form-control" id="dateofmaturity">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="Nominee Updated">Nominee Updated:</label>
+                                <div class="col-md-9">
+                                    <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
+                                    <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
+                                </div>
+                            </div>
+
+
                         </div>
                     </fieldset>
 
