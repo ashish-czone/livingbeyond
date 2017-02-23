@@ -33,20 +33,20 @@ class ConsultantsController extends FrontendController
 
     public function edit(Consultant $consultant)
     {
-        $bSection = $this->_consultantService->getBSectionById($consultant->b_section_id);
+        $bSection = $this->_consultantService->getBSectionById($consultant->consultant_id);
         return response()->json(['success' => 1, 'data' => $bSection]);
     }
 
     public function update(Consultant $consultant, ConsultantRequest $consultantRequest)
     {
         $data = (array) $consultantRequest->all();
-        $bSection = $this->_consultantService->update($consultant->b_section_id, $data);
+        $bSection = $this->_consultantService->update($consultant->consultant_id, $data);
         return response()->json(['success' => 1, 'data' => $bSection]);
     }
 
     public function delete(Consultant $consultant)
     {
-        $this->_consultantService->delete($consultant->b_section_id);
+        $this->_consultantService->delete($consultant->consultant_id);
         return response()->json(['success' => 1]);
     }
 

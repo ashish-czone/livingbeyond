@@ -54,7 +54,7 @@
                         <td>@{{ account.service_provider }}</td>
                         <td>@{{ account.name }}</td>
                         <td>@{{ account.mobile }}</td>
-                        <td><a @click="editConsultant(account.b_section_id, index)">update</a></td>
+                        <td><a @click="editConsultant(account.consultant_id, index)">update</a></td>
                         <td><a @click="confirmDelete(index)">delete</a></td>
                     </tr>
                     <tr v-if="!bSections.length">
@@ -77,7 +77,7 @@
                     <div slot="body">
                         <p v-if="message" class="text-center">Message</p>
 
-                        <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.b_section_id)" v-if="modalTitle!='Delete Consultant'">
+                        <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Consultant'">
                             <table border="1" class="table table-bordered table-responsive">
                                 <tbody>
                                 <tr>
@@ -175,7 +175,7 @@
                         </form>
 
                         <div class="btn-group">
-                            <div v-if="this.deleteUrl">
+                            <div v-if="modalTitle=='Delete Consultant'">
                                 <label class="control-label"> Are you sure want to delete this consultant.
                                 </label>
 

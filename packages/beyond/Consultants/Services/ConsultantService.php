@@ -5,9 +5,9 @@
 
     class ConsultantService
     {
-        public function getBSectionById(int $b_section_id)
+        public function getBSectionById(int $consultant_id)
         {
-            return Consultant::findOrFail($b_section_id);
+            return Consultant::findOrFail($consultant_id);
         }
 
         public function getBSectionByUserId(int $user_id)
@@ -23,15 +23,15 @@
             return $bSection;
         }
 
-        public function update(int $b_section_id, array $data)
+        public function update(int $consultant_id, array $data)
         {
-            $bSection = Consultant::findOrFail($b_section_id);
+            $bSection = Consultant::findOrFail($consultant_id);
             $bSection->update($data);
             return $bSection;
         }
 
-        public function delete(int $b_section_id)
+        public function delete(int $consultant_id)
         {
-            return Consultant::findOrFail($b_section_id)->delete();
+            return Consultant::findOrFail($consultant_id)->delete();
         }
     }
