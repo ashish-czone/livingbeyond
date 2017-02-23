@@ -23306,6 +23306,24 @@ section#features .media.active i.fa {
   margin-top: 15px;
 }
 
+section#login .btn.btn-default.add-new-button {
+  background: #00A651;
+}
+
+section#login .btn.btn-default.add-new-button:hover {
+  background: #00A651;
+  opacity: 0.8;
+}
+
+section#login .btn.btn-default.cancle-button {
+  background: #666666;
+}
+
+section#login .btn.btn-default.cancle-button:hover {
+  background: #666666;
+  opacity: 0.8;
+}
+
 .nopadding {
   padding: 0;
   margin: 0;
@@ -23313,7 +23331,8 @@ section#features .media.active i.fa {
 
 .heading {
   text-align: center;
-  text-transform: uppercase;
+  text-transform: none;
+  margin: 0px;
 }
 
 .heading:before {
@@ -23355,7 +23374,8 @@ section#login .btn.btn-default {
 }
 
 section#login .btn.btn-default:hover {
-  background: #f78d31;
+  background: #f79036;
+  opacity: 0.8;
 }
 
 section#login .panel.panel-default {
@@ -23506,10 +23526,6 @@ section#login .form-horizontal .control-label {
 section#login .form-horizontal .form-group {
   margin-left: 0px;
   margin-right: 0px;
-}
-
-#subscription-grid .form-horizontal .form-group {
-  margin-bottom: 0px;
 }
 
 .margin-bottom {

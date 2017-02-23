@@ -7,6 +7,18 @@
 .heading-margin-bottom{ margin-bottom:20px;}
 .margin-top{ margin-top:15px;}
 
+section#login .btn.btn-default.add-new-button{ background:#00A651;
+  &:hover{
+    background:#00A651;opacity:0.8;
+  }
+}
+
+section#login .btn.btn-default.cancle-button{ background:#666666;
+  &:hover{background:#666666;
+   opacity:0.8;
+  }
+
+}
 .nopadding {
   padding: 0;
   margin: 0;
@@ -14,7 +26,7 @@
   .heading {
     text-align: center;
     //margin-bottom: 20px;
-    text-transform: uppercase;
+    text-transform: none;margin:0px;
 
     &:before {
       background: #CED4B1;
@@ -43,7 +55,7 @@ section#login{ position:relative; display: block;margin-top: 190px;}
   section#login form .form-control{ border-radius:5px;}
   section#login .btn.btn-default{ background:#f79036; border-radius:5px; line-height:30px; color:#ffffff;
   &:hover{
-    background:#f78d31;
+    background:#f79036;opacity:0.8;
   }
 
   }
@@ -149,7 +161,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 
 section#login .form-horizontal .control-label{ text-align:left;}
 section#login .form-horizontal .form-group{ margin-left:0px; margin-right:0px;}
-#subscription-grid .form-horizontal .form-group{ margin-bottom: 0px;}
+//#subscription-grid .form-horizontal .form-group{ margin-bottom: 0px;}
 
 .margin-bottom{ margin-bottom:20px;}
 section#login #edit-profile .btn.btn-default.btn-image{ background:#fff; border:1px solid #cccccc; color:inherit;}

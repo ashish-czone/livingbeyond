@@ -9,104 +9,85 @@
             echo view('core.users.side_menu');
             //--
             ?>
-            <div class="col-md-9"><h3 class="heading">Subscription </h3></div>
-            <div class="col-md-9">
 
+            <div class="col-md-offset-1 col-md-7 form-background">
+                <fieldset class="padding-fieldset heading-margin-top">
+                <div class="row">
+                    <div class="col-md-offset-3 col-md-9"><h3 class="heading">Subscription </h3>
+                    </div>
+                </div>
+                </fieldset>
                 <form method="POST" @submit.prevent="subscribe" class="form-horizontal">
-                    <table class="table table-bordered table-responsive">
-                        <tbody>
-                        <tr>
-                            <td>
-                                <div class="form-group">
-                                    <label class="control-label col-md-2">Name:</label>
-                                    <div class="col-md-10">
-                                        <input class="form-control " id="" placeholder="Name:*" type="text" v-model="user.name"></div>
+                    <fieldset>
+                        <div class="row">
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="name">Name:</label>
+                                <div class="col-md-9">
+                                    <input class="form-control " id="name" name="name" placeholder="Name:*" type="text" v-model="user.name" ></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="fathername">Father's Name:</label>
+                                <div class="col-md-9">
+                                    <input class="form-control " id="fathername" name="fathers_name" placeholder="Father's Name:*" type="text" v-model="user.father">
                                 </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="form-group">
-                                    <label class="control-label col-md-2">Father's Name:</label>
-                                    <div class="col-md-10">
-                                        <input class="form-control " id="" name="fathers_name" placeholder="Father's Name:*" type="text"                                     v-model="user.father">
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
+                            </div>
 
-                        <tr>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="email">Email:</label>
+                                <div class="col-md-9">
+                                    <input class="form-control " id="email" name="email" placeholder="Email:*" type="text" v-model="user.email" ></div>
+                            </div>
 
-                            <td>
-                                <div class="form-group">
-                                    <label class="control-label col-md-2">Email:</label>
-                                    <div class="col-md-10">
-                                        <input class="form-control " id="" name="email" placeholder="Email:*" type="text" v-model="user.email"></div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="form-group">
-                                    <label class="control-label col-md-2">Mobile No.:</label>
-                                    <div class="col-md-10">
-                                        <input class="form-control " id="" name="mobile" placeholder="Phone:*" type="text" v-model="user.mobile"></div>
-                                </div>
-                            </td>
-                        </tr>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="mobileno">Mobile No.:</label>
+                                <div class="col-md-9">
+                                    <input class="form-control " id="mobileno" name="mobile" placeholder="Phone:*" type="text" v-model="user.mobile"></div>
+                            </div>
 
-                        <tr>
-                            <td>
-                                <div class="form-group">
-                                    <label class="control-label col-md-2">Date of Birth:</label>
-                                    <div class="col-md-10">
-                                        <input class="form-control " id="" name="date_of_birth" placeholder="Date Of Birth:*" type="text" v-model="user .date_of_birth"></div>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="form-group">
-                                    <label class="control-label col-md-2">Pan Card No.:</label>
-                                    <div class="col-md-10">
-                                        <input class="form-control " id="" name="pan" placeholder="PAN Card No.*" type="text" v-model="user.pan"></div>
-                                </div>
-                            </td>
-                        </tr>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="dateofbirth">Date of Birth:</label>
+                                <div class="col-md-9">
+                                    <input class="form-control " id="dateofbirth" name="date_of_birth" placeholder="Date Of Birth:*" type="text" v-model="user .date_of_birth"></div>
+                            </div>
 
-                        <tr>
-                            <td>
-                                <div class="form-group">
-                                    <label class="control-label col-md-2">Aadhar Card No.:</label>
-                                    <div class="col-md-10">
-                                        <input class="form-control " id="" name="aadhaar" placeholder="Aadhaar Card No.*" type="text" v-model="user .aadhaar"></div>
-                                </div>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                    <table class="table table-bordered table-responsive">
-                        <tbody>
-                        <tr class="active">
-                            <th>Select</th>
-                            <th>Subscription</th>
-                            <th>Price</th>
-                        </tr>
-                        </tbody>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="pancardno">Pan Card No.:</label>
+                                <div class="col-md-9">
+                                    <input class="form-control " id="pancardno" name="pan" placeholder="PAN Card No.*" type="text" v-model="user.pan"></div></div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="aadharcardno">Aadhar Card No.:</label>
+                                <div class="col-md-9">
+                                    <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="Aadhaar Card No.*" type="text" v-model="user .aadhaar"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                        <table class="table table-bordered table-responsive">
+                            <tbody>
+                            <tr class="active">
+                                <th>Select</th>
+                                <th>Subscription</th>
+                                <th>Price</th>
+                            </tr>
+                            </tbody>
 
 
-                        <tr v-for="(subscriptionType, index) in subscriptionTypes">
+                            <tr v-for="(subscriptionType, index) in subscriptionTypes">
 
-                            <td><input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id"> </td>
-                            <td> @{{ subscriptionType.title }}</td>
-                            <td>Rs. @{{ subscriptionType.amount }}</td>
+                                <td><input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id"> </td>
+                                <td> @{{ subscriptionType.title }}</td>
+                                <td>Rs. @{{ subscriptionType.amount }}</td>
 
-                        </tr>
+                            </tr>
 
-                        <tr><td colspan="3"><button type="submit" class="btn btn-default pull-left">Submit</button></td></tr>
+                            <tr><td colspan="3"><button type="submit" class="btn btn-default pull-left">Submit</button></td></tr>
 
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+
+
                 </form>
             </div>
 

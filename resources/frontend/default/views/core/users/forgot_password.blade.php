@@ -10,23 +10,27 @@
             //--
             ?>
 
-            <div class="col-md-9">
-                <div class="row"><div class="col-md-offset-2 col-md-10"> <h3 class="heading">Reset Password</h3></div></div>
+            <div class="col-md-offset-1 col-md-7 form-background">
+                <fieldset class="padding-fieldset heading-margin-top">
+                <div class="row"><div class="col-md-offset-3 col-md-9"> <h3 class="heading">Reset Password</h3></div></div>
+                </fieldset>
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
+                    <fieldset class="padding-fieldset">
+                    <div class="row">
+                        <div class="form-group">
+                            <label class="control-label col-md-3" for="enteryouremail">Enter Your Email:</label>
+                            <div class="col-md-9">
+                                <input id="enteryouremail" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email" aria-invalid="enteryouremail">
+                            </div>
 
-                    <div class="form-group">
-                        <label class="control-label col-md-2">Enter Your Email:</label>
-                        <div class="col-md-10">
-                            <input id="email" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email">
                         </div>
-
-                    </div>
-
-                    <div class="form-group">
-                        <div class="col-md-offset-2 col-md-3">
-                            <button type="submit" class="btn btn-default btn-block">Reset Password</button>
+                        <div class="form-group heading-margin-bottom">
+                            <div class="col-md-offset-3 col-md-3">
+                                <button type="submit" class="btn btn-default">Reset Password</button>
+                            </div>
                         </div>
                     </div>
+                    </fieldset>
                 </form>
             </div>
         </div>

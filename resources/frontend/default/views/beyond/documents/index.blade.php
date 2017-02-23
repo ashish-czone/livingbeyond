@@ -73,7 +73,7 @@
 
                 <div class="col-md-2 nopadding">
                     <div class="form-group">
-                        <button type="button" class="btn btn-default btn-block"  @click="showPopUp()">Add New</button>
+                        <button type="button" class="btn btn-default add-new-button"  @click="showPopUp()">Add New</button>
                     </div>
                 </div>
             </div>
@@ -88,9 +88,9 @@
                         <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl" class="form-horizontal">
 
                             <div class="form-group">
-                                <label class="control-label col-md-4">Document Type</label>
+                                <label class="control-label col-md-4" for="documenttype">Document Type</label>
                                 <div class=" col-md-8">
-                                    <select name="type" v-model="document.type" class="form-control">
+                                    <select name="type" v-model="document.type" class="form-control" id="documenttype">
                                         <option value="">Select Type</option>
                                         <option v-for="(documentType,index) in documentTypes" :value="index" >
                                             @{{documentType}}
@@ -102,27 +102,27 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-4">Title:</label>
+                                <label class="control-label col-md-4" for="title">Title:</label>
                                 <div class="col-md-8">
-                                    <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:">
+                                    <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:" id="title">
                                     <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
                                 </div>
 
                             </div>
 
                              <div class="form-group" v-if="document.file_path">
-                                 <label class="control-label col-md-4">File:</label>
+                                 <label class="control-label col-md-4" for="file">File:000</label>
                                  <div class="col-md-8">
-                                     <img v-bind:src="path+'/'+document.file_path" width="100" class="img-bordered" />
+                                     <img v-bind:src="path+'/'+document.file_path" width="100" class="img-bordered" id="file"/>
                                  </div>
                              </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-4">Choose File:</label>
-                                <div class="col-md-8">
+                                <label class="control-label col-md-4" for="choosefile">Choose File:</label>
+                                <div class="col-md-3">
                                     <label class="input-group-btn">
                                         <span class="btn btn-default btn-image">
-                                            <input type="file" name="file" @change="onFileChange" style="display: none;" multiple/>Browse image
+                                            <input type="file" id="choosefile" name="file" @change="onFileChange" style="display: none;" multiple/>Browse image
                                             </span>
                                     </label>
                                     <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
@@ -133,15 +133,18 @@
                             <div class="form-group">
                                 <label class="control-label col-md-4">The Epilouge</label>
                                 <div class="col-md-8">
-                                    <input type="radio" v-model="document.epilouge" value="yes">Yes
-                                    <input type="radio" v-model="document.epilouge" value="no">No
+                                    <label class="radio-inline" for="yes">
+                                    <input type="radio" v-model="document.epilouge" value="yes" id="yes">Yes</label>
+                                    <label class="radio-inline" for="no">
+                                    <input type="radio" v-model="document.epilouge" value="no" id="no">No
+                                    </label>
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <div class="col-md-offset-4 col-md-8">
                                     <button type="submit" class="btn btn-default"> Submit</button>
-                                    <button class="btn btn-default" @click.prevent="showModal = false"> Cancel</button>
+                                    <button class="btn btn-default cancle-button" @click.prevent="showModal = false"> Cancel</button>
                                 </div>
                             </div>
                         </form>
