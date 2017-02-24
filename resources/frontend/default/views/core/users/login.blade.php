@@ -10,17 +10,13 @@
             //--
             ?>
 
-            <div class="col-md-offset-1 col-md-7 form-background">
+            <div class="col-md-offset-1 col-md-7">
                 <!--  <h3 class="heading">USER LOGIN </h3>-->
-                <fieldset class="padding-fieldset heading-margin-top">
-                <div class="row">
-                    <div class=" col-md-offset-2 col-md-10">
-                        <h3 class="heading">Login</h3>
-                    </div>
-                </div>
-                </fieldset>
+                <section class="form-heading">
+                    <h4 class="text-center">Log In</h4>
+                </section>
                 <form method="POST" @submit.prevent="login" class="form-horizontal">
-                    <fieldset class="padding-fieldset">
+                    <fieldset class="padding-fieldset form-background">
                     <div class="row">
                     <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
                     <div class="form-group">
@@ -51,10 +47,7 @@
                             <button type="submit" class="btn btn-default btn-block">Submit</button>
                         </div>
                     </div>
-                    </div>
-                    </fieldset>
-                        <fieldset class="padding-fieldset">
-                    <div class="row">
+
                         <div class="form-group">
                             <div class="col-md-offset-2 col-md-10">
                                 <p class="signin">Don't Have Account
@@ -66,6 +59,9 @@
                         </div>
                     </div>
                     </fieldset>
+
+
+
                 </form>
             </div>
         </div>

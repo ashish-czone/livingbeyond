@@ -15,10 +15,10 @@
 
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
                     <div class="form-group">
-                        <label class="control-label col-md-2">Current Password</label>
+                        <label class="control-label col-md-2" for="currentpassword">Current Password</label>
                         <!--<label for="email" class="col-md-4 control-label">Current Password</label>-->
                         <div class="col-md-10">
-                            <input  type="password" class="form-control" v-model="user.current_password" value=""  placeholder="Current Password *">
+                            <input  type="password" class="form-control" v-model="user.current_password" value=""  placeholder="Current Password *" id="currentpassword">
                         </div>
 
                     </div>
@@ -26,18 +26,18 @@
 
                     <div class="form-group">
                         <!-- <label for="password" class="col-md-4 control-label">New Password</label>-->
-                        <label class="control-label col-md-2">New Password:</label>
+                        <label class="control-label col-md-2" for="newpassword">New Password:</label>
                         <div class="col-md-10">
-                            <input id="password" type="password" class="form-control" v-model="user.password"  placeholder="New Password *">
+                            <input id="newpassword" type="password" class="form-control" v-model="user.password"  placeholder="New Password *">
                         </div>
 
                     </div>
 
                     <div class="form-group">
                         <!--<label for="password-confirm" class="col-md-4 control-label">Confirm Password</label>-->
-                        <label class="control-label col-md-2">Confirm Password:</label>
+                        <label class="control-label col-md-2" for="confirmpassword">Confirm Password:</label>
                         <div class="col-md-10">
-                            <input id="password-confirm" type="password" class="form-control" v-model="user.password_confirmation" placeholder="Confirm Password *" >
+                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation" placeholder="Confirm Password *" >
                         </div>
 
                     </div>

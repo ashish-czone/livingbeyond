@@ -10,16 +10,15 @@
             //--
             ?>
 
-            <div class="col-md-offset-1 col-md-7 form-background">
-                <fieldset class="padding-fieldset heading-margin-top">
-                <div class="row">
-                    <div class="col-md-offset-3 col-md-9"><h3 class="heading">Subscription </h3>
-                    </div>
-                </div>
-                </fieldset>
+            <div class="col-md-9">
+                <section class="form-heading">
+                    <h4 class="text-center">Subscription </h4>
+                </section>
+
                 <form method="POST" @submit.prevent="subscribe" class="form-horizontal">
-                    <fieldset>
-                        <div class="row">
+                    <fieldset class="padding-fieldset form-background">
+                        <div class="row ">
+                            <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
                                 <label class="control-label col-md-3" for="name">Name:</label>
                                 <div class="col-md-9">
@@ -61,33 +60,48 @@
                                 <div class="col-md-9">
                                     <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="Aadhaar Card No.*" type="text" v-model="user .aadhaar"></div>
                             </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Subscription</label>
+                                    <div class="col-md-9">
+                                        <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">
+                                            <input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
+                                            <span> @{{ subscriptionType.title }}</span>
+                                            <span>Rs. @{{ subscriptionType.amount }}</span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-offset-3 col-md-3">
+                                        <button type="submit" class="btn btn-default btn-block pull-left">Submit</button>
+                                    </div>
+                                </div>
                         </div>
                     </fieldset>
 
-                        <table class="table table-bordered table-responsive">
-                            <tbody>
-                            <tr class="active">
-                                <th>Select</th>
-                                <th>Subscription</th>
-                                <th>Price</th>
-                            </tr>
-                            </tbody>
+                   <!-- <table class="table table-bordered table-responsive">
+                        <tbody>
+                        <tr class="active">
+                            <th>Select</th>
+                            <th>Subscription</th>
+                            <th>Price</th>
+                        </tr>
+                        </tbody>
 
 
-                            <tr v-for="(subscriptionType, index) in subscriptionTypes">
+                        <tr v-for="(subscriptionType, index) in subscriptionTypes">
 
-                                <td><input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id"> </td>
-                                <td> @{{ subscriptionType.title }}</td>
-                                <td>Rs. @{{ subscriptionType.amount }}</td>
+                            <td><input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id"> </td>
+                            <td> @{{ subscriptionType.title }}</td>
+                            <td>Rs. @{{ subscriptionType.amount }}</td>
 
-                            </tr>
+                        </tr>
 
-                            <tr><td colspan="3"><button type="submit" class="btn btn-default pull-left">Submit</button></td></tr>
+                        <tr><td colspan="3"><button type="submit" class="btn btn-default pull-left">Submit</button></td></tr>
 
-                            </tbody>
-                        </table>
-
-
+                        </tbody>
+                    </table>-->
                 </form>
             </div>
 

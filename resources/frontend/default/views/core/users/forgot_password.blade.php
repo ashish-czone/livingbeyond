@@ -10,12 +10,12 @@
             //--
             ?>
 
-            <div class="col-md-offset-1 col-md-7 form-background">
-                <fieldset class="padding-fieldset heading-margin-top">
-                <div class="row"><div class="col-md-offset-3 col-md-9"> <h3 class="heading">Reset Password</h3></div></div>
-                </fieldset>
+            <div class="col-md-offset-1 col-md-7">
+                <section class="form-heading">
+                    <h4 class="text-center">RESET PASSWORD</h4>
+                </section>
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
-                    <fieldset class="padding-fieldset">
+                    <fieldset class="padding-fieldset form-background">
                     <div class="row">
                         <div class="form-group">
                             <label class="control-label col-md-3" for="enteryouremail">Enter Your Email:</label>
@@ -24,7 +24,7 @@
                             </div>
 
                         </div>
-                        <div class="form-group heading-margin-bottom">
+                        <div class="form-group">
                             <div class="col-md-offset-3 col-md-3">
                                 <button type="submit" class="btn btn-default">Reset Password</button>
                             </div>

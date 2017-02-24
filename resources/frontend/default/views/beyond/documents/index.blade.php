@@ -35,9 +35,9 @@
             ?>
 
             <div class="col-md-9">
-                <div class="col-md-12">
-                    <h3 class="heading">Dox-e</h3>
-                </div>
+                <section class="form-heading">
+                    <h4 class="text-center">Dox-e</h4>
+                </section>
                 <form method="POST" @submit.prevent="" class="form-horizontal">
                     <table class="table table-bordered table-responsive">
                         <thead>
@@ -73,18 +73,20 @@
 
                 <div class="col-md-2 nopadding">
                     <div class="form-group">
-                        <button type="button" class="btn btn-default add-new-button"  @click="showPopUp()">Add New</button>
+                        <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
                     </div>
                 </div>
             </div>
 
             <!--POPUP CODE START---->
             <div class="col-md-9">
+
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center">@{{modalTitle}}</h3>
 
                     <div slot="body">
                         <p v-if="message" class="text-center">Message</p>
+
                         <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl" class="form-horizontal">
 
                             <div class="form-group">

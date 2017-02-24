@@ -1,8 +1,8 @@
 
-.inner-layout-style{ background:#F2F5E5;}
-.form-background{border: 1px solid #ffffff; background: rgba(217, 225, 182, 0.13);}
+.inner-layout-style{ background:#fff; /*background:#F2F5E5;*/}
+.form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/;}
 
-.padding-fieldset{padding: 20px;}
+.padding-fieldset{padding: 40px;}
 .heading-margin-top{ margin-top:20px;}
 .heading-margin-bottom{ margin-bottom:20px;}
 .margin-top{ margin-top:15px;}
@@ -19,6 +19,13 @@ section#login .btn.btn-default.cancle-button{ background:#666666;
   }
 
 }
+
+
+.form-heading{border: 1px solid #E0E0E0;;border-bottom:none; background:#F3F3F3; padding: 20px;text-transform:uppercase;
+  border-radius:4px 4px 0px 0px}
+
+/*.heading-background{background:#f2dede;}
+
 .nopadding {
   padding: 0;
   margin: 0;
@@ -26,7 +33,7 @@ section#login .btn.btn-default.cancle-button{ background:#666666;
   .heading {
     text-align: center;
     //margin-bottom: 20px;
-    text-transform: none;margin:0px;
+    text-transform: uppercase;margin:0px;
 
     &:before {
       background: #CED4B1;
@@ -47,7 +54,7 @@ section#login .btn.btn-default.cancle-button{ background:#666666;
       margin-left: 2%;
     }
   }
-
+*/
   /* Added new code by Sharif*/
 section#login{ position:relative; display: block;margin-top: 190px;}
 
