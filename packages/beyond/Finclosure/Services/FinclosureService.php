@@ -89,7 +89,8 @@
             {
                 case 'bank_account':
                     $bankAccount = new BankAccount();
-                    $bankAccount->fill($data);
+                    $data['bank_account']['financial_account_id']= $data['financial_account_id'];
+                    $bankAccount->fill($data['bank_account']);
                     $bankAccount->save();
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
@@ -98,7 +99,8 @@
 
                 case 'demat_account':
                     $dematAccount = new DematAccount();
-                    $dematAccount->fill($data);
+                    $data['demat_account']['financial_account_id']= $data['financial_account_id'];
+                    $dematAccount->fill($data['demat_account']);
                     $dematAccount->save();
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
@@ -106,14 +108,15 @@
 
                 case 'mutual_fund':
                     $mutualFund = new MutualFund();
-                    $data['holder_name'] = isset($data['holder_name'])?$data['holder_name']:'';
-                    $mutualFund->fill($data);
+                    $data['mutual_fund']['financial_account_id']= $data['financial_account_id'];
+                    $mutualFund->fill($data['mutual_fund']);
                     $mutualFund->save();
                     $this->saveNominee($data);
                     break;
 
                 case 'locker':
                     $locker = new Locker();
+                    $data['locker']['financial_account_id']= $data['financial_account_id'];
                     $locker->fill($data);
                     $locker->save();
                     $this->saveNominee($data);

@@ -1,22 +1,22 @@
-<div v-if="model.type=='demat_account'">
+
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Depository:</label>
                                     <div class="col-md-9">
-                                        <input type="text" v-model="model.depository" name="Depository" placeholder="Depository:" class="form-control">
+                                        <input type="text" v-model="model.demat_account.depository" name="Depository" placeholder="Depository:" class="form-control">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Depository Participant (DP) Name:</label>
                                     <div class="col-md-9">
-                                        <input type="text" v-model="model.depository_participant" name="Depository Participant (DP) Name" placeholder="Depository Participant (DP) Name:" class="form-control">
+                                        <input type="text" v-model="model.demat_account.depository_participant" name="Depository Participant (DP) Name" placeholder="Depository Participant (DP) Name:" class="form-control">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3">DP ID:</label>
                                     <div class="col-md-9">
-                                        <input type="text" v-model="model.depository_participant_id" name="DP ID" placeholder="DP ID:" class="form-control">
+                                        <input type="text" v-model="model.demat_account.depository_participant_id" name="DP ID" placeholder="DP ID:" class="form-control">
                                     </div>
                                 </div>
 
@@ -34,4 +34,3 @@
                                         <input type="text" v-model="model.holder_name" name="Name of the Account Holder" placeholder="Name of the Account Holder:" class="form-control">
                                     </div>
                                 </div>
-</div>

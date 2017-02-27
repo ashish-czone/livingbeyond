@@ -32,7 +32,7 @@
         public function editFinclosure(FinancialAccount $financialAccount)
         {
             $account = $this->_finclosureService->getDetialsByFinancialAccountId($financialAccount->financial_account_id);
-            return response()->json(['success' => 1, 'financial_account' => $account]);
+            return response()->json(['success' => 1, 'data' => $account]);
         }
 
         public function saveFinclosure(FinclosureRequest $finclosureRequest)

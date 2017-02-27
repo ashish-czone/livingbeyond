@@ -9,13 +9,13 @@
 
                     <div class="modal-header">
                         <slot name="header">
-                            Delete Document
+
                         </slot>
                     </div>
 
                     <div class="modal-body">
                         <slot name="body">
-                            Are you sure to delete this document.
+
                         </slot>
                     </div>
 
@@ -75,6 +75,7 @@
                     <h3 slot="header" class="text-center">@{{ modalTitle }}</h3>
 
                     <div slot="body">
+
                         <div v-if="errors">
                             <div v-for="(error,index) in errors">
                                 <p v-if="error"> @{{ error[0] }}</p>
@@ -83,7 +84,7 @@
 
 
                         <div>
-                            <form method="POST" class="form-horizontal" @submit.prevent="save(model.financial_account_id)" v-if="modalTitle != 'Delete Account'">
+                            <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle != 'Delete Account'">
                                 <div class="col-md-12">
                                     <h3 class="heading">HOLDING ACCOUNTS</h3>
                                 </div>
@@ -98,7 +99,7 @@
 
                                     <div class="text-center col-md-3">
                                         <h4 class="form-heading-top">
-                                            <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">DEMAT Account</label>
+                                            <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
                                         </h4>
                                     </div>
 
@@ -110,27 +111,34 @@
 
                                     <div class="text-center col-md-3">
                                         <h4 class="form-heading-top">
-                                            <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">LOCKERS/VAULTS</label>
+                                            <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
                                         </h4>
                                     </div>
 
                                 </div>
 
+                                <div v-if="model.type=='bank_account'">
+                                    <?php echo view('beyond.finclosure.bank_accounts') ?>
+                                </div>
+                                <div v-if="model.type=='demat_account'">
+                                    <?php echo view('beyond.finclosure.demat_accounts') ?>
+                                </div>
+                                <div v-if="model.type=='mutual_fund'">
+                                    <?php echo view('beyond.finclosure.mutual_funds') ?>
+                                </div>
+                                <div v-if="model.type=='locker'">
+                                    <?php echo view('beyond.finclosure.lockers') ?>
+                                </div>
 
-                                <?php echo view('beyond.finclosure.bank_accounts') ?>
-                                <?php echo view('beyond.finclosure.demat_accounts') ?>
-                                <?php echo view('beyond.finclosure.mutual_funds') ?>
-                                <?php echo view('beyond.finclosure.lockers') ?>
-
-                                <div class="form-group">
+                                <div class="form-group" v-if="model.type=='bank_account' || model.type=='demat_account'">
 
                                     <label class="control-label col-md-3">Joint Account Holders, if any:</label>
                                     <div class="col-md-9" v-for="(joint_account, index) in model.joint_account_holders">
                                         <input type="text" v-model="model.joint_account_holders[index].name">
-                                        <button type="button" @click="removeJointAccount(joint_account.joint_account_id, index, 'bank')" class="btn btn-default">X</button>
+                                        <button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default">X</button>
                                     </div>
 
-                                    <button type="button" @click="addJointAccount('bank')" class="btn btn-default">Add Detail</button>
+                                    <button type="button" @click="addRow('joint_account_holders')" class="btn btn-default">Add Detail</button>
                                 </div>
 
                                 <div class="form-group">
@@ -139,9 +147,9 @@
                                         <label class="checkbox-inline"><input type="radio" value="1"> YES</label>
                                         <label class="checkbox-inline"><input type="radio" value="0"> NO</label>
                                         <div v-for="(nominee,index) in model.nominees">
-                                            <input type="text" v-model="model.nominees[index].name"><button type="button" @click="removeNominee(nominee.nominee_id, index, 'bank')" class="btn btn-default">X</button>
+                                            <input type="text" v-model="model.nominees[index].name"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default">X</button>
                                         </div>
-                                        <button type="button" @click="addNominee('bank')" class="btn btn-default">Add Detail</button>
+                                        <button type="button" @click="addRow('nominees')" class="btn btn-default">Add Detail</button>
                                     </div>
                                 </div>
 
@@ -161,7 +169,7 @@
                                 <label class="control-label"> Are you sure want to delete this account.
                                 </label>
 
-                                <button class="btn btn-default" @click="remove" > Ok</button>
+                                <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
                                 <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
 
 
@@ -192,27 +200,28 @@
         },
         methods: {
             reset: function(){
-                //this.model = {};
+                this.model = $.extend({}, {}, this.defaultModel);
             },
             showPopUp: function () {
+                this.errors={};
                 this.reset();
                 this.modalTitle = 'Add Account';
                 this.showModal=true;
 
             },
 
-            save: function(id){
+            save: function(url){
                 this.errors = {};
                 //reset errors
 
-                var url = id ? this.routeUrl(this.$options.updateUrl, {HOLDINGACCOUNT: id}) : this.$options.saveUrl;
+                //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
 
                 this.$http.post(url, this.model).then(function(response){
                     //success
                     console.log('success => ',response);
                     if(response.body.success==1)
                     {
-                        if(id)
+                        if(this.index >= 0)
                         {
                             this.modelList[this.index] = response.body.data;
                             this.index='';
@@ -231,38 +240,16 @@
                 });
             },
             edit: function(params, index){
-
+                this.reset();
                 this.errors = {};
-                this.modalTitle = 'Edit';
+
                 var url = this.routeUrl(this.$options.editUrl, params);
 
                 this.index = index;
                 this.$http.get(url).then(function(response) {
-                    this.model = response.body.financial_account;
+                    this.model = response.body.data;
                     this.showModal = true;
-                    switch(this.model.type)
-                    {
-                        case 'bank_account':
-                            this.model.name = this.model.bank_account[0].name;
-                            this.model.address = this.model.bank_account[0].address;
-                            this.model.contact = this.model.bank_account[0].contact;
-                            this.model.email = this.model.bank_account[0].email;
-                            this.model.account_type = this.model.bank_account[0].account_type;
-                            this.model.ifsc = this.model.bank_account[0].ifsc;
-                            break;
-                        case 'demat_account':
-                            this.model.depository = this.model.demat_account[0].depository;
-                            this.model.depository_participant = this.model.demat_account[0].depository_participant;
-                            this.model.depository_participant_id = this.model.demat_account[0].depository_participant_id;
-                            break;
-                        case 'mutual_fund':
-                            this.model.organisation_name = this.model.mutual_fund[0].organisation_name;
-                            break;
-                        case 'locker':
-                            this.model.bank_model_agency = this.model.locker[0].bank_model_agency;
-                            this.model.address = this.model.locker[0].address;
-                            break;
-                    }
+
 
                 }, function (response){
                     console.log("Error: ", response);
@@ -270,9 +257,8 @@
 
             },
 
-            remove: function(){
-                id = this.modelList[this.index].financial_account_id;
-                var url = this.routeUrl(this.$options.deleteUrl, {HOLDINGACCOUNT: id});
+            remove: function(url){
+
                 console.log(url);
                 this.$http.post(url).then(function(response){
                     //success
@@ -295,17 +281,30 @@
 
     var gridComponent = Vue.extend({
         mixins: [gridMixin]
-    })
+    });
+
+    var defaultModel = {
+        type: 'bank_account',
+        bank_account:{},
+        demat_account:{},
+        mutual_fund:{},
+        locker:{},
+        delete_joint_account_holders:[],
+        delete_nominees:[],
+    };
+
     var app = new gridComponent({
         el: '#financialAccounts',
         data: {
             modelList: {!! $financialAccounts !!},
-            model: {
-                type: 'bank_account'
-            },
+            model: $.extend({}, {}, defaultModel),
+            defaultModel: defaultModel,
             accountTypes: {!! json_encode($accountTypes) !!},
             showModal: false,
             errors: {},
+            index:'',
+            modalTitle:'',
+
             //model.type: 'bank_account'
         },
         updateUrl: '{{route("finclosure.update", "HOLDINGACCOUNT")}}',
@@ -315,7 +314,7 @@
         methods:{
             editAccount: function (params, index) {
 
-                //this.model.type = this.modelList[index].type;
+                //this.model.;
                 this.edit(params, index);
                 this.modalTitle = 'Edit Account';
             },
@@ -323,67 +322,42 @@
             this.index=index;
             this.modalTitle="Delete Account";
             this.showModal=true;
-
-
         },//end of confirmDelete
 
-        addJointAccount: function () {
-            if(!this.model.joint_account_holders)
+        saveFinclosure(financial_account_id)
+        {
+            var url = financial_account_id ? this.routeUrl(this.$options.updateUrl, {HOLDINGACCOUNT: financial_account_id}) : this.$options.saveUrl;
+            this.save(url);
+        },
+
+        deleteFinclosure()
+        {
+            var financial_account_id = this.modelList[this.index].financial_account_id;
+            var url = financial_account_id ? this.routeUrl(this.$options.deleteUrl, {HOLDINGACCOUNT: financial_account_id}) : '';
+            this.delete(url);
+        },
+
+        addRow: function (property) {
+            if(!this.model[property])
             {
-                this.$set(this.model, 'joint_account_holders', [{name:''}]);
+                this.$set(this.model, property, [{name:''}]);
             }
             else {
-                this.model.joint_account_holders.push({name: ''});
+                this.model[property].push({name: ''});
             }
 
         }, //end of addJointAccount
 
-        removeJointAccount: function (id = 0, index) {
+        removeRow: function (id, index, property) {
 
-            this.model.joint_account_holders.splice(index, 1);
+            this.model[property].splice(index, 1);
             if(id)
             {
-                if(!this.model.delete_joint_account_holders)
-                {
-                    this.$set(this.model, 'delete_joint_account_holders', []);
-                    this.model.delete_joint_account_holders.push(id);
-                }
-                else {
-                    this.model.delete_joint_account_holders.push(id);
-                }
+                this.model['delete_'+property].push(id);
 
             }
 
-        }, // end of removeJointAccount
-
-        addNominee: function () {
-
-            if(!this.model.nominees)
-            {
-                this.$set(this.model, 'nominees', [{name:''}]);
-            }
-            else {
-                this.model.nominees.push({name: ''});
-            }
-
-        }, //end of addNominee
-
-        removeNominee: function (id = 0, index) {
-
-            this.model.nominees.splice(index, 1);
-            if(id)
-            {
-                if(!this.model.delete_nominees)
-                {
-                    this.$set(this.model, 'delete_nominees', []);
-                    this.model.delete_nominees.push(id);
-                }
-                else {
-                    this.model.delete_nominees.push(id);
-                }
-            }
-
-        }, // end of removeNominee
+        } // end of removeJointAccount
 
     }
 

@@ -1,9 +1,9 @@
-<div v-if="model.type=='mutual_fund'">
+
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Name of the Organisation:</label>
                                     <div class="col-md-9">
-                                        <input type="text" v-model="model.organisation_name" name="Name of the Organisation" placeholder="Name of the Organisation:" class="form-control">
+                                        <input type="text" v-model="model.mutual_fund.organisation_name" name="Name of the Organisation" placeholder="Name of the Organisation:" class="form-control">
                                     </div>
                                 </div>
 
@@ -14,4 +14,3 @@
                                     </div>
                                 </div>
 
-</div>
