@@ -37,17 +37,17 @@
         {
             $data = (array) $finclosureRequest->all();
             $data['user_id'] = Auth::user()->id;
-            $financialAccounts = $this->_finclosureService->save($data);
+            $financialAccount = $this->_finclosureService->save($data);
 
-            return response()->json(['success' => 1, 'data' => $financialAccounts]);
+            return response()->json(['success' => 1, 'data' => $financialAccount]);
         }
 
 
         public function updateFinclosure(FinancialAccount $financialAccount, FinclosureRequest $finclosureRequest)
         {
-            $this->_finclosureService->update($financialAccount->financial_account_id, (array) $finclosureRequest->all());
-            $financialAccounts = $this->_finclosureService->getAccountsListByUserId(Auth::user()->id);
-            return response()->json(['success' => 1, 'data' => $financialAccounts]);
+            $financialAccount = $this->_finclosureService->update($financialAccount->financial_account_id, (array) $finclosureRequest->all());
+
+            return response()->json(['success' => 1, 'data' => $financialAccount]);
         }
 
         public function deleteFinclosure(FinancialAccount $financialAccount)

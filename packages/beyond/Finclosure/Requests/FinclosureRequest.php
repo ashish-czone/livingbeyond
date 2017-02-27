@@ -8,6 +8,7 @@
     {
         public function rules(Request $request)
         {
+
             switch($request['type'])
             {
                 case 'bank_account':
@@ -61,6 +62,21 @@
         public function messages()
         {
             return [
+                'name.required' => 'Bank name is required',
+                'address.required'   => 'Address is required',
+                'contact.required'   => 'Contact is required',
+                'email.required'     =>  'Email is required',
+                'account_number.required' => 'Account number is required',
+                'holder_name.required'   => 'Holder name is required',
+                'bank_locker_agency.required' => 'Bank locker agency is required',
+                'nominees.*.name.required'  => 'Nominee name is required',
+                'organisation_name.required' => 'Organisation name is required',
+                'joint_account_holders.*.name.required' => 'Joint account holder name is required',
+                'ifsc.required' => 'Ifsc code is required',
+                'account_type.required' => 'Account type is required',
+                'depository.required' => 'Depository is required',
+                'depository_participant.required' => 'Depository participant is required',
+                'depository_participant_id.required' => 'Depository participant id is required'
             ];
         }
 

@@ -40,6 +40,8 @@ class DocumentsController extends FrontendController
         $documentData['created_by'] = \Auth::id();
         $documentData['updated_by'] = \Auth::id();
         $document=$this->_documentService->addDocument($documentData);
+        $document['meta_data'] = json_decode($document['meta_data']);
+        // image meta data string to json
 
         return response()->json(['success' => 1, 'document' => $document]);
     }

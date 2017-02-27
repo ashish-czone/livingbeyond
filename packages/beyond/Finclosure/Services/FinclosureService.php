@@ -104,7 +104,7 @@
                     $this->saveNominee($data);
                     break;
             }
-            return $this->getDetialsByFinancialAccountId($financialAccount->financial_account_id);
+            return $financialAccount;
         }
 
         public function update(int $financial_account_id, array $data)
@@ -116,7 +116,7 @@
             switch($data['type'])
             {
                 case 'bank_account':
-                    $bankAccount = BankAccount::findOrFail($data['bank_account_id']);
+                    $bankAccount = BankAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $bankAccount->fill($data);
                     $bankAccount->save();
                     $this->saveNominee($data);
@@ -125,7 +125,7 @@
                     break;
 
                 case 'demat_account':
-                    $dematAccount = DematAccount::findOrFail($data['demat_account_id']);
+                    $dematAccount = DematAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $dematAccount->fill($data);
                     $dematAccount->save();
                     $this->saveNominee($data);
@@ -133,7 +133,7 @@
                     break;
 
                 case 'mutual_fund':
-                    $mutualFund = MutualFund::findOrFail($data['mutual_fund_id']);
+                    $mutualFund = MutualFund::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $data['holder_name'] = isset($data['holder_name']) ? $data['holder_name'] : '';
                     $mutualFund->fill($data);
                     $mutualFund->save();
@@ -141,13 +141,13 @@
                     break;
 
                 case 'locker':
-                    $locker = Locker::findOrFail($data['locker_id']);
+                    $locker = Locker::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $locker->fill($data);
                     $locker->save();
                     $this->saveNominee($data);
                     break;
             }
-            return $this->getDetialsByFinancialAccountId($data['financial_account_id']);
+            return $finclosureAccount;
         }
 
         private function saveNominee(array $data)
