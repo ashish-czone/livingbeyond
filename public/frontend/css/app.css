@@ -22809,7 +22809,7 @@ header .navbar-default.scrolled .navbar-brand {
 }
 
 section .section-heading .divider:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#about .about-item i.fa {
@@ -22878,11 +22878,11 @@ section#reviews .review-filtering .review .review-comment {
 }
 
 section#reviews .review-filtering .review .review-comment h3 {
-  color: #66cdcc;
+  color: #666666;
 }
 
 section#reviews .review-filtering .review .review-comment p span i {
-  color: #66cdcc;
+  color: #f79036;
 }
 
 section#reviews .review-filtering .review .review-comment:after {
@@ -22895,7 +22895,7 @@ section#reviews .review-filtering .slick-dots li button {
 }
 
 section#reviews .review-filtering .slick-dots li.slick-active button {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#screens header h1:after {
@@ -23272,8 +23272,8 @@ footer {
 }
 
 .social li:hover {
-  border: 2px solid #2c3e50;
-  background: #2c3e50;
+  border: 2px solid #f79036;
+  background: #f79036;
 }
 
 .social li a i {
