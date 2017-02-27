@@ -30,7 +30,7 @@
 
         protected function getBaseQuery()
         {
-            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilouge', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
                     ->leftJoin('media', 'media.uploadable_id', '=', 'document_id')
                     ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
         }
@@ -50,6 +50,7 @@
 
             $this->_mediaService->addMedia($mediaData);
             $document = $this->getDocumentById($document->document_id);
+
             return $document;
         }// end of addDocument
 
@@ -98,6 +99,7 @@
 
         public function updateDocument($document_id, array $updates)
         {
+
             $result = $this->getDocumentById($document_id);
             // getting media id for update
 
@@ -118,8 +120,10 @@
                 unset($updates['file']);
             }
 
-            Document::where('document_id', $document_id)
-                                ->update($updates);
+
+            Document::findOrFail($document_id)
+                                ->fill($updates)
+                                ->update();
 
             $result = $this->getDocumentById($document_id);
 

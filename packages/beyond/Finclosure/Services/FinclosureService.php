@@ -12,6 +12,21 @@
 
     class FinclosureService
     {
+        const BankAccount = 'bank_account';
+        const DematAccount = 'demat_account';
+        const MutualFund = 'mutual_fund';
+        const Locker    =   'locker';
+
+        public function getAccountTypes()
+        {
+            return [
+                self::BankAccount => 'Bank Account',
+                self::DematAccount => 'Demat Account',
+                self::MutualFund => 'Mutual Fund',
+                self::Locker => 'Locker'
+            ];
+        }
+
         public function getAccountsListByUserId($user_id)
         {
             $financial_accounts = FinancialAccount::where('user_id', $user_id)
@@ -74,7 +89,8 @@
             {
                 case 'bank_account':
                     $bankAccount = new BankAccount();
-                    $bankAccount->fill($data);
+                    $data['bank_account']['financial_account_id']= $data['financial_account_id'];
+                    $bankAccount->fill($data['bank_account']);
                     $bankAccount->save();
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
@@ -83,7 +99,8 @@
 
                 case 'demat_account':
                     $dematAccount = new DematAccount();
-                    $dematAccount->fill($data);
+                    $data['demat_account']['financial_account_id']= $data['financial_account_id'];
+                    $dematAccount->fill($data['demat_account']);
                     $dematAccount->save();
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
@@ -91,32 +108,33 @@
 
                 case 'mutual_fund':
                     $mutualFund = new MutualFund();
-                    $data['holder_name'] = isset($data['holder_name'])?$data['holder_name']:'';
-                    $mutualFund->fill($data);
+                    $data['mutual_fund']['financial_account_id']= $data['financial_account_id'];
+                    $mutualFund->fill($data['mutual_fund']);
                     $mutualFund->save();
                     $this->saveNominee($data);
                     break;
 
                 case 'locker':
                     $locker = new Locker();
+                    $data['locker']['financial_account_id']= $data['financial_account_id'];
                     $locker->fill($data);
                     $locker->save();
                     $this->saveNominee($data);
                     break;
             }
-            return $this->getDetialsByFinancialAccountId($financialAccount->financial_account_id);
+            return $financialAccount;
         }
 
-        public function update(array $data)
+        public function update(int $financial_account_id, array $data)
         {
-            $finclosureAccount = FinancialAccount::findOrFail($data['financial_account_id']);
+            $finclosureAccount = FinancialAccount::findOrFail($financial_account_id);
             $finclosureAccount->fill($data);
             $finclosureAccount->save();
 
             switch($data['type'])
             {
                 case 'bank_account':
-                    $bankAccount = BankAccount::findOrFail($data['bank_account_id']);
+                    $bankAccount = BankAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $bankAccount->fill($data);
                     $bankAccount->save();
                     $this->saveNominee($data);
@@ -125,7 +143,7 @@
                     break;
 
                 case 'demat_account':
-                    $dematAccount = DematAccount::findOrFail($data['demat_account_id']);
+                    $dematAccount = DematAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $dematAccount->fill($data);
                     $dematAccount->save();
                     $this->saveNominee($data);
@@ -133,7 +151,7 @@
                     break;
 
                 case 'mutual_fund':
-                    $mutualFund = MutualFund::findOrFail($data['mutual_fund_id']);
+                    $mutualFund = MutualFund::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $data['holder_name'] = isset($data['holder_name']) ? $data['holder_name'] : '';
                     $mutualFund->fill($data);
                     $mutualFund->save();
@@ -141,13 +159,13 @@
                     break;
 
                 case 'locker':
-                    $locker = Locker::findOrFail($data['locker_id']);
+                    $locker = Locker::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $locker->fill($data);
                     $locker->save();
                     $this->saveNominee($data);
                     break;
             }
-            return $this->getDetialsByFinancialAccountId($data['financial_account_id']);
+            return $finclosureAccount;
         }
 
         private function saveNominee(array $data)
@@ -162,6 +180,11 @@
                     $nominee->save();
                 }
             }
+
+            if(!empty($data['delete_nominees']))
+            {
+                Nominee::whereIn('nominee_id', $data['delete_nominees'])->delete();
+            }
         }
 
         private function saveJointAccountHolder(array $data)
@@ -175,6 +198,11 @@
                     $joint_account_holder->financial_account_id = $data['financial_account_id'];
                     $joint_account_holder->save();
                 }
+            }
+
+            if(!empty($data['delete_joint_account_holders']))
+            {
+                JointAccountHolder::whereIn('joint_account_id', $data['delete_joint_account_holders'])->delete();
             }
         }
     }

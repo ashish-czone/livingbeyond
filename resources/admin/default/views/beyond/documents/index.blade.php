@@ -69,8 +69,8 @@
                             <td>@{{ doc.type }}</td>
                             <td><img v-bind:src="path+'/'+doc.file_path" width="100" /></td>
                             <td>@{{ doc.owner_name }}</td>
-                            <td><a href="#" @click="editDocument(doc.adminEditUrl,doc.adminUpdateUrl,index)">update</a></td>
-                            <td><a href="#" @click="confirmDelete(doc.adminDeleteUrl,index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                            <td><a href="#" @click="editDocument(doc.document_id,index)">update</a></td>
+                            <td><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                         </tr>
                         <tr v-if="documents.length==0"><td colspan="7">Records Not Found</td></tr>
                         </tbody>
@@ -84,7 +84,7 @@
 
                     <div slot="body">
                         <p v-if="message">@{{message}}</p>
-                        <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument" v-if="!deleteUrl">
+                        <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'">
 
                             <div class="form-group">
                                 <label>Document User</label>
@@ -135,13 +135,21 @@
                                 <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
                             </div>
 
+                            <div class="form-group">
+                                <label class="control-label col-md-4">The Epilouge</label>
+                                <div class="col-md-8">
+                                    <input type="radio" v-model="document.epilouge" value="yes">Yes
+                                    <input type="radio" v-model="document.epilouge" value="no">No
+                                </div>
+                            </div>
+
                             <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
                             <button type="submit" class="btn btn-primary"> Submit</button>
 
                         </form>
 
 
-                        <div v-if="this.deleteUrl">
+                        <div v-if="modalTitle=='Delete Document'">
                             Are you sure to delete this document.
 
                             <div>
@@ -178,31 +186,34 @@
             users: {!! $users !!},
             errors:{user:'',type:'',title:'',file:''},
             formData: new FormData(),
-            document:{user:'',type:'',title:'',file_path:'',created_name:'',updated_name:''},
+            document:{},
             documents:{!! $documents !!},
             saveUrl:'{!! route("admin.documents.store") !!}',
-            updateUrl:'',
-            deleteUrl:'',
+            updateUrl:'{!! route("admin.documents.update", "DOCUMENT") !!}',
+            deleteUrl:'{!! route("admin.documents.destroy", "DOCUMENT") !!}',
+            editUrl: '{!! route("admin.documents.edit", "DOCUMENT") !!}',
             index:'',
             showModal:false,
             modalTitle:'',
             message:'',
-            documentTypes:{!! json_encode($documentTypes) !!}
+            documentTypes:{!! json_encode($documentTypes) !!},
+            image: ['png','jpg','jpeg','gif']
     },
     methods:{
         showPopUp: function(){
             this.clearProps()
             this.modalTitle="Add Document";
             this.showModal=true;
-            this.document={type:'',title:''};
+            this.document={epilouge: 'yes'};
             this.errors={type:'',title:'',file:''};
         },//end of showPopUp
 
-        editDocument: function(url,updturl,index){
+        editDocument: function(id, index){
             this.clearProps();
             this.modalTitle="Edit Document";
-            this.updateUrl=updturl;
-            this.index=index;
+            var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
+            console.log(url);
+            this.index = index;
             if(url!='')
             {
 
@@ -219,7 +230,6 @@
                     {
                         this.document=response.body.document;
                         this.showModal = true;
-                        this.deleteUrl = '';
                     }else{
                         console.log("Error",response);
                     }
@@ -236,8 +246,7 @@
 
         },//end of editDocument
 
-        confirmDelete: function(url,index){
-            this.deleteUrl=url;
+        confirmDelete: function(index){
             this.index=index;
             this.modalTitle="Delete Document";
             this.showModal=true;
@@ -245,10 +254,11 @@
         },//end of confirmDelete
 
         deleteDocument: function(){
-            if(this.deleteUrl!='')
-            {
+            var id= this.documents[this.index].document_id;
+            var url = this.routeUrl(this.deleteUrl, {DOCUMENT: id});
 
-                this.$http.post(this.deleteUrl).then((response)=>{
+
+                this.$http.post(url).then((response)=>{
                     //success
                     //for handling any exception thrown by laravel
                     if(response.body.message)
@@ -271,16 +281,20 @@
                     console.log('fail',response);
                 });
 
-            }
+
             //console.log(this.deleteUrl);
         },//end of deleteDocument
 
-        saveDocument: function(){
+        saveDocument: function(id){
             for(var i in this.document){
                 this.formData.append(i, this.document[i]);
             }
 
-            var url= this.updateUrl?this.updateUrl:this.saveUrl;
+            if(id){
+                var url = this.routeUrl(this.updateUrl, {DOCUMENT: id});
+            }else{
+                var url = this.saveUrl;
+            }
 
             this.$http.post(url,this.formData).then(function(response){
                 console.log('success: ',response);
@@ -325,10 +339,8 @@
         clearProps()
         {
             this.showModal = false
-            this.updateUrl=''
-            this.deleteUrl=''
             this.formData=new FormData()
-            this.document={user:'',type:'',title:'',file_path:'',created_name:'',updated_name:''}
+            //this.document={epilouge: '',user:'',type:'',title:'',file_path:'',created_name:'',updated_name:''}
             this.errors={type:'',title:'',file:''}
             index:''
             this.modalTitle=''

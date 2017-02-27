@@ -15,16 +15,18 @@ class CreateConsultantsTable extends Migration
     {
         Schema::create('consultants', function (Blueprint $table) {
             $table->increments('consultant_id');
-            $table->string('service_provider_type',50);
-            $table->string('name',35);
-            $table->string('designation',35);
-            $table->string('regulatory_membership_number',50);
-            $table->string('organisation_name',80);
-            $table->string('address',80);
-            $table->string('mobile',10);
-            $table->string('landline',10);
-            $table->string('offic_eamil');
+            $table->integer('user_id');
+            $table->string('service_provider', 50);
+            $table->string('name', 50);
+            $table->string('designation', 50);
+            $table->string('regulatory_membership_number',35);
+            $table->string('organisation_name', 50);
+            $table->string('office_address', 80);
+            $table->string('mobile', 10);
+            $table->string('landline', 10)->nullable();
+            $table->string('office_email')->nullable();
             $table->string('personal_email');
+            $table->timestamps();
         });
     }
 
@@ -35,6 +37,6 @@ class CreateConsultantsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('consultants');
+        Schema::dropIfExists('b_section');
     }
 }

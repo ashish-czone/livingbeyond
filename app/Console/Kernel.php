@@ -13,8 +13,8 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        'Czone\Users\Console\Commands\NotifyNotLoggedInUsers',
-        'Czone\Users\Console\Commands\BirthdayReminder',
+        'Czone\Core\Users\Console\Commands\NotifyNotLoggedInUsers',
+        'Czone\Core\Users\Console\Commands\BirthdayReminder',
     ];
 
     /**

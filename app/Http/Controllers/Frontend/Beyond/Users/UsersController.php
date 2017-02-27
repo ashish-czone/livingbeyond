@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Beyond\Users;
+namespace App\Http\Controllers\Frontend\Beyond\Users;
 
 
 use App\Http\Controllers\FrontendController;

@@ -22,6 +22,7 @@ include_once('web/frontend/ecommerce/payments.php');
 include_once('web/frontend/beyond/documents.php');
 include_once('web/frontend/beyond/finclosure.php');
 include_once('web/frontend/beyond/users.php');
+include_once('web/frontend/beyond/consultants.php');
 //------
 
 

@@ -1,16 +1,186 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
 
+<script type="text/x-template" id="modal-template">
+    <transition name="modal">
+        <div class="modal-mask">
+            <div class="modal-wrapper">
+                <div class="modal-container">
+
+                    <div class="modal-header">
+                        <slot name="header">
+
+                        </slot>
+                    </div>
+
+                    <div class="modal-body">
+                        <slot name="body">
+
+                        </slot>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </transition>
+</script>
+
 <section id="login">
     <div class="container">
-        <div class="row" id="user-details-grid">
+        <div class="row" id="financialAccounts">
             <?php
             //-- including common side menu
             echo view('core.users.side_menu');
             //--
             ?>
 
-            <?php echo view('beyond.finclosure.main_form') ?>
+            <div class="col-md-9">
+                <table class="table table-bordered table-responsive">
+                    <thead>
+                    <tr class="active">
+                        <th>Sno</th>
+                        <th>Account Type</th>
+                        <th>Account Number</th>
+                        <th>Account Holder</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr v-for="(account, index) in modelList">
+                        <td>@{{ index+1 }}</td>
+                        <td>@{{ accountTypes[account.type] }}</td>
+                        <td>@{{ account.account_number }}</td>
+                        <td>@{{ account.holder_name }}</td>
+                        <td><a @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
+                        <td><a @click="confirmDelete(index)">delete</a></td>
+                    </tr>
+                    <tr v-if="!modelList.length">
+                        <td colspan="6">
+                            Records not found
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="col-md-2 nopadding">
+                    <div class="form-group">
+                        <button type="button" class="btn btn-default btn-block"  @click="showPopUp">Add New</button>
+                    </div>
+                </div>
+            </div>
+
+            <!--POPUP CODE START---->
+            <div class="col-md-9">
+                <modal v-if="showModal">
+                    <h3 slot="header" class="text-center">@{{ modalTitle }}</h3>
+
+                    <div slot="body">
+
+                        <div v-if="errors">
+                            <div v-for="(error,index) in errors">
+                                <p v-if="error"> @{{ error[0] }}</p>
+                            </div>
+                        </div>
+
+
+                        <div>
+                            <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle != 'Delete Account'">
+                                <div class="col-md-12">
+                                    <h3 class="heading">HOLDING ACCOUNTS</h3>
+                                </div>
+
+                                <div v-if="!model.financial_account_id">
+
+                                    <div class="text-center col-md-3">
+                                        <h4 class=" text-center form-heading-top">
+                                            <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Accounts</label>
+                                        </h4>
+                                    </div>
+
+                                    <div class="text-center col-md-3">
+                                        <h4 class="form-heading-top">
+                                            <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
+                                        </h4>
+                                    </div>
+
+                                    <div class="text-center col-md-3">
+                                        <h4 class="form-heading-top">
+                                            <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Accounts</label>
+                                        </h4>
+                                    </div>
+
+                                    <div class="text-center col-md-3">
+                                        <h4 class="form-heading-top">
+                                            <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
+                                        </h4>
+                                    </div>
+
+                                </div>
+
+                                <div v-if="model.type=='bank_account'">
+                                    <?php echo view('beyond.finclosure.bank_accounts') ?>
+                                </div>
+                                <div v-if="model.type=='demat_account'">
+                                    <?php echo view('beyond.finclosure.demat_accounts') ?>
+                                </div>
+                                <div v-if="model.type=='mutual_fund'">
+                                    <?php echo view('beyond.finclosure.mutual_funds') ?>
+                                </div>
+                                <div v-if="model.type=='locker'">
+                                    <?php echo view('beyond.finclosure.lockers') ?>
+                                </div>
+
+                                <div class="form-group" v-if="model.type=='bank_account' || model.type=='demat_account'">
+
+                                    <label class="control-label col-md-3">Joint Account Holders, if any:</label>
+                                    <div class="col-md-9" v-for="(joint_account, index) in model.joint_account_holders">
+                                        <input type="text" v-model="model.joint_account_holders[index].name">
+                                        <button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default">X</button>
+                                    </div>
+
+                                    <button type="button" @click="addRow('joint_account_holders')" class="btn btn-default">Add Detail</button>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Nominee Updated</label>
+                                    <div class="col-md-9">
+                                        <label class="checkbox-inline"><input type="radio" value="1"> YES</label>
+                                        <label class="checkbox-inline"><input type="radio" value="0"> NO</label>
+                                        <div v-for="(nominee,index) in model.nominees">
+                                            <input type="text" v-model="model.nominees[index].name"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default">X</button>
+                                        </div>
+                                        <button type="button" @click="addRow('nominees')" class="btn btn-default">Add Detail</button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
+                                        <button type="button" @click="showModal=false; index = ''" class="btn btn-default btn-block js-submit">Cancel</button>
+
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+
+                        <div class="btn-group" v-if="modalTitle=='Delete Account'">
+                            <div >
+                                <label class="control-label"> Are you sure want to delete this account.
+                                </label>
+
+                                <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
+                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </modal>
+            </div>
+            <!--POPUP CODE END---->
+
+
 
         </div>
     </div>
@@ -18,128 +188,181 @@
 
 @stop
 @section('script')
-
 <script>
-    var app = new Vue({
-            el:'#finclosure',
-            data: {
-                save_url: '{!! route('finclosure.save'); !!}',
-            selected_account_type: '',
-            bank_account: {name:'', address:'', contact:'', email:'', account_number:'', holder_name:'', account_type:'', ifsc:'', joint_account_holders:[], nominees:[]},
-            demat_account: {depository:'', depository_participant:'', depository_participant_id:'' , account_number:'', holder_name:'', joint_account_holders:[], nominees:[]},
-            mutual_fund: {organisation_name:'', account_number:'', nominees:[]},
-            locker: {bank_locker_agency:'', account_number:'', address:'', nominees:[]},
-            bank_radio: 0,
-            demat_radio: 0,
-            mutual_radio: 0,
-            locker_radio: 0,
-            errors: {},
 
-        }, //end of data
+    Vue.component('modal', {
+        template: '#modal-template'
+    })
 
+    var gridMixin = {
+        created: function(){
+            console.log('mixin');
+        },
         methods: {
-        saveFinclosure: function () {
-            if (this.selected_account_type) {
-                var data    =   0;
-                switch(this.selected_account_type)
-                {
-                    case 'bank_account':
-                        this.bank_account.type = this.selected_account_type;
-                        data = this.bank_account;
-                        break;
-                    case 'demat_account':
-                        this.demat_account.type = this.selected_account_type;
-                        data = this.demat_account;
-                        break;
-                    case 'mutual_fund':
-                        this.mutual_fund.type = this.selected_account_type;
-                        data = this.mutual_fund;
-                        break;
-                    case 'locker':
-                        this.locker.type = this.selected_account_type;
-                        data = this.locker;
-                        break;
-                }
+            reset: function(){
+                this.model = $.extend({}, {}, this.defaultModel);
+            },
+            showPopUp: function () {
+                this.errors={};
+                this.reset();
+                this.modalTitle = 'Add Account';
+                this.showModal=true;
 
-                if(data)
-                {
-                    this.errors = {};
-                    //reset errors
+            },
 
-                    this.$http.post(this.save_url, data).then(function(response){
-                        //success
-                        console.log('success => ',response);
-                    }, function(response){
-                        //failed
-                        console.log('failed => ',response);
-                        this.errors = response.body;
-                        window.scrollTo(0, 0);
-                    });
-                }
+            save: function(url){
+                this.errors = {};
+                //reset errors
+
+                //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
+
+                this.$http.post(url, this.model).then(function(response){
+                    //success
+                    console.log('success => ',response);
+                    if(response.body.success==1)
+                    {
+                        if(this.index >= 0)
+                        {
+                            this.modelList[this.index] = response.body.data;
+                            this.index='';
+                        }
+                        else {
+                            this.modelList.push(response.body.data);
+                        }
+
+                        this.showModal = false;
+                    }
+                }, function(response){
+                    //failed
+                    console.log('failed => ',response);
+                    this.errors = response.body;
+                    window.scrollTo(0, 0);
+                });
+            },
+            edit: function(params, index){
+                this.reset();
+                this.errors = {};
+
+                var url = this.routeUrl(this.$options.editUrl, params);
+
+                this.index = index;
+                this.$http.get(url).then(function(response) {
+                    this.model = response.body.data;
+                    this.showModal = true;
+
+
+                }, function (response){
+                    console.log("Error: ", response);
+                })
+
+            },
+
+            remove: function(url){
+
+                console.log(url);
+                this.$http.post(url).then(function(response){
+                    //success
+                    console.log('success => ', response);
+                    if(response.body.success==1)
+                    {
+                        this.modelList.splice(this.index, 1);
+                        this.index = '';
+                        this.showModal = false;
+                    }
+                }, function(response){
+                    //failed
+                    console.log('failed => ', response);
+                    errors = response.body;
+                });
+            },
+
+        }
+    };
+
+    var gridComponent = Vue.extend({
+        mixins: [gridMixin]
+    });
+
+    var defaultModel = {
+        type: 'bank_account',
+        bank_account:{},
+        demat_account:{},
+        mutual_fund:{},
+        locker:{},
+        delete_joint_account_holders:[],
+        delete_nominees:[],
+    };
+
+    var app = new gridComponent({
+        el: '#financialAccounts',
+        data: {
+            modelList: {!! $financialAccounts !!},
+            model: $.extend({}, {}, defaultModel),
+            defaultModel: defaultModel,
+            accountTypes: {!! json_encode($accountTypes) !!},
+            showModal: false,
+            errors: {},
+            index:'',
+            modalTitle:'',
+
+            //model.type: 'bank_account'
+        },
+        updateUrl: '{{route("finclosure.update", "HOLDINGACCOUNT")}}',
+        deleteUrl: '{{ route("finclosure.delete", "HOLDINGACCOUNT") }}',
+        editUrl: '{{ route("finclosure.edit", "HOLDINGACCOUNT") }}',
+        saveUrl: '{{ route("finclosure.save") }}',
+        methods:{
+            editAccount: function (params, index) {
+
+                //this.model.;
+                this.edit(params, index);
+                this.modalTitle = 'Edit Account';
+            },
+        confirmDelete: function(index){
+            this.index=index;
+            this.modalTitle="Delete Account";
+            this.showModal=true;
+        },//end of confirmDelete
+
+        saveFinclosure(financial_account_id)
+        {
+            var url = financial_account_id ? this.routeUrl(this.$options.updateUrl, {HOLDINGACCOUNT: financial_account_id}) : this.$options.saveUrl;
+            this.save(url);
+        },
+
+        deleteFinclosure()
+        {
+            var financial_account_id = this.modelList[this.index].financial_account_id;
+            var url = financial_account_id ? this.routeUrl(this.$options.deleteUrl, {HOLDINGACCOUNT: financial_account_id}) : '';
+            this.delete(url);
+        },
+
+        addRow: function (property) {
+            if(!this.model[property])
+            {
+                this.$set(this.model, property, [{name:''}]);
             }
-        }, //end of saveFinclosure
-
-        addNominee: function (appendTo) {
-            switch (appendTo) {
-                case 'bank':
-                    this.bank_radio ? this.bank_account.nominees.push({name: ''}) : '';
-                    break;
-                case 'demat':
-                    this.demat_radio ? this.demat_account.nominees.push({name: ''}) : '';
-                    break;
-                case 'mutual':
-                    this.mutual_radio ? this.mutual_fund.nominees.push({name: ''}) : '';
-                    break;
-                case 'locker':
-                    this.locker_radio ? this.locker.nominees.push({name: ''}) : '';
-                    break;
-            }
-        }, //end of addNominee
-
-        removeNominee: function (id, index, from) {
-            switch (from) {
-                case 'bank':
-                    this.bank_account.nominees.splice(index, 1);
-                    break;
-                case 'demat':
-                    this.demat_account.nominees.splice(index, 1);
-                    break;
-                case 'mutual':
-                    this.mutual_fund.nominees.splice(index, 1);
-                    break;
-                case 'locker':
-                    this.locker.nominees.splice(index, 1);
-                    break;
-            }
-        }, // end of removeNominee
-
-        addJointAccount: function (appendTo) {
-
-            switch (appendTo) {
-                case 'bank':
-                    this.bank_account.joint_account_holders.push({name: ''});
-                    break;
-                case 'demat':
-                    this.demat_account.joint_account_holders.push({name: ''});
-                    break;
+            else {
+                this.model[property].push({name: ''});
             }
 
         }, //end of addJointAccount
 
-        removeJointAccount: function (id, index, from) {
-            switch (from) {
-                case 'bank':
-                    this.bank_account.joint_account_holders.splice(index, 1);
-                    break;
-                case 'demat':
-                    this.demat_account.joint_account_holders.splice(index, 1);
-                    break;
-            }
-        }, // end of removeJointAccount
-    }// end of methods
-    });
-    //# sourceURL=finclosure.js
-</script>
+        removeRow: function (id, index, property) {
 
+            this.model[property].splice(index, 1);
+            if(id)
+            {
+                this.model['delete_'+property].push(id);
+
+            }
+
+        } // end of removeJointAccount
+
+    }
+
+    });
+
+    //# sourceURL=list_accounts.js
+</script>
 @stop
-<!-----DOCUMENT END------>
