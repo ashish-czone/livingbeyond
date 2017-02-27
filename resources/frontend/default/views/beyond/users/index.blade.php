@@ -51,9 +51,6 @@
                                     <div class="col-md-10">
                                         <input type="text" v-model="user.children[index].child" class="form-control">
                                     </div>
-
-                                    <div class="col-md-offset-2 col-md-10 margin-top">
-                                        <div class="btn-group ">
                                         <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default">X</button></div>
                                     </div>
                                 </div>
@@ -182,7 +179,7 @@
 
                     }, // end of add confidant method
 
-                    removeChild: function(id = 0, index){
+                    removeChild: function(id, index){
                         //console.log(id,' - ',index);
                         this.user.children.splice(index, 1);
 
@@ -193,7 +190,7 @@
 
                     }, //end of removeChild
 
-                    removeConfidant: function(id = 0, index){
+                    removeConfidant: function(id, index){
                         //console.log(id,' - ',index);
                         this.user.confidants.splice(index, 1);
 
