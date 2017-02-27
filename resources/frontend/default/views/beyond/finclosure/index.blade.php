@@ -49,7 +49,7 @@
                     <tbody>
                     <tr v-for="(account, index) in modelList">
                         <td>@{{ index+1 }}</td>
-                        <td>@{{ account.type }}</td>
+                        <td>@{{ accountTypes[account.type] }}</td>
                         <td>@{{ account.account_number }}</td>
                         <td>@{{ account.holder_name }}</td>
                         <td><a @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
@@ -289,64 +289,6 @@
                     errors = response.body;
                 });
             },
-            addJointAccount: function () {
-                if(!this.model.joint_account_holders)
-                {
-                    this.$set(this.model, 'joint_account_holders', [{name:''}]);
-                }
-                else {
-                    this.model.joint_account_holders.push({name: ''});
-                }
-
-            }, //end of addJointAccount
-
-            removeJointAccount: function (id = 0, index) {
-
-                this.model.joint_account_holders.splice(index, 1);
-                   if(id)
-                   {
-                      if(!this.model.delete_joint_account_holders)
-                      {
-                         this.$set(this.model, 'delete_joint_account_holders', []);
-                          this.model.delete_joint_account_holders.push(id);
-                      }
-                      else {
-                          this.model.delete_joint_account_holders.push(id);
-                      }
-
-                   }
-
-            }, // end of removeJointAccount
-
-            addNominee: function () {
-
-                if(!this.model.nominees)
-                {
-                    this.$set(this.model, 'nominees', [{name:''}]);
-                }
-                else {
-                    this.model.nominees.push({name: ''});
-                }
-
-            }, //end of addNominee
-
-            removeNominee: function (id = 0, index) {
-
-                this.model.nominees.splice(index, 1);
-                  if(id)
-                  {
-                      if(!this.model.delete_nominees)
-                      {
-                          this.$set(this.model, 'delete_nominees', []);
-                          this.model.delete_nominees.push(id);
-                      }
-                      else {
-                          this.model.delete_nominees.push(id);
-                      }
-                  }
-
-            }, // end of removeNominee
-
 
         }
     };
@@ -361,7 +303,7 @@
             model: {
                 type: 'bank_account'
             },
-
+            accountTypes: {!! json_encode($accountTypes) !!},
             showModal: false,
             errors: {},
             //model.type: 'bank_account'
@@ -384,319 +326,68 @@
 
 
         },//end of confirmDelete
-        }
 
-    });
-    /*var app = new Vue({
-        el: '#financialAccounts',
-        data: {
-            financial_accounts: {!! $financialAccounts !!},
-        financial_account: '',
-        showModal: false,
-        errors: {},
-        model.type: '',
-        joint_account_holders:[],
-        delete_joint_account_holders:[],
-        nominees:[],
-        delete_nominess:[]},
-        demat_account: {joint_account_holders:[],delete_joint_account_holders:[], nominees:[], delete_nominess:[]},
-        mutual_fund: {nominees:[], delete_nominess:[]},
-        locker: {nominees:[], delete_nominess:[]},
-        updateUrl: '{{route("finclosure.update", "HOLDINGACCOUNT")}}',
-        deleteUrl: '{{ route("finclosure.delete", "HOLDINGACCOUNT") }}',
-        editUrl: '{{ route("finclosure.edit", "HOLDINGACCOUNT") }}',
-        saveUrl: '{{ route("finclosure.save") }}',
-        bank_radio: 0,
-        demat_radio: 0,
-        mutual_radio: 0,
-        locker_radio: 0,
-        index: '',
-    },
-    methods:{
-        clearitup: function(){
-            this.bank_account= {joint_account_holders:[],delete_joint_account_holders:[], nominees:[], delete_nominess:[]}
-            this.demat_account= {joint_account_holders:[],delete_joint_account_holders:[], nominees:[], delete_nominess:[]}
-            this.mutual_fund={nominees:[], delete_nominess:[]}
-            this.locker={nominees:[], delete_nominess:[]}
-            this.model.type= '',
-                this.errors ={}
-        },
-
-        showPopUp: function () {
-            this.clearitup();
-            this.modalTitle = 'Add Account';
-            this.showModal=true;
-
-        },
-        editFinclosure: function(id, index){
-            this.errors = {}
-            var url = this.routeUrl(this.editUrl, {HOLDINGACCOUNT: id});
-            this.index=index;
-            this.$http.get(url).then(function(response){
-                //success
-                console.log('success => ', response);
-                if(response.body.success==1)
-                {
-                    this.financial_account = response.body.financial_account;
-                    this.model.type = this.financial_account.type;
-                    switch(this.model.type)
-                    {
-                        case 'bank_account':
-                            this.bank_account = this.financial_account.bank_account[0];
-                            this.bank_account.account_number = this.financial_account.account_number;
-                            this.bank_account.holder_name = this.financial_account.holder_name;
-                            this.bank_account.nominees = this.financial_account.nominees;
-                            this.bank_account.joint_account_holders = this.financial_account.joint_account_holders;
-                            break;
-                        case 'demat_account':
-
-                            this.demat_account = this.financial_account.demat_account[0];
-                            this.demat_account.account_number = this.financial_account.account_number;
-                            this.demat_account.holder_name = this.financial_account.holder_name;
-                            this.demat_account.nominees = this.financial_account.nominees;
-                            this.demat_account.joint_account_holders = this.financial_account.joint_account_holders;
-                            break;
-                        case 'mutual_fund':
-                            this.mutual_fund = this.financial_account.mutual_fund[0];
-                            this.mutual_fund.account_number = this.financial_account.account_number;
-                            this.mutual_fund.nominees = this.financial_account.nominees;
-                            break;
-                        case 'locker':
-                            this.locker = this.financial_account.locker[0];
-                            this.locker.account_number = this.financial_account.account_number;
-                            this.locker.nominees = this.financial_account.nominees;
-                            break;
-                    }
-                    this.modalTitle = 'Edit Account'
-                    this.showModal = true;
-                }
-            }, function(response){
-                //failed
-                //console.log('failed => ', response);
-                errors = response.body;
-            });
-        },
-
-        updateFinclosure: function () {
-            if (this.model.type) {
-                var data    =   0;
-                var id = 0;
-                switch(this.model.type)
-                {
-                    case 'bank_account':
-                        this.bank_account.type = this.model.type;
-                        data = this.bank_account;
-                        id = this.bank_account.financial_account_id;
-                        break;
-                    case 'demat_account':
-                        this.demat_account.type = this.model.type;
-                        data = this.demat_account;
-                        id = this.demat_account.financial_account_id;
-                        break;
-                    case 'mutual_fund':
-                        this.mutual_fund.type = this.model.type;
-                        data = this.mutual_fund;
-                        id = this.mutual_fund.financial_account_id;
-                        break;
-                    case 'locker':
-                        this.locker.type = this.model.type;
-                        data = this.locker;
-                        id = this.locker.financial_account_id;
-                        break;
-                }
-
-                if(data && id)
-                {
-                    this.errors = {};
-                    //reset errors
-
-                    if(id){
-                        var url = this.routeUrl(this.updateUrl, {HOLDINGACCOUNT: id});
-                    }
-
-                    this.$http.post(url, data).then(function(response){
-                        //success
-                        console.log('success => ',response);
-                        if(response.body.success==1)
-                        {
-                            this.financial_accounts[this.index] = response.body.data;
-                            this.showModal = false;
-                            return true;
-                        }
-                        return false;
-                    }, function(response){
-                        //failed
-                        console.log('failed => ',response);
-                        this.errors = response.body;
-                        window.scrollTo(0, 0);
-                    });
-                }
-            }// end of if cheking for seleted_account_type
-        }, //end of saveFinclosure
-
-        deleteFinclosure: function(){
-            var id= this.financial_accounts[this.index].financial_account_id;
-            var url = this.routeUrl(this.deleteUrl, {HOLDINGACCOUNT: id});
-            console.log(url);
-            this.$http.post(url).then(function(response){
-                //success
-                console.log('success => ', response);
-                if(response.body.success==1)
-                {
-                    this.financial_accounts.splice(this.index, 1);
-                    this.index = '';
-                    this.showModal = false;
-                }
-            }, function(response){
-                //failed
-                console.log('failed => ', response);
-                errors = response.body;
-            });
-        },
-
-        confirmDelete: function(index){
-            this.index=index;
-            this.modalTitle="Delete Account";
-            this.showModal=true;
-
-        },//end of confirmDelete
-
-        saveFinclosure: function () {
-            if (this.model.type) {
-                var data    =   0;
-                switch(this.model.type)
-                {
-                    case 'bank_account':
-                        this.bank_account.type = this.model.type;
-                        data = this.bank_account;
-                        break;
-                    case 'demat_account':
-                        this.demat_account.type = this.model.type;
-                        data = this.demat_account;
-                        break;
-                    case 'mutual_fund':
-                        this.mutual_fund.type = this.model.type;
-                        data = this.mutual_fund;
-                        break;
-                    case 'locker':
-                        this.locker.type = this.model.type;
-                        data = this.locker;
-                        break;
-                }
-
-                if(data)
-                {
-                    this.errors = {};
-                    //reset errors
-
-                    this.$http.post(this.saveUrl, data).then(function(response){
-                        //success
-                        console.log('success => ',response);
-                        if(response.body.success==1)
-                        {
-                            this.financial_accounts.push(response.body.data);
-                            this.showModal = false;
-                        }
-                    }, function(response){
-                        //failed
-                        console.log('failed => ',response);
-                        this.errors = response.body;
-                        window.scrollTo(0, 0);
-                    });
-                }
+        addJointAccount: function () {
+            if(!this.model.joint_account_holders)
+            {
+                this.$set(this.model, 'joint_account_holders', [{name:''}]);
             }
-        }, //end of saveFinclosure
-
-        addNominee: function (appendTo) {
-            switch (appendTo) {
-                case 'bank':
-
-                    this.bank_radio ? this.bank_account.nominees.push({name: ''}) : '';
-                    break;
-                case 'demat':
-
-                    this.demat_radio ? this.demat_account.nominees.push({name: ''}) : '';
-                    break;
-                case 'mutual':
-
-                    this.mutual_radio ? this.mutual_fund.nominees.push({name: ''}) : '';
-                    break;
-                case 'locker':
-
-                    this.locker_radio ? this.locker.nominees.push({name: ''}) : '';
-                    break;
-            }
-        }, //end of addNominee
-
-        removeNominee: function (id, index, from) {
-            switch (from) {
-                case 'bank':
-                    this.bank_account.nominees.splice(index, 1);
-                    if(id)
-                    {
-                        this.bank_account.delete_nominees.push(id);
-                    }
-                    break;
-                case 'demat':
-                    this.demat_account.nominees.splice(index, 1);
-                    if(id)
-                    {
-                        this.demat_account.delete_nominees.push(id);
-                    }
-                    break;
-                case 'mutual':
-                    this.mutual_fund.nominees.splice(index, 1);
-                    if(id)
-                    {
-                        this.mutual_fund.delete_nominees.push(id);
-                    }
-                    break;
-                case 'locker':
-                    this.locker.nominees.splice(index, 1);
-                    if(id)
-                    {
-                        this.locker.delete_nominees.push(id);
-                    }
-                    break;
-            }
-        }, // end of removeNominee
-
-        addJointAccount: function (appendTo) {
-
-            switch (appendTo) {
-                case 'bank':
-                    //this.bank_account.joint_account_holders = this.bank_account.joint_account_holders instanceof Array  ? this.bank_account.joint_account_holders : [] ;
-
-                    this.bank_account.joint_account_holders.push({name: ''});
-                    break;
-                case 'demat':
-                    this.demat_account.joint_account_holders.push({name: ''});
-                    break;
+            else {
+                this.model.joint_account_holders.push({name: ''});
             }
 
         }, //end of addJointAccount
 
-        removeJointAccount: function (id, index, from) {
-            console.log('id- ', id, ' ind- ', index, ' from- ', from);
-            switch (from) {
-                case 'bank':
-                    this.bank_account.joint_account_holders.splice(index, 1);
-                    if(id)
-                    {
-                        this.bank_account.delete_joint_account_holders.push(id);
-                    }
-                    break;
-                case 'demat':
-                    this.demat_account.joint_account_holders.splice(index, 1);
-                    if(id)
-                    {
-                        this.demat_account.delete_joint_account_holders.push(id);
-                    }
-                    break;
+        removeJointAccount: function (id = 0, index) {
+
+            this.model.joint_account_holders.splice(index, 1);
+            if(id)
+            {
+                if(!this.model.delete_joint_account_holders)
+                {
+                    this.$set(this.model, 'delete_joint_account_holders', []);
+                    this.model.delete_joint_account_holders.push(id);
+                }
+                else {
+                    this.model.delete_joint_account_holders.push(id);
+                }
+
             }
+
         }, // end of removeJointAccount
+
+        addNominee: function () {
+
+            if(!this.model.nominees)
+            {
+                this.$set(this.model, 'nominees', [{name:''}]);
+            }
+            else {
+                this.model.nominees.push({name: ''});
+            }
+
+        }, //end of addNominee
+
+        removeNominee: function (id = 0, index) {
+
+            this.model.nominees.splice(index, 1);
+            if(id)
+            {
+                if(!this.model.delete_nominees)
+                {
+                    this.$set(this.model, 'delete_nominees', []);
+                    this.model.delete_nominees.push(id);
+                }
+                else {
+                    this.model.delete_nominees.push(id);
+                }
+            }
+
+        }, // end of removeNominee
+
     }
-    });*/
+
+    });
 
     //# sourceURL=list_accounts.js
 </script>

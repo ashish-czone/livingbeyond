@@ -24,7 +24,9 @@
         public function index()
         {
             $financialAccounts = $this->_finclosureService->getAccountsListByUserId(Auth::user()->id);
-            return view('beyond.finclosure.index', compact('financialAccounts'));
+            $accountTypes = $this->_finclosureService->getAccountTypes();
+
+            return view('beyond.finclosure.index', compact('financialAccounts','accountTypes'));
         }
 
         public function editFinclosure(FinancialAccount $financialAccount)

@@ -12,6 +12,21 @@
 
     class FinclosureService
     {
+        const BankAccount = 'bank_account';
+        const DematAccount = 'demat_account';
+        const MutualFund = 'mutual_fund';
+        const Locker    =   'locker';
+
+        public function getAccountTypes()
+        {
+            return [
+                self::BankAccount => 'Bank Account',
+                self::DematAccount => 'Demat Account',
+                self::MutualFund => 'Mutual Fund',
+                self::Locker => 'Locker'
+            ];
+        }
+
         public function getAccountsListByUserId($user_id)
         {
             $financial_accounts = FinancialAccount::where('user_id', $user_id)
