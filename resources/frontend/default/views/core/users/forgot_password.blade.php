@@ -10,23 +10,25 @@
             //--
             ?>
 
-            <div class="col-md-offset-1 col-md-7">
+            <div class="col-md-9">
                 <section class="form-heading">
                     <h4 class="text-center">RESET PASSWORD</h4>
                 </section>
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
                     <fieldset class="padding-fieldset form-background">
                     <div class="row">
-                        <div class="form-group">
-                            <label class="control-label col-md-3" for="enteryouremail">Enter Your Email:</label>
-                            <div class="col-md-9">
-                                <input id="enteryouremail" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email" aria-invalid="enteryouremail">
-                            </div>
+                        <div class="col-md-offset-1 col-md-10">
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="enteryouremail">Enter Your Email:</label>
+                                <div class="col-md-9">
+                                    <input id="enteryouremail" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email" aria-invalid="enteryouremail">
+                                </div>
 
-                        </div>
-                        <div class="form-group">
-                            <div class="col-md-offset-3 col-md-3">
-                                <button type="submit" class="btn btn-default">Reset Password</button>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-offset-3 col-md-3">
+                                    <button type="submit" class="btn btn-default">Reset Password</button>
+                                </div>
                             </div>
                         </div>
                     </div>
