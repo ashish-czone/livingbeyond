@@ -23584,7 +23584,7 @@ section#login .Remember-margin-left {
 }
 
 .modal-container {
-  max-width: 600px;
+  max-width: 900px;
   margin: 0px auto;
   padding: 15px 30px 15px 30px;
   background-color: #fff;
@@ -23603,6 +23603,8 @@ section#login .Remember-margin-left {
 
 .modal-body {
   margin: 15px 15px 0px 15px;
+  max-height: 500px;
+  overflow-y: scroll;
 }
 
 .modal-default-button {
