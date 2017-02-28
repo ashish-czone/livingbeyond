@@ -23441,17 +23441,22 @@ section#login .btn.btn-default.cancle-button:hover {
   border-radius: 4px 4px 0px 0px;
 }
 
-/*.heading-background{background:#f2dede;}
+.heading-background {
+  background: #f2dede;
+}
 
 .nopadding {
   padding: 0;
   margin: 0;
 }
-  .heading {
-    text-align: center;
-    //margin-bottom: 20px;
-    text-transform: uppercase;margin:0px;
 
+.heading {
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0px;
+}
+
+/*
     &:before {
       background: #CED4B1;
       content: '';
@@ -23678,8 +23683,16 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 }
 
 /***********************************user-page*********************************/
+section#login #user-details-grid form .form-control.form-add {
+  border-radius: 5px 0px 0px 5px;
+}
+
 #user-details-grid .radio-inline {
   padding-top: 0px;
+}
+
+#user-details-grid .form-group .btn-default.btn-adddetail {
+  border-radius: 0px 5px 5px 0px;
 }
 
 #subscription-grid .form-group .input-group {
