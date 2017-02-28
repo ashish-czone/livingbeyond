@@ -1,6 +1,6 @@
 <?php
 
-Route::group(['prefix' => 'api', 'middleware' => ['cors'], 'namespace' => 'Frontend\Core\Users'], function()
+Route::group(['middleware' => ['cors'], 'namespace' => 'Frontend\Core\Users'], function()
 {
     Route::post('logout', ['as' => 'api.logout', 'uses' => 'LoginController@logout']);
     Route::get('registration', ['as' => 'api.registration', 'uses' => 'SignUpController@index']);
