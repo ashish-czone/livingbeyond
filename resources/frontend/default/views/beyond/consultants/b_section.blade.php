@@ -75,7 +75,6 @@
                     <h3 slot="header" class="text-center">@{{modalTitle}}</h3>
 
                     <div slot="body">
-                        <p v-if="message" class="text-center">Message</p>
 
                         <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Consultant'">
                             <table border="1" class="table table-bordered table-responsive">
@@ -262,6 +261,7 @@
          },
 
          editConsultant: function(id, index){
+             this.errors= {};
              var url = this.routeUrl(this.editUrl, {CONSULTANT: id});
              this.index = index;
              this.$http.get(url).then(function(response){
