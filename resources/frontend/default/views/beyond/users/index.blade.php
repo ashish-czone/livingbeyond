@@ -17,12 +17,14 @@
                 </div>
             </div>
             <div class="col-md-9">
+                <section class="form-heading">
+                    <h4 class="text-center">User Detail </h4>
+                </section>
+
                 <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
-                    <table border="1" class="table table-bordered table-responsive">
-                        <tbody>
-                        <tr><div class="col-md-12"> <h3 class="heading">Details</h3></div></tr>
-                        <tr>
-                            <td>
+                    <fieldset class="padding-fieldset form-background">
+                        <div class="row">
+                            <div class="col-md-12">
                                 <div class="text-center">
                                     <h4 class=" text-center form-heading-top">Specify Re-visit Interval</h4>
                                 </div>
@@ -34,10 +36,10 @@
                                     <div class="radio-inline"><input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" />Monthly</div>
                                     <div class="radio-inline"><input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" />Quarterly</div>
                                 </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
                                 <div class="text-center"><h4 class="form-heading-top">Family Details</h4></div>
                                 <div class="form-group margin-top">
                                     <label class="control-label col-md-2"> Spouse Name:</label>
@@ -47,20 +49,26 @@
                                 </div>
 
                                 <div v-for="(childd,index) in user.children" class="form-group">
-                                    <label class="control-label col-md-2"> Child Name:</label>
-                                    <div class="col-md-10">
-                                        <input type="text" v-model="user.children[index].child" class="form-control">
-                                    </div>
-                                        <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default">X</button></div>
-                                    </div>
-                                </div>
-                                <div class="form-group">
+
                                     <div class="col-md-offset-2 col-md-10">
-                                        <div class="btn-group">
-                                            <button @click="add_child" type="button" class="btn btn-default btn-primary">Add Child</button>
+                                        <div class="form-group input-group">
+                                            <input type="text" v-model="user.children[index].child" class="form-control">
+                                            <span class="input-group-btn"><button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default">X</button></span>
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="form-group multiple-form-group">
+                                    <label class="control-label col-md-2"> Child Name:</label>
+                                    <div class="col-md-10">
+                                        <div class="form-group input-group">
+                                            <input type="text" name="multiple[]" class="form-control">
+						<span class="input-group-btn"><button @click="add_child" type="button" class="btn btn-default btn-add">+
+                            </button></span>
+                                        </div>
+                                    </div>
+                                </div>
+
 
                                 <div class="form-group">
                                     <label class="control-label col-md-2">Father Name:</label>
@@ -74,18 +82,17 @@
                                         <input type="text" name="mother" v-model="user.mother" class="form-control">
                                     </div>
                                 </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="text-center"><h4 class="form-heading-top">Confidants Details</h4></div>
+                            </div>
+                        </div>
 
-                                <div v-for="(conf,index) in user.confidants">
+                        <div class="row">
+                            <div class="text-center"><h4 class="form-heading-top">Confidants Details</h4></div>
+                            <div class="col-md-offset-2 col-md-10">
+                                <div v-for="(conf,index) in user.confidants" class="form-group">
                                     <div class="form-group"><label class="control-label col-md-2">Name:</label>
                                         <div class="col-md-10">
                                             <input type="text" name="confidant_name" v-model="user.confidants[index].name" class="form-control">
                                         </div>
-                                        <button type="button" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)">X</button>
                                     </div>
                                     <div class="form-group"><label class="control-label col-md-2">Email:</label>
                                         <div class="col-md-10">
@@ -105,48 +112,90 @@
                                         </div>
                                     </div>
                                     <div class="text-center">Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
-                                    <div class="input-group">
+                                    <div class="col-md-offset-2 input-group">
                                         <input type="radio" value="yes" v-model="user.confidants[index].notify_confidant"> Yes
                                         <input type="radio" value="no" v-model="user.confidants[index].notify_confidant"> No
                                     </div>
+                                    <span class="form-group">
+                                    <button type="button" class="btn btn-default" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)">X</button>
+                                    </span>
+
                                 </div>
 
-                                <div class="col-md-12">
-                                    <button @click="add_confidant" type="button" class="btn btn-default">Add Detail</button>
-                                    <p v-if="errors.confidant">Please fill all the fields</p>
-                                    <p v-if="!this.user.confidants.length" class="margin-top">Atleast one confidant is required</p>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <div class="text-center"><h4 class="form-heading-top"> Delivery Of Information Post Death</h4></div>
-                                <div class="col-md-12 nopadding">
-                                    <div class="radio">
-                                        <label>
-                                            <input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">
-                                            Complete File Be Sent To The Confidants Over Mail
-                                        </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+
+                                <div class="form-group multiple-form-group">
+                                    <label class="control-label col-md-2">Name:</label>
+                                    <div class="form-group input-group">
+                                    <div class="col-md-10">
+                                        <input type="text" name="confidant_name" class="form-control">
+                                       <span class="input-group-btn"> <button @click="add_confidant" type="button" class="btn btn-default">+</button></span>
+                                    </div>
                                     </div>
                                 </div>
-                                <div class="col-md-12 nopadding">
-                                    <div class="radio">
-                                        <label>
-                                            <input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">
-                                            Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login
-                                        </label>
+                                <div class="form-group"><label class="control-label col-md-2">Email:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" name="confidant_email"  class="form-control">
                                     </div>
-                                    <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
-                            </td>
-                        </tr>
-                        <tr><td>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-2">Address:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" name="confidant_address" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-2"> Phone:</label>
+                                    <div class="col-md-10">
+                                        <input type="text" name="confidant_phone"  class="form-control">
+                                    </div>
+                                </div>
+                                <div class="text-center">Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
+                                <div class="col-md-offset-2 input-group">
+                                    <input type="radio" value="yes" > Yes
+                                    <input type="radio" value="no"> No
+                                </div>
+
+
+                                <p v-if="errors.confidant">Please fill all the fields</p>
+                                <p v-if="!this.user.confidants.length" class="margin-top">Atleast one confidant is required</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="text-center"><h4 class="form-heading-top"> Delivery Of Information Post Death</h4></div>
+                            <div class=" col-md-offset-2 col-md-10">
+                            <div class="col-md-12">
+                                <div class="radio">
+                                    <label>
+                                        <input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">
+                                        Complete File Be Sent To The Confidants Over Mail
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                <div class="radio">
+                                    <label class="radio">
+                                        <input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">
+                                        Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login
+                                    </label>
+                                </div>
+                                <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
+                                </div>
+                                <div class="form-group">
                                 <div class="col-md-3">
                                     <button type="submit" class="btn btn-default btn-block btn-flat js-submit">Submit</button>
                                 </div>
-                            </td></tr>
-                        </tbody>
-                    </table>
+                                </div>
 
+                            </div>
+                            </div>
+                        </div>
+</fieldset>
                 </form>
 
             </div>
