@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Tickets;
+namespace App\Http\Controllers\Frontend\Tickets;
 
 use App\Http\Controllers\FrontendController;
 use Request;

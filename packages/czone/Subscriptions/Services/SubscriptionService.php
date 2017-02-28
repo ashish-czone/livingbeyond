@@ -1,7 +1,7 @@
 <?php
 namespace Czone\Subscriptions\Services;
 
-use Czone\Ecommerce\Orders\Models\Order;
+use Czone\Sales\Orders\Models\Order;
 use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Subscriptions\Models\SubscriptionType;

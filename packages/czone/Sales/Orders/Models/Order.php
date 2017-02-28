@@ -1,8 +1,8 @@
 <?php
 
-namespace Czone\Ecommerce\Orders\Models;
+namespace Czone\Sales\Orders\Models;
 
-use Czone\Ecommerce\Payments\PayableInterface;
+use Czone\Sales\Payments\PayableInterface;
 use Czone\Core\Users\Models\User;
 use Illuminate\Database\Eloquent\Model;
 

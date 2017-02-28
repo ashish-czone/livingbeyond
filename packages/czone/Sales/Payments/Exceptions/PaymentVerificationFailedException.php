@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Ecommerce\Payments\Exceptions;
+namespace Czone\Sales\Payments\Exceptions;
 use Exception;
 
 class PaymentVerificationFailedException extends Exception

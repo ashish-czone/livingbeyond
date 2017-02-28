@@ -1,7 +1,7 @@
 <?php
 
-Route::group(['prefix' => 'api', 'middleware' => 'cors'], function()
+Route::group(['prefix' => 'api', 'middleware' => 'cors',  'namespace' => 'Frontend\Tickets'], function()
 {
-    Route::get('ticket', 'Tickets\TicketController@index');
-    Route::post('ticket', ['as' => 'api.ticket.store', 'uses' => 'Tickets\TicketController@store']);
+    Route::get('ticket', 'TicketController@index');
+    Route::post('ticket', ['as' => 'api.ticket.store', 'uses' => 'TicketController@store']);
 });

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\Frontend\Ecommerce\Orders;
+namespace App\Http\Controllers\Frontend\Sales\Orders;
 
 
 use App\Http\Controllers\FrontendController;
-use Czone\Ecommerce\Orders\Models\Order;
-use Czone\Ecommerce\Payments\GatewayInterface;
+use Czone\Sales\Orders\Models\Order;
+use Czone\Sales\Payments\GatewayInterface;
 use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Events\SubscriptionActivationErrorEvent;
 use Czone\Subscriptions\Services\SubscriptionService;

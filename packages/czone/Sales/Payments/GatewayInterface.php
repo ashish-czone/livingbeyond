@@ -6,7 +6,7 @@
  * Time: 2:52 PM
  */
 
-namespace Czone\Ecommerce\Payments;
+namespace Czone\Sales\Payments;
 
 
 interface GatewayInterface

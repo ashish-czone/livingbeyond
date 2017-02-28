@@ -3,8 +3,8 @@ namespace App\Http\Controllers\Frontend\Subscriptions;
 
 
 use App\Http\Controllers\FrontendController;
-use Czone\Ecommerce\Orders\Models\Order;
-use Czone\Ecommerce\Orders\Services\OrderService;
+use Czone\Sales\Orders\Models\Order;
+use Czone\Sales\Orders\Services\OrderService;
 use Czone\Subscriptions\Requests\SelectSubscriptionTypeRequest;
 use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Czone\Core\Users\Services\UserService;

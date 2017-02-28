@@ -168,10 +168,11 @@ return [
 
         Czone\Core\CoreServiceProvider::class,
 
+
         Czone\Ticket\TicketServiceProvider::class,
         Czone\Sms\SmsServiceProvider::class,
-        Czone\Ecommerce\Orders\OrderServiceProvider::class,
-        Czone\Ecommerce\Payments\PaymentServiceProvider::class,
+        Czone\Sales\SalesServiceProvider::class,
+
         Czone\Pms\Projects\ProjectServiceProvider::class,
 
 

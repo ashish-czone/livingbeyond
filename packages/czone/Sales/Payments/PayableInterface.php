@@ -6,7 +6,7 @@
  * Time: 2:53 PM
  */
 
-namespace Czone\Ecommerce\Payments;
+namespace Czone\Sales\Payments;
 
 
 interface PayableInterface

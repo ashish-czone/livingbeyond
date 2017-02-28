@@ -1,11 +1,11 @@
 <?php
 
-namespace Czone\Ecommerce\Payments\Gateways\Simple;
+namespace Czone\Sales\Payments\Gateways\Simple;
 
-use Czone\Ecommerce\Payments\GatewayInterface;
-use Czone\Ecommerce\Payments\PayableInterface;
-use Czone\Ecommerce\Payments\PayableOrder;
-use Czone\Ecommerce\Payments\PaymentGateway;
+use Czone\Sales\Payments\GatewayInterface;
+use Czone\Sales\Payments\PayableInterface;
+use Czone\Sales\Payments\PayableOrder;
+use Czone\Sales\Payments\PaymentGateway;
 use Request;
 
 class SimpleGateway implements GatewayInterface

@@ -1,6 +1,6 @@
 <?php
 
-namespace Czone\Ecommerce\Orders;
+namespace Czone\Sales\Orders;
 
 use Illuminate\Support\ServiceProvider;
 
