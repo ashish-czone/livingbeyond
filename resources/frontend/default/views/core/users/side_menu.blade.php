@@ -8,9 +8,8 @@
             <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
             <li><a href="<?php echo route('finclosure.index'); ?>">Holding Accounts</a></li>
             <li><a href="<?php echo route('consultant.index'); ?>">Consultants</a></li>
+            <li><a href="<?php echo route('financialProtfolio.index'); ?>">Financial Portfolio</a></li>
             <li><a href="<?php echo route('user.forgotPassword'); ?>">Change Password</a></li>
-
-
             <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
         </ul>

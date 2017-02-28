@@ -3,7 +3,6 @@
     namespace App\Http\Controllers\Frontend\Beyond\Finclosure;
 
     use App\Http\Controllers\FrontendController;
-    use Illuminate\Http\Request;
     use Beyond\Finclosure\Models\FinancialAccount;
     use Beyond\Finclosure\Requests\FinclosureRequest;
     use Beyond\Finclosure\Services\FinclosureService;
