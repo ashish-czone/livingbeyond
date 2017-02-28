@@ -1,10 +1,10 @@
 <fieldset>
     <div class="row">
-        <div class="col-md-12">
+        <!--<div class="col-md-12">
             <div class="text-center">
                 <h4 class="text-center form-heading-top">Provident Fund:</h4>
             </div>
-        </div>
+        </div>-->
 
         <div class="form-group margin-top">
             <label class="control-label col-md-3" for="typeofpf">Type of PF:</label>

@@ -1,13 +1,11 @@
 <?php
 
-    namespace App\Http\Controllers\Frontend\Beyond\FinancialPortfolio;
+    namespace App\Http\Controllers\Frontend\Beyond\Investments;
 
     use App\Http\Controllers\FrontendController;
 
-    class FinancialPortfolioController extends FrontendController
+    class InvestmentsController extends FrontendController
     {
-        protected $_financialProtfolioService;
-
         public function __construct()
         {
             parent::__construct();
@@ -15,7 +13,7 @@
 
         public function index()
         {
-            return view('beyond.financialPortfolio.index');
+            return view('beyond.investments.index');
         }
 
         public function edit()

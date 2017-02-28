@@ -4,7 +4,7 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         Route::group(['middleware' => ['auth']], function () {
 
-            Route::get('financial_portfolio', ['as' => 'financialProtfolio.index', 'uses' => 'Beyond\FinancialPortfolio\FinancialPortfolioController@index']);
+            Route::get('investments', ['as' => 'investments.index', 'uses' => 'Beyond\Investments\InvestmentsController@index']);
         });
 
     });
