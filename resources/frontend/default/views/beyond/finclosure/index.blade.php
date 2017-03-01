@@ -207,7 +207,6 @@
                 this.reset();
                 this.modalTitle = 'Add Account';
                 this.showModal=true;
-
             },
 
             save: function(url){
