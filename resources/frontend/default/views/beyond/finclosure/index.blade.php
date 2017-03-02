@@ -10,7 +10,6 @@
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">
-
                         <slot name="header">
 
                         </slot>
@@ -86,7 +85,7 @@
                         </div>
 
 
-
+                        <div>
                             <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle != 'Delete Account'">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -94,7 +93,7 @@
                                             <h3 class="heading">HOLDING ACCOUNTS</h3>
                                         </div>
 
-                                        <div v-if="!model.financial_account_id">
+                                <div v-if="!model.financial_account_id">
 
                                             <div class="col-md-4">
                                                 <label class=" radio-inline">
@@ -134,7 +133,15 @@
                                             <?php echo view('beyond.finclosure.lockers') ?>
                                         </div>
 
+                                <div class="form-group" v-if="model.type=='bank_account' || model.type=='demat_account'">
+
+                                    <label class="control-label col-md-3">Joint Account Holders, if any:</label>
+                                    <div class="col-md-9" v-for="(joint_account, index) in model.joint_account_holders">
+                                        <input type="text" v-model="model.joint_account_holders[index].name">
+                                        <button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default">X</button>
                                     </div>
+
+                                    <button type="button" @click="addRow('joint_account_holders')" class="btn btn-default">Add Detail</button>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">

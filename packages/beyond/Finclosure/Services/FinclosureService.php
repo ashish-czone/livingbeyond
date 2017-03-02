@@ -12,10 +12,10 @@
 
     class FinclosureService
     {
-        const BankAccount = 'bank_account';
-        const DematAccount = 'demat_account';
-        const MutualFund = 'mutual_fund';
-        const Locker    =   'locker';
+        const BankAccount   = 'bank_account';
+        const DematAccount  = 'demat_account';
+        const MutualFund    = 'mutual_fund';
+        const Locker        =   'locker';
 
         public function getAccountTypes()
         {
@@ -117,7 +117,7 @@
                 case 'locker':
                     $locker = new Locker();
                     $data['locker']['financial_account_id']= $data['financial_account_id'];
-                    $locker->fill($data);
+                    $locker->fill($data['locker']);
                     $locker->save();
                     $this->saveNominee($data);
                     break;

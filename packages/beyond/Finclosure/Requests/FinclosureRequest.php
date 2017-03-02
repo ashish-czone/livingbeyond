@@ -51,8 +51,8 @@
 
                         'locker.address'                        =>  'required|min:5',
                         'locker.bank_locker_agency'             =>  'required',
-                        'account_number'                 =>  'required|min:8|numeric',
-                        'nominees.*.name'                =>  'required'
+                        'account_number'                        =>  'required|min:8|numeric',
+                        'nominees.*.name'                       =>  'required'
                     ];
                 break;
             }

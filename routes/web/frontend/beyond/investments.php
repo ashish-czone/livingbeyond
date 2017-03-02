@@ -5,6 +5,15 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
         Route::group(['middleware' => ['auth']], function () {
 
             Route::get('investments', ['as' => 'investments.index', 'uses' => 'Beyond\Investments\InvestmentsController@index']);
+
+            Route::post('investments/save', ['as' => 'investments.save', 'uses' => 'Beyond\Investments\InvestmentsController@save']);
+
+            Route::post('investments/update/{investment_id}', ['as' => 'investments.update', 'uses' => 'Beyond\Investments\InvestmentsController@update']);
+
+            Route::get('investments/edit/{investment_id}', ['as' => 'investments.edit', 'uses' => 'Beyond\Investments\InvestmentsController@edit']);
+
+            Route::post('investments/delete/{investment_id}', ['as' => 'investments.delete', 'uses' => 'Beyond\Investments\InvestmentsController@destroy']);
+
         });
 
     });
