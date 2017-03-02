@@ -6,8 +6,11 @@
         <div class="modal-mask">
             <div class="modal-wrapper">
                 <div class="modal-container">
-
+                    <button type="button " class="close" aria-label="Close">
+                        <span>&times;</span>
+                    </button>
                     <div class="modal-header">
+
                         <slot name="header">
 
                         </slot>
@@ -83,85 +86,117 @@
                         </div>
 
 
-                        <div>
+
                             <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle != 'Delete Account'">
-                                <div class="col-md-12">
-                                    <h3 class="heading">HOLDING ACCOUNTS</h3>
-                                </div>
-
-                                <div v-if="!model.financial_account_id">
-
-                                    <div class="text-center col-md-3">
-                                        <h4 class=" text-center form-heading-top">
-                                            <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Accounts</label>
-                                        </h4>
-                                    </div>
-
-                                    <div class="text-center col-md-3">
-                                        <h4 class="form-heading-top">
-                                            <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
-                                        </h4>
-                                    </div>
-
-                                    <div class="text-center col-md-3">
-                                        <h4 class="form-heading-top">
-                                            <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Accounts</label>
-                                        </h4>
-                                    </div>
-
-                                    <div class="text-center col-md-3">
-                                        <h4 class="form-heading-top">
-                                            <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
-                                        </h4>
-                                    </div>
-
-                                </div>
-
-                                <div v-if="model.type=='bank_account'">
-                                    <?php echo view('beyond.finclosure.bank_accounts') ?>
-                                </div>
-                                <div v-if="model.type=='demat_account'">
-                                    <?php echo view('beyond.finclosure.demat_accounts') ?>
-                                </div>
-                                <div v-if="model.type=='mutual_fund'">
-                                    <?php echo view('beyond.finclosure.mutual_funds') ?>
-                                </div>
-                                <div v-if="model.type=='locker'">
-                                    <?php echo view('beyond.finclosure.lockers') ?>
-                                </div>
-
-                                <div class="form-group" v-if="model.type=='bank_account' || model.type=='demat_account'">
-
-                                    <label class="control-label col-md-3">Joint Account Holders, if any:</label>
-                                    <div class="col-md-9" v-for="(joint_account, index) in model.joint_account_holders">
-                                        <input type="text" v-model="model.joint_account_holders[index].name">
-                                        <button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default">X</button>
-                                    </div>
-
-                                    <button type="button" @click="addRow('joint_account_holders')" class="btn btn-default">Add Detail</button>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="control-label col-md-3">Nominee Updated</label>
-                                    <div class="col-md-9">
-                                        <label class="checkbox-inline"><input type="radio" value="1"> YES</label>
-                                        <label class="checkbox-inline"><input type="radio" value="0"> NO</label>
-                                        <div v-for="(nominee,index) in model.nominees">
-                                            <input type="text" v-model="model.nominees[index].name"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default">X</button>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-12">
+                                            <h3 class="heading">HOLDING ACCOUNTS</h3>
                                         </div>
-                                        <button type="button" @click="addRow('nominees')" class="btn btn-default">Add Detail</button>
+
+                                        <div v-if="!model.financial_account_id">
+
+                                            <div class="col-md-4">
+                                                <label class=" radio-inline">
+                                                    <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Accounts</label>
+                                                </label>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="radio-inline">
+                                                    <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
+                                                </label>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="radio-inline">
+                                                    <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
+                                                </label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="radio-inline">
+                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Accounts</label>
+                                                </label>
+                                            </div>
+
+                                        </div>
+
+                                        <div v-if="model.type=='bank_account'">
+                                            <?php echo view('beyond.finclosure.bank_accounts') ?>
+                                        </div>
+                                        <div v-if="model.type=='demat_account'">
+                                            <?php echo view('beyond.finclosure.demat_accounts') ?>
+                                        </div>
+                                        <div v-if="model.type=='mutual_fund'">
+                                            <?php echo view('beyond.finclosure.mutual_funds') ?>
+                                        </div>
+                                        <div v-if="model.type=='locker'">
+                                            <?php echo view('beyond.finclosure.lockers') ?>
+                                        </div>
+
                                     </div>
                                 </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div v-if="model.type=='bank_account' || model.type=='demat_account'">
 
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
-                                        <button type="button" @click="showModal=false; index = ''" class="btn btn-default btn-block js-submit">Cancel</button>
+                                            <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
+                                                <div class="col-md-offset-4 col-md-8">
+                                                    <div class="input-group">
+                                                        <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any:">
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-adddetail">X</button></span></div>
+                                                </div>
+                                            </div>
 
-                                    </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-4" for="jointaccount">Joint Account Holders, if any:</label>
+                                                <div class="col-md-8">
+                                                    <div class="input-group">
+                                                        <input type="text" class="form-control form-add" id="jointaccount" placeholder="Joint Account Holders, if any:">
+                                                        <span class="input-group-btn">
+                                                            <button type="button" @click="addRow('joint_account_holders')" class="btn btn-default btn-adddetail">+</button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                            <!--<label class="checkbox-inline"><input type="radio" value="1"> YES</label>
+                                            <label class="checkbox-inline"><input type="radio" value="0"> NO</label>-->
+                                            <div v-for="(nominee,index) in model.nominees" class="form-group">
+                                                <div class="col-md-offset-4 col-md-8">
+                                                    <div class="input-group">
+                                                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4" for="nomineeupdate">Nominee Updated</label>
+                                            <div class="col-md-8">
+                                                <div class="input-group">
+                                                    <input type="text" class="form-control form-add" id="nomineeupdate" placeholder="Nominee Updated">
+                                                    <span class="input-group-btn">
+                                                        <button type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail">+</button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-offset-4 col-md-8 margin-top">
+                                            <div class="form-group">
+                                                <button type="submit" class="btn btn-default js-submit">Submit</button>
+                                                <button type="button" @click="showModal=false; index = ''" class="btn btn-default cancle-button js-submit">Cancel</button>
+
+                                            </div>
+                                        </div>
+
                                 </div>
+                                    </div>
                             </form>
-                        </div>
+
 
 
                         <div class="btn-group" v-if="modalTitle=='Delete Account'">

@@ -23,7 +23,7 @@ section#login .btn.btn-default.cancle-button{ background:#666666;
 .form-heading{border: 1px solid #E0E0E0;;border-bottom:none; background:#F3F3F3; padding: 20px;text-transform:uppercase;
   border-radius:4px 4px 0px 0px}
 
-/*.heading-background{background:#f2dede;}
+.heading-background{background:#f2dede;}
 
 .nopadding {
   padding: 0;
@@ -32,8 +32,8 @@ section#login .btn.btn-default.cancle-button{ background:#666666;
   .heading {
     text-align: center;
     //margin-bottom: 20px;
-    text-transform: uppercase;margin:0px;
-
+    text-transform: uppercase;margin:0px;}
+/*
     &:before {
       background: #CED4B1;
       content: '';
@@ -115,7 +115,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 .modal-container {
-  max-width: 600px;
+  max-width: 900px;
   margin: 0px auto;
   padding: 15px 30px 15px 30px;
   background-color: #fff;
@@ -131,7 +131,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 .modal-body {
-  margin: 15px 15px 0px 15px;
+  margin: 15px 15px 0px 15px;max-height:500px; overflow-y:scroll;
 }
 
 .modal-default-button {
@@ -192,6 +192,7 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 
 /***********************************user-page*********************************/
+.form-add{-webkit-border-radius:5px 0px 0px 5px;-moz-border-radius:5px 0px 0px 5px ;border-radius:5px 0px 0px 5px !important;}
 
+.btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
 #user-details-grid .radio-inline{padding-top:0px;}
-
