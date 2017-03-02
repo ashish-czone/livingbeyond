@@ -1,177 +1,179 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
 
-<script type="text/x-template" id="modal-template">
-    <transition name="modal">
-        <div class="modal-mask">
-            <div class="modal-wrapper">
-                <div class="modal-container">
+    <script type="text/x-template" id="modal-template">
+        <transition name="modal">
+            <div class="modal-mask">
+                <div class="modal-wrapper">
+                    <div class="modal-container">
+                        <button type="button " class="close" aria-label="Close">
+                            <span>&times;</span>
+                        </button>
+                        <div class="modal-header">
+                            <slot name="header">
+                                Delete Document
+                            </slot>
+                        </div>
 
-                    <div class="modal-header">
-                        <slot name="header">
-                            Delete Document
-                        </slot>
-                    </div>
+                        <div class="modal-body">
+                            <slot name="body">
+                                Are you sure to delete this document.
+                            </slot>
+                        </div>
 
-                    <div class="modal-body">
-                        <slot name="body">
-                            Are you sure to delete this document.
-                        </slot>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </transition>
-</script>
-<section id="login">
-    <div class="container">
-        <div class="row" id="documents-grid">
-
-            <?php
-            //-- including common side menu
-            echo view('core/users.side_menu');
-            //--
-            ?>
-
-            <div class="col-md-9">
-                <section class="form-heading">
-                    <h4 class="text-center">Dox-e</h4>
-                </section>
-                <form method="POST" @submit.prevent="" class="form-horizontal">
-                    <table class="table table-bordered table-responsive">
-                        <thead>
-                        <tr class="active">
-                            <th>S.No</th>
-                            <th>Title</th>
-                            <th>Type</th>
-                            <th>Image</th>
-                            <th>Update</th>
-                            <th>Delete</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr  v-for="(doc,index) in documents">
-                            <td class="vert-align">@{{ index+1 }}</td>
-                            <td class="vert-align">@{{ doc.title }}</td>
-                            <td class="vert-align">@{{ documentTypes[doc.type] }}</td>
-                            <td class="vert-align">
-
-                                    <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
-                                        <img v-bind:src="path+'/'+doc.file_path" width="100" />
-                                    </div>
-                                    <div v-else>
-                                        @{{ doc.meta_data.extension }}
-                                    </div>
-                            </td>
-                            <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a></td>
-                            <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
-                        </tr>
-                        <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
-                        </tbody>
-                    </table>
-
-
-                <div class="col-md-2 nopadding">
-                    <div class="form-group">
-                        <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
                     </div>
                 </div>
             </div>
+        </transition>
+    </script>
+        <section id="login">
+            <div class="container">
+                <div class="row" id="documents-grid">
 
-            <!--POPUP CODE START---->
-            <div class="col-md-9">
+                    <?php
+                    //-- including common side menu
+                    echo view('core/users.side_menu');
+                    //--
+                    ?>
 
-                <modal v-if="showModal">
-                    <h3 slot="header" class="text-center">@{{modalTitle}}</h3>
+                    <div class="col-md-9">
+                        <section class="form-heading">
+                            <h4 class="text-center">Dox-e</h4>
+                        </section>
+                        <form method="POST" @submit.prevent="" class="form-horizontal">
+                            <table class="table table-bordered table-responsive">
+                                <thead>
+                                <tr class="active">
+                                    <th>S.No</th>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Image</th>
+                                    <th>Update</th>
+                                    <th>Delete</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr  v-for="(doc,index) in documents">
+                                    <td class="vert-align">@{{ index+1 }}</td>
+                                    <td class="vert-align">@{{ doc.title }}</td>
+                                    <td class="vert-align">@{{ documentTypes[doc.type] }}</td>
+                                    <td class="vert-align">
 
-                    <div slot="body">
-                        <p v-if="message" class="text-center">Message</p>
-                        <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'" class="form-horizontal">
+                                        <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
+                                            <img v-bind:src="path+'/'+doc.file_path" width="100" />
+                                        </div>
+                                        <div v-else>
+                                            @{{ doc.meta_data.extension }}
+                                        </div>
+                                    </td>
+                                    <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a></td>
+                                    <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                                </tr>
+                                <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
+                                </tbody>
+                            </table>
 
-                            <div class="form-group">
-                                <label class="control-label col-md-4" for="documenttype">Document Type</label>
-                                <div class=" col-md-8">
-                                    <select name="type" v-model="document.type" class="form-control" id="documenttype">
-                                        <option value="">Select Type</option>
-                                        <option v-for="(documentType,index) in documentTypes" :value="index" >
-                                            @{{documentType}}
-                                        </option>
-                                    </select>
-                                    <p class="errors" v-if="errors.type" class="text-center"> @{{ errors.type[0] }}</p>
-                                </div>
 
-                            </div>
-
-                            <div class="form-group">
-                                <label class="control-label col-md-4" for="title">Title:</label>
-                                <div class="col-md-8">
-                                    <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:" id="title">
-                                    <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
-                                </div>
-
-                            </div>
-
-                             <div class="form-group" v-if="document.file_path">
-                                 <label class="control-label col-md-4" for="file">File:000</label>
-                                 <div class="col-md-8">
-                                     <img v-bind:src="path+'/'+document.file_path" width="100" class="img-bordered" id="file"/>
-                                 </div>
-                             </div>
-
-                            <div class="form-group">
-                                <label class="control-label col-md-4" for="choosefile">Choose File:</label>
-                                <div class="col-md-3">
-                                    <label class="input-group-btn">
-                                        <span class="btn btn-default btn-image">
-                                            <input type="file" id="choosefile" name="file" @change="onFileChange" style="display: none;" multiple/>Browse image
-                                            </span>
-                                    </label>
-                                    <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
-                                </div>
-
-                            </div>
-
-                            <div class="form-group">
-                                <label class="control-label col-md-4">The Epilouge</label>
-                                <div class="col-md-8">
-                                    <label class="radio-inline" for="yes">
-                                    <input type="radio" v-model="document.epilouge" value="yes" id="yes">Yes</label>
-                                    <label class="radio-inline" for="no">
-                                    <input type="radio" v-model="document.epilouge" value="no" id="no">No
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <div class="col-md-offset-4 col-md-8">
-                                    <button type="submit" class="btn btn-default"> Submit</button>
-                                    <button class="btn btn-default cancle-button" @click.prevent="showModal = false"> Cancel</button>
+                            <div class="col-md-2 nopadding">
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
                                 </div>
                             </div>
                         </form>
-
-                        <div class="btn-group">
-                            <div v-if="modalTitle=='Delete Document'">
-                                <label class="control-label"> Are you sure want to delete this document.
-                                </label>
-
-                                <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
-                                <button class="btn btn-default" @click="showModal = false"> Cancel</button>
-
-
-                            </div>
-                        </div>
                     </div>
-                </modal>
+
+                    <!--POPUP CODE START---->
+                    <div class="col-md-9">
+
+                        <modal v-if="showModal">
+                            <h3 slot="header" class="text-center">@{{modalTitle}}</h3>
+
+                            <div slot="body">
+                                <p v-if="message" class="text-center">Message</p>
+                                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'" class="form-horizontal">
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="documenttype">Document Type</label>
+                                        <div class=" col-md-8">
+                                            <select name="type" v-model="document.type" class="form-control" id="documenttype">
+                                                <option value="">Select Type</option>
+                                                <option v-for="(documentType,index) in documentTypes" :value="index" >
+                                                    @{{documentType}}
+                                                </option>
+                                            </select>
+                                            <p class="errors" v-if="errors.type" class="text-center"> @{{ errors.type[0] }}</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="title">Title:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:" id="title">
+                                            <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group" v-if="document.file_path">
+                                        <label class="control-label col-md-4" for="file">File:000</label>
+                                        <div class="col-md-8">
+                                            <img v-bind:src="path+'/'+document.file_path" width="100" class="img-bordered" id="file"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="choosefile">Choose File:</label>
+                                        <div class="col-md-3">
+                                            <label class="input-group-btn">
+                                                <span class="btn btn-default btn-image">
+                                                    <input type="file" id="choosefile" name="file" @change="onFileChange" style="display: none;" multiple/>Browse image
+                                                    </span>
+                                            </label>
+                                            <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">The Epilouge</label>
+                                        <div class="col-md-8">
+                                            <label class="radio-inline" for="yes">
+                                                <input type="radio" v-model="document.epilouge" value="yes" id="yes">Yes</label>
+                                            <label class="radio-inline" for="no">
+                                                <input type="radio" v-model="document.epilouge" value="no" id="no">No
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-md-offset-4 col-md-8">
+                                            <button type="submit" class="btn btn-default"> Submit</button>
+                                            <button class="btn btn-default cancle-button" @click.prevent="showModal = false"> Cancel</button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <div class="btn-group">
+                                    <div v-if="modalTitle=='Delete Document'">
+                                        <label class="control-label"> Are you sure want to delete this document.
+                                        </label>
+
+                                        <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
+                                        <button class="btn btn-default" @click="showModal = false"> Cancel</button>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </modal>
+                    </div>
+                    <!--POPUP CODE END---->
+                </div>
+
+
             </div>
-            <!--POPUP CODE END---->
-        </div>
 
-
-    </div>
-
-</section>
+        </section>
 @stop
 
 @section('script')

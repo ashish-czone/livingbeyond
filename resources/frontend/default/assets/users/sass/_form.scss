@@ -192,8 +192,7 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 
 /***********************************user-page*********************************/
-section#login #user-details-grid form .form-control.form-add{-webkit-border-radius:5px 0px 0px 5px;-moz-border-radius:5px 0px 0px 5px ;border-radius:5px 0px 0px 5px;}
+.form-add{-webkit-border-radius:5px 0px 0px 5px;-moz-border-radius:5px 0px 0px 5px ;border-radius:5px 0px 0px 5px !important;}
+
+.btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
 #user-details-grid .radio-inline{padding-top:0px;}
-
-#user-details-grid .form-group .btn-default.btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px;}
-

@@ -23685,16 +23685,16 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 }
 
 /***********************************user-page*********************************/
-section#login #user-details-grid form .form-control.form-add {
-  border-radius: 5px 0px 0px 5px;
+.form-add {
+  border-radius: 5px 0px 0px 5px !important;
+}
+
+.btn-adddetail {
+  border-radius: 0px 5px 5px 0px !important;
 }
 
 #user-details-grid .radio-inline {
   padding-top: 0px;
-}
-
-#user-details-grid .form-group .btn-default.btn-adddetail {
-  border-radius: 0px 5px 5px 0px;
 }
 
 #subscription-grid .form-group .input-group {
