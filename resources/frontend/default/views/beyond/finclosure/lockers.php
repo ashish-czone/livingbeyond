@@ -2,7 +2,7 @@
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Name of the Bank/Vault Agency:</label>
                                     <div class="col-md-9">
-                                        <input type="text" v-model="model.locker.bank_model_agency" name="Name of the Bank/Vault Agency" placeholder="Name of the Bank/Vault Agency:" class="form-control">
+                                        <input type="text" v-model="model.locker.bank_locker_agency" name="Name of the Bank/Vault Agency" placeholder="Name of the Bank/Vault Agency:" class="form-control">
                                     </div>
                                 </div>
                                 <div class="form-group">

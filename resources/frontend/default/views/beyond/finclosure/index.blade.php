@@ -144,8 +144,8 @@
                                 <div class="form-group">
                                     <label class="control-label col-md-3">Nominee Updated</label>
                                     <div class="col-md-9">
-                                        <label class="checkbox-inline"><input type="radio" value="1"> YES</label>
-                                        <label class="checkbox-inline"><input type="radio" value="0"> NO</label>
+                                        <label class="checkbox-inline"><input type="radio" value="1">YES</label>
+                                        <label class="checkbox-inline"><input type="radio" value="0">NO</label>
                                         <div v-for="(nominee,index) in model.nominees">
                                             <input type="text" v-model="model.nominees[index].name"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default">X</button>
                                         </div>
@@ -169,8 +169,8 @@
                                 <label class="control-label"> Are you sure want to delete this account.
                                 </label>
 
-                                <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
-                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
+                                <button class="btn btn-default" @click="deleteFinclosure" >Ok</button>
+                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" >Cancel</button>
 
 
                             </div>
