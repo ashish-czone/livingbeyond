@@ -1,0 +1,12 @@
+<?php
+namespace Beyond\Investments\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class CorporateDeposit extends Model
+{
+    protected $table = 'investments_corporate_deposits';
+    protected $primaryKey = 'corporate_deposit_id';
+    public $timestamps = false;
+    protected $fillable = ['investment_id', 'corporate_name', 'holder_name', 'booking_date', 'maturity_date'];
+}

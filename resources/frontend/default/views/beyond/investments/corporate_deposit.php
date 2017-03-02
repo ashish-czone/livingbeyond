@@ -1,87 +1,127 @@
 <fieldset>
     <div class="row">
-        <!--<div class="col-md-12">
-            <div class="text-center">
-                <h4 class=" text-center form-heading-top">Corporate Deposits:</h4>
-            </div>
-        </div>-->
+
+        <!----------  MODES   ---------->
         <div class="form-group">
-            <label class="control-label col-md-3" for="mode">
-                Mode:
-            </label>
+            <label class="control-label col-md-3">Mode: </label>
             <div class="col-md-9">
-                <select class="form-control" id="mode">
-                    <option>Select Service Provider Type:</option>
-                    <option>Savings</option>
-                    <option>Current</option>
-                    <option>Overdraft</option>
-                    <option>Cash Credit</option>
+                <input type="radio" value="demat" id="online" v-model="model.corporate_deposit.mode_type"><label for="online">Demat</label>
+                <input type="radio" value="physical" id="physical" v-model="model.corporate_deposit.mode_type"><label for="physical">Physical</label>
+            </div>
+        </div>
+
+        <div class="form-group margin-top" v-if="model.corporate_deposit.mode_type=='demat'">
+            <label class="control-label col-md-3" for="nameofthebank">Demat</label>
+            <div class="col-md-9">
+                <select class="form-control" v-model="model.corporate_deposit.financial_account">
+                    <option value="0">Select Demat</option>
+                    <option v-for="demat in demats" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
                 </select>
             </div>
         </div>
+
+        <div class="form-group margin-top" v-if="model.corporate_deposit.mode_type=='physical'">
+            <label class="control-label col-md-3" for="nameofthebank">Stored At/With</label>
+            <div class="col-md-9">
+                <select class="form-control" v-model="model.corporate_deposit.financial_account">
+                    <option value="0">Select Locker/Vault</option>
+                    <option v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency }}</option>
+                </select>
+                <select class="form-control" v-model="model.corporate_deposit.consultant">
+                    <option value="0">Select Consultant</option>
+                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
+                </select>
+                <input placeholder="Other" type="text" class="form-control"  v-model="model.corporate_deposit.stored_other">
+            </div>
+        </div>
+        <!----------  MODES   ---------->
+
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate:</label>
             <div class="col-md-9">
-                <input type="text" name="nameofthecorporate" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control">
+                <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control">
             </div>
         </div>
-        <div class="form-group">
-            <label class="control-label col-md-3" for="certificatedeposit">
-                Certificate/Deposit No:
-            </label>
-            <div class="col-md-9">
-                <div class="form-group multiple-form-group input-group">
-                    <div class="input-group-btn input-group-select">
-                        <input type="hidden" class="input-group-select-val" name="certificatedeposit"  id="certificatedeposit">
+
+
+        <div v-for="(certi,index) in model.corporate_deposit.certificates">
+            <div class="form-group">
+                <label class="control-label col-md-3" for="certificatedeposit">
+                    Certificate/Deposit No:
+                </label>
+                <div class="col-md-9">
+                    <div class="form-group multiple-form-group input-group">
+                        <div class="input-group-btn input-group-select">
+                            <input type="hidden" class="input-group-select-val" name="certificatedeposit"  id="certificatedeposit">
+                        </div>
+                        <input type="text" v-model="model.corporate_deposit.certificates[index].certificate_number" name="certificatedeposit" class="form-control">
+                        <span class="input-group-btn">
+                                <!--<button type="button" class="btn btn-success btn-add">+</button>-->
+                            </span>
                     </div>
-                    <input type="text" name="certificatedeposit" class="form-control">
-                    <span class="input-group-btn">
-                            <button type="button" class="btn btn-success btn-add">+</button>
-                        </span>
-                </div>
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="control-label col-md-3" for="certificateamount">
-                Certificate Amount:
-            </label>
-            <div class="col-md-9">
-                <div class="form-group multiple-form-group input-group">
-                    <div class="input-group-btn input-group-select">
-                        <input type="hidden" class="input-group-select-val" name="certificateamount" id="certificateamount">
-                    </div>
-                    <input type="text" name="certificateamount" class="form-control">
-                    <span class="input-group-btn">
-                            <button type="button" class="btn btn-success btn-add">+</button>
-                        </span>
                 </div>
             </div>
 
+            <div class="form-group">
+                <label class="control-label col-md-3" for="certificateamount">
+                    Certificate Amount:
+                </label>
+                <div class="col-md-9">
+                    <div class="form-group multiple-form-group input-group">
+                        <div class="input-group-btn input-group-select">
+                            <input type="hidden" class="input-group-select-val" name="certificateamount" id="certificateamount">
+                        </div>
+                        <input type="text" v-model="model.corporate_deposit.certificates[index].amount" name="certificateamount" class="form-control">
+                        <span class="input-group-btn">
+                                <button v-if="index==(model.corporate_deposit.certificates.length-1)" @click="addCertificate()" type="button" class="btn btn-success btn-add">+</button>
+
+                            <button v-if="index<(model.corporate_deposit.certificates.length-1)" @click="removeCertificate()" type="button" class="btn btn-danger btn-add">X</button>
+
+                            </span>
+                    </div>
+                </div>
+
+            </div>
         </div>
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofdepositholder"> Name of Deposit Holder:</label>
             <div class="col-md-9">
-                <input type="text" name="'nameofdepositholder" id="nameofdepositholder" placeholder="Name of Deposit Holder:" class="form-control">
+                <input type="text" v-model="model.corporate_deposit.holder_name" id="nameofdepositholder" placeholder="Name of Deposit Holder:" class="form-control">
             </div>
         </div>
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofbooking">Date of Booking:</label>
             <div class="col-md-9">
-                <input type="text" id="dateofbooking" placeholder="Date of Booking:" name="dateofbooking" class="form-control">
+                <input type="text" v-model="model.corporate_deposit.booking_date" id="dateofbooking" placeholder="Date of Booking:" class="form-control">
             </div>
         </div>
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity:</label>
             <div class="col-md-9">
-                <input type="text" id="dateofmaturity" name="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
+                <input type="text" v-model="model.corporate_deposit.maturity_date" id="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
             </div>
         </div>
-        <div class="form-group">
-            <label class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
-            <div class="col-md-9">
-                <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
-                <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
+
+        <!----  NOMINEES ----->
+
+        <div v-for="(nominee,index) in model.nominees" class="form-group">
+            <label v-if="index<(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
+
+            <div class="col-md-9" v-bind:class="[index==(model.nominees.length-1) ? 'col-md-offset-3' : '']">
+                <div class="input-group">
+                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
+                    <span class="input-group-btn">
+                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-danger btn-adddetail">X</button>
+                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail">+</button>
+
+                    </span>
+                </div>
             </div>
         </div>
+
+
+
+        <!----  NOMINEES ----->
+
     </div>
 </fieldset>

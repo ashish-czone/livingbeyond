@@ -1,6 +1,13 @@
 <?php
     namespace Beyond\Investments\Services;
 
+    use Beyond\Investments\Models\Investment;
+    use Beyond\Investments\Models\FixedDeposit;
+    use Beyond\Investments\Models\Mode;
+    use Beyond\Investments\Models\Nominee;
+    use Beyond\Investments\Models\CorporateDeposit;
+    use Beyond\Investments\Models\CorporateCertificate;
+
     class InvestmentService
     {
         const FixedDeposit                  =   'fixed_deposit';
@@ -40,5 +47,90 @@
                     self::Others                    => 'Others'
                 ];
         }
+
+        public function save(array $data)
+        {
+            $investment = new Investment();
+            $investment->fill($data);
+            $investment->save();
+            $data['investment_id'] = $investment->investment_id;
+
+            switch($investment->investment_type)
+            {
+                case 'fixed_deposit':
+                    $fd = new FixedDeposit();
+                    $data['fixed_deposit']['investment_id'] = $data['investment_id'];
+                    $fd->fill($data['fixed_deposit']);
+                    $fd->save();
+                    $this->saveMode($data['fixed_deposit']);
+                    $this->saveNominee($data);
+                    break;
+
+                case 'corporate_deposit':
+                    $cd = new CorporateDeposit();
+                    $data['corporate_deposit']['investment_id'] = $data['investment_id'];
+                    $cd->fill($data['corporate_deposit']);
+                    $cd->save();
+                    $this->saveCorporateCertificates($data['corporate_deposit']);
+                    $this->saveNominee($data);
+                    break;
+
+                case 'bond_debenture':
+
+                    break;
+
+                case 'recurring_deposit':
+                    break;
+            }
+        }
+
+        private function saveCorporateCertificates(array $data)
+        {
+            if(!empty($data['certificates']))
+            {
+                foreach($data['certificates'] as $certi)
+                {
+                    $certificate = isset($certi['certificate_id']) ? CorporateCertificate::findOrFail($certi['certificate_id']) : new CorporateCertificate();
+
+                    $certificate->fill($certi);
+                    $certificate->investment_id = $data['investment_id'];
+                    $certificate->save();
+                }
+            }
+
+            if(!empty($data['delete_certificates']))
+            {
+                Nominee::whereIn('certificate_id', $data['delete_certificates'])->delete();
+            }
+        }
+
+        private function saveNominee(array $data)
+        {
+            if(!empty($data['nominees']))
+            {
+                foreach ($data['nominees'] as $nomi)
+                {
+                    $nominee = isset($nomi['investment_nominee_id']) ? Nominee::findOrFail($nomi['investment_nominee_id']) : new Nominee();
+                    $nominee->fill($nomi);
+                    $nominee->investment_id = $data['investment_id'];
+                    $nominee->save();
+                }
+            }
+
+            if(!empty($data['delete_nominees']))
+            {
+                Nominee::whereIn('investment_nominee_id', $data['delete_nominees'])->delete();
+            }
+        }
+
+        private function saveMode(array $data)
+        {
+            $mode = new Mode();
+            $mode->fill($data);
+            $mode->save();
+
+            return $mode;
+        }
+
 
     }
