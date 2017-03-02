@@ -16,6 +16,7 @@
                     </div>
 
                     <div class="modal-body">
+
                         <slot name="body">
 
                         </slot>
@@ -89,32 +90,28 @@
                             <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle != 'Delete Account'">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div class="col-md-12">
-                                            <h3 class="heading">HOLDING ACCOUNTS</h3>
-                                        </div>
-
                                 <div v-if="!model.financial_account_id">
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <label class=" radio-inline">
-                                                    <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Accounts</label>
+                                                    <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Account</label>
                                                 </label>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <label class="radio-inline">
                                                     <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
                                                 </label>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <label class="radio-inline">
-                                                    <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
+                                                    <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/ Vaults</label>
                                                 </label>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-3">
                                                 <label class="radio-inline">
-                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Accounts</label>
+                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Mutual Fund</label>
                                                 </label>
                                             </div>
 
@@ -136,13 +133,13 @@
 
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <div v-if="model.type=='bank_account' || model.type=='demat_account'">
+                                        <div  class="form-group" v-if="model.type=='bank_account' || model.type=='demat_account'">
 
                                             <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
                                                 <div class="col-md-offset-4 col-md-8">
                                                     <div class="input-group">
                                                         <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any:">
-                                                        <span class="input-group-btn"><button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-adddetail">X</button></span></div>
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-adddetail"><span aria-hidden="true">&times;</span></button></span></div>
                                                 </div>
                                             </div>
 
@@ -165,7 +162,7 @@
                                                 <div class="col-md-offset-4 col-md-8">
                                                     <div class="input-group">
                                                         <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button></span>
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail"><span aria-hidden="true">&times;</span></button></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -238,7 +235,7 @@
             showPopUp: function () {
                 this.errors={};
                 this.reset();
-                this.modalTitle = 'Add Account';
+                this.modalTitle = 'Add Holding Account';
                 this.showModal=true;
 
             },

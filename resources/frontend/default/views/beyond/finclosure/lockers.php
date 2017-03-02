@@ -1,5 +1,5 @@
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-12 add-holding-margin-top">
                 <div class="form-group">
                     <label class="control-label col-md-4" for="name-of-the-bank">Name of the Bank/Vault Agency:</label>
                     <div class="col-md-8">

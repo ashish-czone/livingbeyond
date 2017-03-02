@@ -127,11 +127,11 @@ section#login .Remember-margin-left{ margin-left:10px;}
 
 .modal-header h3 {
   margin-top: 0;
-  color: #666666;
+  color: #666666;text-transform: uppercase;
 }
 
 .modal-body {
-  margin: 15px 15px 0px 15px;max-height:500px; overflow-y:scroll;
+  margin: 15px 15px 0px 15px;height:500px; overflow: auto;
 }
 
 .modal-default-button {
@@ -196,3 +196,9 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 .btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
 #user-details-grid .radio-inline{padding-top:0px;}
+
+.add-holding-margin-top{margin-top:40px;}
+
+
+
+
