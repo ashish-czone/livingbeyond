@@ -23,15 +23,24 @@
         <div class="form-group margin-top" v-if="model.bond_debenture.mode_type=='physical'">
             <label class="control-label col-md-3" for="nameofthebank">Stored At/With</label>
             <div class="col-md-9">
-                <select class="form-control" v-model="model.bond_debenture.financial_account">
+                <select class="form-control" v-model="physical_account_type">
+                    <option value="">Select Account Type</option>
+                    <option value="locker">Bank Locker</option>
+                    <option value="consultant">Consultant</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <select v-if="physical_account_type=='locker'" class="form-control" @change="setFinancialAccount(model.bond_debenture, $event)">
                     <option value="0">Select Locker/Vault</option>
                     <option v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency }}</option>
                 </select>
-                <select class="form-control" v-model="model.bond_debenture.consultant">
+
+                <select v-if="physical_account_type=='consultant'" class="form-control" v-model="model.bond_debenture.consultant">
                     <option value="0">Select Consultant</option>
                     <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
                 </select>
-                <input placeholder="Other" type="text" class="form-control"  v-model="model.bond_debenture.stored_other">
+
+                <input v-if="physical_account_type=='other'" placeholder="Other" type="text" class="form-control"  v-model="model.bond_debenture.stored_other">
             </div>
         </div>
         <!----------  MODES   ---------->

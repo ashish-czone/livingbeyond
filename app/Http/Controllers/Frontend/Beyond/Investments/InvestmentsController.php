@@ -9,6 +9,7 @@
     use Beyond\Investments\Requests\InvestmentRequest;
     use Beyond\Finclosure\Models\Locker;
     use Beyond\Consultants\Models\Consultant;
+    use Beyond\Finclosure\Models\MutualFund;
 
     class InvestmentsController extends FrontendController
     {
@@ -26,7 +27,8 @@
             $lockers = Locker::select('financial_account_id', 'bank_locker_agency')->get();
             $consultants = Consultant::select('consultant_id', 'name')->get();
             $demats = DematAccount::select('financial_account_id', 'depository')->get();
-            return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants', 'demats'));
+            $mutual_funds = MutualFund::select('financial_account_id', 'organisation_name')->get();
+            return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants', 'demats', 'mutual_funds'));
         }
 
         public function edit(Investment $investment_id)

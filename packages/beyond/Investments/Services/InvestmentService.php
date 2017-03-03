@@ -7,6 +7,21 @@
     use Beyond\Investments\Models\Nominee;
     use Beyond\Investments\Models\CorporateDeposit;
     use Beyond\Investments\Models\CorporateCertificate;
+    use Beyond\Investments\Models\BondDebenture;
+    use Beyond\Investments\Models\NPS;
+    use Beyond\Investments\Models\NSC;
+    use Beyond\Investments\Models\Other;
+    use Beyond\Investments\Models\PF;
+    use Beyond\Investments\Models\RecurringDeposit;
+    use Beyond\Investments\Models\EquityListed;
+    use Beyond\Investments\Models\EquityUnlisted;
+    use Beyond\Investments\Models\MutualFund;
+    use Beyond\Investments\Models\CreditCard;
+    use Beyond\Investments\Models\LoanGiven;
+    use Beyond\Investments\Models\LoanTaken;
+    use Beyond\Investments\Models\InsuranceProduct;
+
+
 
     class InvestmentService
     {
@@ -53,13 +68,13 @@
             $investment = new Investment();
             $investment->fill($data);
             $investment->save();
+            $data[$data['investment_type']]['investment_id'] = $investment->investment_id;
             $data['investment_id'] = $investment->investment_id;
 
             switch($investment->investment_type)
             {
                 case 'fixed_deposit':
                     $fd = new FixedDeposit();
-                    $data['fixed_deposit']['investment_id'] = $data['investment_id'];
                     $fd->fill($data['fixed_deposit']);
                     $fd->save();
                     $this->saveMode($data['fixed_deposit']);
@@ -68,7 +83,6 @@
 
                 case 'corporate_deposit':
                     $cd = new CorporateDeposit();
-                    $data['corporate_deposit']['investment_id'] = $data['investment_id'];
                     $cd->fill($data['corporate_deposit']);
                     $cd->save();
                     $this->saveCorporateCertificates($data['corporate_deposit']);
@@ -76,11 +90,94 @@
                     break;
 
                 case 'bond_debenture':
-
+                    $bd = new BondDebenture();
+                    $bd->fill($data['bond_debenture']);
+                    $bd->save();
+                    $this->saveCorporateCertificates($data['bond_debenture']);
+                    $this->saveNominee($data);
                     break;
 
                 case 'recurring_deposit':
+                    $rd = new RecurringDeposit();
+                    $rd->fill($data['recurring_deposit']);
+                    $rd->save();
+                    $this->saveMode($data['recurring_deposit']);
+                    $this->saveNominee($data);
                     break;
+
+                case 'equity_shares_listed':
+                    $esl = new EquityListed();
+                    $esl->fill($data['equity_shares_listed']);
+                    $esl->save();
+                    break;
+
+                case 'equity_shares_unlisted':
+                    $esu = new EquityUnlisted();
+                    $esu->fill($data['equity_shares_unlisted']);
+                    $esu->save();
+                    $this->saveMode($data['equity_shares_unlisted']);
+                    break;
+
+                case 'mutual_fund':
+                    $mf = new MutualFund();
+                    $mf->fill($data['mutual_fund']);
+                    $mf->save();
+                    $this->saveMode($data['mutual_fund']);
+                    $this->saveNominee($data);
+                    break;
+
+                case 'credit_card':
+                    $cc = new CreditCard();
+                    $cc->fill($data['credit_card']);
+                    $cc->save();
+                    break;
+
+                case 'loan_given':
+                    $lg = new LoanGiven();
+                    $lg->fill($data['loan_given']);
+                    $lg->save();
+                     break;
+
+                case 'loan_taken':
+                    $lt = new LoanTaken();
+                    $lt->fill($data['loan_taken']);
+                    $lt->save();
+                    break;
+
+                case 'insurance_product':
+                    $ip = new InsuranceProduct();
+                    $ip->fill($data['insurance_product']);
+                    $ip->save();
+                    $this->saveMode($data['insurance_product']);
+                    $this->saveNominee($data);
+                    break;
+
+                case 'nsc':
+                    $nsc = new NSC();
+                    $nsc->fill($data['nsc']);
+                    $nsc->save();
+                    break;
+
+                case 'nps':
+                    $nps = new NPS();
+                    $nps->fill($data['nps']);
+                    $nps->save();
+                    break;
+
+                case 'pf':
+                    $pf = new PF();
+                    $pf->fill($data['pf']);
+                    $pf->save();
+                    break;
+
+                case 'other':
+                    $other = new Other();
+                    $other->fill($data['other']);
+                    $other->save();
+                    break;
+
+                default:
+
             }
         }
 
@@ -131,6 +228,4 @@
 
             return $mode;
         }
-
-
     }

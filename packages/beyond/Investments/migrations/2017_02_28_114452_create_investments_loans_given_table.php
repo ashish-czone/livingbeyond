@@ -19,7 +19,7 @@ class CreateInvestmentsLoansGivenTable extends Migration
             $table->string('borrower_name', 50);
             $table->float('amount_due');
             $table->date('date_of_giving_loan');
-            $table->decimal('rate_of_interest',3,3);
+            $table->decimal('rate_of_interest',4,2);
             $table->string('rate_pa_pm', 5)->comment('pa- per annum, pm- per month');
             $table->string('interest_calculation_method')->comment('simple, compound');
         });

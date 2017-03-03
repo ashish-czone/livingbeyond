@@ -84,19 +84,19 @@
                                 <div v-if="model.investment_type=='equity_shares_unlisted'">
                                     <?php echo view('beyond.investments.equity_shares_unlisted'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='mutual_funds'">
+                                <div v-if="model.investment_type=='mutual_fund'">
                                     <?php echo view('beyond.investments.mutual_funds'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='credit_cards'">
+                                <div v-if="model.investment_type=='credit_card'">
                                     <?php echo view('beyond.investments.credit_cards'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='loans_given'">
+                                <div v-if="model.investment_type=='loan_given'">
                                     <?php echo view('beyond.investments.loans_given'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='loans_taken'">
+                                <div v-if="model.investment_type=='loan_taken'">
                                     <?php echo view('beyond.investments.loans_taken'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='insurance_products'">
+                                <div v-if="model.investment_type=='insurance_product'">
                                     <?php echo view('beyond.investments.insurance_products'); ?>
                                 </div>
                                 <div v-if="model.investment_type=='nsc'">
@@ -108,7 +108,7 @@
                                 <div v-if="model.investment_type=='nps'">
                                     <?php echo view('beyond.investments.nps'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='others'">
+                                <div v-if="model.investment_type=='other'">
                                     <?php echo view('beyond.investments.others'); ?>
                                 </div>
 
@@ -155,20 +155,51 @@
             mode_type: 'demat',
             certificates: [{certificate_number: '', amount: 0}]
         },
-        recurring_deposit:{},
-        equity_share_listed:{},
-        equity_share_unlisted:{},
-        mutual_fund:{},
-        credit_card:{},
-        loan_given:{},
-        load_taken:{},
-        insurance_product:{},
+        recurring_deposit:{
+            bank_name:'',
+            mode_type: 'online',
+            consultant: '0',
+            financial_account: '0'
+        },
+        equity_shares_listed:{
+            demat_account_number: ''
+        },
+        equity_shares_unlisted:{
+            mode_type: 'online',
+            consultant: '0',
+            financial_account: '0'
+        },
+        mutual_fund:{
+            mode_type: 'online',
+            consultant: '0',
+            financial_account: '0'
+        },
+        credit_card:{
+            issuer_bank:''
+        },
+        loan_given:{
+            interest_calculation_method:'simple',
+            rate_pa_pm:'pm'
+        },
+        loan_taken:{
+            interest_calculation_method:'simple',
+            rate_pa_pm:'pm'
+        },
+        insurance_product:{
+            mode_type: 'online',
+            consultant: '0',
+            financial_account: '0',
+            service_provider_personnel:'',
+
+        },
         nps:{},
-        pf:{},
+        pf:{
+            pf_type:''
+        },
         nsc:{},
-        others:{},
+        other:{},
         delete_nominees:[],
-        nominees:[{name:''}]
+        nominees:[{name:''}],
     };
 
     var app = new gridComponent({
@@ -185,13 +216,22 @@
             lockers: {!! json_encode($lockers) !!},
             consultants: {!! json_encode($consultants) !!},
             demats: {!! json_encode($demats) !!},
+            mutual_funds: {!! json_encode($mutual_funds) !!},
             saveUrl: '{!! route("investments.save"); !!}',
             updateUrl: '{!! route("investments.update", "INVESTMENT-ID"); !!}',
             editUrl: '{!! route("investments.edit", "INVESTMENT-ID"); !!}',
             deleteUrl: '{!! route("investments.delete", "INVESTMENT-ID"); !!}',
+            online_account_type:'',
+            physical_account_type:''
         },
 
         methods: {
+
+            setFinancialAccount: function(modelObj, eve){
+                //console.log(eve.target.value, ' - ', modelObj);
+                modelObj.financial_account = eve.target.value;
+
+            },
 
             saveInvestment: function(investment_id){
                 if(this.model.investment_type)
