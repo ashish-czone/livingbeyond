@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-
+define('CALLED_VIA_API', true);
 include_once('api/users.php');
 include_once('api/tickets.php');
 include_once('api/notifications.php');
