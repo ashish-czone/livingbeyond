@@ -23586,14 +23586,19 @@ section#login .Remember-margin-left {
 .modal-container {
   max-width: 900px;
   margin: 0px auto;
-  padding: 15px 30px 15px 30px;
+  padding: 30px 30px 30px 30px;
   background-color: #fff;
   border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.33);
   -webkit-transition: all .3s ease;
   transition: all .3s ease;
   font-family: Helvetica, Arial, sans-serif;
-  border: 1px solid #f79036;
+  /*border: 1px solid #f79036;*/
+}
+
+.modal-header {
+  padding: 15px 15px 0px 15px;
+  border: none;
 }
 
 .modal-header h3 {
@@ -23603,9 +23608,11 @@ section#login .Remember-margin-left {
 }
 
 .modal-body {
-  margin: 15px 15px 0px 15px;
+  margin: 0px 15px 0px 15px;
   height: 500px;
   overflow: auto;
+  border: 1px solid #E0E0E0;
+  padding: 30px 15px;
 }
 
 .modal-default-button {
@@ -23694,49 +23701,22 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
   border-radius: 0px 5px 5px 0px !important;
 }
 
+.btn.btn-default.btn-cancle {
+  background: #666666 !important;
+  border-radius: 0px 5px 5px 0px !important;
+}
+
 #user-details-grid .radio-inline {
   padding-top: 0px;
 }
 
 .add-holding-margin-top {
-  margin-top: 40px;
+  margin-top: 30px;
 }
 
-/*============================================scroll=================================================*/
-.scrollbar {
-  margin-left: 30px;
-  float: left;
-  height: 300px;
-  width: 65px;
-  background: #F5F5F5;
-  overflow-y: scroll;
-  margin-bottom: 25px;
-}
-
-.force-overflow {
-  min-height: 500px;
-  width: 100%;
-}
-
-#wrapper {
-  text-align: center;
-  width: 100%;
-  margin: auto;
-}
-
-#style-4::-webkit-scrollbar-track {
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-  background-color: #F5F5F5;
-}
-
-#style-4::-webkit-scrollbar {
-  width: 10px;
-  background-color: #F5F5F5;
-}
-
-#style-4::-webkit-scrollbar-thumb {
-  background-color: #000000;
-  border: 2px solid #555555;
+#documents-grid .modal-body {
+  height: 355px;
+  overflow: auto;
 }
 
 #subscription-grid .form-group .input-group {

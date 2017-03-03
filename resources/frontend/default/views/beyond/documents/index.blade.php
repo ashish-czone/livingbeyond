@@ -10,9 +10,9 @@
                             <span>&times;</span>
                         </button>
                         <div class="modal-header">
-                            <slot name="header">
-                                Delete Document
-                            </slot>
+                            <section class="form-heading">
+                                <h4 class="text-center">ADD DOCUMENT</h4>
+                            </section>
                         </div>
 
                         <div class="modal-body">
@@ -153,14 +153,15 @@
                                     </div>
                                 </form>
 
-                                <div class="btn-group">
-                                    <div v-if="modalTitle=='Delete Document'">
-                                        <label class="control-label"> Are you sure want to delete this document.
+                                <div class="col-md-12">
+
+                                    <div v-if="modalTitle=='Delete Document'" class="form-group">
+                                        <label class="control-label col-md-12 text-center"> Are you sure want to delete this document.
                                         </label>
-
-                                        <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
-                                        <button class="btn btn-default" @click="showModal = false"> Cancel</button>
-
+                                        <div class="col-md-12 text-center margin-top">
+                                            <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
+                                            <button class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
+                                        </div>
 
                                     </div>
                                 </div>

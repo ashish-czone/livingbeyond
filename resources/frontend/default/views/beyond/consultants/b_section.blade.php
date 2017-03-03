@@ -6,11 +6,13 @@
         <div class="modal-mask">
             <div class="modal-wrapper">
                 <div class="modal-container">
-
+                    <button type="button " class="close" aria-label="Close">
+                        <span>&times;</span>
+                    </button>
                     <div class="modal-header">
-                        <slot name="header">
-                            Delete Document
-                        </slot>
+                        <section class="form-heading">
+                            <h4 class="text-center">ADD CONSULTANT</h4>
+                        </section>
                     </div>
 
                     <div class="modal-body">
@@ -35,7 +37,9 @@
             ?>
 
             <div class="col-md-9" id="b_section">
-                <div class="col-md-12"> <h3 class="heading">Consultants</h3></div>
+                <section class="form-heading">
+                    <h4 class="text-center">ADD CONSULTANT</h4>
+                </section>
 
                 <table class="table table-bordered table-responsive">
                     <thead>
@@ -77,99 +81,90 @@
                     <div slot="body">
 
                         <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Consultant'">
-                            <table border="1" class="table table-bordered table-responsive">
-                                <tbody>
-                                <tr>
-                                    <td>
-                                        <div class="text-center"><h4 class=" text-center form-heading-top">Details</h4></div>
-                                        <div v-if="errors">
-                                            <div v-for="(error,index) in errors">
-                                                <p v-if="error"> @{{ error[0] }}</p>
-                                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+
+                                    <div v-if="errors" class="col-md-12">
+                                        <div v-for="(error,index) in errors">
+                                            <p v-if="error" class="alert alert-danger"> "@{{ error[0] }}"</p>
                                         </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
+                                    </div>
+                                    <div class="form-group margin-top">
+                                        <label class="control-label col-md-4" for="service_provider">Service Provider Type:</label>
+                                        <div class="col-md-8">
+                                            <select class="form-control" v-model="obj.service_provider" id="service_provider">
+                                                <option value="">Select Service Provider Type</option>
+                                                <option value="consultant">Consultants</option>
+                                                <option value="professional">Professionals</option>
+                                                <option value="advisor">Advisors</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="name">Name:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.name" name="Name" placeholder="Name:" class="form-control" id="name">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="designation">Designation:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.designation" name="designation" placeholder="Designation:" class="form-control" id="designation">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="regulatory-membership">Regulatory Membership No/Code:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.regulatory_membership_number" name="Regulatory Membership No/Code" placeholder="Regulatory Membership No/Code:" class="form-control" id="regulatory-membership">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="firm-name">Firm/Organisation Name:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.organisation_name" name="firm-name" placeholder="Firm/Organisation Name:" class="form-control" id="firm-name">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="office-address">Office Address:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.office_address" name="office-address" placeholder="Office Address:" class="form-control" id="office-address">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="mobile-no">Mobile No:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.mobile" name="mobile-no" placeholder="Mobile No:" class="form-control" id="mobile-no">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="fixed-landline">Fixed Landline No:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.landline" name="fixed-landline" placeholder="Fixed Landline No:" class="form-control" id="fixed-landline">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="official-mail">Official Mail ID:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.office_email" name="official-mail" placeholder="Official Mail ID:" class="form-control" id="official-mail">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4" for="personal-mail">Personal Mail ID:</label>
+                                        <div class="col-md-8">
+                                            <input type="text" v-model="obj.personal_email" name="personal-mail" placeholder="Personal Mail ID:" class="form-control" id="personal-mail">
+                                        </div>
+                                    </div>
+
+                                    <div class=" col-md-offset-4 col-md-8">
                                         <div class="form-group margin-top">
-                                            <label class="control-label col-md-3">Service Provider Type:</label>
-                                            <div class="col-md-9">
-                                                <select class="form-control" v-model="obj.service_provider">
-                                                    <option value="">Select Service Provider Type</option>
-                                                    <option value="consultant">Consultants</option>
-                                                    <option value="professional">Professionals</option>
-                                                    <option value="advisor">Advisors</option>
-                                                </select>
-                                            </div>
+                                            <button type="submit" class="btn btn-default js-submit">Submit</button>
+                                            <button type="button" class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
                                         </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Name:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.name" name="Name" placeholder="Name:" class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Designation:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.designation" name="Designation" placeholder="Designation:" class="form-control">
-                                            </div>
-                                        </div>
+                                    </div>
 
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Regulatory Membership No/Code:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.regulatory_membership_number" name="Regulatory Membership No/Code" placeholder="Regulatory Membership No/Code:" class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Firm/Organisation Name:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.organisation_name" name="Firm/Organisation Name" placeholder="Firm/Organisation Name:" class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Office Address:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.office_address" name="Office Address" placeholder="Office Address:" class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Mobile Phone No:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.mobile" name="Mobile Phone No" placeholder="Mobile Phone No:" class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Fixed Landline No:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.landline" name="Fixed Landline No" placeholder="Fixed Landline No:" class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Official Mail ID:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.office_email" name="Official Mail ID" placeholder="Official Mail ID:" class="form-control">
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="control-label col-md-3">Personal Mail ID:</label>
-                                            <div class="col-md-9">
-                                                <input type="text" v-model="obj.personal_email" name="Personal Mail ID" placeholder="Personal Mail ID:" class="form-control">
-                                            </div>
-                                        </div>
-                                    </td>
-                                <tr>
-                                    <td>
-
-                                        <div class=" col-md-offset-3 col-md-3">
-                                            <div class="form-group margin-top">
-                                                <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
-                                                <button type="button" class="btn btn-default" @click="showModal = false"> Cancel</button>
-                                            </div>
-                                        </div>
-                                    </td></tr>
-                                </tbody>
-                            </table>
+                                </div>
+                            </div>
 
                         </form>
 
