@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="col-md-12">
+    <div class="col-md-12 add-holding-margin-top">
         <div class="form-group">
             <label class="control-label col-md-4" for="name-of-organisation">Name of the Organisation:</label>
             <div class="col-md-8">

@@ -1,3 +1,7 @@
+a{color:#f79036;
+&:hover{color:#f79036;}
+}
+
 .inner-layout-style{ background:#fff; /*background:#F2F5E5;*/}
 .form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/;}
 
@@ -86,7 +90,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
              }
                 .login{ margin-left: 5px; padding: 6px;
 
-                       a{ color: #013490;}
+                       a{ color: #f79036;}
                         &:hover{ color:#013490}
                       }
 
@@ -117,21 +121,24 @@ section#login .Remember-margin-left{ margin-left:10px;}
 .modal-container {
   max-width: 900px;
   margin: 0px auto;
-  padding: 15px 30px 15px 30px;
+  padding: 30px 30px 30px 30px;
   background-color: #fff;
   border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
   transition: all .3s ease;
-  font-family: Helvetica, Arial, sans-serif; border: 1px solid #f79036;
+  font-family: Helvetica, Arial, sans-serif; /*border: 1px solid #f79036;*/
 }
 
-.modal-header h3 {
-  margin-top: 0;
-  color: #666666;
+.modal-header  {padding:15px 15px 0px 15px;border: none;
+  h3
+  {margin-top: 0;
+    color: #666666;text-transform: uppercase;
+  }
+
 }
 
 .modal-body {
-  margin: 15px 15px 0px 15px;max-height:500px; overflow-y:scroll;
+  margin: 0px 15px 0px 15px;height:500px; overflow: auto;border:1px solid #E0E0E0;padding: 30px 15px;
 }
 
 .modal-default-button {
@@ -192,7 +199,17 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 
 /***********************************user-page*********************************/
+#login .fa.fa-plus,#login .fa.fa-minus{font-size:9px;}
+
 .form-add{-webkit-border-radius:5px 0px 0px 5px;-moz-border-radius:5px 0px 0px 5px ;border-radius:5px 0px 0px 5px !important;}
 
 .btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
+.btn.btn-default.btn-cancle{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
+
 #user-details-grid .radio-inline{padding-top:0px;}
+
+.add-holding-margin-top{margin-top:30px;}
+
+
+
+#documents-grid .modal-body{ height:355px;overflow: auto;}

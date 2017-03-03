@@ -1,5 +1,5 @@
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 add-holding-margin-top">
         <div class="form-group">
             <label class="control-label col-md-4">Depository:</label>
             <div class="col-md-8">
@@ -7,9 +7,9 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-4" for="depository-participant-name">Depository Participant (DP) Name:</label>
+            <label class="control-label col-md-4" for="depository-participant-name">Depository Participant Name:</label>
             <div class="col-md-8">
-                <input type="text" v-model="model.demat_account.depository_participant" name="depository-participant-name" placeholder="Depository Participant (DP) Name:" class="form-control" id="depository-participant-name">
+                <input type="text" v-model="model.demat_account.depository_participant" name="depository-participant-name" placeholder="Depository Participant Name:" class="form-control" id="depository-participant-name">
             </div>
         </div>
         <div class="form-group">
