@@ -61,8 +61,8 @@
 
                                         <div class="col-md-offset-2 col-md-10">
                                             <div class="input-group">
-                                                <input type="text" v-model="user.children[index].child" class="form-control form-add">
-                                                <span class="input-group-btn"><button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-adddetail">X</button></span>
+                                                <input type="text" v-model="user.children[index].child" class="form-control form-add" placeholder="Child Name:">
+                                                <span class="input-group-btn"><button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button></span>
                                             </div>
                                         </div>
                                     </div>
@@ -72,7 +72,7 @@
                                         <div class="col-md-10">
                                             <div class="input-group">
                                                 <input type="text" name="multiple[]" class="form-control form-add" id="childname" placeholder="Child Name:">
-						<span class="input-group-btn"><button @click="add_child" type="button" class="btn btn-default btn-adddetail">+
+						<span class="input-group-btn"><button @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i>
                             </button></span>
                                             </div>
                                         </div>
@@ -101,7 +101,7 @@
                                         <div class="input-group">
                                             <div class="col-md-offset-10 col-md-2">
                                             <span class="input-group-btn">
-                                                <button type="button" class="btn btn-default btn-adddetail pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)">X</button>
+                                                <button type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
                                             </span>
                                             </div>
                                         </div>
@@ -152,7 +152,7 @@
                                         <div class="col-md-10">
                                             <div class="input-group">
                                                 <input type="text" name="confidant_name" class="form-control form-add" id="name" placeholder="Name:">
-                                                <span class="input-group-btn"> <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail">+</button></span>
+                                                <span class="input-group-btn"> <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i> </button></span>
                                             </div>
                                         </div>
                                     </div>

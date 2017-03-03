@@ -1,3 +1,7 @@
+a{color:#f79036;
+&:hover{color:#f79036;}
+}
+
 .inner-layout-style{ background:#fff; /*background:#F2F5E5;*/}
 .form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/;}
 
@@ -86,7 +90,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
              }
                 .login{ margin-left: 5px; padding: 6px;
 
-                       a{ color: #013490;}
+                       a{ color: #f79036;}
                         &:hover{ color:#013490}
                       }
 
@@ -195,6 +199,8 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 
 /***********************************user-page*********************************/
+#login .fa.fa-plus,#login .fa.fa-minus{font-size:9px;}
+
 .form-add{-webkit-border-radius:5px 0px 0px 5px;-moz-border-radius:5px 0px 0px 5px ;border-radius:5px 0px 0px 5px !important;}
 
 .btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}

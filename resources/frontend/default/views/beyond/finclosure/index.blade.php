@@ -58,8 +58,8 @@
                         <td>@{{ accountTypes[account.type] }}</td>
                         <td>@{{ account.account_number }}</td>
                         <td>@{{ account.holder_name }}</td>
-                        <td><a @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
-                        <td><a @click="confirmDelete(index)">delete</a></td>
+                        <td><a @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)" href="#">update</a></td>
+                        <td><a @click="confirmDelete(index)" href="#"><i class="fa fa-fw fa-trash-o"></i></a></td>
                     </tr>
                     <tr v-if="!modelList.length">
                         <td colspan="6">
@@ -84,7 +84,8 @@
 
                         <div v-if="errors">
                             <div v-for="(error,index) in errors">
-                                <p v-if="error"> @{{ error[0] }}</p>
+
+                                <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
                             </div>
                         </div>
 
@@ -141,13 +142,13 @@
 
                                         <div class="row">
                                             <div class="col-md-12">
-                                                <div  class="form-group" v-if="model.type=='bank_account' || model.type=='demat_account'">
+                                                <div  v-if="model.type=='bank_account' || model.type=='demat_account'">
 
                                                     <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
                                                         <div class="col-md-offset-4 col-md-8">
                                                             <div class="input-group">
                                                                 <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any:">
-                                                                <span class="input-group-btn"><button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-cancle"><span aria-hidden="true">&times;</span></button></span></div>
+                                                                <span class="input-group-btn"><button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button></span></div>
                                                         </div>
                                                     </div>
 
@@ -157,7 +158,7 @@
                                                             <div class="input-group">
                                                                 <input type="text" class="form-control form-add" id="jointaccount" placeholder="Joint Account Holders, if any:">
                                                         <span class="input-group-btn">
-                                                            <button type="button" @click="addRow('joint_account_holders')" class="btn btn-default btn-adddetail">+</button>
+                                                            <button type="button" @click="addRow('joint_account_holders')" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                                         </span>
                                                             </div>
                                                         </div>
@@ -170,7 +171,7 @@
                                                     <div class="col-md-offset-4 col-md-8">
                                                         <div class="input-group">
                                                             <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                                                            <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><span aria-hidden="true">&times;</span></button></span>
+                                                            <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button></span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -182,7 +183,7 @@
                                                         <div class="input-group">
                                                             <input type="text" class="form-control form-add" id="nomineeupdate" placeholder="Nominee Updated">
                                                     <span class="input-group-btn">
-                                                        <button type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail">+</button>
+                                                        <button type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                                     </span>
                                                         </div>
                                                     </div>

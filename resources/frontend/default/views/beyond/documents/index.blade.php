@@ -60,7 +60,7 @@
                                     <td class="vert-align">
 
                                         <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
-                                            <img v-bind:src="path+'/'+doc.file_path" width="100" />
+                                            <img v-bind:src="path+'/'+doc.file_path" width="70" height="70" />
                                         </div>
                                         <div v-else>
                                             @{{ doc.meta_data.extension }}

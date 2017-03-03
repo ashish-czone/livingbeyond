@@ -19,7 +19,6 @@
                     <fieldset class="padding-fieldset form-background">
                         <div class="row">
                             <div class="col-md-offset-1 col-md-10">
-                                <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
                                 <div class="form-group">
                                     <label class="control-label col-md-2" for="email">Email:</label>
                                     <div class="col-md-10">

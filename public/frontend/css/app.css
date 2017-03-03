@@ -22583,7 +22583,7 @@ form .form-control {
   line-height: 40px;
   padding: 10px 20px;
   color: #000000;
-  border: 1px solid #CED4B1;
+  border: 1px solid #E0E0E0;
   font-weight: 300;
 }
 
@@ -22919,7 +22919,7 @@ section#screens .slider .slick-dots li.slick-active button {
 }
 
 section#screens .filter a {
-  border: 2px solid #CED4B1;
+  border: 2px solid #cccccc;
   color: #999999;
 }
 
@@ -23387,6 +23387,14 @@ section#features .media.active i.fa {
   background-repeat: no-repeat;
 }
 
+a {
+  color: #f79036;
+}
+
+a:hover {
+  color: #f79036;
+}
+
 .inner-layout-style {
   background: #fff;
   /*background:#F2F5E5;*/
@@ -23550,7 +23558,7 @@ section#login .Remember-margin-left {
 }
 
 .login a {
-  color: #013490;
+  color: #f79036;
 }
 
 .login:hover {
@@ -23693,6 +23701,10 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 }
 
 /***********************************user-page*********************************/
+#login .fa.fa-plus, #login .fa.fa-minus {
+  font-size: 9px;
+}
+
 .form-add {
   border-radius: 5px 0px 0px 5px !important;
 }

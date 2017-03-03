@@ -86,7 +86,7 @@
 
                                     <div v-if="errors" class="col-md-12">
                                         <div v-for="(error,index) in errors">
-                                            <p v-if="error" class="alert alert-danger"> "@{{ error[0] }}"</p>
+                                            <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
                                         </div>
                                     </div>
                                     <div class="form-group margin-top">
