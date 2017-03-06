@@ -34,11 +34,14 @@
             ?>
             <div class="col-md-9">
                 <label class="col-md-3" for="selectInvestment">Select Investment</label>
-                <div class="col-md-6">
+                <div class="col-md-3">
                     <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment">
                         <option value="">Select Investment Type:</option>
                         <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
                     </select>
+                </div>
+                <div class="col-md-3">
+                    <button @click="showPopUp" class="btn btn-default" type="button">Add New</button>
                 </div>
 
                 <table class="table table-bordered table-responsive" v-if="investmentSelector">
