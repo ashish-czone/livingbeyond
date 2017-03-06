@@ -264,6 +264,7 @@
                 //this.model.;
                 this.edit(params, index);
                 this.modalTitle = 'Edit Account';
+                this.showModal = true;
             },
         confirmDelete: function(index){
             this.index=index;

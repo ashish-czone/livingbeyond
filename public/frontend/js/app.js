@@ -49757,17 +49757,16 @@ var gridMixin = {
                 window.scrollTo(0, 0);
             });
         },
-        edit: function(params, index){
+        edit: function(editUrl, params, index){
             this.reset();
             this.errors = {};
 
-            var url = this.routeUrl(this.$options.editUrl, params);
+            var url = this.routeUrl(editUrl, params);
 
             this.index = index;
             this.$http.get(url).then(function(response) {
                 this.model = response.body.data;
                 this.showModal = true;
-
 
             }, function (response){
                 console.log("Error: ", response);

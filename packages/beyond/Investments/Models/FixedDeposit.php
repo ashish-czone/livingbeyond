@@ -9,4 +9,6 @@
         protected $primaryKey = 'fixed_deposit_id';
         public $timestamps = false;
         public $fillable = ['investment_id', 'bank_name', 'other_bank', 'deposit_number', 'holder_name', 'booking_date', 'maturity_date', 'amount'];
+
+
     }

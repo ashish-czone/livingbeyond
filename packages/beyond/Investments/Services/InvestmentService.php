@@ -41,6 +41,7 @@
         const ProvidentFund                 =   'pf';
         const Others                        =   'other';
 
+        public function __construct(){}
 
         public function getInvestmentTypes()
         {
@@ -63,6 +64,89 @@
                 ];
         }
 
+        public function delete(int $investment_id)
+        {
+            $investment = Investment::findOrFail($investment_id);
+            $investment->delete();
+        }
+
+        private function getModelByInvestmentType(string $investment_type)
+        {
+            $model = NULL;
+            switch($investment_type)
+            {
+                case 'fixed_deposit':
+                    $model = FixedDeposit::class;
+                    break;
+                case 'corporate_deposit':
+                    $model = CorporateDeposit::class;
+                    break;
+                case 'bond_debenture':
+                    $model = BondDebenture::class;
+                    break;
+                case 'recurring_deposit':
+                    $model = RecurringDeposit::class;
+                    break;
+                case 'equity_shares_listed':
+                    $model = EquityListed::class;
+                    break;
+                case 'equity_shares_unlisted':
+                    $model = EquityUnlisted::class;
+                    break;
+                case 'mutual_fund':
+                    $model = MutualFund::class;
+                    break;
+                case 'credit_card':
+                    $model = CreditCard::class;
+                    break;
+                case 'loan_given':
+                    $model = LoanGiven::class;
+                    break;
+                case 'loan_taken':
+                    $model = LoanTaken::class;
+                    break;
+                case 'insurance_product':
+                    $model = InsuranceProduct::class;
+                    break;
+                case 'nsc':
+                    $model = NSC::class;
+                    break;
+                case 'nps':
+                    $model = NPS::class;
+                    break;
+                case 'pf':
+                    $model = PF::class;
+                    break;
+                case 'other':
+                    $model = Other::class;
+                    break;
+                default :
+                    $model = NULL;
+            }
+            return $model;
+        }
+
+        public function getInvestmentById(int $id)
+        {
+            $investment = Investment::findOrFail($id);
+
+            $result = Investment::with($investment->investment_type)
+                        ->with('nominees')
+                        ->with('mode')
+                        ->with('certificates')
+                        ->findOrFail($id);
+            return $result;
+
+        }
+
+        public function getInvestmentsByType(string $investment_type)
+        {
+            $obj = $this->getModelByInvestmentType($investment_type);
+            $result = $obj::all();
+
+            return $result;
+        }
+
         public function save(array $data)
         {
             $investment = new Investment();
@@ -77,7 +161,7 @@
                     $fd = new FixedDeposit();
                     $fd->fill($data['fixed_deposit']);
                     $fd->save();
-                    $this->saveMode($data['fixed_deposit']);
+                    $this->saveMode($data['mode']);
                     $this->saveNominee($data);
                     break;
 
@@ -85,7 +169,7 @@
                     $cd = new CorporateDeposit();
                     $cd->fill($data['corporate_deposit']);
                     $cd->save();
-                    $this->saveCorporateCertificates($data['corporate_deposit']);
+                    $this->saveCorporateCertificates($data);
                     $this->saveNominee($data);
                     break;
 
@@ -93,7 +177,7 @@
                     $bd = new BondDebenture();
                     $bd->fill($data['bond_debenture']);
                     $bd->save();
-                    $this->saveCorporateCertificates($data['bond_debenture']);
+                    $this->saveCorporateCertificates($data);
                     $this->saveNominee($data);
                     break;
 
@@ -101,7 +185,7 @@
                     $rd = new RecurringDeposit();
                     $rd->fill($data['recurring_deposit']);
                     $rd->save();
-                    $this->saveMode($data['recurring_deposit']);
+                    $this->saveMode($data['mode']);
                     $this->saveNominee($data);
                     break;
 
@@ -115,14 +199,14 @@
                     $esu = new EquityUnlisted();
                     $esu->fill($data['equity_shares_unlisted']);
                     $esu->save();
-                    $this->saveMode($data['equity_shares_unlisted']);
+                    $this->saveMode($data['mode']);
                     break;
 
                 case 'mutual_fund':
                     $mf = new MutualFund();
                     $mf->fill($data['mutual_fund']);
                     $mf->save();
-                    $this->saveMode($data['mutual_fund']);
+                    $this->saveMode($data['mode']);
                     $this->saveNominee($data);
                     break;
 
@@ -148,7 +232,7 @@
                     $ip = new InsuranceProduct();
                     $ip->fill($data['insurance_product']);
                     $ip->save();
-                    $this->saveMode($data['insurance_product']);
+                    $this->saveMode($data['mode']);
                     $this->saveNominee($data);
                     break;
 
@@ -179,6 +263,29 @@
                 default:
 
             }
+        }
+
+        public function update(int $investment_id, array $data)
+        {
+            $investment = Investment::findOrFail($investment_id);
+            $investment->fill($data);
+            $investment->save();
+
+            $obj = $this->getModelByInvestmentType($investment->investment_type);
+            $inner = $obj::where('investment_id', $investment->investment_id)->firstOrFail();
+            $inner->fill($data[$investment->investment_type]);
+            $inner->save();
+
+            if(isset($data['mode']) && !empty($data['mode']))
+            {
+               $this->saveMode($data['mode']);
+            }
+
+            $this->saveNominee($data);
+
+            $this->saveCorporateCertificates($data);
+
+            return $inner;
         }
 
         private function saveCorporateCertificates(array $data)
@@ -222,10 +329,9 @@
 
         private function saveMode(array $data)
         {
-            $mode = new Mode();
+            $mode = $data['mode_id'] ? Mode::findOrFail($data['mode_id']) : new Mode();
             $mode->fill($data);
             $mode->save();
-
             return $mode;
         }
     }

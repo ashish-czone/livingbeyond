@@ -10,6 +10,7 @@
     use Beyond\Finclosure\Models\Locker;
     use Beyond\Consultants\Models\Consultant;
     use Beyond\Finclosure\Models\MutualFund;
+    use Beyond\Investments\Models\Investment;
 
     class InvestmentsController extends FrontendController
     {
@@ -18,6 +19,12 @@
         {
             parent::__construct();
             $this->_invetmentService = $investmentService;
+        }
+
+        public function loadInvestmentsByType(string $investment_type)
+        {
+            $response = $this->_invetmentService->getInvestmentsByType($investment_type);
+            return response()->json(['success' => 1, 'data' => $response]);
         }
 
         public function index()
@@ -33,7 +40,8 @@
 
         public function edit(Investment $investment_id)
         {
-
+            $result = $this->_invetmentService->getInvestmentById($investment_id->investment_id);
+            return response()->json(['success' => 1, 'data' => $result]);
         }
 
         public function save(InvestmentRequest $investmentRequest)
@@ -43,13 +51,15 @@
             //return response()->json(array('response' => $data));
         }
 
-        public function update(Investment $investment_id)
+        public function update(Investment $investment_id, InvestmentRequest $investmentRequest)
         {
-
+            $result = $this->_invetmentService->update($investment_id->investment_id, $investmentRequest->all());
+            return response()->json(['success' => 1, 'data' => $result]);
         }
 
         public function destroy(Investment $investment_id)
         {
-
+            $this->_invetmentService->delete($investment_id->investment_id);
+            return response()->json(['success' => 1]);
         }
     }

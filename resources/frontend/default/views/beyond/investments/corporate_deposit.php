@@ -5,22 +5,22 @@
         <div class="form-group">
             <label class="control-label col-md-3">Mode: </label>
             <div class="col-md-9">
-                <input type="radio" value="demat" id="online" v-model="model.corporate_deposit.mode_type"><label for="online">Demat</label>
-                <input type="radio" value="physical" id="physical" v-model="model.corporate_deposit.mode_type"><label for="physical">Physical</label>
+                <input type="radio" value="demat" id="online" v-model="model.mode.mode_type"><label for="online">Demat</label>
+                <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type"><label for="physical">Physical</label>
             </div>
         </div>
 
-        <div class="form-group margin-top" v-if="model.corporate_deposit.mode_type=='demat'">
+        <div class="form-group margin-top" v-if="model.mode.mode_type=='demat'">
             <label class="control-label col-md-3" for="nameofthebank">Demat</label>
             <div class="col-md-9">
-                <select class="form-control" v-model="model.corporate_deposit.financial_account">
+                <select class="form-control" v-model="model.mode.financial_account">
                     <option value="0">Select Demat</option>
                     <option v-for="demat in demats" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
                 </select>
             </div>
         </div>
 
-        <div class="form-group margin-top" v-if="model.corporate_deposit.mode_type=='physical'">
+        <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
             <label class="control-label col-md-3" for="nameofthebank">Stored At/With</label>
             <div class="col-md-9">
                 <select class="form-control" v-model="physical_account_type">
@@ -53,7 +53,7 @@
         </div>
 
 
-        <div v-for="(certi,index) in model.corporate_deposit.certificates">
+        <div v-for="(certi,index) in model.certificates">
             <div class="form-group">
                 <label class="control-label col-md-3" for="certificatedeposit">
                     Certificate/Deposit No:
@@ -63,7 +63,7 @@
                         <div class="input-group-btn input-group-select">
                             <input type="hidden" class="input-group-select-val" name="certificatedeposit"  id="certificatedeposit">
                         </div>
-                        <input type="text" v-model="model.corporate_deposit.certificates[index].certificate_number" name="certificatedeposit" class="form-control">
+                        <input type="text" v-model="model.certificates[index].certificate_number" name="certificatedeposit" class="form-control">
                         <span class="input-group-btn">
                                 <!--<button type="button" class="btn btn-success btn-add">+</button>-->
                             </span>
@@ -80,11 +80,11 @@
                         <div class="input-group-btn input-group-select">
                             <input type="hidden" class="input-group-select-val" name="certificateamount" id="certificateamount">
                         </div>
-                        <input type="text" v-model="model.corporate_deposit.certificates[index].amount" name="certificateamount" class="form-control">
+                        <input type="text" v-model="model.certificates[index].amount" name="certificateamount" class="form-control">
                         <span class="input-group-btn">
-                                <button v-if="index==(model.corporate_deposit.certificates.length-1)" @click="addCertificate()" type="button" class="btn btn-success btn-add">+</button>
+                                <button v-if="index==(model.certificates.length-1)" @click="addCertificate()" type="button" class="btn btn-success btn-add">+</button>
 
-                            <button v-if="index<(model.corporate_deposit.certificates.length-1)" @click="removeCertificate()" type="button" class="btn btn-danger btn-add">X</button>
+                            <button v-if="index<(model.certificates.length-1)" @click="removeCertificate()" type="button" class="btn btn-danger btn-add">X</button>
 
                             </span>
                     </div>
