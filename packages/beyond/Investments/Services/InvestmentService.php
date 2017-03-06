@@ -330,8 +330,9 @@
         {
             if(!empty($data['mode']))
             {
-                $mode = $data['mode_id'] ? Mode::findOrFail($data['mode_id']) : new Mode();
-                $mode->fill($data);
+                $mode = isset($data['mode']['mode_id']) ? Mode::findOrFail($data['mode']['mode_id']) : new Mode();
+                $mode->fill($data['mode']);
+                $mode->investment_id = $data['investment_id'];
                 $mode->save();
                 return $mode;
             }

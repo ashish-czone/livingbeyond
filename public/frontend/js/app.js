@@ -49765,7 +49765,8 @@ var gridMixin = {
 
             this.index = index;
             this.$http.get(url).then(function(response) {
-                this.model = response.body.data;
+                //this.model = response.body.data;
+                this.$set(this, 'model', response.body.data);
                 this.showModal = true;
 
             }, function (response){

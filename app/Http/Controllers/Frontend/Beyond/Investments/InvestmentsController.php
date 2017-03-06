@@ -4,6 +4,7 @@
 
     use App\Http\Controllers\FrontendController;
     use Beyond\Finclosure\Models\DematAccount;
+    use Beyond\Investments\Models\Mode;
     use Beyond\Investments\Services\InvestmentService;
     use Beyond\Finclosure\Models\BankAccount;
     use Beyond\Investments\Requests\InvestmentRequest;
@@ -11,6 +12,8 @@
     use Beyond\Consultants\Models\Consultant;
     use Beyond\Finclosure\Models\MutualFund;
     use Beyond\Investments\Models\Investment;
+    use Beyond\Finclosure\Models\FinancialAccount;
+
 
     class InvestmentsController extends FrontendController
     {
@@ -41,6 +44,15 @@
         public function edit(Investment $investment_id)
         {
             $result = $this->_invetmentService->getInvestmentById($investment_id->investment_id);
+            /*$mode = $result->getAttribute('mode');
+
+            $mode = Mode::findOrFail(5);   */
+
+            /*if($mode){
+
+
+            }*/
+
             return response()->json(['success' => 1, 'data' => $result]);
         }
 

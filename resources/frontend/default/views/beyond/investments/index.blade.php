@@ -66,9 +66,6 @@
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center heading">@{{ modalTitle }}</h3>
                     <div slot="body">
-                        <div class="row">
-                            <button type="button" @click="showModal=false" style="float: right;">X</button>
-                        </div>
                         <form v-if="modalTitle!='Delete Investment'" method="POST" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
                             <div v-if="errors">
                                 <div v-for="(error,index) in errors">
@@ -219,8 +216,9 @@
         other:{},
         delete_nominees:[],
         nominees:[{name:''}],
-        mode:{mode_type: 'online', financial_account: '0', consultant: '0', stored_other: ''},
-        certificates: [{certificate_number: '', amount: 0}]
+        mode:{mode_type: 'online', financial_account: '0', consultant: '0', stored_other: '', online_account_type:'',
+            physical_account_type:'',},
+        certificates: [{certificate_number: '', amount: 0}],
     };
 
     var app = new gridComponent({
@@ -244,8 +242,6 @@
             editUrl: '{!! route("investments.edit", "INVESTMENT_ID"); !!}',
             deleteUrl: '{!! route("investments.delete", "INVESTMENT_ID"); !!}',
             loadInvestmentsOfTypeUrl: '{!! route("investments.load", "INVESTMENT_TYPE") !!}',
-            online_account_type:'',
-            physical_account_type:'',
             investmentSelector:'',
             tableHeaders: {
                             fixed_deposit:{bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'},
@@ -297,7 +293,6 @@
             deleteInvestment: function(){
                 var investment_id = this.modelList[this.index].investment_id;
                 var url = investment_id ? this.routeUrl(this.deleteUrl, {INVESTMENT_ID: investment_id}) : '';
-
                 this.remove(url);
             },
 
@@ -377,7 +372,10 @@
 
             } // end of removeJointAccount
 
-        }
+        },
+    ready: function(){
+            console.log('ready - ',this.model.mode);
+    }
     });
 
     //app.showPopUp();
