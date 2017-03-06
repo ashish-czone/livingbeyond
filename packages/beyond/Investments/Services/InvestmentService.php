@@ -161,7 +161,7 @@
                     $fd = new FixedDeposit();
                     $fd->fill($data['fixed_deposit']);
                     $fd->save();
-                    $this->saveMode($data['mode']);
+                    $this->saveMode($data);
                     $this->saveNominee($data);
                     break;
 
@@ -169,6 +169,7 @@
                     $cd = new CorporateDeposit();
                     $cd->fill($data['corporate_deposit']);
                     $cd->save();
+                    $this->saveMode($data);
                     $this->saveCorporateCertificates($data);
                     $this->saveNominee($data);
                     break;
@@ -177,6 +178,7 @@
                     $bd = new BondDebenture();
                     $bd->fill($data['bond_debenture']);
                     $bd->save();
+                    $this->saveMode($data);
                     $this->saveCorporateCertificates($data);
                     $this->saveNominee($data);
                     break;
@@ -185,7 +187,7 @@
                     $rd = new RecurringDeposit();
                     $rd->fill($data['recurring_deposit']);
                     $rd->save();
-                    $this->saveMode($data['mode']);
+                    $this->saveMode($data);
                     $this->saveNominee($data);
                     break;
 
@@ -199,14 +201,14 @@
                     $esu = new EquityUnlisted();
                     $esu->fill($data['equity_shares_unlisted']);
                     $esu->save();
-                    $this->saveMode($data['mode']);
+                    $this->saveMode($data);
                     break;
 
                 case 'mutual_fund':
                     $mf = new MutualFund();
                     $mf->fill($data['mutual_fund']);
                     $mf->save();
-                    $this->saveMode($data['mode']);
+                    $this->saveMode($data);
                     $this->saveNominee($data);
                     break;
 
@@ -232,7 +234,7 @@
                     $ip = new InsuranceProduct();
                     $ip->fill($data['insurance_product']);
                     $ip->save();
-                    $this->saveMode($data['mode']);
+                    $this->saveMode($data);
                     $this->saveNominee($data);
                     break;
 
@@ -276,10 +278,7 @@
             $inner->fill($data[$investment->investment_type]);
             $inner->save();
 
-            if(isset($data['mode']) && !empty($data['mode']))
-            {
-               $this->saveMode($data['mode']);
-            }
+            $this->saveMode($data);
 
             $this->saveNominee($data);
 
@@ -329,9 +328,12 @@
 
         private function saveMode(array $data)
         {
-            $mode = $data['mode_id'] ? Mode::findOrFail($data['mode_id']) : new Mode();
-            $mode->fill($data);
-            $mode->save();
-            return $mode;
+            if(!empty($data['mode']))
+            {
+                $mode = $data['mode_id'] ? Mode::findOrFail($data['mode_id']) : new Mode();
+                $mode->fill($data);
+                $mode->save();
+                return $mode;
+            }
         }
     }
