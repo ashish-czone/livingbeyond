@@ -258,6 +258,7 @@
                     }, // end of add child
 
                     add_confidant: function(){
+
                         var confidant= {user_id: {!! $user->id !!}, name: '', email: '', address: '', phone: '', notify_confidant: 'no'};
                         this.user.confidants.push(confidant);
 
@@ -285,6 +286,7 @@
                     }, // removeConfidant
 
                     saveObject: function(){
+                        this.errors={}
 
                         this.user.delete_children = this.delete_children;
                         this.user.delete_confidants = this.delete_confidants;

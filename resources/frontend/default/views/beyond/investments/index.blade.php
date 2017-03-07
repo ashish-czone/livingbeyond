@@ -56,7 +56,7 @@
                     <tbody>
                             <tr v-for="(item, index) in modelList">
                                 <td>@{{ index+1 }}</td>
-                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[key] }}</td>
+                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='bank_name' ? getBankName(item[key]) : item[key]  }}</td>
                                 <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                                 <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
@@ -228,6 +228,7 @@
     var app = new gridComponent({
         el:"#investmentPage",
         data: {
+            bankName: '',
             showModal: false,
             modalTitle: '',
             index:'',
@@ -287,6 +288,19 @@
         },
 
         methods: {
+
+            getBankName: function(id){
+                var name='';
+                console.log('getBankName  : ', id);
+                for (obj in this.banks)
+                {
+                    name = this.banks[obj].financial_account_id == id ? this.banks[obj].name : '';
+                    if(name!='')
+                        return name;
+                }
+
+                return name;
+            },
 
             confirmDelete: function(index){
                 this.index=index;
