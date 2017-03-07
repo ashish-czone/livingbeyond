@@ -167,7 +167,7 @@
 
 @stop
 @section('script')
-
+<script src="<?php echo asset('frontend/js/mixins/mixins.js'); ?>"></script>
 <script>
 
 
