@@ -170,6 +170,7 @@
 
 <script>
 
+
     Vue.component('modal', {
         template: '#modal-template'
     });
@@ -221,7 +222,7 @@
         nominees:[{name:''}],
         mode:{mode_type: 'online', financial_account: '0', consultant: '0', stored_other: '', online_account_type:'',
             physical_account_type:'',},
-        certificates: [{certificate_number: '', amount: 0}],
+        certificates: [{certificate_number: '', amount: ''}],
     };
 
     var app = new gridComponent({
@@ -339,12 +340,12 @@
             }, //save investment end
 
            addCertificate: function(){
-                this.model.corporate_deposit.certificates.push({certificate_number: '', amount: 0});
+                this.model.certificates.push({certificate_number: '', amount: ''});
             },
 
             removeCertificate: function(id, index, property) {
 
-                this.model.corporate_deposit.certificates.splice(index, 1);
+                this.model.certificates.splice(index, 1);
                 if(id)
                 {
                     this.model['delete_'+property].push(id);

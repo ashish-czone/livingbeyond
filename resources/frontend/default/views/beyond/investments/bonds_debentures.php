@@ -48,7 +48,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.bond_debenture.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control">
+                <input type="text" v-model="model.bond_debenture.bond_debenture_name" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control">
             </div>
         </div>
 
@@ -64,9 +64,7 @@
                             <input type="hidden" class="input-group-select-val" name="certificatedeposit"  id="certificatedeposit">
                         </div>
                         <input type="text" v-model="model.certificates[index].certificate_number" name="certificatedeposit" class="form-control">
-                        <span class="input-group-btn">
-                                <!--<button type="button" class="btn btn-success btn-add">+</button>-->
-                            </span>
+
                     </div>
                 </div>
             </div>

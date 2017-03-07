@@ -60,7 +60,7 @@
         {
             $data = $investmentRequest->all();
             $this->_invetmentService->save($data);
-            //return response()->json(array('response' => $data));
+            return response()->json(['success' => 1]);
         }
 
         public function update(Investment $investment_id, InvestmentRequest $investmentRequest)
