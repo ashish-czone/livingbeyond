@@ -17,7 +17,7 @@
 
                     <div class="modal-body">
                         <slot name="body">
-                            Are you sure to delete this document.
+
                         </slot>
                     </div>
 
@@ -276,7 +276,8 @@
          },
 
          deleteConsultant: function(){
-             var id= this.bSections[this.index].b_section_id;
+             var id= this.bSections[this.index].consultant_id;
+
              var url = this.routeUrl(this.deleteUrl, {CONSULTANT: id});
              this.$http.post(url).then(function(response){
                  console.log('success: ', response);

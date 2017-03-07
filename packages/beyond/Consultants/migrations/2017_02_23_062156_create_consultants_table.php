@@ -18,10 +18,10 @@ class CreateConsultantsTable extends Migration
             $table->integer('user_id');
             $table->string('service_provider', 50);
             $table->string('name', 50);
-            $table->string('designation', 50);
-            $table->string('regulatory_membership_number',35);
-            $table->string('organisation_name', 50);
-            $table->string('office_address', 80);
+            $table->string('designation', 50)->nullable();
+            $table->string('regulatory_membership_number',35)->nullable();
+            $table->string('organisation_name', 50)->nullable();
+            $table->string('office_address', 80)->nullable();
             $table->string('mobile', 10);
             $table->string('landline', 10)->nullable();
             $table->string('office_email')->nullable();
@@ -37,6 +37,6 @@ class CreateConsultantsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('b_section');
+        Schema::dropIfExists('consultants');
     }
 }

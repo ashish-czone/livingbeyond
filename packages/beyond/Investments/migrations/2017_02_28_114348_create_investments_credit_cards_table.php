@@ -17,7 +17,7 @@ class CreateInvestmentsCreditCardsTable extends Migration
             $table->increments('credit_card_id');
             $table->integer('investment_id')->comment('foregin key of investments table');
             $table->integer('issuer_bank')->comment('foregin key of financial accounts table')->nullable();
-            $table->string('issuer_other_bank', 80)->nullable();
+            $table->string('issuer_other_bank', 80);
             $table->string('other_bank', 50);
             $table->string('credit_card_number', 50);
             $table->string('card_type', 20);
