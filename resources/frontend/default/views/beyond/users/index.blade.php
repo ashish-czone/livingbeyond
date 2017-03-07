@@ -24,10 +24,10 @@
                 <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
                     <fieldset class="padding-fieldset form-background">
                         <div class="col-md-12">
-                            <div class="row margin-bottom">
+                            <div class="row">
                                 <div class="col-md-12">
-                                    <div class="text-center margin-bottom">
-                                        <h4 class="text-center">Specify Re-visit Interval</h4>
+                                    <div class="text-center">
+                                        <h4 class="heading">Specify Re-visit Interval</h4>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
@@ -50,7 +50,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="text-center"><h4 class="heading">Family Details</h4></div>
-                                    <div class="form-group margin-top">
+                                    <div class="form-group">
                                         <label class="control-label col-md-2" for="spousename"> Spouse Name:</label>
                                         <div class="col-md-10">
                                             <input type="text" name="spouse" v-model="user.spouse"  class="form-control" id="spousename" placeholder="Spouse Name:">
@@ -95,7 +95,7 @@
                             </div>
 
                             <div class="row">
-                                <div class="text-center"><h4 class="heading">Confidants Details</h4></div>
+                                <div class="col-md-12"><div class="text-center"><h4 class="heading">Confidants Details</h4></div>
 
                                     <div v-for="(conf,index) in user.confidants" class="form-group">
                                         <div class="input-group">
@@ -142,12 +142,12 @@
                                         </div>
                                     </div>
 
-
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
 
-                                    <div class="form-group multiple-form-group margin-top">
+                                    <div class="form-group multiple-form-group">
                                         <label class="control-label col-md-2" for="name">Name:</label>
                                         <div class="col-md-10">
                                             <div class="input-group">
@@ -190,16 +190,17 @@
                                         <div class="col-md-offset-2 col-md-10">
                                             <p v-if="errors.confidant">Please fill all the fields</p>
 
-                                            <p v-if="!this.user.confidants.length" class="margin-top">Atleast one confidant is required</p>
+                                            <p v-if="!this.user.confidants.length">Atleast one confidant is required</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="row">
+                                <div class="col-md-12">
                                 <div class="text-center"><h4 class="heading"> Delivery Of Information Post Death</h4></div>
-                                <div class=" col-md-offset-2 col-md-10 margin-top">
-                                    <div class="col-md-12">
+                                <div class=" col-md-offset-2 col-md-10">
+                                    <div class="form-group">
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">
@@ -207,7 +208,8 @@
                                             </label>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
+
+
                                         <div class="form-group">
                                             <div class="radio">
                                                 <label class="radio">
@@ -219,11 +221,12 @@
                                         </div>
                                         <div class="form-group">
                                             <div class="col-md-3 nopadding">
-                                                <button type="submit" class="btn btn-default btn-block btn-flat js-submit">Submit</button>
+                                                <button type="submit" class="btn btn-default btn-block btn-flat js-submit margint-top">Submit</button>
                                             </div>
                                         </div>
 
-                                    </div>
+
+                                </div>
                                 </div>
                             </div>
                         </div>

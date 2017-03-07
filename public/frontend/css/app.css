@@ -23407,7 +23407,11 @@ a:hover {
 }
 
 .padding-fieldset {
-  padding: 40px;
+  padding: 20px 40px 40px 40px;
+}
+
+.margint-top {
+  margin-top: 20px;
 }
 
 .heading-margin-top {
@@ -23459,9 +23463,13 @@ section#login .btn.btn-default.cancle-button:hover {
 }
 
 .heading {
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
   margin: 0px;
+  border-bottom: 1px solid #E0E0E0;
+  padding: 10px 15px 7px 0px;
+  margin: 10px 15px 26px 15px;
+  font-size: 16px;
 }
 
 /*
