@@ -5,7 +5,7 @@ a{color:#f79036;
 .inner-layout-style{ background:#fff; /*background:#F2F5E5;*/}
 .form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/;}
 
-.padding-fieldset{padding: 40px;}
+.padding-fieldset{padding:20px 40px 40px 40px;}
 .heading-margin-top{ margin-top:20px;}
 .heading-margin-bottom{ margin-bottom:20px;}
 .margin-top{ margin-top:15px;}
@@ -36,7 +36,7 @@ section#login .btn.btn-default.cancle-button{ background:#666666;
   .heading {
     text-align: center;
     //margin-bottom: 20px;
-    text-transform: uppercase;margin:0px;}
+    text-transform: uppercase;margin:0px;border-bottom: 1px solid #E0E0E0;padding:10px 15px 15px 15px; margin: 10px 15px 30px 15px;}
 /*
     &:before {
       background: #CED4B1;
