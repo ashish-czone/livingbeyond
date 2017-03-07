@@ -190,7 +190,7 @@
                                         <div class="col-md-offset-2 col-md-10">
                                             <p v-if="errors.confidant">Please fill all the fields</p>
 
-                                            <p v-if="!this.user.confidants.length" class="margin-top">Atleast one confidant is required</p>
+                                            <p v-if="!this.user.confidants.length">Atleast one confidant is required</p>
                                         </div>
                                     </div>
                                 </div>
@@ -200,7 +200,7 @@
                                 <div class="col-md-12">
                                 <div class="text-center"><h4 class="heading"> Delivery Of Information Post Death</h4></div>
                                 <div class=" col-md-offset-2 col-md-10">
-                                    <div class="col-md-12">
+                                    <div class="form-group">
                                         <div class="radio">
                                             <label>
                                                 <input type="radio" v-model="user.deliver_info_post_death" value="Document_send_via_mail">
@@ -208,7 +208,8 @@
                                             </label>
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
+
+
                                         <div class="form-group">
                                             <div class="radio">
                                                 <label class="radio">
@@ -220,11 +221,11 @@
                                         </div>
                                         <div class="form-group">
                                             <div class="col-md-3 nopadding">
-                                                <button type="submit" class="btn btn-default btn-block btn-flat js-submit">Submit</button>
+                                                <button type="submit" class="btn btn-default btn-block btn-flat js-submit margint-top">Submit</button>
                                             </div>
                                         </div>
 
-                                    </div>
+
                                 </div>
                                 </div>
                             </div>

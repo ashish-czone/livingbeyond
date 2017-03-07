@@ -22,32 +22,32 @@
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="name">Name:</label>
                                     <div class="col-md-9">
-                                        <input class="form-control " id="name" name="name" placeholder="Name:*" type="text" v-model="user.name" ></div>
+                                        <input class="form-control " id="name" name="name" type="text" v-model="user.name" placeholder="Name:"></div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="fathername">Father's Name:</label>
                                     <div class="col-md-9">
-                                        <input class="form-control " id="fathername" name="fathers_name" placeholder="Father's Name:*" type="text" v-model="user.father">
+                                        <input class="form-control " id="fathername" name="fathers_name" placeholder="Father's Name:" type="text" v-model="user.father">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="email">Email:</label>
                                     <div class="col-md-9">
-                                        <input class="form-control " id="email" name="email" placeholder="Email:*" type="text" v-model="user.email" ></div>
+                                        <input class="form-control " id="email" name="email" placeholder="Email:" type="text" v-model="user.email" ></div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="mobileno">Mobile No.:</label>
                                     <div class="col-md-9">
-                                        <input class="form-control " id="mobileno" name="mobile" placeholder="Phone:*" type="text" v-model="user.mobile"></div>
+                                        <input class="form-control " id="mobileno" name="mobile" placeholder="Mobile No.:" type="text" v-model="user.mobile"></div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="dateofbirth">Date of Birth:</label>
                                     <div class="col-md-9">
-                                        <input class="form-control " id="dateofbirth" name="date_of_birth" placeholder="Date Of Birth:*" type="text" v-model="user .date_of_birth"></div>
+                                        <input class="form-control " id="dateofbirth" name="date_of_birth" placeholder="Date Of Birth:" type="text" v-model="user .date_of_birth"></div>
                                 </div>
 
                                 <div class="form-group">
