@@ -14,8 +14,8 @@ class AddColumnToInvestmentsModesTable extends Migration
     public function up()
     {
         Schema::table('investments_modes', function (Blueprint $table) {
-            $table->string('online_account_type', 45);
-            $table->string('physical_account_type', 45);
+            $table->string('online_account_type', 45)->nullable();
+            $table->string('physical_account_type', 45)->nullable();
         });
     }
 

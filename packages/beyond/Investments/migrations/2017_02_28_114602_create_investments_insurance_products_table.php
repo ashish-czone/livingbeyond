@@ -16,17 +16,17 @@ class CreateInvestmentsInsuranceProductsTable extends Migration
         Schema::create('investments_insurance_products', function (Blueprint $table) {
             $table->increments('insurance_product_id');
             $table->integer('investment_id')->comment('foregin key of investments table');
-            $table->string('insurance_company_name', 50);
-            $table->string('insured_name', 50);
-            $table->string('policy_type', 50);
-            $table->string('policy_number', 50);
-            $table->date('policy_commencement_date');
-            $table->float('sum_assured');
-            $table->string('issuing_branch_address', 50);
-            $table->integer('service_provider_personnel')->comment('foregin key of financial accounts table');
-            $table->string('agent_name', 50);
-            $table->string('agent_code', 50);
-            $table->string('agent_contact', 10);
+            $table->string('insurance_company_name', 50)->nullable();
+            $table->string('insured_name', 50)->nullable();
+            $table->string('policy_type', 50)->nullable();
+            $table->string('policy_number', 50)->nullable();
+            $table->date('policy_commencement_date')->nullable();
+            $table->float('sum_assured')->nullable();
+            $table->string('issuing_branch_address', 50)->nullable();
+            $table->integer('service_provider_personnel')->comment('foregin key of financial accounts table')->nullable();
+            $table->string('agent_name', 50)->nullable();
+            $table->string('agent_code', 50)->nullable();
+            $table->string('agent_contact', 10)->nullable();
         });
     }
 

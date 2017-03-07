@@ -135,7 +135,7 @@
             {
                 case 'bank_account':
                     $bankAccount = BankAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
-                    $bankAccount->fill($data);
+                    $bankAccount->fill($data['bank_account']);
                     $bankAccount->save();
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
@@ -144,7 +144,7 @@
 
                 case 'demat_account':
                     $dematAccount = DematAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
-                    $dematAccount->fill($data);
+                    $dematAccount->fill( $data['demat_account']);
                     $dematAccount->save();
                     $this->saveNominee($data);
                     $this->saveJointAccountHolder($data);
@@ -153,14 +153,14 @@
                 case 'mutual_fund':
                     $mutualFund = MutualFund::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $data['holder_name'] = isset($data['holder_name']) ? $data['holder_name'] : '';
-                    $mutualFund->fill($data);
+                    $mutualFund->fill($data['mutual_fund']);
                     $mutualFund->save();
                     $this->saveNominee($data);
                     break;
 
                 case 'locker':
                     $locker = Locker::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
-                    $locker->fill($data);
+                    $locker->fill($data['locker']);
                     $locker->save();
                     $this->saveNominee($data);
                     break;

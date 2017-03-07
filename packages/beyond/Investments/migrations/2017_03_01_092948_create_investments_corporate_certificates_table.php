@@ -16,8 +16,8 @@ class CreateInvestmentsCorporateCertificatesTable extends Migration
         Schema::create('investments_corporate_certificates', function (Blueprint $table) {
             $table->increments('certificate_id');
             $table->integer('investment_id')->comment('foregin key of investments table');
-            $table->string('certificate_number', 50);
-            $table->float('amount');
+            $table->string('certificate_number', 50)->nullable();
+            $table->float('amount')->nullable();
         });
     }
 

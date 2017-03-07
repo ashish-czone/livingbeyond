@@ -14,7 +14,7 @@ class AddWitnessColumnLoanTakenTable extends Migration
     public function up()
     {
         Schema::table('investments_loans_taken', function (Blueprint $table) {
-            $table->string('witness');
+            $table->string('witness')->nullable();
         });
     }
 

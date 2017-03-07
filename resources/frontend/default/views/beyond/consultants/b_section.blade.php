@@ -176,7 +176,6 @@
                                 <button class="btn btn-default" @click.prevent="deleteConsultant"> Ok</button>
                                 <button class="btn btn-default" @click="showModal = false"> Cancel</button>
 
-
                             </div>
                         </div>
                     </div>
@@ -205,7 +204,7 @@
      el: "#b_section",
      data: {
             bSections: {!! $bSection !!},
-            obj: {},
+            obj: {service_provider:'',name:'',designation:'',regulatory_membership_number:'',organisation_name:'',office_address:'',mobile:'',landline:'',office_email:'',personal_email:''},
             saveUrl: '{!! route("consultant.save") !!}',
             editUrl: '{!! route("consultant.edit", "CONSULTANT") !!}',
             deleteUrl: '{!! route("consultant.delete", "CONSULTANT") !!}',

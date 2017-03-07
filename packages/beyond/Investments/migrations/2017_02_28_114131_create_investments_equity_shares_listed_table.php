@@ -17,9 +17,9 @@ class CreateInvestmentsEquitySharesListedTable extends Migration
             $table->increments('share_listed_id');
             $table->integer('investment_id')->comment('foregin key of investments table');
             $table->integer('demat_account_number')->comment('foregin key of financial accounts table');
-            $table->string('demat_account_number_other', 50);
-            $table->string('share_name', 50);
-            $table->integer('number_of_shares_held');
+            $table->string('demat_account_number_other', 50)->nullable();
+            $table->string('share_name', 50)->nullable();
+            $table->integer('number_of_shares_held')->nullable();
         });
     }
 
