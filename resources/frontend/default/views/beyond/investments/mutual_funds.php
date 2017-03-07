@@ -3,7 +3,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="nameoffundhouse">Name of Fund House:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House:" class="form-control" id="nameoffundhouse">
+                <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House:" class="form-control" id="nameoffundhouse" required>
             </div>
         </div>
         <div class="form-group">

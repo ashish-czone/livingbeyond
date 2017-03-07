@@ -48,7 +48,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.bond_debenture.bond_debenture_name" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control">
+                <input type="text" v-model="model.bond_debenture.bond_debenture_name" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control" required >
             </div>
         </div>
 

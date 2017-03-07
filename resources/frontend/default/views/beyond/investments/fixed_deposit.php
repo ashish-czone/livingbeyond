@@ -29,7 +29,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="certificate">Certificate/Deposit No:</label>
             <div class="col-md-9">
-                <input v-model="model.fixed_deposit.deposit_number" type="text" name="certificate" placeholder="Certificate/Deposit No:" class="form-control" id="certificate">
+                <input v-model="model.fixed_deposit.deposit_number" type="text" name="certificate" placeholder="Certificate/Deposit No:" class="form-control" id="certificate" required>
             </div>
         </div>
         <div class="form-group">

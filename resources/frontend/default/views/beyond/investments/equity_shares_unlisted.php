@@ -4,7 +4,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofthecompany">Name of the Company:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.equity_shares_unlisted.company_name" placeholder="Name of the Company:" class="form-control" id="nameofthecompany">
+                <input type="text" v-model="model.equity_shares_unlisted.company_name" placeholder="Name of the Company:" class="form-control" id="nameofthecompany" required>
             </div>
         </div>
         <div class="form-group">

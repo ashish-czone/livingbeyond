@@ -15,7 +15,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofaccountholder">Name of Account Holder:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.holder_name" placeholder="Name of Account Holder:" class="form-control" id="nameofaccountholder">
+                <input type="text" v-model="model.pf.holder_name" placeholder="Name of Account Holder:" class="form-control" id="nameofaccountholder" required>
             </div>
         </div>
 
