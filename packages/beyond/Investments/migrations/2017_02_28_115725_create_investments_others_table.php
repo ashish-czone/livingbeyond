@@ -16,11 +16,11 @@ class CreateInvestmentsOthersTable extends Migration
         Schema::create('investments_others', function (Blueprint $table) {
             $table->increments('other_id');
             $table->integer('investment_id')->comment('foregin key of investments table');
-            $table->string('type_of_investment', 50);
-            $table->string('investor_name', 50);
-            $table->string('document_number', 50);
-            $table->float('amount');
-            $table->date('date_of_maturity');
+            $table->string('type_of_investment', 50)->nullable();
+            $table->string('investor_name', 50)->nullable();
+            $table->string('document_number', 50)->nullable();
+            $table->float('amount')->nullable();
+            $table->date('date_of_maturity')->nullable();
         });
     }
 

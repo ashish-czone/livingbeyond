@@ -27,3 +27,5 @@ require('imports-loader?$=jquery!./scripts');
     <script src="assets/js/rs-plugin/js/jquery.themepunch.revolution.min.js"></script>
     <script src="assets/js/waypoints.min.js"></script>
     <script src="assets/js/scripts.js"></script>*/
+
+require('./mixins/mixins');
