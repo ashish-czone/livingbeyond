@@ -1,52 +1,58 @@
 <fieldset>
     <div class="row">
-        <!--<div class="col-md-12">
-            <div class="text-center">
-                <h4 class="text-center form-heading-top">Others</h4>
-            </div>
-        </div>-->
         <div class="form-group">
             <label class="control-label col-md-3" for="typeofinvestment">Type of Investment:</label>
             <div class="col-md-9">
-                <input type="text" name="typeofinvestment" placeholder="Nameof Account Holder:" class="form-control" id="typeofinvestment">
+                <input type="text" v-model="model.other.type_of_investment" placeholder="Nameof Account Holder:" class="form-control" id="typeofinvestment">
             </div>
         </div>
 
         <div class="form-group">
             <label class="control-label col-md-3" for="investorname">Investor Name:</label>
             <div class="col-md-9">
-                <input type="text" name="investorname" placeholder="Investor Name:" class="form-control" id="investorname">
+                <input type="text" v-model="model.other.investor_name" placeholder="Investor Name:" class="form-control" id="investorname">
             </div>
         </div>
 
         <div class="form-group">
             <label class="control-label col-md-3" for="documentno">Document No:</label>
             <div class="col-md-9">
-                <input type="text" name="documentno" placeholder="Document No:" class="form-control" id="documentno">
+                <input type="text" v-model="model.other.document_number" placeholder="Document No:" class="form-control" id="documentno">
             </div>
         </div>
 
         <div class="form-group">
             <label class="control-label col-md-3" for="investmentamount">Investment Amount:</label>
             <div class="col-md-9">
-                <input type="text" name="investmentamount" placeholder="Investment Amount:" class="form-control" id="investmentamount">
+                <input type="text" v-model="model.other.amount" placeholder="Investment Amount:" class="form-control" id="investmentamount">
             </div>
         </div>
 
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity, if any:</label>
             <div class="col-md-9">
-                <input type="text" name="dateofmaturity" placeholder="Date of Maturity, if any:" class="form-control" id="dateofmaturity">
+                <input type="text" v-model="model.other.date_of_maturity" placeholder="Date of Maturity, if any:" class="form-control" id="dateofmaturity">
             </div>
         </div>
 
-        <div class="form-group">
-            <label class="control-label col-md-3" for="Nominee Updated">Nominee Updated:</label>
-            <div class="col-md-9">
-                <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
-                <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
+        <!----  NOMINEES ----->
+
+        <div v-for="(nominee,index) in model.nominees" class="form-group">
+            <label v-if="index<(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
+
+            <div class="col-md-9" v-bind:class="[index==(model.nominees.length-1) ? 'col-md-offset-3' : '']">
+                <div class="input-group">
+                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
+                    <span class="input-group-btn">
+                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button>
+                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail">+</button>
+
+                    </span>
+                </div>
             </div>
         </div>
+
+        <!----  NOMINEES ----->
 
 
     </div>

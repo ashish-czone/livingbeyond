@@ -58,8 +58,8 @@
                         <td>@{{ accountTypes[account.type] }}</td>
                         <td>@{{ account.account_number }}</td>
                         <td>@{{ account.holder_name }}</td>
-                        <td><a @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)" href="#">update</a></td>
-                        <td><a @click="confirmDelete(index)" href="#"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                        <td><a @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
+                        <td><a @click="confirmDelete(index)">delete</a></td>
                     </tr>
                     <tr v-if="!modelList.length">
                         <td colspan="6">
@@ -84,8 +84,7 @@
 
                         <div v-if="errors">
                             <div v-for="(error,index) in errors">
-
-                                <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
+                                <p v-if="error"> @{{ error[0] }}</p>
                             </div>
                         </div>
 
@@ -98,51 +97,51 @@
                                             <div class="col-md-12">
                                                 <div v-if="!model.financial_account_id">
 
-                                                    <div class="col-md-3">
-                                                        <label class=" radio-inline">
-                                                            <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Account</label>
-                                                        </label>
-                                                    </div>
+                                            <div class="col-md-4">
+                                                <label class=" radio-inline">
+                                                    <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Accounts</label>
+                                                </label>
+                                            </div>
 
-                                                    <div class="col-md-3">
-                                                        <label class="radio-inline">
-                                                            <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
-                                                        </label>
-                                                    </div>
+                                            <div class="col-md-4">
+                                                <label class="radio-inline">
+                                                    <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
+                                                </label>
+                                            </div>
 
-                                                    <div class="col-md-3">
-                                                        <label class="radio-inline">
-                                                            <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/ Vaults</label>
-                                                        </label>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <label class="radio-inline">
-                                                            <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Mutual Fund</label>
-                                                        </label>
-                                                    </div>
+                                            <div class="col-md-4">
+                                                <label class="radio-inline">
+                                                    <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
+                                                </label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="radio-inline">
+                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Accounts</label>
+                                                </label>
+                                            </div>
 
-                                                </div>
+                                        </div>
 
-                                                <div v-if="model.type=='bank_account'">
-                                                    <?php echo view('beyond.finclosure.bank_accounts') ?>
-                                                </div>
-                                                <div v-if="model.type=='demat_account'">
-                                                    <?php echo view('beyond.finclosure.demat_accounts') ?>
-                                                </div>
-                                                <div v-if="model.type=='mutual_fund'">
-                                                    <?php echo view('beyond.finclosure.mutual_funds') ?>
-                                                </div>
-                                                <div v-if="model.type=='locker'">
-                                                    <?php echo view('beyond.finclosure.lockers') ?>
-                                                </div>
+                                        <div v-if="model.type=='bank_account'">
+                                            <?php echo view('beyond.finclosure.bank_accounts') ?>
+                                        </div>
+                                        <div v-if="model.type=='demat_account'">
+                                            <?php echo view('beyond.finclosure.demat_accounts') ?>
+                                        </div>
+                                        <div v-if="model.type=='mutual_fund'">
+                                            <?php echo view('beyond.finclosure.mutual_funds') ?>
+                                        </div>
+                                        <div v-if="model.type=='locker'">
+                                            <?php echo view('beyond.finclosure.lockers') ?>
+                                        </div>
 
                                             </div>
                                         </div>
 
 
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div  v-if="model.type=='bank_account' || model.type=='demat_account'">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div v-if="model.type=='bank_account' || model.type=='demat_account'">
 
                                                     <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
                                                         <div class="col-md-offset-4 col-md-8">
@@ -164,17 +163,16 @@
                                                         </div>
                                                     </div>
 
-                                                </div>
-                                                <!--<label class="checkbox-inline"><input type="radio" value="1"> YES</label>
-                                                <label class="checkbox-inline"><input type="radio" value="0"> NO</label>-->
-                                                <div v-for="(nominee,index) in model.nominees" class="form-group">
-                                                    <div class="col-md-offset-4 col-md-8">
-                                                        <div class="input-group">
-                                                            <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                                                            <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button></span>
-                                                        </div>
+                                        </div>
+
+                                            <div v-for="(nominee,index) in model.nominees" class="form-group">
+                                                <div class="col-md-offset-4 col-md-8">
+                                                    <div class="input-group">
+                                                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button></span>
                                                     </div>
                                                 </div>
+                                            </div>
 
 
                                                 <div class="form-group">
@@ -203,18 +201,18 @@
 
 
 
-                            <div class="btn-group" v-if="modalTitle=='Delete Account'">
-                                <div >
-                                    <label class="control-label"> Are you sure want to delete this account.
-                                    </label>
+                        <div class="btn-group" v-if="modalTitle=='Delete Account'">
+                            <div >
+                                <label class="control-label"> Are you sure want to delete this account.
+                                </label>
 
-                                    <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
-                                    <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
+                                <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
+                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
 
 
-                                </div>
                             </div>
                         </div>
+                    </div>
                 </modal>
             </div>
             <!--POPUP CODE END---->
@@ -232,91 +230,6 @@
     Vue.component('modal', {
         template: '#modal-template'
     })
-
-    var gridMixin = {
-        created: function(){
-            console.log('mixin');
-        },
-        methods: {
-            reset: function(){
-                this.model = $.extend({}, {}, this.defaultModel);
-            },
-            showPopUp: function () {
-                this.errors={};
-                this.reset();
-                this.modalTitle = 'Add Holding Account';
-                this.showModal=true;
-
-            },
-
-            save: function(url){
-                this.errors = {};
-                //reset errors
-
-                //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
-
-                this.$http.post(url, this.model).then(function(response){
-                    //success
-                    console.log('success => ',response);
-                    if(response.body.success==1)
-                    {
-                        if(this.index >= 0)
-                        {
-                            this.modelList[this.index] = response.body.data;
-                            this.index='';
-                        }
-                        else {
-                            this.modelList.push(response.body.data);
-                        }
-
-                        this.showModal = false;
-                    }
-                }, function(response){
-                    //failed
-                    console.log('failed => ',response);
-                    this.errors = response.body;
-                    window.scrollTo(0, 0);
-                });
-            },
-            edit: function(params, index){
-                this.reset();
-                this.errors = {};
-
-                var url = this.routeUrl(this.$options.editUrl, params);
-
-                this.index = index;
-                this.$http.get(url).then(function(response) {
-                    this.model = response.body.data;
-                    this.showModal = true;
-
-
-                }, function (response){
-                    console.log("Error: ", response);
-                })
-
-            },
-
-            remove: function(url){
-
-                console.log(url);
-                this.$http.post(url).then(function(response){
-                    //success
-                    console.log('success => ', response);
-                    if(response.body.success==1)
-                    {
-                        this.modelList.splice(this.index, 1);
-                        this.index = '';
-                        this.showModal = false;
-                    }
-                }, function(response){
-                    //failed
-                    console.log('failed => ', response);
-                    errors = response.body;
-                });
-            },
-
-        }
-    };
 
     var gridComponent = Vue.extend({
         mixins: [gridMixin]
@@ -356,6 +269,7 @@
                 //this.model.;
                 this.edit(params, index);
                 this.modalTitle = 'Edit Account';
+                this.showModal = true;
             },
         confirmDelete: function(index){
             this.index=index;

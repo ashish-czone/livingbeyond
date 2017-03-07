@@ -33,17 +33,43 @@
             //--
             ?>
             <div class="col-md-9">
-                Content Area
+                <label class="col-md-3" for="selectInvestment">Select Investment</label>
+                <div class="col-md-3">
+                    <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment">
+                        <option value="">Select Investment Type:</option>
+                        <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button @click="showPopUp" class="btn btn-default" type="button">Add New</button>
+                </div>
+
+                <table class="table table-bordered table-responsive" v-if="investmentSelector">
+                    <thead>
+                            <tr>
+                                <th>Sno.</th>
+                                <th v-for="header in tableHeaders[investmentSelector]">@{{ header }}</th>
+                                <th>Update</th>
+                                <th>Delete</th>
+                            </tr>
+                    </thead>
+                    <tbody>
+                            <tr v-for="(item, index) in modelList">
+                                <td>@{{ index+1 }}</td>
+                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[key] }}</td>
+                                <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
+                                <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                            </tr>
+                            <tr v-if="modelList.length==0"><td colspan="6">Records Not Found</td></tr>
+                    </tbody>
+                </table>
             </div>
             <!-------Pop up ---->
             <div class="col-md-9">
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center heading">@{{ modalTitle }}</h3>
                     <div slot="body">
-                        <div class="row">
-                            <button type="button" @click="showModal=false" style="float: right;">X</button>
-                        </div>
-                        <form method="POST" class="form-horizontal" @submit.prevent="saveInvestment(0)">
+                        <form v-if="modalTitle!='Delete Investment'" method="POST" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
                             <div v-if="errors">
                                 <div v-for="(error,index) in errors">
                                     <p v-if="error"> @{{ error[0] }}</p>
@@ -72,7 +98,7 @@
                                 <div v-if="model.investment_type=='corporate_deposit'">
                                     <?php echo view('beyond.investments.corporate_deposit'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='bonds_debentures'">
+                                <div v-if="model.investment_type=='bond_debenture'">
                                     <?php echo view('beyond.investments.bonds_debentures'); ?>
                                 </div>
                                 <div v-if="model.investment_type=='recurring_deposit'">
@@ -84,19 +110,19 @@
                                 <div v-if="model.investment_type=='equity_shares_unlisted'">
                                     <?php echo view('beyond.investments.equity_shares_unlisted'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='mutual_funds'">
+                                <div v-if="model.investment_type=='mutual_fund'">
                                     <?php echo view('beyond.investments.mutual_funds'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='credit_cards'">
+                                <div v-if="model.investment_type=='credit_card'">
                                     <?php echo view('beyond.investments.credit_cards'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='loans_given'">
+                                <div v-if="model.investment_type=='loan_given'">
                                     <?php echo view('beyond.investments.loans_given'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='loans_taken'">
+                                <div v-if="model.investment_type=='loan_taken'">
                                     <?php echo view('beyond.investments.loans_taken'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='insurance_products'">
+                                <div v-if="model.investment_type=='insurance_product'">
                                     <?php echo view('beyond.investments.insurance_products'); ?>
                                 </div>
                                 <div v-if="model.investment_type=='nsc'">
@@ -108,17 +134,29 @@
                                 <div v-if="model.investment_type=='nps'">
                                     <?php echo view('beyond.investments.nps'); ?>
                                 </div>
-                                <div v-if="model.investment_type=='others'">
+                                <div v-if="model.investment_type=='other'">
                                     <?php echo view('beyond.investments.others'); ?>
                                 </div>
 
                                 <div class=" col-md-offset-3 col-md-3">
                                     <div class="form-group margin-top">
                                         <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
+                                        <button type="button" @click="showModal=false" class="btn btn-default btn-block js-submit">Cancel</button>
                                     </div>
                                 </div>
 
                         </form>
+                        <div class="btn-group" v-if="modalTitle=='Delete Investment'">
+                            <div >
+                                <label class="control-label"> Are you sure want to delete this investment.
+                                </label>
+
+                                <button class="btn btn-default" @click="deleteInvestment" > Ok</button>
+                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
+
+
+                            </div>
+                        </div>
                     </div>
                 </modal>
             </div>
@@ -131,94 +169,11 @@
 @section('script')
 
 <script>
+
+
     Vue.component('modal', {
         template: '#modal-template'
     });
-
-    var gridMixin = {
-        created: function(){
-            console.log('mixin');
-        },
-        methods: {
-            reset: function(){
-                this.model = $.extend({}, {}, this.defaultModel);
-            },
-            showPopUp: function () {
-                this.errors={};
-                this.reset();
-                this.modalTitle = 'Investments';
-                this.showModal=true;
-
-            },
-
-            save: function(url){
-                this.errors = {};
-                //reset errors
-
-                //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
-
-                this.$http.post(url, this.model).then(function(response){
-                    //success
-                    console.log('success => ',response);
-                    if(response.body.success==1)
-                    {
-                        if(this.index >= 0)
-                        {
-                            this.modelList[this.index] = response.body.data;
-                            this.index='';
-                        }
-                        else {
-                            this.modelList.push(response.body.data);
-                        }
-
-                        this.showModal = false;
-                    }
-                }, function(response){
-                    //failed
-                    console.log('failed => ',response);
-                    this.errors = response.body;
-                    window.scrollTo(0, 0);
-                });
-            },
-            edit: function(params, index){
-                this.reset();
-                this.errors = {};
-
-                var url = this.routeUrl(this.$options.editUrl, params);
-
-                this.index = index;
-                this.$http.get(url).then(function(response) {
-                    this.model = response.body.data;
-                    this.showModal = true;
-
-
-                }, function (response){
-                    console.log("Error: ", response);
-                })
-
-            },
-
-            remove: function(url){
-
-                console.log(url);
-                this.$http.post(url).then(function(response){
-                    //success
-                    console.log('success => ', response);
-                    if(response.body.success==1)
-                    {
-                        this.modelList.splice(this.index, 1);
-                        this.index = '';
-                        this.showModal = false;
-                    }
-                }, function(response){
-                    //failed
-                    console.log('failed => ', response);
-                    errors = response.body;
-                });
-            },
-
-        }
-    };
 
     var gridComponent = Vue.extend({
         mixins: [gridMixin]
@@ -228,25 +183,46 @@
         investment_type: '',
         fixed_deposit:{
             bank_name:'',
-            mode: 'online',
-            consultant: '',
-            locker: ''
         },
-        corporate_deposit:{},
-        bond_debenture:{},
-        recurring_deposit:{},
-        equity_share_listed:{},
-        equity_share_unlisted:{},
-        mutual_fund:{},
-        credit_card:{},
-        loan_given:{},
-        load_taken:{},
-        insurance_product:{},
+        corporate_deposit:{
+        },
+        bond_debenture:{
+        },
+        recurring_deposit:{
+            bank_name:'',
+        },
+        equity_shares_listed:{
+            demat_account_number: ''
+        },
+        equity_shares_unlisted:{
+        },
+        mutual_fund:{
+        },
+        credit_card:{
+            issuer_bank:''
+        },
+        loan_given:{
+            interest_calculation_method:'simple',
+            rate_pa_pm:'pm'
+        },
+        loan_taken:{
+            interest_calculation_method:'simple',
+            rate_pa_pm:'pm'
+        },
+        insurance_product:{
+            service_provider_personnel:'',
+        },
         nps:{},
-        pf:{},
+        pf:{
+            pf_type:''
+        },
         nsc:{},
-        others:{},
+        other:{},
         delete_nominees:[],
+        nominees:[{name:''}],
+        mode:{mode_type: 'online', financial_account: '0', consultant: '0', stored_other: '', online_account_type:'',
+            physical_account_type:'',},
+        certificates: [{certificate_number: '', amount: ''}],
     };
 
     var app = new gridComponent({
@@ -254,6 +230,7 @@
         data: {
             showModal: false,
             modalTitle: '',
+            index:'',
             errors:{},
             modelList: {},
             model: $.extend({}, {}, defaultModel),
@@ -262,31 +239,128 @@
             banks: {!! json_encode($banks) !!},
             lockers: {!! json_encode($lockers) !!},
             consultants: {!! json_encode($consultants) !!},
+            demats: {!! json_encode($demats) !!},
+            mutual_funds: {!! json_encode($mutual_funds) !!},
             saveUrl: '{!! route("investments.save"); !!}',
-            updateUrl: '{!! route("investments.update", "INVESTMENT-ID"); !!}',
-            editUrl: '{!! route("investments.edit", "INVESTMENT-ID"); !!}',
-            deleteUrl: '{!! route("investments.delete", "INVESTMENT-ID"); !!}',
+            updateUrl: '{!! route("investments.update", "INVESTMENT_ID"); !!}',
+            editUrl: '{!! route("investments.edit", "INVESTMENT_ID"); !!}',
+            deleteUrl: '{!! route("investments.delete", "INVESTMENT_ID"); !!}',
+            loadInvestmentsOfTypeUrl: '{!! route("investments.load", "INVESTMENT_TYPE") !!}',
+            investmentSelector:'',
+            tableHeaders: {
+                            fixed_deposit:{bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'},
+                            corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Holder Name", booking_date: "Booking Date"},
+                            bond_debenture:{
+                                bond_debenture_name: 'Bond Debenture Name', holder_name: "Holder Name", booking_date: "Booking Date"
+                            },
+                            recurring_deposit:{
+                                bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'
+                            },
+                            equity_shares_listed:{
+                                demat_account_number: 'Demat Ac Number', share_name: 'Share Name', number_of_shares_held: 'Shares Held'
+                            },
+                            equity_shares_unlisted:{
+                                company_name: 'Company Name', number_of_shares_held:'Shares Held', share_certificate_number:'Share Certificate No'
+                            },
+                            mutual_fund:{
+                                fund_house_name:'Fund House Name', scheme_name: 'Scheme', units_held: 'Units Held'
+                            },
+                            credit_card:{
+                                issuer_bank:'Issuer Bank', credit_card_number: 'Card Number',  card_type: 'Type'
+                            },
+                            loan_given:{
+                                borrower_name:'Borrower Name', amount_due:'Amount Due', witness: 'Witness'
+                            },
+                            loan_taken:{
+                                lender_name:'Lender Name', amount_due:'Amount Due', witness: 'Witness'
+                            },
+                            insurance_product:{
+                                insurance_company_name: 'Company Name', policy_number:'Policy Number', insured_name: 'Insured Name'
+                            },
+                            nps:{holder_name: 'Holder Name', permanent_retirement_account_number: 'PRAN', pension_fund_manager: 'Fund Manager' },
+                            pf:{
+                                holder_name: 'Holder Name', pf_membership_number: 'PF Membership No.', 	pf_type: 'PF Type'
+                            },
+                            nsc:{ holder_name: 'Holder Name', certificate_number:'Certificate No.', amount: 'Amount'},
+                            other:{investor_name: 'Invester Name', type_of_investment: 'Investment Type', amount: 'Amount'}
+                         }
         },
 
         methods: {
-            saveInvestment: function(investment_id){
-                this.save(this.saveUrl);
-            }, //save investment end
 
-            toggelSelect: function(){
-                console.log('toggle');
-                this.$set(this.model.fixed_deposit, 'other', '');
-                this.$set(this.model.fixed_deposit, 'bank_name', '');
+            confirmDelete: function(index){
+                this.index=index;
+                this.modalTitle="Delete Investment";
+                this.showModal=true;
+            },//end of confirmDelete
+
+            deleteInvestment: function(){
+                var investment_id = this.modelList[this.index].investment_id;
+                var url = investment_id ? this.routeUrl(this.deleteUrl, {INVESTMENT_ID: investment_id}) : '';
+                this.remove(url);
             },
 
-            addRow: function (property) {
-                console.log(property);
+            editInvestment: function(params, index){
+                this.modalTitle = 'Edit Investemnt';
+                this.edit(this.editUrl, params, index);
+            },
+
+            loadInvestment: function(){
+                var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
+                if(url)
+                {
+
+                    this.$http.get(url).then(function(response){
+                        //success
+                    console.log('success: ', response);
+                        if(response.body.success==1)
+                        {
+                            this.$set(this, 'modelList', response.body.data);
+                        }
+                },function(response){
+                    //failed
+                    console.log('fail: ', response);
+                });
+                }
+            },
+
+            setFinancialAccount: function(modelObj, eve){
+                //console.log(eve.target.value, ' - ', modelObj);
+                modelObj.financial_account = eve.target.value;
+
+            },
+
+            saveInvestment: function(investment_id){
+                if(this.model.investment_type)
+                {
+                    url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
+                    this.save(url);
+                }
+            console.log('Please Select Investment Type');
+            }, //save investment end
+
+           addCertificate: function(){
+                this.model.certificates.push({certificate_number: '', amount: ''});
+            },
+
+            removeCertificate: function(id, index, property) {
+
+                this.model.certificates.splice(index, 1);
+                if(id)
+                {
+                    this.model['delete_'+property].push(id);
+
+                }
+            },
+
+            addRow: function (property, valueToPush = {name:''}) {
+
                 if(!this.model[property])
                 {
-                    this.$set(this.model, property, [{name:''}]);
+                    this.$set(this.model, property, [valueToPush]);
                 }
                 else {
-                    this.model[property].push({name: ''});
+                    this.model[property].push(valueToPush);
                 }
 
             }, //end of addJointAccount
@@ -302,10 +376,13 @@
 
             } // end of removeJointAccount
 
-        }
+        },
+    ready: function(){
+            console.log('ready - ',this.model.mode);
+    }
     });
 
-    app.showPopUp();
+    //app.showPopUp();
     //# sourceURL=investments.js
 </script>
 

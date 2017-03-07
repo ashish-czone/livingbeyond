@@ -1,46 +1,102 @@
 <fieldset>
     <div class="row">
-        <!--<div class="col-md-12">
-            <div class="text-center">
-                <h4 class=" text-center form-heading-top">Mutual Funds</h4>
-            </div>
-        </div>-->
         <div class="form-group">
             <label class="control-label col-md-3" for="nameoffundhouse">Name of Fund House:</label>
             <div class="col-md-9">
-                <input type="text" name="nameoffundhouse" placeholder="Name of Fund House:" class="form-control" id="nameoffundhouse">
+                <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House:" class="form-control" id="nameoffundhouse">
             </div>
         </div>
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofthescheme">Name of the Scheme:</label>
             <div class="col-md-9">
-                <input type="text" name="nameofthescheme" placeholder="Name of the Scheme:" class="form-control" id="nameofthescheme">
+                <input type="text" v-model="model.mutual_fund.scheme_name" placeholder="Name of the Scheme:" class="form-control" id="nameofthescheme">
             </div>
         </div>
         <div class="form-group">
             <label class="control-label col-md-3" for="noofunitsheld">No of Units Held:</label>
             <div class="col-md-9">
-                <input type="text" name="noofunitsheld" placeholder="No of Units Held:" class="form-control" id="noofunitsheld">
+                <input type="text" v-model="model.mutual_fund.units_held" placeholder="No of Units Held:" class="form-control" id="noofunitsheld">
             </div>
         </div>
-        <div class="form-group margin-top">
-            <label class="control-label col-md-3" for="nameofissuerbank">Name of Issuer Bank:</label>
+
+        <!----------  MODES   ---------->
+        <div class="form-group">
+            <label class="control-label col-md-3">Mode: </label>
             <div class="col-md-9">
-                <select class="form-control" id="nameofissuerbank">
-                    <option>Select Online/Demat/Physical</option>
-                    <option>Savings</option>
-                    <option>Current</option>
-                    <option>Overdraft</option>
-                    <option>Cash Credit</option>
+                <input type="radio" @click value="online" id="online" v-model="model.mode.mode_type"><label for="online">Online</label>
+                <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type"><label for="physical">Physical</label>
+            </div>
+        </div>
+
+
+        <div class="form-group margin-top" v-if="model.mode.mode_type=='online'">
+            <label class="control-label col-md-3" for="nameofthebank">Online</label>
+            <div class="col-md-9">
+                <select class="form-control" v-model="model.mode.online_account_type">
+                    <option value="">Select Account Type</option>
+                    <option value="demat_account">Demat Account</option>
+                    <option value="mutual_fund">Online Mutual Fund</option>
+                    <option value="bank_account">Bank Account</option>
+                </select>
+
+                <select v-if="model.mode.online_account_type=='demat_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
+                    <option value="0">Select Demat</option>
+                    <option v-for="demat in demats" v-bind:selected="demat.financial_account_id==model.mode.financial_account" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
+                </select>
+                <select v-if="model.mode.online_account_type=='mutual_fund'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
+                    <option value="0">Select Mutual Fund</option>
+                    <option v-for="mf in mutual_funds" v-bind:value="mf.financial_account_id">{{ mf.organisation_name }}</option>
+                </select>
+
+                <select v-if="model.mode.online_account_type=='bank_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
+                    <option value="0">Select Bank Account</option>
+                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
                 </select>
             </div>
         </div>
-        <div class="form-group">
-            <label class="control-label col-md-3" for="nomineeupdated">Nominee Updated</label>
+
+        <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
+            <label class="control-label col-md-3" for="nameofthebank">Stored At/With</label>
             <div class="col-md-9">
-                <label class="checkbox-inline" for="yes"><input type="checkbox" id="yes"> YES</label>
-                <label class="checkbox-inline" for="no"><input type="checkbox" id="no"> NO</label>
+                <select class="form-control" v-model="model.mode.physical_account_type">
+                    <option value="">Select Account Type</option>
+                    <option value="financial_account">Bank Locker</option>
+                    <option value="consultant">Consultant</option>
+                    <option value="stored_other">Other</option>
+                </select>
+
+                <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
+                    <option value="0">Select Locker/Vault</option>
+                    <option v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency }}</option>
+                </select>
+
+                <select v-if="model.mode.physical_account_type=='consultant'" class="form-control" v-model="model.mode.consultant">
+                    <option value="0">Select Consultant</option>
+                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
+                </select>
+
+                <input v-if="model.mode.physical_account_type=='stored_other'" placeholder="Other" type="text" class="form-control"  v-model="model.mode.stored_other">
             </div>
         </div>
+        <!----------  MODES   ---------->
+
+        <!----  NOMINEES ----->
+
+        <div v-for="(nominee,index) in model.nominees" class="form-group">
+            <label v-if="index<(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
+
+            <div class="col-md-9" v-bind:class="[index==(model.nominees.length-1) ? 'col-md-offset-3' : '']">
+                <div class="input-group">
+                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
+                    <span class="input-group-btn">
+                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button>
+                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail">+</button>
+
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!----  NOMINEES ----->
     </div>
 </fieldset>

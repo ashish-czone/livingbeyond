@@ -3,13 +3,17 @@
     namespace App\Http\Controllers\Frontend\Beyond\Investments;
 
     use App\Http\Controllers\FrontendController;
+    use Beyond\Finclosure\Models\DematAccount;
+    use Beyond\Investments\Models\Mode;
     use Beyond\Investments\Services\InvestmentService;
     use Beyond\Finclosure\Models\BankAccount;
     use Beyond\Investments\Requests\InvestmentRequest;
-    use Beyond\Investments\Models\Investment;
-    use Beyond\Investments\Models\FixedDeposit;
     use Beyond\Finclosure\Models\Locker;
     use Beyond\Consultants\Models\Consultant;
+    use Beyond\Finclosure\Models\MutualFund;
+    use Beyond\Investments\Models\Investment;
+    use Beyond\Finclosure\Models\FinancialAccount;
+
 
     class InvestmentsController extends FrontendController
     {
@@ -20,49 +24,54 @@
             $this->_invetmentService = $investmentService;
         }
 
+        public function loadInvestmentsByType(string $investment_type)
+        {
+            $response = $this->_invetmentService->getInvestmentsByType($investment_type);
+            return response()->json(['success' => 1, 'data' => $response]);
+        }
+
         public function index()
         {
             $investmentTypes = $this->_invetmentService->getInvestmentTypes();
             $banks = BankAccount::select('financial_account_id', 'name')->get();
             $lockers = Locker::select('financial_account_id', 'bank_locker_agency')->get();
             $consultants = Consultant::select('consultant_id', 'name')->get();
-            return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants'));
+            $demats = DematAccount::select('financial_account_id', 'depository')->get();
+            $mutual_funds = MutualFund::select('financial_account_id', 'organisation_name')->get();
+            return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants', 'demats', 'mutual_funds'));
         }
 
         public function edit(Investment $investment_id)
         {
+            $result = $this->_invetmentService->getInvestmentById($investment_id->investment_id);
+            /*$mode = $result->getAttribute('mode');
 
+            $mode = Mode::findOrFail(5);   */
+
+            /*if($mode){
+
+
+            }*/
+
+            return response()->json(['success' => 1, 'data' => $result]);
         }
 
         public function save(InvestmentRequest $investmentRequest)
         {
             $data = $investmentRequest->all();
-            $investment = new Investment();
-            $investment->fill($data);
-            $investment->save();
-            $data['investment_id'] = $investment->investment_id;
-
-            switch($investment->investment_type)
-            {
-                case 'fixed_deposit':
-                    $fd = new FixedDeposit();
-                    $data['fixed_deposit']['investment_id'] = $data['investment_id'];
-                    $fd->fill($data['fixed_deposit']);
-                    $fd->save();
-                    dd($fd);
-                break;
-            }
-
-            //return response()->json(array('response' => $data));
+            $this->_invetmentService->save($data);
+            return response()->json(['success' => 1]);
         }
 
-        public function update(Investment $investment_id)
+        public function update(Investment $investment_id, InvestmentRequest $investmentRequest)
         {
-
+            $result = $this->_invetmentService->update($investment_id->investment_id, $investmentRequest->all());
+            return response()->json(['success' => 1, 'data' => $result]);
         }
 
         public function destroy(Investment $investment_id)
         {
-
+            $this->_invetmentService->delete($investment_id->investment_id);
+            return response()->json(['success' => 1]);
         }
     }

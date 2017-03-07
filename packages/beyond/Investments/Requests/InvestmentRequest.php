@@ -11,13 +11,140 @@
             return true;
         }
 
-        public function rules()
+        public function rules(Request $request)
         {
-            return [];
+
+            switch($request['investment_type']) {
+                case 'bond_debenture':
+                    return [
+                        'bond_debenture.bond_debenture_name'   =>  'required',
+                    ];
+                break;
+
+                case 'corporate_deposit':
+                    return[
+                        'corporate_deposit.corporate_name'  =>  'required',
+
+                    ];
+                    break;
+                case 'credit_card':
+                    return[
+                        'credit_card.issuer_bank'   =>  'required',
+                        'credit_card.credit_card_number'    =>  'required',
+                    ];
+                    break;
+                case 'equity_shares_listed':
+                    return[
+                        'equity_shares_listed.demat_account_number' =>  'required',
+
+                    ];
+                    break;
+                case 'equity_shares_unlisted':
+                    return[
+                        'equity_shares_unlisted.company_name'   =>  'required',
+                    ];
+                    break;
+                case 'fixed_deposit':
+                    return[
+                        'fixed_deposit.deposit_number'   =>  'required',
+                    ];
+                    break;
+                case 'insurance_product':
+                    return[
+
+                        'insurance_product.policy_number'  =>  'required',
+                    ];
+                    break;
+                case 'loan_given':
+                    return[
+                        'loan_given.borrower_name'  =>  'required',
+                    ];
+                    break;
+                case 'loan_taken':
+                    return[
+                        'loan_taken.lender_name'    =>  'required',
+                    ];
+                    break;
+                case 'mutual_fund':
+                    return[
+                        'mutual_fund.fund_house_name'   =>  'required',
+                    ];
+                    break;
+                case 'nps':
+                    return[
+
+                        'nps.permanent_retirement_account_number'   =>  'required',
+                    ];
+                    break;
+                case 'nsc':
+                    return[
+                        'nsc.certificate_number'   =>  'required',
+                    ];
+                    break;
+                case 'pf':
+                    return[
+                        'pf.holder_name'    =>  'required',
+                    ];
+                    break;
+                case 'other':
+                    return[
+                        'other.investor_name'   =>  'required',
+                    ];
+                    break;
+                case 'recurring_deposit':
+                    return[
+                        //  RECURRING DEPOSIT
+                        'recurring_deposit.deposit_number'   =>  'required',
+                    ];
+                    break;
+            }
+
         }
 
         public function messages()
         {
-            return [];
+            return [
+
+
+                //      BOND AND DEBENTURES
+                'bond_debenture.bond_debenture_name.required' => 'Bond/Debenture name is required',
+
+                //  FIXED DEPOSIT
+                'fixed_deposit.deposit_number.required' =>  'Deposite number is required',
+
+
+                //  CORPORATE DEPOSIT
+                'corporate_deposit.corporate_name.required' =>  'Corporate name is required',
+
+                // CREDIT CARD
+                'credit_card.issuer_bank.required'  =>  'Issuer bank is required',
+                'credit_card.credit_card_number.required'   =>  'Credit card number is required',
+
+
+                // EQUITY SHARES LISTED
+                'equity_shares_listed.demat_account_number.required' =>  'Demat account number is required',
+
+                //  EQUITY SHARES UNLISTED
+                'equity_shares_unlisted.company_name.required'  =>  'Company name is required',
+
+                // INSURANCE PRODUCT
+                'insurance_product.policy_number.required'  =>  'Policy number is required',
+
+                // loan given
+                'loan_given.borrower_name.required' =>  'Borrrower name is required',
+
+                'loan_taken.lender_name.required'   =>  'Lender name is required',
+
+                'mutual_fund.fund_house_name.required'  =>  'Fund house name is required',
+
+                'nps.permanent_retirement_account_number.required'  =>  'Retirement account number is required',
+
+                'nsc.certificate_number.required'   =>'Certificate number is required',
+
+                'pf.holder_name.required'   =>'Holder name is required',
+
+                'other.investor_name.required'  =>'Invester name is required',
+                ];
+
         }
     }
