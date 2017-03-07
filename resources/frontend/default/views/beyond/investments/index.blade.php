@@ -353,7 +353,7 @@
                 }
             },
 
-            addRow: function (property, valueToPush = {name:''}) {
+            addRow: function (property, valueToPush) {
 
                 if(!this.model[property])
                 {
