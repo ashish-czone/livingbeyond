@@ -69,7 +69,7 @@
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center heading">@{{ modalTitle }}</h3>
                     <div slot="body">
-                        @{{showModal==true?'true':'false'}}
+
                         <form v-if="modalTitle!='Delete Investment'" method="POST" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
                             <div v-if="errors">
                                 <div v-for="(error,index) in errors">
@@ -341,7 +341,7 @@
             },
 
             setFinancialAccount: function(modelObj, eve){
-                //console.log(eve.target.value, ' - ', modelObj);
+                console.log(eve.target.value, ' - ', modelObj);
                 modelObj.financial_account = eve.target.value;
 
             },
