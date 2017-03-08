@@ -16,12 +16,12 @@ class CreateInvestmentsLoansTakenTable extends Migration
         Schema::create('investments_loans_taken', function (Blueprint $table) {
             $table->increments('loan_taken_id');
             $table->integer('investment_id')->comment('foregin key of investments table');
-            $table->string('lender_name');
-            $table->float('amount_due');
-            $table->date('date_of_loan_start');
-            $table->decimal('rate_of_interest',4,2);
-            $table->string('rate_pa_pm', 5)->comment('pa- per annum, pm- per month');
-            $table->string('interest_calculation_method')->comment('simple, compound');
+            $table->string('lender_name')->nullable();
+            $table->float('amount_due')->nullable();
+            $table->date('date_of_loan_start')->nullable();
+            $table->decimal('rate_of_interest',4,2)->nullable();
+            $table->string('rate_pa_pm', 5)->comment('pa- per annum, pm- per month')->nullable();
+            $table->string('interest_calculation_method')->comment('simple, compound')->nullable();
         });
     }
 

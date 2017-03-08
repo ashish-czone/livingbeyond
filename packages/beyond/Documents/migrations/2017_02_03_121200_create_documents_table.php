@@ -9,10 +9,10 @@ class CreateDocumentsTable extends Migration
     {
         Schema::create('documents',function(Blueprint $table){
             $table->increments('document_id');
-            $table->string('type',25);
-            $table->string('title',255);
-            $table->integer('created_by');
-            $table->integer('updated_by');
+            $table->string('type',25)->nullable();
+            $table->string('title',255)->nullable();
+            $table->integer('created_by')->nullable();
+            $table->integer('updated_by')->nullable();
             $table->timestamps();
         });
     }

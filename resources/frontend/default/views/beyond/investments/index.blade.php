@@ -56,7 +56,7 @@
                     <tbody>
                             <tr v-for="(item, index) in modelList">
                                 <td>@{{ index+1 }}</td>
-                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[key] }}</td>
+                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='bank_name' ? getBankName(item[key]) : item[key]  }}</td>
                                 <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                                 <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
@@ -69,6 +69,7 @@
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center heading">@{{ modalTitle }}</h3>
                     <div slot="body">
+                        @{{showModal==true?'true':'false'}}
                         <form v-if="modalTitle!='Delete Investment'" method="POST" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
                             <div v-if="errors">
                                 <div v-for="(error,index) in errors">
@@ -167,7 +168,7 @@
 
 @stop
 @section('script')
-
+<script src="<?php echo asset('frontend/js/mixins/mixins.js'); ?>"></script>
 <script>
 
 
@@ -228,11 +229,12 @@
     var app = new gridComponent({
         el:"#investmentPage",
         data: {
+            bankName: '',
             showModal: false,
             modalTitle: '',
             index:'',
             errors:{},
-            modelList: {},
+            modelList: [],
             model: $.extend({}, {}, defaultModel),
             defaultModel: defaultModel,
             investmentTypes: {!! json_encode($investmentTypes) !!},
@@ -288,6 +290,19 @@
 
         methods: {
 
+            getBankName: function(id){
+                var name='';
+                console.log('getBankName  : ', id);
+                for (obj in this.banks)
+                {
+                    name = this.banks[obj].financial_account_id == id ? this.banks[obj].name : '';
+                    if(name!='')
+                        return name;
+                }
+
+                return name;
+            },
+
             confirmDelete: function(index){
                 this.index=index;
                 this.modalTitle="Delete Investment";
@@ -301,6 +316,7 @@
             },
 
             editInvestment: function(params, index){
+                this.errors = {};
                 this.modalTitle = 'Edit Investemnt';
                 this.edit(this.editUrl, params, index);
             },
@@ -329,10 +345,32 @@
                 modelObj.financial_account = eve.target.value;
 
             },
+            removeEmpty :function(){
+                //this line will remove empty certificates from model
+                for(ind in this.model.certificates)
+                {
+                    if(this.model.certificates[ind].amount==''||this.model.certificates[ind].certificate_number=='')
+                    {
+                        this.removeCertificate(0,ind);
+                    }
+                }
+
+                //this line will remove empty nominees from model
+               /* for(ind in this.model.nominees)
+                {
+                    if(this.model.nominees[ind].name=='')
+                    {
+                        this.removeRow(0,ind);
+                    }
+                }*/
+            },
 
             saveInvestment: function(investment_id){
+                this.errors = {};
                 if(this.model.investment_type)
                 {
+                    this.removeEmpty();
+
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
                     this.save(url);
                 }
@@ -377,9 +415,7 @@
             } // end of removeJointAccount
 
         },
-    ready: function(){
-            console.log('ready - ',this.model.mode);
-    }
+
     });
 
     //app.showPopUp();

@@ -16,8 +16,8 @@ class CreateLockersTable extends Migration
         Schema::create('lockers', function (Blueprint $table) {
             $table->increments('locker_id');
             $table->integer('financial_account_id');
-            $table->string('bank_locker_agency',80);
-            $table->string('address',150);
+            $table->string('bank_locker_agency',80)->nullable();
+            $table->string('address',150)->nullable();
         });
     }
 

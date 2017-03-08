@@ -10,14 +10,14 @@
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">
-                        <section class="form-heading">
-                            <h4 class="text-center">ADD CONSULTANT</h4>
-                        </section>
+                        <slot name="header">
+
+                        </slot>
                     </div>
 
                     <div class="modal-body">
                         <slot name="body">
-                            Are you sure to delete this document.
+
                         </slot>
                     </div>
 
@@ -38,7 +38,7 @@
 
             <div class="col-md-9" id="b_section">
                 <section class="form-heading">
-                    <h4 class="text-center">ADD CONSULTANT</h4>
+                    <h4 class="text-center">CONSULTANTS</h4>
                 </section>
 
                 <table class="table table-bordered table-responsive">
@@ -176,7 +176,6 @@
                                 <button class="btn btn-default" @click.prevent="deleteConsultant"> Ok</button>
                                 <button class="btn btn-default" @click="showModal = false"> Cancel</button>
 
-
                             </div>
                         </div>
                     </div>
@@ -276,7 +275,8 @@
          },
 
          deleteConsultant: function(){
-             var id= this.bSections[this.index].b_section_id;
+             var id= this.bSections[this.index].consultant_id;
+
              var url = this.routeUrl(this.deleteUrl, {CONSULTANT: id});
              this.$http.post(url).then(function(response){
                  console.log('success: ', response);

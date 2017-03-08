@@ -13,14 +13,11 @@
             {
                 case 'bank_account':
                     return [
-                        'bank_account.name'                           =>  'required|min:3',
-                        'bank_account.address'                        =>  'required|min:5',
-                        'bank_account.contact'                        =>  'required|digits:10',
-                        'bank_account.email'                          =>  'required|email',
+                        'bank_account.name'              =>  'required|min:3',
+                        'bank_account.contact'           =>  'required|digits:10',
                         'account_number'                 =>  'required|min:8|numeric',
                         'holder_name'                    =>  'required|min:3',
-                        'bank_account.account_type'                   =>  'required',
-                        'bank_account.ifsc'                           =>  'required',
+                        'bank_account.account_type'      =>  'required',
                         'joint_account_holders.*.name'   =>  'required',
                         'nominees.*.name'                =>  'required'
                     ];
@@ -28,11 +25,8 @@
 
                 case 'demat_account':
                     return [
-                        'demat_account.depository'                     =>  'required',
-                        'demat_account.depository_participant'         =>  'required',
-                        'demat_account.depository_participant_id'      =>  'required',
+                        'demat_account.depository'       =>  'required',
                         'account_number'                 =>  'required|min:8|numeric',
-                        'holder_name'                    =>  'required|min:3',
                         'joint_account_holders.*.name'   =>  'required',
                         'nominees.*.name'                =>  'required'
                     ];
@@ -48,8 +42,6 @@
 
                 case 'locker':
                     return [
-
-                        'locker.address'                        =>  'required|min:5',
                         'locker.bank_locker_agency'             =>  'required',
                         'account_number'                        =>  'required|min:8|numeric',
                         'nominees.*.name'                       =>  'required'
@@ -66,7 +58,7 @@
                 'bank_account.address.required'   => 'Address is required',
                 'bank_account.contact.required'   => 'Contact is required',
                 'bank_account.email.required'     =>  'Email is required',
-                'account_number.required' => 'Account number is required',
+                'account_number.required' => 'Account/Locker number is required',
                 'holder_name.required'   => 'Holder name is required',
                 'locker.bank_locker_agency.required' => 'Bank locker agency is required',
                 'nominees.*.name.required'  => 'Nominee name is required',

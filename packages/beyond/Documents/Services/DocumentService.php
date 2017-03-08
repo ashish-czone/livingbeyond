@@ -11,6 +11,23 @@
         const TYPE_PAN = "PAN";
         const TYPE_ADHAR = "ADH";
 
+        const TYPE_DRIVING_LICENSE = 'DL';
+        const TYPE_PASSPORT = 'PASSPORT';
+        const TYPE_VOTER_ID = 'VOTER_CARD';
+        const TYPE_BIRTH_CERTIFICATE = 'BIRTH_CERTIFICATE';
+        const TYPE_MARKSHEET    =   'MARKSHEET';
+        const TYPE_ACADEMIC_DEGREE  = 'ACADEMIC_DEGREE';
+        const TYPE_CV   =   'CV';
+        const TYPE_SALARY_SLIP  = 'SALARY_SLIP';
+        const TYPE_FORM_16  =   'FORM_16';
+        const TYPE_ITR  =   'ITR';
+        const TYPE_BANK_STATEMENT   =   'BANK_STATEMENT';
+        const TYPE_REGISTRATION_CERTIFICATE    =   'RC';
+        const TYPE_DIRECTOR_IDENTIFICATION_NO_LETTER    =   'DIRECTOR_IDENTIFICATION_NO_LETTER';
+        const TYPE_HEALTH_INSURANCE_TPA_CARD    =   'HEALTH_INSURANCE_TPA_CARD';
+        const TYPE_IMPORTANT_LETTER    =    'IMP_LETTER';
+        const TYPE_OTHER    =   'OTHER';
+
         protected $_mediaService;
         protected $_userService;
 
@@ -24,8 +41,30 @@
 
             return [
                 self::TYPE_PAN      => 'Pan',
-                self::TYPE_ADHAR    => 'Adhar'
+                self::TYPE_ADHAR    => 'Adhar',
+                self::TYPE_DRIVING_LICENSE  => 'Driving License',
+                self::TYPE_PASSPORT =>  'Passport',
+                self::TYPE_VOTER_ID =>  'Voter Id Card',
+                self::TYPE_BIRTH_CERTIFICATE    =>   'Birthday Certificate',
+                self::TYPE_MARKSHEET    =>   'Marksheet',
+                self::TYPE_ACADEMIC_DEGREE  =>   'Academic Degree',
+                self::TYPE_CV   =>  'Curriculum Vitae',
+                self::TYPE_SALARY_SLIP  =>  'Salary Slip',
+                self::TYPE_FORM_16  =>  'Form 16',
+                self::TYPE_ITR  =>  'ITR',
+                self::TYPE_BANK_STATEMENT   =>  'Bank Statement',
+                self::TYPE_REGISTRATION_CERTIFICATE    =>  'Registration Certificate',
+                self::TYPE_DIRECTOR_IDENTIFICATION_NO_LETTER    =>  'Director Identification No/Letter',
+                self::TYPE_HEALTH_INSURANCE_TPA_CARD    =>  'Health Insurance/TPA Card',
+                self::TYPE_IMPORTANT_LETTER =>  'Important Letters/Communications',
+                self::TYPE_OTHER    =>  'Others'
+
             ];
+        }
+
+        public function getSupportedMediaTypes()
+        {
+            return ['png','jpg','jpeg','gif','pdf'];
         }
 
         protected function getBaseQuery()

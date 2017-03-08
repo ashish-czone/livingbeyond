@@ -10,9 +10,9 @@
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">
-                        <section class="form-heading">
-                            <h4 class="text-center">ADD HOLDING ACCOUNT</h4>
-                        </section>
+                        <slot name="header">
+
+                        </slot>
                     </div>
 
                     <div class="modal-body">
@@ -39,7 +39,7 @@
 
             <div class="col-md-9">
                 <section class="form-heading">
-                    <h4 class="text-center">ADD HOLDING ACCOUNT</h4>
+                    <h4 class="text-center">HOLDING ACCOUNTS</h4>
                 </section>
                 <table class="table table-bordered table-responsive">
                     <thead>
@@ -73,7 +73,7 @@
                         <button type="button" class="btn btn-default btn-block"  @click="showPopUp">Add New</button>
                     </div>
                 </div>
-            </div>
+
 
             <!--POPUP CODE START---->
             <div class="col-md-9">
@@ -88,9 +88,7 @@
                             </div>
                         </div>
 
-
-                        <div>
-                            <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle != 'Delete Account'">
+                            <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle!='Delete Account'">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="row">
@@ -169,7 +167,7 @@
                                                 <div class="col-md-offset-4 col-md-8">
                                                     <div class="input-group">
                                                         <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail"><i class="fa fa-minus"></i> </button></span>
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button></span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -197,6 +195,7 @@
 
                                             </div>
                                         </div>
+                                        </div></div>
                             </form>
 
 
@@ -208,23 +207,21 @@
 
                                 <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
                                 <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
-
-
                             </div>
                         </div>
                     </div>
                 </modal>
             </div>
             <!--POPUP CODE END---->
+            </div>
+            </div>
 
-
-
-        </div>
     </div>
 </section>
 
 @stop
 @section('script')
+<script src="<?php echo asset('frontend/js/mixins/mixins.js'); ?>"></script>
 <script>
 
     Vue.component('modal', {
@@ -267,7 +264,7 @@
             editAccount: function (params, index) {
 
                 //this.model.;
-                this.edit(params, index);
+                this.edit(this.$options.editUrl,params, index);
                 this.modalTitle = 'Edit Account';
                 this.showModal = true;
             },
@@ -287,7 +284,7 @@
         {
             var financial_account_id = this.modelList[this.index].financial_account_id;
             var url = financial_account_id ? this.routeUrl(this.$options.deleteUrl, {HOLDINGACCOUNT: financial_account_id}) : '';
-            this.delete(url);
+            this.remove(url);
         },
 
         addRow: function (property) {

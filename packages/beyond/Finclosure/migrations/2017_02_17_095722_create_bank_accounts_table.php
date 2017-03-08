@@ -17,12 +17,12 @@ class CreateBankAccountsTable extends Migration
         Schema::create('bank_accounts', function (Blueprint $table) {
             $table->increments('bank_account_id');
             $table->integer('financial_account_id');
-            $table->string('name',80);
-            $table->string('address',150);
-            $table->string('contact',10);
-            $table->string('email');
-            $table->string('ifsc',30);
-            $table->string('account_type',25);
+            $table->string('name',80)->nullable();
+            $table->string('address',150)->nullable();
+            $table->string('contact',10)->nullable();
+            $table->string('email')->nullable();
+            $table->string('ifsc',30)->nullable();
+            $table->string('account_type',25)->nullable();
 
         });
     }

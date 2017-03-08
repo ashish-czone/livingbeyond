@@ -14,7 +14,7 @@ class AddColoumnToDocumentsTable extends Migration
     public function up()
     {
         Schema::table('documents', function ($table) {
-            $table->integer('owner_id')->after('title');
+            $table->integer('owner_id')->after('title')->nullable();
 
         });
     }

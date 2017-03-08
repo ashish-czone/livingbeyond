@@ -16,9 +16,9 @@ class CreateInvestmentsMutualFundsTable extends Migration
         Schema::create('investments_mutual_funds', function (Blueprint $table) {
             $table->increments('mutual_fund_id');
             $table->integer('investment_id')->comment('foregin key of investments table');
-            $table->string('fund_house_name', 50);
-            $table->string('scheme_name', 50);
-            $table->integer('units_held');
+            $table->string('fund_house_name', 50)->nullable();
+            $table->string('scheme_name', 50)->nullable();
+            $table->integer('units_held')->nullable();
         });
     }
 

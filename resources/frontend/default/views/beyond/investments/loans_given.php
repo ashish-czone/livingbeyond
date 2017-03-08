@@ -3,7 +3,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="borrowername">Borrower Name:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_given.borrower_name" placeholder="Borrower Name:" class="form-control" id="borrowername">
+                <input type="text" v-model="model.loan_given.borrower_name" placeholder="Borrower Name:" class="form-control" id="borrowername" required>
             </div>
         </div>
         <div class="form-group">
@@ -16,7 +16,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofgivingloan">Date of Giving Loan:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_given.date_of_giving_loan" placeholder="Date of Giving Loan:" class="form-control" id="dateofgivingloan">
+                <input type="date" v-model="model.loan_given.date_of_giving_loan" placeholder="Date of Giving Loan:" class="form-control datepicker" id="dateofgivingloan">
             </div>
         </div>
 

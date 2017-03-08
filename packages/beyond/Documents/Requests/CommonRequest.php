@@ -17,13 +17,14 @@ class CommonRequest extends FormRequest
         $this->_rules=[
             'type'  => 'required|min:3',
             'title' => 'required|min:5',
-            'file'  => 'max:2100|mimes:jpeg,jpg,png,doc,pdf,xls'
+            'file'  => 'max:2100|mimes:jpeg,jpg,png,pdf'
         ];
 
         $this->_messages=[
             'type.required'     => 'Please select document type.',
             'title.required'    => 'Document title is required.',
-            'file.mimes'        => 'File extension must be jpeg, jpg, png, doc, pdf, xls'
+            'file.mimes'        => 'File extension must be jpeg, jpg, png, pdf',
+            'file.max'          =>  'File size should not exceed 2MB'
         ];
     }
 

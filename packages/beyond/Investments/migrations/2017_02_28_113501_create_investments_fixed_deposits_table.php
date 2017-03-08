@@ -18,11 +18,11 @@ class CreateInvestmentsFixedDepositsTable extends Migration
             $table->integer('investment_id')->comment('foregin key of investments table');
             $table->integer('bank_name')->comment('foregin key of financial accounts table')->nullable();
             $table->string('other_bank', 50)->nullable();
-            $table->string('deposit_number',35);
-            $table->string('holder_name', 50);
-            $table->date('booking_date');
-            $table->date('maturity_date');
-            $table->float('amount');
+            $table->string('deposit_number',35)->nullable();
+            $table->string('holder_name', 50)->nullable();
+            $table->date('booking_date')->nullable();
+            $table->date('maturity_date')->nullable();
+            $table->float('amount')->nullable();
         });
     }
 

@@ -26,7 +26,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="creditcardno">Credit Card No:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.credit_card.credit_card_number" placeholder="Credit Card No:" class="form-control" id="creditcardno">
+                <input type="text" v-model="model.credit_card.credit_card_number" placeholder="Credit Card No:" class="form-control" id="creditcardno" required>
             </div>
         </div>
         <div class="form-group">

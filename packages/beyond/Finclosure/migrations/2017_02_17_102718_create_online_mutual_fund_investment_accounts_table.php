@@ -16,7 +16,7 @@ class CreateOnlineMutualFundInvestmentAccountsTable extends Migration
         Schema::create('mutual_funds', function (Blueprint $table) {
             $table->increments('mutual_fund_id');
             $table->integer('financial_account_id');
-            $table->string('organisation_name', 80);
+            $table->string('organisation_name', 80)->nullable();
         });
     }
 

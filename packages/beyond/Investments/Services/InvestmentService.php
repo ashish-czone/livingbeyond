@@ -265,6 +265,10 @@
                 default:
 
             }
+             $obj = $this->getModelByInvestmentType($investment->investment_type);
+
+            $data = $obj::where('investment_id', $investment->investment_id)->firstOrFail();
+            return $data;
         }
 
         public function update(int $investment_id, array $data)

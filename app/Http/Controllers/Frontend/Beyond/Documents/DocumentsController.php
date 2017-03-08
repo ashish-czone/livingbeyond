@@ -23,12 +23,13 @@ class DocumentsController extends FrontendController
     {
         $documentTypes = $this->_documentService->getDocumentTypes();
         $documents = $this->_documentService->getDocumentsOfUser(\Auth::id());
+        $mediaTypes = $this->_documentService->getSupportedMediaTypes();
         foreach($documents as $document)
         {
             $document['meta_data'] = json_decode($document['meta_data']);
         }
 
-        return view('beyond.documents.index', compact('documentTypes','documents'));
+        return view('beyond.documents.index', compact('documentTypes', 'documents', 'mediaTypes'));
     }
 
 
@@ -59,7 +60,8 @@ class DocumentsController extends FrontendController
         $updates = $documentUpdateRequest->all();
         $updates['updated_by'] = \Auth::id();
         $document = $this->_documentService->updateDocument($document->document_id, $updates);
-
+        $document['meta_data'] = json_decode($document['meta_data']);
+        // image meta data string to json
         return response()->json(['success' => 1, 'document' => $document]);
     }
 

@@ -3,7 +3,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="borrowername">Lender Name:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_taken.lender_name" placeholder="Borrower Name:" class="form-control" id="borrowername">
+                <input type="text" v-model="model.loan_taken.lender_name" placeholder="Borrower Name:" class="form-control" id="borrowername" required>
             </div>
         </div>
         <div class="form-group">

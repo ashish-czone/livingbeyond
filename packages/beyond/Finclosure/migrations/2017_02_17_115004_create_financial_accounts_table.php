@@ -16,7 +16,7 @@ class CreateFinancialAccountsTable extends Migration
         Schema::create('financial_accounts', function (Blueprint $table) {
             $table->increments('financial_account_id');
             $table->integer('user_id');
-            $table->string('account_number',50);
+            $table->string('account_number',50)->nullable();
             $table->string('holder_name',50)->nullable();
             $table->string('type',50);
         });

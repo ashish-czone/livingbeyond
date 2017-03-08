@@ -16,9 +16,9 @@ class CreateDematAccountsTable extends Migration
         Schema::create('demat_accounts', function (Blueprint $table) {
             $table->increments('demat_account_id');
             $table->integer('financial_account_id');
-            $table->string('depository',80);
-            $table->string('depository_participant',50);
-            $table->string('depository_participant_id',50);
+            $table->string('depository',80)->nullable();
+            $table->string('depository_participant',50)->nullable();
+            $table->string('depository_participant_id',50)->nullable();
         });
     }
 

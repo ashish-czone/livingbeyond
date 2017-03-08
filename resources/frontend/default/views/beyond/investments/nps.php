@@ -10,7 +10,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="permanentretirement">Permanent Retirement Account No(PRAN):</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.nps.permanent_retirement_account_number" placeholder="Name of Account Holder:" class="form-control" id="permanentretirement">
+                <input type="text" v-model="model.nps.permanent_retirement_account_number" placeholder="Name of Account Holder:" class="form-control" id="permanentretirement" required>
             </div>
         </div>
 
