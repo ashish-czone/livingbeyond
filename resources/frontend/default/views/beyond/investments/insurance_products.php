@@ -101,20 +101,19 @@
 
                 <select v-if="model.mode.online_account_type=='demat_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Demat</option>
-                    <option v-for="demat in demats" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
+                    <option v-bind:selected="demat.financial_account_id==model.mode.financial_account" v-for="demat in demats" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
                 </select>
                 <select v-if="model.mode.online_account_type=='mutual_fund'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Mutual Fund</option>
-                    <option v-for="mf in mutual_funds" v-bind:value="mf.financial_account_id">{{ mf.organisation_name }}</option>
+                    <option v-bind:selected="mf.financial_account_id==model.mode.financial_account" v-for="mf in mutual_funds" v-bind:value="mf.financial_account_id">{{ mf.organisation_name }}</option>
                 </select>
 
                 <select v-if="model.mode.online_account_type=='bank_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Bank Account</option>
-                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
+                    <option v-bind:selected="bank.financial_account_id==model.mode.financial_account" v-for="bank in banks" v-bind:value="bank.financial_account_id">{{ bank.name }}</option>
                 </select>
             </div>
         </div>
-
         <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
             <label class="control-label col-md-3" for="nameofthebank">Stored At/With</label>
             <div class="col-md-9">

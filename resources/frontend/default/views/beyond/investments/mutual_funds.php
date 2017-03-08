@@ -45,12 +45,12 @@
                 </select>
                 <select v-if="model.mode.online_account_type=='mutual_fund'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Mutual Fund</option>
-                    <option v-for="mf in mutual_funds" v-bind:value="mf.financial_account_id">{{ mf.organisation_name }}</option>
+                    <option v-bind:selected="mf.financial_account_id==model.mode.financial_account" v-for="mf in mutual_funds" v-bind:value="mf.financial_account_id">{{ mf.organisation_name }}</option>
                 </select>
 
                 <select v-if="model.mode.online_account_type=='bank_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Bank Account</option>
-                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
+                    <option v-bind:selected="bank.financial_account_id==model.mode.financial_account" v-for="bank in banks" v-bind:value="bank.financial_account_id">{{ bank.name }}</option>
                 </select>
             </div>
         </div>
@@ -67,12 +67,12 @@
 
                 <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Locker/Vault</option>
-                    <option v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency }}</option>
+                    <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency }}</option>
                 </select>
 
                 <select v-if="model.mode.physical_account_type=='consultant'" class="form-control" v-model="model.mode.consultant">
                     <option value="0">Select Consultant</option>
-                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
+                    <option v-bind:selected="consultant.financial_account_id==model.mode.financial_account" v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
                 </select>
 
                 <input v-if="model.mode.physical_account_type=='stored_other'" placeholder="Other" type="text" class="form-control"  v-model="model.mode.stored_other">

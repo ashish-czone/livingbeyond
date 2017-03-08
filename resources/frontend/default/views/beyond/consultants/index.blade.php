@@ -55,7 +55,7 @@
                     <tbody>
                     <tr v-for="(account, index) in bSections">
                         <td>@{{ index+1 }}</td>
-                        <td>@{{ account.service_provider }}</td>
+                        <td>@{{ serviceProviderTypes[account.service_provider] }}</td>
                         <td>@{{ account.name }}</td>
                         <td>@{{ account.mobile }}</td>
                         <td><a @click="editConsultant(account.consultant_id, index)">update</a></td>
@@ -94,9 +94,8 @@
                                         <div class="col-md-8">
                                             <select class="form-control" v-model="obj.service_provider" id="service_provider">
                                                 <option value="">Select Service Provider Type</option>
-                                                <option value="consultant">Consultants</option>
-                                                <option value="professional">Professionals</option>
-                                                <option value="advisor">Advisors</option>
+                                                <option v-for="(type, key) in serviceProviderTypes" v-bind:value="key" >@{{ type }}</option>
+
                                             </select>
                                         </div>
                                     </div>
@@ -204,7 +203,7 @@
      el: "#b_section",
      data: {
             bSections: {!! $bSection !!},
-            obj: {},
+            obj: {service_provider:''},
             saveUrl: '{!! route("consultant.save") !!}',
             editUrl: '{!! route("consultant.edit", "CONSULTANT") !!}',
             deleteUrl: '{!! route("consultant.delete", "CONSULTANT") !!}',
@@ -212,7 +211,8 @@
             showModal: false,
             errors: {},
             modalTitle: '',
-            index: ''
+            index: '',
+            serviceProviderTypes: {!! json_encode($serviceProviderTypes); !!}
 
      },
 
@@ -221,7 +221,7 @@
                     this.modalTitle = 'Add Consultant';
                     this.showModal = true;
                     this.errors = {};
-                    this.obj = {};
+                    this.obj = {service_provider:''};
                     this.index = '';
 
          },

@@ -5,6 +5,27 @@
 
     class ConsultantService
     {
+        const TYPE_LAWYER  =   'lawyer';
+        const TYPE_CHARTERED_ACCOUNTANT    =   'chartered_accountant';
+        const TYPE_FINANCIAL_ADVISOR   =   'financial_advisor';
+        const TYPE_INVESTMENT_ADVISOR  =   'investment_advisor';
+    	const TYPE_INSURANCE_ADVISOR    =   'insurance_advisor';
+    	const TYPE_RELATIONSHIP_MANAGER =   'relationship_manager';
+        const TYPE_SHARE_BROKER         =   'share_broker';
+
+        public function getServiceProviderTypes()
+        {
+            return[
+                self::TYPE_LAWYER  =>  'Lawyer',
+                self::TYPE_CHARTERED_ACCOUNTANT =>  'Chartered Accountant',
+                self::TYPE_FINANCIAL_ADVISOR    =>  'Financial Advisor',
+                self::TYPE_INVESTMENT_ADVISOR    =>  'Investment Advisor',
+                self::TYPE_INSURANCE_ADVISOR     => 'Insurance Advisor',
+                self::TYPE_RELATIONSHIP_MANAGER =>  'Relationship Manager',
+                self::TYPE_SHARE_BROKER =>  'Share Broker'
+            ];
+        }
+
         public function getBSectionById(int $consultant_id)
         {
             return Consultant::findOrFail($consultant_id);
