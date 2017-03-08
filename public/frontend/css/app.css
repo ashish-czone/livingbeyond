@@ -23494,6 +23494,12 @@ section#login .btn.btn-default.cancle-button:hover {
   }
 */
 /* Added new code by Sharif*/
+.form-wraper {
+  margin: 0px 15px 0px 15px;
+  border: 1px solid #E0E0E0;
+  padding: 30px 15px;
+}
+
 section#login {
   position: relative;
   display: block;

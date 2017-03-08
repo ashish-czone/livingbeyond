@@ -95,28 +95,28 @@
                                     <div class="col-md-12">
                                         <div class="row">
                                             <div class="col-md-12">
-                                                <div v-if="!model.financial_account_id" class="text-center">
+                                                <div v-if="!model.financial_account_id">
 
-                                            <div class="col-md-3">
+                                            <div class="col-md-4">
                                                 <label class=" radio-inline">
                                                     <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Accounts</label>
                                                 </label>
                                             </div>
 
-                                            <div class="col-md-3">
+                                            <div class="col-md-4">
                                                 <label class="radio-inline">
                                                     <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
                                                 </label>
                                             </div>
 
-                                            <div class="col-md-3">
+                                            <div class="col-md-4">
                                                 <label class="radio-inline">
                                                     <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
                                                 </label>
                                             </div>
-                                            <div class="col-md-3">
+                                            <div class="col-md-6">
                                                 <label class="radio-inline">
-                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Mutual Fund</label>
+                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Accounts</label>
                                                 </label>
                                             </div>
 
@@ -169,7 +169,7 @@
                                                 <div class="col-md-offset-4 col-md-8">
                                                     <div class="input-group">
                                                         <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail"><i class="fa fa-minus" aria-hidden="true"></i></button></span>
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail"><i class="fa fa-minus"></i> </button></span>
                                                     </div>
                                                 </div>
                                             </div>
