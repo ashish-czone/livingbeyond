@@ -315,6 +315,7 @@
             },
 
             editInvestment: function(params, index){
+                this.errors = {};
                 this.modalTitle = 'Edit Investemnt';
                 this.edit(this.editUrl, params, index);
             },
@@ -345,6 +346,7 @@
             },
 
             saveInvestment: function(investment_id){
+                this.errors = {};
                 if(this.model.investment_type)
                 {
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
@@ -391,9 +393,7 @@
             } // end of removeJointAccount
 
         },
-    ready: function(){
-            console.log('ready - ',this.model.mode);
-    }
+
     });
 
     //app.showPopUp();

@@ -59,8 +59,8 @@
         public function save(InvestmentRequest $investmentRequest)
         {
             $data = $investmentRequest->all();
-            $this->_invetmentService->save($data);
-            return response()->json(['success' => 1]);
+            $data = $this->_invetmentService->save($data);
+            return response()->json(['success' => 1, 'data' => $data]);
         }
 
         public function update(Investment $investment_id, InvestmentRequest $investmentRequest)

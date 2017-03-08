@@ -16,7 +16,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofgivingloan">Date of Giving Loan:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_given.date_of_giving_loan" placeholder="Date of Giving Loan:" class="form-control" id="dateofgivingloan">
+                <input type="date" v-model="model.loan_given.date_of_giving_loan" placeholder="Date of Giving Loan:" class="form-control datepicker" id="dateofgivingloan">
             </div>
         </div>
 

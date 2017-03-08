@@ -25,7 +25,7 @@ var gridMixin = {
                 console.log('success => ',response);
                 if(response.body.success==1)
                 {
-                    if(this.index >= 0)
+                    if(this.index > 0 && this.index != '')
                     {
                         this.modelList[this.index] = response.body.data;
                         this.index='';
