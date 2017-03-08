@@ -10,9 +10,9 @@
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">
-                        <section class="form-heading">
-                            <h4 class="text-center">ADD CONSULTANT</h4>
-                        </section>
+                        <slot name="header">
+
+                        </slot>
                     </div>
 
                     <div class="modal-body">
@@ -38,7 +38,7 @@
 
             <div class="col-md-9" id="b_section">
                 <section class="form-heading">
-                    <h4 class="text-center">ADD CONSULTANT</h4>
+                    <h4 class="text-center">CONSULTANTS</h4>
                 </section>
 
                 <table class="table table-bordered table-responsive">
@@ -204,7 +204,7 @@
      el: "#b_section",
      data: {
             bSections: {!! $bSection !!},
-            obj: {service_provider:'',name:'',designation:'',regulatory_membership_number:'',organisation_name:'',office_address:'',mobile:'',landline:'',office_email:'',personal_email:''},
+            obj: {},
             saveUrl: '{!! route("consultant.save") !!}',
             editUrl: '{!! route("consultant.edit", "CONSULTANT") !!}',
             deleteUrl: '{!! route("consultant.delete", "CONSULTANT") !!}',

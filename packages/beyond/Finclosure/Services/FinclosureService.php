@@ -39,9 +39,9 @@
         {
             $account = FinancialAccount::findOrFail($financial_account_id);
 
-            $full_info = FinancialAccount::with('nominees')
+            $full_info = FinancialAccount::with($account->type)
+                ->with('nominees')
                 ->with('joint_account_holders')
-                ->with($account->type)
                 ->findOrFail($financial_account_id);
 
             return $full_info;

@@ -10,9 +10,9 @@
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">
-                        <section class="form-heading">
-                            <h4 class="text-center">ADD HOLDING ACCOUNT</h4>
-                        </section>
+                        <slot name="header">
+
+                        </slot>
                     </div>
 
                     <div class="modal-body">
@@ -39,7 +39,7 @@
 
             <div class="col-md-9">
                 <section class="form-heading">
-                    <h4 class="text-center">ADD HOLDING ACCOUNT</h4>
+                    <h4 class="text-center">HOLDING ACCOUNTS</h4>
                 </section>
                 <table class="table table-bordered table-responsive">
                     <thead>

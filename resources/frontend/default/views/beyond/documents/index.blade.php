@@ -10,14 +10,14 @@
                             <span>&times;</span>
                         </button>
                         <div class="modal-header">
-                            <section class="form-heading">
-                                <h4 class="text-center">ADD DOCUMENT</h4>
-                            </section>
+                            <slot name="header">
+
+                            </slot>
                         </div>
 
                         <div class="modal-body">
                             <slot name="body">
-                                Are you sure to delete this document.
+
                             </slot>
                         </div>
 
@@ -200,7 +200,7 @@
                     modalTitle:'',
                     message:'',
                     documentTypes:{!! json_encode($documentTypes) !!},
-                    image: ['png','jpg','jpeg','gif']
+                    image: {!! json_encode($mediaTypes) !!}
                 },
                 methods:{
                     showPopUp: function(){

@@ -20,7 +20,7 @@ class ConsultantsController extends FrontendController
     public function index()
     {
         $bSection = $this->_consultantService->getBSectionByUserId(Auth::user()->id);
-        return view('beyond.consultants.b_section', compact('bSection'));
+        return view('beyond.consultants.index', compact('bSection'));
     }
 
     public function save(ConsultantRequest $consultantRequest)

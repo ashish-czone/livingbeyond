@@ -28,8 +28,9 @@
             $documentTypes = $this->_documentService->getDocumentTypes();
             $documents = $this->_documentService->getDocuments();
             $users = $this->_documentService->getAllCustomers();
+            $mediaTypes = $this->_documentService->getSupportedMediaTypes();
 
-            return view('beyond.documents.index', compact('documentTypes','documents','users'));
+            return view('beyond.documents.index', compact('documentTypes','documents','users', 'mediaTypes'));
         }
 
         public function store(DocumentRequest $documentRequest)
@@ -74,6 +75,8 @@
 
 
             $document = $this->_documentService->updateDocument($document->document_id,  $aboutToUpdate);
+            $document['meta_data'] = json_decode($document['meta_data']);
+            // image meta data string to json
 
             return response()->json(['success' => 1, 'document' => $document]);
         }

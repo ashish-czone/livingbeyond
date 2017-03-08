@@ -20,12 +20,12 @@ var gridMixin = {
 
             //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
 
-            this.$http.post(url, this.model).then(function(response){
+            this.$http.post(url, this.model).then((response) => {
                 //success
                 console.log('success => ',response);
                 if(response.body.success==1)
                 {
-                    if(this.index > 0 && this.index != '')
+                    if(parseInt(this.index) >= 0)
                     {
                         this.modelList[this.index] = response.body.data;
                         this.index='';
@@ -36,7 +36,7 @@ var gridMixin = {
 
                     this.showModal = false;
                 }
-            }, function(response){
+            }, (response) => {
                 //failed
                 console.log('failed => ',response);
                 this.errors = response.body;
@@ -50,12 +50,12 @@ var gridMixin = {
             var url = this.routeUrl(editUrl, params);
 
             this.index = index;
-            this.$http.get(url).then(function(response) {
+            this.$http.get(url).then((response) => {
                 //this.model = response.body.data;
                 this.$set(this, 'model', response.body.data);
                 this.showModal = true;
 
-            }, function (response){
+            }, (response) => {
                 console.log("Error: ", response);
             })
 
@@ -64,7 +64,7 @@ var gridMixin = {
         remove: function(url){
 
             console.log(url);
-            this.$http.post(url).then(function(response){
+            this.$http.post(url).then((response) => {
                 //success
                 console.log('success => ', response);
                 if(response.body.success==1)
@@ -73,7 +73,7 @@ var gridMixin = {
                     this.index = '';
                     this.showModal = false;
                 }
-            }, function(response){
+            }, (response) => {
                 //failed
                 console.log('failed => ', response);
                 errors = response.body;

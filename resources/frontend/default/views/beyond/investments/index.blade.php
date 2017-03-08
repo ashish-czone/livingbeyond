@@ -69,6 +69,7 @@
                 <modal v-if="showModal">
                     <h3 slot="header" class="text-center heading">@{{ modalTitle }}</h3>
                     <div slot="body">
+                        @{{showModal==true?'true':'false'}}
                         <form v-if="modalTitle!='Delete Investment'" method="POST" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
                             <div v-if="errors">
                                 <div v-for="(error,index) in errors">
@@ -233,7 +234,7 @@
             modalTitle: '',
             index:'',
             errors:{},
-            modelList: {},
+            modelList: [],
             model: $.extend({}, {}, defaultModel),
             defaultModel: defaultModel,
             investmentTypes: {!! json_encode($investmentTypes) !!},
@@ -344,11 +345,32 @@
                 modelObj.financial_account = eve.target.value;
 
             },
+            removeEmpty :function(){
+                //this line will remove empty certificates from model
+                for(ind in this.model.certificates)
+                {
+                    if(this.model.certificates[ind].amount==''||this.model.certificates[ind].certificate_number=='')
+                    {
+                        this.removeCertificate(0,ind);
+                    }
+                }
+
+                //this line will remove empty nominees from model
+               /* for(ind in this.model.nominees)
+                {
+                    if(this.model.nominees[ind].name=='')
+                    {
+                        this.removeRow(0,ind);
+                    }
+                }*/
+            },
 
             saveInvestment: function(investment_id){
                 this.errors = {};
                 if(this.model.investment_type)
                 {
+                    this.removeEmpty();
+
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
                     this.save(url);
                 }
