@@ -341,7 +341,7 @@
             },
 
             setFinancialAccount: function(modelObj, eve){
-                console.log(eve.target.value, ' - ', modelObj);
+                //console.log(eve.target.value, ' - ', modelObj);
                 modelObj.financial_account = eve.target.value;
 
             },

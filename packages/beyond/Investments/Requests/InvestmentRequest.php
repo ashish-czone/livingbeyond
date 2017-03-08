@@ -47,6 +47,7 @@
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
+                        'fixed_deposit.bank_name'   =>  'required',
                     ];
                     break;
                 case 'insurance_product':
@@ -111,6 +112,7 @@
 
                 //  FIXED DEPOSIT
                 'fixed_deposit.deposit_number.required' =>  'Deposite number is required',
+                'fixed_deposit.bank_name.required'  =>  'Please Select Bank',
 
 
                 //  CORPORATE DEPOSIT
