@@ -325,7 +325,6 @@
                 var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
                 if(url)
                 {
-
                     this.$http.get(url).then(function(response){
                         //success
                     console.log('success: ', response);
@@ -345,32 +344,11 @@
                 modelObj.financial_account = eve.target.value;
 
             },
-            removeEmpty :function(){
-                //this line will remove empty certificates from model
-                for(ind in this.model.certificates)
-                {
-                    if(this.model.certificates[ind].amount==''||this.model.certificates[ind].certificate_number=='')
-                    {
-                        this.removeCertificate(0,ind);
-                    }
-                }
-
-                //this line will remove empty nominees from model
-               /* for(ind in this.model.nominees)
-                {
-                    if(this.model.nominees[ind].name=='')
-                    {
-                        this.removeRow(0,ind);
-                    }
-                }*/
-            },
 
             saveInvestment: function(investment_id){
                 this.errors = {};
                 if(this.model.investment_type)
                 {
-                    this.removeEmpty();
-
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
                     this.save(url);
                 }
