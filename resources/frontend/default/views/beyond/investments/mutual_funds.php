@@ -90,7 +90,7 @@
                     <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
                     <span class="input-group-btn">
                         <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button>
-                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail">+</button>
+                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail">+</button>
 
                     </span>
                 </div>

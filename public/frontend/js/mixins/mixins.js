@@ -14,13 +14,17 @@ var gridMixin = {
 
         },
 
-        save: function(url){
+        save: function(url, obj){
             this.errors = {};
             //reset errors
-
+            var data = null;
             //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
 
-            this.$http.post(url, this.model).then((response) => {
+           data = obj ? obj : this.model;
+
+            console.log('mixin-save: ', data);
+
+            this.$http.post(url, data).then((response) => {
                 //success
                 console.log('success => ',response);
                 if(response.body.success==1)
@@ -51,8 +55,9 @@ var gridMixin = {
 
             this.index = index;
             this.$http.get(url).then((response) => {
+
                 //this.model = response.body.data;
-                this.$set(this, 'model', response.body.data);
+                this.afterEdit(response.body.data);
                 this.showModal = true;
 
             }, (response) => {
@@ -79,6 +84,29 @@ var gridMixin = {
                 errors = response.body;
             });
         },
+
+        addRow: function (property, valueToPush) {
+
+            if(!this.model[property])
+            {
+                this.$set(this.model, property, [valueToPush]);
+            }
+            else {
+                this.model[property].push(valueToPush);
+            }
+
+        }, //end of addJointAccount
+
+        removeRow: function (id, index, property) {
+
+            this.model[property].splice(index, 1);
+            if(id)
+            {
+                this.model['delete_'+property].push(id);
+
+            }
+
+        } // end of removeJointAccount
 
     }
 };

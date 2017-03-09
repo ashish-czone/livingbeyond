@@ -1,6 +1,7 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
 
+<!--suppress JSAnnotator, JSAnnotator -->
 <script type="text/x-template" id="modal-template">
     <transition name="modal">
         <div class="modal-mask">
@@ -222,7 +223,7 @@
         delete_nominees:[],
         nominees:[{name:''}],
         mode:{mode_type: 'online', financial_account: '0', consultant: '0', stored_other: '', online_account_type:'',
-            physical_account_type:'',},
+            physical_account_type:''},
         certificates: [{certificate_number: '', amount: ''}],
     };
 
@@ -321,18 +322,34 @@
                 this.edit(this.editUrl, params, index);
             },
 
+            afterEdit: function(data){
+                var obj = $.extend({}, {}, defaultModel);
+
+                this.$set(this.model, data.investment_type, data[data.investment_type]);
+                this.$set(this.model, 'mode', data.mode == null ? obj.mode : data.mode);
+
+
+                this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
+
+
+                this.$set(this.model, 'certificates', data.certificates.length ? data.certificates : obj.certificates);
+
+                this.$set(this.model, 'investment_type', data.investment_type);
+                this.$set(this.model, 'investment_id', data.investment_id);
+            },
+
             loadInvestment: function(){
                 var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
                 if(url)
                 {
-                    this.$http.get(url).then(function(response){
+                    this.$http.get(url).then((response) => {
                         //success
                     console.log('success: ', response);
                         if(response.body.success==1)
                         {
                             this.$set(this, 'modelList', response.body.data);
                         }
-                },function(response){
+                },(response) => {
                     //failed
                     console.log('fail: ', response);
                 });
@@ -345,14 +362,52 @@
 
             },
 
+
+            removeEmpty: function(){
+                var obj = {nominees:[], certificates:[], mode:null};
+                //console.log('Before : ',obj);
+
+                if(this.model.mode.mode_type == 'online' && this.model.mode.financial_account != 0)
+                {
+                    obj.mode = this.model.mode;
+                }else if(this.model.mode.mode_type == 'physical' && (this.model.mode.consultant != 0 && this.model.mode.stored_other != '' && this.model.mode.financial_account != 0)){
+                    obj.mode = this.model.mode;
+                }
+
+                for(ind in this.model.certificates)
+                {
+                    if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
+                    {
+                        obj.certificates.push(this.model.certificates[ind]);
+                    }
+                }
+
+                for(ind in this.model.nominees)
+                {
+                    if(this.model.nominees[ind].name != '')
+                    {
+                        obj.nominees.push(this.model.nominees[ind]);
+                    }
+                }
+                obj.investment_type = this.model.investment_type ? this.model.investment_type : '' ;
+                obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
+                obj[this.model.investment_type] = this.model[this.model.investment_type];
+                //console.log('After : ',obj);
+                return obj;
+            },
+
             saveInvestment: function(investment_id){
                 this.errors = {};
                 if(this.model.investment_type)
                 {
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
-                    this.save(url);
+                    var obj = this.removeEmpty();
+
+                    this.save(url, obj);
                 }
-            console.log('Please Select Investment Type');
+                else {
+                    console.log('Please select investment type first');
+                }
             }, //save investment end
 
            addCertificate: function(){
@@ -368,29 +423,6 @@
 
                 }
             },
-
-            addRow: function (property, valueToPush) {
-
-                if(!this.model[property])
-                {
-                    this.$set(this.model, property, [valueToPush]);
-                }
-                else {
-                    this.model[property].push(valueToPush);
-                }
-
-            }, //end of addJointAccount
-
-            removeRow: function (id, index, property) {
-
-                this.model[property].splice(index, 1);
-                if(id)
-                {
-                    this.model['delete_'+property].push(id);
-
-                }
-
-            } // end of removeJointAccount
 
         },
 

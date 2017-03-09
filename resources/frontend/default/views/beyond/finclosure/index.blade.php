@@ -179,7 +179,7 @@
                                                         <div class="input-group">
                                                             <input type="text" class="form-control form-add" id="nomineeupdate" placeholder="Nominee Updated">
                                                     <span class="input-group-btn">
-                                                        <button type="button" @click="addRow('nominees')" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                        <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                                     </span>
                                                         </div>
                                                     </div>
