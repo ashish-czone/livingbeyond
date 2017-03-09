@@ -10,9 +10,11 @@
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">
+                        <section class="form-heading">
                         <slot name="header">
 
                         </slot>
+                        </section>
                     </div>
 
                     <div class="modal-body">
@@ -58,8 +60,8 @@
                         <td>@{{ serviceProviderTypes[account.service_provider] }}</td>
                         <td>@{{ account.name }}</td>
                         <td>@{{ account.mobile }}</td>
-                        <td><a @click="editConsultant(account.consultant_id, index)">update</a></td>
-                        <td><a @click="confirmDelete(index)">delete</a></td>
+                        <td><a href="#" @click="editConsultant(account.consultant_id, index)">update</a></td>
+                        <td><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></a></td>
                     </tr>
                     <tr v-if="!bSections.length">
                         <td colspan="6">
@@ -76,7 +78,7 @@
                 <!--POPUP CODE START---->
 
                 <modal v-if="showModal">
-                    <h3 slot="header" class="text-center">@{{modalTitle}}</h3>
+                    <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                     <div slot="body">
 
@@ -167,14 +169,14 @@
 
                         </form>
 
-                        <div class="btn-group">
+                        <div class="form-group">
                             <div v-if="modalTitle=='Delete Consultant'">
-                                <label class="control-label"> Are you sure want to delete this consultant.
+                                <label class="control-label col-md-12 text-center"> Are you sure want to delete this consultant.
                                 </label>
-
-                                <button class="btn btn-default" @click.prevent="deleteConsultant"> Ok</button>
-                                <button class="btn btn-default" @click="showModal = false"> Cancel</button>
-
+                                <div class="col-md-12 text-center margin-top">
+                                    <button class="btn btn-default" @click.prevent="deleteConsultant"> Ok</button>
+                                    <button class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
+                                </div>
                             </div>
                         </div>
                     </div>

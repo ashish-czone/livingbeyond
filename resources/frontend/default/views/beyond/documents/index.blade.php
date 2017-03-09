@@ -10,9 +10,11 @@
                             <span>&times;</span>
                         </button>
                         <div class="modal-header">
+                            <section class="form-heading">
                             <slot name="header">
 
                             </slot>
+                            </section>
                         </div>
 
                         <div class="modal-body">
@@ -86,14 +88,14 @@
                     <div class="col-md-9">
 
                         <modal v-if="showModal">
-                            <h3 slot="header" class="text-center">@{{modalTitle}}</h3>
+                            <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                             <div slot="body">
                                 <p v-if="message" class="text-center">Message</p>
                                 <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'" class="form-horizontal">
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-4" for="documenttype">Document Type</label>
+                                        <label class="control-label col-md-4" for="documenttype">Document Type:</label>
                                         <div class=" col-md-8">
                                             <select name="type" v-model="document.type" class="form-control" id="documenttype">
                                                 <option value="">Select Type</option>
@@ -135,7 +137,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-4">The Epilouge</label>
+                                        <label class="control-label col-md-4">The Epilouge:</label>
                                         <div class="col-md-8">
                                             <label class="radio-inline" for="yes">
                                                 <input type="radio" v-model="document.epilouge" value="yes" id="yes">Yes</label>

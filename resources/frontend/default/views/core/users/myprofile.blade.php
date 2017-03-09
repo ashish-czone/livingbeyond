@@ -19,7 +19,11 @@
                   <div class="col-md-12 text-center"> <img src="<?php echo asset('storage/'.$thumbnails->SMALL_IMAGE); ?>"  class="img-thumbnail margin-bottom"/></div>
 
               <?php } ?>
-              <div class="row"><div class="col-md-12"> <h3 class="heading">My Profile</h3></div></div>
+              <div class="row"><div class="col-md-12">
+                      <section class="form-heading">
+                      <h4 class="text-center">My Profile</h4>
+                      </section>
+                  </div></div>
         <table class=" table table-bordered table-responsive">
             <tr>
                 <td>Name:</td>
