@@ -23543,6 +23543,7 @@ section#login .login-left-section li a {
   color: #666666;
   padding: 10px;
   text-decoration: none;
+  font-size: 15px;
 }
 
 section#login .login-left-section li a:hover {
@@ -23614,7 +23615,8 @@ section#login .Remember-margin-left {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.33);
   -webkit-transition: all .3s ease;
   transition: all .3s ease;
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: inherit;
+  /*Helvetica, Arial, sans-serif;*/
   /*border: 1px solid #f79036;*/
 }
 

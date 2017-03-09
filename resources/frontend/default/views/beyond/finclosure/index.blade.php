@@ -10,9 +10,11 @@
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">
+                        <section class="form-heading">
                         <slot name="header">
 
                         </slot>
+                        </section>
                     </div>
 
                     <div class="modal-body">
@@ -58,8 +60,8 @@
                         <td>@{{ accountTypes[account.type] }}</td>
                         <td>@{{ account.account_number }}</td>
                         <td>@{{ account.holder_name }}</td>
-                        <td><a @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
-                        <td><a @click="confirmDelete(index)">delete</a></td>
+                        <td><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
+                        <td><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></i> </a></td>
                     </tr>
                     <tr v-if="!modelList.length">
                         <td colspan="6">
@@ -78,13 +80,14 @@
             <!--POPUP CODE START---->
             <div class="col-md-9">
                 <modal v-if="showModal">
-                    <h3 slot="header" class="text-center">@{{ modalTitle }}</h3>
+
+                    <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
 
                     <div slot="body">
 
                         <div v-if="errors">
                             <div v-for="(error,index) in errors">
-                                <p v-if="error"> @{{ error[0] }}</p>
+                                <p v-if="error" class="alert alert-danger"> @{{ error[0] }} <a href="#" class="close" data-dismiss="alert">&times;</a></p>
                             </div>
                         </div>
 
@@ -95,26 +98,26 @@
                                             <div class="col-md-12">
                                                 <div v-if="!model.financial_account_id">
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <label class=" radio-inline">
-                                                    <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Accounts</label>
+                                                    <input v-model="model.type" type="radio" value="bank_account" id="bank_account"><label for="bank_account">Bank Account</label>
                                                 </label>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <label class="radio-inline">
                                                     <input v-model="model.type" type="radio" value="demat_account" id="demat_account"><label for="demat_account">Demat Account</label>
                                                 </label>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-3">
                                                 <label class="radio-inline">
-                                                    <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Lockers/Vaults</label>
+                                                    <input id="lockers" v-model="model.type" type="radio" value="locker"><label for="lockers">Locker/ Vault</label>
                                                 </label>
                                             </div>
-                                            <div class="col-md-6">
+                                            <div class="col-md-3">
                                                 <label class="radio-inline">
-                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Accounts</label>
+                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Mutual Fund</label>
                                                 </label>
                                             </div>
 
@@ -166,18 +169,18 @@
                                             <div v-for="(nominee,index) in model.nominees" class="form-group">
                                                 <div class="col-md-offset-4 col-md-8">
                                                     <div class="input-group">
-                                                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button></span>
+                                                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button></span>
                                                     </div>
                                                 </div>
                                             </div>
 
 
                                                 <div class="form-group">
-                                                    <label class="control-label col-md-4" for="nomineeupdate">Nominee Updated</label>
+                                                    <label class="control-label col-md-4" for="nomineeupdate">Nominee Updated:</label>
                                                     <div class="col-md-8">
                                                         <div class="input-group">
-                                                            <input type="text" class="form-control form-add" id="nomineeupdate" placeholder="Nominee Updated">
+                                                            <input type="text" class="form-control form-add" id="nomineeupdate" placeholder="Nominee Updated:">
                                                     <span class="input-group-btn">
                                                         <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                                     </span>
@@ -197,16 +200,13 @@
                                         </div>
                                         </div></div>
                             </form>
-
-
-
-                        <div class="btn-group" v-if="modalTitle=='Delete Account'">
-                            <div >
-                                <label class="control-label"> Are you sure want to delete this account.
+                        <div class="form-group" v-if="modalTitle=='Delete Account'">
+                            <div class="col-md-12">
+                                <label class="control-label col-md-12 text-center"> Are you sure want to delete this account.
                                 </label>
-
-                                <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
-                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
+                                <div class="col-md-12 text-center margin-top">
+                                    <button class="btn btn-default" @click="deleteFinclosure" > Ok</button>
+                                    <button class="btn btn-default cancle-button" @click.prevent="showModal = false; index = ''" > Cancel</button></div>
                             </div>
                         </div>
                     </div>
