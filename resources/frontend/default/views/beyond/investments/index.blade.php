@@ -181,50 +181,93 @@
         mixins: [gridMixin]
     });
 
-    var defaultModel = {
+    defaultModel = function()
+    {
+        return {
         investment_type: '',
-        fixed_deposit:{
+            fixed_deposit :{
             bank_name:'',
-        },
+        }
+    ,
         corporate_deposit:{
-        },
+        }
+    ,
         bond_debenture:{
-        },
+        }
+    ,
         recurring_deposit:{
             bank_name:'',
-        },
+        }
+    ,
         equity_shares_listed:{
             demat_account_number: ''
-        },
+        }
+    ,
         equity_shares_unlisted:{
-        },
+        }
+    ,
         mutual_fund:{
-        },
+        }
+    ,
         credit_card:{
             issuer_bank:''
-        },
+        }
+    ,
         loan_given:{
             interest_calculation_method:'simple',
-            rate_pa_pm:'pm'
-        },
+                rate_pa_pm
+        :
+            'pm'
+        }
+    ,
         loan_taken:{
             interest_calculation_method:'simple',
-            rate_pa_pm:'pm'
-        },
+                rate_pa_pm
+        :
+            'pm'
+        }
+    ,
         insurance_product:{
             service_provider_personnel:'',
-        },
-        nps:{},
+        }
+    ,
+        nps:{
+        }
+    ,
         pf:{
             pf_type:''
-        },
-        nsc:{},
-        other:{},
+        }
+    ,
+        nsc:{
+        }
+    ,
+        other:{
+        }
+    ,
         delete_nominees:[],
-        nominees:[{name:''}],
-        mode:{mode_type: 'online', financial_account: '0', consultant: '0', stored_other: '', online_account_type:'',
-            physical_account_type:''},
-        certificates: [{certificate_number: '', amount: ''}],
+            nominees
+    :
+        [{name: ''}],
+            mode
+    :
+        {
+            mode_type: 'online', financial_account
+        :
+            '0', consultant
+        :
+            '0', stored_other
+        :
+            '', online_account_type
+        :
+            '',
+                physical_account_type
+        :
+            ''
+        }
+    ,
+            certificates: [{certificate_number: '', amount: ''}],
+            delete_certificates:[]
+        };
     };
 
     var app = new gridComponent({
@@ -236,7 +279,7 @@
             index:'',
             errors:{},
             modelList: [],
-            model: $.extend({}, {}, defaultModel),
+            model: defaultModel(),
             defaultModel: defaultModel,
             investmentTypes: {!! json_encode($investmentTypes) !!},
             banks: {!! json_encode($banks) !!},
@@ -317,13 +360,12 @@
             },
 
             editInvestment: function(params, index){
-                this.errors = {};
                 this.modalTitle = 'Edit Investemnt';
                 this.edit(this.editUrl, params, index);
             },
 
             afterEdit: function(data){
-                var obj = $.extend({}, {}, defaultModel);
+                var obj = defaultModel();
 
                 this.$set(this.model, data.investment_type, data[data.investment_type]);
                 this.$set(this.model, 'mode', data.mode == null ? obj.mode : data.mode);
@@ -365,29 +407,34 @@
 
             removeEmpty: function(){
                 var obj = {nominees:[], certificates:[], mode:null};
-                //console.log('Before : ',obj);
+                console.log('Before : ', obj.mode);
 
                 if(this.model.mode.mode_type == 'online' && this.model.mode.financial_account != 0)
                 {
                     obj.mode = this.model.mode;
-                }else if(this.model.mode.mode_type == 'physical' && (this.model.mode.consultant != 0 && this.model.mode.stored_other != '' && this.model.mode.financial_account != 0)){
+                }else if(this.model.mode.mode_type == 'physical' && (this.model.mode.consultant != 0 || this.model.mode.stored_other != '' || this.model.mode.financial_account != 0)){
                     obj.mode = this.model.mode;
                 }
 
-                for(ind in this.model.certificates)
+                if(Array.isArray(this.model.certificates) && this.model.certificates.length)
                 {
-                    if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
+                    for(ind in this.model.certificates)
                     {
-                        obj.certificates.push(this.model.certificates[ind]);
+                        if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
+                        {
+                            obj.certificates.push(this.model.certificates[ind]);
+                        }
                     }
+                    obj.delete_certificates = this.model.delete_certificates;
                 }
 
-                for(ind in this.model.nominees)
-                {
-                    if(this.model.nominees[ind].name != '')
-                    {
-                        obj.nominees.push(this.model.nominees[ind]);
+                if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
+                    for (ind in this.model.nominees) {
+                        if (this.model.nominees[ind].name != '') {
+                            obj.nominees.push(this.model.nominees[ind]);
+                        }
                     }
+                    obj.delete_nominees = this.model.delete_nominees;
                 }
                 obj.investment_type = this.model.investment_type ? this.model.investment_type : '' ;
                 obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
@@ -397,12 +444,11 @@
             },
 
             saveInvestment: function(investment_id){
-                this.errors = {};
+
                 if(this.model.investment_type)
                 {
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
                     var obj = this.removeEmpty();
-
                     this.save(url, obj);
                 }
                 else {
@@ -420,7 +466,6 @@
                 if(id)
                 {
                     this.model['delete_'+property].push(id);
-
                 }
             },
 

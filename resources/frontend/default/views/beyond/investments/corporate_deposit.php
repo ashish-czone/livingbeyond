@@ -82,9 +82,9 @@
                         </div>
                         <input type="text" v-model="model.certificates[index].amount" name="certificateamount" class="form-control">
                         <span class="input-group-btn">
-                                <button v-if="index==(model.certificates.length-1)" @click="addCertificate()" type="button" class="btn btn-success btn-add">+</button>
+                                <button v-if="index==(model.certificates.length-1)" @click="addRow('certificates', {certificate_number: '', amount: ''})" type="button" class="btn btn-success btn-add">+</button>
 
-                            <button v-if="index<(model.certificates.length-1)" @click="removeCertificate()" type="button" class="btn btn-danger btn-add">X</button>
+                            <button v-if="index<(model.certificates.length-1)" @click="removeRow(certi.certificate_id,index,'certificates')" type="button" class="btn btn-danger btn-add">X</button>
 
                             </span>
                     </div>

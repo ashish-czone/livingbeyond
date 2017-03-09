@@ -307,7 +307,7 @@
 
             if(!empty($data['delete_certificates']))
             {
-                Nominee::whereIn('certificate_id', $data['delete_certificates'])->delete();
+                CorporateCertificate::whereIn('certificate_id', $data['delete_certificates'])->delete();
             }
         }
 

@@ -4,7 +4,8 @@ var gridMixin = {
     },
     methods: {
         reset: function(){
-            this.model = $.extend({}, {}, this.defaultModel);
+            this.$set(this, 'model', this.defaultModel());
+            this.errors = {};
         },
         showPopUp: function () {
             this.errors={};
@@ -15,7 +16,6 @@ var gridMixin = {
         },
 
         save: function(url, obj){
-            this.errors = {};
             //reset errors
             var data = null;
             //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
@@ -49,7 +49,6 @@ var gridMixin = {
         },
         edit: function(editUrl, params, index){
             this.reset();
-            this.errors = {};
 
             var url = this.routeUrl(editUrl, params);
 
