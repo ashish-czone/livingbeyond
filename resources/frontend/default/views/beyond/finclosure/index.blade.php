@@ -200,9 +200,6 @@
                                         </div>
                                         </div></div>
                             </form>
-
-
-
                         <div class="form-group" v-if="modalTitle=='Delete Account'">
                             <div class="col-md-12">
                                 <label class="control-label col-md-12 text-center"> Are you sure want to delete this account.
