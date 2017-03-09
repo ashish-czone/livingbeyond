@@ -57,7 +57,14 @@ var gridMixin = {
             this.$http.get(url).then((response) => {
 
                 //this.model = response.body.data;
-                this.afterEdit(response.body.data);
+                if(typeof this.afterEdit == 'function')
+                {
+                    this.afterEdit(response.body.data);
+                }
+                else {
+                    this.$set(this, 'model', response.body.data);
+                }
+
                 this.showModal = true;
 
             }, (response) => {
