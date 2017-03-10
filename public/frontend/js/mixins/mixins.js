@@ -16,7 +16,7 @@ var gridMixin = {
         },
 
         save: function(url, obj){
-            //reset errors
+
             var data = null;
             //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
 
@@ -39,6 +39,7 @@ var gridMixin = {
                     }
 
                     this.showModal = false;
+                    this.reset();
                 }
             }, (response) => {
                 //failed

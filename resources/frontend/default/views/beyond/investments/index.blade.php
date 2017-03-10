@@ -84,7 +84,7 @@
                                          Investment Type:
                                      </label>
                                      <div class="col-md-9">
-                                        <select class="form-control" id="investment" v-model="model.investment_type">
+                                        <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type">
                                             <option value="">Select Investment Type:</option>
                                             <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
 
@@ -143,7 +143,7 @@
                                 <div class=" col-md-offset-3 col-md-3">
                                     <div class="form-group margin-top">
                                         <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
-                                        <button type="button" @click="showModal=false" class="btn btn-default btn-block js-submit">Cancel</button>
+                                        <button type="button" @click="showModal=false; reset()" class="btn btn-default btn-block js-submit">Cancel</button>
                                     </div>
                                 </div>
 
@@ -154,9 +154,7 @@
                                 </label>
 
                                 <button class="btn btn-default" @click="deleteInvestment" > Ok</button>
-                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
-
-
+                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''; reset()" > Cancel</button>
                             </div>
                         </div>
                     </div>
@@ -273,6 +271,7 @@
     var app = new gridComponent({
         el:"#investmentPage",
         data: {
+            attachments: new FormData(),
             bankName: '',
             showModal: false,
             modalTitle: '',
@@ -334,6 +333,16 @@
 
         methods: {
 
+            onFileChange:function(e) {
+                var files = e.target.files || e.dataTransfer.files;
+                if (!files.length)
+                {
+                    return false;
+                }
+                this.attachments.append('file', files[0]);
+                console.log('Attachments: ',this.attachments);
+            },// end of on file change method
+
             getBankName: function(id){
                 var name='';
                 console.log('getBankName  : ', id);
@@ -378,15 +387,17 @@
 
                 this.$set(this.model, 'investment_type', data.investment_type);
                 this.$set(this.model, 'investment_id', data.investment_id);
+
             },
 
             loadInvestment: function(){
+                this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
                 var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
                 if(url)
                 {
                     this.$http.get(url).then((response) => {
                         //success
-                    console.log('success: ', response);
+                    //console.log('success: ', response);
                         if(response.body.success==1)
                         {
                             this.$set(this, 'modelList', response.body.data);

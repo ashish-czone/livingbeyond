@@ -5,7 +5,7 @@
         <div class="form-group">
             <label class="control-label col-md-3">Mode: </label>
             <div class="col-md-9">
-                <input type="radio" value="demat" id="online" v-model="model.mode.mode_type"><label for="online">Demat</label>
+                <input type="radio" value="online" id="online" v-model="model.mode.mode_type"><label for="online">Demat</label>
                 <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type"><label for="physical">Physical</label>
             </div>
         </div>
