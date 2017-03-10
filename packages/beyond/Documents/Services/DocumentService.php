@@ -64,7 +64,7 @@
 
         public function getSupportedMediaTypes()
         {
-            return ['png','jpg','jpeg','gif','pdf'];
+            return ['png','jpg','jpeg','gif'];
         }
 
         protected function getBaseQuery()
@@ -142,7 +142,7 @@
             $result = $this->getDocumentById($document_id);
             // getting media id for update
 
-            $thumbnailConfig = Config::get('users.thumbnails.profile');
+            //$thumbnailConfig = Config::get('users.thumbnails.profile');
 
             if(!empty($updates['file'])){
                 $this->_mediaService->editMedia(
@@ -152,8 +152,7 @@
                         'uploadable_type'   => Document::class,
                         'collection'        => $updates['type'],
                         'file'              => $updates['file']
-                    ],
-                    $thumbnailConfig
+                    ]
                 );
 
                 unset($updates['file']);

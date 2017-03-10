@@ -344,6 +344,7 @@
                             return false;
                         }
                         this.formData.append('file', files[0]);
+
                     },// end of on file change method
 
                     clearProps: function()

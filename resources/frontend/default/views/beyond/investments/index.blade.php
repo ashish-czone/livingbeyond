@@ -84,7 +84,7 @@
                                          Investment Type:
                                      </label>
                                      <div class="col-md-9">
-                                        <select class="form-control" id="investment" v-model="model.investment_type">
+                                        <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type">
                                             <option value="">Select Investment Type:</option>
                                             <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
 
@@ -143,7 +143,7 @@
                                 <div class=" col-md-offset-3 col-md-3">
                                     <div class="form-group margin-top">
                                         <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
-                                        <button type="button" @click="showModal=false" class="btn btn-default btn-block js-submit">Cancel</button>
+                                        <button type="button" @click="showModal=false; reset()" class="btn btn-default btn-block js-submit">Cancel</button>
                                     </div>
                                 </div>
 
@@ -154,9 +154,7 @@
                                 </label>
 
                                 <button class="btn btn-default" @click="deleteInvestment" > Ok</button>
-                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''" > Cancel</button>
-
-
+                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''; reset()" > Cancel</button>
                             </div>
                         </div>
                     </div>
@@ -181,50 +179,94 @@
         mixins: [gridMixin]
     });
 
-    var defaultModel = {
+    defaultModel = function()
+    {
+        return {
         investment_type: '',
-        fixed_deposit:{
+            fixed_deposit :{
             bank_name:'',
-        },
+        }
+    ,
         corporate_deposit:{
-        },
+        }
+    ,
         bond_debenture:{
-        },
+        }
+    ,
         recurring_deposit:{
             bank_name:'',
-        },
+        }
+    ,
         equity_shares_listed:{
             demat_account_number: ''
-        },
+        }
+    ,
         equity_shares_unlisted:{
-        },
+        }
+    ,
         mutual_fund:{
-        },
+        }
+    ,
         credit_card:{
             issuer_bank:''
-        },
+        }
+    ,
         loan_given:{
             interest_calculation_method:'simple',
-            rate_pa_pm:'pm'
-        },
+                rate_pa_pm
+        :
+            'pm'
+        }
+    ,
         loan_taken:{
             interest_calculation_method:'simple',
-            rate_pa_pm:'pm'
-        },
+                rate_pa_pm
+        :
+            'pm'
+        }
+    ,
         insurance_product:{
             service_provider_personnel:'',
-        },
-        nps:{},
+        }
+    ,
+        nps:{
+        }
+    ,
         pf:{
             pf_type:''
-        },
-        nsc:{},
-        other:{},
+        }
+    ,
+        nsc:{
+        }
+    ,
+        other:{
+        }
+    ,
         delete_nominees:[],
-        nominees:[{name:''}],
-        mode:{mode_type: 'online', financial_account: '0', consultant: '0', stored_other: '', online_account_type:'',
-            physical_account_type:''},
-        certificates: [{certificate_number: '', amount: ''}],
+            nominees
+    :
+        [{name: ''}],
+            mode
+    :
+        {
+            mode_type: 'online', financial_account
+        :
+            '0', consultant
+        :
+            '0', stored_other
+        :
+            '', online_account_type
+        :
+            '',
+                physical_account_type
+        :
+            ''
+        }
+    ,
+            certificates: [{certificate_number: '', amount: ''}],
+            delete_certificates:[],
+            attachments: new FormData(),
+        };
     };
 
     var app = new gridComponent({
@@ -236,7 +278,7 @@
             index:'',
             errors:{},
             modelList: [],
-            model: $.extend({}, {}, defaultModel),
+            model: defaultModel(),
             defaultModel: defaultModel,
             investmentTypes: {!! json_encode($investmentTypes) !!},
             banks: {!! json_encode($banks) !!},
@@ -291,6 +333,16 @@
 
         methods: {
 
+            onFileChange:function(e) {
+                var files = e.target.files || e.dataTransfer.files;
+                if (!files.length)
+                {
+                    return false;
+                }
+                this.model.attachments.append('file', files[0]);
+                //console.log(this.model.attachments);
+            },// end of on file change method
+
             getBankName: function(id){
                 var name='';
                 console.log('getBankName  : ', id);
@@ -317,13 +369,12 @@
             },
 
             editInvestment: function(params, index){
-                this.errors = {};
                 this.modalTitle = 'Edit Investemnt';
                 this.edit(this.editUrl, params, index);
             },
 
             afterEdit: function(data){
-                var obj = $.extend({}, {}, defaultModel);
+                var obj = defaultModel();
 
                 this.$set(this.model, data.investment_type, data[data.investment_type]);
                 this.$set(this.model, 'mode', data.mode == null ? obj.mode : data.mode);
@@ -336,15 +387,17 @@
 
                 this.$set(this.model, 'investment_type', data.investment_type);
                 this.$set(this.model, 'investment_id', data.investment_id);
+
             },
 
             loadInvestment: function(){
+                this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
                 var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
                 if(url)
                 {
                     this.$http.get(url).then((response) => {
                         //success
-                    console.log('success: ', response);
+                    //console.log('success: ', response);
                         if(response.body.success==1)
                         {
                             this.$set(this, 'modelList', response.body.data);
@@ -365,29 +418,34 @@
 
             removeEmpty: function(){
                 var obj = {nominees:[], certificates:[], mode:null};
-                //console.log('Before : ',obj);
+                console.log('Before : ', obj.mode);
 
                 if(this.model.mode.mode_type == 'online' && this.model.mode.financial_account != 0)
                 {
                     obj.mode = this.model.mode;
-                }else if(this.model.mode.mode_type == 'physical' && (this.model.mode.consultant != 0 && this.model.mode.stored_other != '' && this.model.mode.financial_account != 0)){
+                }else if(this.model.mode.mode_type == 'physical' && (this.model.mode.consultant != 0 || this.model.mode.stored_other != '' || this.model.mode.financial_account != 0)){
                     obj.mode = this.model.mode;
                 }
 
-                for(ind in this.model.certificates)
+                if(Array.isArray(this.model.certificates) && this.model.certificates.length)
                 {
-                    if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
+                    for(ind in this.model.certificates)
                     {
-                        obj.certificates.push(this.model.certificates[ind]);
+                        if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
+                        {
+                            obj.certificates.push(this.model.certificates[ind]);
+                        }
                     }
+                    obj.delete_certificates = this.model.delete_certificates;
                 }
 
-                for(ind in this.model.nominees)
-                {
-                    if(this.model.nominees[ind].name != '')
-                    {
-                        obj.nominees.push(this.model.nominees[ind]);
+                if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
+                    for (ind in this.model.nominees) {
+                        if (this.model.nominees[ind].name != '') {
+                            obj.nominees.push(this.model.nominees[ind]);
+                        }
                     }
+                    obj.delete_nominees = this.model.delete_nominees;
                 }
                 obj.investment_type = this.model.investment_type ? this.model.investment_type : '' ;
                 obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
@@ -397,12 +455,11 @@
             },
 
             saveInvestment: function(investment_id){
-                this.errors = {};
+
                 if(this.model.investment_type)
                 {
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
                     var obj = this.removeEmpty();
-
                     this.save(url, obj);
                 }
                 else {
@@ -420,7 +477,6 @@
                 if(id)
                 {
                     this.model['delete_'+property].push(id);
-
                 }
             },
 
