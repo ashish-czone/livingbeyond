@@ -44,15 +44,6 @@
         public function edit(Investment $investment_id)
         {
             $result = $this->_invetmentService->getInvestmentById($investment_id->investment_id);
-            /*$mode = $result->getAttribute('mode');
-
-            $mode = Mode::findOrFail(5);   */
-
-            /*if($mode){
-
-
-            }*/
-
             return response()->json(['success' => 1, 'data' => $result]);
         }
 
@@ -60,6 +51,10 @@
         {
             $data = $investmentRequest->all();
             $data = $this->_invetmentService->save($data);
+            $data['owner_id']   = \Auth::id();
+            $data['created_by'] = \Auth::id();
+            $data['updated_by'] = \Auth::id();
+            $data['epilouge'] = 'no';
             return response()->json(['success' => 1, 'data' => $data]);
         }
 

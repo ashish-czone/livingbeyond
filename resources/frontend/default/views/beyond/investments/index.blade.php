@@ -71,7 +71,7 @@
                     <h3 slot="header" class="text-center heading">@{{ modalTitle }}</h3>
                     <div slot="body">
 
-                        <form v-if="modalTitle!='Delete Investment'" method="POST" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
+                        <form v-if="modalTitle!='Delete Investment'" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
                             <div v-if="errors">
                                 <div v-for="(error,index) in errors">
                                     <p v-if="error"> @{{ error[0] }}</p>
@@ -182,6 +182,7 @@
     defaultModel = function()
     {
         return {
+            attachments:[],
         investment_type: '',
             fixed_deposit :{
             bank_name:'',
@@ -264,14 +265,14 @@
         }
     ,
             certificates: [{certificate_number: '', amount: ''}],
-            delete_certificates:[],
-            attachments: new FormData(),
+            delete_certificates:[]
         };
     };
 
     var app = new gridComponent({
         el:"#investmentPage",
         data: {
+            form_data: new FormData(),
             bankName: '',
             showModal: false,
             modalTitle: '',
@@ -331,6 +332,7 @@
                          }
         },
 
+
         methods: {
 
             onFileChange:function(e) {
@@ -339,8 +341,11 @@
                 {
                     return false;
                 }
-                this.model.attachments.append('file', files[0]);
-                //console.log(this.model.attachments);
+                for(var i in files){
+                    this.form_data.append('attachments[]', files[i]);
+                }
+
+                //console.log(files[0]);
             },// end of on file change method
 
             getBankName: function(id){
@@ -415,7 +420,6 @@
 
             },
 
-
             removeEmpty: function(){
                 var obj = {nominees:[], certificates:[], mode:null};
                 console.log('Before : ', obj.mode);
@@ -450,7 +454,7 @@
                 obj.investment_type = this.model.investment_type ? this.model.investment_type : '' ;
                 obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
                 obj[this.model.investment_type] = this.model[this.model.investment_type];
-                //console.log('After : ',obj);
+
                 return obj;
             },
 
@@ -460,7 +464,13 @@
                 {
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
                     var obj = this.removeEmpty();
-                    this.save(url, obj);
+
+                    let formData = toFormData(obj);
+                    for(var i = 0; i < this.$refs.fileInput.files.length; i++){
+                        formData.append('image['+i+']', this.$refs.fileInput.files[i]);
+                    }
+
+                    this.save(url, formData);
                 }
                 else {
                     console.log('Please select investment type first');

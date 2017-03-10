@@ -40,7 +40,6 @@
                         <section class="form-heading">
                             <h4 class="text-center">Dox-e</h4>
                         </section>
-                        <form method="POST" @submit.prevent="" class="form-horizontal">
                             <table class="table table-bordered table-responsive">
                                 <thead>
                                 <tr class="active">
@@ -79,7 +78,6 @@
                                     <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
                                 </div>
                             </div>
-                        </form>
                     </div>
 
                     <!--POPUP CODE START---->
@@ -90,7 +88,7 @@
 
                             <div slot="body">
                                 <p v-if="message" class="text-center">Message</p>
-                                <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'" class="form-horizontal">
+                                <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'" class="form-horizontal">
 
                                     <div class="form-group">
                                         <label class="control-label col-md-4" for="documenttype">Document Type</label>

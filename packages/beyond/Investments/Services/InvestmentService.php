@@ -1,6 +1,7 @@
 <?php
     namespace Beyond\Investments\Services;
 
+    use Beyond\Investments\Models\Attachment;
     use Beyond\Investments\Models\Investment;
     use Beyond\Investments\Models\FixedDeposit;
     use Beyond\Investments\Models\Mode;
@@ -20,6 +21,7 @@
     use Beyond\Investments\Models\LoanGiven;
     use Beyond\Investments\Models\LoanTaken;
     use Beyond\Investments\Models\InsuranceProduct;
+    use Beyond\Documents\Services\DocumentService;
 
 
 
@@ -41,7 +43,11 @@
         const ProvidentFund                 =   'pf';
         const Others                        =   'other';
 
-        public function __construct(){}
+        protected $_documentService;
+
+        public function __construct(DocumentService $documentService){
+            $this->_documentService = $documentService;
+        }
 
         public function getInvestmentTypes()
         {
@@ -154,6 +160,28 @@
             $investment->save();
             $data[$data['investment_type']]['investment_id'] = $investment->investment_id;
             $data['investment_id'] = $investment->investment_id;
+
+            if(!empty($data['image']))
+            {
+                foreach($data['image'] as $key=>$file)
+                {
+                   $doc = $this->_documentService->addDocument([
+                       'type' => '',
+                       'title' => 'abc',
+                       'owner_id' => $data['owner_id'],
+                       'epilouge' => $data['epilouge'],
+                       'created_by' => $data['created_by'],
+                       'updated_by' => $data['updated_by'],
+                       'file' => $file,
+                   ]);
+                    $attachment = new Attachment();
+                    $attachment->investment_id = $investment->investment_id;
+                    $attachment->document_id = $doc->document_id;
+                    $attachment->save();
+                }
+            }
+
+
 
             switch($investment->investment_type)
             {

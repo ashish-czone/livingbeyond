@@ -116,7 +116,7 @@
             <label class="control-label col-md-3">Attachments</label>
             <div class="col-md-9">
                 <span class="btn btn-default btn-image">
-                    <input type="file" @change="onFileChange" />
+                    <input ref="fileInput" type="file" multiple />
                 </span>
             </div>
         </div>

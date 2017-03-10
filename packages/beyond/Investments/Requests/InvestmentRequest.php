@@ -98,6 +98,8 @@
                         'recurring_deposit.deposit_number'   =>  'required',
                     ];
                     break;
+                default:
+                    return [];
             }
 
         }
