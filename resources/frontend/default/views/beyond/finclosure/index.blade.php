@@ -232,15 +232,30 @@
         mixins: [gridMixin]
     });
 
-    var defaultModel = {
-        type: 'bank_account',
-        bank_account:{},
-        demat_account:{},
-        mutual_fund:{},
-        locker:{},
-        delete_joint_account_holders:[],
-        delete_nominees:[],
-    };
+    defaultModel = function() {
+       return {
+            type: 'bank_account',
+                bank_account
+        :
+            {
+            }
+        ,
+            demat_account:{
+            }
+        ,
+            mutual_fund:{
+            }
+        ,
+            locker:{
+            }
+        ,
+            delete_joint_account_holders:[],
+                delete_nominees
+        :
+            [],
+        }
+        ;
+    }
 
     var app = new gridComponent({
         el: '#financialAccounts',
