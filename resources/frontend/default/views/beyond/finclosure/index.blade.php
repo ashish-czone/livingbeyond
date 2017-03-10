@@ -253,8 +253,7 @@
                 delete_nominees
         :
             [],
-        }
-        ;
+        };
     }
 
     var app = new gridComponent({

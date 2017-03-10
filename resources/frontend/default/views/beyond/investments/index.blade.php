@@ -264,14 +264,14 @@
         }
     ,
             certificates: [{certificate_number: '', amount: ''}],
-            delete_certificates:[]
+            delete_certificates:[],
+            attachments: new FormData(),
         };
     };
 
     var app = new gridComponent({
         el:"#investmentPage",
         data: {
-            attachments: new FormData(),
             bankName: '',
             showModal: false,
             modalTitle: '',
@@ -339,8 +339,8 @@
                 {
                     return false;
                 }
-                this.attachments.append('file', files[0]);
-                console.log('Attachments: ',this.attachments);
+                this.model.attachments.append('file', files[0]);
+                //console.log(this.model.attachments);
             },// end of on file change method
 
             getBankName: function(id){
