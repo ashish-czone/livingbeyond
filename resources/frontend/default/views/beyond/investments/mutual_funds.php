@@ -83,9 +83,9 @@
         <!----  NOMINEES ----->
 
         <div v-for="(nominee,index) in model.nominees" class="form-group">
-            <label v-if="index<(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
+            <label v-if="index==(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
 
-            <div class="col-md-9" v-bind:class="[index==(model.nominees.length-1) ? 'col-md-offset-3' : '']">
+            <div class="col-md-9" v-bind:class="[index<(model.nominees.length-1) ? 'col-md-offset-3' : '']">
                 <div class="input-group">
                     <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
                     <span class="input-group-btn">
