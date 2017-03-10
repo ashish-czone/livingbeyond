@@ -68,7 +68,7 @@
             </div>
         </div>
 
-        <!----  NOMINEES ----->
+        <!----  NOMINEE ----->
 
         <div class="form-group">
             <label class="control-label col-md-3" for="amount">Amount:</label>
