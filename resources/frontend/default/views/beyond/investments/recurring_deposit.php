@@ -1,8 +1,8 @@
 <!-------------this is not blade template thats why vue is woking with out '@' sign ---------------->
-<fieldset>
+<fieldset >
 
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 add-holding-margin-top">
 
             <div class="form-group margin-top">
                 <label class="control-label col-md-3" for="bank">Name of the Bank:</label>

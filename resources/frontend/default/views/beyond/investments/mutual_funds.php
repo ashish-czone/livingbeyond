@@ -1,19 +1,25 @@
 <fieldset>
     <div class="row">
         <div class="form-group">
-            <label class="control-label col-md-3" for="nameoffundhouse">Name of Fund House:</label>
+            <label class="control-label col-md-3" for="nameoffundhouse">
+                Name of Fund House:
+            </label>
             <div class="col-md-9">
                 <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House:" class="form-control" id="nameoffundhouse" required>
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="nameofthescheme">Name of the Scheme:</label>
+            <label class="control-label col-md-3" for="nameofthescheme">
+                Name of the Scheme:
+            </label>
             <div class="col-md-9">
                 <input type="text" v-model="model.mutual_fund.scheme_name" placeholder="Name of the Scheme:" class="form-control" id="nameofthescheme">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="noofunitsheld">No of Units Held:</label>
+            <label class="control-label col-md-3" for="noofunitsheld">
+                No of Units Held:
+            </label>
             <div class="col-md-9">
                 <input type="text" v-model="model.mutual_fund.units_held" placeholder="No of Units Held:" class="form-control" id="noofunitsheld">
             </div>
@@ -23,8 +29,14 @@
         <div class="form-group">
             <label class="control-label col-md-3">Mode: </label>
             <div class="col-md-9">
-                <input type="radio" @click value="online" id="online" v-model="model.mode.mode_type"><label for="online">Online</label>
-                <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type"><label for="physical">Physical</label>
+                <label class="radio-inline" for="online">
+                <input type="radio" @click value="online" id="online" v-model="model.mode.mode_type">
+                    Online
+                </label>
+                <label class="radio-inline" for="physical">
+                <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type">
+                    Physical
+                </label>
             </div>
         </div>
 
@@ -89,8 +101,8 @@
                 <div class="input-group">
                     <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
                     <span class="input-group-btn">
-                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button>
-                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail">+</button>
+                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
+                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i> </button>
 
                     </span>
                 </div>
