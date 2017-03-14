@@ -60,7 +60,7 @@
                 <div class="input-group">
                     <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
                     <span class="input-group-btn">
-                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button>
+                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
                         <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail">+</button>
 
                     </span>
@@ -81,8 +81,14 @@
         <div class="form-group">
             <label class="control-label col-md-3">Mode: </label>
             <div class="col-md-9">
-                <input type="radio" value="online" id="online" v-model="model.mode.mode_type"><label for="online">Online</label>
-                <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type"><label for="physical">Physical</label>
+                <label for="online" class="radio-inline">
+                <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
+                    Online
+                </label>
+                <label for="physical" class="radio-inline">
+                <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type">
+                    Physical
+                </label>
             </div>
         </div>
 
@@ -115,9 +121,12 @@
         <div class="form-group">
             <label class="control-label col-md-3">Attachments</label>
             <div class="col-md-9">
-                <span class="btn btn-default btn-image">
-                    <input type="file" @change="onFileChange" />
+                <div class="input-group">
+                <input type="text" class="form-control form-add" placeholder="Attachments:">
+                <span class="input-group-btn">
+                    <button type="button" @change="onFileChange"  class="btn btn-default btn-adddetail">Choose File</button>
                 </span>
+                </div>
             </div>
         </div>
         <!-----------   FILES   ----------->
