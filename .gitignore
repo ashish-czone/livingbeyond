@@ -1,9 +1,7 @@
-/node_modules
-/public/storage
-/vendor
+/sources/node_modules
+/public_html/storage
+/sources/vendor
 /.idea
-Homestead.json
-Homestead.yaml
-.env
-/001
+/sources/.env
+
 
