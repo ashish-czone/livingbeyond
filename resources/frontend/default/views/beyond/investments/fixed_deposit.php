@@ -122,12 +122,8 @@
             <label class="control-label col-md-3">Attachments</label>
             <div class="col-md-9">
                 <div class="input-group">
-                <input type="text" class="form-control form-add" placeholder="Attachments:">
-                <span class="input-group-btn">
-                    <button type="button" @change="onFileChange"  class="btn btn-default btn-adddetail">Choose File</button>
-                <span class="btn btn-default btn-image">
+
                     <input ref="fileInput" type="file" multiple />
-                </span>
                 </div>
             </div>
         </div>
