@@ -36,17 +36,22 @@
             //--
             ?>
             <div class="col-md-9">
-                <label class="col-md-3" for="selectInvestment">Select Investment</label>
-                <div class="col-md-3">
-                    <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment">
-                        <option value="">Select Investment Type:</option>
-                        <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
-                    </select>
-                </div>
-                <div class="col-md-3">
-                    <button @click="showPopUp" class="btn btn-default" type="button">Add New</button>
-                </div>
-
+                <section class="form-heading"><h4 class="text-center">Select Investment</h4></section>
+                <section class="form-heading-invest">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment" style="height:40px;">
+                                    <option value="">Select Investment Type:</option>
+                                    <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button @click="showPopUp" class="btn btn-default" type="button">Add New</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
                 <table class="table table-bordered table-responsive" v-if="investmentSelector">
                     <thead>
                             <tr>
@@ -81,6 +86,7 @@
                             </div>
 
                             <div class="row">
+                                <div class="col-md-12">
                                 <div class="form-group">
                                      <label class="control-label col-md-3" for="investment">
                                          Investment Type:
@@ -92,6 +98,7 @@
 
                                         </select>
                                      </div>
+                                </div>
                                 </div>
                             </div>
 

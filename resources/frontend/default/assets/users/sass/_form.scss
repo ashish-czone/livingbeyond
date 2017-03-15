@@ -18,7 +18,7 @@ section#login .btn.btn-default.add-new-button{ background:#00A651;
   }
 }
 
-section#login .btn.btn-default.cancle-button{ background:#666666;
+section#login .btn.btn-default.cancle-button{ background:#666666;margin-left:10px;
   &:hover{background:#666666;
    opacity:0.8;
   }
@@ -26,9 +26,10 @@ section#login .btn.btn-default.cancle-button{ background:#666666;
 }
 
 
-.form-heading{border: 1px solid #E0E0E0;;border-bottom:none; background:#F3F3F3; padding: 20px;text-transform:uppercase;
+.form-heading{border: 1px solid #E0E0E0;;border-bottom:none; background:#F3F3F3; padding: 10px 20px 10px 20px;text-transform:uppercase;
   border-radius:4px 4px 0px 0px}
-
+.form-heading-invest{border: 1px solid #E0E0E0; background:#F3F3F3; padding: 20px;text-transform:uppercase;
+  border-radius:0px 0px 0px 0px}
 .heading-background{background:#f2dede;}
 
 .nopadding {
