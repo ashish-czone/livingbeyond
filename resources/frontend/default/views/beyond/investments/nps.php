@@ -8,9 +8,9 @@
         </div>
 
         <div class="form-group">
-            <label class="control-label col-md-3" for="permanentretirement">Permanent Retirement Account No(PRAN):</label>
+            <label class="control-label col-md-3" for="permanentretirement">Permanent Retirement Account No.(PRAN):</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.nps.permanent_retirement_account_number" placeholder="Name of Account Holder:" class="form-control" id="permanentretirement" required>
+                <input type="text" v-model="model.nps.permanent_retirement_account_number" placeholder="Permanent Retirement Account No.(PRAN):" class="form-control" id="permanentretirement" required>
             </div>
         </div>
 
@@ -24,14 +24,18 @@
         <!----  NOMINEES ----->
 
         <div v-for="(nominee,index) in model.nominees" class="form-group">
-            <label v-if="index==(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
+            <label v-if="index==(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated:</label>
 
             <div class="col-md-9" v-bind:class="[index<(model.nominees.length-1) ? 'col-md-offset-3' : '']">
                 <div class="input-group">
-                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
+                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
                     <span class="input-group-btn">
-                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button>
-                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail">+</button>
+                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle">
+                        <i class="fa fa-minus"></i>
+                        </button>
+                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail">
+                            <i class="fa fa-plus"></i>
+                        </button>
 
                     </span>
                 </div>

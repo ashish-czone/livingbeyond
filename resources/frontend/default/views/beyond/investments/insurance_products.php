@@ -1,64 +1,60 @@
 <fieldset>
     <div class="row">
-        <div class="form-group">
-            <label class="control-label col-md-3" for="nameoftheinsuranceco">Name of the Insurance Co:</label>
-            <div class="col-md-9">
-                <input type="text" v-model="model.insurance_product.insurance_company_name" placeholder="Name of the Insurance Co:" class="form-control" id="nameoftheinsuranceco">
+        <div class="col-md-12">
+            <div class="form-group">
+                <label class="control-label col-md-3" for="nameoftheinsuranceco">Name of the Insurance Co:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.insurance_company_name" placeholder="Name of the Insurance Co:" class="form-control" id="nameoftheinsuranceco">
+                </div>
             </div>
-        </div>
-        <div class="form-group">
-            <label class="control-label col-md-3" for="nameoftheinsured">Name of the Insured:</label>
-            <div class="col-md-9">
-                <input type="text" v-model="model.insurance_product.insured_name" placeholder="Name of the Insured:" class="form-control" id="nameoftheinsured">
+            <div class="form-group">
+                <label class="control-label col-md-3" for="nameoftheinsured">Name of the Insured:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.insured_name" placeholder="Name of the Insured:" class="form-control" id="nameoftheinsured">
+                </div>
             </div>
-        </div>
+            <div class="form-group">
+                <label class="control-label col-md-3" for="policytype">Policy Type:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.policy_type" placeholder="Policy Type:" class="form-control" id="policytype">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3" for="policyno">Policy No:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.policy_number" placeholder="Policy No:" class="form-control" id="policyno" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.policy_commencement_date" placeholder="Policy Commencement Date:" class="form-control" id="policycommencementdate">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3" for="sumassured">Sum Assured:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.sum_assured" placeholder="Sum Assured:" class="form-control" id="sumassured">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3" for="issuingbranchaddress">Issuing Branch Address:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.issuing_branch_address" placeholder="Issuing Branch Address:" class="form-control" id="issuingbranchaddress">
+                </div>
+            </div>
+            <div class="form-group margin-top">
+                <label class="control-label col-md-3" for="serviceproviderpersonnel">Service Provider Personnel:</label>
+                <div class="col-md-9">
+                    <select class="form-control" id="serviceproviderpersonnel" v-model="model.insurance_product.service_provider_personnel">
+                        <option value="">Select Service Provider Personnel</option>
+                        <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
+                        <option value="0">Other</option>
+                    </select>
 
-        <div class="form-group">
-            <label class="control-label col-md-3" for="policytype">Policy Type:</label>
-            <div class="col-md-9">
-                <input type="text" v-model="model.insurance_product.policy_type" placeholder="Policy Type:" class="form-control" id="policytype">
+                </div>
             </div>
-        </div>
-
-        <div class="form-group">
-            <label class="control-label col-md-3" for="policyno">Policy No:</label>
-            <div class="col-md-9">
-                <input type="text" v-model="model.insurance_product.policy_number" placeholder="Policy No:" class="form-control" id="policyno" required>
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date:</label>
-            <div class="col-md-9">
-                <input type="text" v-model="model.insurance_product.policy_commencement_date" placeholder="Policy Commencement Date:" class="form-control" id="policycommencementdate">
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="control-label col-md-3" for="sumassured">Sum Assured:</label>
-            <div class="col-md-9">
-                <input type="text" v-model="model.insurance_product.sum_assured" placeholder="Sum Assured:" class="form-control" id="sumassured">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="control-label col-md-3" for="issuingbranchaddress">Issuing Branch Address:</label>
-            <div class="col-md-9">
-                <input type="text" v-model="model.insurance_product.issuing_branch_address" placeholder="Issuing Branch Address:" class="form-control" id="issuingbranchaddress">
-            </div>
-        </div>
-
-        <div class="form-group margin-top">
-            <label class="control-label col-md-3" for="serviceproviderpersonnel">Service Provider Personnel:</label>
-            <div class="col-md-9">
-                <select class="form-control" id="serviceproviderpersonnel" v-model="model.insurance_product.service_provider_personnel">
-                    <option value="">Select Service Provider Personnel</option>
-                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
-                    <option value="0">Other</option>
-                </select>
-
-            </div>
-        </div>
-
-        <div  v-if="model.insurance_product.service_provider_personnel=='0'">
+            <div  v-if="model.insurance_product.service_provider_personnel=='0'">
                 <div class="form-group">
                     <label class="control-label col-md-3" for="issuingbranchaddress">Agent Name:</label>
                     <div class="col-md-9">
@@ -77,85 +73,90 @@
                         <input type="text" v-model="model.insurance_product.agent_contact" placeholder="Agent Contact:" class="form-control" >
                     </div>
                 </div>
-        </div>
-
-        <!----------  MODES   ---------->
-        <div class="form-group">
-            <label class="control-label col-md-3">Mode: </label>
-            <div class="col-md-9">
-                <input type="radio" value="online" id="online" v-model="model.mode.mode_type"><label for="online">Online</label>
-                <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type"><label for="physical">Physical</label>
             </div>
-        </div>
-
-
-        <div class="form-group margin-top" v-if="model.mode.mode_type=='online'">
-            <label class="control-label col-md-3" for="nameofthebank">Online</label>
-            <div class="col-md-9">
-                <select class="form-control" v-model="model.mode.online_account_type">
-                    <option value="">Select Account Type</option>
-                    <option value="demat_account">Demat Account</option>
-                    <option value="mutual_fund">Online Mutual Fund</option>
-                    <option value="bank_account">Bank Account</option>
-                </select>
-
-                <select v-if="model.mode.online_account_type=='demat_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
-                    <option value="0">Select Demat</option>
-                    <option v-bind:selected="demat.financial_account_id==model.mode.financial_account" v-for="demat in demats" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
-                </select>
-                <select v-if="model.mode.online_account_type=='mutual_fund'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
-                    <option value="0">Select Mutual Fund</option>
-                    <option v-bind:selected="mf.financial_account_id==model.mode.financial_account" v-for="mf in mutual_funds" v-bind:value="mf.financial_account_id">{{ mf.organisation_name }}</option>
-                </select>
-
-                <select v-if="model.mode.online_account_type=='bank_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
-                    <option value="0">Select Bank Account</option>
-                    <option v-bind:selected="bank.financial_account_id==model.mode.financial_account" v-for="bank in banks" v-bind:value="bank.financial_account_id">{{ bank.name }}</option>
-                </select>
-            </div>
-        </div>
-        <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
-            <label class="control-label col-md-3" for="nameofthebank">Stored At/With</label>
-            <div class="col-md-9">
-                <select class="form-control" v-model="model.mode.physical_account_type">
-                    <option value="">Select Account Type</option>
-                    <option value="financial_account">Bank Locker</option>
-                    <option value="consultant">Consultant</option>
-                    <option value="stored_other">Other</option>
-                </select>
-
-                <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
-                    <option value="0">Select Locker/Vault</option>
-                    <option v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency }}</option>
-                </select>
-
-                <select v-if="model.mode.physical_account_type=='consultant'" class="form-control" v-model="model.mode.consultant">
-                    <option value="0">Select Consultant</option>
-                    <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
-                </select>
-
-                <input v-if="model.mode.physical_account_type=='stored_other'" placeholder="Other" type="text" class="form-control"  v-model="model.mode.stored_other">
-            </div>
-        </div>
-        <!----------  MODES   ---------->
-
-        <!----  NOMINEES ----->
-
-        <div v-for="(nominee,index) in model.nominees" class="form-group">
-            <label v-if="index==(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
-
-            <div class="col-md-9" v-bind:class="[index<(model.nominees.length-1) ? 'col-md-offset-3' : '']">
-                <div class="input-group">
-                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                    <span class="input-group-btn">
-                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-adddetail">X</button>
-                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail">+</button>
-
-                    </span>
+            <!----------  MODES   ---------->
+            <div class="form-group">
+                <label class="control-label col-md-3">Mode: </label>
+                <div class="col-md-9">
+                    <label for="online" class="radio-inline">
+                    <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
+                        Online
+                    </label>
+                    <label for="physical" class="radio-inline">
+                    <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type">
+                        Physical
+                    </label>
                 </div>
             </div>
-        </div>
+            <div class="form-group margin-top" v-if="model.mode.mode_type=='online'">
+                <label class="control-label col-md-3" for="nameofthebank">Online:</label>
+                <div class="col-md-9">
+                    <select class="form-control" v-model="model.mode.online_account_type">
+                        <option value="">Select Account Type</option>
+                        <option value="demat_account">Demat Account</option>
+                        <option value="mutual_fund">Online Mutual Fund</option>
+                        <option value="bank_account">Bank Account</option>
+                    </select>
 
-        <!----  NOMINEES ----->
+                    <select v-if="model.mode.online_account_type=='demat_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
+                        <option value="0">Select Demat</option>
+                        <option v-bind:selected="demat.financial_account_id==model.mode.financial_account" v-for="demat in demats" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
+                    </select>
+                    <select v-if="model.mode.online_account_type=='mutual_fund'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
+                        <option value="0">Select Mutual Fund</option>
+                        <option v-bind:selected="mf.financial_account_id==model.mode.financial_account" v-for="mf in mutual_funds" v-bind:value="mf.financial_account_id">{{ mf.organisation_name }}</option>
+                    </select>
+
+                    <select v-if="model.mode.online_account_type=='bank_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
+                        <option value="0">Select Bank Account</option>
+                        <option v-bind:selected="bank.financial_account_id==model.mode.financial_account" v-for="bank in banks" v-bind:value="bank.financial_account_id">{{ bank.name }}</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
+                <label class="control-label col-md-3" for="nameofthebank">Stored At/ With:</label>
+                <div class="col-md-9">
+                    <select class="form-control" v-model="model.mode.physical_account_type">
+                        <option value="">Select Account Type</option>
+                        <option value="financial_account">Bank Locker</option>
+                        <option value="consultant">Consultant</option>
+                        <option value="stored_other">Other</option>
+                    </select>
+
+                    <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
+                        <option value="0">Select Locker/Vault</option>
+                        <option v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency }}</option>
+                    </select>
+
+                    <select v-if="model.mode.physical_account_type=='consultant'" class="form-control margin-top" v-model="model.mode.consultant">
+                        <option value="0">Select Consultant</option>
+                        <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
+                    </select>
+
+                    <input v-if="model.mode.physical_account_type=='stored_other'" placeholder="Other" type="text" class="form-control margin-top"  v-model="model.mode.stored_other">
+                </div>
+            </div>
+            <!----------  MODES   ---------->
+            <!----  NOMINEES ----->
+            <div v-for="(nominee,index) in model.nominees" class="form-group">
+                <label v-if="index==(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated:</label>
+
+                <div class="col-md-9" v-bind:class="[index<(model.nominees.length-1) ? 'col-md-offset-3' : '']">
+                    <div class="input-group">
+                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
+                    <span class="input-group-btn">
+                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail">
+                            <i class="fa fa-plus"></i>
+                        </button>
+
+                    </span>
+                    </div>
+                </div>
+            </div>
+            <!----  NOMINEES ----->
+        </div>
     </div>
 </fieldset>
