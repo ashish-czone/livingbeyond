@@ -7,6 +7,7 @@
         <div class="modal-mask">
             <div class="modal-wrapper">
                 <div class="modal-container">
+                    <button type="button " aria-label="Close" class="close"><span>×</span></button>
                     <div class="modal-header">
                         <section class="form-heading">
                             <slot name="header">
@@ -79,9 +80,11 @@
                     <div slot="body">
 
                         <form v-if="modalTitle!='Delete Investment'" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
-                            <div v-if="errors">
+                            <div v-if="errors" class="col-md-12">
                                 <div v-for="(error,index) in errors">
-                                    <p v-if="error"> @{{ error[0] }}</p>
+                                    <p v-if="error" class="alert alert-danger"> @{{ error[0] }}
+                                        <a href="#" data-dismiss="alert" class="close">×</a>
+                                    </p>
                                 </div>
                             </div>
 
@@ -157,13 +160,14 @@
                                 </div>
 
                         </form>
-                        <div class="btn-group" v-if="modalTitle=='Delete Investment'">
+                        <div class="form-group" v-if="modalTitle=='Delete Investment'">
                             <div >
-                                <label class="control-label"> Are you sure want to delete this investment.
+                                <label class="control-label col-md-12 text-center"> Are you sure want to delete this investment.
                                 </label>
-
-                                <button class="btn btn-default" @click="deleteInvestment" > Ok</button>
-                                <button class="btn btn-default" @click.prevent="showModal = false; index = ''; reset()" > Cancel</button>
+                                <div class="col-md-12 text-center margin-top">
+                                    <button class="btn btn-default" @click="deleteInvestment" > Ok</button>
+                                    <button class="btn btn-default cancle-button" @click.prevent="showModal = false; index = ''; reset()" > Cancel</button>
+                                </div>
                             </div>
                         </div>
                     </div>

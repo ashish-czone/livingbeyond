@@ -4,7 +4,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="typeofinvestment">Type of Investment:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.other.type_of_investment" placeholder="Nameof Account Holder:" class="form-control" id="typeofinvestment">
+                <input type="text" v-model="model.other.type_of_investment" placeholder="Type of Investment:" class="form-control" id="typeofinvestment">
             </div>
         </div>
         <div class="form-group">

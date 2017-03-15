@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-12">
             <!------ SELECT WITH OTHER ------->
-            <div class="form-group margin-top">
+            <div class="form-group">
                 <label class="control-label col-md-3" for="bank">Name of Issuer Bank:</label>
                 <div class="col-md-9">
 
