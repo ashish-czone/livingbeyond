@@ -164,7 +164,7 @@ $(document).ready(function() {
 
     appMaster.animateScript();
 
-    appMaster.revSlider();
+   // appMaster.revSlider();
 
     appMaster.scrollMenu();
 

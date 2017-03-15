@@ -1,12 +1,5 @@
 @extends('theme.layouts.default')
-@section('slider')
-<?php echo view("theme.elements.slider"); ?>
-@endsection
 @section('content')
-
-
-
-
     <section id="about">
         <div class="container">
 
@@ -177,7 +170,7 @@
                                 </div>
                                 <div class="col-md-10">
                                     <div class="review-comment">
-                                        <h3>“I love Oleose, I highly rfreezemmend it, Everyone Try It Now”</h3>
+                                        <h3>“I highly rfreezemmend it, Everyone Try It Now”</h3>
                                         <p>
                                             - Krin Fox
                                                 <span>
@@ -201,7 +194,7 @@
                                 </div>
                                 <div class="col-md-10">
                                     <div class="review-comment">
-                                        <h3>“Oleaose Is The Best Stable, Fast App I Have Ever Experienced”</h3>
+                                        <h3>“Is The Best Stable, Fast App I Have Ever Experienced”</h3>
                                         <p>
                                             - Theodore Willis
                                                 <span>

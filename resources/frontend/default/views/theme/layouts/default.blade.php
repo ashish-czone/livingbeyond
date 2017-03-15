@@ -66,7 +66,7 @@
 </div>
 <header>
     <?php echo view("theme.elements.navigation"); ?>
-    @yield('slider')
+    <?php echo view("theme.elements.slider"); ?>
 
 </header>
 
@@ -78,8 +78,8 @@
 </div>
 <script src="<?php echo asset('frontend/js/app.js'); ?>"></script>
 
-<!--
-<script src="<?php /*echo asset('frontend/js/jquery-1.11.1.min.js'); */?>"></script>
+
+<!--<script src="<?php /*echo asset('frontend/js/jquery-1.11.1.min.js'); */?>"></script>
 <script src="<?php /*echo asset('frontend/js/bootstrap.min.js'); */?>"></script>
 <script src="<?php /*echo asset('frontend/js/slick.min.js'); */?>"></script>
 <script src="<?php /*echo asset('frontend/js/placeholdem.min.js'); */?>"></script>

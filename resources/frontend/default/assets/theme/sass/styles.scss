@@ -481,7 +481,9 @@ section::after {
 }
 .tp-caption {
   font-family: 'Lato', Arial !important;
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased;white-space: normal;display:inline-block;
+  img{
+    margin-left:60px;}
 }
 .tp-caption.large_white_bold {
   color: #ffffff;
@@ -494,6 +496,7 @@ section::after {
   font-weight: 400;
   font-weight: 300;
 }
+.button-click{ float:left;}
 .btn {
   -webkit-border-radius: 3em;
   -moz-border-radius: 3em;
@@ -954,7 +957,7 @@ section#support .media:hover h3 {
 }
 .btn.btn-primary.inverse {
   color: #ffffff;
-  border-color: #ffffff;
+  border-color: #ffffff;margin: 0px 0px 29px 20px;
 }
 .btn.btn-primary.inverse:hover {
   color: #ffffff;
@@ -1021,6 +1024,7 @@ form .form-control:focus {
 .pre-loader {
   background: #336799;
 }
+.tp-banner ul li{list-style-type: none;}
 
 /*===============================Start footer css================================*/
 
