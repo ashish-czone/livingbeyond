@@ -8,9 +8,11 @@
             <div class="modal-wrapper">
                 <div class="modal-container">
                     <div class="modal-header">
-                        <slot name="header">
+                        <section class="form-heading">
+                            <slot name="header">
 
-                        </slot>
+                            </slot>
+                        </section>
                     </div>
 
                     <div class="modal-body">
@@ -68,7 +70,7 @@
             <!-------Pop up ---->
             <div class="col-md-9">
                 <modal v-if="showModal">
-                    <h3 slot="header" class="text-center heading">@{{ modalTitle }}</h3>
+                    <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
                     <div slot="body">
 
                         <form v-if="modalTitle!='Delete Investment'" method="POST" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
@@ -140,10 +142,10 @@
                                     <?php echo view('beyond.investments.others'); ?>
                                 </div>
 
-                                <div class=" col-md-offset-3 col-md-3">
+                                <div class=" col-md-offset-3 col-md-4">
                                     <div class="form-group margin-top">
-                                        <button type="submit" class="btn btn-default btn-block js-submit">Submit</button>
-                                        <button type="button" @click="showModal=false; reset()" class="btn btn-default btn-block js-submit">Cancel</button>
+                                        <button type="submit" class="btn btn-default">Submit</button>
+                                        <button type="button" @click="showModal=false; reset()" class="btn btn-default cancle-button">Cancel</button>
                                     </div>
                                 </div>
 

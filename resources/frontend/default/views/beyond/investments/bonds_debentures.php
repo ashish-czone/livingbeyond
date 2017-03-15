@@ -17,7 +17,7 @@
             </div>
 
             <div class="form-group" v-if="model.mode.mode_type=='online'">
-                <label class="control-label col-md-3" for="nameofthebank">Demat</label>
+                <label class="control-label col-md-3" for="nameofthebank">Demat:</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.financial_account" id="nameofthebank">
                         <option value="0">
@@ -31,7 +31,7 @@
             </div>
 
             <div class="form-group" v-if="model.mode.mode_type=='physical'">
-                <label class="control-label col-md-3" for="stored">Stored At/ With</label>
+                <label class="control-label col-md-3" for="stored">Stored At/ With:</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type" id="stored">
                         <option value="">Select Account Type</option>
@@ -40,7 +40,7 @@
                         <option value="stored_other">Other</option>
                     </select>
 
-                    <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control" @change="setFinancialAccount(model.mode, $event)">
+                    <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
                         <option value="0">
                             Select Locker/Vault
                         </option>
@@ -49,7 +49,7 @@
                         </option>
                     </select>
 
-                    <select v-if="model.mode.physical_account_type=='consultant'" class="form-control" v-model="model.mode.consultant">
+                    <select v-if="model.mode.physical_account_type=='consultant'" class="form-control margin-top" v-model="model.mode.consultant">
                         <option value="0">
                             Select Consultant
                         </option>
@@ -58,7 +58,7 @@
                         </option>
                     </select>
 
-                    <input v-if="model.mode.physical_account_type=='stored_other'" placeholder="Other" type="text" class="form-control"  v-model="model.mode.stored_other">
+                    <input v-if="model.mode.physical_account_type=='stored_other'" placeholder="Other" type="text" class="form-control margin-top"  v-model="model.mode.stored_other">
                 </div>
             </div>
             <!----------  MODES   ---------->
@@ -76,11 +76,11 @@
             <div v-for="(certi,index) in model.certificates">
                 <div class="form-group">
                     <label class="control-label col-md-3" for="certificatedeposit">
-                        Certificate/Deposit No:
+                        Certificate/Deposit No.:
                     </label>
                     <div class="col-md-9">
-                        <input type="hidden" class="form-control" name="certificatedeposit"  id="certificatedeposit" placeholder="Certificate/ Deposit No:">
-                        <input type="text" v-model="model.certificates[index].certificate_number" name="certificatedeposit" class="form-control">
+                        <input type="hidden" class="form-control" name="certificatedeposit"  id="certificatedeposit" placeholder="Certificate/ Deposit No.:">
+                        <input type="text" v-model="model.certificates[index].certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
                     </div>
                 </div>
 
@@ -91,7 +91,7 @@
                     <div class="col-md-9">
                         <div class="input-group">
                             <input type="hidden" class="form-control form-add" name="certificateamount" id="certificateamount">
-                            <input type="text" v-model="model.certificates[index].amount" name="certificateamount" class="form-control form-add">
+                            <input type="text" v-model="model.certificates[index].amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
                         <span class="input-group-btn">
                                 <button v-if="index==(model.certificates.length-1)" @click="addRow('certificates', {certificate_number: '', amount: ''})" type="button" class="btn btn-default btn-adddetail">
                                     <i class="fa fa-plus"></i>

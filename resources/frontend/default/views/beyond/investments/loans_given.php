@@ -33,7 +33,7 @@
                         PA(per annum)
                     </label>
                     <label for="pm" class="radio-inline">
-                    <input type="radio" v-model="model.loan_given.rate_pa_pm" value="pm" id="pa">
+                    <input type="radio" v-model="model.loan_given.rate_pa_pm" value="pm" id="pm">
                         PM(per month)
                     </label>
                 </div>

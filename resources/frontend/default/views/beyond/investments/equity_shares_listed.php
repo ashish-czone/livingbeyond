@@ -10,9 +10,9 @@
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="noofsharesheld">No of Shares held:</label>
+                <label class="control-label col-md-3" for="noofsharesheld">No. of Shares held:</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.equity_shares_listed.number_of_shares_held" placeholder="No of Shares held:" class="form-control" id="noofsharesheld">
+                    <input type="text" v-model="model.equity_shares_listed.number_of_shares_held" placeholder="No. of Shares held:" class="form-control" id="noofsharesheld">
                 </div>
             </div>
             <!------ SELECT WITH OTHER ------->
