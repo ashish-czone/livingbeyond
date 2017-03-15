@@ -9,7 +9,7 @@
     class DocumentService
     {
         const TYPE_PAN = "PAN";
-        const TYPE_ADHAR = "ADH";
+        const TYPE_ADHAR = "ADHAR";
 
         const TYPE_DRIVING_LICENSE = 'DL';
         const TYPE_PASSPORT = 'PASSPORT';

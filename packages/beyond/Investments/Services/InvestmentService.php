@@ -166,8 +166,8 @@
                 foreach($data['image'] as $key=>$file)
                 {
                    $doc = $this->_documentService->addDocument([
-                       'type' => '',
-                       'title' => 'abc',
+                       'type' => DocumentService::TYPE_OTHER,
+                       'title' => $file->getClientOriginalName(),
                        'owner_id' => $data['owner_id'],
                        'epilouge' => $data['epilouge'],
                        'created_by' => $data['created_by'],

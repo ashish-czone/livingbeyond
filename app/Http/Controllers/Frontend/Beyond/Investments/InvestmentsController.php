@@ -50,11 +50,11 @@
         public function save(InvestmentRequest $investmentRequest)
         {
             $data = $investmentRequest->all();
-            $data = $this->_invetmentService->save($data);
             $data['owner_id']   = \Auth::id();
             $data['created_by'] = \Auth::id();
             $data['updated_by'] = \Auth::id();
             $data['epilouge'] = 'no';
+            $data = $this->_invetmentService->save($data);
             return response()->json(['success' => 1, 'data' => $data]);
         }
 
