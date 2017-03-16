@@ -12,12 +12,17 @@ function toFormData(obj, form, namespace) {
 
             // if the property is an object, but not a File, use recursivity.
             if (obj[property] instanceof Date) {
-                fd.append(formKey, obj[property].toISOString());
+                if(obj[property] != null) {
+                    fd.append(formKey, obj[property].toISOString());
+                }
             }
             else if (typeof obj[property] === 'object' && !(obj[property] instanceof File)) {
                 toFormData(obj[property], fd, formKey);
             } else { // if it's a string or a File object
-                fd.append(formKey, obj[property]);
+                if(obj[property] != null){
+                    fd.append(formKey, obj[property]);
+                }
+
             }
         }
     }

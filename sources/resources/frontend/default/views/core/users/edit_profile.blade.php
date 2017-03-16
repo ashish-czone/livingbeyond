@@ -45,7 +45,7 @@
                         <div class="col-md-2">
                             <label class="input-group-btn">
                                 <span class="btn btn-default btn-image">
-                                  <input name="file"  type="file"  @change="onFileChange" style="display: none;" multiple id="changeimage">Brows image
+                                  <input name="file"  type="file"  @change="onFileChange" style="display: none;" multiple id="changeimage">Browse image
                                 </span>
                             </label>
                         </div>
@@ -65,6 +65,7 @@
 @stop
 
 @section('script')
+<script src="<?php echo asset('frontend/js/mixins/mixins.js'); ?>"></script>
     <script>
 
         new Vue({
@@ -77,10 +78,13 @@
             },
             methods: {
                 editProfile: function(){
-                    for(var i in this.user){
+                    /*for(var i in this.user){
                         this.formData.append(i, this.user[i]);
-                    }
-                    this.$http.post(this.url, this.formData).then((response) => {
+                    }*/
+
+                    var fd = toFormData(this.user, this.formData);
+
+                    this.$http.post(this.url, fd).then((response) => {
                         if(response.body.success){
                             location.href = response.body.redirectUrl;
                         }else{

@@ -362,13 +362,17 @@
             },// end of on file change method
 
             getBankName: function(id){
-                var name='';
                 console.log('getBankName  : ', id);
-                for (obj in this.banks)
+                var name='';
+                if(id)
                 {
-                    name = this.banks[obj].financial_account_id == id ? this.banks[obj].name : '';
-                    if(name!='')
-                        return name;
+
+                    for (obj in this.banks)
+                    {
+                        name = this.banks[obj].financial_account_id == id ? this.banks[obj].name : '';
+                        if(name!='')
+                            return name;
+                    }
                 }
 
                 return name;

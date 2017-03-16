@@ -39,12 +39,17 @@ class ProfileController extends FrontendController
     public function update(){
 
         $request = Request::all();
+
+        $user = User::findOrFail($request['id']);
+        $user->fill($request);
+        $user->save();
+
         $request['uploadable_id'] = \Auth::id();
         $request['uploadable_type'] = User::class;
         $request['collection'] = 'avatar';
         $request['created_by'] = \Auth::id();
 
-        if($request['file']){
+        if(!empty($request['file']) && !is_string($request['file'])){
             $thumbnailConfig = Config::get('core.users.thumbnails.profile');
             $this->_mediaService->addMedia($request, $thumbnailConfig);
         }
