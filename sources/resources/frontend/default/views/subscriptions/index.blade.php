@@ -125,24 +125,27 @@
         var app = new Vue({
             el: '#subscription-grid',
             data: {
+
                 subscriptionTypes: {!! $subscriptionTypes or '' !!},
                 user: {!! $user or '' !!},
                 url: '{!! route("order.store") !!}',
                 // array to hold form errors
-                errors: [],
+                errors: {},
             },
             methods: {
                 subscribe: function () {
                     this.$http.post(this.url, this.user).then( (response) => {
+                        console.log(response);
                         if(response.body.success){
                             location.href = response.body.redirect_url;
                         }else{
-                            this.$set(this, 'errors', response.data);
+                            this.$set(this, 'errors', response.body);
                         }
 
                     }, (response) => {
                         // error callback
-                        this.$set(this, 'errors', response.body.message);
+                        console.log('fail ',response);
+                        this.$set(this, 'errors', response.body);
                     })
                 }
             }

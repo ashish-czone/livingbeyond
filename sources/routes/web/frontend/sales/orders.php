@@ -5,7 +5,7 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         Route::get('order/{order_id}', ['as' => 'payment.create', 'uses' => 'Sales\Orders\PaymentController@displayForm']);
 
-        Route::post('payment/url', ['as' => 'payment.url', 'uses' => 'Sales\Orders\PaymentController@payment']);
+        Route::post('payment', ['as' => 'payment.url', 'uses' => 'Sales\Orders\PaymentController@payment']);
 
         Route::get('payment/response', ['as' => 'payment.redirectUrl', 'uses' => 'Sales\Orders\PaymentController@callback']);
     });

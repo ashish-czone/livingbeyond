@@ -1,5 +1,15 @@
-@extends('theme.layouts.default')
+@extends('theme.layouts.inner_layout')
 @section('content')
+
+<section id="login">
+    <div class="container">
+
+        <div class="row" id="subscription-grid">
+            <?php
+            //-- including common side menu
+            echo view('core.users.side_menu');
+            //--
+            ?>
 
     <h1><small>Payment</small></h1>
 
@@ -11,4 +21,7 @@
     <p>Error Code : {{ $response['message'] }}</p>
 
     <?php } ?>
+            </div>
+        </div>
+    </section>
 @stop

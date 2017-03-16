@@ -28,7 +28,7 @@ class PaymentController extends FrontendController
         $order = Order::find($orderId);
         $this->_gateway->setOrder($order);
 
-        return view('orders.payment_form', compact('order'));
+        return view('sales.orders.payment_form', compact('order'));
     }
 
     public function payment(){
@@ -58,7 +58,7 @@ class PaymentController extends FrontendController
             $response = ['success' => 0, 'message' => $result];
         }
 
-        return view('orders.payment_response', compact('response'));
+        return view('sales.orders.payment_response', compact('response'));
     }
 
 }
