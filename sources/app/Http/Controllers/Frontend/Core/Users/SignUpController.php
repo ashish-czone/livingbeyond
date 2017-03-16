@@ -37,17 +37,17 @@ class SignUpController extends FrontendController
         $request['email'] = strtolower(@$request['email']);
         $request['password'] = \Hash::make(@$request['password']);
         $request['created_at'] = date('Y-m-d H:i:s');
-        $request['status'] = User::STATUS_PENDING;
+        $request['status'] = User::STATUS_ACTIVE;
 
         $user = $this->_userService->addUser($request);
 
-        $code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
+        /*$code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
         $code['email'] = $request['email'];
         $verificationCode = $this->_userService->createVerificationCode($code);
 
         event(new SignUpEmailVerificationCodeEvent($user, [
             SignUpEmailVerificationCodeEvent::DATA_VERIFICATION_LINK => route('user.emailVerification', ['code' => $verificationCode->code])
-        ]));
+        ]));*/
 
         $response = ['success' => 1];
 
