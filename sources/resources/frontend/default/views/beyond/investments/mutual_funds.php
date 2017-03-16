@@ -54,7 +54,7 @@
 
                 <select v-if="model.mode.online_account_type=='demat_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Demat</option>
-                    <option v-for="demat in demats" v-bind:selected="demat.financial_account_id==model.mode.financial_account" v-bind:value="demat.financial_account_id">{{ demat.depository }}</option>
+                    <option v-for="demat in demats" v-bind:selected="demat.financial_account_id==model.mode.financial_account" v-bind:value="demat.financial_account_id">{{ demat.depository_participant }}</option>
                 </select>
                 <select v-if="model.mode.online_account_type=='mutual_fund'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
                     <option value="0">Select Mutual Fund</option>

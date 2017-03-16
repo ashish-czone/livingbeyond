@@ -24,7 +24,7 @@
                             Select Demat
                         </option>
                         <option v-for="demat in demats" v-bind:value="demat.financial_account_id">
-                            {{ demat.depository }}
+                            {{ demat.depository_participant }}
                         </option>
                     </select>
                 </div>
