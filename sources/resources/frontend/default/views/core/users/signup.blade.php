@@ -102,8 +102,8 @@
 
                         if(response.body.success){
                             this.user = {};
-                            //this.message = 'A verification link has been sent to your email, please check.';
-                        this.message = 'Registration successfull please login';
+                            this.message = 'A verification link has been sent to your email, please check.';
+                        //this.message = 'Registration successfull please login';
                         }else{
                             this.$set(this, 'errors', response.data);
                         }

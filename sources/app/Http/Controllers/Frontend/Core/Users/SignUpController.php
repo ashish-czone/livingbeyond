@@ -37,7 +37,7 @@ class SignUpController extends FrontendController
         $request['email'] = strtolower(@$request['email']);
         $request['password'] = \Hash::make(@$request['password']);
         $request['created_at'] = date('Y-m-d H:i:s');
-        $request['status'] = User::STATUS_ACTIVE;
+        $request['status'] = User::STATUS_PENDING;
 
         $user = $this->_userService->addUser($request);
 
