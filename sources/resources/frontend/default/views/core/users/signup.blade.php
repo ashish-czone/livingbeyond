@@ -4,7 +4,7 @@
 <section id="login">
     <div class="container">
 
-        <div class="row" id="sign-up">
+        <div class="row" id="signup-container">
 
             <?php
             //-- including common side menu
@@ -18,6 +18,9 @@
 
                 <form method="POST" @submit.prevent="signup" class="form-horizontal">
                     <fieldset class="padding-fieldset form-background">
+                        <div class="row" v-if="message">
+                            <h6>@{{ message }}</h6>
+                        </div>
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
@@ -42,13 +45,13 @@
                             <div class="form-group">
                                 <label class="control-label col-md-3" for="password">Password:</label>
                                 <div class="col-md-9">
-                                    <input class="form-control" id="password" name="password" placeholder="Password *" type="password" v-model="user.password">
+                                    <input class="form-control" id="password" name="password" placeholder="Password" type="password" v-model="user.password">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-3" for="confirmpassword">Confirm Password:</label>
                                 <div class="col-md-9">
-                                    <input class="form-control" id="confirmpassword" name="password_confirmation" placeholder="Confirm Password *"
+                                    <input class="form-control" id="confirmpassword" name="password_confirmation" placeholder="Confirm"
                                            type="password" v-model="user.password_confirmation">
                                 </div>
                             </div>
@@ -83,7 +86,7 @@
 @section('script')
 
     <script>
-        new Vue({
+       var app = new Vue({
             el: '#signup-container',
             data: {
                 user: {},
@@ -94,7 +97,9 @@
             },
             methods: {
                 signup: function () {
+
                     this.$http.post(this.url, this.user).then( (response) => {
+
                         if(response.body.success){
                             this.user = {};
                             this.message = 'A verification link has been sent to your email, please check.';
