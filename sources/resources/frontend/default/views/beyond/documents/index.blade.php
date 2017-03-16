@@ -49,8 +49,7 @@
                                     <th>Title</th>
                                     <th>Type</th>
                                     <th>Image</th>
-                                    <th>Update</th>
-                                    <th>Delete</th>
+                                    <th>Actions</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -67,8 +66,11 @@
                                             @{{ doc.meta_data.extension }}
                                         </div>
                                     </td>
-                                    <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a></td>
-                                    <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                                    <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a>
+                                        <a title="share" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
+                                        <a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+
+                                    </td>
                                 </tr>
                                 <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
                                 </tbody>

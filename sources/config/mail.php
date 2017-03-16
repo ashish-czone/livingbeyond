@@ -56,7 +56,7 @@ return [
     */
 
     'from' => [
-        'address' => 'info@livingbeyond.com',
+        'address' => 'info@livingbeyond.in',
         'name' => 'Livingbeyond',
     ],
 

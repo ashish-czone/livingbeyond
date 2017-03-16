@@ -17,6 +17,13 @@
 
                 <form method="POST" @submit.prevent="subscribe" class="form-horizontal">
                     <fieldset class="padding-fieldset form-background">
+                        <div v-if="errors" class="row">
+                            <div v-for="(error,index) in errors">
+                                <p v-if="error" class="alert alert-danger"> @{{ error[0] }}
+                                    <a href="#" data-dismiss="alert" class="close">×</a>
+                                </p>
+                            </div>
+                        </div>
                         <div class="row ">
                             <div class="col-md-offset-1 col-md-10">
                                 <div class="form-group">
@@ -115,7 +122,7 @@
 @section('script')
 
     <script>
-        new Vue({
+        var app = new Vue({
             el: '#subscription-grid',
             data: {
                 subscriptionTypes: {!! $subscriptionTypes or '' !!},
