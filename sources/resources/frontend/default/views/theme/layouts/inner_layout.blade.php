@@ -11,7 +11,7 @@
     <title>Living Beyond</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-    <link rel="shortcut icon" href="favicon.png">
+    <link rel="shortcut icon" href="<?php echo asset('frontend/images/freeze/favicon.png');?>">
 
     <link rel="stylesheet" href="<?php echo asset('frontend/css/app.css');?>">
 

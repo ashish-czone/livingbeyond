@@ -44,7 +44,7 @@ h6,
 header .navbar-default {
   background: none;
   border: none;
-  padding-top: 40px;
+  /*padding-top: 40px;*/padding-top: 10px;
   padding-bottom: 20px;
   -webkit-transition: all 0.25s ease-in-out;
   -moz-transition: all 0.25s ease-in-out;
@@ -483,12 +483,15 @@ section::after {
   font-family: 'Lato', Arial !important;
   -webkit-font-smoothing: antialiased;white-space: normal;display:inline-block;
   img{
-    margin-left:60px;}
+    margin:20px 0px 0px 0px;}
+  a {
+    display: inline-block;
+    }
 }
 .tp-caption.large_white_bold {
   color: #ffffff;
   font-size: 65px;
-  font-weight: 400;
+  font-weight: 400;display: inline-block;
 }
 .tp-caption.large_white_light {
   color: #ffffff;
@@ -1024,18 +1027,19 @@ form .form-control:focus {
 .pre-loader {
   background: #336799;
 }
+.tp-banner ul{margin-bottom:0px;}
 .tp-banner ul li{list-style-type: none;}
 
 /*===============================Start footer css================================*/
 
- footer { background-color:#F3F3F3; min-height:350px; font-family: 'Open Sans', sans-serif;  text-align: left; padding-bottom: 50px;}
+ footer { background-color:#F3F3F3; min-height:350px; text-align: left; padding-bottom: 50px;}
 .footerleft { margin-top:50px; padding:0 36px; }
 .logofooter { margin-bottom:10px; font-size:25px; color:#fff; font-weight:700;}
-.footerleft p { color:#666; font-size:12px !important; font-family: 'Open Sans', sans-serif; margin-bottom:15px;text-align: left;}
+.footerleft p { color:#666; font-size:13px !important; margin-bottom:15px;text-align: left;}
 .footerleft p i { width:20px; color:#999;}
 .paddingtop-bottom {  margin-top:50px;}
 .footer-ul { list-style-type:none;  padding-left:0px; margin-left:2px;}
-.footer-ul li { line-height:29px; font-size:12px;}
+.footer-ul li { line-height:29px; font-size:13px;}
 .footer-ul li a { color:#666; transition: color 0.2s linear 0s, background 0.2s linear 0s; }
 .footer-ul i { margin-right:10px;}
 .footer-ul li a:hover {transition: color 0.2s linear 0s, background 0.2s linear 0s; color:#ff670f; }
@@ -1047,15 +1051,22 @@ form .form-control:focus {
 .icon-ul { list-style-type:none !important; margin:0px; padding:0px;}
 .icon-ul li { line-height:75px; width:100%; float:left;}
 .icon { float:left; margin-right:5px;}
-.copyright { min-height:40px; background-color:#555;}
-.copyright p { text-align:left; color:#FFF; padding:10px 0; margin-bottom:0px;}
+.copyright { min-height:40px; background-color:#555;font-size: 13px;
+          p { text-align:left; color:#FFF; padding:10px 0; margin-bottom:0px;}
+  a{ color:#ffffff;
+  &:hover{color:#ffffff; text-decoration:underline;}
+  }
+}
+
 .heading7 { font-size:21px; font-weight:700; color:#666; margin-bottom:22px;}
-.post p { font-size:12px; color:#666; line-height:20px;}
+.post p { font-size:13px; color:#666; line-height:20px;}
 .post p span { display:block; color:#8f8f8f;}
-.bottom_ul { list-style-type:none; float:right; margin-bottom:0px;}
+.bottom_ul { list-style-type:none; float:left; margin-bottom:0px;padding: 0px;font-size: 13px;}
 .bottom_ul li { float:left; line-height:40px;}
 .bottom_ul li:after { content:"/"; color:#FFF; margin-right:8px; margin-left:8px;}
 .bottom_ul li a { color:#FFF;  font-size:12px;}
+
+.bottom_ul li:last-child:after{display: none;}
 /*===================================social css=============================*/
 .social{margin:0px; padding:0px;}
 .social li {
@@ -1099,3 +1110,40 @@ form .form-control:focus {
   color: #EDEFF1 !important;
 }
 /*===============================End footer css================================*/
+
+.contact-form {
+  margin-top:70px;
+}
+
+/*----------------------------------------fAQ------------------------------------*/
+/*.faqHeader {
+  font-size: 27px;
+  margin: 20px;
+}
+
+.panel-heading [data-toggle="collapse"]:after {
+  font-family: 'fontawesome';
+  content: "\f054"; /!* "play" icon *!/
+  float: right;
+  color: #F58723;
+  font-size: 18px;
+  line-height: 22px;
+  /!* rotate "play" icon from > (right arrow) to down arrow *!/
+  -webkit-transform: rotate(-90deg);
+  -moz-transform: rotate(-90deg);
+  -ms-transform: rotate(-90deg);
+  -o-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+}
+
+.panel-heading [data-toggle="collapse"].collapsed:after {
+  /!* rotate "play" icon from > (right arrow) to ^ (up arrow) *!/
+  -webkit-transform: rotate(90deg);
+  -moz-transform: rotate(90deg);
+  -ms-transform: rotate(90deg);
+  -o-transform: rotate(90deg);
+  transform: rotate(90deg);
+  color: #454444;
+}*/
+
+

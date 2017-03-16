@@ -22096,7 +22096,8 @@ h6,
 header .navbar-default {
   background: none;
   border: none;
-  padding-top: 40px;
+  /*padding-top: 40px;*/
+  padding-top: 10px;
   padding-bottom: 20px;
   -webkit-transition: all 0.25s ease-in-out;
   transition: all 0.25s ease-in-out;
@@ -22523,13 +22524,18 @@ section::after {
 }
 
 .tp-caption img {
-  margin-left: 60px;
+  margin: 20px 0px 0px 0px;
+}
+
+.tp-caption a {
+  display: inline-block;
 }
 
 .tp-caption.large_white_bold {
   color: #ffffff;
   font-size: 65px;
   font-weight: 400;
+  display: inline-block;
 }
 
 .tp-caption.large_white_light {
@@ -23104,6 +23110,10 @@ form .form-control:focus {
   background: #336799;
 }
 
+.tp-banner ul {
+  margin-bottom: 0px;
+}
+
 .tp-banner ul li {
   list-style-type: none;
 }
@@ -23112,7 +23122,6 @@ form .form-control:focus {
 footer {
   background-color: #F3F3F3;
   min-height: 350px;
-  font-family: 'Open Sans', sans-serif;
   text-align: left;
   padding-bottom: 50px;
 }
@@ -23131,8 +23140,7 @@ footer {
 
 .footerleft p {
   color: #666;
-  font-size: 12px !important;
-  font-family: 'Open Sans', sans-serif;
+  font-size: 13px !important;
   margin-bottom: 15px;
   text-align: left;
 }
@@ -23154,7 +23162,7 @@ footer {
 
 .footer-ul li {
   line-height: 29px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .footer-ul li a {
@@ -23199,6 +23207,7 @@ footer {
 .copyright {
   min-height: 40px;
   background-color: #555;
+  font-size: 13px;
 }
 
 .copyright p {
@@ -23206,6 +23215,15 @@ footer {
   color: #FFF;
   padding: 10px 0;
   margin-bottom: 0px;
+}
+
+.copyright a {
+  color: #ffffff;
+}
+
+.copyright a:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .heading7 {
@@ -23216,7 +23234,7 @@ footer {
 }
 
 .post p {
-  font-size: 12px;
+  font-size: 13px;
   color: #666;
   line-height: 20px;
 }
@@ -23228,8 +23246,10 @@ footer {
 
 .bottom_ul {
   list-style-type: none;
-  float: right;
+  float: left;
   margin-bottom: 0px;
+  padding: 0px;
+  font-size: 13px;
 }
 
 .bottom_ul li {
@@ -23247,6 +23267,10 @@ footer {
 .bottom_ul li a {
   color: #FFF;
   font-size: 12px;
+}
+
+.bottom_ul li:last-child:after {
+  display: none;
 }
 
 /*===================================social css=============================*/
@@ -23298,6 +23322,40 @@ footer {
 }
 
 /*===============================End footer css================================*/
+.contact-form {
+  margin-top: 70px;
+}
+
+/*----------------------------------------fAQ------------------------------------*/
+/*.faqHeader {
+  font-size: 27px;
+  margin: 20px;
+}
+
+.panel-heading [data-toggle="collapse"]:after {
+  font-family: 'fontawesome';
+  content: "\f054"; /!* "play" icon *!/
+  float: right;
+  color: #F58723;
+  font-size: 18px;
+  line-height: 22px;
+  /!* rotate "play" icon from > (right arrow) to down arrow *!/
+  -webkit-transform: rotate(-90deg);
+  -moz-transform: rotate(-90deg);
+  -ms-transform: rotate(-90deg);
+  -o-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+}
+
+.panel-heading [data-toggle="collapse"].collapsed:after {
+  /!* rotate "play" icon from > (right arrow) to ^ (up arrow) *!/
+  -webkit-transform: rotate(90deg);
+  -moz-transform: rotate(90deg);
+  -ms-transform: rotate(90deg);
+  -o-transform: rotate(90deg);
+  transform: rotate(90deg);
+  color: #454444;
+}*/
 header .navbar-default.scrolled .navbar-brand {
   background: none;
 }
@@ -23371,29 +23429,32 @@ section#features .media.active i.fa {
 }
 
 /*******************************top login-css********************************/
-.slider-layout-style .container.login-register {
+.login-register {
+  float: right;
+}
+
+.login-register .btn.btn-primary {
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.login-register .btn.btn-primary:hover {
+  background: #f79036;
+  border-color: #ffffff;
+}
+
+/*.login-register .nav > li > a{ color:#ffffff;}*/
+/*.login-register .nav.navbar-nav > li > a{padding-top:3px; padding-bottom: 3px; color:#ffffff;}
+.slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active{ background:none; color:#ffffff;}
+.slider-layout-style .container .login-register .nav .open > a, .nav .open > a:focus, .nav .open > a:hover{ background: none; color:#ffffff;}*/
+.about-us {
   position: relative;
-  z-index: 10000;
+  display: block;
+  margin-top: 100px;
 }
 
-.slider-layout-style .container .login-register .nav > li > a {
-  color: #ffffff;
-}
-
-.login-register .nav.navbar-nav > li > a {
-  padding-top: 3px;
-  padding-bottom: 3px;
-  color: #ffffff;
-}
-
-.slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active {
-  background: none;
-  color: #ffffff;
-}
-
-.slider-layout-style .container .login-register .nav .open > a, .nav .open > a:focus, .nav .open > a:hover {
-  background: none;
-  color: #ffffff;
+.about-us .section-heading {
+  margin: 60px 0 20px 0px;
 }
 
 .back-image {
@@ -23769,6 +23830,22 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 #documents-grid .modal-body {
   height: 355px;
   overflow: auto;
+}
+
+/*-------------------------------Contact Us ---------------------------------------*/
+.contact .form-control {
+  border-radius: 5px;
+}
+
+.contact .btn.btn-default {
+  background: #f79036;
+  border-radius: 5px;
+  line-height: 30px;
+  color: #ffffff;
+}
+
+.contact .btn.btn-default:hover {
+  opacity: 0.8;
 }
 
 #subscription-grid .form-group .input-group {
