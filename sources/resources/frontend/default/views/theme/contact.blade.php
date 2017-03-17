@@ -23,23 +23,63 @@
                     </address>
                 </div>-->
 
-                <div class="col-sm-8 contact-form">
+                <div class="col-md-12 contact-form">
                     <form id="contact" method="post" class="form-horizontal" role="form">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="name">
+                                    Name:
+                                </label>
+                                <div class="col-xs-9 col-md-9">
+                                    <input class="form-control" id="name" name="name" placeholder="Name:" type="text" required autofocus />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="email">
+                                    Email:
+                                </label>
+                                <div class="col-xs-9 col-md-9">
+                                    <input class="form-control" id="email" name="email" placeholder="Email:" type="email" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="phone">
+                                    Phone No.:
+                                </label>
+                                <div class="col-xs-9 col-md-9">
+                                    <input class="form-control" id="phone" name="email" placeholder="Phone No.:" type="email" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="address">
+                                    Address:
+                                </label>
+                                <div class="col-xs-9 col-md-9">
+                                    <input class="form-control" id="address" name="email" placeholder="Address:" type="email" required />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-2" for="message">
+                                    Message:
+                                </label>
+                                <div class="col-xs-10 col-md-10">
+                                    <textarea class="form-control" id="message" name="email" placeholder="Message:" type="text" required rows="11"></textarea>
+                                </div>
+                            </div>
 
-                            <div class="col-xs-12 col-md-12 form-group">
-                                <input class="form-control" id="name" name="name" placeholder="Name" type="text" required autofocus />
-                            </div>
-                            <div class="col-xs-12 col-md-12 form-group">
-                                <input class="form-control" id="email" name="email" placeholder="Email" type="email" required />
-                            </div>
-                            <div class="col-xs-12 col-md-12 form-group">
-                                <textarea class="form-control" id="message" name="message" placeholder="Message" rows="5"></textarea>
-                            </div>
-
+                        </div>
                         <br />
-                            <div class="col-xs-12 col-md-12 form-group">
-                                <button class="btn btn-default pull-right" type="submit">Submit</button>
-
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="col-xs-12 col-md-12">
+                                    <button class="btn btn-default pull-right" type="submit">
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div>

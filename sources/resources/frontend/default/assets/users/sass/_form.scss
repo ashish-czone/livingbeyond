@@ -223,6 +223,7 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 /*-------------------------------Contact Us ---------------------------------------*/
 
 .contact .form-control{ border-radius:5px;}
+.contact .control-label{ text-align: left;}
 
 .contact .btn.btn-default{background: #f79036;
   border-radius: 5px;
@@ -230,3 +231,6 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
   color: #ffffff;
 &:hover{opacity: 0.8;}
 }
+
+
+.multiple-form-bg{background:#F3F3F3;padding-top:15px;}
