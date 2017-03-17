@@ -56,7 +56,7 @@
                 <table class="table table-bordered table-responsive" v-if="investmentSelector">
                     <thead>
                             <tr>
-                                <th>Sno.</th>
+
                                 <th v-for="header in tableHeaders[investmentSelector]">@{{ header }}</th>
                                 <th>Update</th>
                                 <th>Delete</th>
@@ -64,7 +64,7 @@
                     </thead>
                     <tbody>
                             <tr v-for="(item, index) in modelList">
-                                <td>@{{ index+1 }}</td>
+
                                 <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[key]  }}</td>
                                 <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                                 <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
@@ -307,13 +307,13 @@
             loadInvestmentsOfTypeUrl: '{!! route("investments.load", "INVESTMENT_TYPE") !!}',
             investmentSelector:'',
             tableHeaders: {
-                            fixed_deposit:{holder_name: 'Holder Name', deposit_number: "Deposit Number", amount: 'Amount'},
-                            corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Holder Name", booking_date: "Booking Date"},
+                            fixed_deposit:{holder_name: 'Name Of Account Holder', deposit_number: "Deposit Number", amount: 'Amount'},
+                            corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Name Of Account Holder", booking_date: "Booking Date"},
                             bond_debenture:{
-                                bond_debenture_name: 'Bond Debenture Name', holder_name: "Holder Name", booking_date: "Booking Date"
+                                bond_debenture_name: 'Name Of The Company', holder_name: "Name Of Account Holder", booking_date: "Booking Date"
                             },
                             recurring_deposit:{
-                                holder_name: 'Holder Name', deposit_number: "Deposit Number", amount: 'Amount'
+                                holder_name: 'Name Of Account Holder', deposit_number: "Deposit Number", amount: 'Amount'
                             },
                             equity_shares_listed:{
                                 demat_account_number: 'Demat Ac Number', share_name: 'Share Name', number_of_shares_held: 'Shares Held'
@@ -336,12 +336,12 @@
                             insurance_product:{
                                 insurance_company_name: 'Company Name', policy_number:'Policy Number', insured_name: 'Insured Name'
                             },
-                            nps:{holder_name: 'Holder Name', permanent_retirement_account_number: 'PRAN', pension_fund_manager: 'Fund Manager' },
+                            nps:{holder_name: 'Name Of Account Holder', permanent_retirement_account_number: 'PRAN', pension_fund_manager: 'Fund Manager' },
                             pf:{
-                                holder_name: 'Holder Name', pf_membership_number: 'PF Membership No.', 	pf_type: 'PF Type'
+                                holder_name: 'Name Of Account Holder', pf_membership_number: 'PF Membership No.', 	pf_type: 'PF Type'
                             },
-                            nsc:{ holder_name: 'Holder Name', certificate_number:'Certificate No.', amount: 'Amount'},
-                            other:{investor_name: 'Invester Name', type_of_investment: 'Investment Type', amount: 'Amount'}
+                            nsc:{ holder_name: 'Name Of Account Holder', certificate_number:'Certificate No.', amount: 'Amount'},
+                            other:{investor_name: 'Investor Name', type_of_investment: 'Investment Type', date_of_maturity: 'Maturity Date'}
                          }
         },
 

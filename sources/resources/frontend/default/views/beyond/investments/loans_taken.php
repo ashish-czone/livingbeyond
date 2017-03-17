@@ -14,13 +14,13 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="dateofgivingloan">Date of Giving Loan:</label>
+            <label class="control-label col-md-3" for="dateofgivingloan">Loan Start Date:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_taken.date_of_loan_start" placeholder="Date of Giving Loan:" class="form-control" id="dateofgivingloan">
+                <input type="date" v-model="model.loan_taken.date_of_loan_start" placeholder="Date of Giving Loan:" class="form-control" id="dateofgivingloan">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="rate-of-intrest">Rate of intrest:</label>
+            <label class="control-label col-md-3" for="rate-of-intrest">Rate of interest(%):</label>
             <div class="col-md-9">
                 <input type="text" v-model="model.loan_taken.rate_of_interest"  class="form-control" id="rate-of-intrest" placeholder="%">
             </div>
@@ -58,6 +58,18 @@
                 <p>comma separated (,) names of loan witness in case of more than one</p>
             </div>
         </div>
+
+            <!-----------   FILES   ----------->
+            <div class="form-group">
+                <label class="control-label col-md-3">Attachments:</label>
+                <div class="col-md-9">
+                    <div class="input-group">
+
+                        <input ref="fileInput" type="file" multiple />
+                    </div>
+                </div>
+            </div>
+            <!-----------   FILES   ----------->
         </div>
     </div>
 </fieldset>

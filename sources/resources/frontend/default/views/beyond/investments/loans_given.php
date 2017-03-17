@@ -20,7 +20,7 @@
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="witness">Rate of intrest:</label>
+                <label class="control-label col-md-3" for="witness">Rate of interest(%):</label>
                 <div class="col-md-9">
                     <input type="text" v-model="model.loan_given.rate_of_interest"  class="form-control" id="witness" placeholder="Rate of intrest:">
                 </div>
@@ -58,6 +58,18 @@
                     <p>comma separated (,) names of loan witness in case of more than one</p>
                 </div>
             </div>
+
+            <!-----------   FILES   ----------->
+            <div class="form-group">
+                <label class="control-label col-md-3">Attachments:</label>
+                <div class="col-md-9">
+                    <div class="input-group">
+
+                        <input ref="fileInput" type="file" multiple />
+                    </div>
+                </div>
+            </div>
+            <!-----------   FILES   ----------->
         </div>
     </div>
 </fieldset>

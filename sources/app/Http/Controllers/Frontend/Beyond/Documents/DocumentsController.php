@@ -32,7 +32,10 @@ class DocumentsController extends FrontendController
         return view('beyond.documents.index', compact('documentTypes', 'documents', 'mediaTypes'));
     }
 
+    public function share()
+    {
 
+    }
 
     public function store(DocumentRequest $documentRequest)
     {

@@ -41,7 +41,7 @@ $user_details = \Auth::user();
 
                     <li><a href="<?php echo route('subscriptions.create');?>" >Subscription</a></li>
 
-                    <li><a href="<?php echo route('documents');?>" >My Docs</a></li>
+                    <li><a href="<?php echo route('documents');?>" >Dox-e</a></li>
 
                     <li><a href="<?php echo route('logout');?>" >Logout</a></li>
 

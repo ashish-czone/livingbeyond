@@ -22,9 +22,9 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         Route::post('documents/delete/{document}', ['as' => 'documents.delete', 'uses' => 'Beyond\Documents\DocumentsController@delete']);
 
+        Route::post('documents/share', ['as' => 'documents.share', 'uses' => 'Beyond\Documents\DocumentsController@share']);
+
         //   URLS TO MANAGE ADMIN
-
-
 
     });
 

@@ -28,7 +28,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity, if any:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.other.date_of_maturity" placeholder="Date of Maturity, if any:" class="form-control" id="dateofmaturity">
+                <input type="date" v-model="model.other.date_of_maturity" placeholder="Date of Maturity, if any:" class="form-control" id="dateofmaturity">
             </div>
         </div>
         <!----  NOMINEES ----->
@@ -51,6 +51,18 @@
             </div>
         </div>
         <!----  NOMINEES ----->
+
+            <!-----------   FILES   ----------->
+            <div class="form-group">
+                <label class="control-label col-md-3">Attachments:</label>
+                <div class="col-md-9">
+                    <div class="input-group">
+
+                        <input ref="fileInput" type="file" multiple />
+                    </div>
+                </div>
+            </div>
+            <!-----------   FILES   ----------->
         </div>
     </div>
 </fieldset>

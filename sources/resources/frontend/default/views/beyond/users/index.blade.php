@@ -144,6 +144,7 @@
 
                                 </div>
                             </div>
+
                             <div class="row">
                                 <div class="col-md-12">
 
@@ -250,6 +251,7 @@
                 delete_confidants: [],
                 errors: {},
                 saveUrl: '{!! route("user.store") !!}',
+
         },
         methods: {
                     add_child: function(){

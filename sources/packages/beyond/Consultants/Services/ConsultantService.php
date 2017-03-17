@@ -12,6 +12,7 @@
     	const TYPE_INSURANCE_ADVISOR    =   'insurance_advisor';
     	const TYPE_RELATIONSHIP_MANAGER =   'relationship_manager';
         const TYPE_SHARE_BROKER         =   'share_broker';
+        const TYPE_OTHER                =   'other';
 
         public function getServiceProviderTypes()
         {
@@ -22,7 +23,8 @@
                 self::TYPE_INVESTMENT_ADVISOR    =>  'Investment Advisor',
                 self::TYPE_INSURANCE_ADVISOR     => 'Insurance Advisor',
                 self::TYPE_RELATIONSHIP_MANAGER =>  'Relationship Manager',
-                self::TYPE_SHARE_BROKER =>  'Share Broker'
+                self::TYPE_SHARE_BROKER =>  'Share Broker',
+                self::TYPE_OTHER        =>  'Others'
             ];
         }
 

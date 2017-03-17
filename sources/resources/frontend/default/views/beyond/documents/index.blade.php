@@ -168,17 +168,36 @@
                                     </div>
                                 </div>
 
-                                <div v-if="modalTitle=='Share Document'"  class="form-group">
-                                    <label class="col-md-4 control-label">Watermark: </label>
-                                    <div class="col-md-8">
-                                        <input type="text" placeholder="Enter watermark">
+                                <div v-if="modalTitle=='Share Document'"  class="row">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Email: </label>
+                                        <div class="col-md-8">
+                                            <input v-model="share.email" class="form-group" placeholder="email" type="text">
+                                        </div>
                                     </div>
 
-                                    <label class="col-md-4 control-label">Doc</label>
-                                    <div class="col-md-8">
-                                        <img v-bind:src="path+'/'+document.file_path" width="250" class="img-bordered"/>
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Watermark: </label>
+                                        <div class="col-md-8">
+                                            <input v-model="share.watermark" class="form-group" type="text" placeholder="Enter watermark">
+                                        </div>
                                     </div>
+
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Doc</label>
+                                        <div class="col-md-8">
+                                            <img v-bind:src="path+'/'+document.file_path" width="250" class="img-bordered"/>
+                                            <input type="hidden" v-model="share.media_id" v-bind:value="document.media_id">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 text-center margin-top">
+                                        <button class="btn btn-default" @click.prevent="shareIt"> Ok</button>
+                                        <button class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
+                                    </div>
+
                                 </div>
+
                             </div>
                         </modal>
                     </div>
@@ -214,12 +233,17 @@
                     modalTitle:'',
                     message:'',
                     documentTypes:{!! json_encode($documentTypes) !!},
-                    image: {!! json_encode($mediaTypes) !!}
+                    image: {!! json_encode($mediaTypes) !!},
+                    share:{}
                 },
                 methods:{
+
+                    shareIt: function(){
+
+                    },
+
                     showShare: function(id){
                         var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
-                        console.log(url);
                         if(url!='')
                         {
 

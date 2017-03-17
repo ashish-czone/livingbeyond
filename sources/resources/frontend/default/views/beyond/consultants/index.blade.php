@@ -101,6 +101,14 @@
                                             </select>
                                         </div>
                                     </div>
+
+                                    <div class="form-group" v-if="obj.service_provider=='other'">
+                                        <label class="control-label col-md-4">Specify:</label>
+                                        <div class="col-md-8">
+                                            <input class="form-control" placeholder="Specify other" type="text" v-model="obj.others">
+                                        </div>
+                                    </div>
+
                                     <div class="form-group">
                                         <label class="control-label col-md-4" for="name">Name:</label>
                                         <div class="col-md-8">

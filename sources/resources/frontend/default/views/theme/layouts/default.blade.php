@@ -42,7 +42,7 @@
                         <ul class="dropdown-menu">
                             <li><a href="<?php echo route('myProfile'); ?>">Name</a></li>
                             <li><a href="<?php echo route('subscriptions.create'); ?>">Notification <span class="badge">3</span></a></li>
-                            <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
+                            <li><a href="<?php echo route('documents'); ?>">Dox-e</a></li>
                             <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
                         </ul>

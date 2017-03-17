@@ -4,7 +4,7 @@
 
         Route::group(['middleware' => ['auth']], function(){
 
-            Route::get('user', ['as'=>'user.index', 'uses'=>'Beyond\Users\UsersController@index']);
+            Route::get('user/details', ['as'=>'user.index', 'uses'=>'Beyond\Users\UsersController@index']);
 
             Route::post('user/store', ['as'=>'user.store', 'uses'=>'Beyond\Users\UsersController@store']);
 

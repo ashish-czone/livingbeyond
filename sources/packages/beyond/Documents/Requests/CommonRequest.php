@@ -24,7 +24,7 @@ class CommonRequest extends FormRequest
             'type.required'     => 'Please select document type.',
             'title.required'    => 'Document title is required.',
             'file.mimes'        => 'File extension must be jpeg, jpg, png, pdf',
-            'file.max'          =>  'File size should not exceed 2MB'
+            'file.max'          => 'File size should not exceed 2MB'
         ];
     }
 
