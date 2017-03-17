@@ -65,7 +65,7 @@
                     <tbody>
                             <tr v-for="(item, index) in modelList">
                                 <td>@{{ index+1 }}</td>
-                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='bank_name' ? getBankName(item[key]) : item[key]  }}</td>
+                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[key]  }}</td>
                                 <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                                 <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
@@ -307,13 +307,13 @@
             loadInvestmentsOfTypeUrl: '{!! route("investments.load", "INVESTMENT_TYPE") !!}',
             investmentSelector:'',
             tableHeaders: {
-                            fixed_deposit:{bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'},
+                            fixed_deposit:{holder_name: 'Holder Name', deposit_number: "Deposit Number", amount: 'Amount'},
                             corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Holder Name", booking_date: "Booking Date"},
                             bond_debenture:{
                                 bond_debenture_name: 'Bond Debenture Name', holder_name: "Holder Name", booking_date: "Booking Date"
                             },
                             recurring_deposit:{
-                                bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'
+                                holder_name: 'Holder Name', deposit_number: "Deposit Number", amount: 'Amount'
                             },
                             equity_shares_listed:{
                                 demat_account_number: 'Demat Ac Number', share_name: 'Share Name', number_of_shares_held: 'Shares Held'
@@ -361,7 +361,7 @@
                 //console.log(files[0]);
             },// end of on file change method
 
-            getBankName: function(id){
+           /* getBankName: function(id){
                 console.log('getBankName  : ', id);
                 var name='';
                 if(id)
@@ -376,7 +376,7 @@
                 }
 
                 return name;
-            },
+            },*/
 
             confirmDelete: function(index){
                 this.index=index;
