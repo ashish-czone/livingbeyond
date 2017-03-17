@@ -41,13 +41,13 @@
                 <section class="form-heading-invest">
                     <div class="row">
                         <div class="form-group">
-                            <div class="col-md-10">
+                            <div class="col-xs-12 col-sm-12 col-md-10">
                                 <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment" style="height:40px;">
                                     <option value="">Select Investment Type:</option>
                                     <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-xs-3 col-sm-3 col-md-2">
                                 <button @click="showPopUp" class="btn btn-default" type="button">Add New</button>
                             </div>
                         </div>

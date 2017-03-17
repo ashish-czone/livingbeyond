@@ -182,7 +182,7 @@ section#login .form-horizontal .form-group{ margin-left:0px; margin-right:0px;}
 //#subscription-grid .form-horizontal .form-group{ margin-bottom: 0px;}
 
 .margin-bottom{ margin-bottom:20px;}
-section#login #edit-profile .btn.btn-default.btn-image{ background:#fff; border:1px solid #cccccc; color:inherit;}
+
 
 /*****************************login-page*******************************/
 
@@ -192,7 +192,7 @@ section#login #login h3.heading{ margin-bottom:0px;}
 
 /********************************document-form-css********************************/
 
-section#login #documents-grid .btn.btn-default.btn-image{background:#fff; border:1px solid #cccccc; color:inherit; margin-left: 2px; line-height:28px;}
+.btn-image{background-color:#ffffff !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; line-height:28px!important;color:#666666!important;}
 
 section#login #documents-grid .table tbody>tr>td.vert-align{
   vertical-align: middle;
@@ -218,3 +218,19 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 
 #documents-grid .modal-body{ height:355px;overflow: auto;}
+
+
+/*-------------------------------Contact Us ---------------------------------------*/
+
+.contact .form-control{ border-radius:5px;}
+.contact .control-label{ text-align: left;}
+
+.contact .btn.btn-default{background: #f79036;
+  border-radius: 5px;
+  line-height: 30px;
+  color: #ffffff;
+&:hover{opacity: 0.8;}
+}
+
+
+.multiple-form-bg{background:#F3F3F3;padding-top:15px;}

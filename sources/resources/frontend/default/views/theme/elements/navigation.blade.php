@@ -8,6 +8,27 @@ $user_details = \Auth::user();
 
     <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
         <div class="container">
+            <div class="login-register">
+                <!--Login button / Profile Drop section starts here -->
+                <?php if(!\Auth::id()){ ?>
+                    <!-- case: user isn't logged in-->
+                    <a href="<?php echo route('login'); ?>" class="btn btn-primary"> Login/ Register</a>
+                <?php }
+                else{ ?>
+                    <!-- case: user is logged in-->
+                    <a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >
+                        <img src="http://api.randomuser.me/portraits/men/93.jpg" class="img-circle" alt="user-image" width="30" height="30">  My Profile
+
+                        <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="<?php echo route('myProfile'); ?>">Name</a></li>
+                        <li><a href="<?php echo route('subscriptions.create'); ?>">Notification <span class="badge">3</span></a></li>
+                        <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
+                        <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
+
+                    </ul>
+                <?php }?>
+            </div>
             <!-- Brand and toggle get grouped for better mobile display -->
             <div class="navbar-header">
                 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
@@ -22,15 +43,11 @@ $user_details = \Auth::user();
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="#">about</a>
+                    <li><a href="<?php echo route('aboutus'); ?>">About Us</a>
                     </li>
-                    <li><a href="#">features</a>
+                    <li><a href="<?php echo route('faq'); ?>">FAQ</a>
                     </li>
-                    <li><a href="#">reviews</a>
-                    </li>
-                    <li><a href="#">screens</a>
-                    </li>
-                    <li><a href="#">Contact Us</a>
+                    <li><a href="<?php echo route('contact'); ?>">Contact Us</a>
                     </li>
 
 

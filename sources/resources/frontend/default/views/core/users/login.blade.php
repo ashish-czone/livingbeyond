@@ -50,7 +50,7 @@
 
                                 <div class="form-group">
                                     <div class="col-md-offset-2 col-md-10 margin-top">
-                                        <p class="signin">Don't Have Account
+                                        <p class="signin">Don't Have Account ?
                             <span class="login"><a href="<?php echo route('registration');?>" >
                                     Sign Up</a>
                             </span>

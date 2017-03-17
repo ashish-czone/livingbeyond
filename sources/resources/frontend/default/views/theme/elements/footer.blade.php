@@ -51,18 +51,22 @@
 
 <div class="copyright">
     <div class="container">
-        <div class="col-md-6">
-            <p>© 2017 - All Rights with LIVING BEYOND</p>
-        </div>
-        <div class="col-md-6">
-            <ul class="bottom_ul">
-                <li><a href="#">Living Beyond</a></li>
-                <li><a href="#">About us</a></li>
-                <li><a href="#">Blog</a></li>
-                <li><a href="#">Faq's</a></li>
-                <li><a href="#">Contact us</a></li>
-                <li><a href="#">Site Map</a></li>
-            </ul>
+        <div class="col-md-12">
+            <div class="col-xs-12 col-md-4">
+                <p>© 2017 - All Rights with LIVING BEYOND</p>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <ul class="bottom_ul">
+                    <li><a href="<?php echo route('home'); ?>">Living Beyond</a></li>
+                    <li><a href="<?php echo route('aboutus'); ?>">About Us</a></li>
+                    <li><a href="<?php echo route('faq'); ?>">FAQ</a></li>
+                    <li><a href="<?php echo route('contact'); ?>">Contact Us</a></li>
+
+                </ul>
+            </div>
+            <div class="col-xs-12 col-md-4">
+                <p>Designed and Developed By: <a href="http://www.czonetechnologies.com/" target="_blank"> CZONE TECHNOLOGIES</a></p>
+            </div>
         </div>
     </div>
 </div>

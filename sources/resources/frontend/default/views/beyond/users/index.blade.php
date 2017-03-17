@@ -31,18 +31,18 @@
                                     </div>
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <div class="radio-inline">
-                                                <input type="radio" name="visit_interval" v-bind:value="7" v-model="user.revisit_interval" />7 Days
-                                            </div>
-                                            <div class="radio-inline">
-                                                <input type="radio" name="visit_interval" v-bind:value="15" v-model="user.revisit_interval" />15 Days
-                                            </div>
-                                            <div class="radio-inline">
-                                                <input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" />Monthly
-                                            </div>
-                                            <div class="radio-inline">
-                                                <input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" /> Quarterly
-                                            </div>
+                                            <label class="radio-inline" for="sevendays">
+                                                <input type="radio" name="visit_interval" v-bind:value="7" v-model="user.revisit_interval" id="sevendays" />7 Days
+                                            </label>
+                                            <label class="radio-inline" for="Fifteendays">
+                                                <input type="radio" name="visit_interval" v-bind:value="15" v-model="user.revisit_interval"  id="Fifteendays"/>15 Days
+                                            </label>
+                                            <label class="radio-inline" for="monthly">
+                                                <input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" id="monthly" />Monthly
+                                            </label>
+                                            <label class="radio-inline" for="quarterly">
+                                                <input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" id="quarterly" /> Quarterly
+                                            </label>
                                         </div>
                                     </div>
                                 </div>
@@ -53,7 +53,7 @@
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="spousename"> Spouse Name:</label>
                                         <div class="col-md-10">
-                                            <input type="text" name="spouse" v-model="user.spouse"  class="form-control" id="spousename" placeholder="Spouse Name:">
+                                            <input type="text" name="spouse" v-model="user.spouse"  class="form-control" id="spousename" placeholder="Spouse Name:"/>
                                         </div>
                                     </div>
 
@@ -61,7 +61,7 @@
 
                                         <div class="col-md-offset-2 col-md-10">
                                             <div class="input-group">
-                                                <input type="text" v-model="user.children[index].child" class="form-control form-add" placeholder="Child Name:">
+                                                <input type="text" v-model="user.children[index].child" class="form-control form-add" placeholder="Child Name:"/>
                                                 <span class="input-group-btn"><button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button></span>
                                             </div>
                                         </div>
@@ -71,7 +71,7 @@
                                         <label class="control-label col-md-2" for="childname"> Child Name:</label>
                                         <div class="col-md-10">
                                             <div class="input-group">
-                                                <input type="text" name="multiple[]" class="form-control form-add" id="childname" placeholder="Child Name:">
+                                                <input type="text" name="multiple[]" class="form-control form-add" id="childname" placeholder="Child Name:"/>
 						<span class="input-group-btn"><button @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i>
                             </button></span>
                                             </div>
@@ -82,13 +82,13 @@
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="fathername">Father Name:</label>
                                         <div class="col-md-10">
-                                            <input type="text" name="father" v-model="user.father" class="form-control" id="fathername" placeholder="Father Name:">
+                                            <input type="text" name="father" v-model="user.father" class="form-control" id="fathername" placeholder="Father Name:"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="mothername">Mother Name: </label>
                                         <div class="col-md-10">
-                                            <input type="text" name="mother" v-model="user.mother" class="form-control" id="mothername" placeholder="Mother Name:">
+                                            <input type="text" name="mother" v-model="user.mother" class="form-control" id="mothername" placeholder="Mother Name:"/>
                                         </div>
                                     </div>
                                 </div>
@@ -97,34 +97,33 @@
                             <div class="row">
                                 <div class="col-md-12"><div class="text-center"><h4 class="heading">Confidants Details</h4></div>
 
-                                    <div v-for="(conf,index) in user.confidants" class="form-group">
-                                        <div class="input-group">
-                                            <div class="col-md-offset-10 col-md-2">
+                                    <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
+                                        <div class="form-group">
+                                        <label class="control-label col-md-2" for="name">Name:</label>
+                                        <div class="col-md-10">
+                                            <div class="input-group">
+                                                <input type="text" name="confidant_name" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
                                             <span class="input-group-btn">
                                                 <button type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
                                             </span>
                                             </div>
                                         </div>
-                                        <div class="form-group"><label class="control-label col-md-2" for="name">Name:</label>
-                                            <div class="col-md-10">
-                                                <input type="text" name="confidant_name" v-model="user.confidants[index].name" class="form-control" id="name" placeholder="Name:">
-                                            </div>
                                         </div>
                                         <div class="form-group"><label class="control-label col-md-2" for="email">Email:</label>
                                             <div class="col-md-10">
-                                                <input type="text" name="confidant_email" v-model="user.confidants[index].email" class="form-control" id="email" placeholder="Email:">
+                                                <input type="text" name="confidant_email" v-model="user.confidants[index].email" class="form-control" id="email" placeholder="Email:"/>
                                             </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="control-label col-md-2" for="address">Address:</label>
                                             <div class="col-md-10">
-                                                <input type="text" name="confidant_address" v-model="user.confidants[index].address" class="form-control" id="address" placeholder="Address:">
+                                                <input type="text" name="confidant_address" v-model="user.confidants[index].address" class="form-control" id="address" placeholder="Address:"/>
                                             </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="control-label col-md-2" for="phone"> Phone:</label>
                                             <div class="col-md-10">
-                                                <input type="text" name="confidant_phone" v-model="user.confidants[index].phone" class="form-control" id="phone" placeholder="Phone:">
+                                                <input type="text" name="confidant_phone" v-model="user.confidants[index].phone" class="form-control" id="phone" placeholder="Phone:"/>
                                             </div>
                                         </div>
                                         <div class="form-group">
@@ -132,68 +131,16 @@
                                         </div>
                                         <div class="form-group">
                                             <div class="col-md-offset-2 col-md-10">
-                                                <label class="radio-inline">
-                                                    <input type="radio" value="yes" v-model="user.confidants[index].notify_confidant"> Yes
+                                                <label class="radio-inline" for="inputyes">
+                                                    <input type="radio" value="yes" name="radioy" v-model="user.confidants[index].notify_confidant" id="inputyes"/> Yes
                                                 </label>
-                                                <label class="radio-inline">
-                                                    <input type="radio" value="no" v-model="user.confidants[index].notify_confidant"> No
+                                                <label class="radio-inline" for="inputno">
+                                                    <input type="radio" name="radioy" value="no" v-model="user.confidants[index].notify_confidant" id="inputno"/> No
                                                 </label>
                                             </div>
                                         </div>
                                     </div>
 
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-12">
-
-                                    <div class="form-group multiple-form-group">
-                                        <label class="control-label col-md-2" for="name">Name:</label>
-                                        <div class="col-md-10">
-                                            <div class="input-group">
-                                                <input type="text" name="confidant_name" class="form-control form-add" id="name" placeholder="Name:">
-                                                <span class="input-group-btn"> <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i> </button></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-group"><label class="control-label col-md-2" for="email">Email:</label>
-                                        <div class="col-md-10">
-                                            <input type="text" name="confidant_email"  class="form-control" id="email" placeholder="Email:">
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label col-md-2" for="address">Address:</label>
-                                        <div class="col-md-10">
-                                            <input type="text" name="confidant_address" class="form-control" id="address" placeholder="Address:">
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label col-md-2" for="phone"> Phone:</label>
-                                        <div class="col-md-10">
-                                            <input type="text" name="confidant_phone"  class="form-control" id="phone" placeholder="Phone:">
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="col-md-offset-2 col-md-10">Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="col-md-offset-2 col-md-10">
-                                            <label class="radio-inline" for="yes">
-                                                <input type="radio" value="yes" id="yes"> Yes
-                                            </label>
-                                            <label class="radio-inline" for="no">
-                                                <input type="radio" value="no" id="no"> No
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="col-md-offset-2 col-md-10">
-                                            <p v-if="errors.confidant">Please fill all the fields</p>
-
-                                            <p v-if="!this.user.confidants.length">Atleast one confidant is required</p>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
 
@@ -214,7 +161,7 @@
                                         <div class="form-group">
                                             <div class="radio">
                                                 <label class="radio">
-                                                    <input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access">
+                                                    <input type="radio" v-model="user.deliver_info_post_death" value="Link_send_for_temp_access"/>
                                                     Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login
                                                 </label>
                                             </div>
@@ -251,7 +198,9 @@
                 delete_confidants: [],
                 errors: {},
                 saveUrl: '{!! route("user.store") !!}',
-
+        },
+        created: function () {
+            this.add_confidant();
         },
         methods: {
                     add_child: function(){

@@ -110,11 +110,13 @@
             <!-----------   FILES   ----------->
             <div class="form-group">
                 <label class="control-label col-md-3">Attachments:</label>
-                <div class="col-md-9">
-                    <div class="input-group">
-
-                        <input ref="fileInput" type="file" multiple />
-                    </div>
+                <div class="col-md-3">
+                    <label class="input-group-btn">
+                        <span class="btn btn-default btn-image">
+                        <input ref="fileInput" type="file" style="display: none;" multiple />
+                           Browse image
+                        </span>
+                    </label>
                 </div>
             </div>
             <!-----------   FILES   ----------->

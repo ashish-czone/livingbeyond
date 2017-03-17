@@ -13,4 +13,19 @@ class HomeController extends FrontendController
         return view('theme.home');
     }
 
+    public function showAboutUs(){
+
+        return view('theme.about');
+    }
+
+    public function showFaq(){
+
+        return view('theme.faq');
+    }
+
+    public function showContact(){
+
+        return view('theme.contact');
+    }
+
 }
