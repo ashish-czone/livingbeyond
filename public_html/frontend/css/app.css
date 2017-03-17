@@ -23635,6 +23635,10 @@ header .navbar-default.scrolled .login-register {
   }
 }
 
+.tmp-test {
+  color: #ccc;
+}
+
 .back-image {
   background-image: url(../images/ticket/default.png);
   height: 115px;
