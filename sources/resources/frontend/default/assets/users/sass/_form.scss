@@ -182,7 +182,7 @@ section#login .form-horizontal .form-group{ margin-left:0px; margin-right:0px;}
 //#subscription-grid .form-horizontal .form-group{ margin-bottom: 0px;}
 
 .margin-bottom{ margin-bottom:20px;}
-section#login #edit-profile .btn.btn-default.btn-image{ background:#fff; border:1px solid #cccccc; color:inherit;}
+
 
 /*****************************login-page*******************************/
 
@@ -192,7 +192,7 @@ section#login #login h3.heading{ margin-bottom:0px;}
 
 /********************************document-form-css********************************/
 
-section#login #documents-grid .btn.btn-default.btn-image{background:#fff; border:1px solid #cccccc; color:inherit; margin-left: 2px; line-height:28px;}
+.btn-image{background-color:#ffffff !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; line-height:28px!important;color:#666666!important;}
 
 section#login #documents-grid .table tbody>tr>td.vert-align{
   vertical-align: middle;

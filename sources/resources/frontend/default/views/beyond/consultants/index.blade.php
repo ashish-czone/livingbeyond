@@ -303,6 +303,7 @@
      }
  });
     //# sourceURL=b_section.js
+
 </script>
 
 @stop

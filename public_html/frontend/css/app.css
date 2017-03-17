@@ -23080,8 +23080,8 @@ form .form-control:focus {
     background: none;
   }
   header .navbar-default ul.navbar-nav li a {
-    color: #ffffff;
-    border-bottom: 1px solid #376fa4;
+    color: #779080;
+    border-bottom: 1px solid #D3EAC3;
   }
   header .navbar-default ul.navbar-nav li a.getApp {
     color: #ffffff;
@@ -23090,19 +23090,19 @@ form .form-control:focus {
     display: none;
   }
   header .navbar-default ul.navbar-nav li a:hover {
-    color: #66cdcc;
+    color: #39BA73;
   }
   header .navbar-default .navbar-collapse {
-    background: #d4e8c1;
+    background: #D6E6BE;
   }
   header .navbar-default.scrolled {
     background: #d4e8c1;
   }
   header .navbar-default.scrolled ul.navbar-nav li a {
-    color: #ffffff;
+    color: #779080;
   }
   header .navbar-default.scrolled ul.navbar-nav li a:hover {
-    color: #66cdcc;
+    color: #39BA73;
   }
 }
 
@@ -23951,24 +23951,19 @@ section#login .form-horizontal .form-group {
   margin-bottom: 20px;
 }
 
-section#login #edit-profile .btn.btn-default.btn-image {
-  background: #fff;
-  border: 1px solid #cccccc;
-  color: inherit;
-}
-
 /*****************************login-page*******************************/
 section#login #login h3.heading {
   margin-bottom: 0px;
 }
 
 /********************************document-form-css********************************/
-section#login #documents-grid .btn.btn-default.btn-image {
-  background: #fff;
-  border: 1px solid #cccccc;
+.btn-image {
+  background-color: #ffffff !important;
+  border: 1px solid #E0E0E0 !important;
   color: inherit;
   margin-left: 2px;
-  line-height: 28px;
+  line-height: 28px !important;
+  color: #666666 !important;
 }
 
 section#login #documents-grid .table tbody > tr > td.vert-align {
