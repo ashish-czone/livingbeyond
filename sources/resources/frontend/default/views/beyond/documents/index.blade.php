@@ -219,7 +219,7 @@
                 methods:{
                     showShare: function(id){
                         var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
-
+                        console.log(url);
                         if(url!='')
                         {
 
