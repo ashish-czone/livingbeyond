@@ -41,6 +41,10 @@
                     </div>
 
                     <div class="form-group">
+                        <label></label>
+                    </div>
+
+                    <div class="form-group">
                         <label class="control-label col-md-2" for="changeimage">Change Image:</label>
                         <div class="col-md-2">
                             <label class="input-group-btn">

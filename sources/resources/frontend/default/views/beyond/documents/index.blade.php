@@ -67,7 +67,7 @@
                                         </div>
                                     </td>
                                     <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a>
-                                        <a title="share" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
+                                        <a title="share" @click="showShare(doc.document_id)" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
                                         <a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a>
 
                                     </td>
@@ -92,7 +92,7 @@
 
                             <div slot="body">
                                 <p v-if="message" class="text-center">Message</p>
-                                <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'" class="form-horizontal">
+                                <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
 
                                     <div class="form-group">
                                         <label class="control-label col-md-4" for="documenttype">Document Type:</label>
@@ -167,6 +167,18 @@
 
                                     </div>
                                 </div>
+
+                                <div v-if="modalTitle=='Share Document'"  class="form-group">
+                                    <label class="col-md-4 control-label">Watermark: </label>
+                                    <div class="col-md-8">
+                                        <input type="text" placeholder="Enter watermark">
+                                    </div>
+
+                                    <label class="col-md-4 control-label">Doc</label>
+                                    <div class="col-md-8">
+                                        <img v-bind:src="path+'/'+document.file_path" width="250" class="img-bordered"/>
+                                    </div>
+                                </div>
                             </div>
                         </modal>
                     </div>
@@ -205,6 +217,41 @@
                     image: {!! json_encode($mediaTypes) !!}
                 },
                 methods:{
+                    showShare: function(id){
+                        var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
+
+                        if(url!='')
+                        {
+
+                            this.$http.get(url).then((response)=>{
+                                //success
+                                //for handling any exception thrown by laravel
+                                if(response.body.message)
+                            {
+                                this.message=response.body.message;
+                            }
+                            //console.log(response.body.document);
+                            if(response.body.success==1)
+                            {
+                                this.document=response.body.document;
+                                this.modalTitle = 'Share Document',
+                                this.showModal = true;
+
+                            }else{
+                                console.log("Error",response);
+                            }
+                            //console.log('success',response);
+
+                        },(response)=>{
+                            //failed
+                            this.errors=response.data;
+                            console.log('fail',response);
+                        });
+
+                        }
+
+                        this.errors = {};
+                    },
                     showPopUp: function(){
                         this.clearProps()
                         this.modalTitle="Add Document";
