@@ -37,18 +37,6 @@
                 </div>
             </div>
             <!------ SELECT WITH OTHER ------->
-
-            <!-----------   FILES   ----------->
-            <div class="form-group">
-                <label class="control-label col-md-3">Attachments:</label>
-                <div class="col-md-9">
-                    <div class="input-group">
-
-                        <input ref="fileInput" type="file" multiple />
-                    </div>
-                </div>
-            </div>
-            <!-----------   FILES   ----------->
         </div>
     </div>
 </fieldset>

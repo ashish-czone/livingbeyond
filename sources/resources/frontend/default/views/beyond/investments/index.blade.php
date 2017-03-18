@@ -152,6 +152,20 @@
                                     <?php echo view('beyond.investments.others'); ?>
                                 </div>
 
+                            <!-----------   FILES   ----------->
+                            <div class="form-group" v-if="model.investment_type!=''">
+                                <label class="control-label col-md-3">Attachments:</label>
+                                <div class="col-md-3">
+                                    <label class="input-group-btn">
+                        <span class="btn btn-default btn-image">
+                        <input ref="fileInput" type="file" style="display: none;" multiple />
+                           Browse image
+                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <!-----------   FILES   ----------->
+
                                 <div class=" col-md-offset-3 col-md-4">
                                     <div class="form-group margin-top">
                                         <button type="submit" class="btn btn-default">Submit</button>
