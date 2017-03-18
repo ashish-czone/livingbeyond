@@ -49,7 +49,7 @@
                         <th>Sno</th>
                         <th>Account Type</th>
                         <th>Account Number</th>
-                        <th>Account Holder</th>
+
                         <th>Update</th>
                         <th>Delete</th>
                     </tr>
@@ -59,12 +59,11 @@
                         <td>@{{ index+1 }}</td>
                         <td>@{{ accountTypes[account.type] }}</td>
                         <td>@{{ account.account_number }}</td>
-                        <td>@{{ account.holder_name }}</td>
                         <td><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
                         <td><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></i> </a></td>
                     </tr>
                     <tr v-if="!modelList.length">
-                        <td colspan="6">
+                        <td colspan="5">
                             Records not found
                         </td>
                     </tr>
@@ -117,7 +116,7 @@
                                             </div>
                                             <div class="col-md-3">
                                                 <label class="radio-inline">
-                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Mutual Fund</label>
+                                                    <input id="mutual_fund" v-model="model.type" type="radio" value="mutual_fund"><label for="mutual_fund">Online Mutual Fund Investment Account</label>
                                                 </label>
                                             </div>
 

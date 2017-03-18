@@ -18,7 +18,7 @@
             <!------ SELECT WITH OTHER ------->
             <div class="form-group margin-top">
                 <label class="control-label col-md-3" for="bank">
-                    Demat Accounts:
+                    Demat Account:
                 </label>
                 <div class="col-md-9">
                     <select class="form-control" id="bank" v-model="model.equity_shares_listed.demat_account_number">
