@@ -42,8 +42,8 @@
                         <section class="form-heading">
                             <h4 class="text-center">Dox-e</h4>
                         </section>
-                        <section class="form-heading-invest">
-                            <div class="col-md-offset-10 col-md-2">
+                        <section class="form-heading-dox">
+                            <div class="col-md-2 pull-right margin-top">
                                 <div class="form-group">
                                     <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
                                 </div>

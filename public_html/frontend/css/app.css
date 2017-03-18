@@ -22610,6 +22610,25 @@ form textarea.form-control {
   line-height: normal;
 }
 
+/*@media only screen and (min-width: 641px) and (max-width:967px){
+  header .navbar-default .navbar-toggle {
+    margin-top: 0px;
+    margin-right: 15px;
+    background: none;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    -webkit-border-radius: 5em;
+    -moz-border-radius: 5em;
+    -ms-border-radius: 5em;
+    -o-border-radius: 5em;
+    border-radius: 5em;
+  }
+  header .navbar-default .navbar-toggle:hover,
+  header .navbar-default .navbar-toggle:focus {
+    background: none;
+  }
+
+}*/
 @media screen and (max-width: 640px) {
   .logo {
     width: 100px;
@@ -22629,7 +22648,7 @@ form textarea.form-control {
   }
   header .navbar-default .navbar-toggle {
     margin-top: 0px;
-    margin-right: 0px;
+    margin-right: 15px;
     background: none;
     border: 2px solid #ffffff;
     color: #ffffff;
@@ -23119,6 +23138,16 @@ form .form-control:focus {
   list-style-type: none;
 }
 
+@media only screen and (max-width: 768px) {
+  .tp-banner ul {
+    margin-top: 90px;
+    padding: 0px;
+  }
+  .tp-caption {
+    text-align: center;
+  }
+}
+
 /*===============================Start footer css================================*/
 footer {
   background-color: #F3F3F3;
@@ -23129,7 +23158,13 @@ footer {
 
 .footerleft {
   margin-top: 50px;
-  padding: 0 36px;
+  padding: 0 15px;
+}
+
+@media only screen and (max-width: 768px) {
+  .footerleft {
+    margin-top: 40px;
+  }
 }
 
 .logofooter {
@@ -23225,6 +23260,16 @@ footer {
 .copyright a:hover {
   color: #ffffff;
   text-decoration: underline;
+}
+
+.copyright .nopadding:last-child p {
+  text-align: right;
+}
+
+@media only screen and (max-width: 991px) {
+  .copyright .nopadding:last-child p {
+    text-align: left;
+  }
 }
 
 .heading7 {
@@ -23456,6 +23501,18 @@ header .navbar-default.scrolled .login-register {
   margin-top: 21px;
 }
 
+@media only screen and (max-width: 360px) {
+  header .navbar-default.scrolled .login-register img {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 360px) {
+  header .navbar-default.navbar-fixed-top .login-register img {
+    display: none;
+  }
+}
+
 /*.login-register .nav > li > a{ color:#ffffff;}*/
 /*.login-register .nav.navbar-nav > li > a{padding-top:3px; padding-bottom: 3px; color:#ffffff;}
 .slider-layout-style .container .login-register .nav > li > a:visited, .nav > li > a:hover, .nav > li > a:active{ background:none; color:#ffffff;}
@@ -23488,20 +23545,20 @@ header .navbar-default.scrolled .login-register {
 }
 
 .dropdown-toggle:link {
-  color: #70907f;
+  color: #029047;
 }
 
 .dropdown-toggle:visited {
-  color: #70907f;
+  color: #029047;
 }
 
 .dropdown-toggle:hover {
-  color: #70907f;
+  color: #029047;
 }
 
 .dropdown-toggle:active {
   outline: 0;
-  color: #70907f;
+  color: #029047;
 }
 
 .dropdown-menu {
@@ -23772,7 +23829,21 @@ section#login .btn.btn-default.cancle-button:hover {
 section#login {
   position: relative;
   display: block;
-  margin-top: 190px;
+  margin-top: 145px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 640px) {
+  section#login {
+    margin-top: 109px;
+    padding-bottom: 30px;
+  }
+}
+
+@media only screen and (min-width: 641px) and (max-width: 768px) {
+  section#login {
+    margin-top: 140px;
+    padding-bottom: 30px;
+  }
 }
 
 section#login form .form-control {
@@ -24042,6 +24113,21 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 .multiple-form-bg {
   background: #F3F3F3;
   padding-top: 15px;
+}
+
+.form-heading-dox {
+  border: 1px solid #E0E0E0;
+  background: #F3F3F3;
+  text-transform: uppercase;
+  border-radius: 0px 0px 0px 0px;
+  padding: 0px;
+  padding-bottom: 69px;
+}
+
+@media only screen and (max-width: 991px) {
+  .btn.btn-default.investment-btn {
+    margin-top: 15px;
+  }
 }
 
 #subscription-grid .form-group .input-group {
