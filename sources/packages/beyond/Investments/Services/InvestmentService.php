@@ -307,7 +307,7 @@
             $investment->save();
 
             $obj = $this->getModelByInvestmentType($investment->investment_type);
-            $inner = $obj::where('investment_id', $investment->investment_id)->firstOrFail();
+            $inner = $obj->where('investment_id', $investment->investment_id)->firstOrFail();
             $inner->fill($data[$investment->investment_type]);
             $inner->save();
 

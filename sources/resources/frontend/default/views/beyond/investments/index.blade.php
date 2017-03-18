@@ -65,7 +65,7 @@
                     <tbody>
                             <tr v-for="(item, index) in modelList">
 
-                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ tst= getKeyValue(key, item[key]) ? 'test' : item[key]  }}</td>
+                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[getSwapKey(key, item[key])]  }}</td>
                                 <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                                 <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
@@ -348,12 +348,14 @@
 
         methods: {
 
-            getSwipKey: function(key, value){
+            getSwapKey: function(key, value){
                 switch(key)
                 {
                     case 'bank_name':
-
+                        key = value?'name':'other_bank';
+                        break;
                 }
+                return key;
             },
 
             onFileChange:function(e) {
