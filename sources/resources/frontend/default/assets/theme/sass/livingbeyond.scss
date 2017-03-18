@@ -39,20 +39,18 @@ section#features .media.active i.fa{ background: #f79036;}
 
 .login-register{float: right;position:relative;margin-top: 5px;
     .btn.btn-primary{
-        color: #70907f;
-        border:1px solid #70907f;padding: 0px 10px;
+        color: #029047;
+        border:1px solid #029047;padding: 0px 10px;
 
         &:hover{
-            background: #70907f;
-            border-color: #70907f;color: #fff;
+            background: #029047;
+            border-color: #029047;color: #fff;
         }
         a{ color:#ffffff;}
     }
-
 }
 header .navbar-default.scrolled{
-
-    .login-register{margin-top:22px;}
+    .login-register{margin-top:21px;}
 }
 
 /*.login-register .nav > li > a{ color:#ffffff;}*/

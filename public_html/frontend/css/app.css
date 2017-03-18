@@ -22105,6 +22105,7 @@ header .navbar-default {
 
 header .navbar-default ul.navbar-nav {
   padding-top: 55px;
+  padding-right: 30px;
 }
 
 header .navbar-default ul.navbar-nav li a {
@@ -23436,14 +23437,14 @@ section#features .media.active i.fa {
 }
 
 .login-register .btn.btn-primary {
-  color: #70907f;
-  border: 1px solid #70907f;
+  color: #029047;
+  border: 1px solid #029047;
   padding: 0px 10px;
 }
 
 .login-register .btn.btn-primary:hover {
-  background: #70907f;
-  border-color: #70907f;
+  background: #029047;
+  border-color: #029047;
   color: #fff;
 }
 
@@ -23452,7 +23453,7 @@ section#features .media.active i.fa {
 }
 
 header .navbar-default.scrolled .login-register {
-  margin-top: 22px;
+  margin-top: 21px;
 }
 
 /*.login-register .nav > li > a{ color:#ffffff;}*/
@@ -23801,6 +23802,7 @@ section#login .login-left-section {
 section#login .login-left-section li {
   padding: 10px;
   border-bottom: 1px solid rgba(236, 189, 142, 0.55);
+  font-size: 15px;
 }
 
 section#login .login-left-section li:last-child {
@@ -23809,13 +23811,20 @@ section#login .login-left-section li:last-child {
 
 section#login .login-left-section li a {
   color: #666666;
-  padding: 10px;
   text-decoration: none;
-  font-size: 15px;
 }
 
 section#login .login-left-section li a:hover {
   color: #f79036;
+}
+
+section#login .login-left-section li ul li {
+  border: none !important;
+  padding: 10px 10px 0px 15px;
+}
+
+section#login .login-left-section li ul li a {
+  font-size: 14px;
 }
 
 section#login .Remember-margin-left {

@@ -76,12 +76,16 @@ section#login{ position:relative; display: block;margin-top: 190px;}
 
   section#login .panel.panel-default{border: 1px solid rgba(236, 189, 142, 0.55);}
   section#login .login-left-section{ background:rgba(249, 179, 111, 0.22);}
-  section#login .login-left-section li{ padding:10px; border-bottom:1px solid rgba(236, 189, 142, 0.55);}
+  section#login .login-left-section li{ padding:10px; border-bottom:1px solid rgba(236, 189, 142, 0.55);font-size:15px;}
   section#login .login-left-section li:last-child{ border:none;}
-  section#login .login-left-section li a{ color:#666666; padding:10px; text-decoration: none;font-size:15px;
+  section#login .login-left-section li a{ color:#666666; text-decoration: none;
 
   &:hover{color:#f79036;}
+
   }
+section#login .login-left-section li ul li{border:none!important;padding:10px 10px 0px 15px;
+a{font-size:14px;}
+}
 
 section#login .Remember-margin-left{ margin-left:10px;}
 

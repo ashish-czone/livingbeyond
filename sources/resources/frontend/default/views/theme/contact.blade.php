@@ -6,7 +6,7 @@
             <div class="section-heading scrollpoint sp-effect3">
                 <h1>Contact Us</h1>
                 <div class="divider"></div>
-                <p>Living Beyond Page</p>
+                <!--<p>Living Beyond Page</p>-->
             </div>
             <div class="row contact">
                 <!--<div class="col-sm-4">
