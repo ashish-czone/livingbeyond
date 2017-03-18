@@ -34,7 +34,7 @@
 
                 case 'mutual_fund':
                     return [
-                        'mutual_fund.organisation_name'              =>  'required',
+                        'mutual_fund.organisation_name'  =>  'required',
                         'account_number'                 =>  'required|min:8|numeric',
                         'nominees.*.name'                =>  'required'
                     ];

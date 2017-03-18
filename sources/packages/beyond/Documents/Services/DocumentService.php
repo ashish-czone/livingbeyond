@@ -45,7 +45,7 @@
                 self::TYPE_PASSPORT =>  'Passport',
                 self::TYPE_VOTER_ID =>  'Voter`s Card',
                 self::TYPE_BIRTH_CERTIFICATE    =>   'Birthday Certificate',
-                self::TYPE_MARKSHEET    =>   'Marksheetd/Degrees',
+                self::TYPE_MARKSHEET    =>   'Marksheets/Degrees',
                 self::TYPE_CV   =>  'Curriculum Vitae',
                 self::TYPE_SALARY_SLIP  =>  'Salary Slips',
                 self::TYPE_FORM_16  =>  'Form 16',

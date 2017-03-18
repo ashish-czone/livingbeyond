@@ -36,7 +36,7 @@
                     <div class="form-group">
                         <label class="control-label col-md-2" for="dateofbirth">Date of Birth:</label>
                         <div class="col-md-10">
-                            <input class="form-control " name="date_of_birth" placeholder="Date Of Birth" type="text" v-model="user.date_of_birth" id="dateofbirth">
+                            <input class="form-control " name="date_of_birth" placeholder="Date Of Birth" type="date" v-model="user.date_of_birth" id="dateofbirth">
                         </div>
                     </div>
 

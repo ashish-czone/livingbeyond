@@ -3,7 +3,11 @@
         <div class="form-group">
             <label class="control-label col-md-4">Depository:</label>
             <div class="col-md-8">
-                <input type="text" v-model="model.demat_account.depository" name="depository" placeholder="Depository:" class="form-control">
+                <select v-model="model.demat_account.depository" class="form-control">
+                    <option value="">Select</option>
+                    <option value="NSDL">NSDL</option>
+                    <option value="CDSL">CDSL</option>
+                </select>
             </div>
         </div>
         <div class="form-group">

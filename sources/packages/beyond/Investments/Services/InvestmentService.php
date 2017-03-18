@@ -22,6 +22,7 @@
     use Beyond\Investments\Models\LoanTaken;
     use Beyond\Investments\Models\InsuranceProduct;
     use Beyond\Documents\Services\DocumentService;
+    use Illuminate\Support\Facades\DB;
 
 
 
@@ -83,7 +84,6 @@
             {
                 case 'fixed_deposit':
                     $model = FixedDeposit::class;
-                    $model = $model::leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_fixed_deposits.bank_name');
                     break;
                 case 'corporate_deposit':
                     $model = CorporateDeposit::class;
@@ -133,6 +133,75 @@
             return $model;
         }
 
+        private function getDataByInvestmentType(string $investment_type)
+        {
+            $model = NULL;
+            switch($investment_type)
+            {
+                case 'fixed_deposit':
+                    $model = new FixedDeposit();
+                    $model = $model->select('fixed_deposit_id', 'investment_id', DB::raw('CASE investments_fixed_deposits.bank_name 
+WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as bank_name'), 'deposit_number', 'holder_name', 'booking_date', 'maturity_date', 'amount');
+                    $model = $model->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_fixed_deposits.bank_name');
+                    break;
+                case 'corporate_deposit':
+                    $model = new CorporateDeposit();
+                    break;
+                case 'bond_debenture':
+                    $model = new BondDebenture();
+                    break;
+                case 'recurring_deposit':
+                    $model = new RecurringDeposit();
+                    $model = $model->select('investments_recurring_deposits.*',
+                        DB::raw('CASE investments_recurring_deposits.bank_name WHEN 0 THEN investments_recurring_deposits.other_bank ELSE bank_accounts.name END as bank_name'));
+                    $model = $model->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_recurring_deposits.bank_name');
+                    break;
+                case 'equity_shares_listed':
+                    $model = new EquityListed();
+                    $model = $model->select('investments_equity_shares_listed.*',
+                        DB::raw('CASE investments_equity_shares_listed.demat_account_number WHEN 0 THEN investments_equity_shares_listed.demat_account_number_other ELSE demat_accounts.depository_participant END as 	depository_participant'), 'financial_accounts.account_number as demat_account_no');
+                    $model = $model->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'investments_equity_shares_listed.demat_account_number');
+                    $model = $model->leftJoin('financial_accounts', 'financial_accounts.financial_account_id', '=', 'investments_equity_shares_listed.demat_account_number');
+                    break;
+                case 'equity_shares_unlisted':
+                    $model = new EquityUnlisted();
+                    break;
+                case 'mutual_fund':
+                    $model = new MutualFund();
+                    break;
+                case 'credit_card':
+                    $model = new CreditCard();
+                    $model::leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_credit_cards.	issuer_bank');
+                    break;
+                case 'loan_given':
+                    $model = new LoanGiven();
+                    break;
+                case 'loan_taken':
+                    $model = new LoanTaken();
+                    break;
+                case 'insurance_product':
+                    $model = new InsuranceProduct();
+                    $model::leftJoin('consultants', 'bank_accounts.financial_account_id', '=', 'investments_insurance_products.	service_provider_personnel');
+                    break;
+                case 'nsc':
+                    $model = new NSC();
+                    break;
+                case 'nps':
+                    $model = new NPS();
+                    break;
+                case 'pf':
+                    $model = new PF();
+                    break;
+                case 'other':
+                    $model = new Other();
+                    break;
+                default :
+                    $model = NULL;
+            }
+
+            return $model;
+        }
+
         public function getInvestmentById(int $id)
         {
             $investment = Investment::findOrFail($id);
@@ -148,7 +217,7 @@
 
         public function getInvestmentsByType(string $investment_type)
         {
-            $obj = $this->getModelByInvestmentType($investment_type);
+            $obj = $this->getDataByInvestmentType($investment_type);
             $result = $obj->get();
 
             return $result;
@@ -294,10 +363,13 @@
                 default:
 
             }
-             $obj = $this->getModelByInvestmentType($investment->investment_type);
+            /* $obj = $this->getModelByInvestmentType($investment->investment_type);
 
-            $data = $obj::where('investment_id', $investment->investment_id)->firstOrFail();
-            return $data;
+            $data = $obj::where('investment_id', $investment->investment_id)->firstOrFail();*/
+            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->get();
+
+
+            return $data[0];
         }
 
         public function update(int $investment_id, array $data)
@@ -307,7 +379,7 @@
             $investment->save();
 
             $obj = $this->getModelByInvestmentType($investment->investment_type);
-            $inner = $obj->where('investment_id', $investment->investment_id)->firstOrFail();
+            $inner = $obj::where('investment_id', $investment->investment_id)->firstOrFail();
             $inner->fill($data[$investment->investment_type]);
             $inner->save();
 
@@ -317,7 +389,10 @@
 
             $this->saveCorporateCertificates($data);
 
-            return $inner;
+            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->get();
+
+
+            return $data[0];
         }
 
         private function saveCorporateCertificates(array $data)

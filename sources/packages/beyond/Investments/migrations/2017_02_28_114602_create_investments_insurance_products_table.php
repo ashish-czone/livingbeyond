@@ -23,7 +23,7 @@ class CreateInvestmentsInsuranceProductsTable extends Migration
             $table->date('policy_commencement_date')->nullable();
             $table->float('sum_assured')->nullable();
             $table->string('issuing_branch_address', 50)->nullable();
-            $table->integer('service_provider_personnel')->comment('foregin key of financial accounts table')->nullable();
+            $table->integer('service_provider_personnel')->comment('foregin key of consultants table')->nullable();
             $table->string('agent_name', 50)->nullable();
             $table->string('agent_code', 50)->nullable();
             $table->string('agent_contact', 10)->nullable();
