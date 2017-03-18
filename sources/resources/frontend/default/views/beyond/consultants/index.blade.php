@@ -91,7 +91,7 @@
                                             <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
                                         </div>
                                     </div>
-                                    <div class="form-group margin-top">
+                                    <div class="form-group">
                                         <label class="control-label col-md-4" for="service_provider">Service Provider Type:</label>
                                         <div class="col-md-8">
                                             <select class="form-control" v-model="obj.service_provider" id="service_provider">
@@ -123,15 +123,15 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-4" for="regulatory-membership">Regulatory Membership No/Code:</label>
+                                        <label class="control-label col-md-4" for="regulatory-membership">Regulatory Membership No/ Code:</label>
                                         <div class="col-md-8">
-                                            <input type="text" v-model="obj.regulatory_membership_number" name="Regulatory Membership No/Code" placeholder="Regulatory Membership No/Code:" class="form-control" id="regulatory-membership">
+                                            <input type="text" v-model="obj.regulatory_membership_number" name="Regulatory Membership No/Code" placeholder="Regulatory Membership No/ Code:" class="form-control" id="regulatory-membership">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-4" for="firm-name">Firm/Organisation Name:</label>
+                                        <label class="control-label col-md-4" for="firm-name">Firm/ Organisation Name:</label>
                                         <div class="col-md-8">
-                                            <input type="text" v-model="obj.organisation_name" name="firm-name" placeholder="Firm/Organisation Name:" class="form-control" id="firm-name">
+                                            <input type="text" v-model="obj.organisation_name" name="firm-name" placeholder="Firm/ Organisation Name:" class="form-control" id="firm-name">
                                         </div>
                                     </div>
                                     <div class="form-group">

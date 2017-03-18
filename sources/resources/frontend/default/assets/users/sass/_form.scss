@@ -4,14 +4,13 @@ a{color:#f79036;
 }
 
 .inner-layout-style{ background:#fff; /*background:#F2F5E5;*/}
-.form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/;}
+.form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/ padding: 20px 20px 20px 20px;}
 
 .padding-fieldset{padding:20px 40px 40px 40px;}
 .margint-top{ margin-top:20px;}
 .heading-margin-top{ margin-top:20px;}
 .heading-margin-bottom{ margin-bottom:20px;}
 .margin-top{ margin-top:15px;}
-
 section#login .btn.btn-default.add-new-button{ background:#00A651;
   &:hover{
     background:#00A651;opacity:0.8;
@@ -77,12 +76,16 @@ section#login{ position:relative; display: block;margin-top: 190px;}
 
   section#login .panel.panel-default{border: 1px solid rgba(236, 189, 142, 0.55);}
   section#login .login-left-section{ background:rgba(249, 179, 111, 0.22);}
-  section#login .login-left-section li{ padding:10px; border-bottom:1px solid rgba(236, 189, 142, 0.55);}
+  section#login .login-left-section li{ padding:10px; border-bottom:1px solid rgba(236, 189, 142, 0.55);font-size:15px;}
   section#login .login-left-section li:last-child{ border:none;}
-  section#login .login-left-section li a{ color:#666666; padding:10px; text-decoration: none;font-size:15px;
+  section#login .login-left-section li a{ color:#666666; text-decoration: none;
 
   &:hover{color:#f79036;}
+
   }
+section#login .login-left-section li ul li{border:none!important;padding:10px 10px 0px 15px;
+a{font-size:14px;}
+}
 
 section#login .Remember-margin-left{ margin-left:10px;}
 

@@ -12,38 +12,32 @@
             //--
             ?>
             <div class="col-md-9">
-                <div class="col-md-offset-2 col-md-10"> <h3 class="heading">Update Profile</h3></div>
+                    <section class="form-heading">
+                        <h4 class="text-center">Update Profile</h4>
+                    </section>
                 <form method="POST" @submit.prevent="editProfile" class="form-horizontal">
-
+<div class="col-md-12 form-background">
                     <div class="form-group">
                         <label class="control-label col-md-2" for="name">Name:</label>
                         <div class="col-md-10">
                             <input class="form-control " name="name" placeholder="Name:" type="text" v-model="user.name" id="name"></div>
                     </div>
-
                     <div class="form-group">
                         <label class="control-label col-md-2" for="email">Email:</label>
                         <div class="col-md-10">
                             <input class="form-control " name="email" placeholder="Email" type="text" v-model="user.email" id="email"></div>
                     </div>
-
                     <div class="form-group">
                         <label class="control-label col-md-2" for="mobileno">Mobile No.:</label>
                         <div class="col-md-10">
                             <input class="form-control " name="mobile" placeholder="Mobile No:" type="text" v-model="user.mobile" id="mobileno"></div>
                     </div>
-
                     <div class="form-group">
                         <label class="control-label col-md-2" for="dateofbirth">Date of Birth:</label>
                         <div class="col-md-10">
                             <input class="form-control " name="date_of_birth" placeholder="Date Of Birth" type="text" v-model="user.date_of_birth" id="dateofbirth">
                         </div>
                     </div>
-
-                    <div class="form-group">
-                        <label></label>
-                    </div>
-
                     <div class="form-group">
                         <label class="control-label col-md-2" for="changeimage">Change Image:</label>
                         <div class="col-md-2">
@@ -54,7 +48,8 @@
                             </label>
                         </div>
                     </div>
-<div class="form-group">
+                    <div class="form-group">
+                    </div>
     <div class="col-md-offset-2 col-md-3">
                     <button type="submit" class="btn btn-default btn-block">Submit</button>
     </div>

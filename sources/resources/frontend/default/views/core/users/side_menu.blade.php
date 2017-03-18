@@ -5,8 +5,8 @@
            <!-- <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>-->
             <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
             <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
-            <li><a href="#">The Finclosure</a>
-                <ul>
+            <li>The Finclosure
+                <ul class="list-unstyled">
                     <li><a href="<?php echo route('finclosure.index'); ?>">Holding Accounts</a></li>
                     <li><a href="<?php echo route('consultant.index'); ?>">Service Providers Personnel</a></li>
                     <li><a href="<?php echo route('investments.index'); ?>">Investments</a></li>
