@@ -42,6 +42,14 @@
                 <td><?php echo $user->date_of_birth ? date("d/m/Y",strtotime($user->date_of_birth)) : ''; ?></td>
             </tr>
             <tr>
+                <td>
+                    Profile Pic
+                </td>
+                <td>
+                    <?php if($user->file){ ?><img width="150" src="<?php echo asset("/storage").'/'.$user->file; ?>" /><?php } ?>
+                </td>
+            </tr>
+            <tr>
                 <td colspan="3"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default pull-left">Update Profile</a></td>
             </tr>
         </table>

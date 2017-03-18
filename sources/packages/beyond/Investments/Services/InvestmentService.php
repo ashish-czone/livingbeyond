@@ -171,7 +171,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                     break;
                 case 'credit_card':
                     $model = new CreditCard();
-                    $model::leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_credit_cards.	issuer_bank');
+                    $model::leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_credit_cards.issuer_bank');
                     break;
                 case 'loan_given':
                     $model = new LoanGiven();
@@ -181,7 +181,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                     break;
                 case 'insurance_product':
                     $model = new InsuranceProduct();
-                    $model::leftJoin('consultants', 'bank_accounts.financial_account_id', '=', 'investments_insurance_products.	service_provider_personnel');
+                    $model::leftJoin('consultants', 'bank_accounts.financial_account_id', '=', 'investments_insurance_products.service_provider_personnel');
                     break;
                 case 'nsc':
                     $model = new NSC();

@@ -9,7 +9,7 @@
     class DocumentService
     {
         const TYPE_PAN = "PAN";
-        const TYPE_ADHAR = "ADHAR";
+        const TYPE_ADHAR = "AADHAAR";
 
         const TYPE_DRIVING_LICENSE = 'DL';
         const TYPE_PASSPORT = 'PASSPORT';
@@ -68,8 +68,12 @@
         protected function getBaseQuery()
         {
             return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilouge', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
-                    ->leftJoin('media', 'media.uploadable_id', '=', 'document_id')
-                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
+                    ->leftJoin('media',function($join){
+                        $join->on('media.uploadable_id', '=', 'documents.document_id');
+                        $join->on('media.collection', '=', 'documents.type');
+                    })
+                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
+                    ;
         }
 
         public function addDocument(array $data)

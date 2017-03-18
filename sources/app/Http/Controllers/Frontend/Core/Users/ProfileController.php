@@ -8,6 +8,7 @@ use Czone\Core\Users\Services\UserService;
 use Request;
 use Config;
 use Czone\Core\Users\Events\BirthdayReminderEvent;
+use Illuminate\Support\Facades\Auth;
 
 class ProfileController extends FrontendController
 {
@@ -22,6 +23,7 @@ class ProfileController extends FrontendController
 
     public function index(){
 //dd(public_path('storage'.DIRECTORY_SEPARATOR.'uploads/343696988c5489d5179c3befdda5d004.jpeg'));
+        dd(Auth::user());
         $user = $this->_userService->getUserById(\Auth::id());
         return view('core.users.myprofile', compact('user'));
     }
