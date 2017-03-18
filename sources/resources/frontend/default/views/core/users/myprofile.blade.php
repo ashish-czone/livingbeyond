@@ -39,7 +39,7 @@
             </tr>
             <tr>
                 <td>Date Of Birth:</td>
-                <td><?php echo date("d/m/Y",strtotime($user->date_of_birth)); ?></td>
+                <td><?php echo $user->date_of_birth ? date("d/m/Y",strtotime($user->date_of_birth)) : ''; ?></td>
             </tr>
             <tr>
                 <td colspan="3"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default pull-left">Update Profile</a></td>
