@@ -42,6 +42,14 @@
                         <section class="form-heading">
                             <h4 class="text-center">Dox-e</h4>
                         </section>
+                        <section class="form-heading-invest">
+                            <div class="col-md-offset-10 col-md-2">
+                                <div class="form-group">
+                                    <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
+                                </div>
+                            </div>
+                        </section>
+
                             <table class="table table-bordered table-responsive">
                                 <thead>
                                 <tr class="active">
@@ -75,13 +83,6 @@
                                 <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
                                 </tbody>
                             </table>
-
-
-                            <div class="col-md-2 nopadding">
-                                <div class="form-group">
-                                    <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
-                                </div>
-                            </div>
                     </div>
 
                     <!--POPUP CODE START---->
@@ -124,11 +125,11 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-4" for="choosefile">Choose File:</label>
+                                        <label class="control-label col-md-4" for="choosefile">Add File:</label>
                                         <div class="col-md-3">
                                             <label class="input-group-btn">
                                                 <span class="btn btn-default btn-image">
-                                                    <input type="file" id="choosefile" name="file" @change="onFileChange" style="display: none;" multiple/>Browse image
+                                                    <input type="file" id="choosefile" name="file" @change="onFileChange" style="display: none;" multiple/>Browse File
                                                     </span>
                                             </label>
                                             <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
@@ -137,7 +138,7 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-4">The Epilouge:</label>
+                                        <label class="control-label col-md-4">Add to 'The Epilogue':</label>
                                         <div class="col-md-8">
                                             <label class="radio-inline" for="yes">
                                                 <input type="radio" v-model="document.epilouge" value="yes" id="yes">Yes</label>

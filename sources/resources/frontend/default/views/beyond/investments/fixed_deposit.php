@@ -38,13 +38,13 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="date">Date of Booking:</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.booking_date" type="text" name="date" placeholder="Date of Booking:" class="form-control" id="date">
+                    <input v-model="model.fixed_deposit.booking_date" type="date" placeholder="Date of Booking:" class="form-control" id="date">
                 </div>
             </div>
             <div class="form-group">
                 <label class="control-label col-md-3" for="date">Date of Maturity:</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.maturity_date" type="text" name="date" placeholder="Date of Maturity:" class="form-control" id="date">
+                    <input v-model="model.fixed_deposit.maturity_date" type="date" placeholder="Date of Maturity:" class="form-control" id="date">
                 </div>
             </div>
             <!----  NOMINEES ----->
@@ -87,7 +87,7 @@
                 <label class="control-label col-md-3" for="nameofthebank">Stored At/ With:</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type">
-                        <option value="">Select Account Type</option>
+                        <option value="">Select</option>
                         <option value="financial_account">Bank Locker</option>
                         <option value="consultant">Consultant</option>
                         <option value="stored_other">Other</option>

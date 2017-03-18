@@ -83,6 +83,7 @@
             {
                 case 'fixed_deposit':
                     $model = FixedDeposit::class;
+                    $model = $model::leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_fixed_deposits.bank_name');
                     break;
                 case 'corporate_deposit':
                     $model = CorporateDeposit::class;
@@ -148,7 +149,7 @@
         public function getInvestmentsByType(string $investment_type)
         {
             $obj = $this->getModelByInvestmentType($investment_type);
-            $result = $obj::all();
+            $result = $obj->get();
 
             return $result;
         }

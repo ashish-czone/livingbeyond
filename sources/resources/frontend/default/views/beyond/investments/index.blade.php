@@ -65,7 +65,7 @@
                     <tbody>
                             <tr v-for="(item, index) in modelList">
 
-                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[key]  }}</td>
+                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ tst= getKeyValue(key, item[key]) ? 'test' : item[key]  }}</td>
                                 <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                                 <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
@@ -307,19 +307,19 @@
             loadInvestmentsOfTypeUrl: '{!! route("investments.load", "INVESTMENT_TYPE") !!}',
             investmentSelector:'',
             tableHeaders: {
-                            fixed_deposit:{holder_name: 'Name Of Account Holder', deposit_number: "Deposit Number", amount: 'Amount'},
+                            fixed_deposit:{bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount', maturity_date: 'Maturity Date'},
                             corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Name Of Account Holder", booking_date: "Booking Date"},
                             bond_debenture:{
                                 bond_debenture_name: 'Name Of The Company', holder_name: "Name Of Account Holder", booking_date: "Booking Date"
                             },
                             recurring_deposit:{
-                                holder_name: 'Name Of Account Holder', deposit_number: "Deposit Number", amount: 'Amount'
+                                bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'
                             },
                             equity_shares_listed:{
-                                demat_account_number: 'Demat Ac Number', share_name: 'Share Name', number_of_shares_held: 'Shares Held'
+                                demat_account_number: 'Demat A/c No', share_name: 'Name Of Share', number_of_shares_held: 'No Of Shares Held'
                             },
                             equity_shares_unlisted:{
-                                company_name: 'Company Name', number_of_shares_held:'Shares Held', share_certificate_number:'Share Certificate No'
+                                company_name: 'Name of the Company', number_of_shares_held:'Company CIN/No of Shares Held', share_certificate_number:'Share Certificate Nos'
                             },
                             mutual_fund:{
                                 fund_house_name:'Fund House Name', scheme_name: 'Scheme', units_held: 'Units Held'
@@ -347,6 +347,14 @@
 
 
         methods: {
+
+            getSwipKey: function(key, value){
+                switch(key)
+                {
+                    case 'bank_name':
+
+                }
+            },
 
             onFileChange:function(e) {
                 var files = e.target.files || e.dataTransfer.files;
@@ -413,6 +421,7 @@
             },
 
             loadInvestment: function(){
+
                 this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
                 var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
                 if(url)

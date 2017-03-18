@@ -46,7 +46,7 @@
             <label class="control-label col-md-3" for="nameofthebank">Online</label>
             <div class="col-md-9">
                 <select class="form-control" v-model="model.mode.online_account_type" id="nameofthebank">
-                    <option value="">Select Account Type</option>
+                    <option value="">Select</option>
                     <option value="demat_account">Demat Account</option>
                     <option value="mutual_fund">Online Mutual Fund</option>
                     <option value="bank_account">Bank Account</option>
@@ -72,7 +72,7 @@
             <label class="control-label col-md-3" for="nameofthebank">Stored At/ With:</label>
             <div class="col-md-9">
                 <select class="form-control" v-model="model.mode.physical_account_type" id="nameofthebank">
-                    <option value="">Select Account Type</option>
+                    <option value="">Select</option>
                     <option value="financial_account">Bank Locker</option>
                     <option value="consultant">Consultant</option>
                     <option value="stored_other">Other</option>
