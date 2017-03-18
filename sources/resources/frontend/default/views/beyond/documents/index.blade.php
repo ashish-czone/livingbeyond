@@ -54,8 +54,8 @@
                                 <thead>
                                 <tr class="active">
                                     <th>S.No</th>
-                                    <th>Title</th>
                                     <th>Type</th>
+                                    <th>Title</th>
                                     <th>Image</th>
                                     <th>Actions</th>
                                 </tr>
@@ -63,8 +63,8 @@
                                 <tbody>
                                 <tr  v-for="(doc,index) in documents">
                                     <td class="vert-align">@{{ index+1 }}</td>
-                                    <td class="vert-align">@{{ doc.title }}</td>
                                     <td class="vert-align">@{{ documentTypes[doc.type] }}</td>
+                                    <td class="vert-align">@{{ doc.title }}</td>
                                     <td class="vert-align">
 
                                         <div v-if="image.indexOf(doc.meta_data.extension)!=-1">

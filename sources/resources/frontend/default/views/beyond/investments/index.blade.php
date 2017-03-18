@@ -65,7 +65,7 @@
                     <tbody>
                             <tr v-for="(item, index) in modelList">
 
-                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ item[getSwapKey(key, item[key])]  }}</td>
+                                <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
                                 <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                                 <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
@@ -322,7 +322,7 @@
             investmentSelector:'',
             tableHeaders: {
                             fixed_deposit:{bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount', maturity_date: 'Maturity Date'},
-                            corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Name Of Account Holder", booking_date: "Booking Date"},
+                            corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Name Of Account Holder", booking_date: "Booking Date", maturity_date: 'Maturity Date'},
                             bond_debenture:{
                                 bond_debenture_name: 'Name Of The Company', holder_name: "Name Of Account Holder", booking_date: "Booking Date"
                             },
@@ -330,10 +330,10 @@
                                 bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'
                             },
                             equity_shares_listed:{
-                                demat_account_number: 'Demat A/c No', share_name: 'Name Of Share', number_of_shares_held: 'No Of Shares Held'
+                                demat_account_no: 'Demat A/c No', depository_participant: 'DP Name', share_name: 'Name Of Share', number_of_shares_held: 'No Of Shares Held'
                             },
                             equity_shares_unlisted:{
-                                company_name: 'Name of the Company', number_of_shares_held:'Company CIN/No of Shares Held', share_certificate_number:'Share Certificate Nos'
+                                company_name: 'Name of the Company', corporate_identification_number: 'Company CIN', number_of_shares_held:'No of Shares Held', share_certificate_number:'Share Certificate Nos'
                             },
                             mutual_fund:{
                                 fund_house_name:'Fund House Name', scheme_name: 'Scheme', units_held: 'Units Held'
@@ -348,7 +348,7 @@
                                 lender_name:'Lender Name', amount_due:'Amount Due', witness: 'Witness'
                             },
                             insurance_product:{
-                                insurance_company_name: 'Company Name', policy_number:'Policy Number', insured_name: 'Insured Name'
+                                insurance_company_name: 'Name of the Insurance Co',policy_name: 'Policy Name', policy_number:'Policy Number', insured_name: 'Insured Name', sum_assured: 'Sum Assured'
                             },
                             nps:{holder_name: 'Name Of Account Holder', permanent_retirement_account_number: 'PRAN', pension_fund_manager: 'Fund Manager' },
                             pf:{
@@ -361,6 +361,10 @@
 
 
         methods: {
+
+            formatDate: function(date){
+                return siteDateFormat(date);
+            },
 
             getSwapKey: function(key, value){
                 switch(key)

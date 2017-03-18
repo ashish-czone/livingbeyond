@@ -47,9 +47,9 @@
                     <thead>
                     <tr class="active">
                         <th>Sno</th>
+                        <th>Institution Name</th>
                         <th>Account Type</th>
                         <th>Account Number</th>
-
                         <th>Update</th>
                         <th>Delete</th>
                     </tr>
@@ -57,6 +57,7 @@
                     <tbody>
                     <tr v-for="(account, index) in modelList">
                         <td>@{{ index+1 }}</td>
+                        <td>@{{ account.institution_name }}</td>
                         <td>@{{ accountTypes[account.type] }}</td>
                         <td>@{{ account.account_number }}</td>
                         <td><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
@@ -240,6 +241,7 @@
             }
         ,
             demat_account:{
+                depository:''
             }
         ,
             mutual_fund:{

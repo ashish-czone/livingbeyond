@@ -29,6 +29,20 @@ function toFormData(obj, form, namespace) {
 
     return fd;
 }
+
+function siteDateFormat(date){
+    var today = new Date(date);
+    var dd = today.getDate();
+    var mm = today.getMonth()+1;//January is 0!
+    var yyyy = today.getFullYear();
+    if(dd<10){dd='0'+dd}
+    if(mm<10){mm='0'+mm}
+
+    return dd+'/'+mm+'/'+yyyy;
+}
+
+
+
 var gridMixin = {
     created: function(){
         console.log('mixin');
@@ -55,11 +69,12 @@ var gridMixin = {
 
             this.$http.post(url, data).then((response) => {
                 //success
-                console.log('success => ',response);
+
                 if(response.body.success==1)
                 {
                     if(parseInt(this.index) >= 0)
                     {
+                        console.log('edit: ', this.index);
                         this.modelList[this.index] = response.body.data;
                         this.index='';
                     }

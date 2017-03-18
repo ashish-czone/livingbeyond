@@ -13,6 +13,14 @@
                     <input type="text" v-model="model.insurance_product.insured_name" placeholder="Name of the Insured:" class="form-control" id="nameoftheinsured">
                 </div>
             </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-3" for="policytype">Policy Name:</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.policy_name" placeholder="Policy Name:" class="form-control">
+                </div>
+            </div>
+
             <div class="form-group">
                 <label class="control-label col-md-3" for="policytype">Policy Type:</label>
                 <div class="col-md-9">
@@ -28,7 +36,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date:</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.policy_commencement_date" placeholder="Policy Commencement Date:" class="form-control" id="policycommencementdate">
+                    <input type="date" v-model="model.insurance_product.policy_commencement_date" placeholder="Policy Commencement Date:" class="form-control" id="policycommencementdate">
                 </div>
             </div>
             <div class="form-group">

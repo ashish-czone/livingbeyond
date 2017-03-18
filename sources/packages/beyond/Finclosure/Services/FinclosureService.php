@@ -9,6 +9,7 @@
     use Beyond\Finclosure\Models\Locker;
     use Beyond\Finclosure\Models\JointAccountHolder;
     use Beyond\Finclosure\Models\Nominee;
+    use Illuminate\Support\Facades\DB;
 
     class FinclosureService
     {
@@ -27,9 +28,37 @@
             ];
         }
 
+        public function getAccountByFinancialId(int $financal_account_id)
+        {
+            $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE 	financial_accounts.type 
+ WHEN 'bank_account' THEN bank_accounts.name
+ WHEN 'demat_account' THEN demat_accounts.depository_participant
+ WHEN 'mutual_fund' THEN mutual_funds.organisation_name
+ WHEN 'locker' THEN lockers.bank_locker_agency
+ ELSE '' END as institution_name"))
+                ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->where('financial_accounts.financial_account_id', $financal_account_id)
+                ->orderBy('updated_at', 'desc')
+                ->get();
+            return $financial_accounts;
+        }
+
         public function getAccountsListByUserId($user_id)
         {
-            $financial_accounts = FinancialAccount::where('user_id', $user_id)
+            $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE 	financial_accounts.type 
+ WHEN 'bank_account' THEN bank_accounts.name
+ WHEN 'demat_account' THEN demat_accounts.depository_participant
+ WHEN 'mutual_fund' THEN mutual_funds.organisation_name
+ WHEN 'locker' THEN lockers.bank_locker_agency
+ ELSE '' END as institution_name"))
+                ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->where('user_id', $user_id)
                 ->orderBy('updated_at', 'desc')
                 ->get();
             return $financial_accounts;
@@ -122,7 +151,8 @@
                     $this->saveNominee($data);
                     break;
             }
-            return $financialAccount;
+            $data = $this->getAccountByFinancialId($finclosureAccount->financial_account_id);
+            return $data[0];
         }
 
         public function update(int $financial_account_id, array $data)
@@ -165,7 +195,8 @@
                     $this->saveNominee($data);
                     break;
             }
-            return $finclosureAccount;
+            $data = $this->getAccountByFinancialId($finclosureAccount->financial_account_id);
+            return $data[0];
         }
 
         private function saveNominee(array $data)
