@@ -399,21 +399,12 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
         {
             if(!empty($data['certificates']))
             {
-                foreach ($data['certificates'] as $certi){
-                    $certificate = isset($certi['certificate_id']) ? CorporateCertificate::findOrFail($certi['certificate_id']) : new CorporateCertificate();
+                $certificate = isset($data['certificates']['certificate_id']) ? CorporateCertificate::findOrFail($data['certificates']['certificate_id']) : new CorporateCertificate();
+                $data['certificates']['amount'] = $data['certificates']['amount']==''? 0 : $data['certificates']['amount'];
+                $certificate->fill($data['certificates']);
+                $certificate->investment_id = $data['investment_id'];
+                $certificate->save();
 
-                    $certificate->fill($certi);
-                    $certificate->investment_id = $data['investment_id'];
-                    $certificate->save();
-                }
-
-
-
-            }
-
-            if(!empty($data['delete_certificates']))
-            {
-                CorporateCertificate::whereIn('certificate_id', $data['delete_certificates'])->delete();
             }
         }
 

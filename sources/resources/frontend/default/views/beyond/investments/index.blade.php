@@ -299,7 +299,7 @@
             ''
         }
     ,
-            certificates: [{certificate_number: '', amount: ''}],
+            certificates: {certificate_number: '', amount: ''},
             delete_certificates:[]
         };
     };
@@ -404,7 +404,7 @@
                 this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
 
 
-                this.$set(this.model, 'certificates', data.certificates ? [data.certificates] : obj.certificates);
+                this.$set(this.model, 'certificates', data.certificates ? data.certificates : obj.certificates);
 
                 this.$set(this.model, 'investment_type', data.investment_type);
                 this.$set(this.model, 'investment_id', data.investment_id);
@@ -449,13 +449,11 @@
                 }
 
 
-                /*if(this.model.certificates.certificate_number != '' || this.model.certificates.amount != '')
-                {
-                    //obj.certificates.push(this.model.certificates[ind]);
-                    obj.certificates = this.model.certificate;
-                }*/
 
-                if(Array.isArray(this.model.certificates) && this.model.certificates.length)
+                obj.certificates = this.model.certificates;
+
+
+                /*if(Array.isArray(this.model.certificates) && this.model.certificates.length)
                 {
                     for(ind in this.model.certificates)
                     {
@@ -465,7 +463,7 @@
                         }
                     }
                     obj.delete_certificates = this.model.delete_certificates;
-                }
+                }*/
 
 
                 if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
@@ -480,11 +478,10 @@
                 obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
                 obj[this.model.investment_type] = this.model[this.model.investment_type];
 
-                if(this.model.notes!='')
-                {
-                    obj.notes = this.model.notes;
-                }
 
+                obj.notes = this.model.notes;
+
+                //console.log(obj);
                 return obj;
             },
 
@@ -499,6 +496,7 @@
                     for(var i = 0; i < this.$refs.fileInput.files.length; i++){
                         formData.append('image['+i+']', this.$refs.fileInput.files[i]);
                     }
+                    console.log(formData.get('certificates'));
                     this.save(url, formData);
                 }
                 else {

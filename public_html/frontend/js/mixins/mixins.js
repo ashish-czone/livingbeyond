@@ -1,9 +1,15 @@
 function toFormData(obj, form, namespace) {
+
+    /*
+    * this method will also remove '' or null values from any key in obj inner/top level
+    * */
+
     let fd = form || new FormData();
     let formKey;
 
     for(let property in obj) {
-        if(obj.hasOwnProperty(property) && obj[property]) {
+
+        if(obj.hasOwnProperty(property)) {
             if (namespace) {
                 formKey = namespace + '[' + property + ']';
             } else {
@@ -31,14 +37,19 @@ function toFormData(obj, form, namespace) {
 }
 
 function siteDateFormat(date){
-    var today = new Date(date);
-    var dd = today.getDate();
-    var mm = today.getMonth()+1;//January is 0!
-    var yyyy = today.getFullYear();
-    if(dd<10){dd='0'+dd}
-    if(mm<10){mm='0'+mm}
+    var formatedDate = null;
+    if(date){
+        var today = new Date(date);
+        var dd = today.getDate();
+        var mm = today.getMonth()+1;//January is 0!
+        var yyyy = today.getFullYear();
+        if(dd<10){dd='0'+dd}
+        if(mm<10){mm='0'+mm}
+        formatedDate = dd+'/'+mm+'/'+yyyy;
+    }
 
-    return dd+'/'+mm+'/'+yyyy;
+
+    return formatedDate;
 }
 
 
@@ -88,8 +99,12 @@ var gridMixin = {
             }, (response) => {
                 //failed
                 console.log('failed => ',response);
-                this.errors = response.body;
+                if(response.status==422){
+                    this.errors = response.body;
+                }
+
                 window.scrollTo(0, 0);
+                //document.getElementsByClassName("modal-body").scrollTo(0, 0)
             });
         },
         edit: function(editUrl, params, index){
