@@ -22108,6 +22108,12 @@ header .navbar-default ul.navbar-nav {
   padding-right: 30px;
 }
 
+@media only screen and (min-width: 768px) and (max-width: 992px) {
+  header .navbar-default ul.navbar-nav {
+    padding-top: 0px;
+  }
+}
+
 header .navbar-default ul.navbar-nav li a {
   text-transform: capitalize;
   font-weight: 400;
@@ -22546,6 +22552,12 @@ section::after {
 
 .tp-caption a {
   display: inline-block;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 992px) {
+  .tp-caption img {
+    margin: 55px 0px 0px 0px;
+  }
 }
 
 .tp-caption.large_white_bold {
@@ -23519,6 +23531,10 @@ section#features .media.active i.fa {
   color: #ffffff;
 }
 
+.login-register .badge {
+  background-color: #f79036;
+}
+
 header .navbar-default.scrolled .login-register {
   margin-top: 21px;
 }
@@ -23607,7 +23623,7 @@ header .navbar-default.scrolled .login-register {
   position: absolute;
   right: 0px;
   left: auto;
-  min-width: 160px;
+  min-width: 139px;
   padding: 5px 0;
   margin: 2px 0 0;
   list-style: none;
@@ -23617,7 +23633,8 @@ header .navbar-default.scrolled .login-register {
   border: 1px solid #ccc;
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 4px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  /* @include box-shadow(0 6px 12px rgba(0,0,0,.175));*/
+  box-shadow: none;
   background-clip: padding-box;
 }
 
@@ -23641,6 +23658,19 @@ header .navbar-default.scrolled .login-register {
   line-height: 1.6;
   color: #333333;
   white-space: nowrap;
+}
+
+.dropdown-menu:before {
+  bottom: 100%;
+  right: 2px;
+  border: solid transparent;
+  content: " ";
+  position: absolute;
+  border-top-color: #666;
+  border-width: 10px;
+  margin-left: -15px;
+  -webkit-transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
 .dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {

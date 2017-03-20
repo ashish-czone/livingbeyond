@@ -38,6 +38,7 @@ section#features .media.active i.fa{ background: #f79036;}
 /*******************************top login-css********************************/
 
 .login-register{float: right;position:relative;margin-top: 5px;
+
     .btn.btn-primary{
         color: #029047;
         border:1px solid #029047;padding: 0px 10px;
@@ -47,6 +48,9 @@ section#features .media.active i.fa{ background: #f79036;}
             border-color: #029047;color: #fff;
         }
         a{ color:#ffffff;}
+    }
+    .badge{
+        background-color: #f79036;
     }
 }
 header .navbar-default.scrolled{
@@ -135,11 +139,12 @@ header .navbar-default.scrolled{
     }
 
 // The dropdown menu (ul)
+
 .dropdown-menu {
     position: absolute;
     right: 0px;
     left: auto;
-    min-width: 160px;
+    min-width: 139px;
     padding: 5px 0;
     margin: 2px 0 0; // override default ul
     list-style: none;
@@ -149,7 +154,9 @@ header .navbar-default.scrolled{
     border: 1px solid $dropdown-fallback-border; // IE8 fallback
     border: 1px solid $dropdown-border;
     border-radius: $border-radius-base;
-    @include box-shadow(0 6px 12px rgba(0,0,0,.175));
+
+   /* @include box-shadow(0 6px 12px rgba(0,0,0,.175));*/
+    box-shadow: none;
     background-clip: padding-box;
 
     // Aligns the dropdown menu to right
@@ -177,7 +184,20 @@ header .navbar-default.scrolled{
     }
 }
 
-// Hover/Focus state
+.dropdown-menu:before{bottom: 100%;
+    right: 2px;
+    border: solid transparent;
+    content: " ";
+    position: absolute;
+    border-top-color: #666;
+    border-width: 10px;
+    margin-left: -15px;
+    transform: rotate(180deg);
+
+}
+
+
+    // Hover/Focus state
 .dropdown-menu > li > a {
     &:hover,
     &:focus {
