@@ -9,6 +9,7 @@ use Czone\Sales\Payments\GatewayInterface;
 use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Events\SubscriptionActivationErrorEvent;
 use Czone\Subscriptions\Services\SubscriptionService;
+use Beyond\Users\Services\UserService;
 use Illuminate\Support\Facades\Input;
 use Request;
 
@@ -16,12 +17,14 @@ class PaymentController extends FrontendController
 {
     protected $_gateway;
     protected $_subscriptionService;
+    protected $_userService;
 
-    public function __construct(GatewayInterface $gateway, SubscriptionService $subscriptionService)
+    public function __construct(GatewayInterface $gateway, SubscriptionService $subscriptionService, UserService $userService)
     {
         parent::__construct();
         $this->_gateway = $gateway;
         $this->_subscriptionService = $subscriptionService;
+        $this->_userService = $userService;
     }
 
     public function displayForm($orderId){
@@ -57,8 +60,9 @@ class PaymentController extends FrontendController
             event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
             $response = ['success' => 0, 'message' => $result];
         }
-
-        return view('sales.orders.payment_response', compact('response'));
+        $user = $this->_userService->getExtendedInfoById(\Auth::user()->id);
+        //return view('sales.orders.payment_response', compact('response'));
+        return view('beyond.users.index', compact('response', 'user'));
     }
 
 }

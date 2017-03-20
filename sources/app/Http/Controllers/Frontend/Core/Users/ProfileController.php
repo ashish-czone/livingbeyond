@@ -53,7 +53,8 @@ class ProfileController extends FrontendController
 
         if(!empty($request['file']) && !is_string($request['file'])){
             $thumbnailConfig = Config::get('core.users.thumbnails.profile');
-            $this->_mediaService->addMedia($request, $thumbnailConfig);
+            $mobj = $this->_mediaService->addMedia($request, $thumbnailConfig);
+            session(['avatar' => $mobj->file_path]);
         }
 
         $redirectUrl = route('myProfile');

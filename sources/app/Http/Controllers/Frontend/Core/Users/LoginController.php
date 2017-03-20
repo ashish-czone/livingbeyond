@@ -9,6 +9,8 @@ use Request;
 use Czone\Core\Users\Models\User;
 use Auth;
 use Redirect;
+use Czone\Core\Media\Models\Media;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends FrontendController
 {
@@ -30,6 +32,12 @@ class LoginController extends FrontendController
         if ($user->login($request)){
 
             $redirect_url = route('myProfile');
+            $tmp = Media::select('file_path')
+                    ->where('uploadable_id', '=', Auth::user()->id)
+                    ->where('collection', '=', 'avatar')->first();
+
+            session(['avatar' => $tmp->file_path]);
+
             $response = ['success' => 1, 'redirect_url' => $redirect_url];
         } else {
             $response = ['success' => 0, 'message' => ["Invalid 'Password'."]];
@@ -40,7 +48,7 @@ class LoginController extends FrontendController
     public function logout()
     {
         Auth::logout();
-
+        unset(Auth::user()->avatar);
         if(defined('CALLED_VIA_API')){
             $redirect_url = route('home');
             $response = ['success' => 1, 'redirectUrl' => $redirect_url];
