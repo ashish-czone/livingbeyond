@@ -13,7 +13,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
     <link rel="shortcut icon" href="<?php echo asset('frontend/images/freeze/favicon.png');?>">
 
-    <link rel="stylesheet" href="<?php echo asset('frontend/css/app.css');?>?v=2017-3-18">
+    <link rel="stylesheet" href="<?php echo asset('frontend/css/app.css');?>?v=2017-3-20">
 
     <script type="text/javascript" src="<?php echo asset('frontend/js/modernizr.custom.32033.js');?>"></script>
 
