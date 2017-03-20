@@ -451,6 +451,10 @@ section {
   position: relative;
   padding-bottom: 90px;
 }
+@media only screen and (max-width:768px){
+
+  section:last-child{ padding-bottom: 0px;}
+}
 /* Common style for pseudo-elements */
 section::before,
 section::after {
@@ -895,7 +899,7 @@ section#screens .slider .slick-dots li button {
   background: #999999;
 }
 section#screens .slider .slick-dots li.slick-active button {
-  background: #66cdcc;
+  background: #f79036;
 }
 section#screens .filter a {
   border: 2px solid #cccccc;
@@ -903,20 +907,20 @@ section#screens .filter a {
 }
 section#screens .filter a:hover {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 section#screens .filter a.active {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 /* demo video Section */
 section#demo {
   background: #f6f6f6;
 }
 section#demo header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 /* Get app Section */
 section#getApp {
@@ -1060,8 +1064,8 @@ form .form-control:focus {
 
  footer { background-color:#F3F3F3; min-height:350px; text-align: left; padding-bottom: 50px;}
 .footerleft { margin-top:50px; padding:0 15px; }
-@media only screen and (max-width:768px){
-  .footerleft { margin-top:40px;}
+@media only screen and (max-width:991px){
+  .footerleft { margin-top:36px;}
 }
 .logofooter { margin-bottom:10px; font-size:25px; color:#fff; font-weight:700;}
 .footerleft p { color:#666; font-size:13px !important; margin-bottom:15px;text-align: left;}

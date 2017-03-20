@@ -19607,7 +19607,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   font-size: 6px;
   line-height: 20px;
   text-align: center;
-  color: black;
+  /*color: black;*/
   opacity: 0.25;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -22482,6 +22482,12 @@ section {
   padding-bottom: 90px;
 }
 
+@media only screen and (max-width: 768px) {
+  section:last-child {
+    padding-bottom: 0px;
+  }
+}
+
 /* Common style for pseudo-elements */
 section::before,
 section::after {
@@ -22951,7 +22957,7 @@ section#screens .slider .slick-dots li button {
 }
 
 section#screens .slider .slick-dots li.slick-active button {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#screens .filter a {
@@ -22961,14 +22967,14 @@ section#screens .filter a {
 
 section#screens .filter a:hover {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 
 section#screens .filter a.active {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 
 /* demo video Section */
@@ -22977,7 +22983,7 @@ section#demo {
 }
 
 section#demo header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 /* Get app Section */
@@ -23161,9 +23167,9 @@ footer {
   padding: 0 15px;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 991px) {
   .footerleft {
-    margin-top: 40px;
+    margin-top: 36px;
   }
 }
 
@@ -23501,6 +23507,20 @@ header .navbar-default.scrolled .login-register {
   margin-top: 21px;
 }
 
+@media only screen and (max-width: 359px) {
+  .login-register {
+    float: right;
+    position: relative;
+    margin-top: 5px;
+  }
+  .login-register .btn.btn-primary {
+    color: #029047;
+    border: 1px solid #029047;
+    padding: 0px 5px;
+    font-size: 12px;
+  }
+}
+
 @media only screen and (max-width: 360px) {
   header .navbar-default.scrolled .login-register img {
     display: none;
@@ -23758,8 +23778,7 @@ section#login .btn.btn-default.cancle-button {
 }
 
 section#login .btn.btn-default.cancle-button:hover {
-  background: #666666;
-  opacity: 0.8;
+  background: #585858 !important;
 }
 
 .form-heading {
@@ -23858,8 +23877,7 @@ section#login .btn.btn-default {
 }
 
 section#login .btn.btn-default:hover {
-  background: #f79036;
-  opacity: 0.8;
+  background: #f3882a !important;
 }
 
 section#login .panel.panel-default {
@@ -24049,6 +24067,10 @@ section#login #login h3.heading {
   margin-left: 2px;
   line-height: 28px !important;
   color: #666666 !important;
+}
+
+.btn-image:hover {
+  background-color: #fff !important;
 }
 
 section#login #documents-grid .table tbody > tr > td.vert-align {

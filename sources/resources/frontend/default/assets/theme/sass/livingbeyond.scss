@@ -53,6 +53,20 @@ header .navbar-default.scrolled{
     .login-register{margin-top:21px;}
 }
 
+@media only screen and (max-width:359px){
+
+    .login-register {
+        float: right;
+        position: relative;
+        margin-top: 5px;
+        .btn.btn-primary {
+            color: #029047;
+            border: 1px solid #029047;
+            padding: 0px 5px;font-size:12px;
+        }
+
+    }
+}
 @media only screen and (max-width: 360px){
     header .navbar-default.scrolled{
         .login-register img{display:none;}
