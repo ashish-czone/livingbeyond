@@ -63,8 +63,13 @@ section#login .btn.btn-default.cancle-button{ background:#666666;margin-left:10p
   /* Added new code by Sharif*/
 
 .form-wraper{margin:0px 15px 0px 15px;border:1px solid #E0E0E0; padding:30px 15px;}
-section#login{ position:relative; display: block;margin-top: 190px;}
-
+section#login{ position:relative; display: block;margin-top: 145px;}
+@media only screen and (min-width: 320px) and (max-width: 640px) {
+  section#login{margin-top: 109px; padding-bottom: 30px;}
+}
+@media only screen and (min-width: 641px) and (max-width: 768px) {
+  section#login{margin-top: 140px; padding-bottom: 30px;}
+}
 
   section#login form .form-control{ border-radius:5px;}
   section#login .btn.btn-default{ background:#f79036; border-radius:5px; line-height:30px; color:#ffffff;
@@ -237,3 +242,12 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 
 .multiple-form-bg{background:#F3F3F3;padding-top:15px;}
+
+.form-heading-dox{border: 1px solid #E0E0E0; background:#F3F3F3;text-transform:uppercase;
+  border-radius:0px 0px 0px 0px; padding:0px;padding-bottom:69px;}
+
+@media only screen and (max-width:991px){
+
+  .btn.btn-default.investment-btn{margin-top:15px;}
+
+}

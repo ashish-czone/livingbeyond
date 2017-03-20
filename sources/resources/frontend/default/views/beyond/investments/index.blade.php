@@ -48,7 +48,7 @@
                                 </select>
                             </div>
                             <div class="col-xs-3 col-sm-3 col-md-2">
-                                <button @click="showPopUp" class="btn btn-default" type="button">Add New</button>
+                                <button @click="showPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
                             </div>
                         </div>
                     </div>

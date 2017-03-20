@@ -53,6 +53,17 @@ header .navbar-default.scrolled{
     .login-register{margin-top:21px;}
 }
 
+@media only screen and (max-width: 360px){
+    header .navbar-default.scrolled{
+        .login-register img{display:none;}
+    }
+}
+
+@media only screen and (max-width: 360px){
+    header .navbar-default.navbar-fixed-top{
+        .login-register img{display:none;}
+    }
+}
 /*.login-register .nav > li > a{ color:#ffffff;}*/
 
 /*.login-register .nav.navbar-nav > li > a{padding-top:3px; padding-bottom: 3px; color:#ffffff;}
@@ -91,18 +102,18 @@ header .navbar-default.scrolled{
     .dropdown-toggle{
 
         &:link{
-            color: #70907f;
+            color: #029047;
         }
 
         &:visited{
-            color: #70907f;
+            color: #029047;
         }
         &:hover{
-            color: #70907f;
+            color: #029047;
         }
 
       &:active {
-        outline: 0;color: #70907f;
+        outline: 0;color: #029047;
       }
     }
 
