@@ -27,44 +27,44 @@
                     <form id="contact" method="post" class="form-horizontal" role="form">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="name">
+                                <label class="control-label col-xs-12 col-md-3" for="name">
                                     Name:
                                 </label>
-                                <div class="col-xs-9 col-md-9">
+                                <div class="col-xs-12 col-md-9">
                                     <input class="form-control" id="name" name="name" placeholder="Name:" type="text" required autofocus />
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="email">
+                                <label class="control-label col-xs-12 col-md-3" for="email">
                                     Email:
                                 </label>
-                                <div class="col-xs-9 col-md-9">
+                                <div class="col-xs-12 col-md-9">
                                     <input class="form-control" id="email" name="email" placeholder="Email:" type="email" required />
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="phone">
+                                <label class="control-label col-xs-12 col-md-3" for="phone">
                                     Phone No.:
                                 </label>
-                                <div class="col-xs-9 col-md-9">
+                                <div class="col-xs-12 col-md-9">
                                     <input class="form-control" id="phone" name="email" placeholder="Phone No.:" type="email" required />
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="address">
+                                <label class="control-label col-xs-12 col-md-3" for="address">
                                     Address:
                                 </label>
-                                <div class="col-xs-9 col-md-9">
+                                <div class="col-xs-12 col-md-9">
                                     <input class="form-control" id="address" name="email" placeholder="Address:" type="email" required />
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label class="control-label col-md-2" for="message">
+                                <label class="control-label col-xs-12 col-md-2" for="message">
                                     Message:
                                 </label>
-                                <div class="col-xs-10 col-md-10">
+                                <div class="col-xs-12 col-md-10">
                                     <textarea class="form-control" id="message" name="email" placeholder="Message:" type="text" required rows="11"></textarea>
                                 </div>
                             </div>

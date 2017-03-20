@@ -22202,6 +22202,13 @@ header .navbar-default.scrolled ul.navbar-nav {
   text-align: center;
 }
 
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+  .section-heading {
+    margin: 0px 0 30px;
+    text-align: center;
+  }
+}
+
 .section-heading h1 {
   display: inline-block;
   font-size: 55px;
@@ -22483,8 +22490,11 @@ section {
 }
 
 @media only screen and (max-width: 768px) {
+  section {
+    padding-bottom: 30px;
+  }
   section:last-child {
-    padding-bottom: 0px;
+    padding-bottom: 10px;
   }
 }
 
@@ -22901,6 +22911,12 @@ section#features .media.active .media-heading {
 
 section#reviews {
   background: url("../images/freeze/bk-freeze.jpg");
+}
+
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+  section#reviews {
+    padding-bottom: 30px;
+  }
 }
 
 section#reviews header {
@@ -23547,6 +23563,12 @@ header .navbar-default.scrolled .login-register {
   margin: 60px 0 20px 0px;
 }
 
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+  .about-us .section-heading {
+    margin: 0px 0 20px 0px;
+  }
+}
+
 .caret {
   display: inline-block;
   width: 0;
@@ -23778,7 +23800,8 @@ section#login .btn.btn-default.cancle-button {
 }
 
 section#login .btn.btn-default.cancle-button:hover {
-  background: #585858 !important;
+  background: #666666;
+  opacity: 0.8;
 }
 
 .form-heading {
@@ -23877,7 +23900,8 @@ section#login .btn.btn-default {
 }
 
 section#login .btn.btn-default:hover {
-  background: #f3882a !important;
+  background: #f79036;
+  opacity: 0.9;
 }
 
 section#login .panel.panel-default {
@@ -24069,10 +24093,6 @@ section#login #login h3.heading {
   color: #666666 !important;
 }
 
-.btn-image:hover {
-  background-color: #fff !important;
-}
-
 section#login #documents-grid .table tbody > tr > td.vert-align {
   vertical-align: middle;
 }
@@ -24149,6 +24169,7 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 @media only screen and (max-width: 991px) {
   .btn.btn-default.investment-btn {
     margin-top: 15px;
+    margin-bottom: 15px;
   }
 }
 
