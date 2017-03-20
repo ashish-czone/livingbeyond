@@ -455,6 +455,18 @@
                     obj.certificates = this.model.certificate;
                 }*/
 
+                if(Array.isArray(this.model.certificates) && this.model.certificates.length)
+                {
+                    for(ind in this.model.certificates)
+                    {
+                        if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
+                        {
+                            obj.certificates.push(this.model.certificates[ind]);
+                        }
+                    }
+                    obj.delete_certificates = this.model.delete_certificates;
+                }
+
 
                 if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
                     for (ind in this.model.nominees) {
