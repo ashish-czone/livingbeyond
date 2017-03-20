@@ -3,6 +3,7 @@ $url = Route::getCurrentRoute()->getPath();
 $login_section = ($url == 'registration')?'none':'block';
 
 $user_details = \Auth::user();
+use Illuminate\Support\Facades\Session;
 
 ?>
 
@@ -17,13 +18,13 @@ $user_details = \Auth::user();
                 else{ ?>
                     <!-- case: user is logged in-->
                     <a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >
-                        <img src="http://api.randomuser.me/portraits/men/93.jpg" class="img-circle" alt="user-image" width="30" height="30">  My Profile
+                        <img src="<?php echo session('avatar') ? asset("/storage").'/'.session('avatar'): 'http://api.randomuser.me/portraits/men/93.jpg'; ?>" class="img-circle" alt="user-image" width="30" height="30">  My Profile
 
                         <span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li><a href="<?php echo route('myProfile'); ?>">Name</a></li>
                         <li><a href="<?php echo route('subscriptions.create'); ?>">Notification <span class="badge">3</span></a></li>
-                        <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
+                        <li><a href="<?php echo route('documents'); ?>">Dox-e</a></li>
                         <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
                     </ul>

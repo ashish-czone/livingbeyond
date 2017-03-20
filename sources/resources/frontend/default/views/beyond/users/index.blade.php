@@ -11,11 +11,16 @@
             echo view('core.users.side_menu');
             //--
             ?>
-            <div v-if="errors">
-                <div v-for="(error,index) in errors">
-                    <p v-if="error"> @{{ error[0] }}</p>
-                </div>
-            </div>
+             <?php if(!empty($response['success'])){ ?>
+            <?php if($response['success']){ ?>
+                <p>Congratulations, your subscription has been activated.</p>
+            <?php } else { ?>
+                <p>There was some error in payment.</p>
+                <p>Error Code : {{ $response['message'] }}</p>
+            <?php } ?>
+            <?php } ?>
+
+
             <div class="col-md-9">
                 <section class="form-heading">
                     <h4 class="text-center">User Detail </h4>
@@ -23,6 +28,13 @@
 
                 <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
                     <fieldset class="padding-fieldset form-background">
+                        <div v-if="errors" class="row">
+                            <div v-for="(error,index) in errors">
+                                <p v-if="error" class="alert alert-danger"> @{{ error[0] }}
+                                    <a href="#" data-dismiss="alert" class="close">×</a>
+                                </p>
+                            </div>
+                        </div>
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-12">
