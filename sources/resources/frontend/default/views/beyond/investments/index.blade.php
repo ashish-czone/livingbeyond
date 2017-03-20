@@ -155,7 +155,7 @@
                             <!-----------   FILES   ----------->
                             <div class="form-group" v-if="model.investment_type!=''">
                                 <label class="control-label col-md-3">Attachments:</label>
-                                <div class="col-md-3">
+                                <div class="col-md-9">
                                     <label class="input-group-btn">
                         <span class="btn btn-default btn-image">
                         <input ref="fileInput" type="file" style="display: none;" multiple />
@@ -166,6 +166,14 @@
                             </div>
                             <!-----------   FILES   ----------->
 
+                            <!-----------------NOTES-------------->
+                            <div class="form-group" v-if="model.investment_type!=''">
+                                <label class="control-label col-md-3">Notes:</label>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control" v-model="model.notes">
+                                </div>
+                            </div>
+                            <!-----------------NOTES-------------->
                                 <div class=" col-md-offset-3 col-md-4">
                                     <div class="form-group margin-top">
                                         <button type="submit" class="btn btn-default">Submit</button>
@@ -209,7 +217,7 @@
     defaultModel = function()
     {
         return {
-            attachments:[],
+            notes:'',
         investment_type: '',
             fixed_deposit :{
             bank_name:'',
@@ -366,46 +374,6 @@
                 return siteDateFormat(date);
             },
 
-            getSwapKey: function(key, value){
-                switch(key)
-                {
-                    case 'bank_name':
-                        key = value?'name':'other_bank';
-                        break;
-                }
-                return key;
-            },
-
-            onFileChange:function(e) {
-                var files = e.target.files || e.dataTransfer.files;
-                if (!files.length)
-                {
-                    return false;
-                }
-                for(var i in files){
-                    this.form_data.append('attachments[]', files[i]);
-                }
-
-                //console.log(files[0]);
-            },// end of on file change method
-
-           /* getBankName: function(id){
-                console.log('getBankName  : ', id);
-                var name='';
-                if(id)
-                {
-
-                    for (obj in this.banks)
-                    {
-                        name = this.banks[obj].financial_account_id == id ? this.banks[obj].name : '';
-                        if(name!='')
-                            return name;
-                    }
-                }
-
-                return name;
-            },*/
-
             confirmDelete: function(index){
                 this.index=index;
                 this.modalTitle="Delete Investment";
@@ -424,6 +392,9 @@
             },
 
             afterEdit: function(data){
+                /*this method fills default values in model so that it show fields with check or loop
+                this method is getting called by mixings edit method if available in methods mixin will call it automatically otherwise it is optional*/
+
                 var obj = defaultModel();
 
                 this.$set(this.model, data.investment_type, data[data.investment_type]);
@@ -433,7 +404,7 @@
                 this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
 
 
-                this.$set(this.model, 'certificates', data.certificates.length ? data.certificates : obj.certificates);
+                this.$set(this.model, 'certificates', data.certificates ? [data.certificates] : obj.certificates);
 
                 this.$set(this.model, 'investment_type', data.investment_type);
                 this.$set(this.model, 'investment_id', data.investment_id);
@@ -468,7 +439,7 @@
 
             removeEmpty: function(){
                 var obj = {nominees:[], certificates:[], mode:null};
-                console.log('Before : ', obj.mode);
+                //console.log('Before : ', obj.mode);
 
                 if(this.model.mode.mode_type == 'online' && this.model.mode.financial_account != 0)
                 {
@@ -477,17 +448,13 @@
                     obj.mode = this.model.mode;
                 }
 
-                if(Array.isArray(this.model.certificates) && this.model.certificates.length)
+
+                /*if(this.model.certificates.certificate_number != '' || this.model.certificates.amount != '')
                 {
-                    for(ind in this.model.certificates)
-                    {
-                        if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
-                        {
-                            obj.certificates.push(this.model.certificates[ind]);
-                        }
-                    }
-                    obj.delete_certificates = this.model.delete_certificates;
-                }
+                    //obj.certificates.push(this.model.certificates[ind]);
+                    obj.certificates = this.model.certificate;
+                }*/
+
 
                 if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
                     for (ind in this.model.nominees) {
@@ -500,6 +467,11 @@
                 obj.investment_type = this.model.investment_type ? this.model.investment_type : '' ;
                 obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
                 obj[this.model.investment_type] = this.model[this.model.investment_type];
+
+                if(this.model.notes!='')
+                {
+                    obj.notes = this.model.notes;
+                }
 
                 return obj;
             },
@@ -515,7 +487,6 @@
                     for(var i = 0; i < this.$refs.fileInput.files.length; i++){
                         formData.append('image['+i+']', this.$refs.fileInput.files[i]);
                     }
-
                     this.save(url, formData);
                 }
                 else {
@@ -523,7 +494,7 @@
                 }
             }, //save investment end
 
-           addCertificate: function(){
+          /* addCertificate: function(){
                 this.model.certificates.push({certificate_number: '', amount: ''});
             },
 
@@ -534,7 +505,7 @@
                 {
                     this.model['delete_'+property].push(id);
                 }
-            },
+            },*/
 
         },
 

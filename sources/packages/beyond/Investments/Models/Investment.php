@@ -7,7 +7,7 @@
     {
         protected $table = 'investments';
         protected $primaryKey = 'investment_id';
-        protected $fillable = ['investment_type'];
+        protected $fillable = ['investment_type', 'notes'];
 
         public function delete()
         {
@@ -84,7 +84,7 @@
 
         public function certificates()
         {
-            return $this->hasMany('Beyond\Investments\Models\CorporateCertificate', 'investment_id');
+            return $this->hasOne('Beyond\Investments\Models\CorporateCertificate', 'investment_id');
         }
 
         public function mode()

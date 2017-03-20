@@ -54,7 +54,7 @@
                     <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control" required>
                 </div>
             </div>
-            <div v-for="(certi,index) in model.certificates">
+
                 <div class="form-group">
                     <label class="control-label col-md-3" for="certificatedeposit">
                         Certificate/ Deposit No.:
@@ -63,10 +63,8 @@
                             <div class="input-group-btn input-group-select">
                                 <input type="hidden" class="input-group-select-val" name="certificatedeposit"  id="certificatedeposit" placeholder="Certificate Amount:">
                             </div>
-                            <input type="text" v-model="model.certificates[index].certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
-                        <span class="input-group-btn">
-                                <!--<button type="button" class="btn btn-success btn-add">+</button>-->
-                            </span>
+                            <input type="text" v-model="model.certificates.certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
+
                     </div>
                 </div>
 
@@ -77,18 +75,20 @@
                     <div class="col-md-9">
                         <div class="input-group">
                                 <input type="hidden" class="form-control" name="certificateamount" id="certificateamount" >
-                            <input type="text" v-model="model.certificates[index].amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
-                        <span class="input-group-btn">
+                            <input type="text" v-model="model.certificates.amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
+
+                        <!--<span class="input-group-btn">
                                 <button v-if="index==(model.certificates.length-1)" @click="addRow('certificates', {certificate_number: '', amount: ''})" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i></button>
 
                             <button v-if="index<(model.certificates.length-1)" @click="removeRow(certi.certificate_id,index,'certificates')" type="button" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
 
-                            </span>
+                            </span>-->
+
                         </div>
                     </div>
 
                 </div>
-            </div>
+
             <div class="form-group">
                 <label class="control-label col-md-3" for="nameofdepositholder"> Name of Deposit Holder:</label>
                 <div class="col-md-9">

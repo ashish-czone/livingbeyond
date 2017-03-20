@@ -265,7 +265,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
                 case 'corporate_deposit':
                     $cd = new CorporateDeposit();
-                    $cd->fill($data['corporate_deposit']);
+                    $cd->fill($data);
                     $cd->save();
                     $this->saveMode($data);
                     $this->saveCorporateCertificates($data);
@@ -399,14 +399,12 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
         {
             if(!empty($data['certificates']))
             {
-                foreach($data['certificates'] as $certi)
-                {
-                    $certificate = isset($certi['certificate_id']) ? CorporateCertificate::findOrFail($certi['certificate_id']) : new CorporateCertificate();
+                $certi = $data['certificates'][0];
+                $certificate = isset($certi['certificate_id']) ? CorporateCertificate::findOrFail($certi['certificate_id']) : new CorporateCertificate();
 
-                    $certificate->fill($certi);
-                    $certificate->investment_id = $data['investment_id'];
-                    $certificate->save();
-                }
+                $certificate->fill($certi);
+                $certificate->investment_id = $data['investment_id'];
+                $certificate->save();
             }
 
             if(!empty($data['delete_certificates']))
