@@ -499,7 +499,7 @@ section::after {
   font-family: 'Lato', Arial !important;
   -webkit-font-smoothing: antialiased;white-space: normal;display:inline-block;
   img{
-    margin:20px 0px 0px 0px;}
+    margin:20px 0px 0px 0px;display: inline-block;}
 
   a {
     display: inline-block;
@@ -523,6 +523,10 @@ section::after {
   font-size: 65px;
   font-weight: 400;
   font-weight: 300;
+}
+@media only screen and (min-width:320px) and (max-width:767px){
+
+  .tp-caption.large_white_bold {display: none;}
 }
 .button-click{ float:left;}
 .btn {
