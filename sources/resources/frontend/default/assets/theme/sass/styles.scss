@@ -255,6 +255,12 @@ section#features .media.feature:first-child {
 section#features img {
   margin: 0 auto 20px;
 }
+@media only screen and (min-width:320px) and (max-width:768px){
+
+  section#features img {
+    margin:15px auto 0px;
+  }
+}
 section#reviews {
   -webkit-background-size: cover;
   -moz-background-size: cover;
@@ -846,39 +852,39 @@ section .section-heading .divider:after {
   background: #f79036;
 }
 section#about .about-item i.fa {
-  border: 2px solid #66cdcc;
-  color: #66cdcc;
+  border: 2px solid #f79036;
+  color: #f79036;
 }
 section#about .about-item:hover i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 section#about .about-item:hover h3 {
-  color: #66cdcc;
+  color: #f79036;
 }
 section#features {
   background: #f6f6f6;
 }
 section#features header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 section#features .media i.fa {
-  border: 2px solid #66cdcc;
-  color: #66cdcc;
+  border: 2px solid #f79036;
+  color: #f79036;
 }
 section#features .media:hover i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 section#features .media:hover h3 {
-  color: #66cdcc;
+  color: #f79036;
 }
 section#features .media.active i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 section#features .media.active .media-heading {
-  color: #66cdcc;
+  color: #f79036;
 }
 section#reviews {
   background: url("../images/freeze/bk-freeze.jpg");
@@ -910,14 +916,14 @@ section#reviews .review-filtering .review .review-comment:after {
   border-right-color: #ffffff;
 }
 section#reviews .review-filtering .slick-dots li button {
-  background: #ffffff;
+  background: #f79036;
   border: 2px solid #ffffff;
 }
 section#reviews .review-filtering .slick-dots li.slick-active button {
   background: #f79036;
 }
 section#screens header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 section#screens .slider div img {
   border: 2px solid #e5e5e5;
@@ -977,25 +983,25 @@ section#getApp .platforms .media:hover {
 }
 section#getApp .platforms .media:hover a i,
 section#getApp .platforms .media:hover a div.media-body {
-  color: #66cdcc;
+  color: #f79036;
 }
 /* support section */
 section#support header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 section#support .media i.fa {
-  border: 2px solid #66cdcc;
-  color: #66cdcc;
+  border: 2px solid #f79036;
+  color: #f79036;
 }
 section#support .media a {
-  color: #66cdcc;
+  color: #f79036;
 }
 section#support .media:hover i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 section#support .media:hover h3 {
-  color: #66cdcc;
+  color: #f79036;
 }
 /* footer section */
 
@@ -1019,8 +1025,8 @@ section#support .media:hover h3 {
 }
 .btn.btn-primary.inverse:hover {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 .btn.btn-default {
   background: #ffffff;
