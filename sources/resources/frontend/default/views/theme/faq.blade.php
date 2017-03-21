@@ -10,15 +10,16 @@
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
-                    <div class="about-item scrollpoint sp-effect2">
+                    <div class="about-item text-left-faq">
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">Is account registration required?</a>
+                                    <a class="accordion-toggle"><span>Q.</span> Is account registration required?</a>
                                 </h4>
                             </div>
                             <div id="collapseOne" class="panel-collapse collapse in">
                                 <div class="panel-body">
+                                    <span>A.</span>
                                     Account registration at <strong>LivingBeyond</strong> is only required if you will be selling or buying themes.
                                     This ensures a valid communication channel for all parties involved in any transactions.
                                 </div>
@@ -26,15 +27,16 @@
                         </div>
 
                     </div>
-                    <div class="about-item scrollpoint sp-effect2">
+                    <div class="about-item text-left-faq">
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">Is account registration required?</a>
+                                    <a class="accordion-toggle"><span>Q.</span> Is account registration required?</a>
                                 </h4>
                             </div>
                             <div id="collapseOne" class="panel-collapse collapse in">
                                 <div class="panel-body">
+                                    <span>A.</span>
                                     Account registration at <strong>LivingBeyond</strong> is only required if you will be selling or buying themes.
                                     This ensures a valid communication channel for all parties involved in any transactions.
                                 </div>

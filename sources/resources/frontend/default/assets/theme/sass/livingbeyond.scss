@@ -17,7 +17,7 @@ section#features .media.active .media-heading{color: #f79036;}
 
 section#features .media.active i.fa{ background: #f79036;}
 
-.btn.btn-primary.inverse:hover{ background:#f79036;color: #ffffff; border:#f79036; }
+.btn.btn-primary.inverse:hover{ background:#f79036;color: #ffffff; /*border:#f79036;*/ }
 
 .inner-layout-style .navbar{
     background: #66cdcc;
@@ -37,7 +37,7 @@ section#features .media.active i.fa{ background: #f79036;}
 
 /*******************************top login-css********************************/
 
-.login-register{float: right;position:relative;margin-top: 5px;
+.login-register{float: right;position:relative;top: 5px;
 
     .btn.btn-primary{
         color: #029047;
@@ -54,15 +54,19 @@ section#features .media.active i.fa{ background: #f79036;}
     }
 }
 header .navbar-default.scrolled{
-    .login-register{margin-top:21px;}
+    .login-register{margin-top:16px;}
 }
-
-@media only screen and (max-width:359px){
+@media only screen and (min-width: 320px) and (max-width:640px){
+    header .navbar-default.scrolled{
+        .login-register{margin-top:12px;}
+    }
+}
+@media only screen and (min-width: 320px) and (max-width:640px){
 
     .login-register {
         float: right;
         position: relative;
-        margin-top: 5px;
+        top: 10px;
         .btn.btn-primary {
             color: #029047;
             border: 1px solid #029047;
@@ -95,6 +99,9 @@ header .navbar-default.scrolled{
     .about-us .section-heading{margin: 0px 0 20px 0px;}
 }
 
+section#about.about-us .about-item.text-left-faq{text-align: left!important;}
+section#about.about-us .about-item.text-left-faq .panel-heading{cursor: pointer;}
+
 //
 // Dropdown menus
 // --------------------------------------------------
@@ -123,18 +130,18 @@ header .navbar-default.scrolled{
     .dropdown-toggle{
 
         &:link{
-            color: #029047;
+            color: #029047;text-decoration: none;
         }
 
         &:visited{
-            color: #029047;
+            color: #029047;text-decoration: none;
         }
         &:hover{
-            color: #029047;
+            color: #017d3d;text-decoration: none;
         }
 
       &:active {
-        outline: 0;color: #029047;
+        outline: 0;color: #029047;text-decoration: none;
       }
     }
 
@@ -144,7 +151,7 @@ header .navbar-default.scrolled{
     position: absolute;
     right: 0px;
     left: auto;
-    min-width: 139px;
+    min-width: 130px;
     padding: 5px 0;
     margin: 2px 0 0; // override default ul
     list-style: none;
@@ -175,7 +182,7 @@ header .navbar-default.scrolled{
     // Links within the dropdown menu
     > li > a {
         display: block;
-        padding: 3px 20px;
+        padding: 3px 15px;
         clear: both;
         font-weight: normal;
         line-height: $line-height-base;
@@ -185,7 +192,7 @@ header .navbar-default.scrolled{
 }
 
 .dropdown-menu:before{bottom: 100%;
-    right: 2px;
+    left: 50%;
     border: solid transparent;
     content: " ";
     position: absolute;

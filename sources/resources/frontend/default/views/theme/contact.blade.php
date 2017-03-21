@@ -65,7 +65,7 @@
                                     Message:
                                 </label>
                                 <div class="col-xs-12 col-md-10">
-                                    <textarea class="form-control" id="message" name="email" placeholder="Message:" type="text" required rows="11"></textarea>
+                                    <textarea class="form-control" id="message" name="email" placeholder="Message:" type="text" required></textarea>
                                 </div>
                             </div>
 
@@ -73,8 +73,8 @@
                         <br />
                         <div class="col-md-12">
                             <div class="form-group">
-                                <div class="col-xs-12 col-md-12">
-                                    <button class="btn btn-default pull-right" type="submit">
+                                <div class="col-xs-12 col-md-12 text-center">
+                                    <button class="btn btn-default" type="submit">
                                         Submit
                                     </button>
                                 </div>
