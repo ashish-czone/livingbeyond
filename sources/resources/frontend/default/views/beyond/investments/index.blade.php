@@ -48,7 +48,7 @@
                                 </select>
                             </div>
                             <div class="col-xs-3 col-sm-3 col-md-2">
-                                <button @click="showPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
+                                <button @click="callShowPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
                             </div>
                         </div>
                     </div>
@@ -153,18 +153,33 @@
                                 </div>
 
                             <!-----------   FILES   ----------->
-                            <div class="form-group" v-if="model.investment_type!=''">
-                                <label class="control-label col-md-3">Attachments:</label>
-                                <div class="col-md-9">
-                                    <label class="input-group-btn">
-                        <span class="btn btn-default btn-image">
-                        <input ref="fileInput" type="file" style="display: none;" multiple />
-                           Browse image
-                        </span>
-                                    </label>
+                            <div v-if="model.investment_type!=''">
+                                <div v-for="(title,ind) in model.file_titles">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">File Title:</label>
+                                        <div class="col-md-9">
+                                            <input type="text" class="form-control" v-model="model.file_titles[ind].title">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">File:</label>
+                                        <div class="col-md-9">
+                                            <label class="input-group-btn">
+                                        <span class="btn btn-default btn-image">
+                                        <input ref="fileInput" type="file" style="display: none;" />
+                                           Browse image
+                                        </span>
+                                            </label>
+                                            <p class="text-warning">If file not attached title will be ignored.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-offset-3 col-md-9">
+                                    <button type="button" class="btn btn-default" v-on:click="addRow('file_titles',{title:''})">Add File</button>
                                 </div>
                             </div>
-                            <!-----------   FILES   ----------->
+                            <!----------- END FILES   ----------->
 
                             <!-----------------NOTES-------------->
                             <div class="form-group" v-if="model.investment_type!=''">
@@ -173,7 +188,7 @@
                                     <input type="text" class="form-control" v-model="model.notes">
                                 </div>
                             </div>
-                            <!-----------------NOTES-------------->
+                            <!-----------------END NOTES-------------->
                                 <div class=" col-md-offset-3 col-md-4">
                                     <div class="form-group margin-top">
                                         <button type="submit" class="btn btn-default">Submit</button>
@@ -217,6 +232,7 @@
     defaultModel = function()
     {
         return {
+            file_titles:[{title:''}],
             notes:'',
         investment_type: '',
             fixed_deposit :{
@@ -279,11 +295,8 @@
         }
     ,
         delete_nominees:[],
-            nominees
-    :
-        [{name: ''}],
-            mode
-    :
+            nominees : [{name: ''}],
+            mode :
         {
             mode_type: 'online', financial_account
         :
@@ -369,6 +382,35 @@
 
 
         methods: {
+            saveInvestment: function(investment_id){
+
+                if(this.model.investment_type)
+                {
+                    url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
+                    var obj = this.removeEmpty();
+
+                    let formData = toFormData(obj);
+
+                    if(this.$refs.fileInput.files)
+                    {
+                        for(var i = 0; i < this.$refs.fileInput.files.length; i++){
+                            formData.append('image['+i+']', this.$refs.fileInput.files[i]);
+                        }
+                    }
+
+
+                    return 0;
+                    this.save(url, formData);
+                }
+                else {
+                    console.log('Please select investment type first');
+                }
+            }, //save investment end
+
+            callShowPopUp: function(){
+                this.modalTitle = 'Add Investment';
+                this.showPopUp();
+            },
 
             formatDate: function(date){
                 return siteDateFormat(date);
@@ -387,7 +429,7 @@
             },
 
             editInvestment: function(params, index){
-                this.modalTitle = 'Edit Investemnt';
+                this.modalTitle = 'Edit Investment';
                 this.edit(this.editUrl, params, index);
             },
 
@@ -481,28 +523,10 @@
 
                 obj.notes = this.model.notes;
 
-                //console.log(obj);
+                console.log('object: ',obj);
                 return obj;
             },
 
-            saveInvestment: function(investment_id){
-
-                if(this.model.investment_type)
-                {
-                    url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
-                    var obj = this.removeEmpty();
-
-                    let formData = toFormData(obj);
-                    for(var i = 0; i < this.$refs.fileInput.files.length; i++){
-                        formData.append('image['+i+']', this.$refs.fileInput.files[i]);
-                    }
-                    console.log(formData.get('certificates'));
-                    this.save(url, formData);
-                }
-                else {
-                    console.log('Please select investment type first');
-                }
-            }, //save investment end
 
           /* addCertificate: function(){
                 this.model.certificates.push({certificate_number: '', amount: ''});
@@ -518,6 +542,8 @@
             },*/
 
         },
+
+
 
     });
 

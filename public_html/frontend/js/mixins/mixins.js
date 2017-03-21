@@ -64,11 +64,8 @@ var gridMixin = {
             this.errors = {};
         },
         showPopUp: function () {
-            this.errors={};
             this.reset();
-            this.modalTitle = 'Add Account';
             this.showModal=true;
-
         },
 
         save: function(url, obj){

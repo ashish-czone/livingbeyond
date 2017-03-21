@@ -72,7 +72,7 @@
                 </table>
                 <div class="col-md-2 nopadding">
                     <div class="form-group">
-                        <button type="button" class="btn btn-default btn-block"  @click="showPopUp">Add New</button>
+                        <button type="button" class="btn btn-default btn-block"  @click="callShowPopUp">Add New</button>
                     </div>
                 </div>
 
@@ -144,15 +144,7 @@
                                     <div class="col-md-12">
                                         <div v-if="model.type=='bank_account' || model.type=='demat_account'">
 
-                                                    <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
-                                                        <div class="col-md-offset-4 col-md-8">
-                                                            <div class="input-group">
-                                                                <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any:">
-                                                                <span class="input-group-btn"><button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button></span></div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-group">
+                                            <div class="form-group">
                                                         <label class="control-label col-md-4" for="jointaccount">Joint Account Holders, if any:</label>
                                                         <div class="col-md-8">
                                                             <div class="input-group">
@@ -164,19 +156,18 @@
                                                         </div>
                                                     </div>
 
-                                        </div>
-
-                                            <div v-for="(nominee,index) in model.nominees" class="form-group">
+                                            <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
                                                 <div class="col-md-offset-4 col-md-8">
                                                     <div class="input-group">
-                                                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
-                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button></span>
-                                                    </div>
+                                                        <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any:">
+                                                        <span class="input-group-btn"><button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button></span></div>
                                                 </div>
                                             </div>
 
+                                        </div>
 
-                                                <div class="form-group">
+
+                                        <div class="form-group">
                                                     <label class="control-label col-md-4" for="nomineeupdate">Nominee Updated:</label>
                                                     <div class="col-md-8">
                                                         <div class="input-group">
@@ -187,6 +178,15 @@
                                                         </div>
                                                     </div>
                                                 </div>
+
+                                            <div v-for="(nominee,index) in model.nominees" class="form-group">
+                                            <div class="col-md-offset-4 col-md-8">
+                                                <div class="input-group">
+                                                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
+                                                    <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button></span>
+                                                </div>
+                                            </div>
+                                        </div>
 
                                                 <div class="col-md-offset-4 col-md-8 margin-top">
                                                     <div class="form-group">
@@ -276,6 +276,11 @@
         editUrl: '{{ route("finclosure.edit", "HOLDINGACCOUNT") }}',
         saveUrl: '{{ route("finclosure.save") }}',
         methods:{
+            callShowPopUp: function(){
+                this.modalTitle = 'Add Account';
+                this.showPopUp();
+            },
+
             editAccount: function (params, index) {
 
                 //this.model.;
