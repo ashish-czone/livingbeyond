@@ -19,11 +19,6 @@
             return $this->hasMany('Beyond\Investments\Models\Nominee', 'investment_id');
         }
 
-        public function certificate()
-        {
-            return $this->hasOne('Beyond\Investments\Models\CorporateCertificate', 'investment_id');
-        }
-
         public function mode()
         {
             return $this->hasOne('Beyond\Investments\Models\Mode', 'investment_id');
