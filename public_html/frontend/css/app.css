@@ -19607,7 +19607,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   font-size: 6px;
   line-height: 20px;
   text-align: center;
-  color: black;
+  /*color: black;*/
   opacity: 0.25;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -22108,6 +22108,12 @@ header .navbar-default ul.navbar-nav {
   padding-right: 30px;
 }
 
+@media only screen and (min-width: 768px) and (max-width: 992px) {
+  header .navbar-default ul.navbar-nav {
+    padding-top: 0px;
+  }
+}
+
 header .navbar-default ul.navbar-nav li a {
   text-transform: capitalize;
   font-weight: 400;
@@ -22170,7 +22176,7 @@ header .navbar-default.scrolled {
 }
 
 header .navbar-default.scrolled .navbar-brand {
-  padding: 15px 20px;
+  padding: 15px 15px;
 }
 
 header .navbar-default.scrolled .navbar-brand img {
@@ -22200,6 +22206,13 @@ header .navbar-default.scrolled ul.navbar-nav {
 .section-heading {
   margin: 60px 0 80px;
   text-align: center;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+  .section-heading {
+    margin: 0px 0 30px;
+    text-align: center;
+  }
 }
 
 .section-heading h1 {
@@ -22282,6 +22295,12 @@ section#features .media.feature:first-child {
 
 section#features img {
   margin: 0 auto 20px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+  section#features img {
+    margin: 15px auto 0px;
+  }
 }
 
 section#reviews {
@@ -22482,6 +22501,15 @@ section {
   padding-bottom: 90px;
 }
 
+@media only screen and (max-width: 768px) {
+  section {
+    padding-bottom: 30px;
+  }
+  section:last-child {
+    padding-bottom: 10px;
+  }
+}
+
 /* Common style for pseudo-elements */
 section::before,
 section::after {
@@ -22526,10 +22554,17 @@ section::after {
 
 .tp-caption img {
   margin: 20px 0px 0px 0px;
+  display: inline-block;
 }
 
 .tp-caption a {
   display: inline-block;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 992px) {
+  .tp-caption img {
+    margin: 55px 0px 0px 0px;
+  }
 }
 
 .tp-caption.large_white_bold {
@@ -22544,6 +22579,12 @@ section::after {
   font-size: 65px;
   font-weight: 400;
   font-weight: 300;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 767px) {
+  .tp-caption.large_white_bold {
+    display: none;
+  }
 }
 
 .button-click {
@@ -22849,17 +22890,17 @@ section .section-heading .divider:after {
 }
 
 section#about .about-item i.fa {
-  border: 2px solid #66cdcc;
-  color: #66cdcc;
+  border: 2px solid #f79036;
+  color: #f79036;
 }
 
 section#about .about-item:hover i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#about .about-item:hover h3 {
-  color: #66cdcc;
+  color: #f79036;
 }
 
 section#features {
@@ -22867,34 +22908,40 @@ section#features {
 }
 
 section#features header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#features .media i.fa {
-  border: 2px solid #66cdcc;
-  color: #66cdcc;
+  border: 2px solid #f79036;
+  color: #f79036;
 }
 
 section#features .media:hover i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#features .media:hover h3 {
-  color: #66cdcc;
+  color: #f79036;
 }
 
 section#features .media.active i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#features .media.active .media-heading {
-  color: #66cdcc;
+  color: #f79036;
 }
 
 section#reviews {
   background: url("../images/freeze/bk-freeze.jpg");
+}
+
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+  section#reviews {
+    padding-bottom: 30px;
+  }
 }
 
 section#reviews header {
@@ -22926,7 +22973,7 @@ section#reviews .review-filtering .review .review-comment:after {
 }
 
 section#reviews .review-filtering .slick-dots li button {
-  background: #ffffff;
+  background: #f79036;
   border: 2px solid #ffffff;
 }
 
@@ -22935,7 +22982,7 @@ section#reviews .review-filtering .slick-dots li.slick-active button {
 }
 
 section#screens header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#screens .slider div img {
@@ -22951,7 +22998,7 @@ section#screens .slider .slick-dots li button {
 }
 
 section#screens .slider .slick-dots li.slick-active button {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#screens .filter a {
@@ -22961,14 +23008,14 @@ section#screens .filter a {
 
 section#screens .filter a:hover {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 
 section#screens .filter a.active {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 
 /* demo video Section */
@@ -22977,7 +23024,7 @@ section#demo {
 }
 
 section#demo header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 /* Get app Section */
@@ -23012,30 +23059,30 @@ section#getApp .platforms .media:hover {
 
 section#getApp .platforms .media:hover a i,
 section#getApp .platforms .media:hover a div.media-body {
-  color: #66cdcc;
+  color: #f79036;
 }
 
 /* support section */
 section#support header h1:after {
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#support .media i.fa {
-  border: 2px solid #66cdcc;
-  color: #66cdcc;
+  border: 2px solid #f79036;
+  color: #f79036;
 }
 
 section#support .media a {
-  color: #66cdcc;
+  color: #f79036;
 }
 
 section#support .media:hover i.fa {
   color: #ffffff;
-  background: #66cdcc;
+  background: #f79036;
 }
 
 section#support .media:hover h3 {
-  color: #66cdcc;
+  color: #f79036;
 }
 
 /* footer section */
@@ -23063,8 +23110,8 @@ section#support .media:hover h3 {
 
 .btn.btn-primary.inverse:hover {
   color: #ffffff;
-  background: #66cdcc;
-  border-color: #66cdcc;
+  background: #f79036;
+  border-color: #f79036;
 }
 
 .btn.btn-default {
@@ -23161,9 +23208,9 @@ footer {
   padding: 0 15px;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 991px) {
   .footerleft {
-    margin-top: 40px;
+    margin-top: 36px;
   }
 }
 
@@ -23373,7 +23420,8 @@ footer {
 }
 
 /*----------------------------------------fAQ------------------------------------*/
-/*.faqHeader {
+/*
+.faqHeader {
   font-size: 27px;
   margin: 20px;
 }
@@ -23401,7 +23449,8 @@ footer {
   -o-transform: rotate(90deg);
   transform: rotate(90deg);
   color: #454444;
-}*/
+}
+*/
 header .navbar-default.scrolled .navbar-brand {
   background: none;
 }
@@ -23457,7 +23506,7 @@ section#features .media.active i.fa {
 .btn.btn-primary.inverse:hover {
   background: #f79036;
   color: #ffffff;
-  border: #f79036;
+  /*border:#f79036;*/
 }
 
 .inner-layout-style .navbar {
@@ -23478,7 +23527,7 @@ section#features .media.active i.fa {
 .login-register {
   float: right;
   position: relative;
-  margin-top: 5px;
+  top: 5px;
 }
 
 .login-register .btn.btn-primary {
@@ -23497,8 +23546,32 @@ section#features .media.active i.fa {
   color: #ffffff;
 }
 
+.login-register .badge {
+  background-color: #f79036;
+}
+
 header .navbar-default.scrolled .login-register {
-  margin-top: 21px;
+  margin-top: 16px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 640px) {
+  header .navbar-default.scrolled .login-register {
+    margin-top: 12px;
+  }
+}
+
+@media only screen and (min-width: 320px) and (max-width: 640px) {
+  .login-register {
+    float: right;
+    position: relative;
+    top: 10px;
+  }
+  .login-register .btn.btn-primary {
+    color: #029047;
+    border: 1px solid #029047;
+    padding: 0px 5px;
+    font-size: 12px;
+  }
 }
 
 @media only screen and (max-width: 360px) {
@@ -23527,6 +23600,20 @@ header .navbar-default.scrolled .login-register {
   margin: 60px 0 20px 0px;
 }
 
+@media only screen and (min-width: 320px) and (max-width: 768px) {
+  .about-us .section-heading {
+    margin: 0px 0 20px 0px;
+  }
+}
+
+section#about.about-us .about-item.text-left-faq {
+  text-align: left !important;
+}
+
+section#about.about-us .about-item.text-left-faq .panel-heading {
+  cursor: pointer;
+}
+
 .caret {
   display: inline-block;
   width: 0;
@@ -23546,26 +23633,30 @@ header .navbar-default.scrolled .login-register {
 
 .dropdown-toggle:link {
   color: #029047;
+  text-decoration: none;
 }
 
 .dropdown-toggle:visited {
   color: #029047;
+  text-decoration: none;
 }
 
 .dropdown-toggle:hover {
-  color: #029047;
+  color: #017d3d;
+  text-decoration: none;
 }
 
 .dropdown-toggle:active {
   outline: 0;
   color: #029047;
+  text-decoration: none;
 }
 
 .dropdown-menu {
   position: absolute;
   right: 0px;
   left: auto;
-  min-width: 160px;
+  min-width: 130px;
   padding: 5px 0;
   margin: 2px 0 0;
   list-style: none;
@@ -23575,7 +23666,8 @@ header .navbar-default.scrolled .login-register {
   border: 1px solid #ccc;
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 4px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  /* @include box-shadow(0 6px 12px rgba(0,0,0,.175));*/
+  box-shadow: none;
   background-clip: padding-box;
 }
 
@@ -23593,12 +23685,25 @@ header .navbar-default.scrolled .login-register {
 
 .dropdown-menu > li > a {
   display: block;
-  padding: 3px 20px;
+  padding: 3px 15px;
   clear: both;
   font-weight: normal;
   line-height: 1.6;
   color: #333333;
   white-space: nowrap;
+}
+
+.dropdown-menu:before {
+  bottom: 100%;
+  left: 50%;
+  border: solid transparent;
+  content: " ";
+  position: absolute;
+  border-top-color: #666;
+  border-width: 10px;
+  margin-left: -15px;
+  -webkit-transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
 .dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
@@ -23859,7 +23964,7 @@ section#login .btn.btn-default {
 
 section#login .btn.btn-default:hover {
   background: #f79036;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 section#login .panel.panel-default {
@@ -24099,6 +24204,10 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
   text-align: left;
 }
 
+.contact form textarea.form-control {
+  min-height: 205px;
+}
+
 .contact .btn.btn-default {
   background: #f79036;
   border-radius: 5px;
@@ -24127,6 +24236,7 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 @media only screen and (max-width: 991px) {
   .btn.btn-default.investment-btn {
     margin-top: 15px;
+    margin-bottom: 15px;
   }
 }
 

@@ -74,7 +74,7 @@ section#login{ position:relative; display: block;margin-top: 145px;}
   section#login form .form-control{ border-radius:5px;}
   section#login .btn.btn-default{ background:#f79036; border-radius:5px; line-height:30px; color:#ffffff;
   &:hover{
-    background:#f79036;opacity:0.8;
+    background:#f79036;opacity:0.9;
   }
 
   }
@@ -232,7 +232,7 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 .contact .form-control{ border-radius:5px;}
 .contact .control-label{ text-align: left;}
-
+.contact form textarea.form-control{min-height:205px;}
 .contact .btn.btn-default{background: #f79036;
   border-radius: 5px;
   line-height: 30px;
@@ -248,6 +248,6 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 @media only screen and (max-width:991px){
 
-  .btn.btn-default.investment-btn{margin-top:15px;}
+  .btn.btn-default.investment-btn{margin-top:15px;margin-bottom: 15px;}
 
 }
