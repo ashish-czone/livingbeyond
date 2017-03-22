@@ -1,32 +1,88 @@
+function toFormData(obj, form, namespace) {
+
+    /*
+     * this method will also remove '' or null values from any key in obj inner/top level
+     * */
+
+    let fd = form || new FormData();
+    let formKey;
+
+    for(let property in obj) {
+
+        if(obj.hasOwnProperty(property)) {
+            if (namespace) {
+                formKey = namespace + '[' + property + ']';
+            } else {
+                formKey = property;
+            }
+
+            // if the property is an object, but not a File, use recursivity.
+            if (obj[property] instanceof Date) {
+                if(obj[property] != null) {
+                    fd.append(formKey, obj[property].toISOString());
+                }
+            }
+            else if (typeof obj[property] === 'object' && !(obj[property] instanceof File)) {
+                toFormData(obj[property], fd, formKey);
+            } else { // if it's a string or a File object
+                if(obj[property] != null){
+                    fd.append(formKey, obj[property]);
+                }
+
+            }
+        }
+    }
+
+    return fd;
+}
+
+function siteDateFormat(date){
+    var formatedDate = null;
+    if(date){
+        var today = new Date(date);
+        var dd = today.getDate();
+        var mm = today.getMonth()+1;//January is 0!
+        var yyyy = today.getFullYear();
+        if(dd<10){dd='0'+dd}
+        if(mm<10){mm='0'+mm}
+        formatedDate = dd+'/'+mm+'/'+yyyy;
+    }
+
+
+    return formatedDate;
+}
+
+
+
 var gridMixin = {
     created: function(){
         console.log('mixin');
     },
     methods: {
         reset: function(){
-            this.model = $.extend({}, {}, this.defaultModel);
+            this.$set(this, 'model', this.defaultModel());
+            this.errors = {};
         },
         showPopUp: function () {
-            this.errors={};
             this.reset();
-            this.modalTitle = 'Add Account';
             this.showModal=true;
-
         },
 
-        save: function(url){
-            this.errors = {};
-            //reset errors
+        save: function(url, obj){
 
+            var data = null;
             //var url = id ? this.routeUrl(this.$options.updateUrl, {this.placeHolder: id}) : this.$options.saveUrl;
 
-            this.$http.post(url, this.model).then(function(response){
+            data = obj ? obj : this.model;
+
+            this.$http.post(url, data).then((response) => {
                 //success
-                console.log('success => ',response);
+
                 if(response.body.success==1)
                 {
-                    if(this.index >= 0)
+                    if(parseInt(this.index) >= 0)
                     {
+                        //console.log('mixins-save: ', this.index);
                         this.modelList[this.index] = response.body.data;
                         this.index='';
                     }
@@ -35,27 +91,39 @@ var gridMixin = {
                     }
 
                     this.showModal = false;
+                    this.reset();
                 }
-            }, function(response){
+            }, (response) => {
                 //failed
                 console.log('failed => ',response);
-                this.errors = response.body;
+                if(response.status==422){
+                    this.errors = response.body;
+                }
+
                 window.scrollTo(0, 0);
+                //document.getElementsByClassName("modal-body").scrollTo(0, 0)
             });
         },
         edit: function(editUrl, params, index){
             this.reset();
-            this.errors = {};
 
             var url = this.routeUrl(editUrl, params);
 
             this.index = index;
-            this.$http.get(url).then(function(response) {
+            this.$http.get(url).then((response) => {
+
                 //this.model = response.body.data;
-                this.$set(this, 'model', response.body.data);
+                if(typeof this.afterEdit == 'function')
+                {
+                    this.afterEdit(response.body.data);
+                }
+                else {
+                    this.$set(this, 'model', response.body.data);
+                }
+
                 this.showModal = true;
 
-            }, function (response){
+            }, (response) => {
                 console.log("Error: ", response);
             })
 
@@ -64,7 +132,7 @@ var gridMixin = {
         remove: function(url){
 
             console.log(url);
-            this.$http.post(url).then(function(response){
+            this.$http.post(url).then((response) => {
                 //success
                 console.log('success => ', response);
                 if(response.body.success==1)
@@ -73,12 +141,34 @@ var gridMixin = {
                     this.index = '';
                     this.showModal = false;
                 }
-            }, function(response){
+            }, (response) => {
                 //failed
                 console.log('failed => ', response);
                 errors = response.body;
             });
         },
+
+        addRow: function (property, valueToPush) {
+
+            if(!this.model[property])
+            {
+                this.$set(this.model, property, [valueToPush]);
+            }
+            else {
+                this.model[property].push(valueToPush);
+            }
+
+        }, //end of addJointAccount
+
+        removeRow: function (id, index, property) {
+
+            this.model[property].splice(index, 1);
+            if(id)
+            {
+                this.model['delete_'+property].push(id);
+            }
+
+        } // end of removeJointAccount
 
     }
 };
