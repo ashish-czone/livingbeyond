@@ -260,7 +260,12 @@
                         }, function(response){
                          //FAILED
                          console.log('failed: ', response);
-                         this.errors = response.body;
+                         if(response.status==422){
+                             this.errors = response.body;
+                         }
+                         //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
+                         document.getElementsByClassName('modal-body')[0].scrollTop=0;
+                         window.scrollTo(0, 0);
                      });
          },
 
@@ -279,7 +284,6 @@
                  }
              },function(response){
                  //fail
-                 this.errors = response.body;
                  console.log('failed: ', response);
              });
          },

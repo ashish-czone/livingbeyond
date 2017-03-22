@@ -8,7 +8,6 @@
     use Beyond\Investments\Models\Mode;
     use Beyond\Investments\Models\Nominee;
     use Beyond\Investments\Models\CorporateDeposit;
-    use Beyond\Investments\Models\CorporateCertificate;
     use Beyond\Investments\Models\BondDebenture;
     use Beyond\Investments\Models\NPS;
     use Beyond\Investments\Models\NSC;
@@ -129,7 +128,7 @@
             {
                 $this->_documentService->deleteDocument($document->document_id);
             }
-            $investment->certificate()->delete();
+
             $investment->mode()->delete();
             $investment->nominees()->delete();
             $investment->delete();
@@ -268,7 +267,6 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                         ->with('documents.media')
                         ->with('nominees')
                         ->with('mode')
-                        ->with('certificate')
                         ->findOrFail($id);
             return $result;
 
@@ -290,124 +288,17 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $data[$data['investment_type']]['investment_id'] = $investment->investment_id;
             $data['investment_id'] = $investment->investment_id;
 
+            $model = $this->getModelByInvestmentType($investment->investment_type);
+            $model = new $model();
+            $model->fill($data[$investment->investment_type]);
+            $model->save();
 
-            switch($investment->investment_type)
-            {
-                case 'fixed_deposit':
-                    $fd = new FixedDeposit();
-                    $fd->fill($data['fixed_deposit']);
-                    $fd->save();
-                    $this->saveMode($data);
-                    $this->saveNominee($data);
-                    break;
-
-                case 'corporate_deposit':
-                    $cd = new CorporateDeposit();
-                    $cd->fill($data);
-                    $cd->save();
-                    $this->saveMode($data);
-                    $this->saveCorporateCertificates($data);
-                    $this->saveNominee($data);
-                    break;
-
-                case 'bond_debenture':
-                    $bd = new BondDebenture();
-                    $bd->fill($data['bond_debenture']);
-                    $bd->save();
-                    $this->saveMode($data);
-                    $this->saveCorporateCertificates($data);
-                    $this->saveNominee($data);
-                    break;
-
-                case 'recurring_deposit':
-                    $rd = new RecurringDeposit();
-                    $rd->fill($data['recurring_deposit']);
-                    $rd->save();
-                    $this->saveMode($data);
-                    $this->saveNominee($data);
-                    break;
-
-                case 'equity_shares_listed':
-                    $esl = new EquityListed();
-                    $esl->fill($data['equity_shares_listed']);
-                    $esl->save();
-                    break;
-
-                case 'equity_shares_unlisted':
-                    $esu = new EquityUnlisted();
-                    $esu->fill($data['equity_shares_unlisted']);
-                    $esu->save();
-                    $this->saveMode($data);
-                    break;
-
-                case 'mutual_fund':
-                    $mf = new MutualFund();
-                    $mf->fill($data['mutual_fund']);
-                    $mf->save();
-                    $this->saveMode($data);
-                    $this->saveNominee($data);
-                    break;
-
-                case 'credit_card':
-                    $cc = new CreditCard();
-                    $cc->fill($data['credit_card']);
-                    $cc->save();
-                    break;
-
-                case 'loan_given':
-                    $lg = new LoanGiven();
-                    $lg->fill($data['loan_given']);
-                    $lg->save();
-                     break;
-
-                case 'loan_taken':
-                    $lt = new LoanTaken();
-                    $lt->fill($data['loan_taken']);
-                    $lt->save();
-                    break;
-
-                case 'insurance_product':
-                    $ip = new InsuranceProduct();
-                    $ip->fill($data['insurance_product']);
-                    $ip->save();
-                    $this->saveMode($data);
-                    $this->saveNominee($data);
-                    break;
-
-                case 'nsc':
-                    $nsc = new NSC();
-                    $nsc->fill($data['nsc']);
-                    $nsc->save();
-                    break;
-
-                case 'nps':
-                    $nps = new NPS();
-                    $nps->fill($data['nps']);
-                    $nps->save();
-                    break;
-
-                case 'pf':
-                    $pf = new PF();
-                    $pf->fill($data['pf']);
-                    $pf->save();
-                    break;
-
-                case 'other':
-                    $other = new Other();
-                    $other->fill($data['other']);
-                    $other->save();
-                    break;
-
-                default:
-
-            }
+            $this->saveMode($data);
+            $this->saveNominee($data);
 
             $this->saveDocuments($data);
 
 
-            /* $obj = $this->getModelByInvestmentType($investment->investment_type);
-
-            $data = $obj::where('investment_id', $investment->investment_id)->firstOrFail();*/
             $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->first();
 
 
@@ -429,7 +320,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
             $this->saveNominee($data);
 
-            $this->saveCorporateCertificates($data);
+
 
             $this->saveDocuments($data);
 
@@ -475,18 +366,6 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                 {
                     $this->_documentService->deleteDocument($document_id);
                 }
-            }
-        }
-
-        private function saveCorporateCertificates(array $data)
-        {
-            if(!empty($data['certificates']))
-            {
-                $certificate = isset($data['certificates']['certificate_id']) ? CorporateCertificate::findOrFail($data['certificates']['certificate_id']) : new CorporateCertificate();
-                $data['certificates']['amount'] = $data['certificates']['amount']==''? 0 : $data['certificates']['amount'];
-                $certificate->fill($data['certificates']);
-                $certificate->investment_id = $data['investment_id'];
-                $certificate->save();
             }
         }
 

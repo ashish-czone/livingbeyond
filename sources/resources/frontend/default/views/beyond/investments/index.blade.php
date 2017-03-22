@@ -335,8 +335,8 @@
             ''
         }
     ,
-            certificates: {certificate_number: '', amount: ''},
-            delete_certificates:[]
+
+
         };
     };
 
@@ -411,9 +411,10 @@
                 if(this.model.investment_type)
                 {
                     url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
-                    var obj = this.removeEmpty();
+                    //var obj = this.removeEmpty();
 
-                    let formData = toFormData(obj);
+                    let formData = toFormData(this.model);
+
                     if(this.$refs.fileInput)
                     {
                         for(var i = 0; i < this.$refs.fileInput.length; i++){
@@ -424,7 +425,6 @@
                             }
                         }
                     }
-
 
                     //return 0;
                     this.save(url, formData);
@@ -456,32 +456,24 @@
             },
 
             editInvestment: function(params, index){
+
                 this.modalTitle = 'Edit Investment';
                 this.edit(this.editUrl, params, index);
             },
 
-            afterEdit: function(data){
-                /*this method fills default values in model so that it show fields with check or loop
-                this method is getting called by mixings edit method if available in methods mixin will call it automatically otherwise it is optional*/
+            afterModelSet: function(data){
+                /*
+                this method fill values in model for 'mode, nominees, notes' so that it show fields with check or loop
+                this method is getting called by mixings edit method if available in methods mixin will call it automatically otherwise it is optional
+                */
 
                 var obj = defaultModel();
 
-                this.$set(this.model, data.investment_type, data[data.investment_type]);
-                this.$set(this.model, 'mode', data.mode == null ? obj.mode : data.mode);
-
+                this.$set(this.model, 'mode', data.mode ? data.mode : obj.mode);
 
                 this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
 
-
-                this.$set(this.model, 'certificates', data.certificate ? data.certificate : obj.certificates);
-                //didnt remove certificates 's' to stay safe from any kind of name confiliction
-
-                this.$set(this.model, 'documents', data.documents ? data.documents : null);
-
-                this.$set(this.model, 'notes', data.notes ? data.notes : obj.notes);
-
-                this.$set(this.model, 'investment_type', data.investment_type);
-                this.$set(this.model, 'investment_id', data.investment_id);
+                this.$set(this.model, 'file_titles', [{title:''}] );
 
             },
 
@@ -511,8 +503,8 @@
 
             },
 
-            removeEmpty: function(){
-                var obj = {nominees:[], certificates:[], mode:null};
+            /*removeEmpty: function(){
+                var obj = {nominees:[], mode:null};
                 //console.log('Before : ', obj.mode);
 
                 if(this.model.mode.mode_type == 'online' && this.model.mode.financial_account != 0)
@@ -521,24 +513,6 @@
                 }else if(this.model.mode.mode_type == 'physical' && (this.model.mode.consultant != 0 || this.model.mode.stored_other != '' || this.model.mode.financial_account != 0)){
                     obj.mode = this.model.mode;
                 }
-
-
-
-                obj.certificates = this.model.certificates;
-
-
-                /*if(Array.isArray(this.model.certificates) && this.model.certificates.length)
-                {
-                    for(ind in this.model.certificates)
-                    {
-                        if(this.model.certificates[ind].certificate_number != '' && this.model.certificates[ind].amount != '')
-                        {
-                            obj.certificates.push(this.model.certificates[ind]);
-                        }
-                    }
-                    obj.delete_certificates = this.model.delete_certificates;
-                }*/
-
 
                 if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
                     for (ind in this.model.nominees) {
@@ -557,24 +531,9 @@
 
                 //console.log('object: ',obj);
                 return obj;
-            },
-
-
-          /* addCertificate: function(){
-                this.model.certificates.push({certificate_number: '', amount: ''});
-            },
-
-            removeCertificate: function(id, index, property) {
-
-                this.model.certificates.splice(index, 1);
-                if(id)
-                {
-                    this.model['delete_'+property].push(id);
-                }
             },*/
 
         },
-
 
 
     });
