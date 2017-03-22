@@ -367,7 +367,7 @@
             investmentSelector:'',
             tableHeaders: {
                             fixed_deposit:{bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount', maturity_date: 'Maturity Date'},
-                            corporate_deposit:{corporate_name: 'Corporate Name', holder_name: "Name Of Account Holder", booking_date: "Booking Date", maturity_date: 'Maturity Date'},
+                            corporate_deposit:{corporate_name: 'Company Name', certificate_number: 'Deposit No.', amount:'Amount',  maturity_date: 'Maturity Date'},
                             bond_debenture:{
                                 bond_debenture_name: 'Name Of The Company', holder_name: "Name Of Account Holder", booking_date: "Booking Date"
                             },
