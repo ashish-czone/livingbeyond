@@ -1,6 +1,7 @@
 <?php
     namespace Beyond\Investments\Models;
 
+    use Beyond\Documents\Models\Document;
     use Illuminate\Database\Eloquent\Model;
 
     class Investment extends Model
@@ -9,72 +10,8 @@
         protected $primaryKey = 'investment_id';
         protected $fillable = ['investment_type', 'notes'];
 
-        public function delete()
-        {
-            switch($this->investment_type)
-            {
-                case 'fixed_deposit':
-                    $this->fixed_deposit()->delete();
-                    $this->mode()->delete();
-                    $this->nominees()->delete();
-                    break;
-                case 'corporate_deposit':
-                    $this->corporate_deposit()->delete();
-                    $this->certificates()->delete();
-                    $this->mode()->delete();
-                    $this->nominees()->delete();
-                    break;
-                case 'bond_debenture':
-                    $this->bond_debenture()->delete();
-                    $this->certificates()->delete();
-                    $this->mode()->delete();
-                    $this->nominees();
-                    break;
-                case 'recurring_deposit':
-                    $this->recurring_deposit()->delete();
-                    $this->mode()->delete();
-                    $this->nominees();
-                    break;
-                case 'equity_shares_listed':
-                    $this->equity_shares_listed()->delete();
-                    break;
-                case 'equity_shares_unlisted':
-                    $this->equity_shares_unlisted()->delete();
-                    $this->mode()->delete();
-                    break;
-                case 'mutual_fund':
-                    $this->mutual_fund()->delete();
-                    $this->mode()->delete();
-                    $this->nominees();
-                    break;
-                case 'credit_card':
-                    $this->credit_card()->delte();
-                    break;
-                case 'loan_given':
-                    $this->loan_given()->delete();
-                    break;
-                case 'loan_taken':
-                    $this->loan_taken()->delete();
-                    break;
-                case 'insurance_product':
-                    $this->insurance_product()->delete();
-                    $this->mode()->delete();
-                    $this->nominees()->delete();
-                    break;
-                case 'nsc':
-                    $this->nsc()->delete();
-                    break;
-                case 'nps':
-                    $this->nps()->delete();
-                    break;
-                case 'pf':
-                    $this->pf()->delete();
-                    break;
-                case 'other':
-                    $this->other()->delete();
-                    break;
-            }
-            return parent::delete();
+        public function documents(){
+            return $this->hasMany(Document::class, 'investment_id');
         }
 
         public function nominees()
@@ -82,7 +19,7 @@
             return $this->hasMany('Beyond\Investments\Models\Nominee', 'investment_id');
         }
 
-        public function certificates()
+        public function certificate()
         {
             return $this->hasOne('Beyond\Investments\Models\CorporateCertificate', 'investment_id');
         }

@@ -82,7 +82,7 @@ var gridMixin = {
                 {
                     if(parseInt(this.index) >= 0)
                     {
-                        console.log('edit: ', this.index);
+                        //console.log('mixins-save: ', this.index);
                         this.modelList[this.index] = response.body.data;
                         this.index='';
                     }
@@ -166,7 +166,6 @@ var gridMixin = {
             if(id)
             {
                 this.model['delete_'+property].push(id);
-
             }
 
         } // end of removeJointAccount

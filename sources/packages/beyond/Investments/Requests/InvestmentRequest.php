@@ -50,6 +50,7 @@
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
+                        'fixed_deposit.bank_name'        => 'required'
                     ];
                     break;
                 case 'insurance_product':
