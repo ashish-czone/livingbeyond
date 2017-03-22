@@ -2,7 +2,9 @@
 
     namespace Beyond\Documents\Models;
 
+    use Czone\Core\Media\Models\Media;
     use Illuminate\Database\Eloquent\Model;
+    use Czone\Core\Media\Services\MediaService;
 
     class Document extends Model
     {
@@ -13,10 +15,16 @@
 
         protected $primaryKey = 'document_id';
 
-        protected $fillable = ['type',
+        protected $fillable = [ 'investment_id',
+                                'type',
                                 'title',
                                 'owner_id',
                                 'epilouge',
                                 'created_by',
                                 'updated_by'];
+
+        public function media(){
+            return $this->hasOne(Media::class, 'uploadable_id')
+                ->where('uploadable_type', self::class);
+        }
     }

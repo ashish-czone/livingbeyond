@@ -1,6 +1,7 @@
 <?php
     namespace Beyond\Investments\Services;
 
+    use Beyond\Documents\Models\Document;
     use Beyond\Investments\Models\Attachment;
     use Beyond\Investments\Models\Investment;
     use Beyond\Investments\Models\FixedDeposit;
@@ -74,6 +75,63 @@
         public function delete(int $investment_id)
         {
             $investment = Investment::findOrFail($investment_id);
+            switch($investment->investment_type)
+            {
+                case 'fixed_deposit':
+                    $investment->fixed_deposit()->delete();
+                    break;
+                case 'corporate_deposit':
+                    $investment->corporate_deposit()->delete();
+                    break;
+                case 'bond_debenture':
+                    $investment->bond_debenture()->delete();
+                    break;
+                case 'recurring_deposit':
+                    $investment->recurring_deposit()->delete();
+                    break;
+                case 'equity_shares_listed':
+                    $investment->equity_shares_listed()->delete();
+                    break;
+                case 'equity_shares_unlisted':
+                    $investment->equity_shares_unlisted()->delete();
+                    break;
+                case 'mutual_fund':
+                    $investment->mutual_fund()->delete();
+                    break;
+                case 'credit_card':
+                    $investment->credit_card()->delte();
+                    break;
+                case 'loan_given':
+                    $investment->loan_given()->delete();
+                    break;
+                case 'loan_taken':
+                    $investment->loan_taken()->delete();
+                    break;
+                case 'insurance_product':
+                    $investment->insurance_product()->delete();
+                    break;
+                case 'nsc':
+                    $investment->nsc()->delete();
+                    break;
+                case 'nps':
+                    $investment->nps()->delete();
+                    break;
+                case 'pf':
+                    $investment->pf()->delete();
+                    break;
+                case 'other':
+                    $investment->other()->delete();
+                    break;
+            }
+            // delete document with media
+            $documents = $investment->documents()->select('document_id')->get();
+            foreach ($documents as $document)
+            {
+                $this->_documentService->deleteDocument($document->document_id);
+            }
+            $investment->certificate()->delete();
+            $investment->mode()->delete();
+            $investment->nominees()->delete();
             $investment->delete();
         }
 
@@ -207,9 +265,10 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $investment = Investment::findOrFail($id);
 
             $result = Investment::with($investment->investment_type)
+                        ->with('documents.media')
                         ->with('nominees')
                         ->with('mode')
-                        ->with('certificates')
+                        ->with('certificate')
                         ->findOrFail($id);
             return $result;
 
@@ -231,27 +290,6 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $data[$data['investment_type']]['investment_id'] = $investment->investment_id;
             $data['investment_id'] = $investment->investment_id;
 
-            if(!empty($data['image']))
-            {
-                foreach($data['image'] as $key=>$file)
-                {
-                   $doc = $this->_documentService->addDocument([
-                       'type' => DocumentService::TYPE_OTHER,
-                       'title' => $file->getClientOriginalName(),
-                       'owner_id' => $data['owner_id'],
-                       'epilouge' => $data['epilouge'],
-                       'created_by' => $data['created_by'],
-                       'updated_by' => $data['updated_by'],
-                       'file' => $file,
-                   ]);
-                    $attachment = new Attachment();
-                    $attachment->investment_id = $investment->investment_id;
-                    $attachment->document_id = $doc->document_id;
-                    $attachment->save();
-                }
-            }
-
-
 
             switch($investment->investment_type)
             {
@@ -265,7 +303,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
                 case 'corporate_deposit':
                     $cd = new CorporateDeposit();
-                    $cd->fill($data['corporate_deposit']);
+                    $cd->fill($data);
                     $cd->save();
                     $this->saveMode($data);
                     $this->saveCorporateCertificates($data);
@@ -363,13 +401,17 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                 default:
 
             }
+
+            $this->saveDocuments($data);
+
+
             /* $obj = $this->getModelByInvestmentType($investment->investment_type);
 
             $data = $obj::where('investment_id', $investment->investment_id)->firstOrFail();*/
-            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->get();
+            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->first();
 
 
-            return $data[0];
+            return $data;
         }
 
         public function update(int $investment_id, array $data)
@@ -389,29 +431,62 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
             $this->saveCorporateCertificates($data);
 
-            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->get();
+            $this->saveDocuments($data);
+
+            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->first();
 
 
-            return $data[0];
+            return $data;
+        }
+
+        private function saveDocuments(array $data)
+        {
+            if(!empty($data['image']))
+            {
+                foreach($data['image'] as $key=>$file)
+                {
+                    $this->_documentService->addDocument([
+                        'investment_id' =>  $data['investment_id'],
+                        'type' => DocumentService::TYPE_OTHER,
+                        'title' => $data['file_titles'][$key] ? $data['file_titles'][$key] : $file->getClientOriginalName(),
+                        'owner_id' => $data['owner_id'],
+                        'epilouge' => $data['epilouge'],
+                        'created_by' => $data['created_by'],
+                        'updated_by' => $data['updated_by'],
+                        'file' => $file,
+                    ]);
+                }
+            }
+
+            if(!empty($data['documents']))
+            {
+                foreach ($data['documents'] as $document)
+                {
+                    $doc    =   Document::findOrFail($document['document_id']);
+                    $doc->fill($document);
+                    $doc->save();
+                }
+            }
+
+            if(!empty($data['delete_documents']))
+            {
+                //Document::whereIn('document_id', $data['delete_documents'])->delete();
+                foreach($data['delete_documents'] as $document_id)
+                {
+                    $this->_documentService->deleteDocument($document_id);
+                }
+            }
         }
 
         private function saveCorporateCertificates(array $data)
         {
             if(!empty($data['certificates']))
             {
-                foreach($data['certificates'] as $certi)
-                {
-                    $certificate = isset($certi['certificate_id']) ? CorporateCertificate::findOrFail($certi['certificate_id']) : new CorporateCertificate();
-
-                    $certificate->fill($certi);
-                    $certificate->investment_id = $data['investment_id'];
-                    $certificate->save();
-                }
-            }
-
-            if(!empty($data['delete_certificates']))
-            {
-                CorporateCertificate::whereIn('certificate_id', $data['delete_certificates'])->delete();
+                $certificate = isset($data['certificates']['certificate_id']) ? CorporateCertificate::findOrFail($data['certificates']['certificate_id']) : new CorporateCertificate();
+                $data['certificates']['amount'] = $data['certificates']['amount']==''? 0 : $data['certificates']['amount'];
+                $certificate->fill($data['certificates']);
+                $certificate->investment_id = $data['investment_id'];
+                $certificate->save();
             }
         }
 

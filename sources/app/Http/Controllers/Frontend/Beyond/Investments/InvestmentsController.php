@@ -60,7 +60,12 @@
 
         public function update(Investment $investment_id, InvestmentRequest $investmentRequest)
         {
-            $result = $this->_invetmentService->update($investment_id->investment_id, $investmentRequest->all());
+            $data = $investmentRequest->all();
+            $data['owner_id']   = \Auth::id();
+            $data['created_by'] = \Auth::id();
+            $data['updated_by'] = \Auth::id();
+            $data['epilouge'] = 'no';
+            $result = $this->_invetmentService->update($investment_id->investment_id, $data);
             return response()->json(['success' => 1, 'data' => $result]);
         }
 

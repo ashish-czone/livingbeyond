@@ -80,7 +80,7 @@
                     </label>
                     <div class="col-md-9">
                         <input type="hidden" class="form-control" name="certificatedeposit"  id="certificatedeposit" placeholder="Certificate/ Deposit No.:">
-                        <input type="text" v-model="model.certificates[index].certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
+                        <input type="text" v-model="model.certificates.certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
                     </div>
                 </div>
 
@@ -91,15 +91,17 @@
                     <div class="col-md-9">
                         <div class="input-group">
                             <input type="hidden" class="form-control form-add" name="certificateamount" id="certificateamount">
-                            <input type="text" v-model="model.certificates[index].amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
-                        <span class="input-group-btn">
+                            <input type="text" v-model="model.certificates.amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
+
+                        <!--<span class="input-group-btn">
                                 <button v-if="index==(model.certificates.length-1)" @click="addRow('certificates', {certificate_number: '', amount: ''})" type="button" class="btn btn-default btn-adddetail">
                                     <i class="fa fa-plus"></i>
                                 </button>
                             <button v-if="index<(model.certificates.length-1)" @click="removeRow(certi.certificate_id,index,'certificates')" type="button" class="btn btn-default btn-cancle">
                                 <i class="fa fa-minus"></i>
                             </button>
-                        </span>
+                        </span>-->
+
                         </div>
                     </div>
 

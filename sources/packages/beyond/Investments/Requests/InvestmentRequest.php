@@ -18,12 +18,15 @@
                 case 'bond_debenture':
                     return [
                         'bond_debenture.bond_debenture_name'   =>  'required',
+                        'certificates.amount' => 'numeric
+'
                     ];
                 break;
 
                 case 'corporate_deposit':
                     return[
                         'corporate_deposit.corporate_name'  =>  'required',
+                        'certificates.amount' => 'numeric'
 
                     ];
                     break;
@@ -47,6 +50,7 @@
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
+                        'fixed_deposit.bank_name'        => 'required'
                     ];
                     break;
                 case 'insurance_product':
@@ -106,6 +110,7 @@
         {
             return [
 
+                'certificates.amount.numeric' => 'Certificate amount must be numeric',
 
                 //      BOND AND DEBENTURES
                 'bond_debenture.bond_debenture_name.required' => 'Bond/Debenture name is required',

@@ -48,7 +48,7 @@
                                 </select>
                             </div>
                             <div class="col-xs-3 col-sm-3 col-md-2">
-                                <button @click="showPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
+                                <button @click="callShowPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
                             </div>
                         </div>
                     </div>
@@ -152,20 +152,65 @@
                                     <?php echo view('beyond.investments.others'); ?>
                                 </div>
 
-                            <!-----------   FILES   ----------->
-                            <div class="form-group" v-if="model.investment_type!=''">
-                                <label class="control-label col-md-3">Attachments:</label>
-                                <div class="col-md-3">
-                                    <label class="input-group-btn">
-                        <span class="btn btn-default btn-image">
-                        <input ref="fileInput" type="file" style="display: none;" multiple />
-                           Browse image
-                        </span>
-                                    </label>
+                            <div v-if="model.documents">
+                                <div v-for="(doc, inx) in model.documents">
+                                    <div  class="form-group">
+                                        <label class="control-label col-md-3">
+                                            Files Title:
+                                        </label>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <input type="text" v-model="model.documents[inx].title" class="form-control">
+                                                <span class="input-group-btn">
+                                                    <button type="button" @click="removeRow(doc.document_id, inx, 'documents')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
+                                                </span>
+                                                <a target="_blank" v-bind:href="path+'/'+doc.media.file_path">@{{ doc.title }}</a>
+                                            </div>
+
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <!-----------   FILES   ----------->
 
+                            <!-----------   FILES   ----------->
+                            <div v-if="model.investment_type!=''">
+                                <div v-for="(title,ind) in model.file_titles">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">File Title:</label>
+                                        <div class="col-md-9">
+                                            <input type="text" class="form-control" v-model="model.file_titles[ind].title">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">File:</label>
+                                        <div class="col-md-9">
+                                            <label class="input-group-btn">
+                                        <span class="btn btn-default btn-image">
+                                        <input ref="fileInput" type="file" style="display: none;" />
+                                           Browse image
+                                        </span>
+                                            </label>
+
+                                            <button title="Remove File" v-if="ind<(model.file_titles.length-1)" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
+
+                                            <button title="Add File" v-if="ind==(model.file_titles.length-1)" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i></button>
+
+                                            <p class="text-warning">If file not attached title will be ignored.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!----------- END FILES   ----------->
+
+                            <!-----------------NOTES-------------->
+                            <div class="form-group" v-if="model.investment_type!=''">
+                                <label class="control-label col-md-3">Notes:</label>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control" v-model="model.notes">
+                                </div>
+                            </div>
+                            <!-----------------END NOTES-------------->
                                 <div class=" col-md-offset-3 col-md-4">
                                     <div class="form-group margin-top">
                                         <button type="submit" class="btn btn-default">Submit</button>
@@ -197,7 +242,6 @@
 <script src="<?php echo asset('frontend/js/mixins/mixins.js'); ?>"></script>
 <script>
 
-
     Vue.component('modal', {
         template: '#modal-template'
     });
@@ -209,7 +253,10 @@
     defaultModel = function()
     {
         return {
-            attachments:[],
+            file_titles:[{title:''}],
+            delete_documents: [],
+            // above obj will help to remove attached documents with investment
+            notes:'',
         investment_type: '',
             fixed_deposit :{
             bank_name:'',
@@ -271,11 +318,8 @@
         }
     ,
         delete_nominees:[],
-            nominees
-    :
-        [{name: ''}],
-            mode
-    :
+            nominees : [{name: ''}],
+            mode :
         {
             mode_type: 'online', financial_account
         :
@@ -291,7 +335,7 @@
             ''
         }
     ,
-            certificates: [{certificate_number: '', amount: ''}],
+            certificates: {certificate_number: '', amount: ''},
             delete_certificates:[]
         };
     };
@@ -299,6 +343,7 @@
     var app = new gridComponent({
         el:"#investmentPage",
         data: {
+            path:'<?php echo asset("/storage") ?>',
             form_data: new FormData(),
             bankName: '',
             showModal: false,
@@ -361,50 +406,42 @@
 
 
         methods: {
+            saveInvestment: function(investment_id){
+
+                if(this.model.investment_type)
+                {
+                    url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
+                    var obj = this.removeEmpty();
+
+                    let formData = toFormData(obj);
+                    if(this.$refs.fileInput)
+                    {
+                        for(var i = 0; i < this.$refs.fileInput.length; i++){
+                            //console.log(this.$refs.fileInput[i].files);
+                            if(this.$refs.fileInput[i].files.length){
+                                formData.append('image['+i+']', this.$refs.fileInput[i].files[0]);
+                                formData.append('file_titles['+i+']', this.model.file_titles[i].title);
+                            }
+                        }
+                    }
+
+
+                    //return 0;
+                    this.save(url, formData);
+                }
+                else {
+                    console.log('Please select investment type first');
+                }
+            }, //save investment end
+
+            callShowPopUp: function(){
+                this.modalTitle = 'Add Investment';
+                this.showPopUp();
+            },
 
             formatDate: function(date){
                 return siteDateFormat(date);
             },
-
-            getSwapKey: function(key, value){
-                switch(key)
-                {
-                    case 'bank_name':
-                        key = value?'name':'other_bank';
-                        break;
-                }
-                return key;
-            },
-
-            onFileChange:function(e) {
-                var files = e.target.files || e.dataTransfer.files;
-                if (!files.length)
-                {
-                    return false;
-                }
-                for(var i in files){
-                    this.form_data.append('attachments[]', files[i]);
-                }
-
-                //console.log(files[0]);
-            },// end of on file change method
-
-           /* getBankName: function(id){
-                console.log('getBankName  : ', id);
-                var name='';
-                if(id)
-                {
-
-                    for (obj in this.banks)
-                    {
-                        name = this.banks[obj].financial_account_id == id ? this.banks[obj].name : '';
-                        if(name!='')
-                            return name;
-                    }
-                }
-
-                return name;
-            },*/
 
             confirmDelete: function(index){
                 this.index=index;
@@ -419,11 +456,14 @@
             },
 
             editInvestment: function(params, index){
-                this.modalTitle = 'Edit Investemnt';
+                this.modalTitle = 'Edit Investment';
                 this.edit(this.editUrl, params, index);
             },
 
             afterEdit: function(data){
+                /*this method fills default values in model so that it show fields with check or loop
+                this method is getting called by mixings edit method if available in methods mixin will call it automatically otherwise it is optional*/
+
                 var obj = defaultModel();
 
                 this.$set(this.model, data.investment_type, data[data.investment_type]);
@@ -433,7 +473,12 @@
                 this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
 
 
-                this.$set(this.model, 'certificates', data.certificates.length ? data.certificates : obj.certificates);
+                this.$set(this.model, 'certificates', data.certificate ? data.certificate : obj.certificates);
+                //didnt remove certificates 's' to stay safe from any kind of name confiliction
+
+                this.$set(this.model, 'documents', data.documents ? data.documents : null);
+
+                this.$set(this.model, 'notes', data.notes ? data.notes : obj.notes);
 
                 this.$set(this.model, 'investment_type', data.investment_type);
                 this.$set(this.model, 'investment_id', data.investment_id);
@@ -468,7 +513,7 @@
 
             removeEmpty: function(){
                 var obj = {nominees:[], certificates:[], mode:null};
-                console.log('Before : ', obj.mode);
+                //console.log('Before : ', obj.mode);
 
                 if(this.model.mode.mode_type == 'online' && this.model.mode.financial_account != 0)
                 {
@@ -477,7 +522,12 @@
                     obj.mode = this.model.mode;
                 }
 
-                if(Array.isArray(this.model.certificates) && this.model.certificates.length)
+
+
+                obj.certificates = this.model.certificates;
+
+
+                /*if(Array.isArray(this.model.certificates) && this.model.certificates.length)
                 {
                     for(ind in this.model.certificates)
                     {
@@ -487,7 +537,8 @@
                         }
                     }
                     obj.delete_certificates = this.model.delete_certificates;
-                }
+                }*/
+
 
                 if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
                     for (ind in this.model.nominees) {
@@ -500,30 +551,16 @@
                 obj.investment_type = this.model.investment_type ? this.model.investment_type : '' ;
                 obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
                 obj[this.model.investment_type] = this.model[this.model.investment_type];
+                obj.documents = this.model.documents ? this.model.documents : null;
 
+                obj.notes = this.model.notes;
+
+                //console.log('object: ',obj);
                 return obj;
             },
 
-            saveInvestment: function(investment_id){
 
-                if(this.model.investment_type)
-                {
-                    url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
-                    var obj = this.removeEmpty();
-
-                    let formData = toFormData(obj);
-                    for(var i = 0; i < this.$refs.fileInput.files.length; i++){
-                        formData.append('image['+i+']', this.$refs.fileInput.files[i]);
-                    }
-
-                    this.save(url, formData);
-                }
-                else {
-                    console.log('Please select investment type first');
-                }
-            }, //save investment end
-
-           addCertificate: function(){
+          /* addCertificate: function(){
                 this.model.certificates.push({certificate_number: '', amount: ''});
             },
 
@@ -534,9 +571,11 @@
                 {
                     this.model['delete_'+property].push(id);
                 }
-            },
+            },*/
 
         },
+
+
 
     });
 
