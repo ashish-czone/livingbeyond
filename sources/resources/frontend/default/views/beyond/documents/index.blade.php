@@ -29,16 +29,7 @@
         </transition>
     </script>
 <template id="documents-template">
-    <div class="row" id="documents-grid"
-         data-path="<?php echo asset("/storage") ?>"
-         data-save-url="<?php echo route("documents.store"); ?>"
-         data-update-url="<?php echo  route("documents.update", "DOCUMENT"); ?>"
-         data-delete-url="<?php echo route("documents.delete", "DOCUMENT") ; ?>"
-         data-edit-url="<?php echo route("documents.edit", "DOCUMENT"); ?>"
-         data-documents='<?php echo json_encode($documents) ; ?>'
-         data-document-types='<?php echo json_encode($documentTypes); ?>'
-         data-media-types='<?php echo json_encode($mediaTypes); ?>'
-        >
+    <div class="row">
 
         <?php
         //-- including common side menu
@@ -230,18 +221,6 @@
 
         </section>
 
-<?php
-/*
-  :saveUrl="{!! route("documents.store") !!}"
-                    :updateUrl="{!! route("documents.update", "DOCUMENT") !!}"
-                    :deleteUrl="{!! route("documents.delete", "DOCUMENT") !!}"
-                    :editUrl="{!! route("documents.edit", "DOCUMENT") !!}'"
-  :documentTypes='<?php echo json_encode($documentTypes) ?>'
-                    :image='<?php echo json_encode($mediaTypes) ?>'
-                    :documents='<?php echo json_encode($documents) ?>'
- */
-
-?>
 @stop
 @section('script')
 <script>
