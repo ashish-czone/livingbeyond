@@ -47,7 +47,7 @@
         </div>
     </div>
 </footer>
-<!--footer start from here-->
+<!--footer end here-->
 
 <div class="copyright">
     <div class="container">
