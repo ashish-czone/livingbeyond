@@ -114,7 +114,9 @@
                                             <div class="input-group">
                                                 <input type="text" name="confidant_name" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
                                                 <span class="input-group-btn">
-                                                <button type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
+                                                <button v-if="index!=(user.confidants.length-1)" type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
+
+                                                    <button v-if="index==(user.confidants.length-1)" type="button" class="btn btn-default btn-adddetail pull-right" @click="add_confidant"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                             </span>
                                             </div>
                                         </div>
@@ -198,7 +200,7 @@
 
 <section id="login">
     <div class="container" id="user-details-grid">
-        <userdetails :user= '<?php echo json_encode($user) ?>'
+        <userdetails :user-data= '<?php echo json_encode($user) ?>'
                      save-url= '<?php echo route("user.store") ?>'
                      user_id= '<?php echo $user->id ?>'
         >

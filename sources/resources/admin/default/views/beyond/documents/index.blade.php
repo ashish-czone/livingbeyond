@@ -1,45 +1,13 @@
 @extends('theme.layouts.default')
 @section('content')
 
-<section class="content-header">
-    <h1>
-        Documents
-    </h1>
-</section>
-
-<!-- template for the modal component -->
-<script type="text/x-template" id="modal-template">
-    <transition name="modal">
-        <div class="modal-mask">
-            <div class="modal-wrapper">
-                <div class="modal-container">
-
-                    <div class="modal-header">
-                        <slot name="header">
-                            Delete Document
-                        </slot>
-                    </div>
-
-                    <div class="modal-body">
-                        <slot name="body">
-                            Are you sure want to delete this document.
-                        </slot>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </transition>
-</script>
-
-<section class="content">
-
+<template id="admin-documents-template">
     <div class="row">
-        <div class="col-xs-12">
+        <div class="col-xs-12" >
 
             <!-- /.box -->
 
-            <div class="box" id="documents-grid">
+            <div class="box">
 
                 <div class="box-header">
                     <button type="button" class="btn btn-primary btn-flat" style="float: right" @click="showPopUp">Add New</button>
@@ -169,6 +137,54 @@
 
         <!-- testing vue -->
     </div>
+</template>
+
+<section class="content-header">
+    <h1>
+        Documents
+    </h1>
+</section>
+
+<!-- template for the modal component -->
+<script type="text/x-template" id="modal-template">
+    <transition name="modal">
+        <div class="modal-mask">
+            <div class="modal-wrapper">
+                <div class="modal-container">
+
+                    <div class="modal-header">
+                        <slot name="header">
+                            Delete Document
+                        </slot>
+                    </div>
+
+                    <div class="modal-body">
+                        <slot name="body">
+                            Are you sure want to delete this document.
+                        </slot>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </transition>
+</script>
+
+<section class="content">
+    <div id="documents-grid">
+        <admindocument path='<?php echo asset("/storage") ?>'
+                        :users='<?php echo json_encode($users) ?>'
+                       :documents='<?php echo json_encode($documents) ?>'
+                       document-types='<?php echo json_encode($documentTypes) ?>'
+                       :image='<?php echo json_encode($mediaTypes) ?>'
+                       save-url='<?php echo route("admin.documents.store") ?>'
+                       edit-url='<?php echo route("admin.documents.edit", "DOCUMENT") ?>'
+                       update-url='<?php echo route("admin.documents.update", "DOCUMENT") ?>'
+                       delete-url='<?php echo route("admin.documents.destroy", "DOCUMENT") ?>'
+        >
+
+        </admindocument>
+    </div>
 </section>
 
 @stop
@@ -176,177 +192,11 @@
 @section('script')
 <script>
 
-    Vue.component('modal', {
+    /*Vue.component('modal', {
         template: '#modal-template'
-    })
-    var app=new Vue({
-        el:"#documents-grid",
-        data:{
-            path:'<?php echo asset("/storage") ?>',
-            users: {!! $users !!},
-            errors:{user:'',type:'',title:'',file:''},
-            formData: new FormData(),
-            document:{},
-            documents:{!! $documents !!},
-            saveUrl:'{!! route("admin.documents.store") !!}',
-            updateUrl:'{!! route("admin.documents.update", "DOCUMENT") !!}',
-            deleteUrl:'{!! route("admin.documents.destroy", "DOCUMENT") !!}',
-            editUrl: '{!! route("admin.documents.edit", "DOCUMENT") !!}',
-            index:'',
-            showModal:false,
-            modalTitle:'',
-            message:'',
-            documentTypes:{!! json_encode($documentTypes) !!},
-            image: ['png','jpg','jpeg','gif']
-    },
-    methods:{
-        showPopUp: function(){
-            this.clearProps()
-            this.modalTitle="Add Document";
-            this.showModal=true;
-            this.document={epilouge: 'yes'};
-            this.errors={type:'',title:'',file:''};
-        },//end of showPopUp
-
-        editDocument: function(id, index){
-            this.clearProps();
-            this.modalTitle="Edit Document";
-            var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
-            console.log(url);
-            this.index = index;
-            if(url!='')
-            {
-
-                this.$http.get(url).then((response)=>{
-                    //success
-                    //for handling any exception thrown by laravel
-                    if(response.body.message)
-                    {
-                        this.message=response.body.message;
-                        return true;
-                    }
-                    //console.log(response.body.document);
-                    if(response.body.success==1)
-                    {
-                        this.document=response.body.document;
-                        this.showModal = true;
-                    }else{
-                        console.log("Error",response);
-                    }
-                    //console.log('success',response);
-
-                },(response)=>{
-                    //failed
-                    this.errors=response.data;
-                    console.log('fail',response);
-                });
-
-            }
-            //console.log(this.deleteUrl);
-
-        },//end of editDocument
-
-        confirmDelete: function(index){
-            this.index=index;
-            this.modalTitle="Delete Document";
-            this.showModal=true;
-
-        },//end of confirmDelete
-
-        deleteDocument: function(){
-            var id= this.documents[this.index].document_id;
-            var url = this.routeUrl(this.deleteUrl, {DOCUMENT: id});
-
-
-                this.$http.post(url).then((response)=>{
-                    //success
-                    //for handling any exception thrown by laravel
-                    if(response.body.message)
-                    {
-                        this.message=response.body.message;
-                        return true;
-                    }
-                    if(response.body.success==1)
-                    {
-                        this.documents.splice(this.index, 1);
-                        this.clearProps()
-                    }else{
-                        console.log("Error",response);
-                    }
-                    //console.log('success',response);
-
-                },(response)=>{
-                    //failed
-                    this.errors=response.data;
-                    console.log('fail',response);
-                });
-
-
-            //console.log(this.deleteUrl);
-        },//end of deleteDocument
-
-        saveDocument: function(id){
-            for(var i in this.document){
-                this.formData.append(i, this.document[i]);
-            }
-
-            if(id){
-                var url = this.routeUrl(this.updateUrl, {DOCUMENT: id});
-            }else{
-                var url = this.saveUrl;
-            }
-
-            this.$http.post(url,this.formData).then(function(response){
-                console.log('success: ',response);
-                //  SUCCESS
-                //for handling any exception thrown by laravel
-                if(response.body.message)
-                {
-                    this.message=response.body.message;
-                    return true;
-                }
-
-                if(response.body.success==1)
-                {
-                    if(this.document.document_id)
-                    {
-                        this.documents[this.index] = response.body.document;
-                        this.clearProps()
-                    }
-                    else
-                    {
-                        this.documents.push(response.body.document);
-                        this.clearProps()
-                    }
-                }
-            },function(response){
-
-                //  FAILED
-                this.errors=response.data;
-                console.log('error: ',response);
-            });
-        },//end of saveDocument
-
-        onFileChange:function(e) {
-            var files = e.target.files || e.dataTransfer.files;
-            if (!files.length)
-            {
-                return false;
-            }
-            this.formData.append('file', files[0]);
-        },// end of on file change method
-
-        clearProps()
-        {
-            this.showModal = false
-            this.formData=new FormData()
-            //this.document={epilouge: '',user:'',type:'',title:'',file_path:'',created_name:'',updated_name:''}
-            this.errors={type:'',title:'',file:''}
-            index:''
-            this.modalTitle=''
-            this.message=''
-        }// end of clearprops
-    }//end of methods
+    })*/
+    new Vue({
+        el:"#documents-grid"
     });
 
 </script>

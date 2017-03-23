@@ -52,7 +52,7 @@
 <section>
     <div class="container" id="reset-password">
         <pwdreset url="<?php echo route("user.resetPassword.store") ?>"
-                    :user='<?php echo $user ?>'
+                    :user='<?php echo json_encode($user) ?>'
         ></pwdreset>
     </div>
 </section>

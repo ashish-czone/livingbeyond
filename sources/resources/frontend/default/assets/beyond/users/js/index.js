@@ -1,11 +1,12 @@
 Vue.component('userdetails',{
     template: '#userdetails-template',
-    props: ['user', 'saveUrl', 'user_id'],
+    props: ['userData', 'saveUrl', 'user_id'],
     data: function(){
         return {
             delete_children: [],
             delete_confidants: [],
-            errors: {}
+            errors: {},
+            user:this.userData
         };
     },
     created: function () {
@@ -18,7 +19,7 @@ Vue.component('userdetails',{
         }, // end of add child
 
         add_confidant: function(){
-            console.log('user id - ',this.user_id);
+            //console.log('user id - ',this.user_id);
             var confidant= {user_id: this.user_id, name: '', email: '', address: '', phone: '', notify_confidant: 'no'};
             this.user.confidants.push(confidant);
 

@@ -59,9 +59,8 @@
 <section id="login">
     <div class="container" id="edit-profile">
         <editprofile url='<?php echo route('myProfile.update') ?>'
-                        user='<?php echo $user ?>'
+                        :user='<?php echo json_encode($user) ?>'
         >
-
         </editprofile>
     </div>
 </section>

@@ -1,0 +1,165 @@
+
+Vue.component('admindocument',{
+    template:"#admin-documents-template",
+
+    props:['path', 'users', 'documents', 'saveUrl', 'editUrl', 'updateUrl', 'deleteUrl', 'documentTypes', 'image'],
+    data:function(){
+        return {
+            errors:{user:'',type:'',title:'',file:''},
+            formData: new FormData(),
+            document:{},
+            index:'',
+            showModal:false,
+            modalTitle:'',
+            message:''
+        }
+    },
+methods:{
+    showPopUp: function(){
+        this.clearProps()
+        this.modalTitle="Add Document";
+        this.showModal=true;
+        this.document={epilouge: 'yes'};
+        this.errors={type:'',title:'',file:''};
+    },//end of showPopUp
+
+    editDocument: function(id, index){
+        this.clearProps();
+        this.modalTitle="Edit Document";
+        var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
+        console.log(url);
+        this.index = index;
+        if(url!='')
+        {
+
+            this.$http.get(url).then((response)=>{
+                //success
+                //for handling any exception thrown by laravel
+                if(response.body.message)
+                {
+                    this.message=response.body.message;
+                    return true;
+                }
+                //console.log(response.body.document);
+                if(response.body.success==1)
+                {
+                    this.document=response.body.document;
+                    this.showModal = true;
+                }else{
+                    console.log("Error",response);
+                }
+                //console.log('success',response);
+
+            },(response)=>{
+                //failed
+                this.errors=response.data;
+                console.log('fail',response);
+            });
+
+        }
+        //console.log(this.deleteUrl);
+
+    },//end of editDocument
+
+    confirmDelete: function(index){
+        this.index=index;
+        this.modalTitle="Delete Document";
+        this.showModal=true;
+
+    },//end of confirmDelete
+
+    deleteDocument: function(){
+        var id= this.documents[this.index].document_id;
+        var url = this.routeUrl(this.deleteUrl, {DOCUMENT: id});
+
+
+        this.$http.post(url).then((response)=>{
+            //success
+            //for handling any exception thrown by laravel
+            if(response.body.message)
+            {
+                this.message=response.body.message;
+                return true;
+            }
+            if(response.body.success==1)
+            {
+                this.documents.splice(this.index, 1);
+                this.clearProps()
+            }else{
+                console.log("Error",response);
+            }
+            //console.log('success',response);
+
+        },(response)=>{
+            //failed
+            this.errors=response.data;
+            console.log('fail',response);
+        });
+
+
+        //console.log(this.deleteUrl);
+    },//end of deleteDocument
+
+    saveDocument: function(id){
+        for(var i in this.document){
+            this.formData.append(i, this.document[i]);
+        }
+
+        if(id){
+            var url = this.routeUrl(this.updateUrl, {DOCUMENT: id});
+        }else{
+            var url = this.saveUrl;
+        }
+
+        this.$http.post(url,this.formData).then(function(response){
+            console.log('success: ',response);
+            //  SUCCESS
+            //for handling any exception thrown by laravel
+            if(response.body.message)
+            {
+                this.message=response.body.message;
+                return true;
+            }
+
+            if(response.body.success==1)
+            {
+                if(this.document.document_id)
+                {
+                    this.documents[this.index] = response.body.document;
+                    this.clearProps()
+                }
+                else
+                {
+                    this.documents.push(response.body.document);
+                    this.clearProps()
+                }
+            }
+        },function(response){
+
+            //  FAILED
+            this.errors=response.data;
+            console.log('error: ',response);
+        });
+    },//end of saveDocument
+
+    onFileChange:function(e) {
+        var files = e.target.files || e.dataTransfer.files;
+        if (!files.length)
+        {
+            return false;
+        }
+        this.formData.append('file', files[0]);
+    },// end of on file change method
+
+    clearProps()
+    {
+        this.showModal = false
+        this.formData=new FormData()
+        //this.document={epilouge: '',user:'',type:'',title:'',file_path:'',created_name:'',updated_name:''}
+        this.errors={type:'',title:'',file:''}
+        index:''
+        this.modalTitle=''
+        this.message=''
+    }// end of clearprops
+}//end of methods
+});
