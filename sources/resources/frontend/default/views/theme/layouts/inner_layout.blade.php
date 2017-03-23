@@ -52,12 +52,8 @@
 </div>
 <div class="side-collapse-container">
 <header role="banner" class="navbar navbar-fixed-top navbar-inverse">
-    <div class="container">
-        <div class="navbar-header">
-            <button data-toggle="collapse-side" data-target=".side-collapse" data-target-2=".side-collapse-container" type="button" class="navbar-toggle pull-left"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
-        </div>
+    <?php echo view("theme.elements.navigation"); ?>
 
-    </div>
 </header>
 
 <div class="wrapper">
