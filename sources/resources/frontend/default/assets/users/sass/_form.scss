@@ -94,7 +94,9 @@ a{font-size:14px;}
 
 section#login .Remember-margin-left{ margin-left:10px;}
 
-
+@media only screen and (max-width: 768px) {
+  section#login .panel.panel-default{display: none;}
+}
 
       .signin{text-align: center; background:#eeeeee; padding: 10px;color:#333; min-height: 40px;
         border-radius: 5px;

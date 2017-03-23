@@ -40,13 +40,24 @@
         </div>
     </div>
 </div>
-<div class="navbar-inverse side-collapse in">
-    <button role="close-slide-menu">Close</button>
+<div class="navbar-inverse side-collapse in mobile-nav">
+
+    <button role="close-slide-menu" type="button " aria-label="Close" class="close"><span>×</span></button>
     <nav role="navigation" class="navbar-collapse">
         <ul class="nav navbar-nav">
-            <li><a href="#Home">Home</a></li>
-            <li><a href="#users">Users</a></li>
-            <li><a href="http://placesforlove.com">Places</a></li>
+                <!-- <li><a href="<?php echo route('login'); ?>">User Login</a></li>-->
+                <!-- <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>-->
+                <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
+                <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
+                <li>The Finclosure
+                    <ul class="nav navbar-nav">
+                        <li><a href="<?php echo route('finclosure.index'); ?>">Holding Accounts</a></li>
+                        <li><a href="<?php echo route('consultant.index'); ?>">Service Providers Personnel</a></li>
+                        <li><a href="<?php echo route('investments.index'); ?>">Investments</a></li>
+                    </ul>
+                </li>
+                <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
+                <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
         </ul>
     </nav>
 </div>

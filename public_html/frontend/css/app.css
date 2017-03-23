@@ -22067,7 +22067,7 @@ pre {
     left: 200px;
   }
   .side-collapse {
-    top: 0;
+    top: 63px;
     bottom: 0;
     left: 0;
     width: 200px;
@@ -23840,6 +23840,36 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
   color: #ccc;
 }
 
+@media only screen and (max-width: 768px) {
+  .inner-layout-style .navbar-inverse {
+    background-color: rgba(249, 179, 111, 0.22);
+  }
+  .inner-layout-style .navbar-inverse .navbar-nav li {
+    padding: 10px 15px 10px 15px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(236, 189, 142, 0.55);
+  }
+  .inner-layout-style .navbar-inverse .navbar-nav li a {
+    padding: 0;
+  }
+  .inner-layout-style .navbar-inverse .navbar-nav li li {
+    padding: 10px 10px 0px 25px;
+    font-size: 14px;
+    border: none;
+  }
+  .inner-layout-style .navbar-inverse .navbar-nav > li > a {
+    color: #666666;
+  }
+  .inner-layout-style .navbar-inverse .navbar-nav > li > a:hover {
+    color: #f79036;
+  }
+  .inner-layout-style .navbar-inverse button.close {
+    padding: 0 5px;
+    position: relative;
+    z-index: 3000;
+  }
+}
+
 .back-image {
   background-image: url(../images/ticket/default.png);
   height: 115px;
@@ -24043,6 +24073,12 @@ section#login .login-left-section li ul li a {
 
 section#login .Remember-margin-left {
   margin-left: 10px;
+}
+
+@media only screen and (max-width: 768px) {
+  section#login .panel.panel-default {
+    display: none;
+  }
 }
 
 .signin {

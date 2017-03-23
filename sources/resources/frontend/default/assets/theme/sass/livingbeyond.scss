@@ -347,3 +347,21 @@ section#about.about-us .about-item.text-left-faq .panel-heading{cursor: pointer;
 }
 
 .tmp-test{color:#ccc;}
+
+@media only screen and (max-width:768px) {
+    .inner-layout-style {
+        .navbar-inverse {
+            background-color: rgba(249, 179, 111, 0.22);
+            .navbar-nav li{padding: 10px 15px 10px 15px;font-size: 15px;border-bottom: 1px solid rgba(236, 189, 142, 0.55);}
+            .navbar-nav li a{padding:0;}
+            .navbar-nav li li{padding:10px 10px 0px 25px;font-size: 14px;border: none;}
+            .navbar-nav > li > a { color: #666666;
+
+                &:hover {
+                    color: #f79036;
+                }
+            }
+            button.close{padding: 0 5px;position: relative;z-index: 3000;}
+        }
+    }
+}
