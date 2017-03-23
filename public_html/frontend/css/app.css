@@ -22722,7 +22722,8 @@ form textarea.form-control {
     margin-top: 20px;
   }
   header .navbar-default {
-    padding: 20px;
+    padding: 10px 20px;
+    height: 63px;
   }
   header .navbar-default .navbar-toggle {
     margin-top: 0px;
@@ -23015,7 +23016,7 @@ section#reviews .review-filtering .slick-dots li button {
 }
 
 section#reviews .review-filtering .slick-dots li.slick-active button {
-  background: #f79036;
+  background: #029047;
 }
 
 section#screens header h1:after {
@@ -23976,7 +23977,7 @@ section#login {
 
 @media only screen and (min-width: 320px) and (max-width: 640px) {
   section#login {
-    margin-top: 109px;
+    margin-top: 80px;
     padding-bottom: 30px;
   }
 }
@@ -24247,6 +24248,7 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 
 .contact .btn.btn-default {
   background: #f79036;
+  margin-top: 50px;
   border-radius: 5px;
   line-height: 30px;
   color: #ffffff;
@@ -24273,7 +24275,7 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 @media only screen and (max-width: 991px) {
   .btn.btn-default.investment-btn {
     margin-top: 15px;
-    margin-bottom: 15px;
+    margin-bottom: 0px;
   }
 }
 

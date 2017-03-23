@@ -676,7 +676,7 @@ form textarea.form-control {
     margin-top: 20px;
   }
   header .navbar-default {
-    padding: 20px;
+    padding: 10px 20px; height: 63px;
   }
   header .navbar-default .navbar-toggle {
     margin-top: 0px;
@@ -952,7 +952,7 @@ section#reviews .review-filtering .slick-dots li button {
   border: 2px solid #ffffff;
 }
 section#reviews .review-filtering .slick-dots li.slick-active button {
-  background: #f79036;
+  background: #029047;
 }
 section#screens header h1:after {
   background: #f79036;
@@ -1219,6 +1219,7 @@ form .form-control:focus {
   margin-top:20px;
 }
 
+
 /*----------------------------------------fAQ------------------------------------*/
 
 
@@ -1254,5 +1255,4 @@ form .form-control:focus {
   color: #454444;
 }
 */
-
 

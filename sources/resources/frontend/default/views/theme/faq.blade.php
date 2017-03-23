@@ -14,13 +14,13 @@
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a class="accordion-toggle"><span>Q.</span> Is account registration required?</a>
+                                    <a class="accordion-toggle"><strong>Q.</strong> Is account registration required?</a>
                                 </h4>
                             </div>
                             <div id="collapseOne" class="panel-collapse collapse in">
                                 <div class="panel-body">
-                                    <span>A.</span>
-                                    Account registration at <strong>LivingBeyond</strong> is only required if you will be selling or buying themes.
+                                    <strong>A.</strong>
+                                    Registration at <strong>LivingBeyond</strong> is only required if you will be selling or buying themes.
                                     This ensures a valid communication channel for all parties involved in any transactions.
                                 </div>
                             </div>
@@ -31,13 +31,13 @@
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a class="accordion-toggle"><span>Q.</span> Is account registration required?</a>
+                                    <a class="accordion-toggle"><strong>Q.</strong> Is account registration required?</a>
                                 </h4>
                             </div>
                             <div id="collapseOne" class="panel-collapse collapse in">
                                 <div class="panel-body">
-                                    <span>A.</span>
-                                    Account registration at <strong>LivingBeyond</strong> is only required if you will be selling or buying themes.
+                                    <strong>A.</strong>
+                                    Registration at <strong>LivingBeyond</strong> is only required if you will be selling or buying themes.
                                     This ensures a valid communication channel for all parties involved in any transactions.
                                 </div>
                             </div>
