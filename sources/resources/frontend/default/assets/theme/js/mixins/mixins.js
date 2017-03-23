@@ -48,10 +48,8 @@ function siteDateFormat(date){
         formatedDate = dd+'/'+mm+'/'+yyyy;
     }
 
-
     return formatedDate;
 }
-
 
 
 var gridMixin = {
@@ -99,7 +97,8 @@ var gridMixin = {
                 if(response.status==422){
                     this.errors = response.body;
                 }
-
+                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
+                document.getElementsByClassName('modal-body')[0].scrollTop=0;
                 window.scrollTo(0, 0);
                 //document.getElementsByClassName("modal-body").scrollTo(0, 0)
             });
@@ -113,12 +112,12 @@ var gridMixin = {
             this.$http.get(url).then((response) => {
 
                 //this.model = response.body.data;
-                if(typeof this.afterEdit == 'function')
+
+                this.$set(this, 'model', response.body.data);
+
+                if(typeof this.afterModelSet == 'function')
                 {
-                    this.afterEdit(response.body.data);
-                }
-                else {
-                    this.$set(this, 'model', response.body.data);
+                    this.afterModelSet(response.body.data);
                 }
 
                 this.showModal = true;
@@ -131,7 +130,7 @@ var gridMixin = {
 
         remove: function(url){
 
-            console.log(url);
+            //console.log(url);
             this.$http.post(url).then((response) => {
                 //success
                 console.log('success => ', response);
@@ -144,7 +143,6 @@ var gridMixin = {
             }, (response) => {
                 //failed
                 console.log('failed => ', response);
-                errors = response.body;
             });
         },
 

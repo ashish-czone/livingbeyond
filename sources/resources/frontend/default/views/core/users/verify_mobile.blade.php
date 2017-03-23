@@ -1,29 +1,49 @@
-@extends('theme.layouts.default')
+@extends('theme.layouts.inner_layout')
 @section('content')
+<template id="verifymob-template">
+    <div class="row">
 
-    <h1><small>Verify OTP</small></h1>
-<div id="verify-mobile">
+        <?php
+        //-- including common side menu
+        echo view('core.users.side_menu');
+        //--
+        ?>
 
-    <div v-if="user">
-        <form method="POST" @submit.prevent="submit">
+        <div class="col-md-9">
+            <section class="form-heading">
+                <h4 class="text-center">Verify OTP</h4>
+            </section>
+            <div v-if="user">
+                <form method="POST" @submit.prevent="submit">
 
-            <div class="input-group">
-                <div class="input-group-addon">
-                    <span class="glyphicon glyphicon-user">Please enter OTP</span>
-                </div>
-                <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.code">
+                    <div class="input-group">
+                        <div class="input-group-addon">
+                            <span class="glyphicon glyphicon-user">Please enter OTP</span>
+                        </div>
+                        <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.code">
 
+                    </div>
+
+                    <button type="submit" class="btn btn-default btn-block">Submit</button>
+                    <form>
             </div>
 
-            <button type="submit" class="btn btn-default btn-block">Submit</button>
-            <form>
-    </div>
+            <div v-else>
+                Invalid Link
+            </div>
+        </div>
 
-    <div v-else>
-        Invalid Link
     </div>
+</template>
+<section>
+    <div class="container" id="verify-mobile">
+        <otp url="<?php echo route("user.mobileVerification") ?>"
+            :user: '<?php echo $user ?>'
+        >
+        </otp>
+    </div>
+</section>
 
-</div>
 
 @stop
 
@@ -32,31 +52,7 @@
     <script>
         new Vue({
             el: '#verify-mobile',
-            data: {
-                user: {!! $user or '' !!},
-                url: '{!! route("user.mobileVerification") !!}',
-                message: '',
-                // array to hold form errors
-                errors: [],
-            },
-            methods: {
-                submit: function () {
-                    this.$http.post(this.url, this.user).then( (response) => {
-                        if(response.body.success){
-                            location.href = response.body.redirectUrl;
-                        }else{
-                            this.$set(this, 'errors', response.data);
-                        }
-
-                    }, (response) => {
-                        // error callback
-                        this.$set(this, 'errors', response.body.message);
-                    })
-                }
-            }
-        })
-
-
+        });
     </script>
 
 @stop

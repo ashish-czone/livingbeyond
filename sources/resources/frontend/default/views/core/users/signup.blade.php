@@ -1,26 +1,23 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
+<template id="signup-template">
+    <div class="row">
 
-<section id="login">
-    <div class="container">
+        <?php
+        //-- including common side menu
+        echo view('core.users.side_menu');
+        //--
+        ?>
+        <div class="col-md-9">
+            <section class="form-heading">
+                <h4 class="text-center">Sign Up </h4>
+            </section>
 
-        <div class="row" id="signup-container">
-
-            <?php
-            //-- including common side menu
-            echo view('core.users.side_menu');
-            //--
-            ?>
-            <div class="col-md-9">
-                <section class="form-heading">
-                    <h4 class="text-center">Sign Up </h4>
-                </section>
-
-                <form method="POST" @submit.prevent="signup" class="form-horizontal">
-                    <fieldset class="padding-fieldset form-background">
-                        <div class="row" v-if="message">
-                            <h6>@{{ message }}</h6>
-                        </div>
+            <form method="POST" @submit.prevent="signup" class="form-horizontal">
+                <fieldset class="padding-fieldset form-background">
+                    <div class="row" v-if="message">
+                        <h6>@{{ message }}</h6>
+                    </div>
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
@@ -64,21 +61,25 @@
                     </div>
 
 
-                            <div class="row">
-                                <div class="col-md-offset-1 col-md-10 margin-top">
-                                    <div class="col-md-offset-3 col-md-9">
-                                        <p class="signin">Already a member<span class="login"><a href="<?php echo route('login');?>" >Sign In</a></span></p>
-                                    </div>
-                                </div>
+                    <div class="row">
+                        <div class="col-md-offset-1 col-md-10 margin-top">
+                            <div class="col-md-offset-3 col-md-9">
+                                <p class="signin">Already a member<span class="login"><a href="<?php echo route('login');?>" >Sign In</a></span></p>
                             </div>
+                        </div>
+                    </div>
 
-                    </fieldset>
+                </fieldset>
 
-                </form>
+            </form>
 
-            </div>
         </div>
-
+    </div>
+</template>
+<section id="login">
+    <div class="container" id="signup-container">
+            <signup url="<?php echo route("registration.store") ?>">
+            </signup>
     </div>
 </section>
 @stop
@@ -88,35 +89,7 @@
     <script>
        var app = new Vue({
             el: '#signup-container',
-            data: {
-                user: {},
-                url: '{!! route("registration.store") !!}',
-                message: '',
-                // array to hold form errors
-                errors: [],
-            },
-            methods: {
-                signup: function () {
-
-                    this.$http.post(this.url, this.user).then( (response) => {
-
-                        if(response.body.success){
-                            this.user = {};
-                            this.message = 'A verification link has been sent to your email, please check.';
-                        //this.message = 'Registration successfull please login';
-                        }else{
-                            this.$set(this, 'errors', response.data);
-                        }
-
-                    }, (response) => {
-                        // error callback
-                        this.$set(this, 'errors', response.body.message);
-                    })
-                }
-            }
-        })
-
-
+        });
     </script>
 
 @stop

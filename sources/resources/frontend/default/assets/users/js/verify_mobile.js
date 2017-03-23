@@ -1,0 +1,26 @@
+Vue.component('otp', {
+   template: "#verifymob-template",
+    props:['url', 'user'],
+    data:function() {
+       return{
+           message: '',
+           // array to hold form errors
+           errors: []
+       }
+    },
+    methods: {
+        submit: function () {
+            this.$http.post(this.url, this.user).then( (response) => {
+                if(response.body.success){
+                    location.href = response.body.redirectUrl;
+                }else{
+                    this.$set(this, 'errors', response.data);
+                }
+
+            }, (response) => {
+                // error callback
+                this.$set(this, 'errors', response.body.message);
+            })
+        }
+    }
+});

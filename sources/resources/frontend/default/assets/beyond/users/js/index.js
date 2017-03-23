@@ -1,0 +1,82 @@
+Vue.component('userdetails',{
+    template: '#userdetails-template',
+    props: ['user', 'saveUrl', 'user_id'],
+    data: function(){
+        return {
+            delete_children: [],
+            delete_confidants: [],
+            errors: {}
+        };
+    },
+    created: function () {
+        this.add_confidant();
+    },
+    methods: {
+        add_child: function(){
+            var child = {user_id: this.user_id, child: ''};
+            this.user.children.push(child);
+        }, // end of add child
+
+        add_confidant: function(){
+            console.log('user id - ',this.user_id);
+            var confidant= {user_id: this.user_id, name: '', email: '', address: '', phone: '', notify_confidant: 'no'};
+            this.user.confidants.push(confidant);
+
+        }, // end of add confidant method
+
+        removeChild: function(id, index){
+            //console.log(id,' - ',index);
+            this.user.children.splice(index, 1);
+
+            if(id)
+            {
+                this.delete_children.push(id);
+            }
+
+        }, //end of removeChild
+
+        removeConfidant: function(id, index){
+            //console.log(id,' - ',index);
+            this.user.confidants.splice(index, 1);
+
+            if(id)
+            {
+                this.delete_confidants.push(id);
+            }
+        }, // removeConfidant
+
+        saveObject: function(){
+            this.errors={}
+
+            this.user.delete_children = this.delete_children;
+            this.user.delete_confidants = this.delete_confidants;
+
+            if(!this.user.confidants.length)
+            {
+                // atleast one confidant is required
+                return false;
+            }
+
+            this.$http.post(this.saveUrl, this.user).then(function(response){
+                // SUCCESS
+                console.log("success= ", response);
+
+                if(response.body.success == 1)
+                {
+                    this.user = response.body.user;
+                }
+
+            }, function(response){
+                // FAILUARE
+                console.log("failed= ", response);
+                if(response.status==422){
+                    this.errors = response.body;
+                }
+                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
+                window.scrollTo(0, 0);
+
+            });
+        }, // end of saveObject
+
+    }// end of methods of vue instance
+});

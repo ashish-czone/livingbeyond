@@ -1,22 +1,18 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
-
-<section id="login">
-    <div class="container">
-
-
-        <div  class="row" id="edit-profile">
-            <?php
-            //-- including common side menu
-            echo view('core.users.side_menu');
-            //--
-            ?>
-            <div class="col-md-9">
-                    <section class="form-heading">
-                        <h4 class="text-center">Update Profile</h4>
-                    </section>
-                <form method="POST" @submit.prevent="editProfile" class="form-horizontal">
-<div class="col-md-12 form-background">
+<template id="editpro-template">
+    <div  class="row">
+        <?php
+        //-- including common side menu
+        echo view('core.users.side_menu');
+        //--
+        ?>
+        <div class="col-md-9">
+            <section class="form-heading">
+                <h4 class="text-center">Update Profile</h4>
+            </section>
+            <form method="POST" @submit.prevent="editProfile" class="form-horizontal">
+                <div class="col-md-12 form-background">
                     <div class="form-group">
                         <label class="control-label col-md-2" for="name">Name:</label>
                         <div class="col-md-10">
@@ -50,63 +46,33 @@
                     </div>
                     <div class="form-group">
                     </div>
-    <div class="col-md-offset-2 col-md-3">
-                    <button type="submit" class="btn btn-default btn-block">Submit</button>
-    </div>
-</div>
+                    <div class="col-md-offset-2 col-md-3">
+                        <button type="submit" class="btn btn-default btn-block">Submit</button>
+                    </div>
+                </div>
 
-                </form>
-            </div>
+            </form>
         </div>
+    </div>
+</template>
+<!--suppress JSAnnotator -->
+<section id="login">
+    <div class="container" id="edit-profile">
+        <editprofile url='<?php echo route('myProfile.update') ?>'
+                        user='<?php echo $user ?>'
+        >
+
+        </editprofile>
     </div>
 </section>
 
 @stop
 
 @section('script')
-<script src="<?php echo asset('frontend/js/mixins/mixins.js'); ?>"></script>
+
     <script>
-
         new Vue({
-            el: '#edit-profile',
-            data: {
-                user: {!! $user !!},
-                formData: new FormData(),
-                url: '{!! route('myProfile.update') !!}',
-                errors: [],
-            },
-            methods: {
-                editProfile: function(){
-                    /*for(var i in this.user){
-                        this.formData.append(i, this.user[i]);
-                    }*/
-
-                    var fd = toFormData(this.user, this.formData);
-
-                    this.$http.post(this.url, fd).then((response) => {
-                        if(response.body.success){
-                            location.href = response.body.redirectUrl;
-                        }else{
-                            this.$set(this, 'errors', response.body.message);
-                        }
-
-                    }, (response) => {
-                        // error callback
-                        this.$set(this, 'errors', response.data);
-                    });
-
-                },
-                onFileChange(e) {
-                    var files = e.target.files || e.dataTransfer.files;
-                    if (!files.length)
-                        return;
-                    this.formData.append('file', files[0]);
-
-                },
-                removeImage: function (e) {
-                    this.$set(this.user, 'file', '');
-                }
-            }
-        })
+            el: '#edit-profile'
+        });
     </script>
 @stop
