@@ -1,4 +1,36 @@
 @import url(http://fonts.googleapis.com/css?family=Lato:300,400,700,900);
+body {
+  position: relative;
+}
+
+pre {
+  tab-size: 8;
+}
+
+@media screen and (max-width: 768px) {
+  .side-collapse-container{
+    width:100%;
+    position:relative;
+    left:0;
+    transition:left .4s;
+  }
+  .side-collapse-container.out{
+    left:200px;
+  }
+  .side-collapse {
+    top:0;
+    bottom:0;
+    left:0;
+    width:200px;
+    position:fixed;
+    overflow:hidden;
+    transition:width .4s;
+    z-index: 10000;
+  }
+  .side-collapse.in {
+    width:0;
+  }
+}
 .video-container {
   position: relative;
   padding-bottom: 56.25%;
