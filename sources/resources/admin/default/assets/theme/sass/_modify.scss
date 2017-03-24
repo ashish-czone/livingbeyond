@@ -1,0 +1,32 @@
+.margin-top{ margin-top:10px;}
+.margin-bottom{ margin-bottom:10px;}
+
+@media only screen and (max-width:991px){
+  .btn.btn-primary{
+    margin-top: 10px;
+  }
+  .btn.btn-primary{
+   margin: 10px;
+
+  }
+
+}
+
+@media only screen and (max-width:580px){
+  .table-responsive{margin-bottom: 0px;}
+  .tabel-date{
+    border: 1px solid #f4f4f4;
+    overflow: auto;
+
+  }
+}
+.modal-container{max-width: 500px;width:auto !important;}
+@media only screen and (max-width:640px) {
+  .modal-wrapper {
+    .modal-container {
+      padding: 10px;
+    }
+  }
+}
+.modal-header{border: 1px solid #e5e5e5;text-align: center;}
+.modal-body{margin:0px!important;border: 1px solid #e5e5e5;}

@@ -1,41 +1,52 @@
 @extends('theme.layouts.default')
 @section('content')
 <template id="admin-list-template">
-    <div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12">
 
-        <div>
-            <a @click.prevent="toggleFilter">Filter</a>
-            <div>
-                <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter">
-                    <p>
-                        <label>Name</label>
-                        <input type="text" name="title" class="form-control" v-model="filter.name" value="">
-                    </p>
-                    <p>
-                        <label>Email</label>
-                        <input type="text" name="title" class="form-control" v-model="filter.email" value="">
-                    </p>
-                    <p>
-                        <button class="btn btn-primary"> Search</button>
-                    </p>
-                </form>
-            </div>
-            <div v-if="this.filterApplied">
-                Filter applied
-                <div v-if="this.filter.name">
-                    @{{ this.filter.name }} <a href="#" @click.prevent="removeFilter('name')">*</a>
-                </div>
-                <div v-if="this.filter.email">
-                    @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
-                </div>
-            </div>
+            <a @click.prevent="toggleFilter" class="btn btn-default pull-right"><span class="glyphicon glyphicon-filter"></span>Filter</a>
 
         </div>
+                <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter" class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-5">
+                                <label class=" control-label col-md-2" for="name">Name:</label>
+                                <div class="col-md-10">
+                                    <input type="text" name="title" class="form-control" v-model="filter.name" value="" placeholder="Name:" id="name">
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="control-label col-md-2" for="email">Email:</label>
+                                <div class="col-md-10">
+                                    <input type="text" name="title" class="form-control" v-model="filter.email" value="" placeholder="Email:" id="email">
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+
+                                    <button class="btn btn-primary"> Search</button>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            <div class="col-md-12">
+                <div v-if="this.filterApplied">
+                    Filter applied
+                    <div v-if="this.filter.name">
+                        @{{ this.filter.name }} <a href="#" @click.prevent="removeFilter('name')">*</a>
+                    </div>
+                    <div v-if="this.filter.email">
+                        @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
+                    </div>
+                </div>
+            </div>
 
         <!-- /.box-header -->
         <div class="box-body">
-
-            <table class="table table-bordered">
+<div class="tabel-date">
+            <table class="table table-bordered table-responsive">
                 <tbody>
                 <tr>
                     <th>Name</th>
@@ -63,9 +74,11 @@
                 </tr>
                 </tbody>
             </table>
+            </div>
         </div>
 
         <!-- use the modal component, pass in the prop -->
+        <div class="col-md-12">
         <modal v-if="showModal" @close="showModal = false">
             <!--
               you can use custom content here to overwrite
@@ -130,6 +143,7 @@
                 </div>
             </div>
         </modal>
+        </div>
 
     </div>
 </template>
