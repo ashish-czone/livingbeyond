@@ -140,9 +140,9 @@
                             <label class="control-label col-md-4">Add to 'The Epilogue':</label>
                             <div class="col-md-8">
                                 <label class="radio-inline" for="yes">
-                                    <input type="radio" v-model="document.epilouge" value="yes" id="yes">Yes</label>
+                                    <input type="radio" v-model="document.epilogue" value="yes" id="yes">Yes</label>
                                 <label class="radio-inline" for="no">
-                                    <input type="radio" v-model="document.epilouge" value="no" id="no">No
+                                    <input type="radio" v-model="document.epilogue" value="no" id="no">No
                                 </label>
                             </div>
                         </div>

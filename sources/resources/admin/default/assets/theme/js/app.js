@@ -20,6 +20,11 @@ const app = new Vue({
 });
 */
 
+require('../../../../../lib/js/main');
+
+Vue.component('modal', {
+    template: '#modal-template'
+})
 
 require('../../core/authorization/js/main');
 require('./main');
@@ -31,5 +36,8 @@ require('../../core/authorization/roles/js/index');
 require('../../core/notifications/js/index');
 require('../../core/users/js/login');
 require('../../core/users/js/list');
-
+require('../../projects/js/index');
+require('../../subscriptions/js/index');
+require('../../subscriptions/js/subscription_types');
+require('../../ticket/js/index')
 

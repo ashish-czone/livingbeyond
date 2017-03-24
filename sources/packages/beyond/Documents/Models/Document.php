@@ -19,7 +19,7 @@
                                 'type',
                                 'title',
                                 'owner_id',
-                                'epilouge',
+                                'epilogue',
                                 'created_by',
                                 'updated_by'];
 

@@ -14,12 +14,15 @@ Vue.component('admindocument',{
             message:''
         }
     },
+    created: function(){
+        console.log(this.documentTypes);
+    },
 methods:{
     showPopUp: function(){
         this.clearProps()
         this.modalTitle="Add Document";
         this.showModal=true;
-        this.document={epilouge: 'yes'};
+        this.document={epilogue: 'yes'};
         this.errors={type:'',title:'',file:''};
     },//end of showPopUp
 
@@ -38,7 +41,6 @@ methods:{
                 if(response.body.message)
                 {
                     this.message=response.body.message;
-                    return true;
                 }
                 //console.log(response.body.document);
                 if(response.body.success==1)
@@ -155,7 +157,7 @@ methods:{
     {
         this.showModal = false
         this.formData=new FormData()
-        //this.document={epilouge: '',user:'',type:'',title:'',file_path:'',created_name:'',updated_name:''}
+        //this.document={epilogue: '',user:'',type:'',title:'',file_path:'',created_name:'',updated_name:''}
         this.errors={type:'',title:'',file:''}
         index:''
         this.modalTitle=''

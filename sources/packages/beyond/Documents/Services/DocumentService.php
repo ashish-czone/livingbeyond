@@ -67,7 +67,7 @@
 
         protected function getBaseQuery()
         {
-            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilouge', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilogue', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
                     ->leftJoin('media',function($join){
                         $join->on('media.uploadable_id', '=', 'documents.document_id');
                         $join->on('media.collection', '=', 'documents.type');

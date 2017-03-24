@@ -201,9 +201,9 @@
     <script>
 
         // register modal component
-        Vue.component('modal', {
+        /*Vue.component('modal', {
             template: '#modal-template'
-        })
+        })*/
 
         new Vue({
             el: '#users-grid',
