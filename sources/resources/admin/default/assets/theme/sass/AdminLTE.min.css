@@ -208,12 +208,11 @@ a:hover, a:active, a:focus {
 
 .main-header .navbar-custom-menu, .main-header .navbar-right {
     float: right;
-.nav.navbar-nav{padding-left: 0px;line-height: 20px;
-.navbar-nav > li{position: relative;}
+.nav.navbar-nav{padding-left: 0px;margin: 0px;}
 .navbar .nav > li > a{padding: 15px;}
 
 }
-}
+
 
 @media (max-width: 991px) {
     .main-header .navbar-custom-menu a, .main-header .navbar-right a {
@@ -1132,7 +1131,7 @@ a:hover, a:active, a:focus {
 .navbar-nav > .user-menu > .dropdown-menu > li.user-header {
     height: 175px;
     padding: 10px;
-    text-align: center
+    text-align: center;
 }
 
 .navbar-nav > .user-menu > .dropdown-menu > li.user-header > img {
@@ -1185,7 +1184,7 @@ a:hover, a:active, a:focus {
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer {
     background-color: #f9f9f9;
-    padding: 10px
+    padding: 15px
 }
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer:before, .navbar-nav > .user-menu > .dropdown-menu > .user-footer:after {
@@ -1198,7 +1197,7 @@ a:hover, a:active, a:focus {
 }
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn-default {
-    color: #666666
+    color: #666666; text-decoration: none;padding: 5px;
 }
 
 @media (max-width: 991px) {
@@ -1277,13 +1276,13 @@ a:hover, a:active, a:focus {
 }
 
 .navbar-custom-menu > .navbar-nav > li {
-    position: relative
+    position: relative; list-style: none;
 }
 
 .navbar-custom-menu > .navbar-nav > li > .dropdown-menu {
     position: absolute;
     right: 0;
-    left: auto
+    left: auto; list-style: none;
 }
 
 @media (max-width: 991px) {

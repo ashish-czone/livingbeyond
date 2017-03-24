@@ -579,14 +579,10 @@ a:hover, a:active, a:focus {
 
 .main-header .navbar-custom-menu .nav.navbar-nav, .main-header .navbar-right .nav.navbar-nav {
   padding-left: 0px;
-  line-height: 20px;
+  margin: 0px;
 }
 
-.main-header .navbar-custom-menu .nav.navbar-nav .navbar-nav > li, .main-header .navbar-right .nav.navbar-nav .navbar-nav > li {
-  position: relative;
-}
-
-.main-header .navbar-custom-menu .nav.navbar-nav .navbar .nav > li > a, .main-header .navbar-right .nav.navbar-nav .navbar .nav > li > a {
+.main-header .navbar-custom-menu .navbar .nav > li > a, .main-header .navbar-right .navbar .nav > li > a {
   padding: 15px;
 }
 
@@ -1524,7 +1520,7 @@ a:hover, a:active, a:focus {
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer {
   background-color: #f9f9f9;
-  padding: 10px;
+  padding: 15px;
 }
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer:before, .navbar-nav > .user-menu > .dropdown-menu > .user-footer:after {
@@ -1538,6 +1534,8 @@ a:hover, a:active, a:focus {
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn-default {
   color: #666666;
+  text-decoration: none;
+  padding: 5px;
 }
 
 @media (max-width: 991px) {
@@ -1624,12 +1622,14 @@ a:hover, a:active, a:focus {
 
 .navbar-custom-menu > .navbar-nav > li {
   position: relative;
+  list-style: none;
 }
 
 .navbar-custom-menu > .navbar-nav > li > .dropdown-menu {
   position: absolute;
   right: 0;
   left: auto;
+  list-style: none;
 }
 
 @media (max-width: 991px) {
@@ -5493,6 +5493,10 @@ table.text-center, table.text-center td, table.text-center th {
 
 .skin-blue .main-header .navbar .nav > li > a {
   color: #fff;
+  list-style: none;
+  padding: 15px;
+  display: block;
+  text-decoration: none;
 }
 
 .skin-blue .main-header .navbar .nav > li > a:hover, .skin-blue .main-header .navbar .nav > li > a:active, .skin-blue .main-header .navbar .nav > li > a:focus, .skin-blue .main-header .navbar .nav .open > a, .skin-blue .main-header .navbar .nav .open > a:hover, .skin-blue .main-header .navbar .nav .open > a:focus, .skin-blue .main-header .navbar .nav > .active > a {
