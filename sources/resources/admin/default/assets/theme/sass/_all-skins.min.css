@@ -21,9 +21,9 @@
 }
 
 .skin-blue .main-header .navbar .sidebar-toggle {
-    color: #fff
+    color: #fff; text-decoration: none;line-height: 20px;
 }
-
+.sr-only{ display: none;}
 .skin-blue .main-header .navbar .sidebar-toggle:hover {
     background-color: #367fa9
 }
@@ -74,7 +74,8 @@
 }
 
 .skin-blue .sidebar-menu > li > a {
-    border-left: 3px solid transparent
+    border-left: 3px solid transparent;
+    text-decoration: none;font-size: 14px;
 }
 
 .skin-blue .sidebar-menu > li:hover > a, .skin-blue .sidebar-menu > li.active > a {
@@ -85,19 +86,19 @@
 
 .skin-blue .sidebar-menu > li > .treeview-menu {
     margin: 0 1px;
-    background: #2c3b41
+    background: #2c3b41;
 }
 
 .skin-blue .sidebar a {
-    color: #b8c7ce
+    color: #b8c7ce; text-decoration: none;
 }
 
 .skin-blue .sidebar a:hover {
-    text-decoration: none
+    text-decoration: none;
 }
 
 .skin-blue .treeview-menu > li > a {
-    color: #8aa4af
+    color: #8aa4af;
 }
 
 .skin-blue .treeview-menu > li.active > a, .skin-blue .treeview-menu > li > a:hover {

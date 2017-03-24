@@ -21,7 +21,7 @@ body {
     font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-weight: 400;
     overflow-x: hidden;
-    overflow-y: auto
+    overflow-y: auto;margin:0;
 }
 
 .wrapper {
@@ -207,7 +207,12 @@ a:hover, a:active, a:focus {
 }
 
 .main-header .navbar-custom-menu, .main-header .navbar-right {
-    float: right
+    float: right;
+.nav.navbar-nav{padding-left: 0px;line-height: 20px;
+.navbar-nav > li{position: relative;}
+.navbar .nav > li > a{padding: 15px;}
+
+}
 }
 
 @media (max-width: 991px) {
@@ -280,11 +285,11 @@ a:hover, a:active, a:focus {
     font-size: 20px;
     line-height: 50px;
     text-align: center;
-    width: 230px;
+    width: 200px;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     padding: 0 15px;
     font-weight: 300;
-    overflow: hidden
+    overflow: hidden;text-decoration: none;
 }
 
 .main-header .logo .logo-lg {
