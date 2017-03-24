@@ -104,10 +104,10 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-4">The Epilouge</label>
+                                <label class="control-label col-md-4">The epilogue</label>
                                 <div class="col-md-8">
-                                    <input type="radio" v-model="document.epilouge" value="yes">Yes
-                                    <input type="radio" v-model="document.epilouge" value="no">No
+                                    <input type="radio" v-model="document.epilogue" value="yes">Yes
+                                    <input type="radio" v-model="document.epilogue" value="no">No
                                 </div>
                             </div>
 
@@ -175,7 +175,7 @@
         <admindocument path='<?php echo asset("/storage") ?>'
                         :users='<?php echo json_encode($users) ?>'
                        :documents='<?php echo json_encode($documents) ?>'
-                       document-types='<?php echo json_encode($documentTypes) ?>'
+                       :document-types='<?php echo json_encode($documentTypes) ?>'
                        :image='<?php echo json_encode($mediaTypes) ?>'
                        save-url='<?php echo route("admin.documents.store") ?>'
                        edit-url='<?php echo route("admin.documents.edit", "DOCUMENT") ?>'

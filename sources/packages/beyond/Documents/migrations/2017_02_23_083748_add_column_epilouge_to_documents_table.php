@@ -14,7 +14,7 @@ class AddColumnEpilougeToDocumentsTable extends Migration
     public function up()
     {
         Schema::table('documents', function ($table) {
-            $table->string('epilouge',3)->after('owner_id')->nullable();
+            $table->string('epilogue',3)->after('owner_id')->nullable();
 
         });
     }
@@ -27,7 +27,7 @@ class AddColumnEpilougeToDocumentsTable extends Migration
     public function down()
     {
         Schema::table('documents', function ($table) {
-            $table->dropColumn('epilouge');
+            $table->dropColumn('epilogue');
         });
     }
 }

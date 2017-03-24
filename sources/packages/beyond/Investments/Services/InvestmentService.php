@@ -341,7 +341,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                         'type' => DocumentService::TYPE_OTHER,
                         'title' => $data['file_titles'][$key] ? $data['file_titles'][$key] : $file->getClientOriginalName(),
                         'owner_id' => $data['owner_id'],
-                        'epilouge' => $data['epilouge'],
+                        'epilogue' => $data['epilogue'],
                         'created_by' => $data['created_by'],
                         'updated_by' => $data['updated_by'],
                         'file' => $file,

@@ -56,25 +56,25 @@
         {
             $updates = $documentUpdateRequest->all();
 
-            $aboutToUpdate=[
+           /* $aboutToUpdate=[
                 'type'          => $updates['type'],
                 'title'         => $updates['title']
-            ];
+            ];*/
 
-            if(isset($updates['file']))
+            /*if(isset($updates['file']))
             {
                 $aboutToUpdate['file']=$updates['file'];
-            }
+            }*/
 
             if(isset($updates['user']))
             {
                 // only for admin case
-                $aboutToUpdate['owner_id'] = $updates['user'];
+                $updates['owner_id'] = $updates['user'];
             }
-            $aboutToUpdate['updated_by'] = \Auth::id();
+            $updates['updated_by'] = \Auth::id();
 
 
-            $document = $this->_documentService->updateDocument($document->document_id,  $aboutToUpdate);
+            $document = $this->_documentService->updateDocument($document->document_id,  $updates);
             $document['meta_data'] = json_decode($document['meta_data']);
             // image meta data string to json
 
