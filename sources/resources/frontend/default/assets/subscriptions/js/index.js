@@ -1,0 +1,28 @@
+Vue.component('subscription',{
+    template: '#subscription-template',
+    props: ['user', 'subscriptionTypes', 'url'],
+    data:function() {
+        return {
+            // array to hold form errors
+            errors: {}
+        }
+    },
+    methods: {
+        subscribe: function () {
+            this.$http.post(this.url, this.user).then( (response) => {
+                console.log(response);
+                if(response.body.success){
+                    location.href = response.body.redirect_url;
+                }else{
+                    this.$set(this, 'errors', response.body);
+                }
+
+            }, (response) => {
+                // error callback
+                console.log('fail ',response);
+                this.$set(this, 'errors', response.body);
+                window.scrollTo(0, 0);
+            })
+        }
+    }
+});

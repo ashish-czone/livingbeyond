@@ -67,7 +67,6 @@ class UsersController extends FrontendController
 
     public function changePassword()
     {
-
         return view('core.users.change_password');
     }
 

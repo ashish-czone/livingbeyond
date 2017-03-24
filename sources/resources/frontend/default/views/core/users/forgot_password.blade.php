@@ -1,21 +1,19 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
-<section id="login">
-    <div class="container">
+<template id="forgot-template">
+    <div class="row">
+        <?php
+        //-- including common side menu
+        echo view('core.users.side_menu');
+        //--
+        ?>
 
-        <div class="row" id="forgot-password">
-            <?php
-            //-- including common side menu
-            echo view('core.users.side_menu');
-            //--
-            ?>
-
-            <div class="col-md-9">
-                <section class="form-heading">
-                    <h4 class="text-center">RESET PASSWORD</h4>
-                </section>
-                <form method="POST" @submit.prevent="submit" class="form-horizontal">
-                    <fieldset class="padding-fieldset form-background">
+        <div class="col-md-9">
+            <section class="form-heading">
+                <h4 class="text-center">RESET PASSWORD</h4>
+            </section>
+            <form method="POST" @submit.prevent="submit" class="form-horizontal">
+                <fieldset class="padding-fieldset form-background">
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
@@ -32,10 +30,14 @@
                             </div>
                         </div>
                     </div>
-                    </fieldset>
-                </form>
-            </div>
+                </fieldset>
+            </form>
         </div>
+    </div>
+</template>
+<section id="login">
+    <div class="container" id="forgot-password">
+        <forgotpwd url="<?php echo route("user.forgotPassword") ?>"></forgotpwd>
     </div>
 
 </section>
@@ -46,32 +48,7 @@
     <script>
         new Vue({
             el: '#forgot-password',
-            data: {
-                user: {},
-                url: '{!! route("user.forgotPassword") !!}',
-                message: '',
-                // array to hold form errors
-                errors: [],
-            },
-            methods: {
-                submit: function () {
-                    this.$http.post(this.url, this.user).then( (response) => {
-                        if(response.body.success){
-                            this.user = {};
-                            this.message = 'Please check your email.'
-                        }else{
-                            this.message = response.body.message;
-                        }
-
-                    }, (response) => {
-                        // error callback
-                        this.$set(this, 'errors', response.body.message);
-                    })
-                }
-            }
         })
-
-
     </script>
 
 @stop

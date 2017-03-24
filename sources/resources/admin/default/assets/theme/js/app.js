@@ -21,8 +21,15 @@ const app = new Vue({
 */
 
 
-require('../../core/js/main');
+require('../../core/authorization/js/main');
 require('./main');
-require('../../authorization/admin/js/main');
-require('../../users/admin/js/main');
-require('../../notifications/admin/js/main');
+//require('../../authorization/admin/js/main');
+require('../../users/js/main');
+require('../../notifications/js/main');
+require('../../beyond/documents/js/index');
+require('../../core/authorization/roles/js/index');
+require('../../core/notifications/js/index');
+require('../../core/users/js/login');
+require('../../core/users/js/list');
+
+

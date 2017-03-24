@@ -17,8 +17,18 @@ Vue.component('modal', {
 })
 //---
 require('../../beyond/documents/js/index');
-
-
+require('../../beyond/consultants/js/index');
+require('../../beyond/finclosure/js/index');
+require('../../beyond/users/js/index');
+require('../../subscriptions/js/index');
+require('../../core/users/js/change_password');
+require('../../core/users/js/edit_profile');
+require('../../core/users/js/forgot_password');
+require('../../core/users/js/login');
+require('../../core/users/js/password_reset');
+require('../../core/users/js/signup');
+require('../../core/users/js/verify_mobile');
+require('../../core/authorization/roles/js/index');
 //
 // Vue.component('todo-item', {
 //     template: '<li>This is a todo</li>'

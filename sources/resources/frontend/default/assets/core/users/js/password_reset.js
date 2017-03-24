@@ -1,0 +1,27 @@
+Vue.component('resetpwd', {
+    template: "#resetpassword-template",
+    props:['url', 'user'],
+    data: function(){
+        return {
+            message: '',
+            // array to hold form errors
+            errors: []
+        }
+    },
+    methods: {
+        submit: function () {
+            this.$http.post(this.url, this.user).then( (response) => {
+                if(response.body.success){
+                    this.user = {};
+                    this.message = 'Password reset successfully, please login.';
+                }else{
+                    this.message = response.body.message;
+                }
+
+            }, (response) => {
+                // error callback
+                this.$set(this, 'errors', response.body.message);
+            })
+        }
+    }
+});

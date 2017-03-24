@@ -1,16 +1,12 @@
 @extends('theme.layouts.login_signup')
 @section('content')
 
-<div class="login-box">
-    <div class="login-logo">
-        <b>Living</b>beyond
-    </div>
-    <!-- /.login-logo -->
-    <div class="login-box-body" id="login-box">
+<template id="admin-login-template">
+    <div>
         <p class="login-box-msg">Sign in to start your session</p>
 
         <form method="POST" @submit.prevent="login">
-        <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
+            <div class="alert alert-danger js-error" style="display: none; text-align: left;font-size: 13px;"></div>
             <div class="form-group has-feedback">
                 <input type="text" name="email" class="form-control" placeholder="Email" v-model="user.email">
                 <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
@@ -42,6 +38,18 @@
         <a href="<?php echo route('user.forgotPassword'); ?>">I forgot my password</a><br>
 
     </div>
+</template>
+
+<div class="login-box">
+    <div class="login-logo">
+        <b>Living</b>beyond
+    </div>
+    <!-- /.login-logo -->
+   <div class="login-box-body" id="login-box">
+       <adminlogin url="<?php echo route("admin.login") ?>">
+
+       </adminlogin>
+   </div>
     <!-- /.login-box-body -->
 </div>
 
@@ -52,28 +60,7 @@
     <script>
 
         new Vue({
-            el: '#login-box',
-            data: {
-                user: {},
-                url: '{!! route("admin.login") !!}',
-                // array to hold form errors
-                errors: [],
-            },
-            methods: {
-                login: function () {
-                    this.$http.post(this.url, this.user).then( (response) => {
-                        if(response.body.success){
-                            location.href = response.body.redirect_url;
-                        }else{
-                            this.$set(this, 'errors', response.data);
-                        }
-
-                    }, (response) => {
-                        // error callback
-                        this.$set(this, 'errors', response.body.message);
-                    })
-                }
-            }
+            el: '#login-box'
         })
 
 
