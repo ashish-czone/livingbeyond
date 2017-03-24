@@ -22067,7 +22067,7 @@ pre {
     left: 200px;
   }
   .side-collapse {
-    top: 63px;
+    top: 0px;
     bottom: 0;
     left: 0;
     width: 200px;
@@ -23841,13 +23841,16 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
 }
 
 @media only screen and (max-width: 768px) {
+  .inner-layout-style .navbar-inverse .navbar-collapse {
+    border: none;
+  }
   .inner-layout-style .navbar-inverse {
-    background-color: rgba(249, 179, 111, 0.22);
+    background-color: #ccf3d2;
   }
   .inner-layout-style .navbar-inverse .navbar-nav li {
     padding: 10px 15px 10px 15px;
     font-size: 15px;
-    border-bottom: 1px solid rgba(236, 189, 142, 0.55);
+    border-bottom: 1px solid #a9d6b0;
   }
   .inner-layout-style .navbar-inverse .navbar-nav li a {
     padding: 0;

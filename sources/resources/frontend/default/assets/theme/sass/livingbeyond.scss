@@ -350,9 +350,10 @@ section#about.about-us .about-item.text-left-faq .panel-heading{cursor: pointer;
 
 @media only screen and (max-width:768px) {
     .inner-layout-style {
+        .navbar-inverse .navbar-collapse{border: none;}
         .navbar-inverse {
-            background-color: rgba(249, 179, 111, 0.22);
-            .navbar-nav li{padding: 10px 15px 10px 15px;font-size: 15px;border-bottom: 1px solid rgba(236, 189, 142, 0.55);}
+            background-color: rgb(204, 243, 210);
+            .navbar-nav li{padding: 10px 15px 10px 15px;font-size: 15px;border-bottom: 1px solid #a9d6b0;}
             .navbar-nav li a{padding:0;}
             .navbar-nav li li{padding:10px 10px 0px 25px;font-size: 14px;border: none;}
             .navbar-nav > li > a { color: #666666;

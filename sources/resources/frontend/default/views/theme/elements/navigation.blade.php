@@ -31,11 +31,11 @@ $user_details = \Auth::user();
             </div>
             <!-- Brand and toggle get grouped for better mobile display -->
             <div class="navbar-header">
-                <button data-toggle="collapse-side" data-target=".side-collapse" data-target-2=".side-collapse-container" type="button" class="navbar-toggle pull-left"><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
+                <button data-toggle="collapse-side" data-target=".side-collapse" data-target-2=".side-collapse-container" type="button" class="navbar-toggle pull-left"><span class="fa fa-bars fa-lg"></span></button>
                 <a class="navbar-brand" href="<?php echo route('home'); ?>">
                     <img src="<?php echo asset('frontend/images/freeze/logo.png');?>" alt="" class="logo">
                 </a>
-                <!--<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+               <!-- <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
                     <span class="fa fa-bars fa-lg"></span>
                 </button>-->
             </div>
