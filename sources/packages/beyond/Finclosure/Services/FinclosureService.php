@@ -151,7 +151,7 @@
                     $this->saveNominee($data);
                     break;
             }
-            $data = $this->getAccountByFinancialId($finclosureAccount->financial_account_id);
+            $data = $this->getAccountByFinancialId( $financialAccount->financial_account_id);
             return $data[0];
         }
 

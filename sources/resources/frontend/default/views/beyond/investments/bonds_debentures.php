@@ -73,25 +73,25 @@
             </div>
 
 
-            <div v-for="(certi,index) in model.certificates">
-                <div class="form-group">
+
+            <div class="form-group">
                     <label class="control-label col-md-3" for="certificatedeposit">
                         Certificate/Deposit No.:
                     </label>
                     <div class="col-md-9">
                         <input type="hidden" class="form-control" name="certificatedeposit"  id="certificatedeposit" placeholder="Certificate/ Deposit No.:">
-                        <input type="text" v-model="model.corporate_deposit.certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
+                        <input type="text" v-model="model.bond_debenture.certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
                     </div>
                 </div>
 
-                <div class="form-group">
+            <div class="form-group">
                     <label class="control-label col-md-3" for="certificateamount">
                         Certificate Amount:
                     </label>
                     <div class="col-md-9">
                         <div class="input-group">
                             <input type="hidden" class="form-control form-add" name="certificateamount" id="certificateamount">
-                            <input type="text" v-model="model.corporate_deposit.amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
+                            <input type="text" v-model="model.bond_debenture.amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
 
                         <!--<span class="input-group-btn">
                                 <button v-if="index==(model.certificates.length-1)" @click="addRow('certificates', {certificate_number: '', amount: ''})" type="button" class="btn btn-default btn-adddetail">
@@ -106,7 +106,7 @@
                     </div>
 
                 </div>
-            </div>
+
             <div class="form-group">
                 <label class="control-label col-md-3" for="nameofdepositholder">
                     Name of Deposit Holder:
@@ -120,7 +120,7 @@
                     Date of Booking:
                 </label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.bond_debenture.booking_date" id="dateofbooking" placeholder="Date of Booking:" class="form-control">
+                    <input type="date" v-model="model.bond_debenture.booking_date" id="dateofbooking" placeholder="Date of Booking:" class="form-control">
                 </div>
             </div>
             <div class="form-group">
@@ -128,7 +128,7 @@
                     Date of Maturity:
                 </label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.bond_debenture.maturity_date" id="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
+                    <input type="date" v-model="model.bond_debenture.maturity_date" id="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
                 </div>
             </div>
 

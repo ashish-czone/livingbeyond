@@ -17,7 +17,9 @@ var appMaster = {
         // Smooth Scrolling
         $('a[href*="#"]:not([href="#carousel-example-generic"])').click(function() {
             if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
-
+                if(!this.hash){
+                    return false;
+                }
                 var target = $(this.hash);
                 target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
                 if (target.length) {

@@ -10,7 +10,7 @@ require('./bootstrap');
 require('../../../../../lib/js/main');
 require('./main');
 
-require('./mixins/mixins');
+
 //---
 Vue.component('modal', {
     template: '#modal-template'
@@ -29,6 +29,7 @@ require('../../core/users/js/password_reset');
 require('../../core/users/js/signup');
 require('../../core/users/js/verify_mobile');
 require('../../core/authorization/roles/js/index');
+require('../../beyond/investments/js/index');
 //
 // Vue.component('todo-item', {
 //     template: '<li>This is a todo</li>'

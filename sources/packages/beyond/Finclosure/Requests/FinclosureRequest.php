@@ -13,11 +13,9 @@
             {
                 case 'bank_account':
                     return [
-                        'bank_account.name'              =>  'required|min:3',
-                        'bank_account.contact'           =>  'required|digits:10',
+                        'bank_account.name'              =>  'required',
                         'account_number'                 =>  'required|min:8|numeric',
                         'holder_name'                    =>  'required|min:3',
-                        'bank_account.account_type'      =>  'required',
                         'joint_account_holders.*.name'   =>  'required',
                         'nominees.*.name'                =>  'required'
                     ];

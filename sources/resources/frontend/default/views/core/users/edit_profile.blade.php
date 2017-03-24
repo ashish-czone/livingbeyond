@@ -44,7 +44,29 @@
                             </label>
                         </div>
                     </div>
+
                     <div class="form-group">
+                        <label for="oldpassword" class="col-md-2 control-label" form="oldpassword">Old Password</label>
+
+                        <div class="col-md-10">
+                            <input id="oldpassword" type="password" class="form-control" name="oldpassword" v-model="user.oldpassword">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="col-md-2 control-label" form="password">Password</label>
+
+                        <div class="col-md-10">
+                            <input id="password" type="password" class="form-control" name="password" v-model="user.password">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password-confirm" class="col-md-2 control-label" form="confirmpassword">Confirm Password</label>
+                        <div class="col-md-10">
+                            <input id="confirmpassword" type="password" class="form-control" name="password_confirmation" v-model="user.password_confirmation">
+
+                        </div>
                     </div>
                     <div class="col-md-offset-2 col-md-3">
                         <button type="submit" class="btn btn-default btn-block">Submit</button>

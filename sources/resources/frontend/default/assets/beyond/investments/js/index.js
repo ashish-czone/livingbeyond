@@ -1,0 +1,251 @@
+var mixins = require('../../../theme/js/mixins/mixins');
+
+defaultModel = function()
+{
+    return {
+        file_titles:[{title:''}],
+        delete_documents: [],
+        // above obj will help to remove attached documents with investment
+        notes:'',
+        investment_type: '',
+        fixed_deposit :{
+            bank_name:'',
+        }
+        ,
+        corporate_deposit:{
+
+        }
+        ,
+        bond_debenture:{
+        }
+        ,
+        recurring_deposit:{
+            bank_name:'',
+        }
+        ,
+        equity_shares_listed:{
+            demat_account_number: ''
+        }
+        ,
+        equity_shares_unlisted:{
+        }
+        ,
+        mutual_fund:{
+        }
+        ,
+        credit_card:{
+            issuer_bank:''
+        }
+        ,
+        loan_given:{
+            interest_calculation_method:'simple',
+            rate_pa_pm
+                :
+                'pm'
+        }
+        ,
+        loan_taken:{
+            interest_calculation_method:'simple',
+            rate_pa_pm
+                :
+                'pm'
+        }
+        ,
+        insurance_product:{
+            service_provider_personnel:'',
+        }
+        ,
+        nps:{
+        }
+        ,
+        pf:{
+            pf_type:''
+        }
+        ,
+        nsc:{
+        }
+        ,
+        other:{
+        }
+        ,
+        delete_nominees:[],
+        nominees : [{name: ''}],
+        mode :
+        {
+            mode_type: 'online', financial_account
+            :
+            '0', consultant
+            :
+            '0', stored_other
+            :
+            '', online_account_type
+            :
+            '',
+            physical_account_type
+                :
+                ''
+        }
+        ,
+
+
+    };
+};
+
+Vue.component('investments', {
+    mixins: [mixins.gridMixin],
+    template:"#investments-template",
+    props:['path', 'investmentTypes', 'banks', 'lockers', 'consultants', 'demats', 'mutual_funds', 'saveUrl', 'editUrl', 'updateUrl', 'deleteUrl', 'loadInvestmentsOfTypeUrl'],
+    data: function(){
+        return{
+            form_data: new FormData(),
+            bankName: '',
+            showModal: false,
+            modalTitle: '',
+            index:'',
+            errors:{},
+            modelList: [],
+            model: defaultModel(),
+            defaultModel: defaultModel,
+            investmentSelector:'',
+            tableHeaders: {
+                fixed_deposit:{bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount', maturity_date: 'Maturity Date'},
+                corporate_deposit:{corporate_name: 'Company Name', certificate_number: 'Deposit No.', amount:'Amount',  maturity_date: 'Maturity Date'},
+                bond_debenture:{
+                    bond_debenture_name: 'Name Of The Company', holder_name: "Name Of Account Holder", certificate_number: 'Deposit No.', amount:'Amount', maturity_date: 'Maturity Date'
+                },
+                recurring_deposit:{
+                    bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'
+                },
+                equity_shares_listed:{
+                    demat_account_no: 'Demat A/c No', depository_participant: 'DP Name', share_name: 'Name Of Share', number_of_shares_held: 'No Of Shares Held'
+                },
+                equity_shares_unlisted:{
+                    company_name: 'Name of the Company', corporate_identification_number: 'Company CIN', number_of_shares_held:'No of Shares Held', share_certificate_number:'Share Certificate Nos'
+                },
+                mutual_fund:{
+                    fund_house_name:'Fund House Name', scheme_name: 'Scheme', units_held: 'Units Held'
+                },
+                credit_card:{
+                    issuer_bank:'Issuer Bank', credit_card_number: 'Card Number',  card_type: 'Type'
+                },
+                loan_given:{
+                    borrower_name:'Borrower Name', amount_due:'Amount Due', witness: 'Witness'
+                },
+                loan_taken:{
+                    lender_name:'Lender Name', amount_due:'Amount Due', witness: 'Witness'
+                },
+                insurance_product:{
+                    insurance_company_name: 'Name of the Insurance Co',policy_name: 'Policy Name', policy_number:'Policy Number', insured_name: 'Insured Name', sum_assured: 'Sum Assured'
+                },
+                nps:{holder_name: 'Name Of Account Holder', permanent_retirement_account_number: 'PRAN', pension_fund_manager: 'Fund Manager' },
+                pf:{
+                    holder_name: 'Name Of Account Holder', pf_membership_number: 'PF Membership No.', 	pf_type: 'PF Type'
+                },
+                nsc:{ holder_name: 'Name Of Account Holder', certificate_number:'Certificate No.', amount: 'Amount'},
+                other:{investor_name: 'Investor Name', type_of_investment: 'Investment Type', date_of_maturity: 'Maturity Date'}
+            }
+        }
+    },
+
+
+    methods: {
+        saveInvestment: function(investment_id){
+
+            if(this.model.investment_type)
+            {
+                url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
+                //var obj = this.removeEmpty();
+
+                let formData = this.toFormData(this.model);
+
+                if(this.$refs.fileInput)
+                {
+                    for(var i = 0; i < this.$refs.fileInput.length; i++){
+                        //console.log(this.$refs.fileInput[i].files);
+                        if(this.$refs.fileInput[i].files.length){
+                            formData.append('image['+i+']', this.$refs.fileInput[i].files[0]);
+                            formData.append('file_titles['+i+']', this.model.file_titles[i].title);
+                        }
+                    }
+                }
+
+                //return 0;
+                this.save(url, formData);
+            }
+            else {
+                console.log('Please select investment type first');
+            }
+        }, //save investment end
+
+        callShowPopUp: function(){
+            this.modalTitle = 'Add Investment';
+            this.showPopUp();
+        },
+
+        formatDate: function(date){
+            return this.siteDateFormat(date);
+        },
+
+        confirmDelete: function(index){
+            this.index=index;
+            this.modalTitle="Delete Investment";
+            this.showModal=true;
+        },//end of confirmDelete
+
+        deleteInvestment: function(){
+            var investment_id = this.modelList[this.index].investment_id;
+            var url = investment_id ? this.routeUrl(this.deleteUrl, {INVESTMENT_ID: investment_id}) : '';
+            this.remove(url);
+        },
+
+        editInvestment: function(params, index){
+
+            this.modalTitle = 'Edit Investment';
+            this.edit(this.editUrl, params, index);
+        },
+
+        afterModelSet: function(data){
+            /*
+             this method fill values in model for 'mode, nominees, notes' so that it show fields with check or loop
+             this method is getting called by mixings edit method if available in methods mixin will call it automatically otherwise it is optional
+             */
+
+            var obj = defaultModel();
+
+            this.$set(this.model, 'mode', data.mode ? data.mode : obj.mode);
+
+            this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
+
+            this.$set(this.model, 'file_titles', [{title:''}] );
+
+        },
+
+        loadInvestment: function(){
+
+            this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
+            var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
+            if(url)
+            {
+                this.$http.get(url).then((response) => {
+                    //success
+                    //console.log('success: ', response);
+                    if(response.body.success==1)
+                    {
+                        this.$set(this, 'modelList', response.body.data);
+                    }
+                },(response) => {
+                    //failed
+                    console.log('fail: ', response);
+                });
+            }
+        },
+
+        setFinancialAccount: function(modelObj, eve){
+            //console.log(eve.target.value, ' - ', modelObj);
+            modelObj.financial_account = eve.target.value;
+
+        },
+
+}
+
+});

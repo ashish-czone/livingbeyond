@@ -237,15 +237,11 @@
         template: '#modal-template'
     })*/
 
-   var gridComponent = Vue.extend({
-       mixins: [gridMixin]
-   });
 
-    var app = new gridComponent({
+     new Vue({
         el: '#financialAccounts'
-
     });
 
-    //# sourceURL=list_accounts.js
+
 </script>
 @stop

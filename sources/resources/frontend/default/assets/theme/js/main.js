@@ -16,7 +16,7 @@ require('./rs-plugin/js/jquery.themepunch.revolution');
 //require('./scripts');
 // require('imports-loader?this=>window!./rs-plugin/js/jquery.themepunch.revolution.min');
 // require('imports-loader?this=>window!./waypoints.min');
-require('imports-loader?$=jquery!./scripts');
+require('./scripts');
 
 
 /*
