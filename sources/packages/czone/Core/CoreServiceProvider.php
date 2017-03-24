@@ -4,11 +4,11 @@ namespace Czone\Core;
 
 use Czone\Core\Admin\AdminServiceProvider;
 use Czone\Core\Authorization\AuthorizationServiceProvider;
-use Czone\Core\Authorization\Services\AuthorizationService;
 use Czone\Core\Media\MediaServiceProvider;
 use Czone\Core\Theme\ThemeServiceProvider;
 use Czone\Core\TokenAuth\TokenAuthServiceProvider;
 use Czone\Core\Users\UsersServiceProvider;
+use Czone\Subscriptions\SubscriptionServiceProvider;
 use Illuminate\Notifications\NotificationServiceProvider;
 use Illuminate\Support\ServiceProvider;
 
@@ -33,6 +33,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(ThemeServiceProvider::class);
         $this->app->register(TokenAuthServiceProvider::class);
         $this->app->register(UsersServiceProvider::class);
+        $this->app->register(SubscriptionServiceProvider::class);
     }
 
     /**

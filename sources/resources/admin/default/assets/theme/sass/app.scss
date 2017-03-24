@@ -8,6 +8,8 @@
 // Bootstrap
 //@import "../../../../node_modules/bootstrap-sass/assets/stylesheets/bootstrap";
 
+@import "../../../../../lib/sass/main";
+@import "../../core/authorization/sass/main";
 @import "../../core/authorization/sass/main";
 @import "main";
 @import "../../users/sass/main";
