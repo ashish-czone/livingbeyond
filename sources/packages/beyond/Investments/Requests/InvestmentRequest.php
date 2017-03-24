@@ -56,6 +56,7 @@
                 case 'insurance_product':
                     return[
                         'insurance_product.policy_number'  =>  'required',
+                        'insurance_product.service_provider_personnel' => 'required'
                     ];
                     break;
                 case 'loan_given':
@@ -136,6 +137,7 @@
 
                 // INSURANCE PRODUCT
                 'insurance_product.policy_number.required'  =>  'Policy number is required',
+                'insurance_product.service_provider_personnel.required' =>'Service provider personal is required',
 
                 // loan given
                 'loan_given.borrower_name.required' =>  'Borrrower name is required',
