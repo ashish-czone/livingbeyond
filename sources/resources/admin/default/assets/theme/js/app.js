@@ -29,5 +29,7 @@ require('../../notifications/js/main');
 require('../../beyond/documents/js/index');
 require('../../core/authorization/roles/js/index');
 require('../../core/notifications/js/index');
+require('../../core/users/js/login');
+require('../../core/users/js/list');
 
 
