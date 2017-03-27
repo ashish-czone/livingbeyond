@@ -2,7 +2,7 @@
 @section('content')
 
 <template id="admin-roles-template">
-    <div>
+    <div class="row">
         <div class="box-header with-border">
             <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createRole()">Add New</button>
 
