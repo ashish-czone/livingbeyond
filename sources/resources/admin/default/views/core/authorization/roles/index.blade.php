@@ -42,29 +42,25 @@
                 <form method="POST" @submit.prevent="saveRole(role.role_id)" v-if="!this.showDeleteModal">
 
                     <div class="form-group">
-                        <label>Title</label>
-                        <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="role.title" value="">
-                        </p>
+                        <label class=" control-label" for="title">Title:</label>
+                            <input type="text" name="title" class="form-control" v-model="role.title" value="" id="title" placeholder="Title:">
                     </div>
 
                     <div class="form-group">
                         <label for="checkbox">Is Admin</label>
-                        <input type="checkbox" id="checkbox" name="model" value="0" v-model="role.admin">
+                        <input type="checkbox" id="checkbox" name="model" value="0" v-model="role.admin" class="checkbox">
 
                     </div>
 
                     <div class="form-group">
-                        <label>Permissions</label>
+                        <label class="control-label">Permissions:</label>
 
-                        <table class="table table-bordered">
-                            <tr>
-                                <td>
-                                    <ul>
+
+                                    <ul class="list-group list-unstyled">
                                         <li v-for="(group, index) in groups">
                                             <input type="checkbox" :value="group.group_id" v-model="selectedGroups">
                                             <label :for="group.group_id">@{{ group.title }}</label>
-                                            <ul>
+                                            <ul class="list-unstyled">
                                                 <li v-for="(permission, index) in permissions[group.group_id]">
                                                     <input type="checkbox" :value="permission.permission_id" v-model="rolePermission">
                                                     <label :for="permission.permission_id">@{{ permission.permission }}</label>
@@ -73,21 +69,19 @@
                                             </ul>
                                         </li>
                                     </ul>
-                                </td>
-                            </tr>
-                        </table>
+
                     </div>
 
 
-                    <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
+                    <button class="btn btn-primary btn-cancle" @click.prevent="showModal = false"> Cancel</button>
                     <button type="submit" class="btn btn-primary"> Submit</button>
                 </form>
 
                 <div v-if="this.showDeleteModal">
-                    Are you sure want to delete this role.
+                   <p> Are you sure want to delete this role.</p>
 
-                    <div>
-                        <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
+                    <div class="margin-top">
+                        <button class="btn btn-primary btn-cancle" @click="showModal = showDeleteModal = false"> Cancel</button>
                         <button class="btn btn-primary" @click.prevent="deleteRole"> Ok</button>
                     </div>
                 </div>

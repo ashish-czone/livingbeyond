@@ -1,25 +1,37 @@
 @extends('theme.layouts.default')
 @section('content')
 <template id="subscriptions-template">
-    <div>
+    <div class="row">
 
-        <div>
-            <a @click.prevent="toggleFilter">Filter</a>
-            <div>
-                <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter">
-                    <p>
-                        <label>Email</label>
-                        <input type="text" class="form-control" v-model="filter.email" value="">
-                    </p>
-                    <p>
-                        <label>Subscription Type</label>
-                        <input type="text" class="form-control" v-model="filter.subscription_type" value="">
-                    </p>
-                    <p>
-                        <button class="btn btn-primary"> Search</button>
-                    </p>
+        <div class="col-xs-12 col-sm-12 col-md-12 text-right">
+            <a @click.prevent="toggleFilter" class="btn btn-default"><span class="glyphicon glyphicon-filter"></span>Filter</a>
+        </div>
+                <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter" class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-2" for="email">Email:</label>
+                                <div class="col-md-10">
+                                    <input type="text" class="form-control" v-model="filter.email" value="" id="email" placeholder="Email:">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4" for="subscription">Subscription Type:</label>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" v-model="filter.subscription_type" value="" id="subscription" placeholder="Subscription Type:">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <button class="btn btn-primary"> Search</button>
+                            </div>
+                        </div>
+                    </div>
                 </form>
-            </div>
+        <div class="col-md-12">
             <div v-if="this.filterApplied">
                 Filter applied
                 <div v-if="this.filter.subscription_type">
@@ -29,13 +41,14 @@
                     @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
                 </div>
             </div>
+        </div>
 
         </div>
 
         <div class="box-header">
 
             @can('add', \Czone\Subscriptions\Models\Subscription::class)
-            <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createSubscription()">Add New</button>
+            <button type="button" class="btn btn-primary btn-flat pull-right" @click="createSubscription()">Add New</button>
             @endcan
 
             @if(Session::has('message'))
@@ -44,41 +57,43 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <table id="ticketList" class="table table-bordered table-striped">
-                <thead>
-                <tr>
-                    <th>Email</th>
-                    <th>Subscription Type</th>
-                    <th>Starts From</th>
-                    <th>Expires At</th>
-                    <th>Update</th>
-                    <th>Delete</th>
-                </tr>
-                </thead>
-                <tbody>
+            <div class="tabel-date">
+                <table id="ticketList" class="table table-bordered table-responsive">
+                    <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Subscription Type</th>
+                        <th>Starts From</th>
+                        <th>Expires At</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                    </thead>
+                    <tbody>
 
-                <tr v-for="(subscription, index) in subscriptions">
-                    <td>@{{subscription.email}}</td>
-                    <td>@{{subscription.title}}</td>
-                    <td>@{{subscription.starting_from}}</td>
-                    <td>@{{subscription.expiring_at}}</td>
+                    <tr v-for="(subscription, index) in subscriptions">
+                        <td>@{{subscription.email}}</td>
+                        <td>@{{subscription.title}}</td>
+                        <td>@{{subscription.starting_from}}</td>
+                        <td>@{{subscription.expiring_at}}</td>
 
-                    <td align="center">
+                        <td align="center">
 
-                        <a href="#" @click.prevent="editSubscription(subscription.subscription_id, index)">Update</a>
-                    </td>
-                    <td align="center">
+                            <a href="#" @click.prevent="editSubscription(subscription.subscription_id, index)">Update</a>
+                        </td>
+                        <td align="center">
 
-                        <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
-                    </td>
-                </tr>
+                            <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                        </td>
+                    </tr>
 
-                <tr v-if="subscriptions == ''">
-                    <td colspan="6" align="center">No Subscriptions found.</td>
-                </tr>
+                    <tr v-if="subscriptions == ''">
+                        <td colspan="6" align="center">No Subscriptions found.</td>
+                    </tr>
 
 
-            </table>
+                </table>
+            </div>
         </div>
         <!-- /.box-body -->
 
@@ -93,8 +108,6 @@
                         <p class="control has-icon has-icon-right">
                             <input type="text" name="user_id" class="form-control" v-model="subscription.user_id" value="">
                         </p>
-
-
                     </div>
 
                     <div class="form-group">

@@ -2,55 +2,61 @@
 @section('content')
 
 <template id="subscription-types-template">
-    <div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box-header">
 
-        <div class="box-header">
-            @can('add', \Czone\Subscriptions\Models\SubscriptionType::class)
-            <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createSubscription()">Add New</button>
-            @endcan
 
-            @if(Session::has('message'))
-            <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
-            @endif
+                @can('add', \Czone\Subscriptions\Models\SubscriptionType::class)
+                <button type="button" class="btn btn-primary pull-right"  @click="createSubscription()">Add New</button>
+                @endcan
+
+                @if(Session::has('message'))
+                <p class="alert {{ Session::get('alert-class', 'alert alert-success') }} js-fadeout-message">{{ Session::get('message') }}</p>
+                @endif
+            </div>
         </div>
+
         <!-- /.box-header -->
         <div class="box-body">
-            <table id="ticketList" class="table table-bordered table-striped">
-                <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Description</th>
-                    <th>Duration Type</th>
-                    <th>Duration</th>
-                    <th>Amount</th>
-                    <th>Update</th>
-                    <th>Delete</th>
-                </tr>
-                </thead>
-                <tbody>
+            <div class="tabel-date">
+                <table id="ticketList" class="table table-bordered table-responsive">
+                    <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Duration Type</th>
+                        <th>Duration</th>
+                        <th>Amount</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                    </thead>
+                    <tbody>
 
-                <tr v-for="(subscriptionType, index) in subscriptionTypes">
-                    <td>@{{ subscriptionType.title }}</td>
-                    <td>@{{ subscriptionType.description }}</td>
-                    <td>@{{ durationTypes[subscriptionType.duration_type] }}</td>
-                    <td>@{{ subscriptionType.duration }}</td>
-                    <td>@{{ subscriptionType.amount }}</td>
-                    <td align="center">
+                    <tr v-for="(subscriptionType, index) in subscriptionTypes">
+                        <td>@{{ subscriptionType.title }}</td>
+                        <td>@{{ subscriptionType.description }}</td>
+                        <td>@{{ durationTypes[subscriptionType.duration_type] }}</td>
+                        <td>@{{ subscriptionType.duration }}</td>
+                        <td>@{{ subscriptionType.amount }}</td>
+                        <td align="center">
 
-                        <a href="#" @click.prevent="editSubscription(subscriptionType.subscription_type_id, index)">Update</a>
-                    </td>
-                    <td align="center">
+                            <a href="#" @click.prevent="editSubscription(subscriptionType.subscription_type_id, index)">Update</a>
+                        </td>
+                        <td align="center">
 
-                        <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
-                    </td>
-                </tr>
+                            <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                        </td>
+                    </tr>
 
-                <tr v-if="subscriptionTypes == ''">
-                    <td colspan="6" align="center">No Subscription Type found.</td>
-                </tr>
+                    <tr v-if="subscriptionTypes == ''">
+                        <td colspan="6" align="center">No Subscription Type found.</td>
+                    </tr>
 
 
-            </table>
+                </table>
+            </div>
         </div>
         <!-- /.box-body -->
 
@@ -61,46 +67,43 @@
                 <form method="POST" @submit.prevent="saveSubscription(subscriptionType.subscription_type_id)" v-if="!this.showDeleteModal">
 
                     <div class="form-group">
-                        <label>Title</label>
+                        <label class="control-label" for="title">Title:</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="subscriptionType.title" value="">
+                            <input type="text" name="title" class="form-control" v-model="subscriptionType.title" value="" id="title" placeholder="Title:">
                         </p>
                     </div>
-
                     <div class="form-group">
-                        <label>Description</label>
+                        <label class="control-label" for="description">Description:</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="subscriptionType.description" value="">
+                            <input type="text" name="title" class="form-control" v-model="subscriptionType.description" value="" id="description" placeholder="Description:">
                         </p>
                     </div>
-
                     <div class="form-group">
-                        <label>Duration Type</label>
+                        <label class="control-label" for="duration">Duration Type:</label>
                         <p class="control has-icon has-icon-right">
-                            <select v-model="subscriptionType.duration_type" class="form-control">
+                            <select v-model="subscriptionType.duration_type" class="form-control" id="duration">
                                 <option v-for="(durationType, index) in durationTypes" :value="index">
                                     @{{ durationType }}
                                 </option>
                             </select>
                         </p>
                     </div>
-
                     <div class="form-group">
-                        <label>Duration</label>
+                        <label for="duration">Duration:</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="subscriptionType.duration" value="">
+                            <input type="text" name="title" class="form-control" v-model="subscriptionType.duration" value="" id="duration" placeholder="Duration:">
                         </p>
                     </div>
-
                     <div class="form-group">
-                        <label>Amount</label>
+                        <label for="amount">Amount:</label>
                         <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="subscriptionType.amount" value="">
+                            <input type="text" name="title" class="form-control" v-model="subscriptionType.amount" value="" id="amount:" placeholder="Amount:">
                         </p>
                     </div>
-
-                    <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
-                    <button type="submit" class="btn btn-primary"> Submit</button>
+                    <div class="form-group">
+                        <button class="btn btn-primary btn-cancle" @click.prevent="showModal = false"> Cancel</button>
+                        <button type="submit" class="btn btn-primary"> Submit</button>
+                    </div>
                 </form>
 
                 <div v-if="this.showDeleteModal">
