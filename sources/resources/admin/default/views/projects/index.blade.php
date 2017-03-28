@@ -15,9 +15,9 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <div id="no-more-tables">
+
                 <table id="ticketList" class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
-                    <thead class="cf">
+                    <thead>
                     <tr>
                         <th>Title</th>
                         <th>Description</th>
@@ -47,7 +47,7 @@
 
 
                 </table>
-            </div>
+
         </div>
         <!-- /.box-body -->
 

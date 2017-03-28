@@ -10,7 +10,6 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <div id="no-more-tables">
                 <table class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
                     <thead class="cf">
                     <tr>
@@ -31,7 +30,6 @@
                     </tr>
                     </tbody>
                 </table>
-            </div>
         </div>
 
         <modal v-if="showModal" @close="showModal = false">

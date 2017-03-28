@@ -19,7 +19,6 @@
 
         <!-- /.box-header -->
         <div class="box-body">
-            <div class="tabel-date">
                 <table id="ticketList" class="table table-bordered table-responsive">
                     <thead>
                     <tr>
@@ -56,7 +55,6 @@
 
 
                 </table>
-            </div>
         </div>
         <!-- /.box-body -->
 

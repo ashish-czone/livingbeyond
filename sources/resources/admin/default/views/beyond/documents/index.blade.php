@@ -14,7 +14,6 @@
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body">
-                    <div id="no-more-tables">
                         <table class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
                             <thead class="cf">
                             <tr>
@@ -40,7 +39,6 @@
                             <tr v-if="documents.length==0"><td colspan="7">Records Not Found</td></tr>
                             </tbody>
                         </table>
-                    </div>
                 </div>
                 <!-- /.box-body -->
                 <!--POPUP CODE START---->

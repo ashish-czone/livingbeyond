@@ -44,9 +44,8 @@
 
         <!-- /.box-header -->
         <div class="box-body">
-            <div id="no-more-tables">
                 <table class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
-                    <thead class="cf">
+                    <thead>
                     <tr>
                         <th>Name</th>
                         <th>Email</th>
@@ -75,7 +74,6 @@
                     </tr>
                     </tbody>
                 </table>
-            </div>
         </div>
 
         <!-- use the modal component, pass in the prop -->

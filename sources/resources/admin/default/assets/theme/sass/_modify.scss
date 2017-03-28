@@ -28,7 +28,7 @@
 @media only screen and (max-width:991px){
   .box-header{padding:0px 10px;}
   .box-body{padding-top:0;}
-  .table-responsive{margin-bottom: 0px;width: 100%;}
+  .table-responsive{margin-bottom: 0px;width: 100%;border: 0;}
   .tabel-date{
     border: 1px solid #f4f4f4;
     overflow: auto;
@@ -60,9 +60,10 @@ overflow: auto;max-height:450px;
 
 
 
+/*
 @media only screen and (max-width: 640px) {
   .table-bordered{border: none;}
-  /* Force table to not be like tables anymore */
+  /!* Force table to not be like tables anymore *!/
   #no-more-tables table,
   #no-more-tables thead,
   #no-more-tables tbody,
@@ -72,7 +73,7 @@ overflow: auto;max-height:450px;
     display: block;
   }
 
-  /* Hide table headers (but not display: none;, for accessibility) */
+  /!* Hide table headers (but not display: none;, for accessibility) *!/
   #no-more-tables thead tr {
     position: absolute;
     top: -9999px;
@@ -82,7 +83,7 @@ overflow: auto;max-height:450px;
   #no-more-tables tr { border: 1px solid #eee; margin-bottom: 10px;}
 
   #no-more-tables td {
-    /* Behave  like a "row" */
+    /!* Behave  like a "row" *!/
     border: none;
     border-bottom: 1px solid #eee;
     position: relative;
@@ -92,9 +93,9 @@ overflow: auto;max-height:450px;
   }
 
   #no-more-tables td:before {
-    /* Now like a table header */
+    /!* Now like a table header *!/
     position: absolute;
-    /* Top/left values mimic padding */
+    /!* Top/left values mimic padding *!/
     top: 6px;
     left: 6px;
     width: 45%;
@@ -104,15 +105,15 @@ overflow: auto;max-height:450px;
     font-weight: bold;
   }
 
-  /*
+  /!*
   Label the data
-  */
+  *!/
   #no-more-tables td:before { content: attr(data-title); }
 }
+*/
 
-/*
 table {
-  border: 1px solid #ccc;
+ /* border: 1px solid #ccc;*/
   width: 100%;
   margin:0;
   padding:0;
@@ -121,8 +122,8 @@ table {
 }
 
 table tr {
-  border: 1px solid #ddd;
-  padding: 5px;
+ /* border-bottom: 1px solid #ddd;*/
+  padding: 0px;
 }
 
 table th, table td {
@@ -149,24 +150,24 @@ table th {
   table tr {
     margin-bottom: 10px;
     display: block;
-    border-bottom: 2px solid #ddd;
+   /* border-bottom: 2px solid #ddd;*/
   }
 
   table td {
     display: block;
     text-align: right;
     font-size: 13px;
-    border-bottom: 1px dotted #ccc;
+
   }
 
   table td:last-child {
-    border-bottom: 0;
+    border-bottom: 1px solid #ccc;;
   }
 
   table td:before {
-    content: attr(data-label);
+    content: attr(data-title);
     float: left;
     text-transform: uppercase;
     font-weight: bold;
   }
-}*/
+}

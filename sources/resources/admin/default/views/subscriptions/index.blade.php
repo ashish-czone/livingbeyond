@@ -57,7 +57,6 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <div id="no-more-tables">
                 <table id="ticketList" class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
                     <thead class="cf">
                     <tr>
@@ -90,10 +89,8 @@
                     <tr v-if="subscriptions == ''">
                         <td colspan="6" align="center">No Subscriptions found.</td>
                     </tr>
-
-
                 </table>
-            </div>
+
         </div>
         <!-- /.box-body -->
 
