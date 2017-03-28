@@ -7419,6 +7419,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 
 a {
   color: #3c8dbc;
+  cursor: pointer;
 }
 
 a:hover, a:active, a:focus {
@@ -7561,7 +7562,7 @@ a:hover, a:active, a:focus {
   font-size: 20px;
   line-height: 50px;
   text-align: center;
-  width: 200px;
+  width: 230px;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   padding: 0 15px;
   font-weight: 300;
@@ -8428,7 +8429,7 @@ a:hover, a:active, a:focus {
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer {
   background-color: #f9f9f9;
-  padding: 15px;
+  padding: 10px;
 }
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer:before, .navbar-nav > .user-menu > .dropdown-menu > .user-footer:after {
@@ -8442,8 +8443,6 @@ a:hover, a:active, a:focus {
 
 .navbar-nav > .user-menu > .dropdown-menu > .user-footer .btn-default {
   color: #666666;
-  text-decoration: none;
-  padding: 5px;
 }
 
 @media (max-width: 991px) {
@@ -9117,7 +9116,7 @@ a:hover, a:active, a:focus {
   border-top-right-radius: 0;
   border-bottom-right-radius: 3px;
   border-bottom-left-radius: 3px;
-  padding: 10px;
+  padding: 30px;
 }
 
 .no-header .box-body {
@@ -9620,19 +9619,22 @@ a:hover, a:active, a:focus {
   background-color: #f4f4f4;
   color: #444;
   border-color: #ddd;
+  margin: 10px 15px 10px;
 }
 
 .btn-default:hover, .btn-default:active, .btn-default.hover {
-  background-color: #e7e7e7;
+  background-color: #444;
+  color: #f4f4f4;
 }
 
 .btn-primary {
   background-color: #3c8dbc;
-  border-color: #367fa9;
+  border-color: #3c8dbc;
 }
 
 .btn-primary:hover, .btn-primary:active, .btn-primary.hover {
   background-color: #367fa9;
+  border-color: #367fa9;
 }
 
 .btn-success {
@@ -12401,10 +12403,6 @@ table.text-center, table.text-center td, table.text-center th {
 
 .skin-blue .main-header .navbar .nav > li > a {
   color: #fff;
-  list-style: none;
-  padding: 15px;
-  display: block;
-  text-decoration: none;
 }
 
 .skin-blue .main-header .navbar .nav > li > a:hover, .skin-blue .main-header .navbar .nav > li > a:active, .skin-blue .main-header .navbar .nav > li > a:focus, .skin-blue .main-header .navbar .nav .open > a, .skin-blue .main-header .navbar .nav .open > a:hover, .skin-blue .main-header .navbar .nav .open > a:focus, .skin-blue .main-header .navbar .nav > .active > a {
@@ -14343,6 +14341,125 @@ table.text-center, table.text-center td, table.text-center th {
   }
 }
 
+.margin-top {
+  margin-top: 10px;
+}
+
+.margin-bottom {
+  margin-bottom: 10px;
+}
+
+.box-header {
+  padding: 15px;
+}
+
+.document .btn.btn-primary {
+  margin: 15px 10px 15px 0px;
+}
+
+.modal-body .btn.btn-primary {
+  margin: 15px 10px 15px 0px !important;
+}
+
+@media only screen and (max-width: 991px) {
+  .btn.btn-primary {
+    margin: 15px 10px 15px 0px !important;
+  }
+}
+
+.btn.btn-primary.btn-cancle {
+  background-color: #737272;
+  border-color: #737272;
+}
+
+.btn.btn-primary.btn-cancle:hover {
+  background-color: #636262;
+  border-color: #636262;
+}
+
+@media only screen and (max-width: 991px) {
+  .btn.btn-primary {
+    margin-top: 10px;
+  }
+  .btn.btn-primary {
+    margin-left: 15px !important;
+    margin-right: 5px !important;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .box-header {
+    padding: 0px 10px;
+  }
+  .box-body {
+    padding-top: 0;
+  }
+  .table-responsive {
+    margin-bottom: 0px;
+  }
+  .tabel-date {
+    border: 1px solid #f4f4f4;
+    overflow: auto;
+  }
+}
+
+.modal-container {
+  max-width: 500px;
+  width: auto !important;
+}
+
+@media only screen and (max-width: 640px) {
+  .modal-wrapper .modal-container {
+    padding: 10px;
+  }
+}
+
+.modal-header {
+  border: 1px solid #1e282c;
+  text-align: center;
+  background-color: #1e282c;
+}
+
+.modal-body {
+  margin: 0px !important;
+  border: 1px solid #e5e5e5;
+  overflow: auto;
+  max-height: 450px;
+}
+
+.modal-body ul li {
+  margin: 10px 0px;
+  background: #f1f1f1;
+  padding: 10px;
+}
+
+.modal-body ul li ul {
+  margin-left: 10px;
+}
+
+.modal-body ul li li {
+  padding: 0px;
+  margin: 0px;
+}
+
+.modal-body ul li li label {
+  font-weight: normal;
+}
+
+.main-footer .footer-align:first-child p {
+  text-align: left;
+}
+
+.main-footer .footer-align:last-child p {
+  text-align: right;
+}
+
+@media only screen and (max-width: 991px) {
+  .main-footer .footer-align p {
+    text-align: center !important;
+  }
+}
+
 /* iCheck plugin Square skin, blue
 ----------------------------------- */
 .icheckbox_square-blue,
@@ -14441,8 +14558,8 @@ table.text-center, table.text-center td, table.text-center th {
 }
 
 .modal-header h3 {
-  margin-top: 0;
-  color: #42b983;
+  margin: 0;
+  color: #b8c7ce;
 }
 
 .modal-body {

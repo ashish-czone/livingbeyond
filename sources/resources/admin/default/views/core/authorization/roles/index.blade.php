@@ -2,33 +2,35 @@
 @section('content')
 
 <template id="admin-roles-template">
-    <div>
-        <div class="box-header with-border">
-            <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createRole()">Add New</button>
-
+    <div class="row">
+        <div class="box-header">
+            <div class="col-md-12 text-right">
+                <button type="button" class="btn btn-primary"  @click="createRole()">Add New</button>
+            </div>
         </div>
-
         <!-- /.box-header -->
         <div class="box-body">
-            <table class="table table-bordered">
-                <tbody>
-                <tr>
-                    <th>Title</th>
-                    <th style="width: 40px">Update</th>
-                    <th style="width: 40px">Delete</th>
-                </tr>
+            <div class="tabel-date">
+                <table class="table table-bordered tabel-responsive">
+                    <tbody>
+                    <tr>
+                        <th>Title</th>
+                        <th style="width: 40px">Update</th>
+                        <th style="width: 40px">Delete</th>
+                    </tr>
 
-                <tr v-for="(role, index) in roles">
-                    <td>@{{role.title}}</td>
-                    <td>
-                        <a @click="editRole(role.role_id, index)">Update</a>
-                    </td>
-                    <td>
-                        <a @click.prevent="deleteConfirmation(index)">Delete</a>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+                    <tr v-for="(role, index) in roles">
+                        <td>@{{role.title}}</td>
+                        <td>
+                            <a @click="editRole(role.role_id, index)">Update</a>
+                        </td>
+                        <td>
+                            <a @click.prevent="deleteConfirmation(index)">Delete</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <modal v-if="showModal" @close="showModal = false">
@@ -42,52 +44,46 @@
                 <form method="POST" @submit.prevent="saveRole(role.role_id)" v-if="!this.showDeleteModal">
 
                     <div class="form-group">
-                        <label>Title</label>
-                        <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="role.title" value="">
-                        </p>
+                        <label class=" control-label" for="title">Title:</label>
+                        <input type="text" name="title" class="form-control" v-model="role.title" value="" id="title" placeholder="Title:">
                     </div>
 
                     <div class="form-group">
                         <label for="checkbox">Is Admin</label>
-                        <input type="checkbox" id="checkbox" name="model" value="0" v-model="role.admin">
+                        <input type="checkbox" id="checkbox" name="model" value="0" v-model="role.admin" class="checkbox">
 
                     </div>
 
                     <div class="form-group">
-                        <label>Permissions</label>
+                        <label class="control-label">Permissions:</label>
 
-                        <table class="table table-bordered">
-                            <tr>
-                                <td>
-                                    <ul>
-                                        <li v-for="(group, index) in groups">
-                                            <input type="checkbox" :value="group.group_id" v-model="selectedGroups">
-                                            <label :for="group.group_id">@{{ group.title }}</label>
-                                            <ul>
-                                                <li v-for="(permission, index) in permissions[group.group_id]">
-                                                    <input type="checkbox" :value="permission.permission_id" v-model="rolePermission">
-                                                    <label :for="permission.permission_id">@{{ permission.permission }}</label>
-                                                </li>
 
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </table>
+                        <ul class="list-group list-unstyled">
+                            <li v-for="(group, index) in groups">
+                                <input type="checkbox" :value="group.group_id" v-model="selectedGroups">
+                                <label :for="group.group_id">@{{ group.title }}</label>
+                                <ul class="list-unstyled">
+                                    <li v-for="(permission, index) in permissions[group.group_id]">
+                                        <input type="checkbox" :value="permission.permission_id" v-model="rolePermission">
+                                        <label :for="permission.permission_id">@{{ permission.permission }}</label>
+                                    </li>
+
+                                </ul>
+                            </li>
+                        </ul>
+
                     </div>
 
 
-                    <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
+                    <button class="btn btn-primary btn-cancle" @click.prevent="showModal = false"> Cancel</button>
                     <button type="submit" class="btn btn-primary"> Submit</button>
                 </form>
 
                 <div v-if="this.showDeleteModal">
-                    Are you sure want to delete this role.
+                    <p> Are you sure want to delete this role.</p>
 
-                    <div>
-                        <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
+                    <div class="margin-top">
+                        <button class="btn btn-primary btn-cancle" @click="showModal = showDeleteModal = false"> Cancel</button>
                         <button class="btn btn-primary" @click.prevent="deleteRole"> Ok</button>
                     </div>
                 </div>
