@@ -94,24 +94,22 @@
         </div>
         <!----------  MODES   ---------->
 
-        <!----  NOMINEES ----->
+            <!----  NOMINEES ----->
+            <div v-for="(nominee,index) in model.nominees" class="form-group">
+                <label v-if="index==0" class="control-label col-md-3" for="nomineeupdate">Nominee Updated:</label>
 
-        <div v-for="(nominee,index) in model.nominees" class="form-group">
-            <label v-if="index==(model.nominees.length-1)" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
-
-            <div class="col-md-9" v-bind:class="[index<(model.nominees.length-1) ? 'col-md-offset-3' : '']">
-                <div class="input-group">
-                    <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
-                    <span class="input-group-btn">
-                        <button v-if="index<(model.nominees.length-1)" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
-                        <button v-if="index==(model.nominees.length-1)" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i> </button>
-
+                <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
+                    <div class="input-group">
+                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
+                        <span class="input-group-btn">
+                        <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
+                        <button v-if="index!=0" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
                     </span>
+                    </div>
+
                 </div>
             </div>
-        </div>
-
-        <!----  NOMINEES ----->
+            <!----  NOMINEES ----->
 
         </div>
     </div>
