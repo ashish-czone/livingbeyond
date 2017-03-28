@@ -22766,6 +22766,7 @@ form textarea.form-control {
     border: 2px solid #ffffff;
     color: #ffffff;
     border-radius: 5em;
+    margin-left: 10px;
   }
 }
 
@@ -23936,6 +23937,13 @@ section#login .btn.btn-default.cancle-button {
 section#login .btn.btn-default.cancle-button:hover {
   background: #666666;
   opacity: 0.8;
+}
+
+@media only screen and (max-width: 350px) {
+  section#login .btn.btn-default.cancle-button {
+    margin-left: 0px;
+    margin-top: 10px;
+  }
 }
 
 .form-heading {

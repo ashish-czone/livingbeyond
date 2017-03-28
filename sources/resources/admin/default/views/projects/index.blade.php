@@ -15,37 +15,39 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <table id="ticketList" class="table table-bordered table-striped">
-                <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Description</th>
-                    <th>Update</th>
-                    <th>Delete</th>
-                </tr>
-                </thead>
-                <tbody>
+            <div id="no-more-tables">
+                <table id="ticketList" class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
+                    <thead class="cf">
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Update</th>
+                        <th>Delete</th>
+                    </tr>
+                    </thead>
+                    <tbody>
 
-                <tr v-for="(project, index) in projects">
-                    <td>@{{project.title}}</td>
-                    <td>@{{project.description}}</td>
+                    <tr v-for="(project, index) in projects">
+                        <td data-title="Title:">@{{project.title}}</td>
+                        <td data-title="Description:">@{{project.description}}</td>
 
-                    <td>
+                        <td data-title="Update">
 
-                        <a href="#" @click.prevent="editProject(project.id, index)">Update</a>
-                    </td>
-                    <td>
+                            <a href="#" @click.prevent="editProject(project.id, index)">Update</a>
+                        </td>
+                        <td data-title="Delete">
 
-                        <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
-                    </td>
-                </tr>
+                            <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                        </td>
+                    </tr>
 
-                <tr v-if="projects == ''">
-                    <td colspan="4" align="center">No projects found.</td>
-                </tr>
+                    <tr v-if="projects == ''">
+                        <td colspan="4" align="center">No projects found.</td>
+                    </tr>
 
 
-            </table>
+                </table>
+            </div>
         </div>
         <!-- /.box-body -->
 

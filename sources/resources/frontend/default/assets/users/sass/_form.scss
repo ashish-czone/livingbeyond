@@ -23,7 +23,13 @@ section#login .btn.btn-default.cancle-button{ background:#666666;margin-left:10p
   }
 
 }
+@media only screen and (max-width:350px){
+  section#login .btn.btn-default.cancle-button{
+    margin-left: 0px;
+    margin-top: 10px;
+  }
 
+}
 
 .form-heading{border: 1px solid #E0E0E0;;border-bottom:none; background:#F3F3F3; padding: 10px 20px 10px 20px;text-transform:uppercase;
   border-radius:4px 4px 0px 0px}

@@ -54,34 +54,36 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <table id="ticketList" class="table table-bordered table-responsive">
-                <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Message</th>
-                    <th>Delete</th>
+            <div id="no-more-tables">
+                <table id="ticketList" class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
+                    <thead class="cf">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Delete</th>
 
-                </tr>
-                </thead>
-                <tbody>
+                    </tr>
+                    </thead>
+                    <tbody>
 
 
-                <tr v-for="(ticket, index) in tickets">
-                    <td>@{{ticket.name}}</td>
-                    <td>@{{ticket.email}}</td>
-                    <td>@{{ticket.message}}</td>
-                    <td align="center">
+                    <tr v-for="(ticket, index) in tickets">
+                        <td data-title="Name">@{{ticket.name}}</td>
+                        <td data-title="Email">@{{ticket.email}}</td>
+                        <td data-title="message">@{{ticket.message}}</td>
+                        <td data-title="Delete" align="center">
 
-                        <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
-                    </td>
-                </tr>
+                            <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                        </td>
+                    </tr>
 
-                <tr v-if="tickets == ''">
-                    <td colspan="4" align="center">No tickets found.</td>
-                </tr>
+                    <tr v-if="tickets == ''">
+                        <td colspan="4" align="center">No tickets found.</td>
+                    </tr>
 
-            </table>
+                </table>
+            </div>
         </div>
         <!-- /.box-body -->
     <div class="col-md-12">

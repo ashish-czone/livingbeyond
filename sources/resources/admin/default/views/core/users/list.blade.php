@@ -44,26 +44,28 @@
 
         <!-- /.box-header -->
         <div class="box-body">
-            <div class="tabel-date">
-                <table class="table table-bordered table-responsive">
-                    <tbody>
+            <div id="no-more-tables">
+                <table class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
+                    <thead class="cf">
                     <tr>
                         <th>Name</th>
                         <th>Email</th>
-
-                        <th style="width: 40px">Update</th>
-                        <th style="width: 40px">Delete</th>
+                        <th>Update</th>
+                        <th>Delete</th>
                     </tr>
 
-                    <tr v-for="(user, index) in users">
-                        <td>@{{user.name}}</td>
-                        <td>@{{user.email}}</td>
 
-                        <td>
+                    </thead>
+                    <tbody>
+                    <tr v-for="(user, index) in users">
+                        <td data-title="Name">@{{user.name}}</td>
+                        <td data-title="Email">@{{user.email}}</td>
+
+                        <td data-title="Update">
                             <a @click.prevent="editUser(user.id, index)">Update</a>
                         </td>
-                        <td>
-                            <a @click.prevent="deleteConfirmation(index)">Delete</a>
+                        <td data-title="Delete">
+                            <a @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i> </a>
                         </td>
                     </tr>
 

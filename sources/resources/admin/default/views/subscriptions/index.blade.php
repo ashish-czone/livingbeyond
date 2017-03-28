@@ -57,9 +57,9 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <div class="tabel-date">
-                <table id="ticketList" class="table table-bordered table-responsive">
-                    <thead>
+            <div id="no-more-tables">
+                <table id="ticketList" class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
+                    <thead class="cf">
                     <tr>
                         <th>Email</th>
                         <th>Subscription Type</th>
@@ -72,16 +72,16 @@
                     <tbody>
 
                     <tr v-for="(subscription, index) in subscriptions">
-                        <td>@{{subscription.email}}</td>
-                        <td>@{{subscription.title}}</td>
-                        <td>@{{subscription.starting_from}}</td>
-                        <td>@{{subscription.expiring_at}}</td>
+                        <td data-title="Email">@{{subscription.email}}</td>
+                        <td data-title="Subscription">@{{subscription.title}}</td>
+                        <td data-title="Starts From">@{{subscription.starting_from}}</td>
+                        <td data-title="Expires At">@{{subscription.expiring_at}}</td>
 
-                        <td align="center">
+                        <td data-title="Update:" align="center">
 
                             <a href="#" @click.prevent="editSubscription(subscription.subscription_id, index)">Update</a>
                         </td>
-                        <td align="center">
+                        <td data-title="Delete:" align="center">
 
                             <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                         </td>

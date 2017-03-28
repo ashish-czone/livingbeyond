@@ -20,27 +20,29 @@
 
         <!-- /.box-header -->
         <div class="box-body">
-            <table class="table table-bordered">
-                <tbody>
-                <tr>
-                    <th style="width: 10px">#</th>
-                    <th>Title</th>
-                    <th style="width: 40px">Update</th>
-                    <th style="width: 40px">Delete</th>
-                </tr>
-                <?php $cnt = 1;
-                foreach ($permissions_groups as $data) { ?>
-
+            <div id="no-more-tables">
+                <table class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
+                    <tbody>
                     <tr>
-                        <td>{{@$cnt++}}</td>
-                        <td align="left">{{ucwords(@$data->title)}}</td>
-                        <td><a href="<?php echo route('permissionGroup.edit', ['id' => $data['group_id']]); ?>">Update</a></td>
-                        <td><a href="" data-url="<?php echo route('permissionGroup.delete', $data['group_id']); ?>" class="delete-authorization">Delete</a></td>
-
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Update</th>
+                        <th>Delete</th>
                     </tr>
-                <?php } ?>
-                </tbody>
-            </table>
+                    <?php $cnt = 1;
+                    foreach ($permissions_groups as $data) { ?>
+
+                        <tr>
+                            <td>{{@$cnt++}}</td>
+                            <td align="left">{{ucwords(@$data->title)}}</td>
+                            <td><a href="<?php echo route('permissionGroup.edit', ['id' => $data['group_id']]); ?>">Update</a></td>
+                            <td><a href="" data-url="<?php echo route('permissionGroup.delete', $data['group_id']); ?>" class="delete-authorization"><i class="fa fa-fw fa-trash-o"></i></a></td>
+
+                        </tr>
+                    <?php } ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     </div>

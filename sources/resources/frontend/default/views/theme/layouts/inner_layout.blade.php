@@ -64,7 +64,6 @@
 <div class="side-collapse-container">
 <header role="banner" class="navbar navbar-fixed-top navbar-inverse">
     <?php echo view("theme.elements.navigation"); ?>
-
 </header>
 
 <div class="wrapper">

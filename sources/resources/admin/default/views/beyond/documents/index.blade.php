@@ -14,28 +14,28 @@
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body">
-                    <div class="tabel-date">
-                        <table class="table table-bordered table-responsive">
-                            <thead>
+                    <div id="no-more-tables">
+                        <table class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
+                            <thead class="cf">
                             <tr>
-                                <th>S.No.</th>
-                                <th>Title</th>
-                                <th>Type</th>
-                                <th>Image</th>
-                                <th>Owner</th>
-                                <th>Update</th>
-                                <th>Delete</th>
+                                <th class="numeric">S.No.</th>
+                                <th class="numeric">Title</th>
+                                <th class="numeric">Type</th>
+                                <th class="numeric">Image</th>
+                                <th class="numeric">Owner</th>
+                                <th class="numeric">Update</th>
+                                <th class="numeric">Delete</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr  v-for="(doc,index) in documents">
-                                <td>@{{ index+1 }}</td>
-                                <td>@{{ doc.title }}</td>
-                                <td>@{{ doc.type }}</td>
-                                <td><img v-bind:src="path+'/'+doc.file_path" width="50" /></td>
-                                <td>@{{ doc.owner_name }}</td>
-                                <td><a href="#" @click="editDocument(doc.document_id,index)">update</a></td>
-                                <td><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                                <td data-title="S.No.">@{{ index+1 }}</td>
+                                <td data-title="Title">@{{ doc.title }}</td>
+                                <td data-title="Type">@{{ doc.type }}</td>
+                                <td data-title="Image"><img v-bind:src="path+'/'+doc.file_path" width="50" /></td>
+                                <td data-title="Owner">@{{ doc.owner_name }}</td>
+                                <td data-title="Update"><a href="#" @click="editDocument(doc.document_id,index)">update</a></td>
+                                <td data-title="Delete:"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
                             <tr v-if="documents.length==0"><td colspan="7">Records Not Found</td></tr>
                             </tbody>
