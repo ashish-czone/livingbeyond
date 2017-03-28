@@ -14462,6 +14462,9 @@ table.text-center, table.text-center td, table.text-center th {
 }
 
 @media only screen and (max-width: 640px) {
+  .table-bordered {
+    border: none;
+  }
   /* Force table to not be like tables anymore */
   #no-more-tables table,
   #no-more-tables thead,
@@ -14478,7 +14481,7 @@ table.text-center, table.text-center td, table.text-center th {
     left: -9999px;
   }
   #no-more-tables tr {
-    border: 1px solid #ccc;
+    border: 1px solid #eee;
     margin-bottom: 10px;
   }
   #no-more-tables td {
@@ -14510,6 +14513,66 @@ table.text-center, table.text-center td, table.text-center th {
   }
 }
 
+/*
+table {
+  border: 1px solid #ccc;
+  width: 100%;
+  margin:0;
+  padding:0;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+table tr {
+  border: 1px solid #ddd;
+  padding: 5px;
+}
+
+table th, table td {
+  padding: 10px;
+  text-align: center;
+}
+
+table th {
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+@media screen and (max-width: 600px) {
+
+  table {
+    border: 0;
+  }
+
+  table thead {
+    display: none;
+  }
+
+  table tr {
+    margin-bottom: 10px;
+    display: block;
+    border-bottom: 2px solid #ddd;
+  }
+
+  table td {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    border-bottom: 1px dotted #ccc;
+  }
+
+  table td:last-child {
+    border-bottom: 0;
+  }
+
+  table td:before {
+    content: attr(data-label);
+    float: left;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+}*/
 /* iCheck plugin Square skin, blue
 ----------------------------------- */
 .icheckbox_square-blue,
