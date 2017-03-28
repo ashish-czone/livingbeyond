@@ -117,7 +117,7 @@ Vue.component('investments', {
                     bank_name: 'Bank Name', deposit_number: "Deposit Number", amount: 'Amount'
                 },
                 equity_shares_listed:{
-                    demat_account_no: 'Demat A/c No', depository_participant: 'DP Name', share_name: 'Name Of Share', number_of_shares_held: 'No Of Shares Held'
+                    depository_participant: 'DP Name', demat_account_no: 'Demat A/c No', share_name: 'Name Of Share', number_of_shares_held: 'No Of Shares Held'
                 },
                 equity_shares_unlisted:{
                     company_name: 'Name of the Company', corporate_identification_number: 'Company CIN', number_of_shares_held:'No of Shares Held', share_certificate_number:'Share Certificate Nos'
@@ -129,19 +129,19 @@ Vue.component('investments', {
                     issuer_bank:'Issuer Bank', credit_card_number: 'Card Number',  card_type: 'Type'
                 },
                 loan_given:{
-                    borrower_name:'Borrower Name', amount_due:'Amount Due', witness: 'Witness'
+                    borrower_name:'Borrower Name', amount_due:'Amount Due'
                 },
                 loan_taken:{
-                    lender_name:'Lender Name', amount_due:'Amount Due', witness: 'Witness'
+                    lender_name:'Lender Name', amount_due:'Amount Due'
                 },
                 insurance_product:{
                     insurance_company_name: 'Name of the Insurance Co',policy_name: 'Policy Name', policy_number:'Policy Number', insured_name: 'Insured Name', sum_assured: 'Sum Assured'
                 },
                 nps:{holder_name: 'Name Of Account Holder', permanent_retirement_account_number: 'PRAN', pension_fund_manager: 'Fund Manager' },
                 pf:{
-                    holder_name: 'Name Of Account Holder', pf_membership_number: 'PF Membership No.', 	pf_type: 'PF Type'
+                    holder_name: 'Name Of Account Holder', pf_membership_number: 'PF Membership No.', 	pf_type: 'PF Type', 	universal_account_number:'Universal A/c No.'
                 },
-                nsc:{ holder_name: 'Name Of Account Holder', certificate_number:'Certificate No.', amount: 'Amount'},
+                nsc:{ holder_name: 'Name Of Account Holder', certificate_number:'Certificate No.', amount: 'Amount', date_of_maturity: 'Maturity Date'},
                 other:{investor_name: 'Investor Name', type_of_investment: 'Investment Type', date_of_maturity: 'Maturity Date'}
             }
         }

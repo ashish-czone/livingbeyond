@@ -28,7 +28,7 @@
             <table class="table table-bordered table-responsive" v-if="investmentSelector">
                 <thead>
                 <tr>
-
+                    <th>S. No.</th>
                     <th v-for="header in tableHeaders[investmentSelector]">@{{ header }}</th>
                     <th>Update</th>
                     <th>Delete</th>
@@ -36,12 +36,13 @@
                 </thead>
                 <tbody>
                 <tr v-for="(item, index) in modelList">
+                    <td>@{{ index+1 }}</td>
 
                     <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
                     <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
                     <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                 </tr>
-                <tr v-if="modelList.length==0"><td colspan="6">Records Not Found</td></tr>
+                <tr v-if="modelList.length==0"><td colspan="8">Records Not Found</td></tr>
                 </tbody>
             </table>
         </div>

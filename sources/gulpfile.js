@@ -26,7 +26,6 @@ elixir(function (mix) {
     //--setting up resource path for frontend section
     elixir.config.assetsPath = 'resources/frontend/default/assets/theme';
     mix.sass('app.scss', '../public_html/frontend/css/app.css');
-
     mix.webpack('app.js', '../public_html/frontend/js/app.js');
 
     //

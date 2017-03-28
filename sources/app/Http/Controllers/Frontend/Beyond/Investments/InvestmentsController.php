@@ -33,15 +33,16 @@
         public function index()
         {
             $investmentTypes = $this->_invetmentService->getInvestmentTypes();
-            $banks = BankAccount::select('financial_account_id', 'name' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'bank_accounts.financial_account_id')->get();
+            $banks = BankAccount::select('bank_accounts.financial_account_id', 'name' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'bank_accounts.financial_account_id')->get();
 
-            $lockers = Locker::select('financial_account_id', 'bank_locker_agency' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'lockers.financial_account_id')->get();
+            $lockers = Locker::select('lockers.financial_account_id', 'bank_locker_agency' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'lockers.financial_account_id')->get();
 
             $consultants = Consultant::select('consultant_id', 'name')->get();
 
             $demats = DematAccount::select('demat_accounts.financial_account_id', 'financial_accounts.account_number', 'depository_participant')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'demat_accounts.financial_account_id')->get();
 
-            $mutual_funds = MutualFund::select('financial_account_id', 'organisation_name' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'mutual_funds.financial_account_id')->get();
+            $mutual_funds = MutualFund::select('mutual_funds.financial_account_id', 'organisation_name' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'mutual_funds.financial_account_id')->get();
+
             return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants', 'demats', 'mutual_funds'));
         }
 

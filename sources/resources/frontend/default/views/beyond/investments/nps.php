@@ -4,7 +4,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="accountholder">Name	of the Account holder:</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.nps.holder_name" placeholder="Nameof Account Holder:" class="form-control" id="accountholder">
+                    <input type="text" v-model="model.nps.holder_name" placeholder="Name of Account Holder:" class="form-control" id="accountholder">
                 </div>
             </div>
             <div class="form-group">
