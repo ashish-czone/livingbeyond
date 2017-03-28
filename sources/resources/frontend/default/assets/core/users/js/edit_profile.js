@@ -1,21 +1,29 @@
+
 Vue.component('editprofile', {
     template: "#editpro-template",
-    props: ['url', 'user'],
+    props: ['url', 'user', 'path'],
     data: function() {
         return {
             formData: new FormData(),
             errors: []
         }
     },
+    created: function () {
+      this.user.oldpassword='';
+        this.user.password='';
+        this.user.password_confirmation='';
+    },
+
     methods: {
         editProfile: function(){
-            /*for(var i in this.user){
+            for(var i in this.user){
              this.formData.append(i, this.user[i]);
-             }*/
+                console.log('key: ', i);
+             }
 
-            var fd = toFormData(this.user, this.formData);
+           // var fd = this.toFormData(this.user, this.formData);
 
-            this.$http.post(this.url, fd).then((response) => {
+            this.$http.post(this.url, this.formData).then((response) => {
                 if(response.body.success){
                     location.href = response.body.redirectUrl;
                 }else{
@@ -24,7 +32,12 @@ Vue.component('editprofile', {
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.data);
+                if(response.status==422){
+                    this.errors = response.body;
+                }
+                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
+                //document.getElementsByClassName('modal-body')[0].scrollTop=0;
+                window.scrollTo(0, 0);
             });
 
         },

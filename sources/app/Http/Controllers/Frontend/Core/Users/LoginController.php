@@ -36,7 +36,9 @@ class LoginController extends FrontendController
                     ->where('uploadable_id', '=', Auth::user()->id)
                     ->where('collection', '=', 'avatar')->first();
 
-            session(['avatar' => $tmp->file_path]);
+            if($tmp){
+                session(['avatar' => $tmp->file_path]);
+            }
 
             $response = ['success' => 1, 'redirect_url' => $redirect_url];
         } else {

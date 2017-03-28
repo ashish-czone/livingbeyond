@@ -10,7 +10,6 @@
     {
         const TYPE_PAN = "PAN";
         const TYPE_ADHAR = "AADHAAR";
-
         const TYPE_DRIVING_LICENSE = 'DL';
         const TYPE_PASSPORT = 'PASSPORT';
         const TYPE_VOTER_ID = 'VOTER_CARD';
@@ -25,7 +24,10 @@
         const TYPE_DIRECTOR_IDENTIFICATION_NO_LETTER    =   'DIRECTOR_IDENTIFICATION_NO_LETTER';
         const TYPE_HEALTH_INSURANCE_TPA_CARD    =   'HEALTH_INSURANCE_TPA_CARD';
         const TYPE_IMPORTANT_LETTER    =    'IMP_LETTER';
+        const TYPE_THE_EPILOGUE_LETTER =   'THE EPILOGUE LETTER';
+        const TYPE_WILL =   'WILL';
         const TYPE_OTHER    =   'OTHER';
+
 
         protected $_mediaService;
         protected $_userService;
@@ -44,7 +46,7 @@
                 self::TYPE_DRIVING_LICENSE  => 'Driving License',
                 self::TYPE_PASSPORT =>  'Passport',
                 self::TYPE_VOTER_ID =>  'Voter`s Card',
-                self::TYPE_BIRTH_CERTIFICATE    =>   'Birthday Certificate',
+                self::TYPE_BIRTH_CERTIFICATE    =>   'Birth Certificate',
                 self::TYPE_MARKSHEET    =>   'Marksheets/Degrees',
                 self::TYPE_CV   =>  'Curriculum Vitae',
                 self::TYPE_SALARY_SLIP  =>  'Salary Slips',
@@ -55,6 +57,8 @@
                 self::TYPE_DIRECTOR_IDENTIFICATION_NO_LETTER    =>  'Director Identification No/Letter',
                 self::TYPE_HEALTH_INSURANCE_TPA_CARD    =>  'Health Insurance Policy/TPA Card',
                 self::TYPE_IMPORTANT_LETTER =>  'Important Letters/Communications',
+                self::TYPE_THE_EPILOGUE_LETTER  =>  'The Epilogue Letter',
+                self::TYPE_WILL =>  'Will',
                 self::TYPE_OTHER    =>  'Others'
 
             ];
@@ -62,7 +66,7 @@
 
         public function getSupportedMediaTypes()
         {
-            return ['png','jpg','jpeg','gif'];
+            return ['png','jpg','jpeg','gif','bmp','svg'];
         }
 
         protected function getBaseQuery()

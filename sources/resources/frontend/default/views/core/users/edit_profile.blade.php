@@ -7,12 +7,19 @@
         echo view('core.users.side_menu');
         //--
         ?>
+
         <div class="col-md-9">
             <section class="form-heading">
                 <h4 class="text-center">Update Profile</h4>
             </section>
             <form method="POST" @submit.prevent="editProfile" class="form-horizontal">
                 <div class="col-md-12 form-background">
+                    <div v-if="errors" class="col-md-12">
+                        <div v-for="(error,index) in errors">
+                            <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label class="control-label col-md-2" for="name">Name:</label>
                         <div class="col-md-10">
@@ -34,22 +41,30 @@
                             <input class="form-control " name="date_of_birth" placeholder="Date Of Birth" type="date" v-model="user.date_of_birth" id="dateofbirth">
                         </div>
                     </div>
+
+                    <div class="form-group" v-if="user.file">
+                        <label class="control-label col-md-2">Profile Pic</label>
+                        <div class="col-md-10">
+                            <img width="180" v-bind:src="path+'/'+user.file">
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label class="control-label col-md-2" for="changeimage">Change Image:</label>
                         <div class="col-md-2">
                             <label class="input-group-btn">
                                 <span class="btn btn-default btn-image">
-                                  <input name="file"  type="file"  @change="onFileChange" style="display: none;" multiple id="changeimage">Browse image
+                                  <input name="file"  type="file"  @change="onFileChange" style="display: none;" id="changeimage">Browse image
                                 </span>
                             </label>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="oldpassword" class="col-md-2 control-label" form="oldpassword">Old Password</label>
+                        <label for="oldpassword" class="col-md-2 control-label" form="oldpassword">Current Password</label>
 
                         <div class="col-md-10">
-                            <input id="oldpassword" type="password" class="form-control" name="oldpassword" v-model="user.oldpassword">
+                            <input id="oldpassword" type="password" class="form-control" v-model="user.oldpassword">
                         </div>
                     </div>
 
@@ -57,14 +72,14 @@
                         <label for="password" class="col-md-2 control-label" form="password">Password</label>
 
                         <div class="col-md-10">
-                            <input id="password" type="password" class="form-control" name="password" v-model="user.password">
+                            <input id="password" type="password" class="form-control" v-model="user.password">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="password-confirm" class="col-md-2 control-label" form="confirmpassword">Confirm Password</label>
                         <div class="col-md-10">
-                            <input id="confirmpassword" type="password" class="form-control" name="password_confirmation" v-model="user.password_confirmation">
+                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation">
 
                         </div>
                     </div>
@@ -80,8 +95,9 @@
 <!--suppress JSAnnotator -->
 <section id="login">
     <div class="container" id="edit-profile">
-        <editprofile url='<?php echo route('myProfile.update') ?>'
+        <editprofile url="<?php echo route('myProfile.update') ?>"
                         :user='<?php echo json_encode($user) ?>'
+                     path="<?php echo asset('/storage') ?>"
         >
         </editprofile>
     </div>
