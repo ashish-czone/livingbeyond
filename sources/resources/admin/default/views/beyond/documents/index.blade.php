@@ -51,8 +51,8 @@
                         <p v-if="message">@{{message}}</p>
                         <form method="POST" enctype="multipart/form-data" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle!='Delete Document'">
                             <div class="form-group">
-                                <label class="control-label" for="document">Document User:</label>
-                                    <select name="user" v-model="document.user" id="document" class="form-control">
+                                <label class="control-label" for="document-user">Document User:</label>
+                                    <select name="user" v-model="document.user" id="document-user" class="form-control">
                                         <option value="">Select User</option>
                                         <option v-for="user in users" :value="user.id">
                                             @{{ user.name }}
