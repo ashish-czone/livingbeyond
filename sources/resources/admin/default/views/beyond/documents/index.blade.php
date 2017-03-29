@@ -3,7 +3,7 @@
 
 <template id="admin-documents-template" xmlns:v-bind="http://www.w3.org/1999/xhtml">
     <div class="row">
-                <div class="col-md-12 text-right">
+                <div class="col-xs-12 col-sm-12 col-md-12 text-right">
                     <div class="box-header">
                         <button type="button" class="btn btn-primary" style="float: right" @click="showPopUp">Add New</button>
                         @if(Session::has('message'))

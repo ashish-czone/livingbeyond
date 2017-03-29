@@ -7,7 +7,7 @@
             <a @click.prevent="toggleFilter" class="btn btn-default"><span class="glyphicon glyphicon-filter"></span>Filter</a>
         </div>
                 <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter" class="form-horizontal">
-                    <div class="col-md-12">
+                    <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label class="control-label col-md-2" for="email">Email:</label>

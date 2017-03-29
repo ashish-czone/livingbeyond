@@ -142,37 +142,32 @@ table th {
   letter-spacing: 1px;
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 768px) {
 
-  table {
-    border: 0;
-  }
+  table {border: 0;
 
-  table thead {
-    display: none;
-  }
+    thead {
+      display: none;
+    }
+    tr{
+      margin-bottom: 10px;
+      display: block;
+      /* border-bottom: 2px solid #ddd;*/
+    }
+    td {
+      display: block;
+      text-align: right;
+      font-size: 13px;border-bottom: 0!important;
 
-  table tr {
-    margin-bottom: 10px;
-    display: block;
-   /* border-bottom: 2px solid #ddd;*/
-  }
-
-  table td {
-    display: block;
-    text-align: right;
-    font-size: 13px;border-bottom: 0!important;
-
-  }
-
-  table td:last-child {
-    border-bottom: 1px solid #ccc!important;
-  }
-
-  table td:before {
-    content: attr(data-title);
-    float: left;
-    text-transform: uppercase;
-    font-weight: bold;
+    }
+    td:last-child {
+      border-bottom: 1px solid #ccc!important;
+    }
+    td:before {
+      content: attr(data-title);
+      float: left;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
   }
 }
