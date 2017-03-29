@@ -1,9 +1,9 @@
     <div class="row">
         <div class="col-md-12 add-holding-margin-top">
         <div class="form-group">
-            <label class="control-label col-md-4">Depository:</label>
+            <label class="control-label col-md-4" for="depository">Depository:</label>
             <div class="col-md-8">
-                <select v-model="model.demat_account.depository" class="form-control">
+                <select v-model="model.demat_account.depository" class="form-control" id="depository">
                     <option value="">Select</option>
                     <option value="NSDL">NSDL</option>
                     <option value="CDSL">CDSL</option>

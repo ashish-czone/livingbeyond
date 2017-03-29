@@ -13,9 +13,9 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="control-label col-md-4">Address:</label>
+                    <label class="control-label col-md-4" for="addres">Address:</label>
                     <div class="col-md-8">
-                        <input type="text" v-model="model.locker.address" name="Address" placeholder="Address:" class="form-control">
+                        <input type="text" v-model="model.locker.address" name="Address" placeholder="Address:" class="form-control" id="addres">
                     </div>
                 </div>
             </div>

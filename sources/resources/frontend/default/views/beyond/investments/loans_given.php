@@ -52,9 +52,9 @@
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="witness">Witness:</label>
+                <label class="control-label col-md-3" for="witnes">Witness:</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.loan_given.witness" placeholder="Witness:" class="form-control" id="witness">
+                    <input type="text" v-model="model.loan_given.witness" placeholder="Witness:" class="form-control" id="witnes">
                     <p>comma separated (,) names of loan witness in case of more than one</p>
                 </div>
             </div>

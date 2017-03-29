@@ -26,11 +26,11 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="control-label col-md-3" for="noofsharesheld">
+                    <label class="control-label col-md-3" for="share-certificate">
                         Share Certificate Nos:
                     </label>
                     <div class="col-md-9">
-                        <input type="text" v-model="model.equity_shares_unlisted.share_certificate_number" placeholder="Share Certificate Nos:" class="form-control" id="noofsharesheld">
+                        <input type="text" v-model="model.equity_shares_unlisted.share_certificate_number" placeholder="Share Certificate Nos:" class="form-control" id="share-certificate">
                     </div>
                 </div>
 

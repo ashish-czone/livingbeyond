@@ -21,37 +21,37 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="control-label col-md-2" for="name">Name:</label>
-                        <div class="col-md-10">
+                        <label class="control-label col-md-3" for="name">Name:</label>
+                        <div class="col-md-9">
                             <input class="form-control " name="name" placeholder="Name:" type="text" v-model="user.name" id="name"></div>
                     </div>
                     <div class="form-group">
-                        <label class="control-label col-md-2" for="email">Email:</label>
-                        <div class="col-md-10">
+                        <label class="control-label col-md-3" for="email">Email:</label>
+                        <div class="col-md-9">
                             <input class="form-control " name="email" placeholder="Email" type="text" v-model="user.email" id="email"></div>
                     </div>
                     <div class="form-group">
-                        <label class="control-label col-md-2" for="mobileno">Mobile No.:</label>
-                        <div class="col-md-10">
+                        <label class="control-label col-md-3" for="mobileno">Mobile No.:</label>
+                        <div class="col-md-9">
                             <input class="form-control " name="mobile" placeholder="Mobile No:" type="text" v-model="user.mobile" id="mobileno"></div>
                     </div>
                     <div class="form-group">
-                        <label class="control-label col-md-2" for="dateofbirth">Date of Birth:</label>
-                        <div class="col-md-10">
+                        <label class="control-label col-md-3" for="dateofbirth">Date of Birth:</label>
+                        <div class="col-md-9">
                             <input class="form-control " name="date_of_birth" placeholder="Date Of Birth" type="date" v-model="user.date_of_birth" id="dateofbirth">
                         </div>
                     </div>
 
                     <div class="form-group" v-if="user.file">
-                        <label class="control-label col-md-2">Profile Pic</label>
-                        <div class="col-md-10">
+                        <label class="control-label col-md-3">Profile Pic</label>
+                        <div class="col-md-9">
                             <img width="180" v-bind:src="path+'/'+user.file">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label class="control-label col-md-2" for="changeimage">Change Image:</label>
-                        <div class="col-md-2">
+                        <label class="control-label col-md-3" for="changeimage">Change Image:</label>
+                        <div class="col-md-9">
                             <label class="input-group-btn">
                                 <span class="btn btn-default btn-image">
                                   <input name="file"  type="file"  @change="onFileChange" style="display: none;" id="changeimage">Browse image
@@ -61,29 +61,29 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="oldpassword" class="col-md-2 control-label" form="oldpassword">Current Password</label>
+                        <label for="oldpassword" class="col-md-3 control-label" form="oldpassword">Current Password:</label>
 
-                        <div class="col-md-10">
-                            <input id="oldpassword" type="password" class="form-control" v-model="user.oldpassword">
+                        <div class="col-md-9">
+                            <input id="oldpassword" type="password" class="form-control" v-model="user.oldpassword" placeholder="Current Password:">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="password" class="col-md-2 control-label" form="password">Password</label>
+                        <label for="password" class="col-md-3 control-label" form="password">Password:</label>
 
-                        <div class="col-md-10">
-                            <input id="password" type="password" class="form-control" v-model="user.password">
+                        <div class="col-md-9">
+                            <input id="password" type="password" class="form-control" v-model="user.password" placeholder="Password:">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="password-confirm" class="col-md-2 control-label" form="confirmpassword">Confirm Password</label>
-                        <div class="col-md-10">
-                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation">
+                        <label for="password-confirm" class="col-md-3 control-label" form="confirmpassword">Confirm Password:</label>
+                        <div class="col-md-9">
+                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation" placeholder="Confirm Password:">
 
                         </div>
                     </div>
-                    <div class="col-md-offset-2 col-md-3">
+                    <div class="col-md-offset-3 col-md-3">
                         <button type="submit" class="btn btn-default btn-block">Submit</button>
                     </div>
                 </div>

@@ -15,9 +15,9 @@
             </div>
 
             <div class="form-group">
-                <label class="control-label col-md-3" for="policytype">Policy Name:</label>
+                <label class="control-label col-md-3" for="policy-name">Policy Name:</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.policy_name" placeholder="Policy Name:" class="form-control">
+                    <input type="text" v-model="model.insurance_product.policy_name" placeholder="Policy Name:" class="form-control" id="policy-name">
                 </div>
             </div>
 
@@ -97,9 +97,9 @@
                 </div>
             </div>
             <div class="form-group margin-top" v-if="model.mode.mode_type=='online'">
-                <label class="control-label col-md-3" for="nameofthebank">Online:</label>
+                <label class="control-label col-md-3" for="on-line">Online:</label>
                 <div class="col-md-9">
-                    <select class="form-control" v-model="model.mode.online_account_type">
+                    <select class="form-control" v-model="model.mode.online_account_type" id="on-line">
                         <option value="">Select</option>
                         <option value="demat_account">Demat Account</option>
                         <option value="mutual_fund">Online Mutual Fund</option>
@@ -147,11 +147,11 @@
             <!----------  MODES   ---------->
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nomineeupdate">Nominee Updated:</label>
+                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
 
                 <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
                     <div class="input-group">
-                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
+                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:" id="nominee-update">
                         <span class="input-group-btn">
                         <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
                         <button v-if="index!=0" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>

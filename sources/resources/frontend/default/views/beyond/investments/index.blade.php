@@ -154,8 +154,8 @@
                                         <div class="input-group">
                                             <input type="text" class="form-control form-add" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
                                             <span class="input-group-btn">
-                                            <button title="Add File" v-if="ind==(model.file_titles.length-1)" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i></button>
-                                                <button title="Remove File" v-if="ind<(model.file_titles.length-1)" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i>
+                                            <button title="Add File" v-if="ind==0" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i></button>
+                                                <button title="Remove File" v-if="ind!=0" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i>
                                                 </button>
                                             </span>
                                         </div>

@@ -18,9 +18,9 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="nameofaccountholder">PF Membership No:</label>
+            <label class="control-label col-md-3" for="name-of-account-holder">PF Membership No:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.pf_membership_number" placeholder="Name of Account Holder:" class="form-control" id="nameofaccountholder">
+                <input type="text" v-model="model.pf.pf_membership_number" placeholder="PF Membership No:" class="form-control" id="name-of-account-holder">
             </div>
         </div>
         <div class="form-group">
@@ -43,19 +43,19 @@
         </div>
 
     <div class="form-group">
-        <label class="control-label col-md-3">Accumulated Balance As On Date</label>
+        <label class="control-label col-md-3" for="accumulated">Accumulated Balance As On Date:</label>
         <div class="col-md-9">
-            <input type="text" class="form-control" v-model="model.pf.accumulated_balance">
+            <input type="text" class="form-control" v-model="model.pf.accumulated_balance" id="accumulated" placeholder="Accumulated Balance As On Date:">
         </div>
     </div>
 
     <!----  NOMINEES ----->
     <div v-for="(nominee,index) in model.nominees" class="form-group">
-        <label v-if="index==0" class="control-label col-md-3" for="nomineeupdate">Nominee Updated:</label>
+        <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
 
         <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
             <div class="input-group">
-                <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
+                <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:" id="nominee-update">
                 <span class="input-group-btn">
                         <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
                         <button v-if="index!=0" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
