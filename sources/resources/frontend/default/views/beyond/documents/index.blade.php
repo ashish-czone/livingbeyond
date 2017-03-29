@@ -74,7 +74,7 @@
                         </div>
                     </td>
                     <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a>
-                        <a title="share" @click="showShare(doc.document_id)" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
+                        <a title="share" @click="showShare(index)" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
                         <a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a>
 
                     </td>
@@ -172,28 +172,31 @@
                         <div class="form-group">
                             <label class="col-md-4 control-label">Email: </label>
                             <div class="col-md-8">
-                                <input v-model="share.email" class="form-group" placeholder="email" type="text">
+                                <input v-model="share.email" class="form-control" placeholder="email" type="text">
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label class="col-md-4 control-label">Watermark: </label>
                             <div class="col-md-8">
-                                <input v-model="share.watermark" class="form-group" type="text" placeholder="Enter watermark">
+                                <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label class="col-md-4 control-label">Doc</label>
-                            <div class="col-md-8">
-                                <img v-bind:src="path+'/'+document.file_path" width="250" class="img-bordered"/>
-                                <input type="hidden" v-model="share.media_id" v-bind:value="document.media_id">
+                            <div v-if="image.indexOf(document.meta_data.extension)!=-1">
+                                <img v-bind:src="path+'/'+document.file_path" width="150" />
+                            </div>
+                            <div v-else>
+                                @{{ document.meta_data.extension }}
                             </div>
                         </div>
 
                         <div class="col-md-12 text-center margin-top">
-                            <button class="btn btn-default" @click.prevent="shareIt"> Ok</button>
-                            <button class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
+                            <a target="_blank" v-bind:href="path+'/'+document.file_path" class="btn btn-default">Preview</a>
+                            <button class="btn btn-default" @click.prevent="previewShare">ShareIt</button>
+                            <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
                         </div>
 
                     </div>
@@ -209,6 +212,7 @@
 
                 <documents path="<?php echo asset("/storage") ?>"
                            save-url="{!! route("documents.store") !!}"
+                            share-url= "<?php echo route('documents.share', 'MEDIA') ?>"
                             update-url="{!! route("documents.update", "DOCUMENT") !!}"
                             delete-url="{!! route("documents.delete", "DOCUMENT") !!}"
                             edit-url="{!! route("documents.edit", "DOCUMENT") !!}'"

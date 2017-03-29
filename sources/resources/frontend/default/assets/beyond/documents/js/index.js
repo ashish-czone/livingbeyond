@@ -1,7 +1,7 @@
 
 Vue.component('documents', {
         template:'#documents-template',
-        props: ['path', 'documents', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image'],
+        props: ['path', 'documents', 'shareUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image'],
         data: function(){
             return {
                // path: '',
@@ -19,12 +19,12 @@ Vue.component('documents', {
                 message: '',
                // documentTypes: [],
                 //image: [],
-                share: {}
+                share: {media_id:0, watermark:'',email:''}
             };
         },
         created: function(){
-            console.log(this.path);
-            console.log(this.documents);
+            //console.log(this.path);
+            //console.log(this.documents);
 
         },
         methods:{
@@ -33,43 +33,34 @@ Vue.component('documents', {
 
             },
 
-            showShare: function(id){
-                var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
-                if(url!='')
-                {
+            previewShare: function(){
+                var url = this.routeUrl(this.shareUrl, {MEDIA: this.document.media_id});
 
-                    this.$http.get(url).then((response)=>{
-                        //success
-                        //for handling any exception thrown by laravel
-                        if(response.body.message)
-                        {
-                            this.message=response.body.message;
-                        }
-                        //console.log(response.body.document);
-                        if(response.body.success==1)
-                        {
-                            this.document=response.body.document;
-                            this.modalTitle = 'Share Document',
-                                this.showModal = true;
+                this.$set(this.share, 'media_id', this.document.media_id)
+                //console.log('url: ',url);
+                this.$http.post(url, this.share).then((response)=>{
+                    //success
+                    console.log('success: ', response);
+                    if(response.body.success)
+                    {
+                        //this.$set(this.document,'file_path', response.body.attachment.encoded);
+                        //console.log('file: ',response.body.attachment.encoded);
+                    }
+                }, (response)=>{
+                    //fail
+                    console.log('fail: ', response);
+                });
+            },
 
-                        }else{
-                            console.log("Error",response);
-                        }
-                        //console.log('success',response);
-
-                    },(response)=>{
-                        //failed
-                        this.errors=response.data;
-                        console.log('fail',response);
-                    });
-
-                }
-
-                this.errors = {};
+            showShare: function(index){
+                //console.log(this.documents[index]);
+                this.$set(this, 'document', this.documents[index]);
+                this.modalTitle='Share Document';
+                this.showModal=true;
             },
             showPopUp: function(){
 
-                console.log(this.documentTypes);
+                //console.log(this.documentTypes);
                 this.clearProps()
                 this.modalTitle="Add Document";
                 this.showModal=true;
@@ -81,7 +72,7 @@ Vue.component('documents', {
                 this.clearProps();
                 this.modalTitle="Edit Document";
                 var url = this.routeUrl(this.editUrl, {DOCUMENT: id});
-                console.log(url);
+                //console.log(url);
                 this.index = index;
                 if(url!='')
                 {
@@ -213,8 +204,8 @@ Vue.component('documents', {
 
             clearProps: function()
             {
+                this.share= {media_id:0, watermark:'',email:''}
                 this.showModal = false
-
                 this.formData=new FormData()
                 this.document={epilogue: 'yes', type: '', title: '', file_path: ''}
                 this.errors={type:'',title:'',file:''}

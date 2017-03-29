@@ -3,6 +3,8 @@
     use Beyond\Documents\Models\Document;
     use Czone\Core\Media\Services\MediaService;
     use Czone\Core\Users\Services\UserService;
+    use Czone\Core\Media\Models\Media;
+    use Intervention\Image\Facades\Image;
 
     use Config;
 
@@ -98,6 +100,26 @@
 
             return $document;
         }// end of addDocument
+
+        public function addWatermarkToMedia($media_id, $watermark)
+        {
+            $media = Media::findOrFail($media_id);
+
+            $img = Image::make(public_path('storage'.DIRECTORY_SEPARATOR.$media->file_path));
+            // use callback to define details
+            $width = $img->width();
+            $height = $img->height();
+            $data = $img->text($watermark, $width/2, $height/2, function($font) {
+                $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
+                $font->size(36);
+                $font->color(array(0,0,0, 0.3));
+                $font->align('center');
+                $font->valign('top');
+                $font->angle(45);
+                })->encode('data-url');
+
+            return $data;
+        }
 
         public function getDocumentsOfUser($userId){
 
