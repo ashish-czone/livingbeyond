@@ -14349,6 +14349,12 @@ table.text-center, table.text-center td, table.text-center th {
   margin-bottom: 10px;
 }
 
+@media only screen and (max-width: 991px) {
+  .login-box-body .btn.btn-primary {
+    margin-left: 0px !important;
+  }
+}
+
 .box-header {
   padding: 15px;
 }

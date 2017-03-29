@@ -1,5 +1,10 @@
 .margin-top{ margin-top:10px;}
 .margin-bottom{ margin-bottom:10px;}
+@media only screen and (max-width: 991px) {
+  .login-box-body .btn.btn-primary{
+    margin-left: 0px!important;
+  }
+}
 .box-header{ padding:15px;}
 .document .btn.btn-primary{margin:15px 10px 15px 0px;}
 .modal-body .btn.btn-primary{margin:15px 10px 15px 0px !important;}
