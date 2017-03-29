@@ -16,7 +16,7 @@
             <table class="table table-bordered table-responsive">
                 <thead>
                 <tr class="active">
-                    <th>Sno</th>
+                    <th>S. No</th>
                     <th>Institution Name</th>
                     <th>Account Type</th>
                     <th>Account Number</th>
@@ -26,12 +26,12 @@
                 </thead>
                 <tbody>
                 <tr v-for="(account, index) in modelList">
-                    <td>@{{ index+1 }}</td>
-                    <td>@{{ account.institution_name }}</td>
-                    <td>@{{ accountTypes[account.type] }}</td>
-                    <td>@{{ account.account_number }}</td>
-                    <td><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
-                    <td><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></i> </a></td>
+                    <td data-title="S.No.">@{{ index+1 }}</td>
+                    <td data-title="Institution Name">@{{ account.institution_name }}</td>
+                    <td data-title="Account Type">@{{ accountTypes[account.type] }}</td>
+                    <td data-title="Account Number">@{{ account.account_number }}</td>
+                    <td data-title="Update"><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
+                    <td data-title="Delete"><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></i> </a></td>
                 </tr>
                 <tr v-if="!modelList.length">
                     <td colspan="5">

@@ -17,22 +17,22 @@
             <table class="table table-bordered table-responsive">
                 <thead>
                 <tr class="active">
-                    <th>Sno</th>
+                    <th>S.No.</th>
                     <th>Service Provider</th>
                     <th>Name</th>
-                    <th>Mobile</th>
+                    <th>Mobile No.</th>
                     <th>Update</th>
                     <th>Delete</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr v-for="(account, index) in consultants">
-                    <td>@{{ index+1 }}</td>
-                    <td>@{{ serviceProviderTypes[account.service_provider] }}</td>
-                    <td>@{{ account.name }}</td>
-                    <td>@{{ account.mobile }}</td>
-                    <td><a href="#" @click="editConsultant(account.consultant_id, index)">update</a></td>
-                    <td><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></a></td>
+                    <td data-title="S. No.">@{{ index+1 }}</td>
+                    <td data-title="Service Provider">@{{ serviceProviderTypes[account.service_provider] }}</td>
+                    <td data-title="Name">@{{ account.name }}</td>
+                    <td data-title="Mobile No.">@{{ account.mobile }}</td>
+                    <td data-title="Update"><a href="#" @click="editConsultant(account.consultant_id, index)">update</a></td>
+                    <td data-title="Delete"><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></a></td>
                 </tr>
                 <tr v-if="!consultants.length">
                     <td colspan="6">

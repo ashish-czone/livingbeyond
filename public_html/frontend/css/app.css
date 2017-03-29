@@ -23891,6 +23891,7 @@ a:hover {
 .inner-layout-style {
   background: #fff;
   /*background:#F2F5E5;*/
+  overflow-x: hidden;
 }
 
 .form-background {
@@ -24326,12 +24327,11 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
   }
 }
 
-/*
 table {
   border: 1px solid #ccc;
   width: 100%;
-  margin:0;
-  padding:0;
+  margin: 0;
+  padding: 0;
   border-collapse: collapse;
   border-spacing: 0;
 }
@@ -24352,33 +24352,30 @@ table th {
   letter-spacing: 1px;
 }
 
-@media screen and (max-width: 600px) {
-
+@media screen and (max-width: 640px) {
+  .table-bordered {
+    border: 0;
+  }
   table {
     border: 0;
   }
-
   table thead {
     display: none;
   }
-
   table tr {
     margin-bottom: 10px;
     display: block;
-    border-bottom: 2px solid #ddd;
+    border-bottom: 1px solid #ddd;
   }
-
   table td {
     display: block;
     text-align: right;
     font-size: 13px;
-    border-bottom: 1px dotted #ccc;
+    border-bottom: 0 !important;
   }
-
   table td:last-child {
     border-bottom: 0;
   }
-
   table td:before {
     content: attr(data-title);
     float: left;
@@ -24386,7 +24383,12 @@ table th {
     font-weight: bold;
   }
 }
-*/
+
+.form-control-static {
+  padding-bottom: 0;
+  padding-top: 15px;
+}
+
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }

@@ -75,34 +75,21 @@
 
 
             <div class="form-group">
-                    <label class="control-label col-md-3" for="certificatedeposit">
+                    <label class="control-label col-md-3" for="certificate-deposit">
                         Certificate/Deposit No.:
                     </label>
                     <div class="col-md-9">
-                        <input type="hidden" class="form-control" name="certificatedeposit"  id="certificatedeposit" placeholder="Certificate/ Deposit No.:">
-                        <input type="text" v-model="model.bond_debenture.certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:">
+                        <input type="text" class="form-control" name="certificatedeposit"  id="certificate-deposit" placeholder="Certificate/ Deposit No.:">
+
                     </div>
                 </div>
 
             <div class="form-group">
-                    <label class="control-label col-md-3" for="certificateamount">
+                    <label class="control-label col-md-3" for="certificate-amount">
                         Certificate Amount:
                     </label>
                     <div class="col-md-9">
-                        <div class="input-group">
-                            <input type="hidden" class="form-control form-add" name="certificateamount" id="certificateamount">
-                            <input type="text" v-model="model.bond_debenture.amount" name="certificateamount" class="form-control form-add" placeholder="Certificate Amount:">
-
-                        <!--<span class="input-group-btn">
-                                <button v-if="index==(model.certificates.length-1)" @click="addRow('certificates', {certificate_number: '', amount: ''})" type="button" class="btn btn-default btn-adddetail">
-                                    <i class="fa fa-plus"></i>
-                                </button>
-                            <button v-if="index<(model.certificates.length-1)" @click="removeRow(certi.certificate_id,index,'certificates')" type="button" class="btn btn-default btn-cancle">
-                                <i class="fa fa-minus"></i>
-                            </button>
-                        </span>-->
-
-                        </div>
+                            <input type="text" v-model="model.bond_debenture.amount" name="certificate-amount" class="form-control" placeholder="Certificate Amount:" id="certificate-amount">
                     </div>
 
                 </div>
@@ -134,11 +121,11 @@
 
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nomineeupdate">Nominee Updated:</label>
+                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
 
                 <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
                     <div class="input-group">
-                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
+                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:" id="nominee-update">
                         <span class="input-group-btn">
                         <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
                         <button v-if="index!=0" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>

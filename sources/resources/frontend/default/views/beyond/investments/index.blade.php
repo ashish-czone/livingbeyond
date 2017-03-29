@@ -36,11 +36,11 @@
                 </thead>
                 <tbody>
                 <tr v-for="(item, index) in modelList">
-                    <td>@{{ index+1 }}</td>
+                    <td data-title="S. No.">@{{ index+1 }}</td>
 
-                    <td v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
-                    <td class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
-                    <td class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                    <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
+                    <td data-title="Update" class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
+                    <td data-title="Delete" class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                 </tr>
                 <tr v-if="modelList.length==0"><td colspan="8">Records Not Found</td></tr>
                 </tbody>
@@ -149,27 +149,27 @@
                         <div v-if="model.investment_type!=''">
                             <div v-for="(title,ind) in model.file_titles">
                                 <div class="form-group">
-                                    <label class="control-label col-md-3">File Title:</label>
+                                    <label class="control-label col-md-3" for="file-title">File Title:</label>
                                     <div class="col-md-9">
-                                        <input type="text" class="form-control" v-model="model.file_titles[ind].title">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control form-add" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
+                                            <span class="input-group-btn">
+                                            <button title="Add File" v-if="ind==(model.file_titles.length-1)" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i></button>
+                                                <button title="Remove File" v-if="ind<(model.file_titles.length-1)" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i>
+                                                </button>
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
 
                                 <div class="form-group">
                                     <label class="control-label col-md-3">File:</label>
                                     <div class="col-md-9">
-                                        <label class="input-group-btn">
                                         <span class="btn btn-default btn-image">
                                         <input ref="fileInput" type="file" style="display: none;" />
                                            Browse image
                                         </span>
-                                        </label>
-
-                                        <button title="Remove File" v-if="ind<(model.file_titles.length-1)" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
-
-                                        <button title="Add File" v-if="ind==(model.file_titles.length-1)" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i></button>
-
-                                        <p class="text-warning">If file not attached title will be ignored.</p>
+                                        <p class="form-control-static">If file not attached title will be ignored.</p>
                                     </div>
                                 </div>
                             </div>
@@ -178,9 +178,9 @@
 
                         <!-----------------NOTES-------------->
                         <div class="form-group" v-if="model.investment_type!=''">
-                            <label class="control-label col-md-3">Notes:</label>
+                            <label class="control-label col-md-3" for="notes">Notes:</label>
                             <div class="col-md-9">
-                                <input type="text" class="form-control" v-model="model.notes">
+                                <input type="text" class="form-control" v-model="model.notes" id="notes" placeholder="Notes:">
                             </div>
                         </div>
                         <!-----------------END NOTES-------------->

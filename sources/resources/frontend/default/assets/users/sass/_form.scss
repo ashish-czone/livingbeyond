@@ -3,7 +3,7 @@ a{color:#f79036;
 &:hover{color:#f79036;}
 }
 
-.inner-layout-style{ background:#fff; /*background:#F2F5E5;*/}
+.inner-layout-style{ background:#fff; /*background:#F2F5E5;*/ overflow-x: hidden;}
 .form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/ padding: 20px 20px 20px 20px;}
 
 .padding-fieldset{padding:20px 40px 40px 40px;}
@@ -262,7 +262,6 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 
 
-/*
 table {
   border: 1px solid #ccc;
   width: 100%;
@@ -288,7 +287,9 @@ table th {
   letter-spacing: 1px;
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 640px) {
+
+  .table-bordered{border:0;}
 
   table {
     border: 0;
@@ -301,18 +302,20 @@ table th {
   table tr {
     margin-bottom: 10px;
     display: block;
-    border-bottom: 2px solid #ddd;
+    border-bottom: 1px solid #ddd;
   }
 
   table td {
     display: block;
     text-align: right;
     font-size: 13px;
-    border-bottom: 1px dotted #ccc;
+    border-bottom:0!important;
+
   }
 
   table td:last-child {
     border-bottom: 0;
+
   }
 
   table td:before {
@@ -322,4 +325,7 @@ table th {
     font-weight: bold;
   }
 }
-*/
+.form-control-static{
+  padding-bottom: 0;
+  padding-top: 15px;
+}

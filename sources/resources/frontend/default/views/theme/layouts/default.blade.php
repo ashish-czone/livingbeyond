@@ -38,7 +38,6 @@
 <header>
     <?php echo view("theme.elements.navigation"); ?>
     <?php echo view("theme.elements.slider"); ?>
-
 </header>
 
 <div class="wrapper">
