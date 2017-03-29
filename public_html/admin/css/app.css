@@ -7103,7 +7103,7 @@ table.table-bordered tfoot td {
 
 table.table-bordered th:last-child,
 table.table-bordered td:last-child {
-  border-right-width: 0;
+  /*border-right-width: 0;*/
 }
 
 div.dataTables_scrollHead table.table-bordered {
@@ -10079,11 +10079,11 @@ a:hover, a:active, a:focus {
 }
 
 .table-bordered > thead > tr > th, .table-bordered > tbody > tr > th, .table-bordered > tfoot > tr > th, .table-bordered > thead > tr > td, .table-bordered > tbody > tr > td, .table-bordered > tfoot > tr > td {
-  border: 1px solid #f4f4f4;
+  border: 1px solid #ddd;
 }
 
 .table-bordered > thead > tr > th, .table-bordered > thead > tr > td {
-  border-bottom-width: 2px;
+  border-bottom-width: 1px;
 }
 
 .table.no-border, .table.no-border td, .table.no-border th {
@@ -14349,6 +14349,12 @@ table.text-center, table.text-center td, table.text-center th {
   margin-bottom: 10px;
 }
 
+@media only screen and (max-width: 991px) {
+  .login-box-body .btn.btn-primary {
+    margin-left: 0px !important;
+  }
+}
+
 .box-header {
   padding: 15px;
 }
@@ -14396,6 +14402,8 @@ table.text-center, table.text-center td, table.text-center th {
   }
   .table-responsive {
     margin-bottom: 0px;
+    width: 100%;
+    border: 0;
   }
   .tabel-date {
     border: 1px solid #f4f4f4;
@@ -14457,6 +14465,111 @@ table.text-center, table.text-center td, table.text-center th {
 @media only screen and (max-width: 991px) {
   .main-footer .footer-align p {
     text-align: center !important;
+  }
+}
+
+/*
+@media only screen and (max-width: 640px) {
+  .table-bordered{border: none;}
+  /!* Force table to not be like tables anymore *!/
+  #no-more-tables table,
+  #no-more-tables thead,
+  #no-more-tables tbody,
+  #no-more-tables th,
+  #no-more-tables td,
+  #no-more-tables tr {
+    display: block;
+  }
+
+  /!* Hide table headers (but not display: none;, for accessibility) *!/
+  #no-more-tables thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  #no-more-tables tr { border: 1px solid #eee; margin-bottom: 10px;}
+
+  #no-more-tables td {
+    /!* Behave  like a "row" *!/
+    border: none;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 50%;
+    white-space: normal;
+    text-align:left;
+  }
+
+  #no-more-tables td:before {
+    /!* Now like a table header *!/
+    position: absolute;
+    /!* Top/left values mimic padding *!/
+    top: 6px;
+    left: 6px;
+    width: 45%;
+    padding-right: 10px;
+    white-space: nowrap;
+    text-align:left;
+    font-weight: bold;
+  }
+
+  /!*
+  Label the data
+  *!/
+  #no-more-tables td:before { content: attr(data-title); }
+}
+*/
+table {
+  /* border: 1px solid #ccc;*/
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+table tr {
+  /* border-bottom: 1px solid #ddd;*/
+  padding: 0px;
+}
+
+table th, table td {
+  padding: 10px;
+  text-align: center;
+}
+
+table th {
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+@media screen and (max-width: 600px) {
+  table {
+    border: 0;
+  }
+  table thead {
+    display: none;
+  }
+  table tr {
+    margin-bottom: 10px;
+    display: block;
+    /* border-bottom: 2px solid #ddd;*/
+  }
+  table td {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    border-bottom: 0 !important;
+  }
+  table td:last-child {
+    border-bottom: 1px solid #ccc !important;
+  }
+  table td:before {
+    content: attr(data-title);
+    float: left;
+    text-transform: uppercase;
+    font-weight: bold;
   }
 }
 

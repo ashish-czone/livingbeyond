@@ -10,27 +10,26 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <div class="tabel-date">
-                <table class="table table-bordered tabel-responsive">
-                    <tbody>
+                <table class="col-md-12 no-padding table-responsive table-bordered cf">
+                    <thead class="cf">
                     <tr>
                         <th>Title</th>
-                        <th style="width: 40px">Update</th>
-                        <th style="width: 40px">Delete</th>
+                        <th >Update</th>
+                        <th>Delete</th>
                     </tr>
-
+                    </thead>
+                    <tbody>
                     <tr v-for="(role, index) in roles">
-                        <td>@{{role.title}}</td>
-                        <td>
+                        <td data-title="Title">@{{role.title}}</td>
+                        <td data-title="Update">
                             <a @click="editRole(role.role_id, index)">Update</a>
                         </td>
-                        <td>
-                            <a @click.prevent="deleteConfirmation(index)">Delete</a>
+                        <td data-title="Delete">
+                            <a @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i> </a>
                         </td>
                     </tr>
                     </tbody>
                 </table>
-            </div>
         </div>
 
         <modal v-if="showModal" @close="showModal = false">
