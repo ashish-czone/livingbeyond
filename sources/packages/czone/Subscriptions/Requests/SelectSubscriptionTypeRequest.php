@@ -14,7 +14,8 @@ class SelectSubscriptionTypeRequest extends FormRequest{
             'mobile' => 'required|digits:10',
             'pan' => 'required',
             'aadhaar' => 'required',
-            'subscription_type_id' => 'required'
+            'subscription_type_id' => 'required',
+            'tnc'   =>  'required'
         ];
     }
 
@@ -26,6 +27,7 @@ class SelectSubscriptionTypeRequest extends FormRequest{
     public function messages()
     {
         return [
+            'tnc.required'  =>  'Please check Terms & Conditions',
             'subscription_type_id.required' => 'Please select a subscription type.',
             'name.required' => 'Name is required',
             'father.required' => 'Father  is required',

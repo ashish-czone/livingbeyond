@@ -52,7 +52,7 @@
                             <div class="form-group">
                                 <label class="control-label col-md-3" for="dateofbirth">Date of Birth:</label>
                                 <div class="col-md-9">
-                                    <input class="form-control " id="dateofbirth" name="date_of_birth" placeholder="Date Of Birth:" type="text" v-model="user .date_of_birth"></div>
+                                    <input class="form-control " id="dateofbirth" name="date_of_birth" placeholder="Date Of Birth:" type="date" v-model="user .date_of_birth"></div>
                             </div>
 
                             <div class="form-group">
@@ -77,6 +77,14 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Terms & Conditions</label>
+                                <div class="col-md-9">
+                                    <input type="checkbox" v-model="user.tnc" value="yes">
+                                </div>
+                            </div>
+
                             <div class="form-group">
                                 <div class="col-md-offset-3 col-md-3">
                                     <button type="submit" class="btn btn-default btn-block pull-left">Submit</button>
