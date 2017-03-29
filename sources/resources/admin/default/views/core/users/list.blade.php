@@ -44,7 +44,7 @@
 
         <!-- /.box-header -->
         <div class="box-body">
-                <table class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
+                <table class="col-md-12 no-padding table-responsive table-bordered cf">
                     <thead>
                     <tr>
                         <th>Name</th>
