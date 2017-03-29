@@ -137,9 +137,9 @@ Vue.component('investments', {
                 insurance_product:{
                     insurance_company_name: 'Name of the Insurance Co',policy_name: 'Policy Name', policy_number:'Policy Number', insured_name: 'Insured Name', sum_assured: 'Sum Assured'
                 },
-                nps:{holder_name: 'Name Of Account Holder', permanent_retirement_account_number: 'PRAN', pension_fund_manager: 'Fund Manager' },
+                nps:{holder_name: 'Name Of Account Holder', permanent_retirement_account_number: 'PRAN' , accumulated_balance: 'Accumulated Balance'},
                 pf:{
-                    holder_name: 'Name Of Account Holder', pf_membership_number: 'PF Membership No.', 	pf_type: 'PF Type', 	universal_account_number:'Universal A/c No.'
+                    holder_name: 'Name Of Account Holder', pf_membership_number: 'PF Membership No.', 	universal_account_number:'Universal A/c No.', accumulated_balance: 'Accumulated Balance'
                 },
                 nsc:{ holder_name: 'Name Of Account Holder', certificate_number:'Certificate No.', amount: 'Amount', date_of_maturity: 'Maturity Date'},
                 other:{investor_name: 'Investor Name', type_of_investment: 'Investment Type', date_of_maturity: 'Maturity Date'}

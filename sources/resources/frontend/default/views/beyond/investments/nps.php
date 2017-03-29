@@ -19,6 +19,14 @@
                     <input type="text" v-model="model.nps.pension_fund_manager" placeholder="Pension Fund Manager:" class="form-control" id="pensionfundmanager">
                 </div>
             </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-3">Accumulated Balance As On Date</label>
+                <div class="col-md-9">
+                    <input type="text" class="form-control" v-model="model.nps.accumulated_balance">
+                </div>
+            </div>
+
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
                 <label v-if="index==0" class="control-label col-md-3" for="nomineeupdate">Nominee Updated:</label>

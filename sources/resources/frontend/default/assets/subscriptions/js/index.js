@@ -20,7 +20,10 @@ Vue.component('subscription',{
             }, (response) => {
                 // error callback
                 console.log('fail ',response);
-                this.$set(this, 'errors', response.body);
+                if(response.status==422){
+                    this.$set(this, 'errors', response.body);
+                }
+
                 window.scrollTo(0, 0);
             })
         }
