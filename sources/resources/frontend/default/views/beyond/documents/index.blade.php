@@ -168,7 +168,7 @@
                         </div>
                     </div>
 
-                    <div v-if="modalTitle=='Share Document'"  class="row">
+                    <div v-if="modalTitle=='Share Document' && document"  class="row">
                         <div class="form-group">
                             <label class="col-md-4 control-label">Email: </label>
                             <div class="col-md-8">
@@ -186,8 +186,12 @@
                         <div class="form-group">
                             <label class="col-md-4 control-label">Doc</label>
                             <div class="col-md-8">
-                                <img v-bind:src="path+'/'+document.file_path" width="250" class="img-bordered"/>
-                                <input type="hidden" v-model="share.media_id" v-bind:value="document.media_id">
+                                <div v-if="image.indexOf(document.meta_data.extension)!=-1">
+                                    <img v-bind:src="path+'/'+doc.file_path" width="70" height="70" />
+                                </div>
+                                <div v-else>
+                                    @{{ document.meta_data.extension }}
+                                </div>
                             </div>
                         </div>
 

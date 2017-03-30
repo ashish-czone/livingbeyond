@@ -7,7 +7,7 @@ Vue.component('documents', {
                // path: '',
                 errors: {type: '', title: '', file: ''},
                 formData: new FormData(),
-                document: {epilogue: 'yes', type: '', title: '', file_path: ''},
+                document: {epilogue: 'yes', type: '', title: '', file_path: '',meta_data{extension:''} },
                // documents: [],
                // saveUrl: '',
                // updateUrl: '',
