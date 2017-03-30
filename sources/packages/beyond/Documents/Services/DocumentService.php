@@ -129,7 +129,7 @@
             return $data;
         }
 
-        private function addWatermarkToPdf($existingFilepath){
+        private function addWatermarkToPdf($existingFilepath, $newFilepath = null){
 
 
             $this->pdf->addPage();
@@ -145,8 +145,12 @@
                 $this->_rotate(55);
                 $this->pdf->Write(0, $this->wmText);
             }
+            if($newFilepath){
+                $this->pdf->Output($newFilepath, 'F');
+            }else{
+                $this->pdf->Output('I');
+            }
 
-            $this->pdf->Output('I');
         }
 
         public function getDocumentsOfUser($userId){
