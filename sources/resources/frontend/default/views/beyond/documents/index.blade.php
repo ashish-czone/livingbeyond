@@ -74,7 +74,7 @@
                         </div>
                     </td>
                     <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a>
-                        <a title="share" @click="showShare(doc.document_id)" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
+                        <a title="share" @click="showShare(index)" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
                         <a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a>
 
                     </td>

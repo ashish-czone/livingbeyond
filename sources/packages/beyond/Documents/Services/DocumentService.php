@@ -5,6 +5,7 @@
     use Czone\Core\Users\Services\UserService;
     use Czone\Core\Media\Models\Media;
     use Intervention\Image\Facades\Image;
+    use Dompdf\Dompdf;
 
     use Config;
 
@@ -103,11 +104,11 @@
         public function addWatermarkToMedia($media_id, $watermark)
         {
             $media = Media::findOrFail($media_id);
-            $data = NULL;
+           /* $data = NULL;
             $imgextensions = $this->getSupportedMediaTypes();
-            $ext = json_decode($media->meta_data);
+            $ext = json_decode($media->meta_data);*/
 
-            if(in_array($imgextensions,$ext['extension'])){
+
                 $img = Image::make(public_path('storage'.DIRECTORY_SEPARATOR.$media->file_path));
                 // use callback to define details
                 $width = $img->width();
@@ -120,7 +121,6 @@
                     $font->valign('top');
                     $font->angle(45);
                 })->encode('data-url');
-            }
 
 
 

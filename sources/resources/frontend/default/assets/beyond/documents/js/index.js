@@ -38,7 +38,7 @@ Vue.component('documents', {
 
                 this.$set(this.share, 'media_id', this.document.media_id)
                 //console.log('url: ',url);
-                this.$http.post(url, this.share).then((response)=>{
+                this.$http.post(url+'?XDEBUG_SESSION_START=1', this.share).then((response)=>{
                     //success
                     console.log('success: ', response);
                     if(response.body.success)
@@ -53,7 +53,7 @@ Vue.component('documents', {
             },
 
             showShare: function(index){
-                //console.log(this.documents[index]);
+                //console.log(index , this.documents[index]);
                 this.$set(this, 'document', this.documents[index]);
                 this.modalTitle='Share Document';
                 this.showModal=true;
