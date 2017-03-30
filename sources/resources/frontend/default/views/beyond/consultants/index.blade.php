@@ -41,9 +41,9 @@
                 </tr>
                 </tbody>
             </table>
-            <div class="col-md-2 nopadding">
+            <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
                 <div class="form-group">
-                    <button type="button" @click="showPopUp" class="btn btn-default btn-block">Add New</button>
+                    <button type="button" @click="showPopUp" class="btn btn-default">Add New</button>
                 </div>
             </div>
             <!--POPUP CODE START---->

@@ -69,12 +69,12 @@ section#login .btn.btn-default.cancle-button{ background:#666666;margin-left:10p
   /* Added new code by Sharif*/
 
 .form-wraper{margin:0px 15px 0px 15px;border:1px solid #E0E0E0; padding:30px 15px;}
-section#login{ position:relative; display: block;margin-top: 145px;}
-@media only screen and (min-width: 320px) and (max-width: 640px) {
+section#login{ position:relative; display: block;margin-top: 100px;}
+@media only screen and (min-width: 320px) and (max-width: 767px) {
   section#login{margin-top: 80px; padding-bottom: 30px;}
 }
-@media only screen and (min-width: 641px) and (max-width: 768px) {
-  section#login{margin-top: 140px; padding-bottom: 30px;}
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+  section#login{margin-top: 130px; padding-bottom: 30px;}
 }
 
   section#login form .form-control{ border-radius:5px;}
@@ -100,7 +100,7 @@ a{font-size:14px;}
 
 section#login .Remember-margin-left{ margin-left:10px;}
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 767px) {
   section#login .panel.panel-default{display: none;}
 }
 
@@ -309,7 +309,7 @@ table th {
     display: block;
     text-align: right;
     font-size: 13px;
-    border-bottom:0!important;
+    border-bottom:0!important;height: 35.5px;
 
   }
 
@@ -329,3 +329,9 @@ table th {
   padding-bottom: 0;
   padding-top: 15px;
 }
+
+.subscription .badge{font-size: 14px;background-color: #f79036;}
+.subscription .select-plan{ text-align: center;display: block;background-color: #d6e6be;margin-bottom: 15px;
+  .radio-inline{padding: 7px;border-radius: 5px 5px 0px 0px;}
+}
+.subscription-price{font-size: 16px;}

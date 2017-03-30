@@ -13,7 +13,7 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-4" for="branchcontact">Branch Contact No:</label>
+            <label class="control-label col-md-4" for="branchcontact">Branch Contact No.:</label>
             <div class="col-md-8">
                 <input type="text" v-model="model.bank_account.contact" name="branch-contact-no" placeholder="Branch Contact No:" class="form-control" id="branchcontact">
             </div>
@@ -26,7 +26,7 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-4" for="accountno">Account No:</label>
+            <label class="control-label col-md-4" for="accountno">Account No.:</label>
             <div class="col-md-8">
                 <input type="text" v-model="model.account_number" name="account-no" placeholder="Account No:" class="form-control" id="accountno">
             </div>
@@ -41,7 +41,7 @@
             <label class="control-label col-md-4" for="accounttype">Account Type:</label>
             <div class="col-md-8">
                 <select class="form-control" v-model="model.bank_account.account_type" id="accounttype">
-                    <option value="">Select Account</option>
+                    <option value="Select Account">Select Account</option>
                     <option value="savings">Savings</option>
                     <option value="current">Current</option>
                     <option value="overdraft">Overdraft</option>
