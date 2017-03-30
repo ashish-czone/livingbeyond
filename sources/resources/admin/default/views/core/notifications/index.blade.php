@@ -1,6 +1,6 @@
 @extends('theme.layouts.default')
 @section('content')
-<template>
+<template id="admin-notifications">
     <div class="box">
 
         <div class="box-header">
@@ -123,8 +123,8 @@
 
             <!-- /.box -->
                 <adminnotifications :templates='<?php echo json_encode($templates) ?>'
-                                    edit-url='<?php echo route('admin.template.edit', 'TEMPLATE') ?>'
-                                    update-url='<?php echo route('admin.template.update', 'TEMPLATE') ?>'
+                                    edit-url="<?php echo route('admin.template.edit', 'TEMPLATE') ?>"
+                                    update-url="<?php echo route('admin.template.update', 'TEMPLATE') ?>"
                 >
 
                 </adminnotifications>
@@ -140,9 +140,9 @@
 @section('script')
     <script>
 
-        Vue.component('modal', {
+        /*Vue.component('modal', {
             template: '#modal-template'
-        })
+        })*/
 
         new Vue({
             el: '#templates-grid',

@@ -20,7 +20,7 @@ class TemplateController extends AdminController
     public function index(){
 
         $templates = $this->_templateService->getTemplates();
-        return view('templates.index', compact('templates'));
+        return view('core.notifications.index', compact('templates'));
     }
 
     public function edit(NotificationTemplate $notificationTemplate){

@@ -1,5 +1,5 @@
 Vue.component('adminnotifications',{
-    template: '#',
+    template: '#admin-notifications',
     props: ['updateUrl', 'editUrl', 'templates'],
     data: function(){
         return {
