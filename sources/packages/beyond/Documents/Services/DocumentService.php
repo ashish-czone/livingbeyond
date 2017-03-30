@@ -78,8 +78,7 @@
                         $join->on('media.uploadable_id', '=', 'documents.document_id');
                         $join->on('media.collection', '=', 'documents.type');
                     })
-                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
-                    ;
+                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
         }
 
         public function addDocument(array $data)

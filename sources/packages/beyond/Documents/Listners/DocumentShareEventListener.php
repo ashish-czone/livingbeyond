@@ -1,5 +1,4 @@
 <?php
-
 namespace Beyond\Documents\Listners;
 use Beyond\Documents\Events\DocumentShareEvent;
 use Czone\Core\Notifications\EventNotification;

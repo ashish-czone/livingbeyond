@@ -39,8 +39,7 @@ class DocumentsController extends FrontendController
         $data   =   $request::all();
         $attachment = $this->_documentService->addWatermarkToMedia($media->id, $data['watermark']);
 
-        event(new DocumentShareEvent($data['email'], [$attachment])
-        );
+        event(new DocumentShareEvent($data['email'], [$attachment]));
         return response()->json(['success' => 1, 'attachment' => $attachment]);
     }
 
