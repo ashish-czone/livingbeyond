@@ -34,11 +34,13 @@
 
         protected $_mediaService;
         protected $_userService;
+        protected $pdf;
 
-        public function __construct(MediaService $mediaService, UserService $userService)
+        public function __construct(MediaService $mediaService, UserService $userService, \FPDI $pdf)
         {
             $this->_mediaService = $mediaService;
             $this->_userService  = $userService;
+            $this->pdf = $pdf;
         }
 
         public function getDocumentTypes(){
@@ -125,6 +127,26 @@
 
 
             return $data;
+        }
+
+        private function addWatermarkToPdf($existingFilepath){
+
+
+            $this->pdf->addPage();
+            $pagecount = $this->pdf->setSourceFile($existingFilepath);
+
+            for($i = 1; $i <= $pagecount; $i++){
+                $tplidx = $this->pdf->importPage($i);
+                $this->pdf->useTemplate($tplidx, 10, 10, 100);
+                // now write some text above the imported page
+                $this->pdf->SetFont('Arial', 'I', 40);
+                $this->pdf->SetTextColor(255,0,0);
+                $this->pdf->SetXY(25, 135);
+                $this->_rotate(55);
+                $this->pdf->Write(0, $this->wmText);
+            }
+
+            $this->pdf->Output('I');
         }
 
         public function getDocumentsOfUser($userId){
