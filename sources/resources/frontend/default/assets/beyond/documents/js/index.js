@@ -7,7 +7,7 @@ Vue.component('documents', {
                // path: '',
                 errors: {type: '', title: '', file: ''},
                 formData: new FormData(),
-                document: {epilogue: 'yes', type: '', title: '', file_path: '',meta_data{extension:''} },
+                document: {epilogue: 'yes', type: '', title: '', file_path: '',meta_data:{extension:''} },
                // documents: [],
                // saveUrl: '',
                // updateUrl: '',
@@ -207,7 +207,7 @@ Vue.component('documents', {
                 this.share= {media_id:0, watermark:'',email:''}
                 this.showModal = false
                 this.formData=new FormData()
-                this.document={epilogue: 'yes', type: '', title: '', file_path: ''}
+                this.document={epilogue: 'yes', type: '', title: '', file_path: '',meta_data:{extension:''}}
                 this.errors={type:'',title:'',file:''}
                 index:''
                 this.modalTitle=''
