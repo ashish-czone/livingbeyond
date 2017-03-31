@@ -70,18 +70,9 @@
                                 <label class="control-label col-md-3">Subscription:</label>
                                 <div class="col-md-9" style="margin-top:7px;">
                                     <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">
-                                            <ul class="list-group product-list-in-box subscription">
-                                               <li class="list-group-item list-group-item-success">
-                                                       <div class="select-plan">
-                                                           <label class="radio-inline">
-                                                               <input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id">
-                                                               Select Plan
-                                                           </label>
-                                                       </div>
-                                                    <span class="label label-success subscription-price"> @{{ subscriptionType.title }}</span>
-                                                    <span class="badge badge-success">Rs. @{{ subscriptionType.amount }}</span>
-                                               </li>
-                                            </ul>
+                                                               <input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
+                                                    <span> @{{ subscriptionType.title }}</span>
+                                                    <span>Rs. @{{ subscriptionType.amount }}</span>
                                     </div>
                                 </div>
                             </div>
