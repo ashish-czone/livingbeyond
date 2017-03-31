@@ -187,7 +187,7 @@
                             <label class="col-md-4 control-label">Doc</label>
                             <div class="col-md-8">
                                 <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                    <img v-bind:src="path+'/'+doc.file_path" width="70" height="70" />
+                                    <img v-bind:src="path+'/'+document.file_path" width="70" height="70" />
                                 </div>
                                 <div v-else>
                                     @{{ document.meta_data.extension }}

@@ -9,6 +9,7 @@ use Beyond\Documents\Models\Document;
 use Czone\Core\Media\Models\Media;
 use Illuminate\Support\Facades\Request;
 use Beyond\Documents\Events\DocumentShareEvent;
+use Illuminate\Support\Facades\Mail;
 
 
 class DocumentsController extends FrontendController
@@ -36,11 +37,28 @@ class DocumentsController extends FrontendController
 
     public function share(Media $media, Request $request)
     {
-        $data   =   $request::all();
-        $attachment = $this->_documentService->addWatermarkToMedia($media->id, $data['watermark']);
+        //$data   =   Request::all();
+        //$attachment = $this->_documentService->addWatermarkToMedia($media->id, $data['watermark']);
 
-        event(new DocumentShareEvent($data['email'], [$attachment]));
-        return response()->json(['success' => 1, 'attachment' => $attachment]);
+        Mail::send('beyond.documents.mail', ['name'=>'testing'], function($message) {
+            $data   =   Request::all();
+            $attachment = $this->_documentService->addWatermarkToMedia($data['media_id'], $data['watermark']);
+
+            $message->to($data['email'], 'Living Beyond')
+                    ->subject('Document Share');
+           /* $message->attachData($attachment->encoded, $attachment->basename, [
+                'mime' => $attachment->mime,
+            ]);*/
+           $message->attach($attachment->dirname.DIRECTORY_SEPARATOR.$attachment->basename, [
+               'mime' => $attachment->mime,
+               'name'   => $attachment->basename
+           ]);
+            $message->from('info@livingbeyond.in','Living Beyond');
+        });
+
+        //event(new DocumentShareEvent($data, [$attachment]));
+
+        return response()->json(['success' => 1]);
     }
 
     public function store(DocumentRequest $documentRequest)

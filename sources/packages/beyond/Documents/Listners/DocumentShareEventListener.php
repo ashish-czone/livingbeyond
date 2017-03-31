@@ -9,7 +9,7 @@ class DocumentShareEventListener
     public function handle(DocumentShareEvent $event)
     {
         $users=$event->getUsers();
-        $event->setData(array_merge($users->getPlaceholders(), $event->getData()));
+        $event->setData(array_merge($users, $event->getData()));
         Notification::send($users, new EventNotification($event));
     }
 }

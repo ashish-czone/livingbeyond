@@ -7,9 +7,9 @@ use Czone\Core\Notifications\AbstractEvent;
 class DocumentShareEvent extends AbstractEvent
 {
     protected $_users;
-    protected $_channels=['mail'];
+    protected $_channels=['mail', 'database'];
     protected $_data;
-    const  ALIAS='document_shared';
+    const  ALIAS = 'document_shared';
 
     public function __construct($users, array $data)
     {

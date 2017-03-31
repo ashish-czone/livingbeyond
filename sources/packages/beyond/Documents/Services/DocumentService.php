@@ -5,7 +5,6 @@
     use Czone\Core\Users\Services\UserService;
     use Czone\Core\Media\Models\Media;
     use Intervention\Image\Facades\Image;
-    use Dompdf\Dompdf;
 
     use Config;
 
@@ -36,7 +35,7 @@
         protected $_userService;
         protected $pdf;
 
-        public function __construct(MediaService $mediaService, UserService $userService, \FPDI $pdf)
+        public function __construct(MediaService $mediaService, UserService $userService, PDF_Alpha $pdf)
         {
             $this->_mediaService = $mediaService;
             $this->_userService  = $userService;
@@ -106,51 +105,56 @@
         public function addWatermarkToMedia($media_id, $watermark)
         {
             $media = Media::findOrFail($media_id);
-           /* $data = NULL;
+            $data = NULL;
             $imgextensions = $this->getSupportedMediaTypes();
-            $ext = json_decode($media->meta_data);*/
-
-
-                $img = Image::make(public_path('storage'.DIRECTORY_SEPARATOR.$media->file_path));
+            $ext = json_decode($media->meta_data);
+            if(in_array($ext->extension, $imgextensions)){
+                $img = Image::make(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path));
                 // use callback to define details
                 $width = $img->width();
                 $height = $img->height();
                 $data = $img->text($watermark, $width/2, $height/2, function($font) {
-                    $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
-                    $font->size(36);
-                    $font->color(array(0,0,0, 0.3));
-                    $font->align('center');
-                    $font->valign('top');
-                    $font->angle(45);
-                })->encode('data-url');
-
-
-
+                            $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
+                            $font->size(36);
+                            $font->color(array(0,0,0, 0.3));
+                            $font->align('center');
+                            $font->valign('top');
+                            $font->angle(45);
+                        })
+                        //->encode('data-url');
+                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.time().'watermark.'.$ext->extension));
+            }else{
+                if($ext->extension=='pdf'){
+                    $data = $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.'testing.'.$ext->extension));
+                }
+            }
             return $data;
         }
 
-        private function addWatermarkToPdf($existingFilepath, $newFilepath = null){
+        private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
 
-
-            $this->pdf->addPage();
             $pagecount = $this->pdf->setSourceFile($existingFilepath);
 
             for($i = 1; $i <= $pagecount; $i++){
+                $this->pdf->addPage();//<- moved from outside loop
                 $tplidx = $this->pdf->importPage($i);
-                $this->pdf->useTemplate($tplidx, 10, 10, 100);
+                $this->pdf->useTemplate($tplidx, 10, 10, 200);
                 // now write some text above the imported page
-                $this->pdf->SetFont('Arial', 'I', 40);
-                $this->pdf->SetTextColor(255,0,0);
+
+                $this->pdf->SetFont('Arial', 'I', 36);
+                $this->pdf->SetTextColor(0,0,0);
                 $this->pdf->SetXY(25, 135);
-                $this->_rotate(55);
-                $this->pdf->Write(0, $this->wmText);
+                $this->pdf->Rotate(45);
+                $this->pdf->SetAlpha(.1);
+                $this->pdf->Write($this->pdf->GetY()/2, $watermarkText);
+                $this->pdf->SetAlpha(1);
+                $this->pdf->Rotate(0);//<-added
             }
             if($newFilepath){
                 $this->pdf->Output($newFilepath, 'F');
             }else{
-                $this->pdf->Output('I');
+                return $this->pdf->Output('S');
             }
-
         }
 
         public function getDocumentsOfUser($userId){

@@ -7,7 +7,7 @@ Vue.component('documents', {
                // path: '',
                 errors: {type: '', title: '', file: ''},
                 formData: new FormData(),
-                document: {epilogue: 'yes', type: '', title: '', file_path: '',meta_data:{extension:''} },
+                document: {epilogue: 'yes', type: '', title: '', file_path: '', meta_data:{extension:''} },
                // documents: [],
                // saveUrl: '',
                // updateUrl: '',
@@ -38,13 +38,13 @@ Vue.component('documents', {
 
                 this.$set(this.share, 'media_id', this.document.media_id)
                 //console.log('url: ',url);
-                this.$http.post(url+'?XDEBUG_SESSION_START=1', this.share).then((response)=>{
+                this.$http.post(url, this.share).then((response)=>{
                     //success
                     console.log('success: ', response);
                     if(response.body.success)
                     {
                         //this.$set(this.document,'file_path', response.body.attachment.encoded);
-                        //console.log('file: ',response.body.attachment.encoded);
+                        console.log('Please check inbox');
                     }
                 }, (response)=>{
                     //fail
@@ -207,7 +207,7 @@ Vue.component('documents', {
                 this.share= {media_id:0, watermark:'',email:''}
                 this.showModal = false
                 this.formData=new FormData()
-                this.document={epilogue: 'yes', type: '', title: '', file_path: '',meta_data:{extension:''}}
+                this.document={epilogue: 'yes', type: '', title: '', file_path: '', meta_data:{extension:''}}
                 this.errors={type:'',title:'',file:''}
                 index:''
                 this.modalTitle=''

@@ -43,6 +43,7 @@ class SignUpController extends FrontendController
 
         $code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
         $code['email'] = $request['email'];
+
         $verificationCode = $this->_userService->createVerificationCode($code);
 
         event(new SignUpEmailVerificationCodeEvent($user, [
