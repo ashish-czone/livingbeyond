@@ -7,24 +7,26 @@
     {
         public function rules()
         {
-            //define validations
-            $this->appendRules([
-                'media_id'  => 'required',
-                'media_id'  =>  'required|numeric'
-            ]);
+            return [
+                'email'  => 'required|email',
+                'media_id'  =>  'required|numeric',
+                'watermark' => 'max:12'
+            ];
+        }
 
-            return $this->_rules;
+        public function authorize()
+        {
+            return true;
         }
 
 
         public function messages()
         {
-            // override the validations messages
-            $this->appendMessages([
-                'file.required'     => 'Please select a file.',
-                'user.required'     =>  'Please select a user'
-            ]);
-
-            return $this->_messages;
+            return [
+                'email.required' => 'Email is required',
+                'email.email'     => 'Please enter a valid email id',
+                'media_id.required'     =>  'Media is required',
+                'watermark.max' => 'Watermark should not exceed 12 characters'
+            ];
         }
     }

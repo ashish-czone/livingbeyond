@@ -108,6 +108,9 @@
             $data = NULL;
             $imgextensions = $this->getSupportedMediaTypes();
             $ext = json_decode($media->meta_data);
+
+            $filename = time().'_watermark';
+
             if(in_array($ext->extension, $imgextensions)){
                 $img = Image::make(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path));
                 // use callback to define details
@@ -116,16 +119,23 @@
                 $data = $img->text($watermark, $width/2, $height/2, function($font) {
                             $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
                             $font->size(36);
-                            $font->color(array(0,0,0, 0.3));
+                            $font->color(array(0,0,0, 0.1));
                             $font->align('center');
                             $font->valign('top');
                             $font->angle(45);
                         })
                         //->encode('data-url');
-                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.time().'watermark.'.$ext->extension));
+                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
             }else{
                 if($ext->extension=='pdf'){
-                    $data = $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.'testing.'.$ext->extension));
+                    $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
+
+                    $data = new \stdClass();
+                    $data->mime = 'application/pdf';
+                    $data->dirname = storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads');
+                    $data->basename = $filename.'.'.$ext->extension;
+                    $data->extension = $ext->extension;
+                    $data->filename = $filename;
                 }
             }
             return $data;
@@ -141,10 +151,10 @@
                 $this->pdf->useTemplate($tplidx, 10, 10, 200);
                 // now write some text above the imported page
 
-                $this->pdf->SetFont('Arial', 'I', 36);
+                $this->pdf->SetFont('Arial', 'I', 40);
                 $this->pdf->SetTextColor(0,0,0);
                 $this->pdf->SetXY(25, 135);
-                $this->pdf->Rotate(45);
+                $this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
                 $this->pdf->Write($this->pdf->GetY()/2, $watermarkText);
                 $this->pdf->SetAlpha(1);

@@ -7,7 +7,7 @@ Vue.component('documents', {
                // path: '',
                 errors: {type: '', title: '', file: ''},
                 formData: new FormData(),
-                document: {epilogue: 'yes', type: '', title: '', file_path: '', meta_data:{extension:''} },
+                document: {epilogue: 'yes', type: '', title: '', file_path: ''},
                // documents: [],
                // saveUrl: '',
                // updateUrl: '',
@@ -45,9 +45,13 @@ Vue.component('documents', {
                     {
                         //this.$set(this.document,'file_path', response.body.attachment.encoded);
                         console.log('Please check inbox');
+                        this.clearProps();
                     }
                 }, (response)=>{
                     //fail
+                    if(response.status==422){
+                        this.errors=response.data;
+                    }
                     console.log('fail: ', response);
                 });
             },
@@ -99,7 +103,9 @@ Vue.component('documents', {
 
                     },(response)=>{
                         //failed
-                        this.errors=response.data;
+                        if(response.status==422){
+                            this.errors=response.data;
+                        }
                         console.log('fail',response);
                     });
 
@@ -140,7 +146,9 @@ Vue.component('documents', {
 
                 },(response)=>{
                     //failed
-                    this.errors=response.data;
+                    if(response.status==422){
+                        this.errors=response.data;
+                    }
                     console.log('fail',response);
                 });
 
@@ -187,7 +195,10 @@ Vue.component('documents', {
                 },function(response){
 
                     //  FAILED
-                    this.errors=response.data;
+                    if(response.status==422){
+                        this.errors=response.data;
+                    }
+
                     console.log('error: ',response);
                 });
             },//end of saveDocument
@@ -207,7 +218,7 @@ Vue.component('documents', {
                 this.share= {media_id:0, watermark:'',email:''}
                 this.showModal = false
                 this.formData=new FormData()
-                this.document={epilogue: 'yes', type: '', title: '', file_path: '', meta_data:{extension:''}}
+                this.document={epilogue: 'yes', type: '', title: '', file_path: ''}
                 this.errors={type:'',title:'',file:''}
                 index:''
                 this.modalTitle=''

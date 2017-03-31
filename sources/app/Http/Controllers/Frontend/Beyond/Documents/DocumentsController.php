@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Frontend\Beyond\Documents;
 use App\Http\Controllers\FrontendController;
 use Beyond\Documents\Requests\DocumentRequest;
 use Beyond\Documents\Requests\DocumentUpdateRequest;
+use Beyond\Documents\Requests\ShareRequest;
 use Beyond\Documents\Services\DocumentService;
 use Beyond\Documents\Models\Document;
 use Czone\Core\Media\Models\Media;
 use Illuminate\Support\Facades\Request;
-use Beyond\Documents\Events\DocumentShareEvent;
 use Illuminate\Support\Facades\Mail;
 
 
@@ -35,7 +35,7 @@ class DocumentsController extends FrontendController
         return view('beyond.documents.index', compact('documentTypes', 'documents', 'mediaTypes'));
     }
 
-    public function share(Media $media, Request $request)
+    public function share(Media $media, ShareRequest $request)
     {
         //$data   =   Request::all();
         //$attachment = $this->_documentService->addWatermarkToMedia($media->id, $data['watermark']);
@@ -46,9 +46,6 @@ class DocumentsController extends FrontendController
 
             $message->to($data['email'], 'Living Beyond')
                     ->subject('Document Share');
-           /* $message->attachData($attachment->encoded, $attachment->basename, [
-                'mime' => $attachment->mime,
-            ]);*/
            $message->attach($attachment->dirname.DIRECTORY_SEPARATOR.$attachment->basename, [
                'mime' => $attachment->mime,
                'name'   => $attachment->basename

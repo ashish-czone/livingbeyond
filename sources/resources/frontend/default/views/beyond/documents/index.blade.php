@@ -173,6 +173,7 @@
                             <label class="col-md-4 control-label">Email: </label>
                             <div class="col-md-8">
                                 <input v-model="share.email" class="form-control" placeholder="email" type="text">
+                                <p class="errors" v-if="errors.email" class="text-center"> @{{ errors.email[0] }}</p>
                             </div>
                         </div>
 
@@ -180,6 +181,7 @@
                             <label class="col-md-4 control-label">Watermark: </label>
                             <div class="col-md-8">
                                 <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
+                                <p class="errors" v-if="errors.watermark" class="text-center"> @{{ errors.watermark[0] }}</p>
                             </div>
                         </div>
 
