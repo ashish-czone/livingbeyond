@@ -20,8 +20,6 @@ class LoginController extends FrontendController
         if (\Auth::check()) {
             return Redirect::route('home');
         }
-
-
         return view('core.users.login');
     }
 
@@ -58,7 +56,5 @@ class LoginController extends FrontendController
         }else{
             return Redirect::route('home');
         }
-
     }
-
 }

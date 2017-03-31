@@ -9,7 +9,6 @@
         {
             return [
                 'email'  => 'required|email',
-                'media_id'  =>  'required|numeric',
                 'watermark' => 'max:12'
             ];
         }
@@ -25,7 +24,6 @@
             return [
                 'email.required' => 'Email is required',
                 'email.email'     => 'Please enter a valid email id',
-                'media_id.required'     =>  'Media is required',
                 'watermark.max' => 'Watermark should not exceed 12 characters'
             ];
         }

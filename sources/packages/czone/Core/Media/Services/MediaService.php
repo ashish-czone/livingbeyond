@@ -23,6 +23,7 @@ class MediaService{
 
         $media['file_path'] = $path;
         $media['meta_data'] = $metaData;
+        $media['file_size'] = $file->getClientSize();
 
         $mediaId = $this->getMediaId($media);
         if($mediaId){
@@ -123,11 +124,7 @@ class MediaService{
                     }
                 }
             }
-
-
-
         }
-
     }
 }
 

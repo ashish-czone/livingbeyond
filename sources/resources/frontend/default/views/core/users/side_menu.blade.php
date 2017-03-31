@@ -16,4 +16,11 @@
             <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
         </ul>
     </div>
+    <div>
+        Left Panel
+        <ul>
+            <li>Occupied Disk Space</li>
+            <li>{{ number_format($filesize/1024,2) }}/{{ $allowed_filesize }} MB</li>
+        </ul>
+    </div>
 </div>

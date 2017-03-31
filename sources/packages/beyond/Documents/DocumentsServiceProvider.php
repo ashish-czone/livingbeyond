@@ -25,6 +25,10 @@ class DocumentsServiceProvider extends ServiceProvider
             \Beyond\Documents\Listners\DocumentShareEventListener::class
         );
 
+        $this->mergeConfigFrom(
+            __DIR__.'/Config/document_config.php', 'document_config'
+        );
+
 
     }
 

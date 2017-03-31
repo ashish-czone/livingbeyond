@@ -60,7 +60,7 @@ class Kernel extends HttpKernel
          'apiRequest' => 'App\Http\Middleware\ApiRequest',
 
         'adminAuth' => \Czone\Core\Admin\Middleware\AdminAuthenticate::class,
-
+        'shareDocument' => \Beyond\Users\Middleware\ShareDocumentsSize::class,
 
     ];
 }

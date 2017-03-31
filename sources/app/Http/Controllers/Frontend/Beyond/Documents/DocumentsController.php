@@ -24,6 +24,7 @@ class DocumentsController extends FrontendController
 
     public function index()
     {
+
         $documentTypes = $this->_documentService->getDocumentTypes();
         $documents = $this->_documentService->getDocumentsOfUser(\Auth::id());
         $mediaTypes = $this->_documentService->getSupportedMediaTypes();
@@ -37,10 +38,7 @@ class DocumentsController extends FrontendController
 
     public function share(Media $media, ShareRequest $request)
     {
-        //$data   =   Request::all();
-        //$attachment = $this->_documentService->addWatermarkToMedia($media->id, $data['watermark']);
-
-        Mail::send('beyond.documents.mail', ['name'=>'testing'], function($message) {
+        Mail::send('beyond.documents.mail', [], function($message) {
             $data   =   Request::all();
             $attachment = $this->_documentService->addWatermarkToMedia($data['media_id'], $data['watermark']);
 
@@ -52,8 +50,6 @@ class DocumentsController extends FrontendController
            ]);
             $message->from('info@livingbeyond.in','Living Beyond');
         });
-
-        //event(new DocumentShareEvent($data, [$attachment]));
 
         return response()->json(['success' => 1]);
     }

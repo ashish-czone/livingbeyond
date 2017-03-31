@@ -1,7 +1,9 @@
 <?php
     namespace Beyond\Documents\Services;
+    use App\Http\Controllers\Frontend\Beyond\Documents\DocumentsController;
     use Beyond\Documents\Models\Document;
     use Czone\Core\Media\Services\MediaService;
+    use Czone\Core\Users\Models\User;
     use Czone\Core\Users\Services\UserService;
     use Czone\Core\Media\Models\Media;
     use Intervention\Image\Facades\Image;
@@ -76,11 +78,9 @@
         protected function getBaseQuery()
         {
             return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilogue', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
-                    ->leftJoin('media',function($join){
-                        $join->on('media.uploadable_id', '=', 'documents.document_id');
-                        $join->on('media.collection', '=', 'documents.type');
-                    })
-                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
+                    ->leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
+                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
+                    ->where('media.uploadable_type', '=', Document::class);
         }
 
         public function addDocument(array $data)
@@ -139,6 +139,13 @@
                 }
             }
             return $data;
+        }
+
+        public static function getSizeOfUserDocuments($user_id){
+            return  Document::leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
+                            ->where('owner_id', '=', $user_id)
+                            ->where('media.uploadable_type', '=', Document::class)
+                            ->sum('media.file_size');
         }
 
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
