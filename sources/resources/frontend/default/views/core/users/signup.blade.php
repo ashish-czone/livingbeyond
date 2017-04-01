@@ -18,6 +18,13 @@
                     <div class="row" v-if="message">
                         <h6>@{{ message }}</h6>
                     </div>
+                    <div v-if="errors" class="row">
+                        <div v-for="(error,index) in errors">
+                            <p v-if="error" class="alert alert-danger"> @{{ error[0] }}
+                                <a href="#" data-dismiss="alert" class="close">×</a>
+                            </p>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">

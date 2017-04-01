@@ -82,7 +82,7 @@ class UserService extends \Czone\Core\Users\Services\UserService
                 }else{
                     // Add
                     $this->_confidantService->addConfidant($data);
-                    $this->sendMail('beyond.users.mail.add_confidant', ['email'=>$data['email']]);
+                    $this->sendMail('beyond.users.mail_add_confidant', ['email'=>$data['email']]);
                 }
             }
         }
@@ -95,7 +95,7 @@ class UserService extends \Czone\Core\Users\Services\UserService
                 $tmp=Confidant::where('confidant_id', $confidantId)
                     ->where('user_id', $userId)->first();
 
-                $this->sendMail('beyond.users.mail.remove_confidant', ['email'=>$tmp->email]);
+                $this->sendMail('beyond.users.mail_remove_confidant', ['email'=>$tmp->email]);
 
                 Confidant::where('confidant_id', $confidantId)
                     ->where('user_id', $userId)

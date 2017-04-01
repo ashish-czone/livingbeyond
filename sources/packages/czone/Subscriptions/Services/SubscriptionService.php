@@ -123,7 +123,7 @@ class SubscriptionService{
         $file = $path . 'subscription_activated_' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        $pdf->loadView('sales.orders.invoice', $subscription)
+        @$pdf->loadView('sales.orders.invoice', $subscription)
             ->setPaper('a4', 'landscape')
             ->save($file)
         ;

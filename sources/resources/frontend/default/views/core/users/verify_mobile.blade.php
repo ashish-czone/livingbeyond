@@ -38,12 +38,11 @@
 <section>
     <div class="container" id="verify-mobile">
         <otp url="<?php echo route("user.mobileVerification") ?>"
-            :user: '<?php echo json_encode($user) ?>'
+            :user='<?php echo json_encode($user) ?>'
         >
         </otp>
     </div>
 </section>
-
 
 @stop
 

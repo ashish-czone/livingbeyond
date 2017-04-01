@@ -52,10 +52,14 @@ Vue.component('userdetails',{
             this.user.delete_children = this.delete_children;
             this.user.delete_confidants = this.delete_confidants;
 
-            if(!this.user.confidants.length)
+            //below loop removes empty confidants
+            if(this.user.confidants.length)
             {
-                // atleast one confidant is required
-                return false;
+                for(ind in this.user.confidants){
+                    if(this.user.confidants[ind].name=='' && this.user.confidants[ind].email=='' && this.user.confidants[ind].address=='' && this.user.confidants[ind].phone==''){
+                        this.user.confidants.splice(ind, 1);
+                    }
+                }
             }
 
             this.$http.post(this.saveUrl, this.user).then(function(response){
@@ -70,6 +74,13 @@ Vue.component('userdetails',{
             }, function(response){
                 // FAILUARE
                 console.log("failed= ", response);
+
+                if(!this.user.confidants.length)
+                {
+                    //we need to add one empty confidant so that confidant add option enables
+                    this.add_confidant();
+                }
+
                 if(response.status==422){
                     this.errors = response.body;
                 }

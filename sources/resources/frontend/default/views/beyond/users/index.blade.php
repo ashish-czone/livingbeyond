@@ -112,7 +112,7 @@
                                         <label class="control-label col-md-2" for="name">Name:</label>
                                         <div class="col-md-10">
                                             <div class="input-group">
-                                                <input type="text" name="confidant_name" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
+                                                <input type="text" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
                                                 <span class="input-group-btn">
                                                 <button v-if="index!=(user.confidants.length-1)" type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
 
@@ -123,19 +123,19 @@
                                     </div>
                                     <div class="form-group"><label class="control-label col-md-2" for="email">Email:</label>
                                         <div class="col-md-10">
-                                            <input type="text" name="confidant_email" v-model="user.confidants[index].email" class="form-control" id="email" placeholder="Email:"/>
+                                            <input type="text"  v-model="user.confidants[index].email" class="form-control" id="email" placeholder="Email:"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="address">Address:</label>
                                         <div class="col-md-10">
-                                            <input type="text" name="confidant_address" v-model="user.confidants[index].address" class="form-control" id="address" placeholder="Address:"/>
+                                            <input type="text"  v-model="user.confidants[index].address" class="form-control" id="address" placeholder="Address:"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="phone"> Phone:</label>
                                         <div class="col-md-10">
-                                            <input type="text" name="confidant_phone" v-model="user.confidants[index].phone" class="form-control" id="phone" placeholder="Phone:"/>
+                                            <input type="text" v-model="user.confidants[index].phone" class="form-control" id="phone" placeholder="Phone:"/>
                                         </div>
                                     </div>
                                     <div class="form-group">

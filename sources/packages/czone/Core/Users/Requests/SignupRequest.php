@@ -8,7 +8,7 @@ class SignupRequest extends FormRequest{
     public function rules()
     {
         return [
-            'name'  => 'required',
+            'name'  => 'required|min:2',
             'email' => 'required|email|unique:users',
             'mobile' => 'required|regex:/[0-9]{10}/',
             'password'  => 'required|confirmed|min:5',
@@ -23,10 +23,13 @@ class SignupRequest extends FormRequest{
     public function messages()
     {
         return [
-            'name.required' => "Please enter 'Name'.",
-            'email.required' => "Please enter 'Email'.",
+            'name.required' => "Please enter Name.",
+            'email.required' => "Please enter Email.",
             'email.email' => "Please enter valid Email",
             'mobile.required' => "Please enter valid Mobile",
+            'password.required' => 'Please enter Password',
+            'password.min'  =>  'Password must be 5 character long',
+            'name.min'  =>  'Name must be 2 character long'
         ];
     }
 }

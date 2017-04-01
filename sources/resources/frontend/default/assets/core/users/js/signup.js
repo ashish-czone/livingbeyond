@@ -24,7 +24,11 @@ Vue.component('signup', {
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.body.message);
+                if(response.status==422){
+                    this.errors = response.body;
+                }
+                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
+                window.scrollTo(0, 0);
             })
         }
     }
