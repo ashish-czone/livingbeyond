@@ -39,7 +39,7 @@
                     <td data-title="S. No.">@{{ index+1 }}</td>
 
                     <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
-                    <td data-title="Update" class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
+                    <td data-title="Update" class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a></td>
                     <td data-title="Delete" class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                 </tr>
                 <tr v-if="modelList.length==0"><td colspan="8">Records Not Found</td></tr>

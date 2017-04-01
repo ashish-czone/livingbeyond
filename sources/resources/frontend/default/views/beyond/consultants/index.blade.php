@@ -31,7 +31,7 @@
                     <td data-title="Service Provider">@{{ serviceProviderTypes[account.service_provider] }}</td>
                     <td data-title="Name">@{{ account.name }}</td>
                     <td data-title="Mobile No.">@{{ account.mobile }}</td>
-                    <td data-title="Update"><a href="#" @click="editConsultant(account.consultant_id, index)">update</a></td>
+                    <td data-title="Update"><a href="#" @click="editConsultant(account.consultant_id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a></td>
                     <td data-title="Delete"><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></a></td>
                 </tr>
                 <tr v-if="!consultants.length">
