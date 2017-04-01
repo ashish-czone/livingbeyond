@@ -16,12 +16,12 @@ Vue.component('editprofile', {
 
     methods: {
         editProfile: function(){
-            for(var i in this.user){
+            /*for(var i in this.user){
              this.formData.append(i, this.user[i]);
                 console.log('key: ', i);
-             }
+             }*/
 
-           // var fd = this.toFormData(this.user, this.formData);
+            var fd = this.toFormData(this.user, this.formData);
 
             this.$http.post(this.url, this.formData).then((response) => {
                 if(response.body.success){

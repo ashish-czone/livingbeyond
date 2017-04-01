@@ -162,11 +162,7 @@ Vue.component('documents', {
                         this.formData.append(i, this.document[i]);
                 }
 
-                if(id){
-                    var url = this.routeUrl(this.updateUrl, {DOCUMENT: id});
-                }else{
-                    var url = this.saveUrl;
-                }
+                url = id ? this.routeUrl(this.updateUrl, {DOCUMENT: id}) : this.saveUrl;
 
                 this.$http.post(url,this.formData).then(function(response){
                     console.log('success: ',response);

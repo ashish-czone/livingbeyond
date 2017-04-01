@@ -80,8 +80,8 @@ class ProfileController extends FrontendController
         $request['created_by'] = \Auth::id();
 
         if(!empty($request['file']) && !is_string($request['file'])){
-            $thumbnailConfig = Config::get('core.users.thumbnails.profile');
-            $mobj = $this->_mediaService->addMedia($request, $thumbnailConfig);
+            //$thumbnailConfig = Config::get('core.users.thumbnails.profile');
+            $mobj = $this->_mediaService->addMedia($request);
             session(['avatar' => $mobj->file_path]);
         }
 

@@ -11,7 +11,7 @@ Vue.component('signup', {
     },
     methods: {
         signup: function () {
-
+            this.errors={};
             this.$http.post(this.url, this.user).then( (response) => {
 
                 if(response.body.success){
