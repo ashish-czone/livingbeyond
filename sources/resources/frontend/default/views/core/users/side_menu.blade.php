@@ -20,7 +20,10 @@
         Left Panel
         <ul>
             <li>Occupied Disk Space</li>
-            <li>{{ number_format($filesize/1024,2) }}/{{ $allowed_filesize }} MB</li>
+            <li>
+                <?php if(isset($filesize) && isset($allowed_filesize)){ ?>
+                {{ number_format($filesize/1024,2) }}/{{ $allowed_filesize }} MB</li>
+                <?php } ?>
         </ul>
     </div>
 </div>

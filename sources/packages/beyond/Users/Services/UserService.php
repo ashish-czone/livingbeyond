@@ -7,11 +7,12 @@ use Beyond\Users\Models\Confidant;
 use Beyond\Users\Models\Children;
 use Beyond\Users\Services\ConfidantService;
 use Beyond\Users\Services\ChildrenService;
+use Mail;
 
 
 class UserService extends \Czone\Core\Users\Services\UserService
 {
-    protected $_confidantService;
+   protected $_confidantService;
     protected $_childrenService;
 
     public function __construct(ConfidantService $confidantService, ChildrenService $childrenService)
@@ -81,6 +82,7 @@ class UserService extends \Czone\Core\Users\Services\UserService
                 }else{
                     // Add
                     $this->_confidantService->addConfidant($data);
+                    $this->sendMail('beyond.users.mail.add_confidant', ['email'=>$data['email']]);
                 }
             }
         }
@@ -88,13 +90,27 @@ class UserService extends \Czone\Core\Users\Services\UserService
         // Delete Confidant
         if(!empty($deleteConfidantIds))
         {
+            foreach ($deleteConfidantIds as $confidantId)
+            {
+                $tmp=Confidant::where('confidant_id', $confidantId)
+                    ->where('user_id', $userId)->first();
 
-            Confidant::whereIn('confidant_id', $deleteConfidantIds)
-                        ->where('user_id', $userId)
-                        ->delete();
+                $this->sendMail('beyond.users.mail.remove_confidant', ['email'=>$tmp->email]);
+
+                Confidant::where('confidant_id', $confidantId)
+                    ->where('user_id', $userId)
+                    ->delete();
+            }
         }
-
     }
 
+    private function sendMail($template, $params)
+    {
+        Mail::send($template,[],function($message) use ($params){
+            $message->to($params['email'], Null)
+                ->subject('Living Info');
+            $message->from('info@livingbeyond.in','Living Beyond');
+        });
+    }
 
 }

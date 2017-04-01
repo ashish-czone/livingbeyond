@@ -42,7 +42,7 @@ class DocumentsController extends FrontendController
             $data   =   Request::all();
             $attachment = $this->_documentService->addWatermarkToMedia($data['media_id'], $data['watermark']);
 
-            $message->to($data['email'], 'Living Beyond')
+            $message->to($data['email'], Null)
                     ->subject('Document Share');
            $message->attach($attachment->dirname.DIRECTORY_SEPARATOR.$attachment->basename, [
                'mime' => $attachment->mime,
