@@ -2,48 +2,35 @@
 @section('content')
 
 <template id="ticket-template">
-    <div class="row">
+    <div class="box">
 
-        <div class="col-xs-12 col-sm-12 col-md-12 text-right">
-            <a @click.prevent="toggleFilter" class="btn btn-default"><span class="glyphicon glyphicon-filter"></span>Filter</a>
-        </div>
-
-        <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter" class="form-horizontal">
-            <div class="col-xs-12 col-sm-12 col-md-12">
-                    <div class="col-md-5">
-                        <div class="form-group">
-                            <label class="control-label col-md-2" for="name">Name:</label>
-                            <div class="col-md-10">
-                                <input type="text" name="title" class="form-control" v-model="filter.name" value="" id="name" placeholder="Name:">
-                            </div>
-                        </div>
-                </div>
-                <div class="col-md-5">
-                    <div class="form-group">
-                        <label class="control-label col-md-2" for="email">Email:</label>
-                        <div class="col-md-10">
-                            <input type="text" name="title" class="form-control" v-model="filter.email" value="" id="email" placeholder="Email:">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <div class="form-group">
+        <div>
+            <a @click.prevent="toggleFilter">Filter</a>
+            <div>
+                <form method="POST" @submit.prevent="applyFilter" v-if="this.showFilter">
+                    <p>
+                        <label>Name</label>
+                        <input type="text" name="title" class="form-control" v-model="filter.name" value="">
+                    </p>
+                    <p>
+                        <label>Email</label>
+                        <input type="text" name="title" class="form-control" v-model="filter.email" value="">
+                    </p>
+                    <p>
                         <button class="btn btn-primary"> Search</button>
-                    </div>
+                    </p>
+                </form>
+            </div>
+            <div v-if="this.filterApplied">
+                Filter applied
+                <div v-if="this.filter.name">
+                    @{{ this.filter.name }} <a href="#" @click.prevent="removeFilter('name')">*</a>
+                </div>
+                <div v-if="this.filter.email">
+                    @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
                 </div>
             </div>
-        </form>
-        <div class="col-md-12">
-            <div v-if="this.filterApplied" class="col-md-12">
-                Filter applied
-                <p v-if="this.filter.name">
-                    @{{ this.filter.name }} <a href="#" @click.prevent="removeFilter('name')">*</a>
-                </p>
-                <p v-if="this.filter.email" class="text-warning">
-                    @{{ this.filter.email }} <a href="" @click.prevent="removeFilter('email')">*</a>
-                </p>
-            </div>
-        </div>
+
         </div>
 
         <div class="box-header">
@@ -54,46 +41,44 @@
         </div>
         <!-- /.box-header -->
         <div class="box-body">
-            <div id="no-more-tables">
-                <table id="ticketList" class="col-md-12 no-padding table-responsive table-bordered table-striped table-condensed cf">
-                    <thead class="cf">
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Message</th>
-                        <th>Delete</th>
+            <table id="ticketList" class="table table-bordered table-striped">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Delete</th>
 
-                    </tr>
-                    </thead>
-                    <tbody>
+                </tr>
+                </thead>
+                <tbody>
 
 
-                    <tr v-for="(ticket, index) in tickets">
-                        <td data-title="Name">@{{ticket.name}}</td>
-                        <td data-title="Email">@{{ticket.email}}</td>
-                        <td data-title="message">@{{ticket.message}}</td>
-                        <td data-title="Delete" align="center">
+                <tr v-for="(ticket, index) in tickets">
+                    <td>@{{ticket.name}}</td>
+                    <td>@{{ticket.email}}</td>
+                    <td>@{{ticket.message}}</td>
+                    <td align="center">
 
-                            <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
-                        </td>
-                    </tr>
+                        <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                    </td>
+                </tr>
 
-                    <tr v-if="tickets == ''">
-                        <td colspan="4" align="center">No tickets found.</td>
-                    </tr>
+                <tr v-if="tickets == ''">
+                    <td colspan="4" align="center">No tickets found.</td>
+                </tr>
 
-                </table>
-            </div>
+            </table>
         </div>
         <!-- /.box-body -->
-    <div class="col-md-12">
+
         <modal v-if="showModal" @close="showModal = false">
             <div slot="footer">
                 <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
                 <button class="btn btn-primary" @click.prevent="deleteTicket"> Ok</button>
             </div>
         </modal>
-    </div>
+
     </div>
 </template>
 

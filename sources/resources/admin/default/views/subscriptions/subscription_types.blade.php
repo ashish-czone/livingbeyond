@@ -159,7 +159,7 @@
             <!-- /.box -->
 
             <div class="box" id="subscription-Types-grid">
-                <subscriptiontypes :subscriptiontypes='<?php echo json_encode($subscription_types) ?>'
+                <subscriptiontypes :subscription-types='<?php echo json_encode($subscription_types) ?>'
                                     :duration-types='<?php echo json_encode($durationTypes) ?>'
                                    create-url="<?php echo route('admin.subscriptionType.create') ?>"
                                    save-url="<?php echo route('admin.subscriptionType.store') ?>"

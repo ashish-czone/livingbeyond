@@ -1,6 +1,6 @@
 Vue.component('subscriptions', {
     template:"#subscriptions-template",
-    props:[],
+    props:['subscriptions', 'subscriptionTypes', 'createUrl', 'saveUrl', 'editUrl', 'updateUrl', 'deleteUrl'],
     data: function(){
         return{
             errors: [],
