@@ -154,17 +154,26 @@
                                     <label class="control-label col-md-3" for="file-title">File Title:</label>
                                     <div class="col-md-9">
                                         <div class="input-group">
-                                            <input type="text" class="form-control form-add" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
-                                            <span class="input-group-btn">
-                                            <button title="Add File" v-if="ind==0" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus"></i></button>
-                                                <button title="Remove File" v-if="ind!=0" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i>
-                                                </button>
-                                            </span>
+                                            <input type="text" class="form-control" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
+                                            <label class="input-group-btn">
+                                                <span class="btn btn-default btn-image">
+                                                    Browse <input type="file" style="display: none;" multiple>
+                                                </span>
+                                            </label>
+                                            <!--<input type="text" class="form-control" readonly>-->
+                                              <span class="input-group-btn">
+                                                    <button title="Add File" v-if="ind==0" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default "><i class="fa fa-plus"></i></button>
+                                                        <button title="Remove File" v-if="ind!=0" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle-radius"><i class="fa fa-minus"></i>
+                                                        </button>
+                                              </span>
+                                        </div>
+
+                                        <p class="form-control-static">If file not attached title will be ignored.</p>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="form-group">
+                                <!--<div class="form-group">
                                     <label class="control-label col-md-3">File:</label>
                                     <div class="col-md-9">
                                         <span class="btn btn-default btn-image">
@@ -173,7 +182,7 @@
                                         </span>
                                         <p class="form-control-static">If file not attached title will be ignored.</p>
                                     </div>
-                                </div>
+                                </div>-->
                             </div>
                         </div>
                         <!----------- END FILES   ----------->

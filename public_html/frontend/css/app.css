@@ -24245,6 +24245,7 @@ section#login #login h3.heading {
   margin-left: 2px;
   line-height: 28px !important;
   color: #666666 !important;
+  margin: 0px 10px;
 }
 
 section#login #documents-grid .table tbody > tr > td.vert-align {
@@ -24271,6 +24272,11 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 .btn.btn-default.btn-cancle {
   background: #666666 !important;
   border-radius: 0px 5px 5px 0px !important;
+}
+
+.btn.btn-default.btn-cancle-radius {
+  background: #666666 !important;
+  border-radius: 5px !important;
 }
 
 #user-details-grid .radio-inline {
