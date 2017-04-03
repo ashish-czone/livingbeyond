@@ -19,7 +19,7 @@
                                 <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
                             </select>
                         </div>
-                        <div class="col-xs-3 col-sm-3 col-md-2">
+                        <div class="col-xs-12 col-sm-3 col-md-2">
                             <button @click="callShowPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
                         </div>
                     </div>
@@ -39,7 +39,7 @@
                     <td data-title="S. No.">@{{ index+1 }}</td>
 
                     <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
-                    <td data-title="Update" class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)">update</a></td>
+                    <td data-title="Update" class="vert-align"><a href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a></td>
                     <td data-title="Delete" class="vert-align"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                 </tr>
                 <tr v-if="modelList.length==0"><td colspan="8">Records Not Found</td></tr>
@@ -133,13 +133,15 @@
                                     </label>
                                     <div class="col-md-9">
                                         <div class="input-group">
-                                            <input type="text" v-model="model.documents[inx].title" class="form-control">
+                                            <input type="text" v-model="model.documents[inx].title" class="form-control form-add">
                                             <span class="input-group-btn">
                                                     <button type="button" @click="removeRow(doc.document_id, inx, 'documents')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
                                                 </span>
-                                            <a target="_blank" v-bind:href="path+'/'+doc.media.file_path">@{{ doc.title }}</a>
                                         </div>
 
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        <a target="_blank" v-bind:href="path+'/'+doc.media.file_path">@{{ doc.title }}</a>
                                     </div>
                                 </div>
                             </div>

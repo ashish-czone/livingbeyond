@@ -30,19 +30,19 @@
                     <td data-title="Institution Name">@{{ account.institution_name }}</td>
                     <td data-title="Account Type">@{{ accountTypes[account.type] }}</td>
                     <td data-title="Account Number">@{{ account.account_number }}</td>
-                    <td data-title="Update"><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)">update</a></td>
+                    <td data-title="Update"><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a></td>
                     <td data-title="Delete"><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></i> </a></td>
                 </tr>
                 <tr v-if="!modelList.length">
-                    <td colspan="5">
+                    <td colspan="6">
                         Records not found
                     </td>
                 </tr>
                 </tbody>
             </table>
-            <div class="col-md-2 nopadding">
+            <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
                 <div class="form-group">
-                    <button type="button" class="btn btn-default btn-block"  @click="callShowPopUp">Add New</button>
+                    <button type="button" class="btn btn-default"  @click="callShowPopUp">Add New</button>
                 </div>
             </div>
 

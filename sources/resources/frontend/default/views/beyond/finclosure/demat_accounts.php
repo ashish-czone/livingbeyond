@@ -23,7 +23,7 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-4" for="demat-account">Demat A/c No:</label>
+            <label class="control-label col-md-4" for="demat-account">Demat A/c No.:</label>
             <div class="col-md-8">
                 <input  type="text" v-model="model.account_number" name="demat-account" placeholder="Demat A/c No:" class="form-control" id="demat-account">
             </div>

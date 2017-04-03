@@ -67,27 +67,26 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Subscription</label>
+                                <label class="control-label col-md-3">Subscription:</label>
                                 <div class="col-md-9" style="margin-top:7px;">
                                     <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">
-                                        <input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
-                                        <span> @{{ subscriptionType.title }}</span>
-                                        <span>Rs. @{{ subscriptionType.amount }}</span>
-
+                                                               <input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
+                                                    <span> @{{ subscriptionType.title }}</span>
+                                                    <span>Rs. @{{ subscriptionType.amount }}</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Terms & Conditions</label>
+                                <label class="control-label col-md-3">Terms & Conditions:</label>
                                 <div class="col-md-9">
                                     <input type="checkbox" v-model="user.tnc" value="yes">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <div class="col-md-offset-3 col-md-3">
-                                    <button type="submit" class="btn btn-default btn-block pull-left">Submit</button>
+                                <div class="col-md-offset-3 col-xs-3 col-sm-3 col-md-3">
+                                    <button type="submit" class="btn btn-default  pull-left">Submit</button>
                                 </div>
                             </div>
                         </div>

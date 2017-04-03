@@ -9,7 +9,7 @@
         </div>
 
         <div class="form-group">
-            <label class="control-label col-md-4" for="folio-no">Folio No/Investment Account No:</label>
+            <label class="control-label col-md-4" for="folio-no">Folio No/ Investment Account No.:</label>
             <div class="col-md-8">
                 <input type="text" v-model="model.account_number" name="folio-no" placeholder="Folio No/Investment Account No:" class="form-control" id="folio-no">
             </div>

@@ -23636,7 +23636,7 @@ header .navbar-default.scrolled .login-register {
 }
 
 .about-us .section-heading {
-  margin: 60px 0 20px 0px;
+  margin: 0px 0 20px 0px;
 }
 
 @media only screen and (min-width: 320px) and (max-width: 768px) {
@@ -23841,7 +23841,7 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
   color: #ccc;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 767px) {
   .inner-layout-style .navbar-inverse .navbar-collapse {
     border: none;
   }
@@ -24014,19 +24014,19 @@ section#login .btn.btn-default.cancle-button:hover {
 section#login {
   position: relative;
   display: block;
-  margin-top: 145px;
+  margin-top: 100px;
 }
 
-@media only screen and (min-width: 320px) and (max-width: 640px) {
+@media only screen and (min-width: 320px) and (max-width: 767px) {
   section#login {
     margin-top: 80px;
     padding-bottom: 30px;
   }
 }
 
-@media only screen and (min-width: 641px) and (max-width: 768px) {
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
   section#login {
-    margin-top: 140px;
+    margin-top: 130px;
     padding-bottom: 30px;
   }
 }
@@ -24087,7 +24087,7 @@ section#login .Remember-margin-left {
   margin-left: 10px;
 }
 
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 767px) {
   section#login .panel.panel-default {
     display: none;
   }
@@ -24347,7 +24347,6 @@ table th, table td {
 }
 
 table th {
-  text-transform: uppercase;
   font-size: 14px;
   letter-spacing: 1px;
 }
@@ -24372,6 +24371,7 @@ table th {
     text-align: right;
     font-size: 13px;
     border-bottom: 0 !important;
+    height: 35.5px;
   }
   table td:last-child {
     border-bottom: 0;
@@ -24389,6 +24389,64 @@ table th {
   padding-top: 15px;
 }
 
+.file-input-wrapper {
+  width: 200px;
+  height: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+.file-input-wrapper > input[type="file"] {
+  font-size: 200px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0;
+}
+
+.file-input-wrapper > .btn-file-input {
+  display: inline-block;
+  width: 200px;
+  height: 40px;
+}
+
+.file-input-wrapper:hover > .btn-file-input {
+  background-color: #aaa;
+}
+
+/*---------------------------Subscription-page-select-plan------------------------------*/
+/*
+<ul class="list-group product-list-in-box subscription">
+<li class="list-group-item list-group-item-success text-center">
+<div class="select-plan">
+<label class="radio-inline">
+<input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id">
+                                                                                                                                  Select Plan
+</label>
+</div>
+<div class="label label-success"> @{{ subscriptionType.title }}</div>
+<div class="label label-success subscription-price ">Rs. @{{ subscriptionType.amount }}</div>
+</li>
+</ul>
+.subscription .badge{font-size: 14px;background-color: #f79036;}
+.subscription .label.label-success{font-size: 15px;}
+
+.subscription .select-plan{ text-align: center;display: block;background-color: #f3fdef;margin-bottom: 15px;border-radius: 4px;
+  .radio-inline{padding: 7px;border-radius: 5px 5px 0px 0px;}
+}
+.subscription-price{background-color: #f79036;}
+@media only screen and (min-width: 320px) and (max-width: 359px) {
+  .subscription {
+    .label.label-success {
+      display: block;
+      margin-bottom: 15px;
+      &:last-child {
+        margin-bottom: 0px;
+      }
+    }
+  }
+}*/
+/*---------------------------End-Subscription-page-select-plan------------------------------*/
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }

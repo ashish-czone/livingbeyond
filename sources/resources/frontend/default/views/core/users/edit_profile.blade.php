@@ -43,20 +43,16 @@
                     </div>
 
                     <div class="form-group" v-if="user.file">
-                        <label class="control-label col-md-3">Profile Pic</label>
+                        <label class="control-label col-md-3">Profile Pic:</label>
                         <div class="col-md-9">
-                            <img width="180" v-bind:src="path+'/'+user.file">
+                            <img width="70" height="70" v-bind:src="path+'/'+user.file" class="img-circle">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label class="control-label col-md-3" for="changeimage">Change Image:</label>
                         <div class="col-md-9">
-                            <label class="input-group-btn">
-                                <span class="btn btn-default btn-image">
-                                  <input name="file"  type="file"  @change="onFileChange" style="display: none;" id="changeimage">Browse image
-                                </span>
-                            </label>
+                                  <input name="file"  type="file"  @change="onFileChange"  id="changeimage" value="Browse image">
                         </div>
                     </div>
 
