@@ -52,7 +52,11 @@
                     <div class="form-group">
                         <label class="control-label col-md-3" for="changeimage">Change Image:</label>
                         <div class="col-md-9">
-                                  <input name="file"  type="file"  @change="onFileChange"  id="changeimage" value="Browse image">
+                            <label class="input-group-btn">
+                                                <span class="btn btn-default btn-image">
+                                                    Browse <input type="file" style="display: none;" multiple>
+                                                </span>
+                            </label>
                         </div>
                     </div>
 

@@ -167,11 +167,10 @@
                                                         </button>
                                               </span>
                                         </div>
-
                                         <p class="form-control-static">If file not attached title will be ignored.</p>
                                         </div>
                                     </div>
-                                </div>
+
 
                                 <!--<div class="form-group">
                                     <label class="control-label col-md-3">File:</label>
