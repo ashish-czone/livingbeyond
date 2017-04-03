@@ -117,7 +117,7 @@
 
                     <select v-if="model.mode.online_account_type=='bank_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
                         <option value="0">Select Bank Account</option>
-                        <option v-bind:selected="bank.financial_account_id==model.mode.financial_account" v-for="bank in banks" v-bind:value="bank.financial_account_id">{{ locker.bank_locker_agency+' - '+locker.account_number }}</option>
+                        <option v-bind:selected="bank.financial_account_id==model.mode.financial_account" v-for="bank in banks" v-bind:value="bank.financial_account_id">{{ bank.name+' - '+bank.account_number }}</option>
                     </select>
                 </div>
             </div>
