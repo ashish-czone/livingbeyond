@@ -9,7 +9,7 @@
         //--
         ?>
 
-        <div class=" col-md-9">
+        <div class=" col-md-9 col-centered">
             <!--  <h3 class="heading">USER LOGIN </h3>-->
             <section class="form-heading">
                 <h4 class="text-center">Log In</h4>

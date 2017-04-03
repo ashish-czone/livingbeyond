@@ -8,7 +8,7 @@
         //--
         ?>
 
-        <div class="col-md-9">
+        <div class="col-md-9 col-centered">
             <section class="form-heading">
                 <h4 class="text-center">RESET PASSWORD</h4>
             </section>
