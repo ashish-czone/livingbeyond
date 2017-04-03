@@ -13,18 +13,18 @@
 
     class FinclosureService
     {
-        const BankAccount   = 'bank_account';
-        const DematAccount  = 'demat_account';
-        const MutualFund    = 'mutual_fund';
-        const Locker        =   'locker';
+        const BANKACCOUNT   = 'bank_account';
+        const DEMATACCOUNT  = 'demat_account';
+        const MUTUALFUND    = 'mutual_fund';
+        const LOCKER        =   'locker';
 
         public function getAccountTypes()
         {
             return [
-                self::BankAccount => 'Bank Account',
-                self::DematAccount => 'Demat Account',
-                self::MutualFund => 'Mutual Fund',
-                self::Locker => 'Locker'
+                self::BANKACCOUNT => 'Bank Account',
+                self::DEMATACCOUNT => 'Demat Account',
+                self::MUTUALFUND => 'Mutual Fund',
+                self::LOCKER => 'Locker'
             ];
         }
 
@@ -81,24 +81,24 @@
             $account = FinancialAccount::findOrFail($financial_account_id);
             switch($account->type)
             {
-                case 'bank_account':
+                case self::BANKACCOUNT:
                     FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
                     BankAccount::where('financial_account_id', $account->financial_account_id)->delete();
                     Nominee::where('financial_account_id', $account->financial_account_id)->delete();
                     JointAccountHolder::where('financial_account_id', $account->financial_account_id)->delete();
                     break;
-                case 'demat_account':
+                case self::DEMATACCOUNT:
                     FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
                     DematAccount::where('financial_account_id', $account->financial_account_id)->delete();
                     Nominee::where('financial_account_id', $account->financial_account_id)->delete();
                     JointAccountHolder::where('financial_account_id', $account->financial_account_id)->delete();
                     break;
-                case 'mutual_fund':
+                case self::MUTUALFUND:
                     FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
                     MutualFund::where('financial_account_id', $account->financial_account_id)->delete();
                     Nominee::where('financial_account_id', $account->financial_account_id)->delete();
                     break;
-                case 'locker':
+                case self::LOCKER:
                     FinancialAccount::where('financial_account_id', $account->financial_account_id)->delete();
                     Locker::where('financial_account_id', $account->financial_account_id)->delete();
                     Nominee::where('financial_account_id', $account->financial_account_id)->delete();
@@ -116,7 +116,7 @@
 
             switch($data['type'])
             {
-                case 'bank_account':
+                case self::BANKACCOUNT:
                     $bankAccount = new BankAccount();
                     $data['bank_account']['financial_account_id']= $data['financial_account_id'];
                     $bankAccount->fill($data['bank_account']);
@@ -126,7 +126,7 @@
 
                     break;
 
-                case 'demat_account':
+                case self::DEMATACCOUNT:
                     $dematAccount = new DematAccount();
                     $data['demat_account']['financial_account_id']= $data['financial_account_id'];
                     $dematAccount->fill($data['demat_account']);
@@ -135,7 +135,7 @@
                     $this->saveJointAccountHolder($data);
                     break;
 
-                case 'mutual_fund':
+                case self::MUTUALFUND:
                     $mutualFund = new MutualFund();
                     $data['mutual_fund']['financial_account_id']= $data['financial_account_id'];
                     $mutualFund->fill($data['mutual_fund']);
@@ -143,7 +143,7 @@
                     $this->saveNominee($data);
                     break;
 
-                case 'locker':
+                case self::LOCKER:
                     $locker = new Locker();
                     $data['locker']['financial_account_id']= $data['financial_account_id'];
                     $locker->fill($data['locker']);
@@ -163,7 +163,7 @@
 
             switch($data['type'])
             {
-                case 'bank_account':
+                case self::BANKACCOUNT:
                     $bankAccount = BankAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $bankAccount->fill($data['bank_account']);
                     $bankAccount->save();
@@ -172,7 +172,7 @@
 
                     break;
 
-                case 'demat_account':
+                case self::DEMATACCOUNT:
                     $dematAccount = DematAccount::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $dematAccount->fill( $data['demat_account']);
                     $dematAccount->save();
@@ -180,7 +180,7 @@
                     $this->saveJointAccountHolder($data);
                     break;
 
-                case 'mutual_fund':
+                case self::MUTUALFUND:
                     $mutualFund = MutualFund::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $data['holder_name'] = isset($data['holder_name']) ? $data['holder_name'] : '';
                     $mutualFund->fill($data['mutual_fund']);
@@ -188,7 +188,7 @@
                     $this->saveNominee($data);
                     break;
 
-                case 'locker':
+                case self::LOCKER:
                     $locker = Locker::where('financial_account_id', $data['financial_account_id'])->firstOrFail();
                     $locker->fill($data['locker']);
                     $locker->save();

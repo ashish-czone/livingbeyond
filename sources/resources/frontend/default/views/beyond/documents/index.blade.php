@@ -117,7 +117,7 @@
                         </div>
 
                         <div class="form-group" v-if="document.file_path">
-                            <label class="control-label col-md-4" for="file">File:000</label>
+                            <label class="control-label col-md-4" for="file">File:</label>
                             <div class="col-md-8">
                                 <img v-bind:src="path+'/'+document.file_path" width="100" class="img-bordered" id="file"/>
                             </div>

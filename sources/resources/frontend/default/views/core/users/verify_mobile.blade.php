@@ -9,7 +9,7 @@
         //--
         ?>
 
-        <div class="col-md-9">
+        <div class="col-md-9 center-blocked">
             <section class="form-heading">
                 <h4 class="text-center">Verify OTP</h4>
             </section>
@@ -24,7 +24,7 @@
 
                     </div>
 
-                    <button type="submit" class="btn btn-default btn-block">Submit</button>
+                    <button type="submit" class="btn btn-default">Submit</button>
                     <form>
             </div>
 
@@ -35,7 +35,7 @@
 
     </div>
 </template>
-<section>
+<section id="login">
     <div class="container" id="verify-mobile">
         <otp url="<?php echo route("user.mobileVerification") ?>"
             :user='<?php echo json_encode($user) ?>'

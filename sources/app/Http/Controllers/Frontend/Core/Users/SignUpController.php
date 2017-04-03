@@ -50,8 +50,6 @@ class SignUpController extends FrontendController
             SignUpEmailVerificationCodeEvent::DATA_VERIFICATION_LINK => route('user.emailVerification', ['code' => $verificationCode->code])
         ]));
 
-        //mail('saurabh.sri@czonetechnologies.com', 'testing', 'this is testing please ignore !');
-
         $response = ['success' => 1];
 
         /*if ($success) {
@@ -74,7 +72,9 @@ class SignUpController extends FrontendController
         $verificationCode['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
 
         $response = $this->_userService->verifyCode($verificationCode);
+
         if($response){
+
             $user = $this->_userService->getUserByEmail($response['email']);
             $otpRequest = [
                 'mobile' => $user->mobile,
@@ -100,7 +100,6 @@ class SignUpController extends FrontendController
             'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
         ];
         $code = $this->_userService->verifyCode($verificationCode);
-
         if($code){
             $user = ['status' => User::STATUS_ACTIVE];
             $userObj = $this->_userService->updateProfile($userId, $user);
