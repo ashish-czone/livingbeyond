@@ -108,9 +108,6 @@ class UserService{
 
     public function addUser(array $user){
 
-        if(isset($user['mobile'])){
-            $user['mobile'] = strlen($user['mobile']) == 10? '91'.$user['mobile']: $user['mobile'];
-        }
         $userRef = User::create($user);
         $this->updateUserRole($user);
         return $userRef;
