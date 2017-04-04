@@ -21,7 +21,11 @@ Vue.component('forgotpwd',{
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.body.message);
+                //this.$set(this, 'errors', response.body.message);
+                if(response.status==422){
+                    this.errors = response.body.message;
+                }
+                window.scrollTo(0, 0);
             })
         }
     }

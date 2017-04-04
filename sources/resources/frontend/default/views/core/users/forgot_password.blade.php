@@ -14,6 +14,11 @@
             </section>
             <form method="POST" @submit.prevent="submit" class="form-horizontal">
                 <fieldset class="padding-fieldset form-background">
+                    <div v-if="errors" class="col-md-12">
+                        <div v-for="(error,index) in errors">
+                            <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">

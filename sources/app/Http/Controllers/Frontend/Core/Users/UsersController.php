@@ -42,8 +42,7 @@ class UsersController extends FrontendController
         $email = $request['email'];
         $user = $this->_userService->getUserByEmail($email);
 
-        if ($user) {
-
+        if ($user->status == User::STATUS_ACTIVE) {
             $code = [
                 'email' => $user->email,
                 'purpose' => VerificationCode::FORGOT_PASSWORD_EMAIL
@@ -56,8 +55,12 @@ class UsersController extends FrontendController
             $response = ['success' => 1];
 
         } else {
-
-            $response = ['success' => 0, 'message' => 'Email not found.'];
+            if($user->status == User::STATUS_PENDING){
+                $errorMessage = 'We sent a activation link to this email, please complete the registration so that you can reset password. If you did not receive it please check your junk folder.';
+            }else{
+                $errorMessage = 'Email not found.';
+            }
+            $response = ['success' => 0, 'message' => $errorMessage];
 
         }
 
