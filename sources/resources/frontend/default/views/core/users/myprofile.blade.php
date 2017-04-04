@@ -46,7 +46,7 @@
                     Profile Pic
                 </td>
                 <td>
-                    <?php if($user->file){ ?><img width="150" src="<?php echo asset("/storage").'/'.$user->file; ?>" /><?php } ?>
+                    <?php if($user->profile_pic){ ?><img width="150" src="<?php echo asset("/storage").'/'.$user->profile_pic; ?>" /><?php } ?>
                 </td>
             </tr>
             <tr>
