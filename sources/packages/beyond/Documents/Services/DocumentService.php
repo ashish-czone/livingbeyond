@@ -166,12 +166,12 @@
                 $this->pdf->SetFont('Arial', '', 25);
                 $this->pdf->SetTextColor(0,0,0);
                 $this->pdf->SetXY(25, 135);
-                $this->pdf->Rotate(55);
+                //$this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
                 $repeatText = trim($watermarkText)." ";
-                $paddedString = str_repeat($repeatText, 600/strlen($repeatText));
+                $paddedString = str_repeat($repeatText, 800/strlen($repeatText));
                 //for($j = 1;$j <= 15; $j++){
-                    $this->pdf->Write($j*20, $paddedString);
+                    $this->pdf->Write(10, $paddedString);
                 //}
 
                 $this->pdf->SetAlpha(1);
