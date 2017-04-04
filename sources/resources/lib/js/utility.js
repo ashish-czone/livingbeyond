@@ -15,6 +15,8 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
 
     for(let property in obj) {
 
+        console.log(property, ' : ', obj[property]);
+
         if(obj.hasOwnProperty(property)) {
             if (namespace) {
                 formKey = namespace + '[' + property + ']';

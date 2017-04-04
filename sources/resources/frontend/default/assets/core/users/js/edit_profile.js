@@ -23,7 +23,7 @@ Vue.component('editprofile', {
 
             var fd = this.toFormData(this.user, this.formData);
 
-            this.$http.post(this.url, this.formData).then((response) => {
+            this.$http.post(this.url, fd).then((response) => {
                 if(response.body.success){
                     location.href = response.body.redirectUrl;
                 }else{
@@ -46,12 +46,12 @@ Vue.component('editprofile', {
             if (!files.length){
                 return;
             }
-
-            this.formData.append('file', files[0]);
+            console.log('img append '+files[0]);
+            this.formData.append('imgfile', files[0]);
 
         },
         removeImage: function (e) {
-            this.$set(this.user, 'file', '');
+            this.$set(this.user, 'imgfile', '');
         }
     }
 });

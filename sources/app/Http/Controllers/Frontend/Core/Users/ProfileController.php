@@ -67,13 +67,13 @@ class ProfileController extends FrontendController
         }
 
 
-        if(!empty($request['file']) && !is_string($request['file'])){
+        if(!empty($request['imgfile'])){
             $request['uploadable_id'] = \Auth::id();
             $request['uploadable_type'] = User::class;
             $request['collection'] = 'avatar';
             $request['created_by'] = \Auth::id();
             //$thumbnailConfig = Config::get('core.users.thumbnails.profile');
-            $mobj = $this->_mediaService->editMedia($request['media_id'], ['file'=>$request['file']]);
+            $mobj = $this->_mediaService->editMedia($request['media_id'], ['file'=>$request['imgfile']]);
             session(['avatar' => $mobj->file_path]);
         }
 
