@@ -169,10 +169,10 @@
                 $this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
                 $repeatText = trim($watermarkText)." ";
-                $paddedString = str_repeat($repeatText, 200/strlen($repeatText));
-                for($j = 1;$j <= 15; $j++){
+                $paddedString = str_repeat($repeatText, 600/strlen($repeatText));
+                //for($j = 1;$j <= 15; $j++){
                     $this->pdf->Write($j*20, $paddedString);
-                }
+                //}
 
                 $this->pdf->SetAlpha(1);
                 $this->pdf->Rotate(0);//<-added
