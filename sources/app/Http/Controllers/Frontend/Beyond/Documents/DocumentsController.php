@@ -91,6 +91,4 @@ class DocumentsController extends FrontendController
 
         return response()->json(['success' => 1]);
     }
-
-
 }
