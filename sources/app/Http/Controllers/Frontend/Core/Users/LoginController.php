@@ -27,8 +27,9 @@ class LoginController extends FrontendController
     {
         $request = Request::all();
         $user = new User();
-        if ($user->login($request)){
-
+        $result = $user->login($request);
+        //if ($user->login($request)){
+        if ($result['status'] == 'success'){
             $redirect_url = route('myProfile');
             $tmp = Media::select('file_path')
                     ->where('uploadable_id', '=', Auth::user()->id)
@@ -40,7 +41,8 @@ class LoginController extends FrontendController
 
             $response = ['success' => 1, 'redirect_url' => $redirect_url];
         } else {
-            $response = ['success' => 0, 'message' => ["Invalid 'Password'."]];
+            //$response = ['success' => 0, 'message' => ["Invalid 'Password'."]];
+            $response = ['success' => 0, 'message' => [$result['message']]];
         }
 
         return response()->json($response);

@@ -43,27 +43,32 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
         $user_email = strtolower(@$data['email']);
         $result = static::select('users.id', 'users.name', 'users.email', 'users.password', 'users.status')
             ->where('users.email', $user_email)
-            ->first();
-
-            if ($result) {
-                if($result->status == self::STATUS_ACTIVE){
-                    $passwordChecked = \Hash::check($data['password'], $result->password);
-                    if (!$passwordChecked) {
-                        return false;
-                    } else{
-                        return $this->loginUserAfterPasswordCheck($result, $data);
-                    }
-                }elseif($result->status == self::STATUS_PENDING){
-                    return false;
+            ->first()
+        ;
+        if (@$result->id) {
+            if($result->status == self::STATUS_ACTIVE){
+                $passwordChecked = \Hash::check($data['password'], $result->password);
+                if (!$passwordChecked) {
+                    //return false;
+                    $results = ['status' => 'error', 'message' => "Invalid Password."];
+                } else{
+                    return $this->loginUserAfterPasswordCheck($result, $data);
                 }
-
+            }elseif($result->status == self::STATUS_PENDING){
+                //return false;
+                $results = ['status' => 'error', 'message' => "We sent a activation link to this email, please complete the registration so that you can login. If you did not receive it please check your junk folder."];
             }
+        }else{
+            $results = ['status' => 'error', 'message' => "Email wasn't found."];
+        }
+        return $results;
     }
 
     public function loginUserAfterPasswordCheck($result, $data)
     {
         \Auth::loginUsingId($result->id, false);
-        return true;
+        //return true;
+        return ['status' => 'success'];
     }
 
     public static function createResetPasswordLind($userCredentials)
