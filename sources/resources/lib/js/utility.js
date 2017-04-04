@@ -56,3 +56,21 @@ Vue.prototype.siteDateFormat = function(date){
 
     return formatedDate;
 }
+
+Vue.http.interceptors.push(function(request, next) {
+
+    // modify request
+    //request.method = 'POST';
+
+    // continue to next interceptor
+    next(function(response) {
+
+        // modify response
+        if(response.status==422){
+            this.errors = response.body;
+        }
+
+    });
+});
+
+import flashMessage from './flash-message.vue';

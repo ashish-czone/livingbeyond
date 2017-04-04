@@ -1,6 +1,10 @@
+import flashMessage from '../../../../../../lib/js/flash-message.vue'
 Vue.component('forgotpwd',{
     template: "#forgot-template",
     props: ['url'],
+    components:{
+        flashMessage
+    },
     data: function(){
         return {
             user: {},
@@ -8,6 +12,16 @@ Vue.component('forgotpwd',{
             // array to hold form errors
             errors: []
         }
+    },
+    created: () => {
+        // send flash message
+        this.$emit('flashMessage',{
+            text: 'Better check yourself, you\'re not looking too good.',
+            type: 'warning',//optional
+            important: false,//optional
+            timeout: 5000//optional
+
+        });
     },
     methods: {
         submit: function () {
