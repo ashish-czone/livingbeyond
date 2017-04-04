@@ -14,13 +14,13 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         Route::get('documents', ['as' => 'documents', 'uses' => 'Beyond\Documents\DocumentsController@index']);
 
-        Route::post('documents/store', ['as' => 'documents.store', 'uses' => 'Beyond\Documents\DocumentsController@store']);
+        Route::post('documents/store', ['as' => 'documents.store', 'uses' => 'Beyond\Documents\DocumentsController@store', 'middleware' => 'can:add,'.\Beyond\Documents\Models\Document::class]);
 
-        Route::get('documents/edit/{document}', ['as' => 'documents.edit', 'uses' => 'Beyond\Documents\DocumentsController@edit']);
+        Route::get('documents/edit/{document}', ['as' => 'documents.edit', 'uses' => 'Beyond\Documents\DocumentsController@edit', 'middleware' => 'can:edit,'.\Beyond\Documents\Models\Document::class]);
 
-        Route::post('documents/update/{document}', ['as' => 'documents.update', 'uses' => 'Beyond\Documents\DocumentsController@update']);
+        Route::post('documents/update/{document}', ['as' => 'documents.update', 'uses' => 'Beyond\Documents\DocumentsController@update', 'middleware' => 'can:edit,'.\Beyond\Documents\Models\Document::class]);
 
-        Route::post('documents/delete/{document}', ['as' => 'documents.delete', 'uses' => 'Beyond\Documents\DocumentsController@delete']);
+        Route::post('documents/delete/{document}', ['as' => 'documents.delete', 'uses' => 'Beyond\Documents\DocumentsController@delete', 'middleware' => 'can:delete,'.\Beyond\Documents\Models\Document::class]);
 
         Route::post('documents/share/{media}', ['as' => 'documents.share', 'uses' => 'Beyond\Documents\DocumentsController@share']);
 

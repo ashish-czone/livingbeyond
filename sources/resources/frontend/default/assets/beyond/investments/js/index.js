@@ -99,6 +99,7 @@ Vue.component('investments', {
         return{
             form_data: new FormData(),
             bankName: '',
+            message:'',
             showModal: false,
             modalTitle: '',
             index:'',

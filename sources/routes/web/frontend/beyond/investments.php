@@ -6,13 +6,13 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
             Route::get('investments', ['as' => 'investments.index', 'uses' => 'Beyond\Investments\InvestmentsController@index']);
 
-            Route::post('investments/save', ['as' => 'investments.save', 'uses' => 'Beyond\Investments\InvestmentsController@save']);
+            Route::post('investments/save', ['as' => 'investments.save', 'uses' => 'Beyond\Investments\InvestmentsController@save', 'middleware' => 'can:add'.\Beyond\Investments\Models\Investment::class]);
 
-            Route::post('investments/update/{investment_id}', ['as' => 'investments.update', 'uses' => 'Beyond\Investments\InvestmentsController@update']);
+            Route::post('investments/update/{investment_id}', ['as' => 'investments.update', 'uses' => 'Beyond\Investments\InvestmentsController@update', 'middleware' => 'can:edit'.\Beyond\Investments\Models\Investment::class]);
 
-            Route::get('investments/edit/{investment_id}', ['as' => 'investments.edit', 'uses' => 'Beyond\Investments\InvestmentsController@edit']);
+            Route::get('investments/edit/{investment_id}', ['as' => 'investments.edit', 'uses' => 'Beyond\Investments\InvestmentsController@edit', 'middleware' => 'can:edit'.\Beyond\Investments\Models\Investment::class]);
 
-            Route::post('investments/delete/{investment_id}', ['as' => 'investments.delete', 'uses' => 'Beyond\Investments\InvestmentsController@destroy']);
+            Route::post('investments/delete/{investment_id}', ['as' => 'investments.delete', 'uses' => 'Beyond\Investments\InvestmentsController@destroy', 'middleware' => 'can:delete'.\Beyond\Investments\Models\Investment::class]);
 
         });
 

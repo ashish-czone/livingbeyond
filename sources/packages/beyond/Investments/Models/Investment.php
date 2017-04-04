@@ -8,7 +8,12 @@
     {
         protected $table = 'investments';
         protected $primaryKey = 'investment_id';
-        protected $fillable = ['investment_type', 'notes'];
+        protected $fillable = ['user_id', 'investment_type', 'notes'];
+
+        const   PERMISSION_CAN_VIEW_INVESTMENTS = 'investments.can_view_investment';
+        const   PERMISSION_CAN_EDIT_INVESTMENTS = 'investments.can_edit_investment';
+        const   PERMISSION_CAN_ADD_INVESTMENTS = 'investments.can_add_investment';
+        const   PERMISSION_CAN_DELETE_INVESTMENTS = 'investments.can_delete_investment';
 
         public function documents(){
             return $this->hasMany(Document::class, 'investment_id');

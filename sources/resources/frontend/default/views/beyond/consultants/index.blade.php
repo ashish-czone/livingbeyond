@@ -10,10 +10,10 @@
         ?>
 
         <div class="col-md-9" id="b_section">
+            <div v-if="message" class="alert alert-warning">@{{ message }}</div>
             <section class="form-heading">
                 <h4 class="text-center">CONSULTANTS</h4>
             </section>
-
             <table class="table table-bordered table-responsive">
                 <thead>
                 <tr class="active">
@@ -54,7 +54,6 @@
                     <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Consultant'">
                         <div class="row">
                             <div class="col-md-12">
-
                                 <div v-if="errors" class="col-md-12">
                                     <div v-for="(error,index) in errors">
                                         <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>

@@ -130,7 +130,7 @@
                     create-url='<?php echo route('admin.role.create') ?>'
                     save-url='<?php echo route('admin.role.store') ?>'
                     edit-url='<?php echo route('admin.role.edit', 'ROLE') ?>'
-                    delete-url='<?php echo route('admin.role.update', 'ROLE') ?>'
+                    update-url='<?php echo route('admin.role.update', 'ROLE') ?>'
         ></adminroles>
     </div>
 </section>

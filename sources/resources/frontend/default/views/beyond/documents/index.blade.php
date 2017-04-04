@@ -38,6 +38,7 @@
         ?>
 
         <div class="col-md-9">
+            <div v-if="message" class="alert alert-warning">@{{ message }}</div>
             <section class="form-heading">
                 <h4 class="text-center">Dox-e</h4>
             </section>
@@ -91,7 +92,6 @@
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
-                    <p v-if="message" class="text-center">Message</p>
 
                     <div v-if="errors" class="col-md-12">
                         <div v-for="(error,index) in errors">

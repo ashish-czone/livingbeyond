@@ -31,6 +31,7 @@ Vue.component('finclosure', {
             errors: {},
             index:'',
             modalTitle:'',
+            message: ''
         }
 //model.type: 'bank_account'
 },
