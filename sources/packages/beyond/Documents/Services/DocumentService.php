@@ -163,12 +163,17 @@
                 $this->pdf->useTemplate($tplidx, 10, 10, 200);
                 // now write some text above the imported page
 
-                $this->pdf->SetFont('Arial', 'I', 40);
+                $this->pdf->SetFont('Arial', '', 25);
                 $this->pdf->SetTextColor(0,0,0);
                 $this->pdf->SetXY(25, 135);
                 $this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
-                $this->pdf->Write($this->pdf->GetY()/2, $watermarkText);
+                $repeatText = trim($watermarkText)." ";
+                $paddedString = str_repeat($repeatText, 200/strlen($repeatText));
+                for($j = 1;$j <= 15; $j++){
+                    $this->pdf->Write($j*20, $paddedString);
+                }
+
                 $this->pdf->SetAlpha(1);
                 $this->pdf->Rotate(0);//<-added
             }
