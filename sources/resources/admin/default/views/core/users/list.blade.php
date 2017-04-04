@@ -49,8 +49,7 @@
                     <tr>
                         <th>Name</th>
                         <th>Email</th>
-                        <th>Update</th>
-                        <th>Delete</th>
+                        <th>Actions</th>
                     </tr>
 
 
@@ -60,11 +59,10 @@
                         <td data-title="Name">@{{user.name}}</td>
                         <td data-title="Email">@{{user.email}}</td>
 
-                        <td data-title="Update">
-                            <a @click.prevent="editUser(user.id, index)">Update</a>
-                        </td>
-                        <td data-title="Delete">
-                            <a @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i> </a>
+                        <td data-title="Actions">
+                            <a title="update" @click.prevent="editUser(user.id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
+
+                            <a title="delete" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i> </a>
                         </td>
                     </tr>
 

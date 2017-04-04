@@ -59,8 +59,7 @@
                         <tr>
                             <th>Title</th>
                             <th>Description</th>
-                            <th>Update</th>
-                            <th>Delete</th>
+                            <th>Actions</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -71,18 +70,14 @@
 
                             <td>
 
-                                <a href="#" @click.prevent="editProject(projectTicket.ticket_id, index)">Update</a>
-                            </td>
-                            <td>
+                                <a title="update" href="#" @click.prevent="editProject(projectTicket.ticket_id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
 
-                                <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                                <a title="delete" href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                             </td>
                         </tr>
 
-
-
                         <tr v-if="projectTickets == ''">
-                            <td colspan="4" align="center">No projects found.</td>
+                            <td colspan="3" align="center">No projects found.</td>
                         </tr>
 
 

@@ -21,8 +21,7 @@
                     <tr>
                         <th>Title</th>
                         <th>Description</th>
-                        <th>Update</th>
-                        <th>Delete</th>
+                        <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -33,16 +32,14 @@
 
                         <td data-title="Update">
 
-                            <a href="#" @click.prevent="editProject(project.id, index)">Update</a>
-                        </td>
-                        <td data-title="Delete">
+                            <a href="#" @click.prevent="editProject(project.id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
 
                             <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                         </td>
                     </tr>
 
                     <tr v-if="projects == ''">
-                        <td colspan="4" align="center">No projects found.</td>
+                        <td colspan="3" align="center">No projects found.</td>
                     </tr>
 
 

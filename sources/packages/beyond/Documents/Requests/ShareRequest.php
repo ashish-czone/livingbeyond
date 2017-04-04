@@ -9,7 +9,7 @@
         {
             return [
                 'email'  => 'required|email',
-                'watermark' => 'max:12'
+                'watermark' => 'max:15'
             ];
         }
 
@@ -24,7 +24,7 @@
             return [
                 'email.required' => 'Email is required',
                 'email.email'     => 'Please enter a valid email id',
-                'watermark.max' => 'Watermark should not exceed 12 characters'
+                'watermark.max' => 'Watermark should not exceed 15 characters'
             ];
         }
     }

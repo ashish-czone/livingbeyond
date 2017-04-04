@@ -7,6 +7,7 @@
     use Czone\Core\Users\Services\UserService;
     use Czone\Core\Media\Models\Media;
     use Intervention\Image\Facades\Image;
+    use Illuminate\Support\Facades\Storage;
 
     use Config;
 
@@ -109,6 +110,10 @@
             $imgextensions = $this->getSupportedMediaTypes();
             $ext = json_decode($media->meta_data);
 
+            if(!Storage::exists('/public/uploads/'.date('d_m_Y'))) {
+                Storage::makeDirectory('/public/uploads/'.date('d_m_Y'));
+            }
+
             $filename = time().'_watermark';
 
             if(in_array($ext->extension, $imgextensions)){
@@ -119,16 +124,16 @@
                 $data = $img->text($watermark, $width/2, $height/2, function($font) {
                             $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
                             $font->size(36);
-                            $font->color(array(0,0,0, 0.1));
+                            $font->color(array(0,0,0, 0.3));
                             $font->align('center');
                             $font->valign('top');
                             $font->angle(45);
                         })
                         //->encode('data-url');
-                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
+                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.date('d_m_Y').DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
             }else{
                 if($ext->extension=='pdf'){
-                    $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
+                    $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.date('d_m_Y').DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
 
                     $data = new \stdClass();
                     $data->mime = 'application/pdf';
@@ -176,7 +181,7 @@
 
         public function getDocumentsOfUser($userId){
 
-            return self::getBaseQuery()
+            return $this->getBaseQuery()
                 ->where('documents.owner_id', '=', $userId)
                 ->get();
         }

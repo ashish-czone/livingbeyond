@@ -51,8 +51,7 @@
                         <th>Subscription Type</th>
                         <th>Starts From</th>
                         <th>Expires At</th>
-                        <th>Update</th>
-                        <th>Delete</th>
+                        <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -65,16 +64,14 @@
 
                         <td align="center">
 
-                            <a href="#" @click.prevent="editSubscription(subscription.subscription_id, index)">Update</a>
-                        </td>
-                        <td align="center">
+                            <a title="update" href="#" @click.prevent="editSubscription(subscription.subscription_id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
 
-                            <a href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                            <a title="delete" href="#" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i></a>
                         </td>
                     </tr>
 
                     <tr v-if="subscriptions == ''">
-                        <td colspan="6" align="center">No Subscriptions found.</td>
+                        <td colspan="5" align="center">No Subscriptions found.</td>
                     </tr>
 
 

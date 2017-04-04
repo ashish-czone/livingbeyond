@@ -23,8 +23,6 @@ class ProfileController extends FrontendController
     }
 
     public function index(){
-//dd(public_path('storage'.DIRECTORY_SEPARATOR.'uploads/343696988c5489d5179c3befdda5d004.jpeg'));
-
         $user = $this->_userService->getUserById(\Auth::id());
         return view('core.users.myprofile', compact('user'));
     }
@@ -68,22 +66,22 @@ class ProfileController extends FrontendController
             unset($request['password']);
         }
 
+
+        if(!empty($request['file']) && !is_string($request['file'])){
+            $request['uploadable_id'] = \Auth::id();
+            $request['uploadable_type'] = User::class;
+            $request['collection'] = 'avatar';
+            $request['created_by'] = \Auth::id();
+            //$thumbnailConfig = Config::get('core.users.thumbnails.profile');
+            $mobj = $this->_mediaService->editMedia($request['media_id'], ['file'=>$request['file']]);
+            session(['avatar' => $mobj->file_path]);
+        }
+
         //-----Saurabh
 
 
         $user->fill($request);
         $user->save();
-
-        $request['uploadable_id'] = \Auth::id();
-        $request['uploadable_type'] = User::class;
-        $request['collection'] = 'avatar';
-        $request['created_by'] = \Auth::id();
-
-        if(!empty($request['file']) && !is_string($request['file'])){
-            //$thumbnailConfig = Config::get('core.users.thumbnails.profile');
-            $mobj = $this->_mediaService->addMedia($request);
-            session(['avatar' => $mobj->file_path]);
-        }
 
         $redirectUrl = route('myProfile');
         return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);

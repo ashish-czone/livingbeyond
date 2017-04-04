@@ -28,7 +28,5 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
     });
 
-
-
 });
 

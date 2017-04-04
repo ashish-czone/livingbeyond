@@ -31,7 +31,7 @@
                     <td>@{{template.subject}}</td>
                     <td>
 
-                        <a href="#" @click.prevent="editTemplate(template.template_id, index)">Update</a>
+                        <a title="update" href="#" @click.prevent="editTemplate(template.template_id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
                     </td>
                 </tr>
 

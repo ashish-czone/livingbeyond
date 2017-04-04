@@ -22,8 +22,7 @@
                                 <th class="numeric">Type</th>
                                 <th class="numeric">Image</th>
                                 <th class="numeric">Owner</th>
-                                <th class="numeric">Update</th>
-                                <th class="numeric">Delete</th>
+                                <th class="numeric">Actions</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -33,10 +32,9 @@
                                 <td data-title="Type">@{{ doc.type }}</td>
                                 <td data-title="Image"><img v-bind:src="path+'/'+doc.file_path" width="50" /></td>
                                 <td data-title="Owner">@{{ doc.owner_name }}</td>
-                                <td data-title="Update"><a href="#" @click="editDocument(doc.document_id,index)">update</a></td>
-                                <td data-title="Delete:"><a href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                                <td data-title="Actions"><a title="update" href="#" @click="editDocument(doc.document_id,index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a><a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a></td>
                             </tr>
-                            <tr v-if="documents.length==0"><td colspan="7">Records Not Found</td></tr>
+                            <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
                             </tbody>
                         </table>
                 </div>

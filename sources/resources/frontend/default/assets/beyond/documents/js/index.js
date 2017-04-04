@@ -34,6 +34,7 @@ Vue.component('documents', {
             },
 
             previewShare: function(){
+               this.errors={};
                 var url = this.routeUrl(this.shareUrl, {MEDIA: this.document.media_id});
 
                 this.$set(this.share, 'media_id', this.document.media_id)

@@ -26,8 +26,7 @@
                     <tr>
                         <th>#</th>
                         <th>Title</th>
-                        <th>Update</th>
-                        <th>Delete</th>
+                        <th>Actions</th>
                     </tr>
                     <?php $cnt = 1;
                     foreach ($permissions_groups as $data) { ?>
@@ -35,8 +34,7 @@
                         <tr>
                             <td>{{@$cnt++}}</td>
                             <td align="left">{{ucwords(@$data->title)}}</td>
-                            <td><a href="<?php echo route('permissionGroup.edit', ['id' => $data['group_id']]); ?>">Update</a></td>
-                            <td><a href="" data-url="<?php echo route('permissionGroup.delete', $data['group_id']); ?>" class="delete-authorization"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                            <td><a title="update" href="<?php echo route('permissionGroup.edit', ['id' => $data['group_id']]); ?>"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a><a title="delete" href="" data-url="<?php echo route('permissionGroup.delete', $data['group_id']); ?>" class="delete-authorization"><i class="fa fa-fw fa-trash-o"></i></a></td>
 
                         </tr>
                     <?php } ?>
