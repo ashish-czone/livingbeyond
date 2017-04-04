@@ -188,7 +188,7 @@ class UserService{
 
         $query
             ->where('purpose', $code['purpose'])
-            ->where('created_at', '>=', date('Y-m-d H:i:s', (time() - 30*60)))
+            //->where('created_at', '>=', date('Y-m-d H:i:s', (time() - 30*60)))
             ;
 
         return $query;

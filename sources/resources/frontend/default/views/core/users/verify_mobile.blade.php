@@ -1,5 +1,6 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
+
 <template id="verifymob-template">
     <div class="row">
 
@@ -10,11 +11,12 @@
         ?>
 
         <div class="col-md-9 center-blocked">
+        <div class="col-md-9 col-centered">
             <section class="form-heading">
                 <h4 class="text-center">Verify OTP</h4>
             </section>
             <div v-if="user">
-                <form method="POST" @submit.prevent="submit">
+                <form method="POST" @submit.prevent="submit" class="form-horizontal">
 
                     <div class="input-group">
                         <div class="input-group-addon">
@@ -25,6 +27,11 @@
                     </div>
 
                     <button type="submit" class="btn btn-default">Submit</button>
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-default btn-block">Submit</button>
+                        </div>
+                    </div>
                     <form>
             </div>
 

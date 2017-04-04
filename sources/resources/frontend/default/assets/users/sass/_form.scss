@@ -1,4 +1,9 @@
 
+.login-left-section .panel-heading{
+  background-color: rgba(236, 189, 142, 0.55); border:none;  color: #5d5d5d;
+}
+.list-group:last-child{margin-bottom: 0px;}
+.col-centered{float: none; margin: auto;}
 a{color:#f79036;
 &:hover{color:#f79036;}
 }
@@ -208,7 +213,7 @@ section#login #login h3.heading{ margin-bottom:0px;}
 
 /********************************document-form-css********************************/
 
-.btn-image{background-color:#ffffff !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; line-height:28px!important;color:#666666!important;}
+.btn-image{background-color:#ffffff !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; line-height:28px!important;color:#666666!important;margin: 0px 10px;}
 
 section#login #documents-grid .table tbody>tr>td.vert-align{
   vertical-align: middle;
@@ -226,6 +231,7 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 .btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
 .btn.btn-default.btn-cancle{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
+.btn.btn-default.btn-cancle-radius{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:5px !important;}
 
 #user-details-grid .radio-inline{padding-top:0px;}
 

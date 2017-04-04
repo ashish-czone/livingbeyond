@@ -80,7 +80,7 @@
                             <div class="form-group">
                                 <label class="control-label col-md-3">Terms & Conditions:</label>
                                 <div class="col-md-9">
-                                    <input type="checkbox" v-model="user.tnc" value="yes">
+                                        <input type="checkbox" v-model="user.tnc" value="yes" class="checkbox" style="margin-top: 5px;">
                                 </div>
                             </div>
 

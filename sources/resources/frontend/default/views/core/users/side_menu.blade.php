@@ -1,13 +1,12 @@
 <?php if(isset($filesize) && isset($allowed_filesize)){ ?>
 <div class="col-md-3">
     <div class="panel panel-default login-left-section">
-
+        <div class="panel-heading">
+           Occupied Disk Space: {{ number_format($filesize/1024,2) }}/{{ $allowed_filesize }} MB
+        </div>
         <ul class="list-group list-unstyled">
            <!-- <li><a href="<?php echo route('login'); ?>">User Login</a></li>-->
            <!-- <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>-->
-            <li>Occupied Disk Space: {{ number_format($filesize/1024,2) }}/{{ $allowed_filesize }} MB
-            </li>
-
             <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
             <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
             <li>The Finclosure
