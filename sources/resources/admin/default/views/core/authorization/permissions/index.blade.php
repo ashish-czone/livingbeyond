@@ -27,8 +27,7 @@
                     <th style="width: 10px">#</th>
                     <th>Title</th>
                     <th>Permission Group Name</th>
-                    <th style="width: 40px">Update</th>
-                    <th style="width: 40px">Delete</th>
+                    <th style="width: 40px">Actions</th>
                 </tr>
                 <?php $cnt = 1;
                 foreach ($permissions as $data) { ?>
@@ -37,8 +36,7 @@
                         <th scope="row">{{$cnt++}}</th>
                         <td align="left"><?php echo @$data->permission_title?></td>
                         <td align="left"><?php echo @$data->permission_group_title?></td>
-                        <td><a href="<?php echo route('permission.edit', ['id' => $data->permission_id]);?>">Edit</a></td>
-                        <td><a href="" data-url="<?php echo route('permission.delete', @$data->permission_id);?>" class="delete-authorization">Delete</a></td>
+                        <td><a title="update" href="<?php echo route('permission.edit', ['id' => $data->permission_id]);?>"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a><a title="delete" href="" data-url="<?php echo route('permission.delete', @$data->permission_id);?>" class="delete-authorization"><i class="fa fa-fw fa-trash-o"></i></a></td>
 
                     </tr>
                 <?php } ?>

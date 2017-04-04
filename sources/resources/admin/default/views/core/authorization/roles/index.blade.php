@@ -14,18 +14,16 @@
                     <thead class="cf">
                     <tr>
                         <th>Title</th>
-                        <th >Update</th>
-                        <th>Delete</th>
+                        <th>Actions</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr v-for="(role, index) in roles">
                         <td data-title="Title">@{{role.title}}</td>
-                        <td data-title="Update">
-                            <a @click="editRole(role.role_id, index)">Update</a>
-                        </td>
-                        <td data-title="Delete">
-                            <a @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i> </a>
+                        <td data-title="Actions">
+                            <a title="update" @click="editRole(role.role_id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
+
+                            <a title="delete" @click.prevent="deleteConfirmation(index)"><i class="fa fa-fw fa-trash-o"></i> </a>
                         </td>
                     </tr>
                     </tbody>

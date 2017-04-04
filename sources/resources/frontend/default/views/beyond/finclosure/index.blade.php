@@ -29,7 +29,7 @@
                     <td data-title="Institution Name">@{{ account.institution_name }}</td>
                     <td data-title="Account Type">@{{ accountTypes[account.type] }}</td>
                     <td data-title="Account Number">@{{ account.account_number }}</td>
-                    <td data-title="Actions" class="vert-align"><a  href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a><a href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></i> </a></td>
+                    <td data-title="Actions" class="vert-align"><a title="update" href="#" @click="editAccount({HOLDINGACCOUNT: account.financial_account_id}, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a><a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></i> </a></td>
                 </tr>
                 <tr v-if="!modelList.length">
                     <td colspan="5">

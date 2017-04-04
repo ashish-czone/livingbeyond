@@ -61,10 +61,10 @@
                 </thead>
                 <tbody>
                 <tr  v-for="(doc,index) in documents">
-                    <td class="vert-align">@{{ index+1 }}</td>
-                    <td class="vert-align">@{{ documentTypes[doc.type] }}</td>
-                    <td class="vert-align">@{{ doc.title }}</td>
-                    <td class="vert-align">
+                    <td data-title="S. No." class="vert-align">@{{ index+1 }}</td>
+                    <td data-title="Type" class="vert-align">@{{ documentTypes[doc.type] }}</td>
+                    <td data-title="Title" class="vert-align">@{{ doc.title }}</td>
+                    <td data-title="Image" class="vert-align">
 
                         <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
                             <img v-bind:src="path+'/'+doc.file_path" width="70" height="70" />
@@ -73,13 +73,13 @@
                             @{{ doc.meta_data.extension }}
                         </div>
                     </td>
-                    <td class="vert-align"><a href="#" @click="editDocument(doc.document_id,index)">update</a>
+                    <td data-title="Actions" class="vert-align"><a title="update" href="#" @click="editDocument(doc.document_id,index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
                         <a title="share" @click="showShare(index)" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
                         <a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a>
 
                     </td>
                 </tr>
-                <tr v-if="documents.length==0"><td colspan="6">Records Not Found</td></tr>
+                <tr v-if="documents.length==0"><td colspan="5">Records Not Found</td></tr>
                 </tbody>
             </table>
         </div>
@@ -92,6 +92,13 @@
 
                 <div slot="body">
                     <p v-if="message" class="text-center">Message</p>
+
+                    <div v-if="errors" class="col-md-12">
+                        <div v-for="(error,index) in errors">
+                            <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
+                        </div>
+                    </div>
+
                     <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
 
                         <div class="form-group">
@@ -103,7 +110,7 @@
                                         @{{documentType}}
                                     </option>
                                 </select>
-                                <p class="errors" v-if="errors.type" class="text-center"> @{{ errors.type[0] }}</p>
+
                             </div>
                         </div>
 
@@ -111,7 +118,7 @@
                             <label class="control-label col-md-4" for="title">Title:</label>
                             <div class="col-md-8">
                                 <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:" id="title">
-                                <p class="errors" v-if="errors.title"> @{{ errors.title[0] }}</p>
+
                             </div>
 
                         </div>
@@ -131,7 +138,7 @@
                                                         <input type="file" id="choosefile" name="file" @change="onFileChange" style="display: none;" multiple/>Browse File
                                                         </span>
                                 </label>
-                                <p class="errors" v-if="errors.file"> @{{ errors.file[0] }}</p>
+
                             </div>
 
                         </div>
@@ -173,7 +180,7 @@
                             <label class="col-md-4 control-label">Email: </label>
                             <div class="col-md-8">
                                 <input v-model="share.email" class="form-control" placeholder="email" type="text">
-                                <p class="errors" v-if="errors.email" class="text-center"> @{{ errors.email[0] }}</p>
+
                             </div>
                         </div>
 
@@ -181,7 +188,7 @@
                             <label class="col-md-4 control-label">Watermark: </label>
                             <div class="col-md-8">
                                 <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
-                                <p class="errors" v-if="errors.watermark" class="text-center"> @{{ errors.watermark[0] }}</p>
+
                             </div>
                         </div>
 

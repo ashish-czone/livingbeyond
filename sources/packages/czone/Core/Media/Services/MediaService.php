@@ -108,8 +108,8 @@ class MediaService{
 
     protected function deleteMediaFiles($media){
 
-        if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$media['file_path']))){
-            Storage::delete($media['file_path']);
+        if(file_exists(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media['file_path']))){
+            unlink(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media['file_path']));
 
             if(isset($media['thumbnails'])){
                 $thumbnails = $media['thumbnails'];
@@ -117,10 +117,9 @@ class MediaService{
                 if($thumbnails){
                     $thumbnails = json_decode($thumbnails);
                     foreach($thumbnails as $thumbnail){
-                        if(file_exists(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))){
-                            Storage::delete($thumbnail);
+                        if(file_exists(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$thumbnail))){
+                            unlink(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$thumbnail));
                         }
-
                     }
                 }
             }
