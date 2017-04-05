@@ -100,7 +100,18 @@
         };
         sideslider.click(toggleSlideMenu);
         $('[role="close-slide-menu"]').click(toggleSlideMenu);
+
+
+
     });
+    $(document).on('click', '.browse', function(){
+        var file = $(this).parent().parent().parent().find('.file');
+        file.trigger('click');
+    });
+    $(document).on('change', '.file', function(){
+        $(this).parent().find('.choose').val($(this).val().replace(/C:\\fakepath\\/i, ''));
+    });
+
 </script>
 </div>
 </body>
