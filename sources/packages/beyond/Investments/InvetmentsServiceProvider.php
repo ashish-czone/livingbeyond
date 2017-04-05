@@ -3,6 +3,9 @@
 namespace Beyond\Investments;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
+use Beyond\Investments\Models\Investment;
+use Beyond\Investments\Policies\InvestmentsPolicies;
 
 class InvetmentsServiceProvider extends ServiceProvider
 {
@@ -14,6 +17,7 @@ class InvetmentsServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadMigrationsFrom(__DIR__ . '/migrations');
+        Gate::policy(Investment::class, InvestmentsPolicies::class);
     }
 
     /**

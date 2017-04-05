@@ -6,8 +6,17 @@ use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Subscriptions\Models\SubscriptionType;
 use Illuminate\Support\Facades\App;
+use Czone\Core\Authorization\Models\UserRole;
+use Czone\Core\Authorization\Services\AuthorizationService;
 
 class SubscriptionService{
+
+    protected $_authorizationService;
+
+    public function __construct(AuthorizationService $authorizationService)
+    {
+        $this->_authorizationService    =   $authorizationService;
+    }
 
     public function getSubscriptions(array $criteria = []){
 
@@ -72,6 +81,7 @@ class SubscriptionService{
 
     public function activateSubscription(int $orderId, $user){
 
+
         $order = Order::findOrFail($orderId);
 
         $subscription = new Subscription();
@@ -93,6 +103,8 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,
             SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf'
         ]));
+
+        $this->_authorizationService->assignRoleToUser($user->id, UserRole::ROLE_SUBSCRIBER);
 
         return $subscription;
     }

@@ -7,7 +7,7 @@
     use Czone\Core\Users\Models\User;
     use Beyond\Consultants\Models\Consultant;
 
-    class ConfidantsPolicies extends ModelPolicy
+    class ConsultantsPolicies extends ModelPolicy
     {
         protected $_authorizationService;
 
@@ -22,7 +22,7 @@
                 return true;
             }
 
-            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_EDIT_SUBSCRIPTIONS);
+            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_EDIT_CONSULTANTS);
         }
 
         public function delete(User $user, Consultant $consultant){
@@ -31,16 +31,16 @@
                 return true;
             }
 
-            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_DELETE_SUBSCRIPTIONS);
+            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_DELETE_CONSULTANTS);
         }
 
         public function view(User $user){
 
-            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_VIEW_SUBSCRIPTIONS);
+            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_VIEW_CONSULTANTS);
         }
 
         public function add(User $user){
 
-            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_ADD_SUBSCRIPTIONS);
+            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_ADD_CONSULTANTS);
         }
     }
