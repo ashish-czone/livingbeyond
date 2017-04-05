@@ -23880,6 +23880,23 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
   background-repeat: no-repeat;
 }
 
+.form-image {
+  border-radius: 0px 5px 5px 0px !important;
+  background: #fff !important;
+}
+
+.finclosure .fa, .investment .fa, .consult .fa, .document .fa {
+  font-size: 16px;
+}
+
+.finclosure .update, .investment .update, .consult .update, .document .update {
+  margin-right: 10px;
+}
+
+.finclosure .share, .investment .share, .consult .share, .document .share {
+  margin-right: 10px;
+}
+
 .login-left-section .panel-heading {
   background-color: rgba(236, 189, 142, 0.55);
   border: none;
@@ -24249,13 +24266,17 @@ section#login #login h3.heading {
 
 /********************************document-form-css********************************/
 .btn-image {
-  background-color: #ffffff !important;
+  background-color: #f3f3f3 !important;
   border: 1px solid #E0E0E0 !important;
   color: inherit;
   margin-left: 2px;
   line-height: 28px !important;
   color: #666666 !important;
-  margin: 0px 10px;
+  border-radius: 5px 0px 0px 5px !important;
+}
+
+.image-margin-left {
+  margin-left: 15px;
 }
 
 section#login #documents-grid .table tbody > tr > td.vert-align {
@@ -24279,6 +24300,11 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
   border-radius: 0px 5px 5px 0px !important;
 }
 
+.btn-adddetail-radius {
+  border-radius: 5px !important;
+  margin-left: 15px !important;
+}
+
 .btn.btn-default.btn-cancle {
   background: #666666 !important;
   border-radius: 0px 5px 5px 0px !important;
@@ -24287,6 +24313,7 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 .btn.btn-default.btn-cancle-radius {
   background: #666666 !important;
   border-radius: 5px !important;
+  margin-left: 15px;
 }
 
 #user-details-grid .radio-inline {
@@ -24364,7 +24391,7 @@ table tr {
 
 table th, table td {
   padding: 10px;
-  text-align: center;
+  /*text-align: center;*/
 }
 
 table th {
@@ -24433,6 +24460,12 @@ table th {
 
 .file-input-wrapper:hover > .btn-file-input {
   background-color: #aaa;
+}
+
+/*----------------------------------input type file------------------------------------*/
+.file {
+  visibility: hidden;
+  position: absolute;
 }
 
 /*---------------------------Subscription-page-select-plan------------------------------*/

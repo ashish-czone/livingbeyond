@@ -1,3 +1,21 @@
+.form-image{border-radius: 0px 5px 5px 0px !important;background: #fff!important;}
+
+.finclosure, .investment, .consult, .document{
+
+ .fa{
+   font-size: 16px;
+    }
+  .update {
+    margin-right: 10px;
+  }
+  .delete{
+
+  }
+  .share{
+    margin-right: 10px;
+  }
+
+}
 
 .login-left-section .panel-heading{
   background-color: rgba(236, 189, 142, 0.55); border:none;  color: #5d5d5d;
@@ -213,7 +231,8 @@ section#login #login h3.heading{ margin-bottom:0px;}
 
 /********************************document-form-css********************************/
 
-.btn-image{background-color:#ffffff !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; line-height:28px!important;color:#666666!important;margin: 0px 10px;}
+.btn-image{background-color:#f3f3f3 !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; line-height:28px!important;color:#666666!important;border-radius: 5px 0px 0px 5px!important;}
+.image-margin-left{margin-left: 15px;}
 
 section#login #documents-grid .table tbody>tr>td.vert-align{
   vertical-align: middle;
@@ -230,8 +249,9 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 .form-add{-webkit-border-radius:5px 0px 0px 5px;-moz-border-radius:5px 0px 0px 5px ;border-radius:5px 0px 0px 5px !important;}
 
 .btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
+.btn-adddetail-radius{border-radius:5px !important; margin-left: 15px!important;}
 .btn.btn-default.btn-cancle{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
-.btn.btn-default.btn-cancle-radius{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:5px !important;}
+.btn.btn-default.btn-cancle-radius{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:5px !important;margin-left: 15px;}
 
 #user-details-grid .radio-inline{padding-top:0px;}
 
@@ -284,7 +304,7 @@ table tr {
 
 table th, table td {
   padding: 10px;
-  text-align: center;
+  /*text-align: center;*/
 }
 
 table th {
@@ -357,11 +377,12 @@ table th {
 .file-input-wrapper:hover > .btn-file-input {
   background-color: #aaa;
 }
+/*----------------------------------input type file------------------------------------*/
 
-
-
-
-
+.file {
+  visibility: hidden;
+  position: absolute;
+}
 /*---------------------------Subscription-page-select-plan------------------------------*/
 
 /*

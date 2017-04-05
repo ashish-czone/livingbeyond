@@ -49,7 +49,7 @@
                 </div>
             </section>
 
-            <table class="table table-bordered table-responsive">
+            <table class="table table-bordered table-responsive document">
                 <thead>
                 <tr class="active">
                     <th>S. No.</th>
@@ -67,15 +67,22 @@
                     <td data-title="Image" class="vert-align">
 
                         <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
-                            <img v-bind:src="path+'/'+doc.file_path" width="70" height="70" />
+                            <img v-bind:src="path+'/'+doc.file_path" width="50" height="50"  class="img-bordered"/>
                         </div>
                         <div v-else>
                             @{{ doc.meta_data.extension }}
                         </div>
                     </td>
-                    <td data-title="Actions" class="vert-align"><a title="update" href="#" @click="editDocument(doc.document_id,index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
-                        <a title="share" @click="showShare(index)" href="#"><i class="fa fa-share-alt" aria-hidden="true"></i></a>
-                        <a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-fw fa-trash-o"></i></a>
+                    <td data-title="Actions" class="vert-align">
+                        <a title="update" href="#" @click="editDocument(doc.document_id,index)" class="update">
+                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                        </a>
+                        <a title="share" @click="showShare(index)" href="#" class="share">
+                            <i class="fa fa-share-alt" aria-hidden="true"></i>
+                        </a>
+                        <a title="delete" href="#" @click="confirmDelete(index)" class="delete">
+                            <i class="fa fa-fw fa-trash-o"></i>
+                        </a>
 
                     </td>
                 </tr>
@@ -126,19 +133,21 @@
                         <div class="form-group" v-if="document.file_path">
                             <label class="control-label col-md-4" for="file">File:</label>
                             <div class="col-md-8">
-                                <img v-bind:src="path+'/'+document.file_path" width="100" class="img-bordered" id="file"/>
+                                <img v-bind:src="path+'/'+document.file_path" width="50" height="50" class="img-bordered" id="file"/>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label class="control-label col-md-4" for="choosefile">Add File:</label>
-                            <div class="col-md-3">
-                                <label class="input-group-btn">
-                                                    <span class="btn btn-default btn-image">
-                                                        <input type="file" id="choosefile" name="file" @change="onFileChange" style="display: none;" multiple/>Browse File
-                                                        </span>
-                                </label>
-
+                            <div class="col-md-8">
+                                <input type="file" name="img[]" class="file">
+                                <div class="input-group">
+                                <span class="input-group-btn">
+                                    <button class="browse btn btn-default btn-image" type="button"> Browse
+                                    </button>
+                                </span>
+                                    <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen" @change="onFileChange">
+                                </div>
                             </div>
 
                         </div>
@@ -175,41 +184,45 @@
                         </div>
                     </div>
 
-                    <div v-if="modalTitle=='Share Document' && document"  class="row">
-                        <div class="form-group">
-                            <label class="col-md-4 control-label">Email: </label>
-                            <div class="col-md-8">
-                                <input v-model="share.email" class="form-control" placeholder="email" type="text">
+                    <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Email: </label>
+                                    <div class="col-md-8">
+                                        <input v-model="share.email" class="form-control" placeholder="Email:" type="text">
 
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-md-4 control-label">Watermark: </label>
-                            <div class="col-md-8">
-                                <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
-
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-md-4 control-label">Doc</label>
-                            <div class="col-md-8">
-                                <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                    <img v-bind:src="path+'/'+document.file_path" width="70" height="70" />
+                                    </div>
                                 </div>
-                                <div v-else>
-                                    @{{ document.meta_data.extension }}
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-4 ">Watermark: </label>
+                                    <div class="col-md-8">
+                                        <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
+
+                                    </div>
                                 </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Doc</label>
+                                    <div class="col-md-8">
+                                        <div v-if="image.indexOf(document.meta_data.extension)!=-1">
+                                            <img v-bind:src="path+'/'+document.file_path" width="70" height="70" />
+                                        </div>
+                                        <div v-else>
+                                            @{{ document.meta_data.extension }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 text-center margin-top">
+                                    <a target="_blank" v-bind:href="path+'/'+document.file_path" class="btn btn-default">Preview</a>
+                                    <button class="btn btn-default" @click.prevent="previewShare">ShareIt</button>
+                                    <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
+                                </div>
+
                             </div>
                         </div>
-
-                        <div class="col-md-12 text-center margin-top">
-                            <a target="_blank" v-bind:href="path+'/'+document.file_path" class="btn btn-default">Preview</a>
-                            <button class="btn btn-default" @click.prevent="previewShare">ShareIt</button>
-                            <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
-                        </div>
-
                     </div>
 
                 </div>
@@ -244,4 +257,5 @@
         el: '#document-grid1'
     })
 </script>
+
 @endsection

@@ -14,7 +14,7 @@
                 <h4 class="text-center">CONSULTANTS</h4>
             </section>
 
-            <table class="table table-bordered table-responsive">
+            <table class="table table-bordered table-responsive consult">
                 <thead>
                 <tr class="active">
                     <th>S.No.</th>
@@ -30,7 +30,14 @@
                     <td data-title="Service Provider">@{{ serviceProviderTypes[account.service_provider] }}</td>
                     <td data-title="Name">@{{ account.name }}</td>
                     <td data-title="Mobile No.">@{{ account.mobile }}</td>
-                    <td data-title="Actions"><a title="update" href="#" @click="editConsultant(account.consultant_id, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a><a title="delete" href="#" @click="confirmDelete(index)"><i class="fa fa-trash-o"></a></td>
+                    <td data-title="Actions">
+                        <a title="update" href="#" @click="editConsultant(account.consultant_id, index)" class="update">
+                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                        </a>
+                        <a title="delete" href="#" @click="confirmDelete(index)" class="delete">
+                            <i class="fa fa-trash-o"></i>
+                        </a>
+                    </td>
                 </tr>
                 <tr v-if="!consultants.length">
                     <td colspan="5">
