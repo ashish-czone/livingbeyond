@@ -24,7 +24,7 @@
                             Select Demat
                         </option>
                         <option v-for="demat in demats" v-bind:value="demat.financial_account_id">
-                            {{ demat.depository_participant }}
+                            {{ demat.depository_participant+' - '+demat.account_number }}
                         </option>
                     </select>
                 </div>
@@ -79,7 +79,7 @@
                         Certificate/Deposit No.:
                     </label>
                     <div class="col-md-9">
-                        <input type="text" class="form-control" name="certificatedeposit"  id="certificate-deposit" placeholder="Certificate/ Deposit No.:">
+                        <input type="text" v-model="model.bond_debenture.certificate_number" class="form-control" id="certificate-deposit" placeholder="Certificate/ Deposit No.:">
 
                     </div>
                 </div>

@@ -127,7 +127,7 @@ Vue.component('investments', {
                     fund_house_name:'Fund House Name', scheme_name: 'Scheme', units_held: 'Units Held'
                 },
                 credit_card:{
-                    issuer_bank:'Issuer Bank', credit_card_number: 'Card Number',  card_type: 'Type'
+                    bank_name:'Issuer Bank', credit_card_number: 'Card Number',  card_type: 'Type'
                 },
                 loan_given:{
                     borrower_name:'Borrower Name', amount_due:'Amount Due'

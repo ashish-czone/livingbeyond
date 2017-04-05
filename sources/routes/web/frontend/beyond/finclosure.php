@@ -9,11 +9,11 @@
                 Route::post('holding_accounts/store', ['as' => 'finclosure.save', 'uses' => 'Beyond\Finclosure\FinclosureController@saveFinclosure', 'middleware' => 'can:add,'.\Beyond\Finclosure\Models\FinancialAccount::class]);
 
 
-                Route::get('holding_accounts/edit/{financialAccount}', ['as' => 'finclosure.edit', 'uses' => 'Beyond\Finclosure\FinclosureController@editFinclosure', 'middleware' => 'can:edit,'.\Beyond\Finclosure\Models\FinancialAccount::class]);
+                Route::get('holding_accounts/edit/{financialAccount}', ['as' => 'finclosure.edit', 'uses' => 'Beyond\Finclosure\FinclosureController@editFinclosure', 'middleware' => 'can:edit,'.\Beyond\Finclosure\Models\FinancialAccount::class.',financialAccount']);
 
-                Route::post('holding_accounts/delete/{financialAccount}', ['as' => 'finclosure.delete', 'uses' => 'Beyond\Finclosure\FinclosureController@deleteFinclosure', 'middleware' => 'can:delete,'.\Beyond\Finclosure\Models\FinancialAccount::class]);
+                Route::post('holding_accounts/delete/{financialAccount}', ['as' => 'finclosure.delete', 'uses' => 'Beyond\Finclosure\FinclosureController@deleteFinclosure', 'middleware' => 'can:delete,'.\Beyond\Finclosure\Models\FinancialAccount::class.',financialAccount']);
 
-                Route::post('holding_accounts/update/{financialAccount}', ['as' => 'finclosure.update', 'uses' => 'Beyond\Finclosure\FinclosureController@updateFinclosure', 'middleware' => 'can:edit,'.\Beyond\Finclosure\Models\FinancialAccount::class]);
+                Route::post('holding_accounts/update/{financialAccount}', ['as' => 'finclosure.update', 'uses' => 'Beyond\Finclosure\FinclosureController@updateFinclosure', 'middleware' => 'can:edit,'.\Beyond\Finclosure\Models\FinancialAccount::class.',financialAccount']);
 
             }); // end of middleware auth
         }); // end of middleware web

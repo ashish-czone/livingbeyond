@@ -8,6 +8,7 @@ use Czone\Subscriptions\Models\SubscriptionType;
 use Illuminate\Support\Facades\App;
 use Czone\Core\Authorization\Models\UserRole;
 use Czone\Core\Authorization\Services\AuthorizationService;
+use DB;
 
 class SubscriptionService{
 
@@ -87,8 +88,8 @@ class SubscriptionService{
         $subscription = new Subscription();
         $subscription->subscription_type_id = $order->subscription_type_id;
         $subscription->user_id = $order->user_id;
-        $subscription->starting_from = date('Y-m-d');
-        $subscription->expiring_at = $this->calculateExpiringAt($order->subscription_type_id);
+        $subscription->starting_from = date('Y-m-d H:i:s');
+        $subscription->expiring_at = $this->calculateExpiringAt($user->id, $order->subscription_type_id);
         $subscription->remarks = '';
         $subscription->created_by = $user->id;
         $subscription->save();
@@ -109,7 +110,17 @@ class SubscriptionService{
         return $subscription;
     }
 
-    protected function calculateExpiringAt($subscription_type_id){
+    protected function calculateExpiringAt(int $user_id=NULL, $subscription_type_id){
+
+        $remaining  =   NULL;
+        if($user_id)
+        {
+            $remaining =   Subscription::select(DB::raw('max(expiring_at) as remaining'))
+                            ->where('user_id', $user_id)
+                            ->where('expiring_at', '>=', DB::raw('now()'))
+                            ->first();
+            $remaining = $remaining->remaining ? $remaining->remaining : NULL;
+        }
 
         $subscriptionType = SubscriptionType::findOrFail($subscription_type_id);
         $durationType = $subscriptionType->duration_type;
@@ -118,15 +129,16 @@ class SubscriptionService{
 
         switch ($durationType) {
             case SubscriptionTypeService::DURATION_TYPE_YEAR:
-                $expiringAt = date('Y-m-d', strtotime("$duration years"));
+                $expiringAt = $remaining ? date('Y-m-d H:i:s', strtotime("$duration years", strtotime($remaining))) : date('Y-m-d H:i:s', strtotime("$duration years"));
                 break;
             case SubscriptionTypeService::DURATION_TYPE_MONTH:
-                $expiringAt = date('Y-m-d', strtotime("$duration months"));
+                $expiringAt = $remaining ? date('Y-m-d H:i:s', strtotime("$duration months", strtotime($remaining))) : date('Y-m-d H:i:s', strtotime("$duration months"));
                 break;
             case SubscriptionTypeService::DURATION_TYPE_DAY:
-                $expiringAt = date('Y-m-d', strtotime("$duration days"));
+                $expiringAt = $remaining ? date('Y-m-d H:i:s', strtotime("$duration days", strtotime($remaining))) : date('Y-m-d H:i:s', strtotime("$duration days"));
         }
-        return $expiringAt;
+
+        return date('Y-m-d H:i:s',(strtotime ( '-1 day' , strtotime ( $expiringAt) ) ));
     }
 
     protected function createInvoice($userId, $subscription){
