@@ -5,6 +5,9 @@ namespace Czone\Subscriptions\Console\Commands;
 use Czone\Subscriptions\Events\SubscriptionExpiringEvent;
 use Czone\Core\Users\Models\User;
 use Illuminate\Console\Command;
+use Czone\Core\Authorization\Models\UserRole;
+use Czone\Subscriptions\Models\Subscription;
+use DB;
 
 class SubscriptionExpiring extends Command{
 
@@ -19,7 +22,7 @@ class SubscriptionExpiring extends Command{
     public function handle(){
 
         $duration = 10;
-        $days = date('Y-m-d H:i:s', strtotime("-$duration days"));
+        //$days = date('Y-m-d H:i:s', strtotime("-$duration days"));
         $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile')
             ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
             //->where('last_logged_in', '<', $days)
@@ -33,5 +36,19 @@ class SubscriptionExpiring extends Command{
                 SubscriptionExpiringEvent::DATA_DURATION => $duration
             ]));
         }
+        $this->verifySubscriptionExpirations();
+    }
+
+    private function verifySubscriptionExpirations()
+    {
+        $subscribers = Subscription::select('user_id')
+                        ->where('expiring_at', '<=', DB::raw('now()'))
+                        ->pluck('user_id')
+                        ->all();
+
+        UserRole::whereIn('user_id', $subscribers)
+                            ->delete();
+
+        //$this->line(json_encode($subscribers));
     }
 }

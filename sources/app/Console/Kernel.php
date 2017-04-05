@@ -15,6 +15,8 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         'Czone\Core\Users\Console\Commands\NotifyNotLoggedInUsers',
         'Czone\Core\Users\Console\Commands\BirthdayReminder',
+        'Beyond\Documents\Console\Commands\RemoveWatermarksDir',
+        'Czone\Subscriptions\Console\Commands\SubscriptionExpiring',
     ];
 
     /**
