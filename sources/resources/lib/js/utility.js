@@ -57,6 +57,9 @@ Vue.prototype.siteDateFormat = function(date){
     return formatedDate;
 }
 
+var eventBus = new Vue({});
+Vue.prototype.EventBus = eventBus;
+
 Vue.http.interceptors.push(function(request, next) {
 
     // modify request
@@ -67,10 +70,16 @@ Vue.http.interceptors.push(function(request, next) {
 
         // modify response
         if(response.status==422){
-            this.errors = response.body;
+            var messages = [];
+            for(var i in response.body){
+                messages.push({
+                    text: response.body[i][0]
+                });
+            }
+            eventBus.$emit('flashMessage', messages, 'error');
         }
 
     });
 });
 
-import flashMessage from './flash-message.vue';
+

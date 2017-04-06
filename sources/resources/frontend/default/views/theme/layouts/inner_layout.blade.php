@@ -29,8 +29,9 @@
 </head>
 
 <body class="inner-layout-style">
-<div id="root">
-<flash-message></flash-message>
+
+<div>
+
 <div class="pre-loader">
     <div class="load-con">
         <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" class="animated fadeInDown" alt="">

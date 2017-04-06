@@ -3,6 +3,7 @@
 
 <template id="login-template">
     <div class="row">
+        <flash-message></flash-message>
         <?php
         //-- including common side menu
         echo view('core.users.side_menu');

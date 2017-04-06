@@ -8,6 +8,15 @@ Vue.component('login', {
             errors: []
         }
     },
+    mounted() {
+        setTimeout(
+            () => {
+
+
+            },
+            2500
+        );
+    },
     methods: {
         login: function () {
             this.$http.post(this.url, this.user).then( (response) => {
@@ -19,9 +28,7 @@ Vue.component('login', {
 
             }, (response) => {
                 // error callback
-                if(response.status==422){
-                    this.errors = response.body;
-                }
+
                 //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
                 //document.getElementsByClassName('modal-body')[0].scrollTop=0;
                 window.scrollTo(0, 0);
