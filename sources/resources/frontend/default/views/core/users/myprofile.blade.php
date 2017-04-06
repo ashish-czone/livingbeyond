@@ -14,9 +14,8 @@
               <?php if($user->thumbnails){ ?>
 
                   <?php
-                  $thumbnails = json_decode($user->thumbnails);
+                  //$thumbnails = json_decode($user->thumbnails);
                   ?>
-                  <div class="col-md-12 text-center"> <img src="<?php echo asset('storage/'.$thumbnails->SMALL_IMAGE); ?>"  class="img-thumbnail margin-bottom"/></div>
 
               <?php } ?>
               <div class="row"><div class="col-md-12">

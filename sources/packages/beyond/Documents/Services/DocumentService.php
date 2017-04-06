@@ -95,9 +95,8 @@
                 'created_by'        => $document->created_by,
                 'file'              => $data['file']
             ];
-            //$thumbnailConfig = Config::get('users.thumbnails.profile');
-
-            $this->_mediaService->addMedia($mediaData);
+            $thumbnailConfig = Config::get('document_config.thumbnails');
+            $this->_mediaService->addMedia($mediaData, $thumbnailConfig);
             $document = $this->getDocumentById($document->document_id);
 
             return $document;
@@ -233,7 +232,7 @@
             $result = $this->getDocumentById($document_id);
             // getting media id for update
 
-            //$thumbnailConfig = Config::get('users.thumbnails.profile');
+            $thumbnailConfig = Config::get('document_config.thumbnails');
 
             if(!empty($updates['file'])){
                 $this->_mediaService->editMedia(
@@ -243,7 +242,8 @@
                         'uploadable_type'   => Document::class,
                         'collection'        => $updates['type'],
                         'file'              => $updates['file']
-                    ]
+                    ],
+                    $thumbnailConfig
                 );
 
                 unset($updates['file']);

@@ -72,9 +72,10 @@ class ProfileController extends FrontendController
             $request['uploadable_type'] = User::class;
             $request['collection'] = 'avatar';
             $request['created_by'] = \Auth::id();
-            //$thumbnailConfig = Config::get('core.users.thumbnails.profile');
-            $mobj = $this->_mediaService->editMedia($request['media_id'], ['file'=>$request['imgfile']]);
-            session(['avatar' => $mobj->file_path]);
+            $thumbnailConfig = Config::get('users.thumbnails.profile');
+            $mobj = $this->_mediaService->editMedia($request['media_id'], ['file'=>$request['imgfile']], $thumbnailConfig);
+            $thumbnails = json_decode($mobj->thumbnails);
+            session(['avatar' => $thumbnails->SMALL_IMAGE]);
         }
 
         //-----Saurabh

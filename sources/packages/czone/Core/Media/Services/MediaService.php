@@ -47,7 +47,7 @@ class MediaService{
             Image::make(public_path('storage'.DIRECTORY_SEPARATOR.$path))
                 ->resize($config['width'], $config['height'])
                 ->save(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))
-                ;
+            ;
 
             $thumbnails[$key] = $thumbnail;
         }
