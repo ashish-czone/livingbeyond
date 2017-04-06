@@ -20,8 +20,22 @@ class AuthorizationService
             ->where('authorization_permission.alias', $permission)
             ;
         $result = $query->first();
-//dd($query->toSql());
+        //dd($query->toSql(),' : ', $query->getBindings());
         return $result;
+    }
+
+    public function assignRoleToUser(int $user_id, string $role_alias)
+    {
+        $role    =   Role::select('role_id')
+                        ->where('alias', $role_alias)
+                        ->firstOrFail();
+
+        $assign =   new UserRole();
+        $assign->role_id    =   $role->role_id;
+        $assign->user_id    =   $user_id;
+        $assign->save();
+
+        return $assign;
     }
 
     public function getRoles(array $criteria = []){

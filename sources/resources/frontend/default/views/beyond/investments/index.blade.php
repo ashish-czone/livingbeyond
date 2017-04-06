@@ -9,6 +9,7 @@
         //--
         ?>
         <div class="col-md-9">
+            <div v-if="message" class="alert alert-warning">@{{ message }}</div>
             <section class="form-heading"><h4 class="text-center">Select Investment</h4></section>
             <section class="form-heading-invest">
                 <div class="row">
@@ -25,7 +26,7 @@
                     </div>
                 </div>
             </section>
-            <table class="table table-bordered table-responsive" v-if="investmentSelector">
+            <table class="table table-bordered table-responsive investment" v-if="investmentSelector">
                 <thead>
                 <tr>
                     <th>S. No.</th>
@@ -38,7 +39,14 @@
                     <td data-title="S. No.">@{{ index+1 }}</td>
 
                     <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
-                    <td data-title="Actions" class="vert-align"><a title="update" href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></a><a href="#" @click="confirmDelete(index)" title="delete"><i class="fa fa-fw fa-trash-o"></i></a></td>
+                    <td data-title="Actions" class="vert-align">
+                        <a title="update" href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)" class="update">
+                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" @click="confirmDelete(index)" title="delete" class="delete">
+                            <i class="fa fa-fw fa-trash-o"></i>
+                        </a>
+                    </td>
                 </tr>
                 <tr v-if="modelList.length==0"><td colspan="7">Records Not Found</td></tr>
                 </tbody>
@@ -153,14 +161,22 @@
                                     <div class="col-md-9">
                                         <div class="input-group">
                                             <input type="text" class="form-control" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
-                                            <label class="input-group-btn">
+                                            <!--<label class="input-group-btn">
                                                 <span class="btn btn-default btn-image">
                                                     Browse <input type="file" style="display: none;" multiple>
                                                 </span>
-                                            </label>
+                                            </label>-->
+                                            <input type="file" name="img[]" class="file">
+
+                                <span class="input-group-btn">
+                                    <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
+                                    </button>
+                                </span>
+                                                <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen" @change="onFileChange">
+
                                             <!--<input type="text" class="form-control" readonly>-->
                                               <span class="input-group-btn">
-                                                    <button title="Add File" v-if="ind==0" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default "><i class="fa fa-plus"></i></button>
+                                                    <button title="Add File" v-if="ind==0" type="button" @click="addRow('file_titles',{title:''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus"></i></button>
                                                         <button title="Remove File" v-if="ind!=0" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle-radius"><i class="fa fa-minus"></i>
                                                         </button>
                                               </span>

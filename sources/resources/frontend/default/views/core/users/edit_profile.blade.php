@@ -52,11 +52,21 @@
                     <div class="form-group">
                         <label class="control-label col-md-3" for="changeimage">Change Image:</label>
                         <div class="col-md-9">
-                            <label class="input-group-btn">
+                            <!--<label class="input-group-btn">
                                                 <span class="btn btn-default btn-image">
                                                     Browse <input @change="onFileChange" type="file" style="display: none;">
                                                 </span>
-                            </label>
+
+                            </label>-->
+                            <input  @change="onFileChange"  type="file" class="file"/>
+                            <div class="input-group">
+                              <span class="input-group-btn">
+                                  <button type="button" class="browse btn btn-default btn-image">Browse</button>
+
+                              </span>
+                                <input type="text" class="form-control form-image choose"  disabled placeholder="No file chosen">
+
+                            </div>
                         </div>
                     </div>
 
@@ -64,7 +74,7 @@
                         <label for="oldpassword" class="col-md-3 control-label" form="oldpassword">Current Password:</label>
 
                         <div class="col-md-9">
-                            <input id="oldpassword" type="password" class="form-control" v-model="user.oldpassword" placeholder="">
+                            <input id="oldpassword" type="password" class="form-control" v-model="user.oldpassword" placeholder="Current Password:">
                         </div>
                     </div>
 
@@ -72,14 +82,14 @@
                         <label for="password" class="col-md-3 control-label" form="password">Password:</label>
 
                         <div class="col-md-9">
-                            <input id="password" type="password" class="form-control" v-model="user.password" placeholder="">
+                            <input id="password" type="password" class="form-control" v-model="user.password" placeholder="Password:">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="password-confirm" class="col-md-3 control-label" form="">Confirm Password:</label>
                         <div class="col-md-9">
-                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation" placeholder="">
+                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation" placeholder="Confirm Password:">
 
                         </div>
                     </div>

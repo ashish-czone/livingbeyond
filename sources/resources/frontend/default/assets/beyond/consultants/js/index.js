@@ -7,7 +7,8 @@ Vue.component('consultants',{
             showModal: false,
             errors: {},
             modalTitle: '',
-            index: ''
+            index: '',
+            message:''
         };
     },
 
@@ -29,14 +30,25 @@ methods: {
         }
         this.$http.post(url, this.obj).then((response)=>{
             //SUCCESS
+
+            //for handling any permission issue thrown by laravel
+            if(response.body.message)
+            {
+                this.message=response.body.message;
+                this.showModal = false;
+                window.scrollTo(0, 0);
+                return true;
+            }
+
             if(id)
             {
+                // update case
                 this.consultants[this.index] = response.body.success ? response.body.data : this.consultants[this.index];
                 this.index = '';
                 this.showModal = false;
             }
             else {
-
+                // save case
                 response.body.success ? this.consultants.push(response.body.data) : '';
                 this.showModal = false;
             }

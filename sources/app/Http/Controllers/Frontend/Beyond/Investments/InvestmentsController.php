@@ -26,7 +26,7 @@
 
         public function loadInvestmentsByType(string $investment_type)
         {
-            $response = $this->_invetmentService->getInvestmentsByType($investment_type);
+            $response = $this->_invetmentService->getInvestmentsByType(\Auth::id(), $investment_type);
             return response()->json(['success' => 1, 'data' => $response]);
         }
 
@@ -48,13 +48,14 @@
 
         public function edit(Investment $investment_id)
         {
-            $result = $this->_invetmentService->getInvestmentById($investment_id->investment_id);
+            $result = $this->_invetmentService->getInvestmentById(\Auth::id(), $investment_id->investment_id);
             return response()->json(['success' => 1, 'data' => $result]);
         }
 
         public function save(InvestmentRequest $investmentRequest)
         {
             $data = $investmentRequest->all();
+            $data['user_id']    =  \Auth::id();
             $data['owner_id']   = \Auth::id();
             $data['created_by'] = \Auth::id();
             $data['updated_by'] = \Auth::id();

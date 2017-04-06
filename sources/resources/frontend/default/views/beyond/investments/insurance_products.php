@@ -30,7 +30,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="policyno">Policy No:</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.policy_number" placeholder="Policy No:" class="form-control" id="policyno" required>
+                    <input type="text" v-model="model.insurance_product.policy_number" placeholder="Policy No:" class="form-control" id="policyno">
                 </div>
             </div>
             <div class="form-group">

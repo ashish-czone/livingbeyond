@@ -14,6 +14,4 @@ class Role extends Model
     const PERMISSION_CAN_ADD_ROLES = 'roles.can_add_role';
     const PERMISSION_CAN_EDIT_ROLES = 'roles.can_edit_role';
     const PERMISSION_CAN_DELETE_ROLES = 'roles.can_delete_role';
-
-
 }

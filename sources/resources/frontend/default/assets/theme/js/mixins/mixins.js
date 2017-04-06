@@ -22,6 +22,15 @@ var gridMixin = {
             this.$http.post(url, data).then((response) => {
                 //success
 
+                //for handling any permission issue thrown by laravel
+                if(response.body.message)
+                {
+                    this.message=response.body.message;
+                    this.showModal = false;
+                    window.scrollTo(0, 0);
+                    return true;
+                }
+
                 if(response.body.success==1)
                 {
                     if(parseInt(this.index) >= 0)
@@ -57,7 +66,14 @@ var gridMixin = {
             this.index = index;
             this.$http.get(url).then((response) => {
 
-                //this.model = response.body.data;
+                //for handling any permission issue thrown by laravel
+                if(response.body.message)
+                {
+                    this.message=response.body.message;
+                    this.showModal = false;
+                    window.scrollTo(0, 0);
+                    return true;
+                }
 
                 this.$set(this, 'model', response.body.data);
 
@@ -79,7 +95,16 @@ var gridMixin = {
             //console.log(url);
             this.$http.post(url).then((response) => {
                 //success
-                console.log('success => ', response);
+
+                //for handling any permission issue thrown by laravel
+                if(response.body.message)
+                {
+                    this.message=response.body.message;
+                    this.showModal = false;
+                    window.scrollTo(0, 0);
+                    return true;
+                }
+
                 if(response.body.success==1)
                 {
                     this.modelList.splice(this.index, 1);
