@@ -86,6 +86,12 @@
 
         public function addDocument(array $data)
         {
+            dd($this->canUploadThisMedia(\Auth::id(), $data['file']));
+            if(!empty($data['file']) && !$this->canUploadThisMedia(\Auth::id(), $data['file']))
+            {
+                return false;
+            }
+
             $document = Document::create($data);
 
             $mediaData = [
@@ -146,10 +152,31 @@
         }
 
         public static function getSizeOfUserDocuments($user_id){
-            return  Document::leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
-                            ->where('owner_id', '=', $user_id)
-                            ->where('media.uploadable_type', '=', Document::class)
-                            ->sum('media.file_size');
+            $occupied   =   Document::leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
+                ->where('owner_id', '=', $user_id)
+                ->where('media.uploadable_type', '=', Document::class);
+                //->sum('media.file_size');
+            dd($occupied->toSql(), $occupied->getBindings());
+            $occupied = round($occupied/1024, 2);
+
+            return  ['occupied' =>  $occupied,
+                        'allowed' => config('document_config.user_allowed_file_size'),
+                // in config file size would be in MB
+                        'remaining' => (config('document_config.user_allowed_file_size')-$occupied)
+                ];
+
+        }
+
+        private function canUploadThisMedia(int $user_id, $file)
+        {
+            if($filesize = $file->getClientSize())
+            {
+                $size   =   $this->getSizeOfUserDocuments($user_id);
+                $occupied   =   $size['occupied']+$filesize;
+                $allowed    =   $size['allowed'];
+                return ($allowed > $occupied);
+            }
+            return true;
         }
 
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
@@ -228,6 +255,11 @@
 
         public function updateDocument($document_id, array $updates)
         {
+            dd($this->canUploadThisMedia(\Auth::id(), $updates['file']));
+            if(!empty($updates['file']) && !$this->canUploadThisMedia(\Auth::id(), $updates['file']))
+            {
+                return false;
+            }
 
             $result = $this->getDocumentById($document_id);
             // getting media id for update

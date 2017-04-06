@@ -64,8 +64,8 @@
                     </th>
                     <td>
                         Allowed: {{ $allowed_filesize }} MB
-                        Occupied: {{ number_format($filesize/1024,2) }}
-                        Remaining: {{ $allowed_filesize-number_format($filesize/1024,2) }} MB
+                        Occupied: {{ $filesize }}
+                        Remaining: {{ $allowed_filesize-$filesize }} MB
                     </td>
                 </tr>
                 <?php } ?>

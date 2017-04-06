@@ -99,6 +99,7 @@ class MediaService{
 
         $media['file_path'] = $path;
         $media['meta_data'] = $metaData;
+        $media['file_size'] = $file->getClientSize();
 
         $mediaObj = Media::findOrFail($mediaId);
         $this->deleteMediaFiles($mediaObj);
