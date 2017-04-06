@@ -42,7 +42,8 @@ class SubscriptionExpiring extends Command{
     private function verifySubscriptionExpirations()
     {
         $subscribers = Subscription::select('user_id')
-                        ->where('expiring_at', '<=', DB::raw('now()'))
+                        ->where('expiring_at', '=', date('Y-m-d', strtotime('-1 day')))
+
                         ->pluck('user_id')
                         ->all();
 
