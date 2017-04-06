@@ -74,7 +74,7 @@
                         <label for="oldpassword" class="col-md-3 control-label" form="oldpassword">Current Password:</label>
 
                         <div class="col-md-9">
-                            <input id="oldpassword" type="password" class="form-control" v-model="user.oldpassword" placeholder="">
+                            <input id="oldpassword" type="password" class="form-control" v-model="user.oldpassword" placeholder="Current Password:">
                         </div>
                     </div>
 
@@ -82,14 +82,14 @@
                         <label for="password" class="col-md-3 control-label" form="password">Password:</label>
 
                         <div class="col-md-9">
-                            <input id="password" type="password" class="form-control" v-model="user.password" placeholder="">
+                            <input id="password" type="password" class="form-control" v-model="user.password" placeholder="Password:">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="password-confirm" class="col-md-3 control-label" form="">Confirm Password:</label>
                         <div class="col-md-9">
-                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation" placeholder="">
+                            <input id="confirmpassword" type="password" class="form-control" v-model="user.password_confirmation" placeholder="Confirm Password:">
 
                         </div>
                     </div>
