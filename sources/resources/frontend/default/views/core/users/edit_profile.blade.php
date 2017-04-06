@@ -58,10 +58,11 @@
                                                 </span>
 
                             </label>-->
-                            <input type="file" class="file" name="img[]"/>
+                            <input  @change="onFileChange"  type="file" class="file"/>
                             <div class="input-group">
                               <span class="input-group-btn">
                                   <button type="button" class="browse btn btn-default btn-image">Browse</button>
+
                               </span>
                                 <input type="text" class="form-control form-image choose"  disabled placeholder="No file chosen">
 

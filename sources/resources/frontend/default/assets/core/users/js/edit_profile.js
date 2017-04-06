@@ -46,7 +46,6 @@ Vue.component('editprofile', {
             if (!files.length){
                 return;
             }
-
             this.formData.append('imgfile', files[0]);
 
         },
