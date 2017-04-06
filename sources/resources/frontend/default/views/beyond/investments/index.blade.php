@@ -166,7 +166,7 @@
                                                     Browse <input type="file" style="display: none;" multiple>
                                                 </span>
                                             </label>-->
-                                            <input  type="file" class="file">
+                                            <input ref="fileInput" type="file" class="file">
 
                                 <span class="input-group-btn">
                                     <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
