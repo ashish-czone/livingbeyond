@@ -140,7 +140,7 @@
                         <div class="form-group">
                             <label class="control-label col-md-4" for="choosefile">Add File:</label>
                             <div class="col-md-8">
-                                <input type="file" name="img[]" class="file">
+                                <input @change="onFileChange" type="file" class="file">
                                 <div class="input-group">
                                 <span class="input-group-btn">
                                     <button class="browse btn btn-default btn-image" type="button"> Browse

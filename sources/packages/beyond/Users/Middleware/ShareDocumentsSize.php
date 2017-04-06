@@ -11,8 +11,9 @@ class ShareDocumentsSize {
 
     public function handle($request, Closure $next)
     {
-        View::share('filesize', DocumentService::getSizeOfUserDocuments(\Auth::id()));
-        View::share('allowed_filesize', config('document_config.user_allowed_file_size'));
+        $size   =   DocumentService::getSizeOfUserDocuments(\Auth::id());
+        View::share('filesize', $size['occupied']);
+        View::share('allowed_filesize', $size['allowed']);
         return $next($request);
     }
 }

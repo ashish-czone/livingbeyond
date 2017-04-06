@@ -61,17 +61,24 @@ class DocumentsController extends FrontendController
         $documentData['created_by'] = \Auth::id();
         $documentData['updated_by'] = \Auth::id();
         $document=$this->_documentService->addDocument($documentData);
-        $document['meta_data'] = json_decode($document['meta_data']);
-        // image meta data string to json
-
-        return response()->json(['success' => 1, 'document' => $document]);
+        if($document)
+        {
+            $document['meta_data'] = json_decode($document['meta_data']);
+            // image meta data string to json
+            return response()->json(['success' => 1, 'document' => $document]);
+        }
+        return response()->json(['success' => 0, 'document' => 'Storage space exceed please check your subscription or contact admin !']);
     }
 
     public function edit(Document $document)
     {
         $document = $this->_documentService->getDocumentById($document->document_id);
+        if($document)
+        {
+            return response()->json(['success' => 1, 'document' => $document]);
+        }
 
-        return response()->json(['success' => 1, 'document' => $document]);
+        return response()->json(['success' => 0, 'document' => 'Storage space exceed please check your subscription or contact admin !']);
     }
 
     public function update(Document $document, DocumentUpdateRequest $documentUpdateRequest)

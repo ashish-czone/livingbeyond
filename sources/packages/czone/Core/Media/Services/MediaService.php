@@ -47,7 +47,7 @@ class MediaService{
             Image::make(public_path('storage'.DIRECTORY_SEPARATOR.$path))
                 ->resize($config['width'], $config['height'])
                 ->save(public_path('storage'.DIRECTORY_SEPARATOR.$thumbnail))
-                ;
+            ;
 
             $thumbnails[$key] = $thumbnail;
         }
@@ -99,6 +99,7 @@ class MediaService{
 
         $media['file_path'] = $path;
         $media['meta_data'] = $metaData;
+        $media['file_size'] = $file->getClientSize();
 
         $mediaObj = Media::findOrFail($mediaId);
         $this->deleteMediaFiles($mediaObj);

@@ -166,13 +166,13 @@
                                                     Browse <input type="file" style="display: none;" multiple>
                                                 </span>
                                             </label>-->
-                                            <input type="file" name="img[]" class="file">
+                                            <input ref="fileInput" type="file" class="file">
 
                                 <span class="input-group-btn">
                                     <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
                                     </button>
                                 </span>
-                                                <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen" @change="onFileChange">
+                                                <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
 
                                             <!--<input type="text" class="form-control" readonly>-->
                                               <span class="input-group-btn">

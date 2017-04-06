@@ -86,6 +86,12 @@
 
         public function addDocument(array $data)
         {
+            dd($this->canUploadThisMedia(\Auth::id(), $data['file']));
+            if(!empty($data['file']) && !$this->canUploadThisMedia(\Auth::id(), $data['file']))
+            {
+                return false;
+            }
+
             $document = Document::create($data);
 
             $mediaData = [
@@ -95,9 +101,8 @@
                 'created_by'        => $document->created_by,
                 'file'              => $data['file']
             ];
-            //$thumbnailConfig = Config::get('users.thumbnails.profile');
-
-            $this->_mediaService->addMedia($mediaData);
+            $thumbnailConfig = Config::get('document_config.thumbnails');
+            $this->_mediaService->addMedia($mediaData, $thumbnailConfig);
             $document = $this->getDocumentById($document->document_id);
 
             return $document;
@@ -147,10 +152,31 @@
         }
 
         public static function getSizeOfUserDocuments($user_id){
-            return  Document::leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
-                            ->where('owner_id', '=', $user_id)
-                            ->where('media.uploadable_type', '=', Document::class)
-                            ->sum('media.file_size');
+            $occupied   =   Document::leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
+                ->where('owner_id', '=', $user_id)
+                ->where('media.uploadable_type', '=', Document::class);
+                //->sum('media.file_size');
+            dd($occupied->toSql(), $occupied->getBindings());
+            $occupied = round($occupied/1024, 2);
+
+            return  ['occupied' =>  $occupied,
+                        'allowed' => config('document_config.user_allowed_file_size'),
+                // in config file size would be in MB
+                        'remaining' => (config('document_config.user_allowed_file_size')-$occupied)
+                ];
+
+        }
+
+        private function canUploadThisMedia(int $user_id, $file)
+        {
+            if($filesize = $file->getClientSize())
+            {
+                $size   =   $this->getSizeOfUserDocuments($user_id);
+                $occupied   =   $size['occupied']+$filesize;
+                $allowed    =   $size['allowed'];
+                return ($allowed > $occupied);
+            }
+            return true;
         }
 
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
@@ -229,11 +255,16 @@
 
         public function updateDocument($document_id, array $updates)
         {
+            dd($this->canUploadThisMedia(\Auth::id(), $updates['file']));
+            if(!empty($updates['file']) && !$this->canUploadThisMedia(\Auth::id(), $updates['file']))
+            {
+                return false;
+            }
 
             $result = $this->getDocumentById($document_id);
             // getting media id for update
 
-            //$thumbnailConfig = Config::get('users.thumbnails.profile');
+            $thumbnailConfig = Config::get('document_config.thumbnails');
 
             if(!empty($updates['file'])){
                 $this->_mediaService->editMedia(
@@ -243,7 +274,8 @@
                         'uploadable_type'   => Document::class,
                         'collection'        => $updates['type'],
                         'file'              => $updates['file']
-                    ]
+                    ],
+                    $thumbnailConfig
                 );
 
                 unset($updates['file']);
