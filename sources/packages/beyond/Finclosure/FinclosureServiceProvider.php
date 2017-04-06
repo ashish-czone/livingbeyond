@@ -3,6 +3,9 @@
 namespace Beyond\Finclosure;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
+use Beyond\Finclosure\Models\FinancialAccount;
+use Beyond\Finclosure\Policies\FinclosurePolicies;
 
 class FinclosureServiceProvider extends ServiceProvider
 {
@@ -14,6 +17,7 @@ class FinclosureServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadMigrationsFrom(__DIR__ . '/migrations');
+        Gate::policy(FinancialAccount::class, FinclosurePolicies::class);
     }
 
     /**

@@ -10,7 +10,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="certificateno">Certificate No.:</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.nsc.certificate_number" placeholder="Certificate No.:" class="form-control" id="certificateno" required>
+                    <input type="text" v-model="model.nsc.certificate_number" placeholder="Certificate No.:" class="form-control" id="certificateno">
                 </div>
             </div>
             <div class="form-group">

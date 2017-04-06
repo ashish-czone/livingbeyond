@@ -93,12 +93,14 @@
                 case 'other':
                     return[
                         'other.investor_name'   =>  'required',
+                        'other.document_number' =>  'required'
                     ];
                     break;
                 case 'recurring_deposit':
                     return[
                         //  RECURRING DEPOSIT
                         'recurring_deposit.deposit_number'   =>  'required',
+                        'recurring_deposit.bank_name'   =>  'required',
                     ];
                     break;
                 default:
@@ -110,6 +112,9 @@
         public function messages()
         {
             return [
+
+                'recurring_deposit.bank_name.required'  =>  'Bank name is required',
+                'recurring_deposit.deposit_number.required' =>  'Deposite number is required',
 
                 'certificates.amount.numeric' => 'Certificate amount must be numeric',
 
@@ -140,7 +145,7 @@
                 'insurance_product.service_provider_personnel.required' =>'Service provider personal is required',
 
                 // loan given
-                'loan_given.borrower_name.required' =>  'Borrrower name is required',
+                'loan_given.borrower_name.required' =>  'Borrower name is required',
 
                 'loan_taken.lender_name.required'   =>  'Lender name is required',
 
@@ -153,6 +158,7 @@
                 'pf.holder_name.required'   =>'Holder name is required',
 
                 'other.investor_name.required'  =>'Invester name is required',
+                'other.document_number.required'    =>  'Document number is required'
                 ];
 
         }

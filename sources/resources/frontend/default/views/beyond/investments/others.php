@@ -16,7 +16,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="documentno">Document No:</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.other.document_number" placeholder="Document No:" class="form-control" id="documentno" required>
+                <input type="text" v-model="model.other.document_number" placeholder="Document No:" class="form-control" id="documentno">
             </div>
         </div>
         <div class="form-group">

@@ -23,7 +23,7 @@
     use Beyond\Investments\Models\InsuranceProduct;
     use Beyond\Documents\Services\DocumentService;
     use Illuminate\Support\Facades\DB;
-
+    use Illuminate\Validation\Rules\In;
 
 
     class InvestmentService
@@ -196,61 +196,97 @@
             switch($investment_type)
             {
                 case 'fixed_deposit':
-                    $model = new FixedDeposit();
-                    $model = $model->select('fixed_deposit_id', 'investment_id', DB::raw('CASE investments_fixed_deposits.bank_name 
-WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as bank_name'), 'deposit_number', 'holder_name', 'booking_date', 'maturity_date', 'amount');
-                    $model = $model->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_fixed_deposits.bank_name');
+                    $model = Investment::select('fixed_deposit_id', 'investments.investment_id', DB::raw('CASE investments_fixed_deposits.bank_name 
+WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as bank_name'), 'deposit_number', 'holder_name', 'booking_date', 'maturity_date', 'amount')
+                        ->join('investments_fixed_deposits', 'investments_fixed_deposits.investment_id', '=', 'investments.investment_id')
+                        ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_fixed_deposits.bank_name')
+                    ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                    ;
                     break;
                 case 'corporate_deposit':
-                    $model = new CorporateDeposit();
+                    $model = Investment::select('investments_corporate_deposits.*')
+                            ->join('investments_corporate_deposits', 'investments_corporate_deposits.investment_id', '=', 'investments.investment_id')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                                ;
                     break;
                 case 'bond_debenture':
-                    $model = new BondDebenture();
+                    $model = Investment::select('investments_bond_debentures.*')
+                            ->join('investments_bond_debentures', 'investments_bond_debentures.investment_id', '=', 'investments.investment_id')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                            ;
                     break;
                 case 'recurring_deposit':
-                    $model = new RecurringDeposit();
-                    $model = $model->select('investments_recurring_deposits.*',
-                        DB::raw('CASE investments_recurring_deposits.bank_name WHEN 0 THEN investments_recurring_deposits.other_bank ELSE bank_accounts.name END as bank_name'));
-                    $model = $model->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_recurring_deposits.bank_name');
+                    $model = Investment::select('investments_recurring_deposits.*',
+                        DB::raw('CASE investments_recurring_deposits.bank_name WHEN 0 THEN investments_recurring_deposits.other_bank ELSE bank_accounts.name END as bank_name'))
+                        ->join('investments_recurring_deposits', 'investments_recurring_deposits.investment_id', '=', 'investments.investment_id')
+                        ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_recurring_deposits.bank_name')
+                        ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                        ;
                     break;
                 case 'equity_shares_listed':
-                    $model = new EquityListed();
-                    $model = $model->select('investments_equity_shares_listed.*',
-                        DB::raw('CASE investments_equity_shares_listed.demat_account_number WHEN 0 THEN investments_equity_shares_listed.demat_account_number_other ELSE demat_accounts.depository_participant END as 	depository_participant'), 'financial_accounts.account_number as demat_account_no');
-                    $model = $model->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'investments_equity_shares_listed.demat_account_number');
-                    $model = $model->leftJoin('financial_accounts', 'financial_accounts.financial_account_id', '=', 'investments_equity_shares_listed.demat_account_number');
+                    $model = Investment::select('investments_equity_shares_listed.*',
+                        DB::raw('CASE investments_equity_shares_listed.demat_account_number WHEN 0 THEN investments_equity_shares_listed.demat_account_number_other ELSE demat_accounts.depository_participant END as 	depository_participant'), 'financial_accounts.account_number as demat_account_no')
+                        ->join('investments_equity_shares_listed', 'investments_equity_shares_listed.investment_id', '=', 'investments.investment_id')
+                    ->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'investments_equity_shares_listed.demat_account_number')
+                   ->leftJoin('financial_accounts', 'financial_accounts.financial_account_id', '=', 'investments_equity_shares_listed.demat_account_number')
+                    ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                ;
                     break;
                 case 'equity_shares_unlisted':
-                    $model = new EquityUnlisted();
+                    $model = Investment::select('investments_equity_shares_unlisted.*')
+                                ->join('investments_equity_shares_unlisted', 'investments_equity_shares_unlisted.investment_id', '=', 'investments.investment_id')
+                        ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                    ;
                     break;
                 case 'mutual_fund':
-                    $model = new MutualFund();
+                    $model = Investment::select('investments_mutual_funds.*')
+                            ->join('investments_mutual_funds', 'investments_mutual_funds.investment_id', '=', 'investments.investment_id')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                            ;
                     break;
                 case 'credit_card':
-                    $model = new CreditCard();
-                    $model::leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_credit_cards.issuer_bank');
+                    $model = Investment::select('investments_credit_cards.*',  DB::raw('CASE investments_credit_cards.issuer_bank WHEN 0 THEN investments_credit_cards.issuer_other_bank ELSE bank_accounts.name END as bank_name'))
+                            ->join('investments_credit_cards', 'investments_credit_cards.investment_id', '=', 'investments.investment_id')
+                            ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_credit_cards.issuer_bank')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id')
+                        ;
                     break;
                 case 'loan_given':
-                    $model = new LoanGiven();
+                    $model = Investment::select('investments_loans_given.*')
+                            ->join('investments_loans_given', 'investments_loans_given.investment_id', '=', 'investments.investment_id')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id');
                     break;
                 case 'loan_taken':
-                    $model = new LoanTaken();
+                    $model = Investment::select('investments_loans_taken.*')
+                            ->join('investments_loans_taken', 'investments_loans_taken.investment_id', '=', 'investments.investment_id')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id');
                     break;
                 case 'insurance_product':
-                    $model = new InsuranceProduct();
-                    $model::leftJoin('consultants', 'bank_accounts.financial_account_id', '=', 'investments_insurance_products.service_provider_personnel');
+                    $model =    Investment::select('investments_insurance_products.*')
+                                ->join('investments_insurance_products', 'investments_insurance_products.investment_id', '=', 'investments.investment_id')
+                                ->leftJoin('consultants', 'consultants.consultant_id', '=', 'investments_insurance_products.service_provider_personnel')
+
+                        ->leftJoin('users', 'users.id', '=', 'investments.user_id');
                     break;
                 case 'nsc':
-                    $model = new NSC();
+                    $model = Investment::select('investments_national_savings_certificates.*')
+                            ->join('investments_national_savings_certificates', 'investments_national_savings_certificates.investment_id', '=',  'investments.investment_id')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id');
                     break;
                 case 'nps':
-                    $model = new NPS();
+                    $model = Investment::select('investments_national_pension_scheme.*')
+                            ->join('investments_national_pension_scheme', 'investments_national_pension_scheme.investment_id', '=',  'investments.investment_id')
+                            ->leftJoin('users', 'users.id', '=', 'investments.user_id');
                     break;
                 case 'pf':
-                    $model = new PF();
+                    $model = Investment::select('investments_provident_funds.*')
+                            ->join('investments_provident_funds', 'investments_provident_funds.investment_id', '=', 'investments.investment_id')
+                        ->leftJoin('users', 'users.id', '=', 'investments.user_id');
                     break;
                 case 'other':
-                    $model = new Other();
+                    $model = Investment::select('investments_others.*')
+                            ->join('investments_others', 'investments_others.investment_id', '=', 'investments.investment_id')
+                        ->leftJoin('users', 'users.id', '=', 'investments.user_id');
                     break;
                 default :
                     $model = NULL;
@@ -259,7 +295,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             return $model;
         }
 
-        public function getInvestmentById(int $id)
+        public function getInvestmentById(int $user_id, int $id)
         {
             $investment = Investment::findOrFail($id);
 
@@ -267,14 +303,17 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                         ->with('documents.media')
                         ->with('nominees')
                         ->with('mode')
+                        ->where('user_id', $user_id)
                         ->findOrFail($id);
             return $result;
 
         }
 
-        public function getInvestmentsByType(string $investment_type)
+        public function getInvestmentsByType(int $user_id, string $investment_type)
         {
-            $obj = $this->getDataByInvestmentType($investment_type);
+            $obj = $this->getDataByInvestmentType($investment_type)
+                    ->where('investments.user_id', $user_id);
+
             $result = $obj->get();
 
             return $result;
@@ -299,7 +338,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $this->saveDocuments($data);
 
 
-            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->first();
+            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investments.investment_id', $investment->investment_id)->first();
 
 
             return $data;
@@ -324,7 +363,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
             $this->saveDocuments($data);
 
-            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investment_id', $investment->investment_id)->first();
+            $data = $this->getDataByInvestmentType($investment->investment_type)->where('investments.investment_id', $investment->investment_id)->first();
 
 
             return $data;

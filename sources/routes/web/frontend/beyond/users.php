@@ -6,7 +6,7 @@
 
             Route::get('user/details', ['as'=>'user.index', 'uses'=>'Beyond\Users\UsersController@index']);
 
-            Route::post('user/store', ['as'=>'user.store', 'uses'=>'Beyond\Users\UsersController@store']);
+            Route::post('user/store', ['as'=>'user.store', 'uses'=>'Beyond\Users\UsersController@store', 'middleware' => 'can:add,'.\Beyond\Users\Models\Confidant::class]);
 
             //Route::get('user/edit/{user_id}', ['as'=>'user.edit', 'uses'=>'UsersController@edit']);
 

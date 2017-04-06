@@ -3,6 +3,9 @@
 namespace Beyond\Consultants;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
+use Beyond\Consultants\Models\Consultant;
+use Beyond\Consultants\Policies\ConsultantsPolicies;
 
 class ConsultantsServiceProvider extends ServiceProvider
 {
@@ -14,6 +17,7 @@ class ConsultantsServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadMigrationsFrom(__DIR__ . '/migrations');
+        Gate::policy(Consultant::class, ConsultantsPolicies::class);
     }
 
     /**

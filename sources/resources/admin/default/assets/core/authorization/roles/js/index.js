@@ -61,11 +61,11 @@ Vue.component('adminroles',{
 
         },
         saveRole: function(id){
-
+            url='';
             if(id){
-                var url = this.routeUrl(this.updateUrl, {ROLE: id});
+                url = this.routeUrl(this.updateUrl, {ROLE: id});
             }else{
-                var url = this.saveUrl;
+                url = this.saveUrl;
             }
 
             this.role.rolePermission = this.rolePermission;

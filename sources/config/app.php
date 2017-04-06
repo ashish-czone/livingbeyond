@@ -179,6 +179,9 @@ return [
 
         Beyond\Users\UsersServiceProvider::class,
         Beyond\Documents\DocumentsServiceProvider::class,
+        Beyond\Consultants\ConsultantsServiceProvider::class,
+        Beyond\Finclosure\FinclosureServiceProvider::class,
+        Beyond\Investments\InvetmentsServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 
