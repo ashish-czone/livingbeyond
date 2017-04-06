@@ -6,6 +6,7 @@ use App\Http\Controllers\FrontendController;
 use Czone\Sales\Orders\Models\Order;
 use Czone\Sales\Orders\Services\OrderService;
 use Czone\Subscriptions\Requests\SelectSubscriptionTypeRequest;
+use Czone\Subscriptions\Services\SubscriptionService;
 use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Czone\Core\Users\Services\UserService;
 use Request;
@@ -16,19 +17,23 @@ class SubscriptionTypeController extends FrontendController{
     protected $_subscriptionTypeService;
     protected $_orderService;
     protected $_userService;
+    protected $_subscriptionService;
 
-    public function __construct(SubscriptionTypeService $subscriptionTypeService, OrderService $orderService, UserService $userService){
+    public function __construct(SubscriptionTypeService $subscriptionTypeService, OrderService $orderService, UserService $userService, SubscriptionService $subscriptionService){
         parent::__construct();
         $this->_subscriptionTypeService = $subscriptionTypeService;
         $this->_orderService = $orderService;
         $this->_userService = $userService;
+        $this->_subscriptionService = $subscriptionService;
     }
 
     public function index(){
 
         $user = \Auth::user();
         $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
-        return view('subscriptions.index', compact('subscriptionTypes', 'user'));
+        $subscriber =   $this->_subscriptionService->isActiveSubscriber($user->id);
+
+        return $subscriber ? view('subscriptions.subscriber', compact('subscriber')) : view('subscriptions.index', compact('subscriptionTypes', 'user'));
     }
 
     public function store(SelectSubscriptionTypeRequest $selectSubscriptionTypeRequest){

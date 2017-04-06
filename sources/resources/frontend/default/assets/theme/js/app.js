@@ -21,6 +21,7 @@ require('../../beyond/consultants/js/index');
 require('../../beyond/finclosure/js/index');
 require('../../beyond/users/js/index');
 require('../../subscriptions/js/index');
+require('../../subscriptions/js/subscriber');
 require('../../core/users/js/change_password');
 require('../../core/users/js/edit_profile');
 require('../../core/users/js/forgot_password');
