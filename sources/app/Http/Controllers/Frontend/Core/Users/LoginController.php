@@ -32,7 +32,7 @@ class LoginController extends FrontendController
         if ($result['status'] == 'success'){
             $redirect_url = route('myProfile');
             $tmp = Media::select('file_path','thumbnails')
-                    ->where('uploadable_id', '=', Auth::user()->id)
+                    ->where('uploadable_id', '=', \Auth::id())
                     ->where('collection', '=', 'avatar')->first();
 
             if($tmp){

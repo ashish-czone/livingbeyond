@@ -1,8 +1,8 @@
 <?php
 
 return [
-    // must be in MB
-    'user_allowed_file_size' => '18',
+    // allowed_file_size must be in MB
+    'user_allowed_file_size' => '2',
     'thumbnails' => [
         'SMALL_IMAGE' => [
         'width' => 150,

@@ -8,6 +8,7 @@
     use Czone\Core\Media\Models\Media;
     use Intervention\Image\Facades\Image;
     use Illuminate\Support\Facades\Storage;
+    use DB;
 
     use Config;
 
@@ -73,7 +74,7 @@
 
         public function getSupportedMediaTypes()
         {
-            return ['png','jpg','jpeg','gif','bmp','svg'];
+            return ['png','jpg','jpeg','gif','bmp'];
         }
 
         protected function getBaseQuery()
@@ -86,23 +87,23 @@
 
         public function addDocument(array $data)
         {
-            dd($this->canUploadThisMedia(\Auth::id(), $data['file']));
             if(!empty($data['file']) && !$this->canUploadThisMedia(\Auth::id(), $data['file']))
             {
                 return false;
             }
 
-            $document = Document::create($data);
-
-            $mediaData = [
-                'uploadable_id'     => $document->document_id,
-                'uploadable_type'   => Document::class,
-                'collection'        => $document->type,
-                'created_by'        => $document->created_by,
-                'file'              => $data['file']
-            ];
-            $thumbnailConfig = Config::get('document_config.thumbnails');
-            $this->_mediaService->addMedia($mediaData, $thumbnailConfig);
+            if(!empty($data['file'])){
+                $document = Document::create($data);
+                $mediaData = [
+                    'uploadable_id'     => $document->document_id,
+                    'uploadable_type'   => Document::class,
+                    'collection'        => $document->type,
+                    'created_by'        => $document->created_by,
+                    'file'              => $data['file']
+                ];
+                $thumbnailConfig = Config::get('document_config.thumbnails');
+                $this->_mediaService->addMedia($mediaData, $thumbnailConfig);
+            }
             $document = $this->getDocumentById($document->document_id);
 
             return $document;
@@ -152,12 +153,14 @@
         }
 
         public static function getSizeOfUserDocuments($user_id){
+
             $occupied   =   Document::leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
                 ->where('owner_id', '=', $user_id)
-                ->where('media.uploadable_type', '=', Document::class);
-                //->sum('media.file_size');
-            dd($occupied->toSql(), $occupied->getBindings());
-            $occupied = round($occupied/1024, 2);
+                ->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"))
+                ->sum('media.file_size');
+
+            $occupied = round(($occupied/1024)/1024, 2);
+
 
             return  ['occupied' =>  $occupied,
                         'allowed' => config('document_config.user_allowed_file_size'),
@@ -169,14 +172,12 @@
 
         private function canUploadThisMedia(int $user_id, $file)
         {
-            if($filesize = $file->getClientSize())
-            {
-                $size   =   $this->getSizeOfUserDocuments($user_id);
-                $occupied   =   $size['occupied']+$filesize;
-                $allowed    =   $size['allowed'];
-                return ($allowed > $occupied);
-            }
-            return true;
+            $filesize = $file->getClientSize();
+
+            $size   =   $this->getSizeOfUserDocuments($user_id);
+            $occupied   =   $size['occupied']+round(($filesize/1024)/1024, 2);
+            $allowed    =   $size['allowed'];
+            return ($allowed > $occupied);
         }
 
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
@@ -255,7 +256,6 @@
 
         public function updateDocument($document_id, array $updates)
         {
-            dd($this->canUploadThisMedia(\Auth::id(), $updates['file']));
             if(!empty($updates['file']) && !$this->canUploadThisMedia(\Auth::id(), $updates['file']))
             {
                 return false;

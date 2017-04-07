@@ -7,12 +7,14 @@ use Intervention\Image\Facades\Image;
 
 class MediaService{
 
+    public $supportedImageTypes=['png','jpg','jpeg','gif','bmp'];
+
     public function addMedia(array $media, array $thumbnailConfig = null){
 
         $file = $media['file'];
         $path = $file->store('uploads', 'public');
 
-        if($thumbnailConfig){
+        if($thumbnailConfig && in_array($file->extension(), $this->supportedImageTypes)){
             $thumbnails = $this->generateThumbnails($path, $thumbnailConfig);
             $media['thumbnails'] = json_encode($thumbnails);
         }
@@ -88,7 +90,7 @@ class MediaService{
         $file = $media['file'];
         $path = $file->store('uploads', 'public');
 
-        if($thumbnailConfig){
+        if($thumbnailConfig && in_array($file->extension(), $this->supportedImageTypes)){
             $thumbnails = $this->generateThumbnails($path, $thumbnailConfig);
             $media['thumbnails'] = json_encode($thumbnails);
         }
