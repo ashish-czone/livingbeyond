@@ -1,7 +1,7 @@
 Vue.component('flash-message', {
 //    name: 'flash-message',
     template: `
-<div v-bind:class="'alert alert-dismissible alert-'+type" role="alert" transition="fade">
+<div v-if="messages.length > 0" v-bind:class="'alert alert-dismissible alert-'+type" role="alert" transition="fade">
 
 <div 
          
@@ -26,7 +26,7 @@ Vue.component('flash-message', {
         this.EventBus.$on('flashMessage', (messages, type) => {
             this.messages = [];
             for(var i in messages){
-                this.addMessage(messages[i]);;
+                this.addMessage(messages[i]);
             }
             if(type){
                 this.type = type;

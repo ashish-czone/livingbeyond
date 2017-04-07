@@ -5,7 +5,8 @@ Vue.component('editprofile', {
     data: function() {
         return {
             formData: new FormData(),
-            errors: []
+            errors: [],
+            previewImage:''
         }
     },
     created: function () {
@@ -33,7 +34,7 @@ Vue.component('editprofile', {
             }, (response) => {
                 // error callback
                 if(response.status==422){
-                    this.errors = response.body;
+                    //this.errors = response.body;
                 }
                 //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
                 //document.getElementsByClassName('modal-body')[0].scrollTop=0;
@@ -47,10 +48,29 @@ Vue.component('editprofile', {
                 return;
             }
             this.formData.append('imgfile', files[0]);
-
+            if(files[0].type.match('image.*'))
+            {
+                this.createImage(files[0]);
+            }
         },
+        createImage(file) {
+            var image = new Image();
+            var reader = new FileReader();
+            var vm = this;
+
+            reader.onload = (e) => {
+                vm.previewImage = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        },
+
         removeImage: function (e) {
-            this.$set(this.user, 'imgfile', '');
-        }
+            this.previewImage = '';
+            this.formData.delete('imgfile');
+            var imgTextboxes = document.getElementsByClassName('choose');
+            for (index in imgTextboxes){
+                imgTextboxes[index].value='';
+            }
+        },
     }
 });

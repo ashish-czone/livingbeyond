@@ -62,7 +62,7 @@ Vue.component('userdetails',{
                 }
             }
 
-            this.$http.post(this.saveUrl, this.user).then(function(response){
+            this.$http.post(this.saveUrl, this.user).then((response) => {
                 // SUCCESS
                 console.log("success= ", response);
 
@@ -71,7 +71,7 @@ Vue.component('userdetails',{
                     this.user = response.body.user;
                 }
 
-            }, function(response){
+            }, (response) => {
                 // FAILUARE
                 console.log("failed= ", response);
 
@@ -82,10 +82,10 @@ Vue.component('userdetails',{
                 }
 
                 if(response.status==422){
-                    this.errors = response.body;
+                    //this.errors = response.body;
                 }
                 //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-                window.scrollTo(0, 0);
+
 
             });
         }, // end of saveObject

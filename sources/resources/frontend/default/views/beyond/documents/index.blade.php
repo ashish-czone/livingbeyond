@@ -146,7 +146,11 @@
                                     <button class="browse btn btn-default btn-image" type="button"> Browse
                                     </button>
                                 </span>
-                                    <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen" @change="onFileChange">
+                                    <input type="text" class="form-control form-image choose" placeholder="No File Chosen" @change="onFileChange" disabled>
+                                </div>
+                                <div v-if="previewImage">
+                                    <img width="85" v-bind:src="previewImage">
+                                    <button type="button" @click="removeImage">x</button>
                                 </div>
                             </div>
 
@@ -199,7 +203,6 @@
                                     <label class="control-label col-md-4 ">Watermark: </label>
                                     <div class="col-md-8">
                                         <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
-
                                     </div>
                                 </div>
 

@@ -76,9 +76,27 @@ Vue.http.interceptors.push(function(request, next) {
                     text: response.body[i][0]
                 });
             }
-            eventBus.$emit('flashMessage', messages, 'error');
+            eventBus.$emit('flashMessage', messages, 'danger');
+        } else if (response.body.success){
+
+            this.EventBus.$emit('flashMessage', [{
+                text: 'Saved successfully'
+            }], 'success');
+
+        } else if(response.status==500){
+
+            this.EventBus.$emit('flashMessage', [{
+                text: 'Internal server error'
+            }], 'danger');
+
+        }else{
+            this.EventBus.$emit('flashMessage', [{
+                text: 'Something went wrong, please try again!'
+            }], null);
         }
 
+        document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 : '';
+        window.scrollTo(0, 0);
     });
 });
 

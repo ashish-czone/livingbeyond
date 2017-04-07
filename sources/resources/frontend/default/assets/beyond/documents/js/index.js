@@ -19,7 +19,8 @@ Vue.component('documents', {
                 message: '',
                // documentTypes: [],
                 //image: [],
-                share: {media_id:0, watermark:'',email:''}
+                share: {media_id:0, watermark:'',email:''},
+                previewImage:''
             };
         },
         created: function(){
@@ -214,8 +215,32 @@ Vue.component('documents', {
                     return false;
                 }
                 this.formData.append('file', files[0]);
+                if(files[0].type.match('image.*'))
+                {
+                    this.createImage(files[0]);
+                }
 
             },// end of on file change method
+
+            createImage(file) {
+                var image = new Image();
+                var reader = new FileReader();
+                var vm = this;
+
+                reader.onload = (e) => {
+                    vm.previewImage = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            },
+
+            removeImage: function (e) {
+                this.previewImage = '';
+                this.formData.delete('file');
+                var imgTextboxes = document.getElementsByClassName('choose');
+                for (index in imgTextboxes){
+                    imgTextboxes[index].value='';
+                }
+            },
 
             clearProps: function()
             {

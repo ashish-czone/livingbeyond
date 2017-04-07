@@ -28,7 +28,6 @@ Vue.component('login', {
 
             }, (response) => {
                 // error callback
-
                 //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
                 //document.getElementsByClassName('modal-body')[0].scrollTop=0;
                 window.scrollTo(0, 0);

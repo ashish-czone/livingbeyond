@@ -62,10 +62,12 @@
                             <div class="input-group">
                               <span class="input-group-btn">
                                   <button type="button" class="browse btn btn-default btn-image">Browse</button>
-
                               </span>
                                 <input type="text" class="form-control form-image choose"  disabled placeholder="No file chosen">
-
+                            </div>
+                            <div v-if="previewImage">
+                                <img width="85" v-bind:src="previewImage">
+                                <button type="button" @click="removeImage">x</button>
                             </div>
                         </div>
                     </div>

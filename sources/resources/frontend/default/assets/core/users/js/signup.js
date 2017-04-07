@@ -25,7 +25,7 @@ Vue.component('signup', {
             }, (response) => {
                 // error callback
                 if(response.status==422){
-                    this.errors = response.body;
+                    //this.errors = response.body;
                 }
                 //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
                 window.scrollTo(0, 0);

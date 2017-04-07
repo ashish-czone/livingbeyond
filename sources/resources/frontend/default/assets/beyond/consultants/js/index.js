@@ -57,7 +57,7 @@ methods: {
             //FAILED
             console.log('failed: ', response);
             if(response.status==422){
-                this.errors = response.body;
+                //this.errors = response.body;
             }
             //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
             document.getElementsByClassName('modal-body')[0].scrollTop=0;

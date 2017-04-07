@@ -3,6 +3,7 @@
 
 <template id="consultants-template">
     <div class="row">
+        <flash-message></flash-message>
         <?php
         //-- including common side menu
         echo view('core.users.side_menu');
@@ -58,7 +59,7 @@
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
-
+                    <flash-message></flash-message>
                     <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Consultant'">
                         <div class="row">
                             <div class="col-md-12">

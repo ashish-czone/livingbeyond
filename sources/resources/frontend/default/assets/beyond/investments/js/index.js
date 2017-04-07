@@ -3,7 +3,7 @@ var mixins = require('../../../theme/js/mixins/mixins');
 defaultModel = function()
 {
     return {
-        file_titles:[{title:''}],
+        file_titles:[{title:'', image:''}],
         delete_documents: [],
         // above obj will help to remove attached documents with investment
         notes:'',
@@ -99,6 +99,7 @@ Vue.component('investments', {
         return{
             form_data: new FormData(),
             bankName: '',
+            previewImage:[],
             message:'',
             showModal: false,
             modalTitle: '',
@@ -178,6 +179,47 @@ Vue.component('investments', {
             }
         }, //save investment end
 
+
+        onFileChange:function(ind) {
+            if(this.$refs.fileInput)
+            {
+                for(var i = 0; i < this.$refs.fileInput.length; i++){
+                    //console.log(this.$refs.fileInput[i].files);
+                    if(this.$refs.fileInput[i].files.length){
+                        if(this.$refs.fileInput[i].files[0].type.match('image.*'))
+                        {
+                            this.createImage(this.$refs.fileInput[i].files[0], ind);
+                        }
+                    }
+                }
+            }
+
+
+        },// end of on file change method
+
+        createImage(file, index) {
+            console.log(file, index);
+            var image = new Image();
+            var reader = new FileReader();
+            var vm = this;
+
+            reader.onload = (e) => {
+                this.$set(this.model.file_titles[index], 'image', e.target.result);
+            };
+            reader.readAsDataURL(file);
+        },
+
+        removeImage: function (ind) {
+            this.model.file_titles[ind].image = '';
+            var imgTextboxes = document.getElementsByClassName('choose');
+            for (index in imgTextboxes){
+                if(ind==index){
+                    imgTextboxes[index].value='';
+                }
+            }
+        },
+
+
         callShowPopUp: function(){
             this.modalTitle = 'Add Investment';
             this.showPopUp();
@@ -217,7 +259,7 @@ Vue.component('investments', {
 
             this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
 
-            this.$set(this.model, 'file_titles', [{title:''}] );
+            this.$set(this.model, 'file_titles', [{title:'', image: ''}] );
 
         },
 
@@ -246,7 +288,6 @@ Vue.component('investments', {
             modelObj.financial_account = eve.target.value;
 
         },
-
 }
 
 });
