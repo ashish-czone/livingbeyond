@@ -143,7 +143,7 @@
 
                     $data = new \stdClass();
                     $data->mime = 'application/pdf';
-                    $data->dirname = storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads');
+                    $data->dirname = storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.date('d_m_Y'));
                     $data->basename = $filename.'.'.$ext->extension;
                     $data->extension = $ext->extension;
                     $data->filename = $filename;

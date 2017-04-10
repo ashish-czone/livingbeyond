@@ -37,7 +37,7 @@ class LoginController extends FrontendController
 
             if($tmp){
                 $thumbnails = json_decode($tmp->thumbnails);
-                session(['avatar' => $thumbnails->SMALL_IMAGE]);
+                session(['avatar' => !is_null($thumbnails) ? $thumbnails->SMALL_IMAGE : $tmp->file_path ]);
             }
 
             $response = ['success' => 1, 'redirect_url' => $redirect_url];

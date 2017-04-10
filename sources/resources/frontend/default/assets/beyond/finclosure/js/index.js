@@ -22,6 +22,8 @@ Vue.component('finclosure', {
                 ,
                 delete_joint_account_holders:[],
                 delete_nominees : [],
+                nominees:[{name: ''}],
+                joint_account_holders:[{name: ''}]
             };
         };
         return {

@@ -52,10 +52,8 @@ var gridMixin = {
                 if(response.status==422){
                     //this.errors = response.body;
                 }
-                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-                document.getElementsByClassName('modal-body')[0].scrollTop=0;
-                window.scrollTo(0, 0);
-                //document.getElementsByClassName("modal-body").scrollTo(0, 0)
+                /*document.getElementsByClassName('modal-body')[0].scrollTop=0;
+                window.scrollTo(0, 0);*/
             });
         },
         edit: function(editUrl, params, index){

@@ -198,7 +198,7 @@ Vue.component('investments', {
         },// end of on file change method
 
         createImage(file, index) {
-            console.log(file, index);
+            //console.log(file, index);
             var image = new Image();
             var reader = new FileReader();
             var vm = this;
@@ -218,7 +218,6 @@ Vue.component('investments', {
                 }
             }
         },
-
 
         callShowPopUp: function(){
             this.modalTitle = 'Add Investment';
@@ -242,7 +241,6 @@ Vue.component('investments', {
         },
 
         editInvestment: function(params, index){
-
             this.modalTitle = 'Edit Investment';
             this.edit(this.editUrl, params, index);
         },
