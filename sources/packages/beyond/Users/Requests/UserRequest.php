@@ -11,9 +11,9 @@ class UserRequest extends FormRequest{
         //define validations
         return [
             'revisit_interval'          =>  'required|numeric',
-            'spouse'                    =>  'min:3|string|nullable',
-            'father'                    =>  'min:3|string|nullable',
-            'mother'                    =>  'min:3|string|nullable',
+            'spouse'                    =>  'string|nullable',
+            'father'                    =>  'string|nullable',
+            'mother'                    =>  'string|nullable',
             'children.*.child'          =>  'required|min:3|string',
             'confidants.*.name'         =>  'required|string|min:3',
             'confidants.*.email'        =>  'required|email',
@@ -34,8 +34,8 @@ class UserRequest extends FormRequest{
         // override the validations messages
         return [
 
-            'children.*.child.required'     =>  'Confidant child name is required',
-            'children.*.child.min'          =>  'Confidant child name must be 3 or more characters long',
+            'children.*.child.required'     =>  'Child name is required',
+            'children.*.child.min'          =>  'Child name must be 3 or more characters long',
             'confidants.*.name.required'    =>  'Please enter confidant name',
             'confidants.*.name.string'      =>  'Please enter alphabatics',
             'confidants.*.name.min'         =>  'Confidant name must be 3 or more characters long',
@@ -47,6 +47,11 @@ class UserRequest extends FormRequest{
             'confidants.*.phone.digits'     =>  'Confidant phone must have 10 digits',
             'confidants.required'            =>  'Alteast one confidant is required',
             'deliver_info_post_death.required' => 'Delivery of information post death is required',
+            'revisit_interval.required' =>  'Revisit interval is required',
+            'revisit_interval.numeric'  =>  'Revisit interval must be numeric',
+            'spouse.string'     =>  'Spouse name must be string',
+            'father.string' =>  'Father name must be string',
+            'mother.string' =>  'Mother name must be string',
 
         ];
     }

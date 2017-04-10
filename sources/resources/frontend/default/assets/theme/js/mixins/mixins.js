@@ -12,6 +12,21 @@ var gridMixin = {
             this.showModal=true;
         },
 
+        ifContainsNullThenRemove: function(obj, prop){
+            //takes an array of objects and remove prop which contains null
+                if(obj instanceof Array)
+                {
+                    for(inner in obj)
+                    {
+                        if(!obj[inner][prop])
+                        {
+                            obj.splice(inner, 1);
+                        }
+                    }
+                }
+                return obj;
+        },
+
         save: function(url, obj){
 
             var data = null;
@@ -27,7 +42,7 @@ var gridMixin = {
                 {
                     this.message=response.body.message;
                     this.showModal = false;
-                    window.scrollTo(0, 0);
+                    //window.scrollTo(0, 0);
                     return true;
                 }
 
@@ -63,13 +78,12 @@ var gridMixin = {
 
             this.index = index;
             this.$http.get(url).then((response) => {
-
                 //for handling any permission issue thrown by laravel
                 if(response.body.message)
                 {
                     this.message=response.body.message;
                     this.showModal = false;
-                    window.scrollTo(0, 0);
+                    //window.scrollTo(0, 0);
                     return true;
                 }
 

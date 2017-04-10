@@ -12,7 +12,7 @@ Vue.component('finclosure', {
                 type: 'bank_account',
                 bank_account:       {  }
                 ,
-                demat_account:{            depository:''        }
+                demat_account:{depository:''}
                 ,
                 mutual_fund:{
                 }
@@ -49,8 +49,10 @@ methods:{
 
         //this.model.;
         this.edit(this.editUrl, params, index);
+
         this.modalTitle = 'Edit Account';
         this.showModal = true;
+
     },
     confirmDelete: function(index){
         this.index=index;
@@ -58,8 +60,20 @@ methods:{
         this.showModal=true;
     },//end of confirmDelete
 
+    afterModelSet: function(data){
+        //console.log('length: ', data.nominees.length);
+        this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : this.defaultModel().nominees);
+        this.$set(this.model, 'joint_account_holders', data.joint_account_holders.length ? data.joint_account_holders : this.defaultModel().joint_account_holders);
+        this.$set(this.model, 'delete_nominees', this.defaultModel().delete_nominees);
+        this.$set(this.model, 'delete_joint_account_holders', this.defaultModel().delete_joint_account_holders);
+
+    },
+
     saveFinclosure(financial_account_id)
     {
+        this.model.nominees=this.ifContainsNullThenRemove('nominees', 'name');
+        this.model.joint_account_holders=this.ifContainsNullThenRemove('joint_account_holders', 'name');
+
         var url = financial_account_id ? this.routeUrl(this.updateUrl, {HOLDINGACCOUNT: financial_account_id}) : this.saveUrl;
         this.save(url);
     },

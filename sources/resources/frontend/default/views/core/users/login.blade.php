@@ -42,7 +42,7 @@
                             <div class="form-group">
                                 <div class="col-md-offset-2 col-md-3">
                                     <div class="checkbox">
-                                        <label class="checkbox" for="remember"><input type="checkbox" class="form-check-input" id="remember"> Remember me?</label>
+                                        <label class="checkbox" for="remember"><input type="checkbox" class="form-check-input" id="remember" v-model="user.remember_me" value="true"> Remember me?</label>
                                         <div class="forgot"><a href="{{route('user.forgotPassword')}}">Forgot Password</a></div>
                                     </div>
                                 </div>

@@ -83,6 +83,12 @@ Vue.http.interceptors.push(function(request, next) {
                 text: 'Saved successfully'
             }], 'success');
 
+        } else if(!response.body.success){
+
+            this.EventBus.$emit('flashMessage', [{
+                text: response.body.message ? response.body.message[0] : ''
+            }], 'danger');
+
         } else if(response.status==500){
 
             this.EventBus.$emit('flashMessage', [{

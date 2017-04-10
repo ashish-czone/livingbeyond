@@ -23,7 +23,7 @@ Vue.component('login', {
                 if(response.body.success){
                     location.href = response.body.redirect_url;
                 }else{
-                    this.$set(this, 'errors', response.data);
+                    //this.$set(this, 'errors', response.data);
                 }
 
             }, (response) => {

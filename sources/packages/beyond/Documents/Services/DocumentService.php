@@ -127,7 +127,8 @@
                 // use callback to define details
                 $width = $img->width();
                 $height = $img->height();
-                $data = $img->text($watermark, $width/2, $height/2, function($font) {
+
+                $data = $img->text($watermark, 15, 25, function($font) {
                             $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
                             $font->size(36);
                             $font->color(array(0,0,0, 0.3));

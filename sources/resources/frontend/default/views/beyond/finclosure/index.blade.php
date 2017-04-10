@@ -119,9 +119,10 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div v-if="model.type=='bank_account' || model.type=='demat_account'">
+                                                <label class="control-label col-md-4" for="nomineeupdate">Joint Account Holders Update:</label>
 
                                                 <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
-                                                    <label class="control-label col-md-4" for="nomineeupdate">Joint Account Holders Updated:</label>
+
                                                     <div class="col-md-offset-4 col-md-8">
                                                         <div class="input-group">
                                                             <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any:">
@@ -134,25 +135,23 @@
                                                 </div>
 
                                             </div>
-
-
-                                            <div class="form-group">
-                                                <label class="control-label col-md-4" for="nomineeupdate">Nominee Updated:</label>
-                                                <div class="col-md-8">
-                                                    <div class="input-group">
-                                                        <input type="text" class="form-control form-add" id="nomineeupdate" placeholder="Nominee Updated:">
-                                                        <span class="input-group-btn">
-                                                        <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
-                                                    </span>
-                                                    </div>
-                                                </div>
                                             </div>
+                                        </div>
 
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <label class="control-label col-md-4" for="nomineeupdate">Nominees Update:</label>
                                             <div v-for="(nominee,index) in model.nominees" class="form-group">
                                                 <div class="col-md-offset-4 col-md-8">
+
                                                     <div class="input-group">
                                                         <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:">
-                                                        <span class="input-group-btn"><button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button></span>
+                                                        <span class="input-group-btn">
+                                                            <button v-if="index!=0" type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
+
+                                                        <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>

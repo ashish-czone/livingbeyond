@@ -17,7 +17,7 @@ $user_details = \Auth::user();
                 else{ ?>
                     <!-- case: user is logged in-->
                     <a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >
-                        <img src="<?php echo session('avatar') ? asset("/storage").'/'.session('avatar'): 'http://api.randomuser.me/portraits/men/93.jpg'; ?>" class="img-circle" alt="user-image" width="30" height="30">  My Profile <span class="badge">3</span>
+                        <img src="<?php echo session('avatar') ? asset("/storage").DIRECTORY_SEPARATOR.session('avatar'): asset("/storage").DIRECTORY_SEPARATOR.'uploads/default.png'; ?>" class="img-circle" alt="user-image" width="30" height="30">  My Profile <span class="badge">3</span>
 
                         <span class="caret"></span></a>
                     <ul class="dropdown-menu">

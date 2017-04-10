@@ -66,7 +66,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     public function loginUserAfterPasswordCheck($result, $data)
     {
-        \Auth::loginUsingId($result->id, false);
+        \Auth::loginUsingId($result->id, @$data['remember_me']);
         //return true;
         return ['status' => 'success'];
     }

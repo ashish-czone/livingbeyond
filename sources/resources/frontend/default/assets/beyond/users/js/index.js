@@ -11,6 +11,7 @@ Vue.component('userdetails',{
     },
     created: function () {
         this.add_confidant();
+        this. add_child();
     },
     methods: {
         add_child: function(){
@@ -79,6 +80,7 @@ Vue.component('userdetails',{
                 {
                     //we need to add one empty confidant so that confidant add option enables
                     this.add_confidant();
+                    this. add_child();
                 }
 
                 if(response.status==422){
