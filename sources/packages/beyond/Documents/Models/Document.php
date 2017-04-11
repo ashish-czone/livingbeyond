@@ -4,7 +4,6 @@
 
     use Czone\Core\Media\Models\Media;
     use Illuminate\Database\Eloquent\Model;
-    use Czone\Core\Media\Services\MediaService;
 
     class Document extends Model
     {

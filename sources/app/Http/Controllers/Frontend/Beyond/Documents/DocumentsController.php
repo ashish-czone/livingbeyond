@@ -71,7 +71,7 @@ class DocumentsController extends FrontendController
             // image meta data string to json
             return response()->json(['success' => 1, 'document' => $document]);
         }
-        return response()->json(['success' => 0, 'document' => 'Storage space exceed please check your subscription or contact admin !']);
+        return response()->json(['success' => 0, 'message' => 'Storage space exceed please check your subscription or contact admin !']);
     }
 
     public function edit(Document $document)
