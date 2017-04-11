@@ -108,7 +108,7 @@
                     </div>
 
                     <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
-
+                        <validation-errors :messages="validationErrors"></validation-errors>
                         <div class="form-group">
                             <label class="control-label col-md-4" for="documenttype">Document Type:</label>
                             <div class=" col-md-8">
@@ -239,11 +239,12 @@
             <div class="container" id="document-grid1">
 
                 <documents path="<?php echo asset("/storage") ?>"
-                           save-url="{!! route("documents.store") !!}"
+                           save-url="{!! route('documents.store') !!}"
                             share-url= "<?php echo route('documents.share', 'MEDIA') ?>"
-                            update-url="{!! route("documents.update", "DOCUMENT") !!}"
-                            delete-url="{!! route("documents.delete", "DOCUMENT") !!}"
-                            edit-url="{!! route("documents.edit", "DOCUMENT") !!}'"
+                            update-url="{!! route('documents.update', 'DOCUMENT') !!}"
+                            delete-url="{!! route('documents.delete', 'DOCUMENT') !!}"
+                            edit-url="{!! route('documents.edit', 'DOCUMENT') !!}"
+                            fetch-url="{!! route('documents.fetch') !!}"
                             :document-types='<?php echo json_encode($documentTypes) ?>'
                             :image='<?php echo json_encode($mediaTypes) ?>'
 

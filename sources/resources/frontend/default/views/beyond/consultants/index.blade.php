@@ -3,7 +3,6 @@
 
 <template id="consultants-template">
     <div class="row">
-        <flash-message></flash-message>
         <?php
         //-- including common side menu
         echo view('core.users.side_menu');
@@ -48,6 +47,10 @@
                 </tr>
                 </tbody>
             </table>
+            <div class="col-md-12">
+                <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
+            </div>
+
             <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
                 <div class="form-group">
                     <button type="button" @click="showPopUp" class="btn btn-default">Add New</button>
@@ -59,8 +62,8 @@
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
-                    <flash-message></flash-message>
                     <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Consultant'">
+                        <validation-errors :messages="validationErrors"></validation-errors>
                         <div class="row">
                             <div class="col-md-12">
                                 <div v-if="errors" class="col-md-12">
@@ -204,11 +207,12 @@
 
 <section id="login">
     <div class="container" id="user-details-grid">
-            <consultants :consultants='<?php echo json_encode($bSection) ?>'
+            <consultants
                             save-url='<?php echo route("consultant.save") ?>'
                             edit-url='<?php echo route("consultant.edit", "CONSULTANT") ?>'
                             delete-url='<?php echo route("consultant.delete", "CONSULTANT") ?>'
                             update-url='<?php echo route("consultant.update", "CONSULTANT") ?>'
+                            fetch-url="{!! route('consultant.fetch') !!}"
                             :service-provider-types='<?php echo json_encode($serviceProviderTypes); ?>' >
             </consultants>
 

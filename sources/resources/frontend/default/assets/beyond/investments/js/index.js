@@ -97,6 +97,8 @@ Vue.component('investments', {
     props:['path', 'investmentTypes', 'banks', 'lockers', 'consultants', 'demats', 'mutual_funds', 'saveUrl', 'editUrl', 'updateUrl', 'deleteUrl', 'loadInvestmentsOfTypeUrl'],
     data: function(){
         return{
+            validationErrors: {},
+            laravelData: {},
             form_data: new FormData(),
             bankName: '',
             previewImage:[],
@@ -147,10 +149,29 @@ Vue.component('investments', {
                 other:{investor_name: 'Investor Name', type_of_investment: 'Investment Type', date_of_maturity: 'Maturity Date'}
             }
         }
+
     },
 
-
     methods: {
+        getResults: function(page) {
+
+            if (typeof page === 'undefined') {
+                page = 1;
+            }
+
+            this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
+            var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
+
+            // Using vue-resource as an example
+            this.$http.get(url+'?page=' + page)
+                .then(response => {
+                    return response.json();
+                }).then(data => {
+                this.modelList = data.data;
+                this.laravelData = data;
+            });
+        },
+
         saveInvestment: function(investment_id){
 
             if(this.model.investment_type)
@@ -263,7 +284,11 @@ Vue.component('investments', {
 
         loadInvestment: function(){
 
-            this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
+            this.getResults();
+
+            return;
+
+           /* this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
             var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
             if(url)
             {
@@ -272,13 +297,13 @@ Vue.component('investments', {
                     //console.log('success: ', response);
                     if(response.body.success==1)
                     {
-                        this.$set(this, 'modelList', response.body.data);
+                        this.$set(this, 'modelList', response.body);
                     }
                 },(response) => {
                     //failed
                     console.log('fail: ', response);
                 });
-            }
+            }*/
         },
 
         setFinancialAccount: function(modelObj, eve){

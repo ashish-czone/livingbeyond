@@ -26,13 +26,14 @@
 
         public function loadInvestmentsByType(string $investment_type)
         {
-            $response = $this->_invetmentService->getInvestmentsByType(\Auth::id(), $investment_type);
-            return response()->json(['success' => 1, 'data' => $response]);
+            $response = $this->_invetmentService->getInvestmentsByTypeWithPagination(\Auth::id(), $investment_type);
+            return response()->json($response);
         }
 
         public function index()
         {
             $investmentTypes = $this->_invetmentService->getInvestmentTypes();
+
             $banks = BankAccount::select('bank_accounts.financial_account_id', 'name' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'bank_accounts.financial_account_id')->get();
 
             $lockers = Locker::select('lockers.financial_account_id', 'bank_locker_agency' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'lockers.financial_account_id')->get();
@@ -45,6 +46,7 @@
 
             return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants', 'demats', 'mutual_funds'));
         }
+
 
         public function edit(Investment $investment_id)
         {

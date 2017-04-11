@@ -1,6 +1,6 @@
 Vue.component('consultants',{
     template: '#consultants-template',
-    props: ['consultants', 'saveUrl', 'editUrl', 'deleteUrl', 'updateUrl', 'serviceProviderTypes'],
+    props: ['fetchUrl', 'saveUrl', 'editUrl', 'deleteUrl', 'updateUrl', 'serviceProviderTypes'],
     data: function () {
         return {
             obj: {service_provider:''},
@@ -8,11 +8,35 @@ Vue.component('consultants',{
             errors: {},
             modalTitle: '',
             index: '',
-            message:''
+            message:'',
+            laravelData: {},
+            consultants:[],
+            validationErrors: {},
         };
     },
 
+    created: function(){
+        this.getResults();
+    },
+
 methods: {
+
+    getResults: function(page) {
+        console.log('working');
+        if (typeof page === 'undefined') {
+            page = 1;
+        }
+
+        // Using vue-resource as an example
+        this.$http.get(this.fetchUrl+'?page=' + page)
+            .then(response => {
+                return response.json();
+            }).then(data => {
+            this.consultants = data.data;
+            this.laravelData = data;
+        });
+    },
+
     showPopUp: function(){
         this.modalTitle = 'Add Consultant';
         this.showModal = true;
@@ -36,7 +60,7 @@ methods: {
             {
                 this.message=response.body.message;
                 this.showModal = false;
-                window.scrollTo(0, 0);
+                //window.scrollTo(0, 0);
                 return true;
             }
 
@@ -57,11 +81,11 @@ methods: {
             //FAILED
             console.log('failed: ', response);
             if(response.status==422){
-                //this.errors = response.body;
+                this.validationErrors = response.body;
             }
             //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-            document.getElementsByClassName('modal-body')[0].scrollTop=0;
-            window.scrollTo(0, 0);
+            //document.getElementsByClassName('modal-body')[0].scrollTop=0;
+            //window.scrollTo(0, 0);
         });
     },
 
@@ -80,6 +104,9 @@ methods: {
             }
         },function(response){
             //fail
+            if(response.status==422){
+                this.validationErrors = response.body;
+            }
             console.log('failed: ', response);
         });
     },
@@ -98,6 +125,9 @@ methods: {
             }
 
         },function(response){
+            if(response.status==422){
+                this.validationErrors = response.body;
+            }
             console.log('failed: ', response);
         });
     },

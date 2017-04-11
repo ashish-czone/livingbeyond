@@ -309,12 +309,12 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
         }
 
-        public function getInvestmentsByType(int $user_id, string $investment_type)
+        public function getInvestmentsByTypeWithPagination(int $user_id, string $investment_type)
         {
             $obj = $this->getDataByInvestmentType($investment_type)
                     ->where('investments.user_id', $user_id);
 
-            $result = $obj->get();
+            $result = $obj->paginate();
 
             return $result;
         }

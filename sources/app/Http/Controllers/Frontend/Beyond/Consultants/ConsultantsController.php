@@ -24,6 +24,12 @@ class ConsultantsController extends FrontendController
         return view('beyond.consultants.index', compact('bSection', 'serviceProviderTypes'));
     }
 
+    public function fetch()
+    {
+        $bSection = $this->_consultantService->getBSectionByUserIdWithPagination(Auth::user()->id);
+        return response()->json($bSection);
+    }
+
     public function save(ConsultantRequest $consultantRequest)
     {
         $data = (array) $consultantRequest->all();

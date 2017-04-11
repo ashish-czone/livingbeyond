@@ -28,6 +28,13 @@
             return view('beyond.finclosure.index', compact('financialAccounts','accountTypes'));
         }
 
+        public function fetch()
+        {
+            $financialAccounts = $this->_finclosureService->getAccountsListByUserIdWithPagination(Auth::user()->id);
+
+            return response()->json($financialAccounts);
+        }
+
         public function editFinclosure(FinancialAccount $financialAccount)
         {
             $account = $this->_finclosureService->getDetialsByFinancialAccountId($financialAccount->financial_account_id);

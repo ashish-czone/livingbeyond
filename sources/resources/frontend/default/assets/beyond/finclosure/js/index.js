@@ -5,7 +5,7 @@ var mixins = require('../../../theme/js/mixins/mixins');
 Vue.component('finclosure', {
     mixins: [mixins.gridMixin],
     template: "#finclosure-template",
-    props: ['modelList', 'updateUrl', 'deleteUrl', 'saveUrl', 'editUrl', 'accountTypes'],
+    props: ['fetchUrl', 'updateUrl', 'deleteUrl', 'saveUrl', 'editUrl', 'accountTypes'],
     data: function(){
         var defaultModel = function() {
             return {
@@ -33,13 +33,36 @@ Vue.component('finclosure', {
             errors: {},
             index:'',
             modalTitle:'',
-            message: ''
+            message: '',
+            laravelData: {},
+            modelList: [],
+            validationErrors: {}
         }
 //model.type: 'bank_account'
 },
 
+    created: function(){
+        this.getResults();
+    },
 
 methods:{
+
+    getResults: function(page) {
+
+        if (typeof page === 'undefined') {
+            page = 1;
+        }
+
+        // Using vue-resource as an example
+        this.$http.get(this.fetchUrl+'?page=' + page)
+            .then(response => {
+                return response.json();
+            }).then(data => {
+            this.modelList = data.data;
+            this.laravelData = data;
+        });
+    },
+
     callShowPopUp: function(){
         this.modalTitle = 'Add Account';
         this.showPopUp();
@@ -61,6 +84,7 @@ methods:{
     },//end of confirmDelete
 
     afterModelSet: function(data){
+        // set model values in case of edit
         //console.log('length: ', data.nominees.length);
         this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : this.defaultModel().nominees);
         this.$set(this.model, 'joint_account_holders', data.joint_account_holders.length ? data.joint_account_holders : this.defaultModel().joint_account_holders);
@@ -71,9 +95,6 @@ methods:{
 
     saveFinclosure(financial_account_id)
     {
-        this.model.nominees=this.ifContainsNullThenRemove('nominees', 'name');
-        this.model.joint_account_holders=this.ifContainsNullThenRemove('joint_account_holders', 'name');
-
         var url = financial_account_id ? this.routeUrl(this.updateUrl, {HOLDINGACCOUNT: financial_account_id}) : this.saveUrl;
         this.save(url);
     },

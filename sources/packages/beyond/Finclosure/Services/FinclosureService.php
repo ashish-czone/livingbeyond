@@ -64,6 +64,24 @@
             return $financial_accounts;
         }
 
+        public function getAccountsListByUserIdWithPagination($user_id)
+        {
+            $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE 	financial_accounts.type 
+ WHEN 'bank_account' THEN bank_accounts.name
+ WHEN 'demat_account' THEN demat_accounts.depository_participant
+ WHEN 'mutual_fund' THEN mutual_funds.organisation_name
+ WHEN 'locker' THEN lockers.bank_locker_agency
+ ELSE '' END as institution_name"))
+                ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->leftJoin('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                ->where('user_id', $user_id)
+                ->orderBy('updated_at', 'desc')
+                ->paginate();
+            return $financial_accounts;
+        }
+
         public function getDetialsByFinancialAccountId(int $financial_account_id)
         {
             $account = FinancialAccount::findOrFail($financial_account_id);

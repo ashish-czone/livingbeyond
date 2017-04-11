@@ -46,6 +46,10 @@
                 </tr>
                 </tbody>
             </table>
+            <div class="col-md-12">
+                <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
+            </div>
+
             <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
                 <div class="form-group">
                     <button type="button" class="btn btn-default"  @click="callShowPopUp">Add New</button>
@@ -68,7 +72,9 @@
                         </div>
 
                         <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle!='Delete Account'">
+                            <validation-errors :messages="validationErrors"></validation-errors>
                             <div class="row">
+
                                 <div class="col-md-12">
                                     <div class="row">
                                         <div class="col-md-12">
@@ -220,6 +226,7 @@
                    update-url= '<?php echo route("finclosure.update", "HOLDINGACCOUNT") ?>'
                     delete-url= '<?php echo route("finclosure.delete", "HOLDINGACCOUNT") ?>'
                     edit-url= '<?php echo route("finclosure.edit", "HOLDINGACCOUNT") ?>'
+                   fetch-url="{!! route('finclosure.fetch') !!}"
                     save-url= '<?php echo route("finclosure.save") ?>'
                    :account-types= '<?php echo json_encode($accountTypes)?>'
         ></finclosure>

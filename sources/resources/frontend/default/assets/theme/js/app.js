@@ -17,6 +17,7 @@ Vue.component('modal', {
 })
 
 Vue.component('pagination', require('laravel-vue-pagination'));
+
 //---
 require('../../beyond/documents/js/index');
 require('../../beyond/consultants/js/index');

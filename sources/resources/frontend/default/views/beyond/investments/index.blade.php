@@ -51,6 +51,7 @@
                 <tr v-if="modelList.length==0"><td colspan="7">Records Not Found</td></tr>
                 </tbody>
             </table>
+            <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
         </div>
         <!-------Pop up ---->
         <div class="col-md-9">
@@ -59,13 +60,7 @@
                 <div slot="body">
 
                     <form v-if="modalTitle!='Delete Investment'" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
-                        <div v-if="errors" class="col-md-12">
-                            <div v-for="(error,index) in errors">
-                                <p v-if="error" class="alert alert-danger"> @{{ error[0] }}
-                                    <a href="#" data-dismiss="alert" class="close">×</a>
-                                </p>
-                            </div>
-                        </div>
+                        <validation-errors :messages="validationErrors"></validation-errors>
 
                         <div class="row">
                             <div class="col-md-12">

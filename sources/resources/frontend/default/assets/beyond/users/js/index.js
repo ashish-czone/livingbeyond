@@ -6,7 +6,7 @@ Vue.component('userdetails',{
             delete_children: [],
             delete_confidants: [],
             errors: {},
-            user:this.userData
+            user:this.userData,
         };
     },
     created: function () {
@@ -87,8 +87,6 @@ Vue.component('userdetails',{
                     //this.errors = response.body;
                 }
                 //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-
-
             });
         }, // end of saveObject
 

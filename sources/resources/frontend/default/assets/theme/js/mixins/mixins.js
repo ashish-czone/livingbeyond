@@ -65,7 +65,7 @@ var gridMixin = {
                 //failed
                 console.log('failed => ',response);
                 if(response.status==422){
-                    //this.errors = response.body;
+                    this.validationErrors = response.body;
                 }
                 /*document.getElementsByClassName('modal-body')[0].scrollTop=0;
                 window.scrollTo(0, 0);*/
@@ -113,7 +113,7 @@ var gridMixin = {
                 {
                     this.message=response.body.message;
                     this.showModal = false;
-                    window.scrollTo(0, 0);
+                    //window.scrollTo(0, 0);
                     return true;
                 }
 

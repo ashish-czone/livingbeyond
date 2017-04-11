@@ -1,6 +1,6 @@
 Vue.component('documents', {
         template:'#documents-template',
-        props: ['path', 'shareUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'pagination'],
+        props: ['path', 'fetchUrl', 'shareUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'pagination'],
         data: function(){
             return {
                // path: '',
@@ -21,13 +21,16 @@ Vue.component('documents', {
                 share: {media_id:0, watermark:'',email:''},
                 previewImage:'',
                 laravelData: {},
-                documents: []
+                documents: [],
+                validationErrors: {}
+
             };
         },
         created: function(){
             //console.log(this.path);
             //console.log(this.documents);
             this.getResults();
+
         },
         methods:{
             getResults(page) {
@@ -36,7 +39,7 @@ Vue.component('documents', {
                 }
 
                 // Using vue-resource as an example
-                this.$http.get('documents/fetch?page=' + page)
+                this.$http.get(this.fetchUrl+'?page=' + page)
                     .then(response => {
                         return response.json();
                     }).then(data => {
@@ -67,7 +70,7 @@ Vue.component('documents', {
                 }, (response)=>{
                     //fail
                     if(response.status==422){
-                        this.errors=response.data;
+                        this.validationErrors=response.data;
                     }
                     console.log('fail: ', response);
                 });
@@ -124,7 +127,7 @@ Vue.component('documents', {
                     },(response)=>{
                         //failed
                         if(response.status==422){
-                            this.errors=response.data;
+                            this.validationErrors=response.data;
                         }
                         console.log('fail',response);
                     });
@@ -169,7 +172,7 @@ Vue.component('documents', {
                 },(response)=>{
                     //failed
                     if(response.status==422){
-                        this.errors=response.data;
+                        this.validationErrors=response.data;
                     }
                     console.log('fail',response);
                 });
@@ -211,12 +214,13 @@ Vue.component('documents', {
                             this.documents.push(response.body.document);
                             this.clearProps()
                         }
+
                     }
                 },function(response){
 
                     //  FAILED
                     if(response.status==422){
-                        this.errors=response.data;
+                        this.validationErrors=response.data;
                     }
 
                     console.log('error: ',response);

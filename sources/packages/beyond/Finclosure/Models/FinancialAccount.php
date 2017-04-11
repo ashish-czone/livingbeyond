@@ -9,6 +9,8 @@
         protected $primaryKey = 'financial_account_id';
         protected $fillable = ['user_id', 'account_number', 'holder_name', 'type'];
 
+        protected $perPage  =   15;
+
         const   PERMISSION_CAN_VIEW_FINCOSURES = 'finclosures.can_view_finclosure';
         const   PERMISSION_CAN_EDIT_FINCOSURES = 'finclosures.can_edit_finclosure';
         const   PERMISSION_CAN_ADD_FINCOSURES = 'finclosures.can_add_finclosure';

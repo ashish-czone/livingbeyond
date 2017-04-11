@@ -6,6 +6,8 @@
 
                Route::get('holding_accounts', ['as' => 'finclosure.index', 'uses' => 'Beyond\Finclosure\FinclosureController@index']);
 
+                Route::get('holding_accounts/fetch', ['as' => 'finclosure.fetch', 'uses' => 'Beyond\Finclosure\FinclosureController@fetch']);
+
                 Route::post('holding_accounts/store', ['as' => 'finclosure.save', 'uses' => 'Beyond\Finclosure\FinclosureController@saveFinclosure', 'middleware' => 'can:add,'.\Beyond\Finclosure\Models\FinancialAccount::class]);
 
 

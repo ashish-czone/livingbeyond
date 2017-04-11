@@ -70,13 +70,7 @@ Vue.http.interceptors.push(function(request, next) {
 
         // modify response
         if(response.status==422){
-            var messages = [];
-            for(var i in response.body){
-                messages.push({
-                    text: response.body[i][0]
-                });
-            }
-            eventBus.$emit('flashMessage', messages, 'danger');
+
         } else if (response.body.success){
 
             this.EventBus.$emit('flashMessage', [{
@@ -101,8 +95,8 @@ Vue.http.interceptors.push(function(request, next) {
             }], null);
         }
 
-        document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 : '';
-        window.scrollTo(0, 0);
+        //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 : '';
+        //window.scrollTo(0, 0);
     });
 });
 

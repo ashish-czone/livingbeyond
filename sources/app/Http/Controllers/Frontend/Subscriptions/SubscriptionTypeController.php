@@ -36,6 +36,14 @@ class SubscriptionTypeController extends FrontendController{
         return $subscriber ? view('subscriptions.subscriber', compact('subscriber')) : view('subscriptions.index', compact('subscriptionTypes', 'user'));
     }
 
+    public function subscribeOrRenew()
+    {
+        $user = \Auth::user();
+        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
+
+        return view('subscriptions.index', compact('subscriptionTypes', 'user'));
+    }
+
     public function store(SelectSubscriptionTypeRequest $selectSubscriptionTypeRequest){
 
         $userId = \Auth::id();

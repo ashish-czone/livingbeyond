@@ -6,6 +6,8 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
             Route::get('consultants', ['as' => 'consultant.index', 'uses' => 'Beyond\Consultants\ConsultantsController@index']);
 
+        Route::get('consultants/fetch', ['as' => 'consultant.fetch', 'uses' => 'Beyond\Consultants\ConsultantsController@fetch']);
+
             Route::post('consultants/store', ['as' => 'consultant.save', 'uses' => 'Beyond\Consultants\ConsultantsController@save', 'middleware' => 'can:add,'.\Beyond\Consultants\Models\Consultant::class]);
 
             Route::get('consultants/edit/{consultant}', ['as' => 'consultant.edit', 'uses' => 'Beyond\Consultants\ConsultantsController@edit', 'middleware' => 'can:edit,'.\Beyond\Consultants\Models\Consultant::class.',consultant']);

@@ -38,6 +38,11 @@
             return Consultant::where('user_id', $user_id)->get();
         }
 
+        public function getBSectionByUserIdWithPagination(int $user_id)
+        {
+            return Consultant::where('user_id', $user_id)->paginate();
+        }
+
         public function save(array $data)
         {
             $bSection = new Consultant();

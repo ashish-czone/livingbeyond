@@ -10,6 +10,8 @@
         protected $primaryKey = 'investment_id';
         protected $fillable = ['user_id', 'investment_type', 'notes'];
 
+        protected $perPage  =   15;
+
         const   PERMISSION_CAN_VIEW_INVESTMENTS = 'investments.can_view_investment';
         const   PERMISSION_CAN_EDIT_INVESTMENTS = 'investments.can_edit_investment';
         const   PERMISSION_CAN_ADD_INVESTMENTS = 'investments.can_add_investment';
