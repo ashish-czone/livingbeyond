@@ -82,7 +82,7 @@
             return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilogue', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
                     ->leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
                     ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
-                    ->where('media.uploadable_type', '=', Document::class);
+                    ->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"));
         }
 
         public function addDocument(array $data)
@@ -221,9 +221,16 @@
 
         public function getDocumentsOfUserWithPagination($userId){
 
-            return $this->getBaseQuery()
+            $documents  =   $this->getBaseQuery()
                 ->where('documents.owner_id', '=', $userId)
                 ->paginate();
+
+            foreach($documents as $document)
+            {
+                $document['meta_data'] = json_decode($document['meta_data']);
+            }
+
+            return $documents;
         }
 
         public function getDocuments($criteria = []){

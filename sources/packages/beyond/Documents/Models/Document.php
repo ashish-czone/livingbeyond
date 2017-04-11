@@ -12,6 +12,8 @@
         const PERMISSION_CAN_EDIT_DOCUMENTS   = 'documents.can_edit_documents';
         const PERMISSION_CAN_DELETE_DOCUMENTS = 'documents.can_delete_documents';
 
+        protected $perPage = 15;
+
         protected $primaryKey = 'document_id';
 
         protected $fillable = [ 'investment_id',

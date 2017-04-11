@@ -106,7 +106,7 @@ Vue.component('documents', {
                         {
                             this.message=response.body.message;
                             this.showModal = false;
-                            window.scrollTo(0, 0);
+                            //window.scrollTo(0, 0);
                             return true;
                         }
 
@@ -154,7 +154,7 @@ Vue.component('documents', {
                     {
                         this.message=response.body.message;
                         this.showModal = false;
-                        window.scrollTo(0, 0);
+                        //window.scrollTo(0, 0);
                         return true;
                     }
                     if(response.body.success==1)
@@ -194,7 +194,7 @@ Vue.component('documents', {
                     {
                         this.message=response.body.message;
                         this.showModal = false;
-                        window.scrollTo(0, 0);
+                        //window.scrollTo(0, 0);
                         return true;
                     }
 
