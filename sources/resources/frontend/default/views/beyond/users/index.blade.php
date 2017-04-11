@@ -25,14 +25,8 @@
             </section>
 
             <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
+                <validation-errors :messages="validationErrors"></validation-errors>
                 <fieldset class="padding-fieldset form-background">
-                    <div v-if="errors" class="row">
-                        <div v-for="(error,index) in errors">
-                            <p v-if="error" class="alert alert-danger"> @{{ error[0] }}
-                                <a href="#" data-dismiss="alert" class="close">×</a>
-                            </p>
-                        </div>
-                    </div>
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-12">
@@ -141,11 +135,13 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="col-md-offset-2 col-md-10">
+                                            <input type="radio" value="yes" v-model="user.confidants[index].notify_confidant" id="inputyes"/>
                                             <label class="radio-inline" for="inputyes">
-                                                <input type="radio" value="yes" name="radioy" v-model="user.confidants[index].notify_confidant" id="inputyes"/> Yes
+                                                Yes
                                             </label>
+                                            <input type="radio" value="no" v-model="user.confidants[index].notify_confidant" id="inputno"/>
                                             <label class="radio-inline" for="inputno">
-                                                <input type="radio" name="radioy" value="no" v-model="user.confidants[index].notify_confidant" id="inputno"/> No
+                                                No
                                             </label>
                                         </div>
                                     </div>

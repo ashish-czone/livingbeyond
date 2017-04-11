@@ -6,7 +6,8 @@ Vue.component('editprofile', {
         return {
             formData: new FormData(),
             errors: [],
-            previewImage:''
+            previewImage:'',
+            validationErrors:{}
         }
     },
     created: function () {
@@ -28,17 +29,15 @@ Vue.component('editprofile', {
                 if(response.body.success){
                     location.href = response.body.redirectUrl;
                 }else{
-                    this.$set(this, 'errors', response.body.message);
+                    this.$set(this, 'validationErrors', response.body.message);
                 }
 
             }, (response) => {
                 // error callback
                 if(response.status==422){
-                    //this.errors = response.body;
+                    this.validationErrors = response.body;
                 }
-                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-                //document.getElementsByClassName('modal-body')[0].scrollTop=0;
-                window.scrollTo(0, 0);
+
             });
 
         },

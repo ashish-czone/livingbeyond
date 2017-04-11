@@ -5,26 +5,31 @@ use App\Http\Controllers\FrontendController;
 use Czone\Core\Media\Services\MediaService;
 use Czone\Core\Users\Models\User;
 use Czone\Core\Users\Services\UserService;
+use Beyond\Users\Services\UserService as BeyondUserService;
 use Request;
 use Config;
 use Validator;
 use Czone\Core\Users\Events\BirthdayReminderEvent;
 use Illuminate\Support\Facades\Auth;
+use Czone\Core\Users\Requests\ProfileUpdate;
 
 class ProfileController extends FrontendController
 {
     protected $_mediaService;
     protected $_userService;
+    protected $_beyondUserService;
 
-    public function __construct(MediaService $mediaService, UserService $userService){
+    public function __construct(MediaService $mediaService, UserService $userService, BeyondUserService $beyondUserService){
         parent::__construct();
         $this->_mediaService = $mediaService;
         $this->_userService = $userService;
+        $this->_beyondUserService   =   $beyondUserService;
     }
 
     public function index(){
         $user = $this->_userService->getUserById(\Auth::id());
-        return view('core.users.myprofile', compact('user'));
+        $beyonduser = $this->_beyondUserService->getExtendedInfoById(\Auth::id());
+        return view('core.users.myprofile', compact('user', 'beyonduser'));
     }
 
     public function edit(){
@@ -37,9 +42,7 @@ class ProfileController extends FrontendController
         return view('core.users.edit_profile', compact('user'));
     }
 
-    public function update(){
-
-        $request = Request::all();
+    public function update(ProfileUpdate $request){
 
         //-----Saurabh
         $user = User::findOrFail($request['id']);

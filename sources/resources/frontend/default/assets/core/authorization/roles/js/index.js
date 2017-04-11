@@ -13,7 +13,8 @@ Vue.component('roles',{
             // array to hold form errors
             errors: [],
             selectedGroups: [],
-            modalTitle: ''
+            modalTitle: '',
+            validationErrors:{}
         }
     },
     methods: {
@@ -29,12 +30,12 @@ Vue.component('roles',{
                     this.role = {};
                     this.rolePermission = [];
                 }else{
-                    this.$set(this, 'errors', response.body.message);
+                    this.$set(this, 'validationErrors', response.body.message);
                 }
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.data);
+                this.$set(this, 'validationErrors', response.data);
             });
         },
         editRole: function(id, index){
@@ -51,12 +52,12 @@ Vue.component('roles',{
                     this.permissions = response.body.permissions;
                     this.rolePermission = response.body.rolePermission;
                 }else{
-                    this.$set(this, 'errors', response.body.message);
+                    this.$set(this, 'validationErrors', response.body.message);
                 }
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.data);
+                this.$set(this, 'validationErrors', response.data);
             });
 
         },
@@ -81,12 +82,12 @@ Vue.component('roles',{
                     }
 
                 }else{
-                    this.$set(this, 'errors', response.body.message);
+                    this.$set(this, 'validationErrors', response.body.message);
                 }
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.data);
+                this.$set(this, 'validationErrors', response.data);
             });
         },
         deleteConfirmation: function(index){
@@ -104,14 +105,14 @@ Vue.component('roles',{
                 if(response.body.success){
                     this.roles.splice(this.index, 1);
                 }else{
-                    this.$set(this, 'errors', response.body.message);
+                    this.$set(this, 'validationErrors', response.body.message);
                 }
                 this.showModal = false;
                 this.showDeleteModal = false;
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.data);
+                this.$set(this, 'validationErrors', response.data);
             });
         }
     }

@@ -52,6 +52,62 @@
                 <td colspan="3"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default pull-left">Update Profile</a></td>
             </tr>
         </table>
+
+              <table>
+                  <tr>
+                      <td>Revisit Interval</td>
+                      <td>{{ $beyonduser->revisit_interval }} Days</td>
+                  </tr>
+                  <tr>
+                      <td>Family Details</td>
+                      <td>Spouse: {{ $beyonduser->spouse }}<br/>
+                            Father: {{ $beyonduser->father }}<br/>
+                          Mother: {{ $beyonduser->mother }}
+                      </td>
+                  </tr>
+                  <tr>
+                      <td>Children</td>
+                      <td><?php $child='';
+                          if(!empty($beyonduser->children)){
+                              foreach ($beyonduser->children as $key=>$childd)
+                              {
+                                  $child    .=  ($key+1!=count($beyonduser->children))? $childd->child.', ' : $childd->child;
+                              }
+                          }
+
+                          echo $child;
+                          ?></td>
+                  </tr>
+                  <tr>
+                      <td>Confidants</td>
+                      <td><?php
+
+                                if(!empty($beyonduser->confidants)){
+                                    foreach ($beyonduser->confidants as $key=>$conf)
+                                    {?>
+                                      Name: <?php echo $conf->name ?><br/>
+                                        Email: <?php echo $conf->email ?><br/>
+                                        Address: <?php echo $conf->address ?><br/>
+                                        Phone: <?php echo $conf->phone ?><br/>
+
+                                        <?php if($key+1!=count($beyonduser->confidants)){ ?>
+                                        <br/>
+                                        <?php } ?>
+                                    <?php }
+                                }
+                        ?>
+                      </td>
+                  </tr>
+                  <tr>
+                      <td>Delivery Of Information Post Death</td>
+                      <td>{{ $beyonduser->deliver_info_post_death }}</td>
+                  </tr>
+                  <tr>
+                      <td></td>
+                      <td><a href="{!! route('user.index') !!}" class="btn btn-default pull-left">Update Details</a></td>
+                  </tr>
+
+              </table>
           </div>
       </div>
   </div>

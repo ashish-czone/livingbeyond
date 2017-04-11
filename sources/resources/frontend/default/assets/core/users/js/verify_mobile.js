@@ -5,7 +5,8 @@ Vue.component('otp', {
        return{
            message: '',
            // array to hold form errors
-           errors: []
+           errors: [],
+           validationErrors:{}
        }
     },
     methods: {
@@ -14,12 +15,12 @@ Vue.component('otp', {
                 if(response.body.success){
                     location.href = response.body.redirectUrl;
                 }else{
-                    this.$set(this, 'errors', response.data);
+                    this.$set(this, 'validationErrors', response.data);
                 }
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.body.message);
+                this.$set(this, 'validationErrors', response.body.message);
             })
         }
     }

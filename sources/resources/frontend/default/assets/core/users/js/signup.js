@@ -6,7 +6,8 @@ Vue.component('signup', {
             user: {},
             message: '',
             // array to hold form errors
-            errors: []
+            errors: [],
+            validationErrors:{}
         }
     },
     methods: {
@@ -19,16 +20,15 @@ Vue.component('signup', {
                     this.message = 'A verification link has been sent to your email, please check.';
                     //this.message = 'Registration successfull please login';
                 }else{
-                    this.$set(this, 'errors', response.data);
+                    this.$set(this, 'validationErrors', response.data);
                 }
 
             }, (response) => {
                 // error callback
                 if(response.status==422){
-                    //this.errors = response.body;
+                    this.validationErrors = response.body;
                 }
-                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-                window.scrollTo(0, 0);
+
             })
         }
     }

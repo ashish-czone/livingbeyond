@@ -5,7 +5,8 @@ Vue.component('login', {
         return {
             user: {},
             // array to hold form errors
-            errors: []
+            errors: [],
+            validationErrors:{}
         }
     },
     mounted() {
@@ -23,14 +24,12 @@ Vue.component('login', {
                 if(response.body.success){
                     location.href = response.body.redirect_url;
                 }else{
-                    //this.$set(this, 'errors', response.data);
+                    this.$set(this, 'validationErrors', response.data);
                 }
 
             }, (response) => {
                 // error callback
-                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-                //document.getElementsByClassName('modal-body')[0].scrollTop=0;
-                window.scrollTo(0, 0);
+                this.$set(this, 'validationErrors', response.data);
             })
         }
     }

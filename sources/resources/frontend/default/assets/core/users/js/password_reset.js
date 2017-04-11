@@ -5,7 +5,8 @@ Vue.component('resetpwd', {
         return {
             message: '',
             // array to hold form errors
-            errors: []
+            errors: [],
+            validationErrors:{}
         }
     },
     methods: {
@@ -20,7 +21,7 @@ Vue.component('resetpwd', {
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'errors', response.body.message);
+                this.$set(this, 'validationErrors', response.body.message);
             })
         }
     }

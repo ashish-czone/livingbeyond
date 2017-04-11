@@ -10,7 +10,6 @@
         ?>
 
         <div class="col-md-9" id="b_section">
-            <div v-if="message" class="alert alert-warning">@{{ message }}</div>
             <section class="form-heading">
                 <h4 class="text-center">CONSULTANTS</h4>
             </section>
@@ -66,11 +65,7 @@
                         <validation-errors :messages="validationErrors"></validation-errors>
                         <div class="row">
                             <div class="col-md-12">
-                                <div v-if="errors" class="col-md-12">
-                                    <div v-for="(error,index) in errors">
-                                        <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
-                                    </div>
-                                </div>
+
                                 <div class="form-group">
                                     <label class="control-label col-md-4" for="service_provider">Service Provider Type:</label>
                                     <div class="col-md-8">

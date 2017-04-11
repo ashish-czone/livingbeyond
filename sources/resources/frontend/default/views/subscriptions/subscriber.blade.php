@@ -33,7 +33,7 @@
 
                 <tr>
                     <th>
-                        Subscription Activation Date:
+                        Activation Date:
                     </th>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.starting_from) }}
@@ -42,7 +42,7 @@
 
                 <tr>
                     <th>
-                        Subscription Ending Date:
+                        Expiring Date:
                     </th>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.expiring_at) }}
@@ -51,10 +51,18 @@
 
                 <tr>
                     <th>
-                        Subscription Amount:
+                        Pan:
                     </th>
                     <td>
-                        @{{ subscriber.amount }}
+                        @{{ subscriber.pan }}
+                    </td>
+                </tr>
+                <tr>
+                    <th>
+                        Aadhaar:
+                    </th>
+                    <td>
+                        @{{ subscriber.aadhaar }}
                     </td>
                 </tr>
                 <?php if(isset($filesize) && isset($allowed_filesize)){ ?>
@@ -63,15 +71,15 @@
                         Storage Space Status:
                     </th>
                     <td>
-                        Allowed: {{ $allowed_filesize }} MB
-                        Occupied: {{ $filesize }}
+                        Allowed: {{ $allowed_filesize }} MB,
+                        Occupied: {{ $filesize }}MB,
                         Remaining: {{ $allowed_filesize-$filesize }} MB
                     </td>
                 </tr>
                 <?php } ?>
                 <tr>
                     <th>
-                        Renew Subscription:
+
                     </th>
                     <td>
                         <a class="btn btn-default" href="{!! route('subscriptions.createorrenew') !!}">Renew</a>

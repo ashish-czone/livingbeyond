@@ -71,25 +71,31 @@ Vue.http.interceptors.push(function(request, next) {
         // modify response
         if(response.status==422){
 
-        } else if (response.body.success){
-
-            this.EventBus.$emit('flashMessage', [{
-                text: 'Saved successfully'
-            }], 'success');
-
-        } else if(!response.body.success){
-
-            this.EventBus.$emit('flashMessage', [{
-                text: response.body.message ? response.body.message[0] : ''
-            }], 'danger');
-
         } else if(response.status==500){
 
             this.EventBus.$emit('flashMessage', [{
                 text: 'Internal server error'
             }], 'danger');
 
-        }else{
+        } else if (response.body.success){
+            // IF SUCCESS == 1
+            this.EventBus.$emit('flashMessage', [{
+                text: 'Saved successfully'
+            }], 'success');
+
+        } else if(!response.body.success){
+            // IF SUCCESS == 0
+            this.EventBus.$emit('flashMessage', [{
+                text: response.body.message ? response.body.message[0] : ''
+            }], 'danger');
+
+        } else if(response.body.message){
+            // FOR PERMISSION ERROR
+            this.EventBus.$emit('flashMessage', [{
+                text: response.body.message
+            }], 'warning');
+
+        } else {
             this.EventBus.$emit('flashMessage', [{
                 text: 'Something went wrong, please try again!'
             }], null);

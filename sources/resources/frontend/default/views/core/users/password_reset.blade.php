@@ -14,7 +14,7 @@
             <div>
 
                 <div v-if="user">
-                    <div>@{{ message }}</div>
+
                     <form method="POST" @submit.prevent="submit">
 
                         <div class="form-group">

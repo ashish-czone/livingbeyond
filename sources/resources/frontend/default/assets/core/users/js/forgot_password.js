@@ -6,7 +6,8 @@ Vue.component('forgotpwd',{
             user: {},
             message: '',
             // array to hold form errors
-            errors: []
+            errors: [],
+            validationErrors:{}
         }
     },
 
@@ -24,10 +25,9 @@ Vue.component('forgotpwd',{
                 // error callback
                 //this.$set(this, 'errors', response.body.message);
                 if(response.status==422){
-                    //this.errors = response.body;
+                    this.validationErrors = response.body;
                 }
-                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
-                window.scrollTo(0, 0);
+
             })
         }
     }

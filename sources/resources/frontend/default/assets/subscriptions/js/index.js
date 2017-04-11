@@ -4,7 +4,8 @@ Vue.component('subscription',{
     data:function() {
         return {
             // array to hold form errors
-            errors: {}
+            errors: {},
+            validationErrors: {},
         }
     },
     methods: {
@@ -14,17 +15,15 @@ Vue.component('subscription',{
                 if(response.body.success){
                     location.href = response.body.redirect_url;
                 }else{
-                    this.$set(this, 'errors', response.body);
+                    this.$set(this, 'validationErrors', response.body);
                 }
 
             }, (response) => {
                 // error callback
                 console.log('fail ',response);
                 if(response.status==422){
-                    this.$set(this, 'errors', response.body);
+                    this.$set(this, 'validationErrors', response.body);
                 }
-
-                window.scrollTo(0, 0);
             })
         }
     }

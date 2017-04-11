@@ -12,7 +12,7 @@ class UserRequest extends FormRequest{
         return [
             'revisit_interval'          =>  'required|numeric',
             'spouse'                    =>  'string|nullable',
-            'father'                    =>  'string|nullable',
+            'father'                    =>  'required|string|nullable',
             'mother'                    =>  'string|nullable',
             'children.*.child'          =>  'required|min:3|string',
             'confidants.*.name'         =>  'required|string|min:3',
@@ -51,6 +51,7 @@ class UserRequest extends FormRequest{
             'revisit_interval.numeric'  =>  'Revisit interval must be numeric',
             'spouse.string'     =>  'Spouse name must be string',
             'father.string' =>  'Father name must be string',
+            'father.required'   =>  'Father name is required',
             'mother.string' =>  'Mother name must be string',
 
         ];

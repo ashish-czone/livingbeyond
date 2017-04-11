@@ -1,13 +1,8 @@
 
 <div class="col-md-9" id="finclosure">
 
-    <div v-if="errors">
-        <div v-for="(error,index) in errors">
-            <p v-if="error"> {{ error[0] }}</p>
-        </div>
-    </div>
-
     <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure">
+        <validation-errors :messages="validationErrors"></validation-errors>
         <div class="col-md-12">
             <h3 class="heading">HOLDING ACCOUNTS</h3>
         </div>

@@ -7,6 +7,7 @@ Vue.component('userdetails',{
             delete_confidants: [],
             errors: {},
             user:this.userData,
+            validationErrors:{}
         };
     },
     created: function () {
@@ -84,7 +85,7 @@ Vue.component('userdetails',{
                 }
 
                 if(response.status==422){
-                    //this.errors = response.body;
+                    this.validationErrors = response.body;
                 }
                 //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
             });

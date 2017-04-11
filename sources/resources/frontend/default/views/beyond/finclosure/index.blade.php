@@ -10,7 +10,7 @@
         ?>
 
         <div class="col-md-9">
-            <div v-if="message" class="alert alert-warning">@{{ message }}</div>
+
             <section class="form-heading">
                 <h4 class="text-center">HOLDING ACCOUNTS</h4>
             </section>
@@ -64,12 +64,6 @@
                     <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
 
                     <div slot="body">
-
-                        <div v-if="errors">
-                            <div v-for="(error,index) in errors">
-                                <p v-if="error" class="alert alert-danger"> @{{ error[0] }} <a href="#" class="close" data-dismiss="alert">&times;</a></p>
-                            </div>
-                        </div>
 
                         <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle!='Delete Account'">
                             <validation-errors :messages="validationErrors"></validation-errors>

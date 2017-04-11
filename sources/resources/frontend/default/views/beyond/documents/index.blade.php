@@ -38,7 +38,6 @@
         ?>
 
         <div class="col-md-9">
-            <div v-if="message" class="alert alert-warning">@{{ message }}</div>
             <section class="form-heading">
                 <h4 class="text-center">Dox-e</h4>
             </section>
@@ -100,12 +99,6 @@
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
-
-                    <div v-if="errors" class="col-md-12">
-                        <div v-for="(error,index) in errors">
-                            <p v-if="error" class="alert alert-danger"> <a href="#" class="close" data-dismiss="alert">&times;</a>@{{ error[0] }}</p>
-                        </div>
-                    </div>
 
                     <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
                         <validation-errors :messages="validationErrors"></validation-errors>

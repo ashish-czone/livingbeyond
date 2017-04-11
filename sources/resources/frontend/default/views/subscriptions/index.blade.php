@@ -14,16 +14,11 @@
             </section>
 
             <form method="POST" @submit.prevent="subscribe" class="form-horizontal">
+                <validation-errors :messages="validationErrors"></validation-errors>
                 <fieldset class="padding-fieldset form-background">
-                    <div v-if="errors" class="row">
-                        <div v-for="(error,index) in errors">
-                            <p v-if="error" class="alert alert-danger"> @{{ error[0] }}
-                                <a href="#" data-dismiss="alert" class="close">×</a>
-                            </p>
-                        </div>
-                    </div>
                     <div class="row ">
                         <div class="col-md-offset-1 col-md-10">
+                         <!--
                             <div class="form-group">
                                 <label class="control-label col-md-3" for="name">Name:</label>
                                 <div class="col-md-9">
@@ -54,6 +49,8 @@
                                 <div class="col-md-9">
                                     <input class="form-control " id="dateofbirth" name="date_of_birth" placeholder="Date Of Birth:" type="date" v-model="user .date_of_birth"></div>
                             </div>
+
+                         -->
 
                             <div class="form-group">
                                 <label class="control-label col-md-3" for="pancardno">Pan Card No.:</label>
