@@ -219,6 +219,13 @@
                 ->get();
         }
 
+        public function getDocumentsOfUserWithPagination($userId){
+
+            return $this->getBaseQuery()
+                ->where('documents.owner_id', '=', $userId)
+                ->paginate();
+        }
+
         public function getDocuments($criteria = []){
             $query = $this->getBaseQuery();
 

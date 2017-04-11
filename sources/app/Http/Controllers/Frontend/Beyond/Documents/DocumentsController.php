@@ -26,14 +26,18 @@ class DocumentsController extends FrontendController
     {
 
         $documentTypes = $this->_documentService->getDocumentTypes();
-        $documents = $this->_documentService->getDocumentsOfUser(\Auth::id());
-        $mediaTypes = $this->_documentService->getSupportedMediaTypes();
-        foreach($documents as $document)
-        {
-            $document['meta_data'] = json_decode($document['meta_data']);
-        }
 
-        return view('beyond.documents.index', compact('documentTypes', 'documents', 'mediaTypes'));
+
+        $mediaTypes = $this->_documentService->getSupportedMediaTypes();
+
+
+        return view('beyond.documents.index', compact('documentTypes', 'documents', 'mediaTypes', 'docsPagination'));
+    }
+
+    public function fetch(){
+        $docsPagination = $this->_documentService->getDocumentsOfUserWithPagination(\Auth::id());
+
+        return response()->json($docsPagination);
     }
 
     public function share(Media $media, ShareRequest $request)

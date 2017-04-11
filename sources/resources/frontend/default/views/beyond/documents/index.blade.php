@@ -90,6 +90,7 @@
                 <tr v-if="documents.length==0"><td colspan="5">Records Not Found</td></tr>
                 </tbody>
             </table>
+            <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
         </div>
 
         <!--POPUP CODE START---->
@@ -245,7 +246,7 @@
                             edit-url="{!! route("documents.edit", "DOCUMENT") !!}'"
                             :document-types='<?php echo json_encode($documentTypes) ?>'
                             :image='<?php echo json_encode($mediaTypes) ?>'
-                            :documents='<?php echo json_encode($documents) ?>'
+
                     ></documents>
 
             </div>

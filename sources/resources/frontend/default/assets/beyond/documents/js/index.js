@@ -1,7 +1,6 @@
-
 Vue.component('documents', {
         template:'#documents-template',
-        props: ['path', 'documents', 'shareUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image'],
+        props: ['path', 'shareUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'pagination'],
         data: function(){
             return {
                // path: '',
@@ -20,15 +19,31 @@ Vue.component('documents', {
                // documentTypes: [],
                 //image: [],
                 share: {media_id:0, watermark:'',email:''},
-                previewImage:''
+                previewImage:'',
+                laravelData: {},
+                documents: []
             };
         },
         created: function(){
             //console.log(this.path);
             //console.log(this.documents);
-
+            this.getResults();
         },
         methods:{
+            getResults(page) {
+                if (typeof page === 'undefined') {
+                    page = 1;
+                }
+
+                // Using vue-resource as an example
+                this.$http.get('documents/fetch?page=' + page)
+                    .then(response => {
+                        return response.json();
+                    }).then(data => {
+                        this.documents = data.data;
+                        this.laravelData = data;
+                });
+            },
 
             shareIt: function(){
 
