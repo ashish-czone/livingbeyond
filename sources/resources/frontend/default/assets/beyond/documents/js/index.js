@@ -113,7 +113,7 @@ Vue.component('documents', {
                             return true;
                         }
 
-                        if(response.body.success==1)
+                        if(response.body.success)
                         {
                             this.document=response.body.document;
 

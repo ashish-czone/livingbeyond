@@ -79,14 +79,6 @@ var gridMixin = {
 
             this.index = index;
             this.$http.get(url).then((response) => {
-                //for handling any permission issue thrown by laravel
-                if(response.body.message)
-                {
-                    this.message=response.body.message;
-                    this.showModal = false;
-                    //window.scrollTo(0, 0);
-                    return true;
-                }
 
                 this.$set(this, 'model', response.body.data);
 

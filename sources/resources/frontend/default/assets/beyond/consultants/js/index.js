@@ -96,7 +96,7 @@ methods: {
         this.$http.get(url).then(function(response){
             //success
             console.log('success: ', response);
-            if(response.body.success==1)
+            if(response.body.success)
             {
                 this.obj = response.body.data;
                 this.modalTitle = 'Edit Consultant';

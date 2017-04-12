@@ -114,6 +114,8 @@ Vue.component('userdetails',{
                 //we need to add one empty confidant or children so that confidant add option enables
                 this.add_child();
             }
+
+            window.scrollTo(0, 0)
         }, // end of saveObject
 
     }// end of methods of vue instance

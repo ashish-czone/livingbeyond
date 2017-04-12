@@ -43,7 +43,7 @@ class ProfileController extends FrontendController
     }
 
     public function update(ProfileUpdate $request){
-
+        $request    =   $request->all();
         //-----Saurabh
         $user = User::findOrFail($request['id']);
 
