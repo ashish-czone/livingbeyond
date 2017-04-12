@@ -25,19 +25,19 @@
                   </div></div>
         <table class=" table table-bordered table-responsive">
             <tr>
-                <td>Name:</td>
+                <td>Name</td>
                 <td><?php echo $user->name; ?></td>
             </tr>
             <tr>
-                <td>Email:</td>
+                <td>Email</td>
                 <td><?php echo $user->email; ?></td>
             </tr>
             <tr>
-                <td>Mobile No:</td>
+                <td>Mobile No</td>
                 <td><?php echo $user->mobile; ?></td>
             </tr>
             <tr>
-                <td>Date Of Birth:</td>
+                <td>Date Of Birth</td>
                 <td><?php echo $user->date_of_birth ? date("d/m/Y",strtotime($user->date_of_birth)) : ''; ?></td>
             </tr>
             <tr>
@@ -53,7 +53,7 @@
             </tr>
         </table>
 
-              <table>
+              <table class=" table table-bordered table-responsive">
                   <tr>
                       <td>Revisit Interval</td>
                       <td>{{ $beyonduser->revisit_interval }} Days</td>
@@ -103,8 +103,8 @@
                       <td>{{ $beyonduser->deliver_info_post_death }}</td>
                   </tr>
                   <tr>
-                      <td></td>
-                      <td><a href="{!! route('user.index') !!}" class="btn btn-default pull-left">Update Details</a></td>
+                      <td colspan="2"><a href="{!! route('user.index') !!}" class="btn btn-default pull-left">Update Details</a></td>
+
                   </tr>
 
               </table>

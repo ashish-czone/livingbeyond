@@ -79,10 +79,10 @@ class DocumentsController extends FrontendController
         $document = $this->_documentService->getDocumentById($document->document_id);
         if($document)
         {
-            return response()->json(['success' => 1, 'document' => $document]);
+            return response()->json(['success' => 2, 'document' => $document]);
         }
 
-        return response()->json(['success' => 0, 'document' => 'Storage space exceed please check your subscription or contact admin !']);
+        return response()->json(['message' => 'Storage space exceed please check your subscription or contact admin !']);
     }
 
     public function update(Document $document, DocumentUpdateRequest $documentUpdateRequest)

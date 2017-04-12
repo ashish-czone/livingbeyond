@@ -34,6 +34,12 @@ require('../../core/users/js/signup');
 require('../../core/users/js/verify_mobile');
 require('../../core/authorization/roles/js/index');
 require('../../beyond/investments/js/index');
+
+
+new Vue({
+    el: '#globalmsg'
+});
+
 //
 // Vue.component('todo-item', {
 //     template: '<li>This is a todo</li>'

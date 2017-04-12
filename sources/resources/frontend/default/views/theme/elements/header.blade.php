@@ -115,8 +115,6 @@ $user_details = \Auth::user();
             </ul>
         </div>
     </div>
-
-
 </header>
 
 <!-- theme part ends here -->

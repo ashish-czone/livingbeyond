@@ -11,13 +11,23 @@ Vue.component('userdetails',{
         };
     },
     created: function () {
-        this.add_confidant();
-        this. add_child();
+        if(!this.user.confidants.length)
+        {
+            //we need to add one empty confidant or children so that confidant add option enables
+            this.add_confidant();
+
+        }
+        if(!this.user.children.length)
+        {
+            //we need to add one empty confidant or children so that confidant add option enables
+            this.add_child();
+        }
     },
     methods: {
         add_child: function(){
             var child = {user_id: this.user_id, child: ''};
             this.user.children.push(child);
+            console.log('child added ', child);
         }, // end of add child
 
         add_confidant: function(){
@@ -28,7 +38,7 @@ Vue.component('userdetails',{
         }, // end of add confidant method
 
         removeChild: function(id, index){
-            //console.log(id,' - ',index);
+            console.log(id,' - ',index);
             this.user.children.splice(index, 1);
 
             if(id)
@@ -59,7 +69,17 @@ Vue.component('userdetails',{
             {
                 for(ind in this.user.confidants){
                     if(this.user.confidants[ind].name=='' && this.user.confidants[ind].email=='' && this.user.confidants[ind].address=='' && this.user.confidants[ind].phone==''){
-                        this.user.confidants.splice(ind, 1);
+                        this.removeConfidant(this.user.confidants[ind].confidant_id, ind);
+                    }
+                }
+            }
+
+            //below loop removes empty children
+            if(this.user.children.length)
+            {
+                for(ind in this.user.children){
+                    if(this.user.children[ind].child==''){
+                        this.removeChild(this.user.children[ind].children_id, ind);
                     }
                 }
             }
@@ -70,25 +90,30 @@ Vue.component('userdetails',{
 
                 if(response.body.success == 1)
                 {
-                    this.user = response.body.user;
+                    this.$set(this, 'user', response.body.user);
+
                 }
 
             }, (response) => {
                 // FAILUARE
                 console.log("failed= ", response);
 
-                if(!this.user.confidants.length)
-                {
-                    //we need to add one empty confidant so that confidant add option enables
-                    this.add_confidant();
-                    this. add_child();
-                }
-
                 if(response.status==422){
                     this.validationErrors = response.body;
                 }
-                //console.log(document.getElementsByClassName('modal-body')[0].scrollTop);
             });
+
+            if(!this.user.confidants.length)
+            {
+                //we need to add one empty confidant or children so that confidant add option enables
+                this.add_confidant();
+
+            }
+            if(!this.user.children.length)
+            {
+                //we need to add one empty confidant or children so that confidant add option enables
+                this.add_child();
+            }
         }, // end of saveObject
 
     }// end of methods of vue instance

@@ -12,19 +12,20 @@ var gridMixin = {
             this.showModal=true;
         },
 
-        ifContainsNullThenRemove: function(obj, prop){
+        ifContainsNullThenRemove: function(obj, prop, propname, id){
             //takes an array of objects and remove prop which contains null
+            var tmp =   [];
                 if(obj instanceof Array)
                 {
                     for(inner in obj)
                     {
-                        if(!obj[inner][prop])
+                        if(obj[inner][prop])
                         {
-                            obj.splice(inner, 1);
+                           tmp.push(obj[inner])
                         }
                     }
                 }
-                return obj;
+                return tmp;
         },
 
         save: function(url, obj){
@@ -139,7 +140,7 @@ var gridMixin = {
                 this.model[property].push(valueToPush);
             }
 
-        }, //end of addJointAccount
+        }, //end of add
 
         removeRow: function (id, index, property) {
 
@@ -149,7 +150,7 @@ var gridMixin = {
                 this.model['delete_'+property].push(id);
             }
 
-        } // end of removeJointAccount
+        } // end of remove
 
     }
 };

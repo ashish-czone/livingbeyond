@@ -70,20 +70,21 @@ Vue.http.interceptors.push(function(request, next) {
 
         // modify response
         if(response.status==422){
-
+            document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
         } else if(response.status==500){
 
             this.EventBus.$emit('flashMessage', [{
                 text: 'Internal server error'
             }], 'danger');
 
-        } else if (response.body.success){
+        } else if (response.body.success==1){
             // IF SUCCESS == 1
+            console.log('utility js');
             this.EventBus.$emit('flashMessage', [{
                 text: 'Saved successfully'
             }], 'success');
 
-        } else if(!response.body.success){
+        } else if(response.body.success==0){
             // IF SUCCESS == 0
             this.EventBus.$emit('flashMessage', [{
                 text: response.body.message ? response.body.message[0] : ''
@@ -96,9 +97,9 @@ Vue.http.interceptors.push(function(request, next) {
             }], 'warning');
 
         } else {
-            this.EventBus.$emit('flashMessage', [{
+            /*this.EventBus.$emit('flashMessage', [{
                 text: 'Something went wrong, please try again!'
-            }], null);
+            }], null);*/
         }
 
         //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 : '';

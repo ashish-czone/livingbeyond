@@ -51,7 +51,7 @@
         public function edit(Investment $investment_id)
         {
             $result = $this->_invetmentService->getInvestmentById(\Auth::id(), $investment_id->investment_id);
-            return response()->json(['success' => 1, 'data' => $result]);
+            return response()->json(['success' => 2, 'data' => $result]);
         }
 
         public function save(InvestmentRequest $investmentRequest)

@@ -41,7 +41,7 @@ class ConsultantsController extends FrontendController
     public function edit(Consultant $consultant)
     {
         $bSection = $this->_consultantService->getBSectionById($consultant->consultant_id);
-        return response()->json(['success' => 1, 'data' => $bSection]);
+        return response()->json(['success' => 2, 'data' => $bSection]);
     }
 
     public function update(Consultant $consultant, ConsultantRequest $consultantRequest)

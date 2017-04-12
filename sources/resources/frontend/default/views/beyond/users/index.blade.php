@@ -69,9 +69,9 @@
                                                 <div class="input-group">
                                                     <input type="text" v-model="user.children[index].child" class="form-control form-add" placeholder="Child Name:"/>
                                                     <span class="input-group-btn">
-                                                <button v-if="index!=0" type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button>
+                                                <button v-if="index!=(user.children.length-1)" type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button>
 
-                                                <button v-if="index==0" @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                <button v-if="index==(user.children.length-1)" @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                             </span>
                                                 </div>
                                         </div>
@@ -206,7 +206,7 @@
 @section('script')
 
 <script>
-    new Vue({
+ var app    =  new Vue({
         el:"#user-details-grid",
     });
 </script>
