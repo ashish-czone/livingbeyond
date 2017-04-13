@@ -52,7 +52,7 @@
                 <td colspan="3"><a href="<?php echo route('myProfile.edit') ?>" class="btn btn-default pull-left">Update Profile</a></td>
             </tr>
         </table>
-
+              <?php  if($beyonduser->revisit_interval) { ?>
               <table class=" table table-bordered table-responsive">
                   <tr>
                       <th>Revisit Interval</th>
@@ -108,6 +108,8 @@
                   </tr>
 
               </table>
+              <?php } ?>
+
           </div>
       </div>
   </div>
