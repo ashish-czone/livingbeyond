@@ -43,6 +43,8 @@ class RemoveWatermarksDir extends Command
         {
             Storage::deleteDirectory('public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$dir);
         }
+
+        mail('saurabh.sri@czonetechnologies.com', 'Living', 'remove dir');
         //$this->line();
     }
 }

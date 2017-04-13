@@ -49,6 +49,7 @@ class SubscriptionExpiring extends Command{
 
         UserRole::whereIn('user_id', $subscribers)
                             ->delete();
+        mail('saurabh.sri@czonetechnologies.com', 'Living', 'subscription');
 
         //$this->line(json_encode($subscribers));
     }
