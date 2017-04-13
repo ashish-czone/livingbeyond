@@ -49,7 +49,7 @@ class SubscriptionExpiring extends Command{
 
         UserRole::whereIn('user_id', $subscribers)
                             ->delete();
-        mail('saurabh.sri@czonetechnologies.com', 'Living', 'subscription');
+        File::append('/home/livingb3/public_html/cron.txt', date("H:i:s").' expiration dir\n');
 
         //$this->line(json_encode($subscribers));
     }

@@ -44,7 +44,7 @@ class RemoveWatermarksDir extends Command
             Storage::deleteDirectory('public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$dir);
         }
 
-        mail('saurabh.sri@czonetechnologies.com', 'Living', 'remove dir');
+        File::append('/home/livingb3/public_html/cron.txt', date("H:i:s").' expiration dir\n');
         //$this->line();
     }
 }
