@@ -192,8 +192,8 @@
                         </div>
                         <!-----------------END NOTES-------------->
                         <div class="col-md-offset-3 col-md-4">
-                            <div class="form-group margin-top" v-if="model.investment_type!=''">
-                                <button type="submit" class="btn btn-default">Submit</button>
+                            <div class="form-group margin-top">
+                                <button type="submit" v-if="model.investment_type!=''" class="btn btn-default">Submit</button>
                                 <button type="button" @click="showModal=false; reset()" class="btn btn-default cancle-button">Cancel</button>
                             </div>
                         </div>

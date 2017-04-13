@@ -25,8 +25,6 @@
                         <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.code">
 
                     </div>
-
-                    <button type="submit" class="btn btn-default">Submit</button>
                     <div class="form-group">
                         <div class="col-md-3">
                             <button type="submit" class="btn btn-default btn-block">Submit</button>
