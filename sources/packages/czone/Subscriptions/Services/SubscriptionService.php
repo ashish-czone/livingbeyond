@@ -132,6 +132,8 @@ class SubscriptionService{
             $remaining = $remaining->remaining ? $remaining->remaining : NULL;
         }
 
+
+
         $subscriptionType = SubscriptionType::findOrFail($subscription_type_id);
         $durationType = $subscriptionType->duration_type;
         $duration = $subscriptionType->duration;
@@ -148,7 +150,7 @@ class SubscriptionService{
                 $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration days", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration days"));
         }
 
-        return date(Subscription::DATE_FORMAT,(strtotime ( '-1 day' , strtotime ( $expiringAt) ) ));
+        return date(Subscription::DATE_FORMAT,(strtotime ($expiringAt)));
     }
 
     protected function createInvoice($userId, $subscription){

@@ -30,7 +30,8 @@ class AuthorizationService
                         ->where('alias', $role_alias)
                         ->firstOrFail();
 
-        $assign =   new UserRole();
+        $assign =   UserRole::where('user_id', $user_id)->where('role_id', $role->role_id)->first() ? UserRole::where('user_id', $user_id)->where('role_id', $role->role_id)->orderBy('created_at', 'desc')->first() :  new UserRole();
+
         $assign->role_id    =   $role->role_id;
         $assign->user_id    =   $user_id;
         $assign->save();
