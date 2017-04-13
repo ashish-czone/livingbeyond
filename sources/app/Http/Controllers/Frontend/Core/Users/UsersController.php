@@ -61,7 +61,6 @@ class UsersController extends FrontendController
                 $errorMessage = 'Email not found.';
             }
             $response = ['success' => 0, 'message' => [$errorMessage]];
-
         }
 
         return response()->json($response);

@@ -171,14 +171,15 @@
 
         }
 
+
         private function canUploadThisMedia(int $user_id, $file)
         {
             $filesize = $file->getClientSize();
 
             $size   =   $this->getSizeOfUserDocuments($user_id);
             $occupied   =   $size['occupied']+round(($filesize/1024)/1024, 2);
-            $allowed    =   $size['allowed'];
-            return ($allowed > $occupied);
+
+            return ($size['allowed'] > $occupied);
         }
 
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){

@@ -81,7 +81,7 @@ Vue.http.interceptors.push(function(request, next) {
             // IF SUCCESS == 1
             console.log('utility js');
             this.EventBus.$emit('flashMessage', [{
-                text: 'Saved successfully'
+                text: 'Completed successfully'
             }], 'success');
 
         } else if(response.body.success==0){
@@ -95,6 +95,8 @@ Vue.http.interceptors.push(function(request, next) {
             this.EventBus.$emit('flashMessage', [{
                 text: response.body.message
             }], 'warning');
+
+            window.scrollTo(0, 0);
 
         } else {
             /*this.EventBus.$emit('flashMessage', [{

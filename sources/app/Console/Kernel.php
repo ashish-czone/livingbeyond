@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use Czone\Subscriptions\Console\Commands\SubscriptionExpiring;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -32,6 +33,8 @@ class Kernel extends ConsoleKernel
 
         $schedule->command(BirthdayReminder::class, ['--force'])
             ->daily();
+
+        $schedule->command(SubscriptionExpiring::class)->dailyAt("04:00");
     }
 
     /**

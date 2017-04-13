@@ -24,12 +24,17 @@ Vue.component('login', {
                 if(response.body.success){
                     location.href = response.body.redirect_url;
                 }else{
-                    this.$set(this, 'validationErrors', response.data);
+                    if(response.status==422){
+                        this.$set(this, 'validationErrors', response.data);
+                    }
                 }
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'validationErrors', response.data);
+                if(response.status==422){
+                    this.$set(this, 'validationErrors', response.data);
+                }
+
             })
         }
     }

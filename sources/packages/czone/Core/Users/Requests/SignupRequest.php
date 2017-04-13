@@ -28,7 +28,7 @@ class SignupRequest extends FormRequest{
             'email.required' => "Please enter Email.",
             'email.email' => "Please enter valid Email",
             'email.unique'  =>  'This email is already registered',
-            'mobile.required' => "Mobile is required",
+            'mobile.required' => "Please enter Mobile",
             'mobile.regex' => "Please enter valid Mobile",
             'password.required' => 'Please enter Password',
             'password.min'  =>  'Password must be 5 character long',

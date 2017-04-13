@@ -12,15 +12,16 @@ Vue.component('signup', {
     },
     methods: {
         signup: function () {
-            this.errors={};
+            this.validationErrors ={};
             this.$http.post(this.url, this.user).then( (response) => {
 
                 if(response.body.success){
                     this.user = {};
-                    this.message = 'A verification link has been sent to your email, please check.';
                     //this.message = 'Registration successfull please login';
                 }else{
-                    this.$set(this, 'validationErrors', response.data);
+                    if(response.status==422){
+                        this.validationErrors = response.body;
+                    }
                 }
 
             }, (response) => {

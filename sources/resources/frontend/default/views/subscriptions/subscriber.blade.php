@@ -12,7 +12,7 @@
             <section class="form-heading">
                 <h4 class="text-center">Subscription Details</h4>
             </section>
-            <table>
+            <table class="table table-bordered table-responsive">
                 <tr>
                     <th>
                         Subscription ID :

@@ -33,7 +33,7 @@ Vue.component('flash-message', {
             if(type == 'success'){
                 setTimeout(
                     () => this.remove(),
-                    25000
+                    2500
                 )
             }
 

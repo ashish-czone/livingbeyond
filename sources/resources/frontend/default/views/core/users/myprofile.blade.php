@@ -25,25 +25,25 @@
                   </div></div>
         <table class=" table table-bordered table-responsive">
             <tr>
-                <td>Name</td>
+                <th>Name</th>
                 <td><?php echo $user->name; ?></td>
             </tr>
             <tr>
-                <td>Email</td>
+                <th>Email</th>
                 <td><?php echo $user->email; ?></td>
             </tr>
             <tr>
-                <td>Mobile No</td>
+                <th>Mobile No</th>
                 <td><?php echo $user->mobile; ?></td>
             </tr>
             <tr>
-                <td>Date Of Birth</td>
+                <th>Date Of Birth</th>
                 <td><?php echo $user->date_of_birth ? date("d/m/Y",strtotime($user->date_of_birth)) : ''; ?></td>
             </tr>
             <tr>
-                <td>
+                <th>
                     Profile Pic
-                </td>
+                </th>
                 <td>
                     <?php if($user->profile_pic){ ?><img width="150" src="<?php echo asset("/storage").'/'.$user->profile_pic; ?>" /><?php } ?>
                 </td>
@@ -55,18 +55,18 @@
 
               <table class=" table table-bordered table-responsive">
                   <tr>
-                      <td>Revisit Interval</td>
+                      <th>Revisit Interval</th>
                       <td>{{ $beyonduser->revisit_interval }} Days</td>
                   </tr>
                   <tr>
-                      <td>Family Details</td>
+                      <th>Family Details</th>
                       <td>Spouse: {{ $beyonduser->spouse }}<br/>
                             Father: {{ $beyonduser->father }}<br/>
                           Mother: {{ $beyonduser->mother }}
                       </td>
                   </tr>
                   <tr>
-                      <td>Children</td>
+                      <th>Children</th>
                       <td><?php $child='';
                           if(!empty($beyonduser->children)){
                               foreach ($beyonduser->children as $key=>$childd)
@@ -79,7 +79,7 @@
                           ?></td>
                   </tr>
                   <tr>
-                      <td>Confidants</td>
+                      <th>Confidants</th>
                       <td><?php
 
                                 if(!empty($beyonduser->confidants)){
@@ -99,7 +99,7 @@
                       </td>
                   </tr>
                   <tr>
-                      <td>Delivery Of Information Post Death</td>
+                      <th>Delivery Of Information Post Death</th>
                       <td>{{ $beyonduser->deliver_info_post_death }}</td>
                   </tr>
                   <tr>

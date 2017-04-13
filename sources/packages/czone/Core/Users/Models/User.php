@@ -59,7 +59,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
                 $results = ['status' => 'error', 'message' => "We sent a activation link to this email, please complete the registration so that you can login. If you did not receive it please check your junk folder."];
             }
         }else{
-            $results = ['status' => 'error', 'message' => "Email wasn't found."];
+            $results = ['status' => 'error', 'message' => "Email not found."];
         }
         return $results;
     }

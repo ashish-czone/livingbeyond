@@ -271,6 +271,7 @@ Vue.component('documents', {
                 index:''
                 this.modalTitle=''
                 this.message=''
+                this.previewImage=''
             }// end of clearprops
         }//end of methods
     });
