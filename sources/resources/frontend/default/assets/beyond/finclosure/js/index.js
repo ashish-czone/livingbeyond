@@ -96,7 +96,7 @@ methods:{
     saveFinclosure(financial_account_id)
     {
         this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name', 'nominees', 'nominee_id'));
-        this.$set(this.model, 'joint_account_holders', this.ifContainsNullThenRemove(this.model.nominees, 'name', 'joint_account_id'));
+        this.$set(this.model, 'joint_account_holders', this.ifContainsNullThenRemove(this.model.joint_account_holders, 'name', 'joint_account_id'));
 
         var url = financial_account_id ? this.routeUrl(this.updateUrl, {HOLDINGACCOUNT: financial_account_id}) : this.saveUrl;
         this.save(url);
