@@ -117,7 +117,7 @@
             $ext = json_decode($media->meta_data);
 
             if(!Storage::exists('/public/uploads/'.date('d_m_Y'))) {
-                Storage::makeDirectory('/public/uploads/'.date('d_m_Y'));
+                Storage::makeDirectory('/public/uploads/'.date('d_m_Y'), );
             }
 
             $filename = time().'_watermark';
