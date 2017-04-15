@@ -69,7 +69,7 @@ methods:{
     },
 
     editAccount: function (params, index) {
-        validationErrors={};
+        this.validationErrors={};
         //this.model.;
         this.edit(this.editUrl, params, index);
 
@@ -95,7 +95,7 @@ methods:{
 
     saveFinclosure(financial_account_id)
     {
-        validationErrors={};
+        this.validationErrors={};
         this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name', 'nominees', 'nominee_id'));
         this.$set(this.model, 'joint_account_holders', this.ifContainsNullThenRemove(this.model.joint_account_holders, 'name', 'joint_account_id'));
 

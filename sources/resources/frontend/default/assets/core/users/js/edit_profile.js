@@ -18,6 +18,7 @@ Vue.component('editprofile', {
 
     methods: {
         editProfile: function(){
+            this.validationErrors={};
             /*for(var i in this.user){
              this.formData.append(i, this.user[i]);
                 console.log('key: ', i);

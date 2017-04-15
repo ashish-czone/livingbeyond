@@ -10,7 +10,7 @@ Vue.component('subscription',{
     },
     methods: {
         subscribe: function () {
-            validationErrors={};
+            this.validationErrors={};
             this.user.tnc   =  this.user.tnc ? this.user.tnc : null;
             this.$http.post(this.url, this.user).then( (response) => {
                 console.log(response);

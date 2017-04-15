@@ -173,7 +173,7 @@ Vue.component('investments', {
         },
 
         saveInvestment: function(investment_id){
-            validationErrors={};
+            this.validationErrors={};
             if(this.model.investment_type)
             {
                 url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
@@ -264,7 +264,7 @@ Vue.component('investments', {
         },
 
         editInvestment: function(params, index){
-            validationErrors={};
+            this.validationErrors={};
             this.modalTitle = 'Edit Investment';
             this.edit(this.editUrl, params, index);
         },

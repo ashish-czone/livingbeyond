@@ -49,7 +49,7 @@ Vue.component('userdetails',{
         }, // removeConfidant
 
         saveObject: function(){
-            validationErrors={}
+            this.validationErrors={};
 
             this.user.delete_children = this.delete_children;
             this.user.delete_confidants = this.delete_confidants;
