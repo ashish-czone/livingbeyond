@@ -11993,6 +11993,7 @@ Vue.component('subscription',{
         subscribe: function () {
             var this$1 = this;
 
+            this.user.tnc   =  this.user.tnc ? this.user.tnc : null;
             this.$http.post(this.url, this.user).then( function (response) {
                 console.log(response);
                 if(response.body.success){
