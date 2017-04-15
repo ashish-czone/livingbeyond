@@ -11,6 +11,7 @@ Vue.component('otp', {
     },
     methods: {
         submit: function () {
+            this.validationErrors={};
             this.$http.post(this.url, this.user).then( (response) => {
                 if(response.body.success){
                     location.href = response.body.redirectUrl;

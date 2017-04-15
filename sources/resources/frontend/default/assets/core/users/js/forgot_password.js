@@ -13,6 +13,7 @@ Vue.component('forgotpwd',{
 
     methods: {
         submit: function () {
+            this.validationErrors={};
             this.$http.post(this.url, this.user).then( (response) => {
                 if(response.body.success){
                     this.user = {};
