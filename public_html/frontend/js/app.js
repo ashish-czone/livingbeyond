@@ -21622,7 +21622,7 @@ Vue.component('flash-message', {
 /* 30 */
 /***/ function(module, exports) {
 
-Vue.component('flash-message', {
+Vue.component('pagination', {
 	props: {
 		data: {
 			type: Object,

@@ -4980,7 +4980,7 @@ Vue.component('flash-message', {
 /* 23 */
 /***/ function(module, exports) {
 
-Vue.component('flash-message', {
+Vue.component('pagination', {
 	props: {
 		data: {
 			type: Object,
