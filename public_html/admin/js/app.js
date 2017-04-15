@@ -61,7 +61,7 @@
 /******/ 	__webpack_require__.p = "";
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 31);
+/******/ 	return __webpack_require__(__webpack_require__.s = 32);
 /******/ })
 /************************************************************************/
 /******/ ([
@@ -1055,7 +1055,7 @@ Vue.component('subscriptiontypes', {
 /***/ function(module, exports, __webpack_require__) {
 
 
-window._ = __webpack_require__(26);
+window._ = __webpack_require__(27);
 
 /**
  * We'll load jQuery and the Bootstrap jQuery plugin which provides support
@@ -1063,7 +1063,7 @@ window._ = __webpack_require__(26);
  * code may be modified to fit the specific needs of your application.
  */
 
-window.$ = window.jQuery = __webpack_require__(25);
+window.$ = window.jQuery = __webpack_require__(26);
 __webpack_require__(16);
 //require('../../../../node_modules/jquery-form/jquery.form');
 
@@ -1074,8 +1074,8 @@ __webpack_require__(16);
  * and simple, leaving you to focus on building your next great project.
  */
 
-window.Vue = __webpack_require__(28);
-__webpack_require__(27);
+window.Vue = __webpack_require__(29);
+__webpack_require__(28);
 /**
  * We'll register a HTTP interceptor to attach the "CSRF" header to each of
  * the outgoing requests issued by this application. The CSRF middleware
@@ -1212,9 +1212,10 @@ __webpack_require__(21);
 /* 15 */
 /***/ function(module, exports, __webpack_require__) {
 
-__webpack_require__(23);
-__webpack_require__(22);
 __webpack_require__(24);
+__webpack_require__(22);
+__webpack_require__(25);
+__webpack_require__(23);
 
 
 /***/ },
@@ -4979,6 +4980,67 @@ Vue.component('flash-message', {
 /* 23 */
 /***/ function(module, exports) {
 
+Vue.component('flash-message', {
+	props: {
+		data: {
+			type: Object,
+			default: function default$1() {
+				return {
+					current_page: 1,
+					data: [],
+					from: 1,
+					last_page: 1,
+					next_page_url: null,
+					per_page: 10,
+					prev_page_url: null,
+					to: 1,
+					total: 0,
+				}
+			}
+		},
+		limit: {
+			type: Number,
+			default: 0
+		}
+	},
+
+	template: "\n\t<ul class=\"pagination\" v-if=\"data.total > data.per_page\">\n\t\t<li v-if=\"data.prev_page_url\">\n\t\t\t<a href=\"#\" aria-label=\"Previous\" @click.prevent=\"selectPage(--data.current_page)\"><span aria-hidden=\"true\">&laquo;</span></a>\n\t\t</li>\n\t\t<li v-for=\"n in getPages()\" :class=\"{ 'active': n == data.current_page }\"><a href=\"#\" @click.prevent=\"selectPage(n)\">{{ n }}</a></li>\n\t\t<li v-if=\"data.next_page_url\">\n\t\t\t<a href=\"#\" aria-label=\"Next\" @click.prevent=\"selectPage(++data.current_page)\"><span aria-hidden=\"true\">&raquo;</span></a>\n\t\t</li>\n\t</ul>",
+
+	methods: {
+		selectPage: function selectPage(page) {
+			this.$emit('pagination-change-page', page);
+		},
+		getPages: function getPages() {
+			if (this.limit === -1) {
+				return 0;
+			}
+			
+			if (this.limit === 0) {
+				return this.data.last_page;
+			}
+
+        	var start = this.data.current_page - this.limit,
+        	    end   = this.data.current_page + this.limit + 1,
+        	    pages = [],
+        	    index;
+
+        	start = start < 1 ? 1 : start;
+        	end   = end >= this.data.last_page ? this.data.last_page + 1 : end;
+
+        	for (index = start; index < end; index++) {
+        		pages.push(index);
+        	}
+
+        	return pages;
+		}
+	}
+})
+
+
+/***/ },
+/* 24 */
+/***/ function(module, exports) {
+
 Vue.prototype.routeUrl = function(url, replacements){
 
     url = url.replace(/\w+/g, function(all) { return replacements[all] || all; });
@@ -5094,7 +5156,7 @@ Vue.http.interceptors.push(function(request, next) {
 
 
 /***/ },
-/* 24 */
+/* 25 */
 /***/ function(module, exports) {
 
 Vue.component('validation-errors', {
@@ -5123,7 +5185,7 @@ Vue.component('validation-errors', {
 })
 
 /***/ },
-/* 25 */
+/* 26 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
@@ -15349,7 +15411,7 @@ return jQuery;
 
 
 /***/ },
-/* 26 */
+/* 27 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(global, module) {var __WEBPACK_AMD_DEFINE_RESULT__;/**
@@ -32437,10 +32499,10 @@ return jQuery;
   }
 }.call(this));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(0), __webpack_require__(29)(module)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(0), __webpack_require__(30)(module)))
 
 /***/ },
-/* 27 */
+/* 28 */
 /***/ function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -33521,7 +33583,7 @@ var xhrClient = function (request) {
 
 var nodeClient = function (request) {
 
-    var client = __webpack_require__(30);
+    var client = __webpack_require__(31);
 
     return new PromiseObj(function (resolve) {
 
@@ -33975,7 +34037,7 @@ module.exports = plugin;
 
 
 /***/ },
-/* 28 */
+/* 29 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(global) {/*!
@@ -43225,7 +43287,7 @@ return Vue$3;
 /* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(0)))
 
 /***/ },
-/* 29 */
+/* 30 */
 /***/ function(module, exports) {
 
 module.exports = function(module) {
@@ -43251,13 +43313,13 @@ module.exports = function(module) {
 
 
 /***/ },
-/* 30 */
+/* 31 */
 /***/ function(module, exports) {
 
 /* (ignored) */
 
 /***/ },
-/* 31 */
+/* 32 */
 /***/ function(module, exports, __webpack_require__) {
 
 
