@@ -34,12 +34,12 @@
                                 <label class="control-label col-md-4">Subscription :</label>
                                 <div class="col-md-8" style="margin-top:7px;">
                                     <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">
-                                                               <input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
-                                                    <span> @{{ subscriptionType.title }}</span>
-                                                    <span>Rs. @{{ subscriptionType.amount }}</span>
+                                        <input v-bind:id="'type'+index" name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
+                                        <label v-bind:for="'type'+index">@{{ subscriptionType.title }} Rs. @{{ subscriptionType.amount }}</label>
                                     </div>
                                 </div>
                             </div>
+
 
                             <div class="form-group">
                                 <label class="control-label col-md-4">Terms & Conditions :</label>
