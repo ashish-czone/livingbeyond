@@ -103,8 +103,8 @@ Vue.http.interceptors.push(function(request, next) {
                 text: 'Something went wrong, please try again!'
             }], null);*/
         }
-        document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
-        //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
+        //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
+        document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
     });
 });
 

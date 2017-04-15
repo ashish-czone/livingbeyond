@@ -5146,8 +5146,8 @@ Vue.http.interceptors.push(function(request, next) {
                 text: 'Something went wrong, please try again!'
             }], null);*/
         }
-        document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
-        //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
+        //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
+        document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
     });
 });
 
@@ -5160,7 +5160,7 @@ Vue.http.interceptors.push(function(request, next) {
 
 Vue.component('validation-errors', {
 //    name: 'flash-message',
-    template: "\n<div v-if=\"Object.keys(messages).length > 0 && show\" class=\"validation-errors\" role=\"alert\" transition=\"fade\">\n     <button type=\"button\" class=\"close\" @click=\"remove()\">\n        <span aria-hidden=\"true\">&times;</span>\n     </button>\n    <div v-for=\"message in messages\">\n       <div v-for=\"error in message\">\n        {{error}}\n        </div>\n        \n    </div>\n</div>\n",
+    template: "\n<div v-if=\"Object.keys(messages).length > 0 && show\" class=\"validation-errors alert alert-danger\" role=\"alert\" transition=\"fade\">\n     <button type=\"button\" class=\"close\" @click=\"remove()\">\n        <span aria-hidden=\"true\">&times;</span>\n     </button>\n    <div v-for=\"message in messages\">\n       <div v-for=\"error in message\">\n        {{error}}\n        </div>\n        \n    </div>\n</div>\n",
     props: ['messages'],
     data: function data() {
         return {
