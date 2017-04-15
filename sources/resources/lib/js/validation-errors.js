@@ -1,7 +1,7 @@
 Vue.component('validation-errors', {
 //    name: 'flash-message',
     template: `
-<div v-if="Object.keys(messages).length > 0 && show" class="validation-errors" role="alert" transition="fade">
+<div v-if="Object.keys(messages).length > 0 && show" class="validation-errors alert alert-danger" role="alert" transition="fade">
      <button type="button" class="close" @click="remove()">
         <span aria-hidden="true">&times;</span>
      </button>
