@@ -81,9 +81,7 @@ class ProfileController extends FrontendController
             $thumbnails = json_decode($mobj->thumbnails);
             session(['avatar' => $thumbnails->SMALL_IMAGE]);
         }
-
         //-----Saurabh
-
 
         $user->fill($request);
         $user->save();

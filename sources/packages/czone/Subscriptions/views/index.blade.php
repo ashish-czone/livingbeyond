@@ -57,7 +57,7 @@
                 <td colspan="2">
                     <div class="input-group">
                     <div class="input-group-addon"><span class="glyphicon glyphicon-pencil"></span> </div>
-                    <input class="form-control " id="" name="aadhaar" placeholder="Aadhaar Card No.*" type="text" v-model="user
+                    <input class="form-control " id="" name="aadhaar" placeholder="AADHAAR Card No.*" type="text" v-model="user
                     .aadhaar">
                     </div>
                 </td>

@@ -24,7 +24,7 @@
 
                 <tr>
                     <th>
-                        Subscription Type:
+                        Subscription Type :
                     </th>
                     <td>
                         @{{ subscriber.title }}
@@ -33,7 +33,7 @@
 
                 <tr>
                     <th>
-                        Activation Date:
+                        Activation Date :
                     </th>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.starting_from) }}
@@ -42,7 +42,7 @@
 
                 <tr>
                     <th>
-                        Expiring Date:
+                        Expiring Date :
                     </th>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.expiring_at) }}
@@ -51,7 +51,7 @@
 
                 <tr>
                     <th>
-                        Pan:
+                        PAN :
                     </th>
                     <td>
                         @{{ subscriber.pan }}
@@ -59,7 +59,7 @@
                 </tr>
                 <tr>
                     <th>
-                        Aadhaar:
+                        AADHAAR :
                     </th>
                     <td>
                         @{{ subscriber.aadhaar }}
@@ -68,7 +68,7 @@
                 <?php if(isset($filesize) && isset($allowed_filesize)){ ?>
                 <tr>
                     <th>
-                        Storage Space Status:
+                        Storage Space Status :
                     </th>
                     <td>
                         Allowed: {{ $allowed_filesize }} MB,

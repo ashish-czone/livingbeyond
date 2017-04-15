@@ -18,54 +18,21 @@
                 <fieldset class="padding-fieldset form-background">
                     <div class="row ">
                         <div class="col-md-offset-1 col-md-10">
-                         <!--
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="name">Name:</label>
-                                <div class="col-md-9">
-                                    <input class="form-control " id="name" name="name" type="text" v-model="user.name" placeholder="Name:"></div>
-                            </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="fathername">Father's Name:</label>
-                                <div class="col-md-9">
-                                    <input class="form-control " id="fathername" name="fathers_name" placeholder="Father's Name:" type="text" v-model="user.father">
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="email">Email:</label>
-                                <div class="col-md-9">
-                                    <input class="form-control " id="email" name="email" placeholder="Email:" type="text" v-model="user.email" ></div>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="mobileno">Mobile No.:</label>
-                                <div class="col-md-9">
-                                    <input class="form-control " id="mobileno" name="mobile" placeholder="Mobile No.:" type="text" v-model="user.mobile"></div>
-                            </div>
-
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="dateofbirth">Date of Birth:</label>
-                                <div class="col-md-9">
-                                    <input class="form-control " id="dateofbirth" name="date_of_birth" placeholder="Date Of Birth:" type="date" v-model="user .date_of_birth"></div>
-                            </div>
-
-                         -->
-
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="pancardno">Pan Card No.:</label>
-                                <div class="col-md-9">
+                                <label class="control-label col-md-4" for="pancardno">PAN Card No. :</label>
+                                <div class="col-md-8">
                                     <input class="form-control " id="pancardno" name="pan" placeholder="PAN Card No.*" type="text" v-model="user.pan"></div></div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="aadharcardno">Aadhar Card No.:</label>
-                                <div class="col-md-9">
-                                    <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="Aadhaar Card No.*" type="text" v-model="user .aadhaar"></div>
+                                <label class="control-label col-md-4" for="aadharcardno">AADHAAR Card No. :</label>
+                                <div class="col-md-8">
+                                    <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="AADHAAR Card No.*" type="text" v-model="user .aadhaar"></div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Subscription:</label>
-                                <div class="col-md-9" style="margin-top:7px;">
+                                <label class="control-label col-md-4">Subscription :</label>
+                                <div class="col-md-8" style="margin-top:7px;">
                                     <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">
                                                                <input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
                                                     <span> @{{ subscriptionType.title }}</span>
@@ -75,43 +42,20 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-3">Terms & Conditions:</label>
-                                <div class="col-md-9">
+                                <label class="control-label col-md-4">Terms & Conditions :</label>
+                                <div class="col-md-8">
                                         <input type="checkbox" v-model="user.tnc" value="yes" class="checkbox" style="margin-top: 5px;">
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <div class="col-md-offset-3 col-xs-3 col-sm-3 col-md-3">
+                                <div class="col-md-offset-4 col-xs-3 col-sm-2 col-md-3">
                                     <button type="submit" class="btn btn-default  pull-left">Submit</button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </fieldset>
-
-                <!-- <table class="table table-bordered table-responsive">
-                     <tbody>
-                     <tr class="active">
-                         <th>Select</th>
-                         <th>Subscription</th>
-                         <th>Price</th>
-                     </tr>
-                     </tbody>
-
-
-                     <tr v-for="(subscriptionType, index) in subscriptionTypes">
-
-                         <td><input name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id"> </td>
-                         <td> @{{ subscriptionType.title }}</td>
-                         <td>Rs. @{{ subscriptionType.amount }}</td>
-
-                     </tr>
-
-                     <tr><td colspan="3"><button type="submit" class="btn btn-default pull-left">Submit</button></td></tr>
-
-                     </tbody>
-                 </table>-->
             </form>
         </div>
 
