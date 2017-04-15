@@ -42,9 +42,9 @@
 
 
                             <div class="form-group">
-                                <label class="control-label col-md-4">Terms & Conditions :</label>
+                                <label for="tnc" class="control-label col-md-4">Terms & Conditions :</label>
                                 <div class="col-md-8">
-                                        <input type="checkbox" v-model="user.tnc" value="yes" class="checkbox" style="margin-top: 5px;">
+                                    <input id="tnc" type="checkbox" v-model="user.tnc" class="checkbox" style="margin-top: 5px;">
                                 </div>
                             </div>
 

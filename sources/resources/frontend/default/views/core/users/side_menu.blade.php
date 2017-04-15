@@ -18,7 +18,6 @@
                 </ul>
             </li>
             <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
-            <li><a href="<?php echo route('user.index') ?>">View Confidants</a></li>
             <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
         </ul>
     </div>

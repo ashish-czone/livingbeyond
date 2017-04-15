@@ -11,17 +11,7 @@ Vue.component('userdetails',{
         };
     },
     created: function () {
-        if(!this.user.confidants.length)
-        {
-            //we need to add one empty confidant or children so that confidant add option enables
-            this.add_confidant();
 
-        }
-        if(!this.user.children.length)
-        {
-            //we need to add one empty confidant or children so that confidant add option enables
-            this.add_child();
-        }
     },
     methods: {
         add_child: function(){
