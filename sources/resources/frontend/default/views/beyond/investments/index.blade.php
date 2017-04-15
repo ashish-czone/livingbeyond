@@ -36,7 +36,7 @@
                 </thead>
                 <tbody>
                 <tr v-for="(item, index) in modelList">
-                    <td data-title="S. No.">@{{ index+1 }}</td>
+                    <td data-title="S. No.">@{{ laravelData.from+index }}</td>
 
                     <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
                     <td data-title="Actions" class="vert-align">
@@ -126,34 +126,34 @@
                             <?php echo view('beyond.investments.others'); ?>
                         </div>
 
-                        <div v-if="model.documents">
-                            <div v-for="(doc, inx) in model.documents">
-                                <div  class="form-group">
-                                    <label class="control-label col-md-3">
-                                        Files Title:
-                                    </label>
-                                    <div class="col-md-9">
-                                        <div class="input-group">
-                                            <input type="text" v-model="model.documents[inx].title" class="form-control form-add">
-                                            <span class="input-group-btn">
-                                                    <button type="button" @click="removeRow(doc.document_id, inx, 'documents')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
-                                                </span>
-                                        </div>
-
-                                    </div>
-                                    <div class="col-md-offset-3 col-md-9">
-                                        <a target="_blank" v-bind:href="path+'/'+doc.media.file_path">@{{ doc.title }}</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
                         <!-----------   FILES   ----------->
                         <div v-if="model.investment_type!=''">
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3" for="file-title">File Title:</label>
+                                <div class="col-md-9">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="file-title" placeholder="File Title:">
+                                        <input type="file" class="file">
+
+                                        <span class="input-group-btn">
+                                                <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
+                                                </button>
+                                            </span>
+                                        <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
+
+
+                                        <span class="input-group-btn">
+                                                    <button title="Add File" type="button" @click="addRow('file_titles',{title:'', image:''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus"></i></button>
+                                        </span>
+                                    </div>
+
+                                </div>
+                            </div>
+
                             <div v-for="(title,ind) in model.file_titles">
                                 <div class="form-group">
-                                    <label class="control-label col-md-3" for="file-title">File Title:</label>
-                                    <div class="col-md-9">
+                                    <div class="col-md-9 col-md-offset-3">
                                         <div class="input-group">
                                             <input type="text" class="form-control" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
                                             <input @change="onFileChange(ind)" ref="fileInput" type="file" class="file">
@@ -166,8 +166,8 @@
 
 
                                               <span class="input-group-btn">
-                                                    <button title="Add File" v-if="ind==0" type="button" @click="addRow('file_titles',{title:'', image:''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus"></i></button>
-                                                        <button title="Remove File" v-if="ind!=0" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle-radius"><i class="fa fa-minus"></i>
+
+                                                        <button title="Remove File" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle-radius"><i class="fa fa-minus"></i>
                                                         </button>
                                               </span>
                                         </div>
@@ -176,7 +176,61 @@
                                         <div v-if="model.file_titles[ind].image">
                                             <img width="85" v-bind:src="model.file_titles[ind].image">
                                         </div>
-                                        <p class="form-control-static">If file not attached title will be ignored.</p>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!------ PREVIEW ------->
+                        <!--<div v-if="model.documents">
+                            <div v-for="(doc, inx) in model.documents">
+                                <div  class="form-group">
+                                    <label class="control-label col-md-3">
+                                        Files Title:
+                                    </label>
+                                    <div class="col-md-9">
+                                        <div class="input-group">
+                                            <input type="text" v-model="model.documents[inx].title" class="form-control form-add">
+                                            <input @change="onFileChange(ind)" ref="fileInput2" type="file" class="file">
+
+                                            <span class="input-group-btn">
+                                                <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
+                                                </button>
+                                            </span>
+                                            <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
+                                            <span class="input-group-btn">
+                                             <button type="button" @click="removeRow(doc.document_id, inx, 'documents')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
+                                            </button>
+                                                </span>
+
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        <img width="85" v-bind:src="path+'/'+doc.media.file_path">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>-->
+                        <!------ PREVIEW ------->
+
+                        <div v-if="model.documents">
+                            <div v-for="(doc, inx) in model.documents">
+                                <div  class="form-group">
+                                    <!--<label class="control-label col-md-3">
+                                        Files Title:
+                                    </label>-->
+                                    <div class="col-md-9 col-md-offset-3">
+                                        <div class="input-group">
+                                            <input type="text" v-model="model.documents[inx].title" class="form-control form-add">
+                                            <span class="input-group-btn">
+                                                    <button type="button" @click="removeRow(doc.document_id, inx, 'documents')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
+                                                </span>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-offset-3 col-md-9">
+                                        <a target="_blank" v-bind:href="path+'/'+doc.media.file_path"><img width="85" v-bind:src="path+'/'+doc.media.file_path"></a>
                                     </div>
                                 </div>
                             </div>

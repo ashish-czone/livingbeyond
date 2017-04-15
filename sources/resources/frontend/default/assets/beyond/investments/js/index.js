@@ -3,7 +3,7 @@ var mixins = require('../../../theme/js/mixins/mixins');
 defaultModel = function()
 {
     return {
-        file_titles:[{title:'', image:''}],
+        file_titles:[],
         delete_documents: [],
         // above obj will help to remove attached documents with investment
         notes:'',
@@ -202,6 +202,7 @@ Vue.component('investments', {
 
 
         onFileChange:function(ind) {
+            //only for browse image preview purpose its not attach files in form data
             if(this.$refs.fileInput)
             {
                 for(var i = 0; i < this.$refs.fileInput.length; i++){
@@ -278,7 +279,7 @@ Vue.component('investments', {
 
             this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
 
-            this.$set(this.model, 'file_titles', [{title:'', image: ''}] );
+            //this.$set(this.model, 'file_titles', [{title:'', image: ''}] );
 
         },
 

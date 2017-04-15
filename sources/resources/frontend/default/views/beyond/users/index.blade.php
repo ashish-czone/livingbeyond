@@ -63,22 +63,17 @@
                                 <div class="form-group">
                                     <label class="control-label col-md-2" for="childname"> Child Name:</label>
                                     <div class="col-md-10">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control form-add" placeholder="Child Name:"/>
+                                                <span class="input-group-btn">
 
-
-                                                <div class="input-group">
-                                                    <input type="text" class="form-control form-add" placeholder="Child Name:"/>
-                                                    <span class="input-group-btn">
-
-                                                        <button @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
-                                                    </span>
-                                                        </div>
-
+                                                    <button @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                </span>
+                                        </div>
                                     </div>
                                 </div>
 
-
-
-                                        <div v-for="(childd,index) in user.children.reverse()" class="form-group">
+                                <div v-for="(childd,index) in user.children.reverse()" class="form-group">
 
                                             <div class="col-md-offset-2 col-md-10">
                                                 <div class="input-group">
@@ -90,8 +85,6 @@
                                                 </div>
                                             </div>
                                         </div>
-
-
 
                                 <div class="form-group">
                                     <label class="control-label col-md-2" for="fathername">Father Name:</label>

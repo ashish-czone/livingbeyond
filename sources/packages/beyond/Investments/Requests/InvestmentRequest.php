@@ -45,6 +45,7 @@
                 case 'equity_shares_unlisted':
                     return[
                         'equity_shares_unlisted.company_name'   =>  'required',
+                        'equity_shares_unlisted.number_of_shares_held'     =>  'numeric'
                     ];
                     break;
                 case 'fixed_deposit':
@@ -139,6 +140,7 @@
 
                 //  EQUITY SHARES UNLISTED
                 'equity_shares_unlisted.company_name.required'  =>  'Company name is required',
+                'equity_shares_unlisted.number_of_shares_held.numeric'  =>  'Numbers or shares must be numeric',
 
                 // INSURANCE PRODUCT
                 'insurance_product.policy_number.required'  =>  'Policy number is required',
