@@ -1,4 +1,4 @@
-Vue.component('flash-message', {
+Vue.component('pagination', {
 	props: {
 		data: {
 			type: Object,
