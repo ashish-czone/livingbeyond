@@ -10,9 +10,16 @@
         ?>
 
         <div class="col-md-9" id="b_section">
-            <section class="form-heading">
-                <h4 class="text-center">CONSULTANTS</h4>
-            </section>
+            <div class="holding-account">
+                <div class="col-md-10">
+                    <h4 class="text-center">CONSULTANTS</h4>
+                </div>
+                <div class=" col-md-2 text-center">
+                        <button type="button" @click="showPopUp" class="btn btn-default">Add New</button>
+                </div>
+
+
+            </div>
 
             <table class="table table-bordered table-responsive consult">
                 <thead>
@@ -48,12 +55,6 @@
             </table>
             <div class="col-md-12">
                 <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
-            </div>
-
-            <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
-                <div class="form-group">
-                    <button type="button" @click="showPopUp" class="btn btn-default">Add New</button>
-                </div>
             </div>
             <!--POPUP CODE START---->
 

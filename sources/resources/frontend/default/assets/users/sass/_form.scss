@@ -1,3 +1,30 @@
+
+.holding-account{
+  height: 60px;
+  border: 1px solid #E0E0E0;
+  border-bottom: none;
+  background: #F3F3F3;
+  padding: 10px 20px 10px 20px;
+  text-transform: uppercase;
+  border-radius: 4px 4px 0px 0px
+}
+
+@media only screen and (max-width: 768px){
+  .holding-account{ height: 100px;}
+}
+
+
+
+.flash-message{
+  position: relative;
+  top: 0;z-index: 10000;
+  .flash-message-detail{
+    position: fixed;
+    top: 0px;
+    left: 50%;
+  }
+}
+
 .form-image{border-radius: 0px 5px 5px 0px !important;background: #fff!important;}
 
 .finclosure, .investment, .consult, .document{

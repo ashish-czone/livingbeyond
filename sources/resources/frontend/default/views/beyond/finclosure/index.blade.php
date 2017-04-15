@@ -11,9 +11,15 @@
 
         <div class="col-md-9">
 
-            <section class="form-heading">
-                <h4 class="text-center">HOLDING ACCOUNTS</h4>
-            </section>
+            <div class="holding-account">
+                <div class="col-md-10">
+                    <h4 class="text-center">HOLDING ACCOUNTS</h4>
+                </div>
+                <div class="col-md-2 text-center">
+                        <button type="button" class="btn btn-default"  @click="callShowPopUp">Add New</button>
+                </div>
+
+            </div>
             <table class="table table-bordered table-responsive finclosure">
                 <thead>
                 <tr class="active">
@@ -50,11 +56,7 @@
                 <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
             </div>
 
-            <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
-                <div class="form-group">
-                    <button type="button" class="btn btn-default"  @click="callShowPopUp">Add New</button>
-                </div>
-            </div>
+
 
 
             <!--POPUP CODE START---->

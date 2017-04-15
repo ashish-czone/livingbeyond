@@ -1,7 +1,7 @@
 Vue.component('flash-message', {
 //    name: 'flash-message',
     template: `
-<div v-if="messages.length > 0" v-bind:class="'alert alert-dismissible alert-'+type" role="alert" transition="fade">
+<div v-if="messages.length > 0" v-bind:class="'alert  alert-'+type" role="alert" transition="fade">
 <div 
          
          v-for="message in messages"
