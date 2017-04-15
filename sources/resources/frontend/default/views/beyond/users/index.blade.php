@@ -73,7 +73,7 @@
                                     </div>
                                 </div>
 
-                                <div v-for="(childd,index) in user.children.reverse()" class="form-group">
+                                <div v-for="(childd,index) in user.children" class="form-group">
 
                                             <div class="col-md-offset-2 col-md-10">
                                                 <div class="input-group">
@@ -153,7 +153,7 @@
 
                                 </div>
 
-                                <div v-for="(conf,index) in user.confidants.reverse()" class="form-group multiple-form-bg">
+                                <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="name">Name:</label>
                                         <div class="col-md-10">

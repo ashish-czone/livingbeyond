@@ -10534,7 +10534,7 @@ methods: {
     saveBSection: function(id){
         var this$1 = this;
 
-        this.errors = {};
+        validationErrors={};
         if(id){
             var url = this.routeUrl(this.updateUrl, {CONSULTANT: id});
         }else{
@@ -10578,7 +10578,7 @@ methods: {
     },
 
     editConsultant: function(id, index){
-        this.errors= {};
+        validationErrors={};
         var url = this.routeUrl(this.editUrl, {CONSULTANT: id});
         this.index = index;
         this.$http.get(url).then(function(response){
@@ -10829,6 +10829,7 @@ Vue.component('documents', {
             saveDocument: function(id){
                 var this$1 = this;
 
+                validationErrors={};
                 for(var i in this.document){
                     if(i!='file_path')
                         this$1.formData.append(i, this$1.document[i]);
@@ -10919,6 +10920,7 @@ Vue.component('documents', {
                 this.modalTitle=''
                 this.message=''
                 this.previewImage=''
+                validationErrors={};
             }// end of clearprops
         }//end of methods
     });
@@ -11002,7 +11004,7 @@ methods:{
     },
 
     editAccount: function (params, index) {
-
+        validationErrors={};
         //this.model.;
         this.edit(this.editUrl, params, index);
 
@@ -11028,6 +11030,7 @@ methods:{
 
     saveFinclosure: function saveFinclosure(financial_account_id)
     {
+        validationErrors={};
         this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name', 'nominees', 'nominee_id'));
         this.$set(this.model, 'joint_account_holders', this.ifContainsNullThenRemove(this.model.joint_account_holders, 'name', 'joint_account_id'));
 
@@ -11253,7 +11256,7 @@ Vue.component('investments', {
         saveInvestment: function(investment_id){
             var this$1 = this;
 
-
+            validationErrors={};
             if(this.model.investment_type)
             {
                 url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
@@ -11341,12 +11344,14 @@ Vue.component('investments', {
         },//end of confirmDelete
 
         deleteInvestment: function(){
+            validationErrors={};
             var investment_id = this.modelList[this.index].investment_id;
             var url = investment_id ? this.routeUrl(this.deleteUrl, {INVESTMENT_ID: investment_id}) : '';
             this.remove(url);
         },
 
         editInvestment: function(params, index){
+            validationErrors={};
             this.modalTitle = 'Edit Investment';
             this.edit(this.editUrl, params, index);
         },
@@ -11457,7 +11462,7 @@ Vue.component('userdetails',{
         saveObject: function(){
             var this$1 = this;
 
-            this.errors={}
+            validationErrors={}
 
             this.user.delete_children = this.delete_children;
             this.user.delete_confidants = this.delete_confidants;
@@ -11993,6 +11998,7 @@ Vue.component('subscription',{
         subscribe: function () {
             var this$1 = this;
 
+            validationErrors={};
             this.user.tnc   =  this.user.tnc ? this.user.tnc : null;
             this.$http.post(this.url, this.user).then( function (response) {
                 console.log(response);

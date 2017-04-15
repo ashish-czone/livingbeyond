@@ -182,6 +182,7 @@ Vue.component('documents', {
             },//end of deleteDocument
 
             saveDocument: function(id){
+                validationErrors={};
                 for(var i in this.document){
                     if(i!='file_path')
                         this.formData.append(i, this.document[i]);
@@ -272,6 +273,7 @@ Vue.component('documents', {
                 this.modalTitle=''
                 this.message=''
                 this.previewImage=''
+                validationErrors={};
             }// end of clearprops
         }//end of methods
     });

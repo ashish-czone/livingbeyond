@@ -173,7 +173,7 @@ Vue.component('investments', {
         },
 
         saveInvestment: function(investment_id){
-
+            validationErrors={};
             if(this.model.investment_type)
             {
                 url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
@@ -257,12 +257,14 @@ Vue.component('investments', {
         },//end of confirmDelete
 
         deleteInvestment: function(){
+            validationErrors={};
             var investment_id = this.modelList[this.index].investment_id;
             var url = investment_id ? this.routeUrl(this.deleteUrl, {INVESTMENT_ID: investment_id}) : '';
             this.remove(url);
         },
 
         editInvestment: function(params, index){
+            validationErrors={};
             this.modalTitle = 'Edit Investment';
             this.edit(this.editUrl, params, index);
         },

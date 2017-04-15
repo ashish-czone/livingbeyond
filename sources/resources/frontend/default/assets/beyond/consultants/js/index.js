@@ -46,7 +46,7 @@ methods: {
     },
 
     saveBSection: function(id){
-        this.errors = {};
+        validationErrors={};
         if(id){
             var url = this.routeUrl(this.updateUrl, {CONSULTANT: id});
         }else{
@@ -90,7 +90,7 @@ methods: {
     },
 
     editConsultant: function(id, index){
-        this.errors= {};
+        validationErrors={};
         var url = this.routeUrl(this.editUrl, {CONSULTANT: id});
         this.index = index;
         this.$http.get(url).then(function(response){
