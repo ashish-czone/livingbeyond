@@ -9,12 +9,12 @@
         //--
         ?>
         <div class="col-md-9 col-centered">
+            <validation-errors :messages="validationErrors"></validation-errors>
             <section class="form-heading">
                 <h4 class="text-center">Sign Up </h4>
             </section>
 
             <form method="POST" @submit.prevent="signup" class="form-horizontal">
-                <validation-errors :messages="validationErrors"></validation-errors>
                 <fieldset class="padding-fieldset form-background">
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">

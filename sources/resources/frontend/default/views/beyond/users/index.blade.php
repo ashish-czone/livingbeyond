@@ -20,7 +20,7 @@
 
         <div class="col-md-9">
             <section class="form-heading">
-                <h4 class="text-center">User Detail </h4>
+                <h4 class="text-center">User Detail</h4>
             </section>
 
             <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
@@ -227,7 +227,7 @@
                                     </div>
                                     <div class="form-group">
                                         <div class="col-md-3 nopadding">
-                                            <button type="submit" class="btn btn-default btn-block btn-flat js-submit margint-top">Submit</button>
+                                            <button type="submit" class="btn btn-default btn-flat js-submit margint-top">Submit</button>
                                         </div>
                                     </div>
 
