@@ -8,13 +8,12 @@
     {
         public function rules(Request $request)
         {
-            dd($request['other']);
             return [
                 'service_provider'              =>  'required|string',
                 'mobile'                        =>  'required|digits:10',
                 'personal_email'                =>  'required|email',
                 'office_email'                  =>  'email',
-                'others'                        =>  'string:nullable',
+                'others'                        =>  $request['service_provider']=='other'?'required:string:nullable':'string:nullable',
                 'name'                          =>  'required|string:nullable',
                 'designation'                   =>  'string:nullable',
                 'regulatory_membership_number'  =>  'string:nullable',
@@ -40,7 +39,8 @@
                 'personal_email.required'       =>  'Personal Email is required.',
                 'personal_email.email'          =>  'Please enter a valid email id.',
                 'office_email.email'            =>  'Please enter a valid email id.',
-                'others.string'                 =>  'Others must be string.'
+                'others.string'                 =>  'Others must be string.',
+                'others.required'               =>  'Others is required.'
             ];
         }
 

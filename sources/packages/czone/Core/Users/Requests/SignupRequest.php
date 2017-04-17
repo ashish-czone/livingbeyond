@@ -24,7 +24,7 @@ class SignupRequest extends FormRequest{
     {
         return [
             'name.required' => "Please enter Name.",
-            'name.min'  =>  'Name must be 2 or more characer long',
+            'name.min'  =>  'Name must be 2 or more character long',
             'email.required' => "Please enter Email.",
             'email.email' => "Please enter valid Email",
             'email.unique'  =>  'This email is already registered',

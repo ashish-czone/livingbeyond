@@ -104,15 +104,6 @@ Vue.component('documents', {
                     this.$http.get(url).then((response)=>{
                         //success
 
-                        //for handling any permission issue thrown by laravel
-                        if(response.body.message)
-                        {
-                            this.message=response.body.message;
-                            this.showModal = false;
-                            //window.scrollTo(0, 0);
-                            return true;
-                        }
-
                         if(response.body.success)
                         {
                             this.document=response.body.document;
@@ -193,14 +184,6 @@ Vue.component('documents', {
                 this.$http.post(url,this.formData).then(function(response){
                     console.log('success: ',response);
                     //  SUCCESS
-                    //for handling any permission issue thrown by laravel
-                    if(response.body.message)
-                    {
-                        this.message=response.body.message;
-                        this.showModal = false;
-                        //window.scrollTo(0, 0);
-                        return true;
-                    }
 
                     if(response.body.success==1)
                     {
