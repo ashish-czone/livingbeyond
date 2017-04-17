@@ -4920,7 +4920,7 @@ d?z:v](x)});d.on("click mousedown mouseup mouseover mouseout touchbegin.i touche
 
 Vue.component('flash-message', {
 //    name: 'flash-message',
-    template: "\n<div v-if=\"messages.length > 0\" v-bind:class=\"'alert  alert-'+type\" role=\"alert\" transition=\"fade\">\n<div \n         \n         v-for=\"message in messages\"\n         \n    >{{message.handleShowEvent()}}\n        <button type=\"button\" class=\"close\" v-show=\"message.important\" @click=\"message.remove()\">\n        <span aria-hidden=\"true\">&times;</span>\n        </button>\n        {{message.text}}\n    </div>\n    </div>\n",
+    template: "\n<div v-if=\"messages.length > 0\" v-bind:class=\"'alert  alert-'+type\" role=\"alert\" transition=\"fade\">\n<div \n         \n         v-for=\"message in messages\"\n         \n    >{{message.handleShowEvent()}}\n        <button type=\"button\" class=\"close\" v-show=\"message.important\" @click=\"message.remove()\">\n        <span aria-hidden=\"true\">&times;</span>\n        </button>        \n        <div v-html=\"message.text\"></div>\n    </div>\n    </div>\n",
 
     data: function data() {
         return {
@@ -5129,8 +5129,9 @@ Vue.http.interceptors.push(function(request, next) {
 
         } else if(response.body.success==0){
             // IF SUCCESS == 0
+
             this.EventBus.$emit('flashMessage', [{
-                text: response.body.message ? response.body.message[0] : ''
+                text: response.body.message ?  response.body.message[0] : ''
             }], 'danger');
 
         } else if(response.body.message){

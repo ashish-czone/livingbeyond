@@ -66,6 +66,11 @@ class SignUpController extends FrontendController
 
     }
 
+    public function resetVarification()
+    {
+
+    }
+
     public function verifyEmail($code){
 
         $verificationCode['code'] = $code;
