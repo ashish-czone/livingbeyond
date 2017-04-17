@@ -52,25 +52,25 @@
         public function messages()
         {
             return [
-                'bank_account.name.required' => 'Bank name is required',
-                'bank_account.address.required'   => 'Address is required',
-                'bank_account.contact.required'   => 'Contact is required',
-                'bank_account.email.required'     =>  'Email is required',
-                'account_number.required' => 'Account/Locker number is required',
-                'account_number.min'    =>  'Account number must be 8 or more character long',
-                'account_number.numeric'    =>  'Account number must be numeric',
-                'holder_name.required'   => 'Holder name is required',
-                'holder_name.min'   => 'Holder name must be 3 or more character long',
-                'locker.bank_locker_agency.required' => 'Bank locker agency is required',
-                'nominees.*.name.required'  => 'Nominee name is required',
-                'mutual_fund.organisation_name.required' => 'Organisation name is required',
-                'locker.address.required'   => 'Address is required',
-                'joint_account_holders.*.name.required' => 'Joint account holder name is required',
-                'bank_account.ifsc.required' => 'Ifsc code is required',
-                'bank_account.account_type.required' => 'Account type is required',
-                'demat_account.depository.required' => 'Depository is required',
-                'demat_account.depository_participant.required' => 'Depository participant is required',
-                'demat_account.depository_participant_id.required' => 'Depository participant id is required'
+                'bank_account.name.required' => 'Bank name is required.',
+                'bank_account.address.required'   => 'Address is required.',
+                'bank_account.contact.required'   => 'Contact is required.',
+                'bank_account.email.required'     =>  'Email is required.',
+                'account_number.required' => 'Account/Locker number is required.',
+                'account_number.min'    =>  'Account number must be 8 or more character long.',
+                'account_number.numeric'    =>  'Account number must be numeric.',
+                'holder_name.required'   => 'Holder name is required.',
+                'holder_name.min'   => 'Holder name must be 3 or more character long.',
+                'locker.bank_locker_agency.required' => 'Bank locker agency is required.',
+                'nominees.*.name.required'  => 'Nominee name is required.',
+                'mutual_fund.organisation_name.required' => 'Organisation name is required.',
+                'locker.address.required'   => 'Address is required.',
+                'joint_account_holders.*.name.required' => 'Joint account holder name is required.',
+                'bank_account.ifsc.required' => 'Ifsc code is required.',
+                'bank_account.account_type.required' => 'Account type is required.',
+                'demat_account.depository.required' => 'Depository is required.',
+                'demat_account.depository_participant.required' => 'Depository participant is required.',
+                'demat_account.depository_participant_id.required' => 'Depository participant id is required.'
             ];
         }
 

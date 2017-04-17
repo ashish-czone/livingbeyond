@@ -1,4 +1,4 @@
-Vue.component('resetpwd', {
+Vue.component('pwdreset', {
     template: "#resetpassword-template",
     props:['url', 'user'],
     data: function(){

@@ -22,7 +22,7 @@ class LoginRequest extends FormRequest{
     {
         return [
             'email.required' => "Please enter 'Email'.",
-            'email.email' => "Please enter valid Email",
+            'email.email' => "Please enter valid Email.",
             'password.required' => "Please enter 'Password'.",
         ];
     }

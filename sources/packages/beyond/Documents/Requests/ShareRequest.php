@@ -22,9 +22,9 @@
         public function messages()
         {
             return [
-                'email.required' => 'Email is required',
-                'email.email'     => 'Please enter a valid email id',
-                'watermark.max' => 'Watermark should not exceed 15 characters'
+                'email.required' => 'Email is required.',
+                'email.email'     => 'Please enter a valid email id.',
+                'watermark.max' => 'Watermark should not exceed 15 characters.'
             ];
         }
     }
