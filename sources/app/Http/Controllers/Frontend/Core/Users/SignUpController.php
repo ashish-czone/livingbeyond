@@ -9,6 +9,7 @@ use Czone\Core\Users\Events\SignUpEmailVerificationCodeEvent;
 use Czone\Core\Users\Models\VerificationCode;
 use Czone\Core\Users\Requests\SignupRequest;
 use Czone\Core\Users\Services\UserService;
+use Czone\Core\Users\Requests\ResendVerificationRequest;
 use Request;
 use Czone\Core\Users\Models\User;
 use JWTAuth;
@@ -66,9 +67,22 @@ class SignUpController extends FrontendController
 
     }
 
-    public function resetVarification()
+    public function resendVerification($email)
     {
+        $user = $this->_userService->getUserByEmail($email);
+        if($user && $user->status=='pending')
+        {
+            $code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
+            $code['email'] = $email;
 
+            $verificationCode = $this->_userService->createVerificationCode($code);
+
+            event(new SignUpEmailVerificationCodeEvent($user, [
+                SignUpEmailVerificationCodeEvent::DATA_VERIFICATION_LINK => route('user.emailVerification', ['code' => $verificationCode->code])
+            ]));
+        }
+
+        return redirect()->route('user.forgotPassword');
     }
 
     public function verifyEmail($code){
