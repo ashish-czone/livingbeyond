@@ -9,8 +9,8 @@ Vue.component('flash-message', {
     >{{message.handleShowEvent()}}
         <button type="button" class="close" v-show="message.important" @click="message.remove()">
         <span aria-hidden="true">&times;</span>
-        </button>
-        {{message.text}}
+        </button>        
+        <div v-html="message.text"></div>
     </div>
     </div>
 `,

@@ -32,6 +32,14 @@
     </div>
 </div>
 
+<div class="flash-message">
+    <div class="flash-message-detail">
+        <div id="globalmsg">
+            <flash-message></flash-message>
+        </div>
+    </div>
+</div>
+
 <div class="pre-loader">
     <div class="load-con">
         <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" class="animated fadeInDown" alt="">

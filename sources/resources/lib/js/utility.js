@@ -86,8 +86,9 @@ Vue.http.interceptors.push(function(request, next) {
 
         } else if(response.body.success==0){
             // IF SUCCESS == 0
+
             this.EventBus.$emit('flashMessage', [{
-                text: response.body.message ? response.body.message[0] : ''
+                text: response.body.message ?  response.body.message[0] : ''
             }], 'danger');
 
         } else if(response.body.message){
