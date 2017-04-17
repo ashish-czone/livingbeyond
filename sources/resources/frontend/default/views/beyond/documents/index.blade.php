@@ -38,16 +38,23 @@
         ?>
 
         <div class="col-md-9">
-            <section class="form-heading">
-                <h4 class="text-center">Dox-e</h4>
-            </section>
-            <section class="form-heading-dox">
+            <div class="holding-account">
+                <div class="col-md-10">
+                    <h4 class="text-center">Dox-e</h4>
+                </div>
+                <div class=" col-md-2 text-center">
+                    <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
+                </div>
+
+
+            </div>
+            <!--<section class="form-heading-dox">
                 <div class="col-md-2 pull-right margin-top">
                     <div class="form-group">
                         <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
                     </div>
                 </div>
-            </section>
+            </section>-->
 
             <table class="table table-bordered table-responsive document">
                 <thead>

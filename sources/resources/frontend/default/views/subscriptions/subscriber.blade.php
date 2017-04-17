@@ -77,15 +77,9 @@
                     </td>
                 </tr>
                 <?php } ?>
-                <tr>
-                    <th>
 
-                    </th>
-                    <td>
-                        <a class="btn btn-default" href="{!! route('subscriptions.createorrenew') !!}">Renew</a>
-                    </td>
-                </tr>
             </table>
+            <a class="btn btn-default" href="{!! route('subscriptions.createorrenew') !!}">Renew</a>
         </div>
 
     </div>

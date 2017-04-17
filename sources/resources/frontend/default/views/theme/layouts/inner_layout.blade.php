@@ -30,6 +30,14 @@
 
 <body class="inner-layout-style">
 
+<div class="flash-message">
+    <div class="flash-message-detail">
+        <div id="globalmsg">
+            <flash-message></flash-message>
+        </div>
+    </div>
+</div>
+
 <div>
 
 <div class="pre-loader">
@@ -69,10 +77,6 @@
 </header>
 
 <div class="wrapper" style="margin-top: 69px;">
-
-    <div id="globalmsg">
-        <flash-message></flash-message>
-    </div>
 @yield('content')
     <?php echo view("theme.elements.footer"); ?>
 
