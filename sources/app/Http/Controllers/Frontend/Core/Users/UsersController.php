@@ -56,7 +56,7 @@ class UsersController extends FrontendController
 
         } else {
             if(@$user->status == User::STATUS_PENDING){
-                $errorMessage = 'We sent a activation link to this email, please complete the registration so that you can reset password. If you did not receive it please check your junk folder.';
+                $errorMessage = "We sent a activation link to this email, please complete the registration so that you can reset password. If you did not receive it please check your junk folder or click <a href='".route('user.resendVerification', ['email'=>$email])."'>here</a> to resend";
             }else{
                 $errorMessage = 'Email not found.';
             }

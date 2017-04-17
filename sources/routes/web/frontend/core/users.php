@@ -9,6 +9,8 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     Route::get('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'Core\Users\UsersController@forgotPassword']);
     Route::post('user/forgot_password', ['as' => 'user.forgotPassword', 'uses' => 'Core\Users\UsersController@storeForgotPassword']);
 
+    Route::get('user/resend_verification/{email}', ['as' => 'user.resendVerification', 'uses' => 'Core\Users\SignUpController@resendVerification']);
+
     Route::get('password/reset/{code}', ['as' => 'user.resetPassword', 'uses' => 'Core\Users\ResetPasswordController@resetPassword']);
     Route::post('password/reset', ['as' => 'user.resetPassword.store', 'uses' => 'Core\Users\ResetPasswordController@reset']);
     Route::get('email-verification/{code}', ['as' => 'user.emailVerification', 'uses' => 'Core\Users\SignUpController@verifyEmail']);

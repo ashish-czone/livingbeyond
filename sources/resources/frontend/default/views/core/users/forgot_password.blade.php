@@ -10,7 +10,7 @@
 
         <div class="col-md-9 col-centered">
             <section class="form-heading">
-                <h4 class="text-center">RESET PASSWORD</h4>
+                <h4 class="text-center">FORGOT PASSWORD</h4>
             </section>
             <form method="POST" @submit.prevent="submit" class="form-horizontal">
                 <validation-errors :messages="validationErrors"></validation-errors>
