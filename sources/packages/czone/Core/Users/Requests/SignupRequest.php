@@ -1,12 +1,26 @@
 <?php
 namespace Czone\Core\Users\Requests;
 
+use Czone\Core\Users\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Request;
 
 class SignupRequest extends FormRequest{
 
+
     public function rules()
     {
+        $custom =   Request::all();
+        $msg    =   'This email is already registered';
+        if(isset($custom['email']))
+        {
+            $user = User::where('email', $custom['email'])->first();
+            if($user && $user->status=='pending')
+            {
+               return ['email' => 'required|email|unique:users'];
+            }
+        }
+
         return [
             'name'  => 'required|min:2',
             'email' => 'required|email|unique:users',
@@ -22,9 +36,21 @@ class SignupRequest extends FormRequest{
 
     public function messages()
     {
+        $custom =   Request::all();
+        $msg    =   'This email is already registered';
+        if(isset($custom['email']))
+        {
+            $user = User::where('email', $custom['email'])->first();
+            if($user && $user->status=='pending')
+            {
+                return [
+                    'email.unique'  =>  'We sent a activation link to this email, please complete the registration so that you can reset password. If you did not receive it please check your junk folder.'
+                ];
+            }
+        }
         return [
             'name.required' => "Please enter Name.",
-            'name.min'  =>  'Name must be 2 or more characer long',
+            'name.min'  =>  'Name must be 2 or more character long',
             'email.required' => "Please enter Email.",
             'email.email' => "Please enter valid Email",
             'email.unique'  =>  'This email is already registered',
