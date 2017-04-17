@@ -24,6 +24,13 @@
 </head>
 
 <body class="slider-layout-style">
+<div class="flash-message">
+    <div class="flash-message-detail">
+        <div id="globalmsg">
+            <flash-message></flash-message>
+        </div>
+    </div>
+</div>
 
 <div class="pre-loader">
     <div class="load-con">
