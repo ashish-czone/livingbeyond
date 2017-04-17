@@ -23880,22 +23880,56 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
   background-repeat: no-repeat;
 }
 
-.my-profile .table tr:last-child {
+.my-profile .table tr:last-child, .subscription-details .table tr:last-child {
   border-left: 0;
   border-right: 0;
 }
 
-.my-profile .table tr td {
+.my-profile .table tr td, .subscription-details .table tr td {
   text-align: left;
 }
 
-.my-profile .table tr td:first-child {
+.my-profile .table tr td:first-child, .subscription-details .table tr td:first-child {
   font-weight: 600;
 }
 
-.my-profile .table .border-none {
+.my-profile .table .border-none, .subscription-details .table .border-none {
   border-left: none;
   border-right: none;
+  border-bottom: none;
+}
+
+@media screen and (max-width: 640px) {
+  .my-profile .table-bordered {
+    border: 0;
+  }
+  .my-profile table {
+    border: 0;
+  }
+  .my-profile table thead {
+    display: none;
+  }
+  .my-profile table tr {
+    /*margin-bottom: 10px;*/
+    display: block;
+    border-bottom: 0px solid #ddd;
+  }
+  .my-profile table td {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    /*border-bottom:0!important;*/
+    min-height: 35.5px;
+  }
+  .my-profile table td:last-child {
+    /*border-bottom: 0;*/
+  }
+  .my-profile table td:before {
+    content: attr(data-title);
+    float: left;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
 }
 
 .holding-account {
@@ -24464,7 +24498,7 @@ table th {
     display: block;
     text-align: right;
     font-size: 13px;
-    border-bottom: 0 !important;
+    border-top: 0 !important;
     min-height: 35.5px;
   }
   table td:last-child {
@@ -24473,7 +24507,7 @@ table th {
   table td:before {
     content: attr(data-title);
     float: left;
-    text-transform: uppercase;
+    /* text-transform: uppercase;*/
     font-weight: bold;
   }
 }

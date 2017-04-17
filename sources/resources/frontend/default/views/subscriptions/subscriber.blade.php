@@ -1,7 +1,7 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
 <template id="subscriber-template">
-    <div class="row">
+    <div class="row subscription-details">
         <?php
         //-- including common side menu
         echo view('core.users.side_menu');
@@ -14,62 +14,62 @@
             </section>
             <table class="table table-bordered table-responsive">
                 <tr>
-                    <th>
+                    <td>
                         Subscription ID :
-                    </th>
+                    </td>
                     <td>
                         @{{ subscriber.subscription_id }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>
+                    <td>
                         Subscription Type :
-                    </th>
+                    </td>
                     <td>
                         @{{ subscriber.title }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>
+                    <td>
                         Activation Date :
-                    </th>
+                    </td>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.starting_from) }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>
+                    <td>
                         Expiring Date :
-                    </th>
+                    </td>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.expiring_at) }}
                     </td>
                 </tr>
 
                 <tr>
-                    <th>
+                    <td>
                         PAN :
-                    </th>
+                    </td>
                     <td>
                         @{{ subscriber.pan }}
                     </td>
                 </tr>
                 <tr>
-                    <th>
+                    <td>
                         AADHAAR :
-                    </th>
+                    </td>
                     <td>
                         @{{ subscriber.aadhaar }}
                     </td>
                 </tr>
                 <?php if(isset($filesize) && isset($allowed_filesize)){ ?>
                 <tr>
-                    <th>
+                    <td>
                         Storage Space Status :
-                    </th>
+                    </td>
                     <td>
                         Allowed: {{ $allowed_filesize }} MB,
                         Occupied: {{ $filesize }}MB,
