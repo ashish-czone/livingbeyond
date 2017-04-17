@@ -38,15 +38,6 @@ var gridMixin = {
             this.$http.post(url, data).then((response) => {
                 //success
 
-                //for handling any permission issue thrown by laravel
-                if(response.body.message)
-                {
-                    this.message=response.body.message;
-                    this.showModal = false;
-                    //window.scrollTo(0, 0);
-                    return true;
-                }
-
                 if(response.body.success==1)
                 {
                     if(parseInt(this.index) >= 0)

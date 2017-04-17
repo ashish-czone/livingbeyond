@@ -55,15 +55,6 @@ methods: {
         this.$http.post(url, this.obj).then((response)=>{
             //SUCCESS
 
-            //for handling any permission issue thrown by laravel
-            if(response.body.message)
-            {
-                this.message=response.body.message;
-                this.showModal = false;
-                //window.scrollTo(0, 0);
-                return true;
-            }
-
             if(id)
             {
                 // update case
