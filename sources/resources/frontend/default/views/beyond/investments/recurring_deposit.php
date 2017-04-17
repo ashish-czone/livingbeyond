@@ -39,13 +39,13 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="date">Date of Booking:</label>
                 <div class="col-md-9">
-                    <input v-model="model.recurring_deposit.booking_date" type="text" name="date" placeholder="Date of Booking:" class="form-control" id="date">
+                    <input v-model="model.recurring_deposit.booking_date" type="date" name="date" placeholder="Date of Booking:" class="form-control" id="date">
                 </div>
             </div>
             <div class="form-group">
                 <label class="control-label col-md-3" for="date">Date of Maturity:</label>
                 <div class="col-md-9">
-                    <input v-model="model.recurring_deposit.maturity_date" type="text" name="date" placeholder="Date of Maturity:" class="form-control" id="date">
+                    <input v-model="model.recurring_deposit.maturity_date" type="date" name="date" placeholder="Date of Maturity:" class="form-control" id="date">
                 </div>
             </div>
 

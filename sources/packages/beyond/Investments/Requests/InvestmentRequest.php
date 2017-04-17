@@ -63,16 +63,19 @@
                 case 'loan_given':
                     return[
                         'loan_given.borrower_name'  =>  'required',
+                        'loan_given.rate_of_interest'   =>  'float'
                     ];
                     break;
                 case 'loan_taken':
                     return[
                         'loan_taken.lender_name'    =>  'required',
+                        'loan_taken.rate_of_interest'=> 'float'
                     ];
                     break;
                 case 'mutual_fund':
                     return[
                         'mutual_fund.fund_house_name'   =>  'required',
+                        'mutual_fund.units_held'    =>  'numeric'
                     ];
                     break;
                 case 'nps':
@@ -114,54 +117,56 @@
         {
             return [
 
-                'recurring_deposit.bank_name.required'  =>  'Bank name is required',
-                'recurring_deposit.deposit_number.required' =>  'Deposite number is required',
+                'recurring_deposit.bank_name.required'  =>  'Bank name is required.',
+                'recurring_deposit.deposit_number.required' =>  'Deposite number is required.',
 
-                'certificates.amount.numeric' => 'Certificate amount must be numeric',
+                'certificates.amount.numeric' => 'Certificate amount must be numeric.',
 
                 //      BOND AND DEBENTURES
-                'bond_debenture.bond_debenture_name.required' => 'Bond/Debenture name is required',
+                'bond_debenture.bond_debenture_name.required' => 'Bond/Debenture name is required.',
 
                 //  FIXED DEPOSIT
-                'fixed_deposit.deposit_number.required' =>  'Deposite number is required',
-                'fixed_deposit.bank_name.required'  =>  'Please Select Bank',
+                'fixed_deposit.deposit_number.required' =>  'Deposit number is required.',
+                'fixed_deposit.bank_name.required'  =>  'Please Select Bank.',
 
 
                 //  CORPORATE DEPOSIT
-                'corporate_deposit.corporate_name.required' =>  'Corporate name is required',
+                'corporate_deposit.corporate_name.required' =>  'Corporate name is required.',
 
                 // CREDIT CARD
-                'credit_card.issuer_bank.required'  =>  'Issuer bank is required',
-                'credit_card.credit_card_number.required'   =>  'Credit card number is required',
+                'credit_card.issuer_bank.required'  =>  'Issuer bank is required.',
+                'credit_card.credit_card_number.required'   =>  'Credit card number is required.',
 
 
                 // EQUITY SHARES LISTED
-                'equity_shares_listed.demat_account_number.required' =>  'Demat account number is required',
+                'equity_shares_listed.demat_account_number.required' =>  'Demat account number is required.',
 
                 //  EQUITY SHARES UNLISTED
-                'equity_shares_unlisted.company_name.required'  =>  'Company name is required',
-                'equity_shares_unlisted.number_of_shares_held.numeric'  =>  'Numbers or shares must be numeric',
+                'equity_shares_unlisted.company_name.required'  =>  'Company name is required.',
+                'equity_shares_unlisted.number_of_shares_held.numeric'  =>  'Numbers or shares must be numeric.',
 
                 // INSURANCE PRODUCT
-                'insurance_product.policy_number.required'  =>  'Policy number is required',
-                'insurance_product.service_provider_personnel.required' =>'Service provider personal is required',
+                'insurance_product.policy_number.required'  =>  'Policy number is required.',
+                'insurance_product.service_provider_personnel.required' =>'Service provider personal is required.',
 
                 // loan given
-                'loan_given.borrower_name.required' =>  'Borrower name is required',
+                'loan_given.borrower_name.required' =>  'Borrower name is required.',
+                'loan_given.rate_of_interest.float' =>  'Rate of interest must be a real number.',
 
-                'loan_taken.lender_name.required'   =>  'Lender name is required',
+                'loan_taken.lender_name.required'   =>  'Lender name is required.',
+                'loan_taken.rate_of_interest.float' =>  'Rate of interest must be a real number.',
 
-                'mutual_fund.fund_house_name.required'  =>  'Fund house name is required',
+                'mutual_fund.fund_house_name.required'  =>  'Fund house name is required.',
+                'mutual_fund.units_held.numeric'    =>  'Number of units held must be numeric.',
 
-                'nps.permanent_retirement_account_number.required'  =>  'Retirement account number is required',
+                'nps.permanent_retirement_account_number.required'  =>  'Retirement account number is required.',
 
-                'nsc.certificate_number.required'   =>'Certificate number is required',
+                'nsc.certificate_number.required'   =>'Certificate number is required.',
 
-                'pf.holder_name.required'   =>'Holder name is required',
+                'pf.holder_name.required'   =>'Holder name is required.',
 
-                'other.investor_name.required'  =>'Invester name is required',
-                'other.document_number.required'    =>  'Document number is required'
+                'other.investor_name.required'  =>'Invester name is required.',
+                'other.document_number.required'    =>  'Document number is required.'
                 ];
-
         }
     }

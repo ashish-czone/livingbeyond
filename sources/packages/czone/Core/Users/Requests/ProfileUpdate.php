@@ -29,9 +29,9 @@ class ProfileUpdate extends FormRequest{
             'name.required' => "Please enter name.",
             'name.min'  =>  'Name must be 2 characters long.',
             'mobile.required'   =>  'Please enter a mobile number.',
-            'mobile.digits' =>  'Mobile number must have 10 digits',
-            'date_of_birth.required'    =>  'Please enter a date of birth',
-            'imgfile.mimes'        => 'File extension must be jpeg, jpg, png, bmp',
+            'mobile.digits' =>  'Mobile number must have 10 digits.',
+            'date_of_birth.required'    =>  'Please enter a date of birth.',
+            'imgfile.mimes'        => 'File extension must be jpeg, jpg, png, bmp.',
         ];
     }
 }

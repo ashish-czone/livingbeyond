@@ -50,15 +50,15 @@ class SignupRequest extends FormRequest{
         }
         return [
             'name.required' => "Please enter Name.",
-            'name.min'  =>  'Name must be 2 or more character long',
+            'name.min'  =>  'Name must be 2 or more character long.',
             'email.required' => "Please enter Email.",
-            'email.email' => "Please enter valid Email",
-            'email.unique'  =>  'This email is already registered',
-            'mobile.required' => "Please enter Mobile",
-            'mobile.regex' => "Please enter valid Mobile",
-            'password.required' => 'Please enter Password',
-            'password.min'  =>  'Password must be 5 character long',
-            'password.confirmed'    =>  'Password and Confirm Password must be same',
+            'email.email' => "Please enter valid Email.",
+            'email.unique'  =>  'This email is already registered.',
+            'mobile.required' => "Please enter Mobile.",
+            'mobile.regex' => "Please enter valid Mobile.",
+            'password.required' => 'Please enter Password.',
+            'password.min'  =>  'Password must be 5 character long.',
+            'password.confirmed'    =>  'Password and Confirm Password must be same.',
         ];
     }
 }
