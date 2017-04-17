@@ -215,6 +215,7 @@
                         <!------ PREVIEW ------->
 
                         <div v-if="model.documents">
+
                             <div v-for="(doc, inx) in model.documents">
                                 <div  class="form-group">
                                     <!--<label class="control-label col-md-3">

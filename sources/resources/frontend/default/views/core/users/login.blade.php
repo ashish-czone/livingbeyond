@@ -45,7 +45,7 @@
                             </div>
                             <div class="form-group">
                                 <div class="col-md-offset-2 col-md-3">
-                                    <button type="submit" class="btn btn-default btn-block">Submit</button>
+                                    <button type="submit" class="btn btn-default">Submit</button>
                                 </div>
                             </div>
 

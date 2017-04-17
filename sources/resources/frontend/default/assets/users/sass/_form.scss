@@ -120,7 +120,7 @@ a{color:#f79036;
 .padding-fieldset{padding:20px 40px 40px 40px;}
 @media only screen and (max-width:767px){
   .padding-fieldset{
-    padding: 0px;
+    padding: 20px 0px 20px 0px;
   }
 }
 .margint-top{ margin-top:20px;}
@@ -128,6 +128,7 @@ a{color:#f79036;
 .heading-margin-bottom{ margin-bottom:20px;}
 .margin-top{ margin-top:15px;}
 section#login .btn.btn-default.add-new-button{ background:#00A651;
+  height: 40px;
   &:hover{
     background:#00A651;opacity:0.8;
   }
@@ -266,6 +267,10 @@ section#login .Remember-margin-left{ margin-left:10px;}
   font-family:inherit; /*Helvetica, Arial, sans-serif;*/ /*border: 1px solid #f79036;*/
 }
 
+@media only screen and (min-width: 320px) and (max-width: 640px) {
+
+  .modal-container{max-width: 390px; padding: 3px;}
+}
 .modal-header  {padding:15px 15px 0px 15px;border: none;
   h3
   {margin-top: 0;
@@ -324,7 +329,7 @@ section#login #login h3.heading{ margin-bottom:0px;}
 
 /********************************document-form-css********************************/
 
-.btn-image{background-color:#f3f3f3 !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; line-height:28px!important;color:#666666!important;border-radius: 5px 0px 0px 5px!important;}
+.btn-image{background-color:#f3f3f3 !important; border:1px solid #E0E0E0!important; color:inherit; margin-left: 2px; height:40px!important;color:#666666!important;border-radius: 5px 0px 0px 5px!important;}
 .image-margin-left{margin-left: 15px;}
 
 section#login #documents-grid .table tbody>tr>td.vert-align{
@@ -341,7 +346,7 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 
 .form-add{-webkit-border-radius:5px 0px 0px 5px;-moz-border-radius:5px 0px 0px 5px ;border-radius:5px 0px 0px 5px !important;}
 
-.btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
+.btn-adddetail{-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;height: 40px;}
 .btn-adddetail-radius{border-radius:5px !important; margin-left: 15px!important;}
 .btn.btn-default.btn-cancle{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:0px 5px 5px 0px !important;}
 .btn.btn-default.btn-cancle-radius{background:#666666!important;-webkit-border-radius:0px 5px 5px 0px;-moz-border-radius:0px 5px 5px 0px ;border-radius:5px !important;margin-left: 15px;}

@@ -150,7 +150,7 @@
                                     <input type="text" class="form-control form-image choose" placeholder="No File Chosen" @change="onFileChange" disabled>
                                 </div>
                                 <div v-if="previewImage">
-                                    <img width="85" v-bind:src="previewImage">
+                                    <img width="85" v-bind:src="previewImage" class="img-circle">
                                     <button type="button" @click="removeImage">x</button>
                                 </div>
                             </div>
