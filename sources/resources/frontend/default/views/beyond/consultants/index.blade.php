@@ -9,7 +9,7 @@
         //--
         ?>
 
-        <div class="col-md-9" id="b_section">
+        <div class="col-md-9 consult-tabel" id="b_section">
             <div class="holding-account">
                 <div class="col-md-10">
                     <h4 class="text-center">CONSULTANTS</h4>
@@ -68,7 +68,7 @@
                             <div class="col-md-12">
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="service_provider">Service Provider Type:</label>
+                                    <label class="control-label col-md-4" for="service_provider">Service Provider Type</label>
                                     <div class="col-md-8">
                                         <select class="form-control" v-model="obj.service_provider" id="service_provider">
                                             <option value="">Select Service Provider Type</option>
@@ -79,65 +79,65 @@
                                 </div>
 
                                 <div class="form-group" v-if="obj.service_provider=='other'">
-                                    <label class="control-label col-md-4">Specify:</label>
+                                    <label class="control-label col-md-4">Specify</label>
                                     <div class="col-md-8">
                                         <input class="form-control" placeholder="Specify other" type="text" v-model="obj.others">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="name">Name:</label>
+                                    <label class="control-label col-md-4" for="name">Name</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.name" name="Name" placeholder="Name:" class="form-control" id="name">
+                                        <input type="text" v-model="obj.name" name="Name" placeholder="Name" class="form-control" id="name">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="designation">Designation:</label>
+                                    <label class="control-label col-md-4" for="designation">Designation</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.designation" name="designation" placeholder="Designation:" class="form-control" id="designation">
+                                        <input type="text" v-model="obj.designation" name="designation" placeholder="Designation" class="form-control" id="designation">
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="regulatory-membership">Regulatory Membership No/ Code:</label>
+                                    <label class="control-label col-md-4" for="regulatory-membership">Regulatory Membership No./ Code</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.regulatory_membership_number" name="Regulatory Membership No/Code" placeholder="Regulatory Membership No/ Code:" class="form-control" id="regulatory-membership">
+                                        <input type="text" v-model="obj.regulatory_membership_number" name="Regulatory Membership No/Code" placeholder="Regulatory Membership No./ Code" class="form-control" id="regulatory-membership">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="firm-name">Firm/ Organisation Name:</label>
+                                    <label class="control-label col-md-4" for="firm-name">Firm/ Organisation Name</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.organisation_name" name="firm-name" placeholder="Firm/ Organisation Name:" class="form-control" id="firm-name">
+                                        <input type="text" v-model="obj.organisation_name" name="firm-name" placeholder="Firm/ Organisation Name" class="form-control" id="firm-name">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="office-address">Office Address:</label>
+                                    <label class="control-label col-md-4" for="office-address">Office Address</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.office_address" name="office-address" placeholder="Office Address:" class="form-control" id="office-address">
+                                        <input type="text" v-model="obj.office_address" name="office-address" placeholder="Office Address" class="form-control" id="office-address">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="mobile-no">Mobile No:</label>
+                                    <label class="control-label col-md-4" for="mobile-no">Mobile No.</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.mobile" name="mobile-no" placeholder="Mobile No:" class="form-control" id="mobile-no">
+                                        <input type="text" v-model="obj.mobile" name="mobile-no" placeholder="Mobile No." class="form-control" id="mobile-no">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="fixed-landline">Fixed Landline No:</label>
+                                    <label class="control-label col-md-4" for="fixed-landline">Fixed Landline No.</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.landline" name="fixed-landline" placeholder="Fixed Landline No:" class="form-control" id="fixed-landline">
+                                        <input type="text" v-model="obj.landline" name="fixed-landline" placeholder="Fixed Landline No." class="form-control" id="fixed-landline">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="official-mail">Official Mail ID:</label>
+                                    <label class="control-label col-md-4" for="official-mail">Official Mail ID</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.office_email" name="official-mail" placeholder="Official Mail ID:" class="form-control" id="official-mail">
+                                        <input type="text" v-model="obj.office_email" name="official-mail" placeholder="Official Mail ID" class="form-control" id="official-mail">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="personal-mail">Personal Mail ID:</label>
+                                    <label class="control-label col-md-4" for="personal-mail">Personal Mail ID</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.personal_email" name="personal-mail" placeholder="Personal Mail ID:" class="form-control" id="personal-mail">
+                                        <input type="text" v-model="obj.personal_email" name="personal-mail" placeholder="Personal Mail ID" class="form-control" id="personal-mail">
                                     </div>
                                 </div>
 

@@ -8,7 +8,7 @@
         echo view('core.users.side_menu');
         //--
         ?>
-        <div class="col-md-9">
+        <div class="col-md-9 select-investment">
 
             <section class="form-heading"><h4 class="text-center">Select Investment</h4></section>
             <section class="form-heading-invest">
@@ -16,7 +16,7 @@
                     <div class="form-group">
                         <div class="col-xs-12 col-sm-12 col-md-10">
                             <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment" style="height:40px;">
-                                <option value="">Select Investment Type:</option>
+                                <option value="">Select Investment Type</option>
                                 <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
                             </select>
                         </div>
@@ -66,7 +66,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="investment">
-                                        Investment Type:
+                                        Investment Type
                                     </label>
                                     <div class="col-md-9">
                                         <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type">
@@ -130,10 +130,10 @@
                         <div v-if="model.investment_type!=''">
 
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="file-title">File Title:</label>
+                                <label class="control-label col-md-3" for="file-title">File Title</label>
                                 <div class="col-md-9">
                                     <div class="input-group">
-                                        <input type="text" class="form-control" id="file-title" placeholder="File Title:">
+                                        <input type="text" class="form-control" id="file-title" placeholder="File Title">
                                         <input type="file" class="file">
 
                                         <span class="input-group-btn">
@@ -240,9 +240,9 @@
 
                         <!-----------------NOTES-------------->
                         <div class="form-group" v-if="model.investment_type!=''">
-                            <label class="control-label col-md-3" for="notes">Notes:</label>
+                            <label class="control-label col-md-3" for="notes">Notes</label>
                             <div class="col-md-9">
-                                <input type="text" class="form-control" v-model="model.notes" id="notes" placeholder="Notes:">
+                                <input type="text" class="form-control" v-model="model.notes" id="notes" placeholder="Notes">
                             </div>
                         </div>
                         <!-----------------END NOTES-------------->

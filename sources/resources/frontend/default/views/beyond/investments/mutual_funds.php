@@ -3,32 +3,32 @@
         <div class="col-md-12">
         <div class="form-group">
             <label class="control-label col-md-3" for="nameoffundhouse">
-                Name of Fund House:
+                Name of Fund House
             </label>
             <div class="col-md-9">
-                <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House:" class="form-control" id="nameoffundhouse" required>
+                <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House" class="form-control" id="nameoffundhouse" required>
             </div>
         </div>
         <div class="form-group">
             <label class="control-label col-md-3" for="nameofthescheme">
-                Name of the Scheme:
+                Name of the Scheme
             </label>
             <div class="col-md-9">
-                <input type="text" v-model="model.mutual_fund.scheme_name" placeholder="Name of the Scheme:" class="form-control" id="nameofthescheme">
+                <input type="text" v-model="model.mutual_fund.scheme_name" placeholder="Name of the Scheme" class="form-control" id="nameofthescheme">
             </div>
         </div>
         <div class="form-group">
             <label class="control-label col-md-3" for="noofunitsheld">
-                No. of Units Held:
+                No. of Units Held
             </label>
             <div class="col-md-9">
-                <input type="text" v-model="model.mutual_fund.units_held" placeholder="No. of Units Held:" class="form-control" id="noofunitsheld">
+                <input type="text" v-model="model.mutual_fund.units_held" placeholder="No. of Units Held" class="form-control" id="noofunitsheld">
             </div>
         </div>
 
         <!----------  MODES   ---------->
         <div class="form-group">
-            <label class="control-label col-md-3">Mode: </label>
+            <label class="control-label col-md-3">Mode </label>
             <div class="col-md-9">
                 <label class="radio-inline" for="online">
                     <input type="radio" @click value="online" id="online" v-model="model.mode.mode_type">
@@ -69,7 +69,7 @@
         </div>
 
         <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
-            <label class="control-label col-md-3" for="nameofthebank">Stored At/ With:</label>
+            <label class="control-label col-md-3" for="nameofthebank">Stored At/ With</label>
             <div class="col-md-9">
                 <select class="form-control" v-model="model.mode.physical_account_type" id="nameofthebank">
                     <option value="">Select</option>
@@ -96,7 +96,7 @@
 
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
+                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
 
                 <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
                     <div class="input-group">

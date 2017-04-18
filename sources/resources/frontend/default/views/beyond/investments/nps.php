@@ -2,34 +2,34 @@
     <div class="row">
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3" for="accountholder">Name	of the Account holder:</label>
+                <label class="control-label col-md-3" for="accountholder">Name	of the Account holder</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.nps.holder_name" placeholder="Name of Account Holder:" class="form-control" id="accountholder">
+                    <input type="text" v-model="model.nps.holder_name" placeholder="Name of Account Holder" class="form-control" id="accountholder">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="permanentretirement">Permanent Retirement Account No.(PRAN):</label>
+                <label class="control-label col-md-3" for="permanentretirement">Permanent Retirement Account No.(PRAN)</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.nps.permanent_retirement_account_number" placeholder="Permanent Retirement Account No.(PRAN):" class="form-control" id="permanentretirement">
+                    <input type="text" v-model="model.nps.permanent_retirement_account_number" placeholder="Permanent Retirement Account No.(PRAN)" class="form-control" id="permanentretirement">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="pensionfundmanager">Pension Fund Manager:</label>
+                <label class="control-label col-md-3" for="pensionfundmanager">Pension Fund Manager</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.nps.pension_fund_manager" placeholder="Pension Fund Manager:" class="form-control" id="pensionfundmanager">
+                    <input type="text" v-model="model.nps.pension_fund_manager" placeholder="Pension Fund Manager" class="form-control" id="pensionfundmanager">
                 </div>
             </div>
 
             <div class="form-group">
-                <label class="control-label col-md-3" for="accumulated">Accumulated Balance As On Date:</label>
+                <label class="control-label col-md-3" for="accumulated">Accumulated Balance As On Date</label>
                 <div class="col-md-9">
-                    <input type="text" class="form-control" v-model="model.nps.accumulated_balance" id="accumulated" placeholder="Accumulated Balance As On Date:">
+                    <input type="text" class="form-control" v-model="model.nps.accumulated_balance" id="accumulated" placeholder="Accumulated Balance As On Date">
                 </div>
             </div>
 
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
+                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
 
                 <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
                     <div class="input-group">

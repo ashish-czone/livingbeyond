@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <!----------  MODES   ---------->
             <div class="form-group">
-                <label class="control-label col-md-3">Mode: </label>
+                <label class="control-label col-md-3">Mode</label>
                 <div class="col-md-9">
                     <label for="online" class="radio-inline">
                     <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
@@ -16,7 +16,7 @@
                 </div>
             </div>
             <div class="form-group margin-top" v-if="model.mode.mode_type=='online'">
-                <label class="control-label col-md-3" for="name-of-the-bank">Demat:</label>
+                <label class="control-label col-md-3" for="name-of-the-bank">Demat</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.financial_account" id="name-of-the-bank">
                         <option value="0">Select Demat</option>
@@ -25,7 +25,7 @@
                 </div>
             </div>
             <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
-                <label class="control-label col-md-3" for="nameofthebank">Stored At/ With:</label>
+                <label class="control-label col-md-3" for="nameofthebank">Stored At/ With</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type" id="nameofthebank">
                         <option value="">Select</option>
@@ -49,52 +49,52 @@
             </div>
             <!----------  MODES   ---------->
             <div class="form-group">
-                <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate:</label>
+                <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate:" class="form-control" required>
+                    <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate" class="form-control" required>
                 </div>
             </div>
 
                 <div class="form-group">
                     <label class="control-label col-md-3" for="certificate-deposit">
-                        Certificate/ Deposit No.:
+                        Certificate/ Deposit No.
                     </label>
                     <div class="col-md-9">
-                            <input type="text" v-model="model.corporate_deposit.certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No.:" id="certificate-deposit">
+                            <input type="text" v-model="model.corporate_deposit.certificate_number" name="certificatedeposit" class="form-control" placeholder="Certificate/ Deposit No." id="certificate-deposit">
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label class="control-label col-md-3" for="certificate-amount">
-                        Certificate Amount:
+                        Certificate Amount
                     </label>
                     <div class="col-md-9">
-                            <input type="text" v-model="model.corporate_deposit.amount" name="certificateamount" class="form-control" placeholder="Certificate Amount:" id="certificate-amount">
+                            <input type="text" v-model="model.corporate_deposit.amount" name="certificateamount" class="form-control" placeholder="Certificate Amount" id="certificate-amount">
                     </div>
 
                 </div>
 
             <div class="form-group">
-                <label class="control-label col-md-3" for="nameofdepositholder"> Name of Deposit Holder:</label>
+                <label class="control-label col-md-3" for="nameofdepositholder"> Name of Deposit Holder</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.corporate_deposit.holder_name" id="nameofdepositholder" placeholder="Name of Deposit Holder:" class="form-control">
+                    <input type="text" v-model="model.corporate_deposit.holder_name" id="nameofdepositholder" placeholder="Name of Deposit Holder" class="form-control">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="dateofbooking">Date of Booking:</label>
+                <label class="control-label col-md-3" for="dateofbooking">Date of Booking</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.corporate_deposit.booking_date" id="dateofbooking" placeholder="Date of Booking:" class="form-control">
+                    <input type="date" v-model="model.corporate_deposit.booking_date" id="dateofbooking" placeholder="Date of Booking" class="form-control">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity:</label>
+                <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.corporate_deposit.maturity_date" id="dateofmaturity" placeholder="Date of Maturity:" class="form-control">
+                    <input type="date" v-model="model.corporate_deposit.maturity_date" id="dateofmaturity" placeholder="Date of Maturity" class="form-control">
                 </div>
             </div>
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
+                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
 
                 <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
                     <div class="input-group">

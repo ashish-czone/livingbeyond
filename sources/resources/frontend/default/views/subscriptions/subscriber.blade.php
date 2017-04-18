@@ -15,7 +15,7 @@
             <table class="table table-bordered table-responsive">
                 <tr>
                     <td>
-                        Subscription ID :
+                        Subscription ID
                     </td>
                     <td>
                         @{{ subscriber.subscription_id }}
@@ -24,7 +24,7 @@
 
                 <tr>
                     <td>
-                        Subscription Type :
+                        Subscription Type
                     </td>
                     <td>
                         @{{ subscriber.title }}
@@ -33,7 +33,7 @@
 
                 <tr>
                     <td>
-                        Activation Date :
+                        Activation Date
                     </td>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.starting_from) }}
@@ -42,7 +42,7 @@
 
                 <tr>
                     <td>
-                        Expiring Date :
+                        Expiring Date
                     </td>
                     <td>
                         @{{ convertToSiteDateFormat(subscriber.expiring_at) }}
@@ -51,7 +51,7 @@
 
                 <tr>
                     <td>
-                        PAN :
+                        PAN
                     </td>
                     <td>
                         @{{ subscriber.pan }}
@@ -59,7 +59,7 @@
                 </tr>
                 <tr>
                     <td>
-                        AADHAAR :
+                        AADHAAR
                     </td>
                     <td>
                         @{{ subscriber.aadhaar }}
@@ -68,7 +68,7 @@
                 <?php if(isset($filesize) && isset($allowed_filesize)){ ?>
                 <tr>
                     <td>
-                        Storage Space Status :
+                        Storage Space Status
                     </td>
                     <td>
                         Allowed: {{ $allowed_filesize }} MB,

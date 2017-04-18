@@ -2,7 +2,7 @@
     <div class="row">
 <div class="col-md-12">
         <div class="form-group">
-            <label class="control-label col-md-3" for="typeofpf">Type of PF:</label>
+            <label class="control-label col-md-3" for="typeofpf">Type of PF</label>
             <div class="col-md-9">
                 <select v-model="model.pf.pf_type" class="form-control" id="typeofpf">
                     <option value="">Select Type of PF</option>
@@ -12,50 +12,50 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="nameofaccountholder">Name of Account Holder:</label>
+            <label class="control-label col-md-3" for="nameofaccountholder">Name of Account Holder</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.holder_name" placeholder="Name of Account Holder:" class="form-control" id="nameofaccountholder">
+                <input type="text" v-model="model.pf.holder_name" placeholder="Name of Account Holder" class="form-control" id="nameofaccountholder">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="name-of-account-holder">PF Membership No:</label>
+            <label class="control-label col-md-3" for="name-of-account-holder">PF Membership No.</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.pf_membership_number" placeholder="PF Membership No:" class="form-control" id="name-of-account-holder">
+                <input type="text" v-model="model.pf.pf_membership_number" placeholder="PF Membership No." class="form-control" id="name-of-account-holder">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="dateofcommencement">Date of Commencement of PF Membership:</label>
+            <label class="control-label col-md-3" for="dateofcommencement">Date of Commencement of PF Membership</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.date_of_commencement_of_pf_membership" placeholder="Date of Commencement of PF Membership:" class="form-control" id="dateofcommencement">
+                <input type="text" v-model="model.pf.date_of_commencement_of_pf_membership" placeholder="Date of Commencement of PF Membership" class="form-control" id="dateofcommencement">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="epsmembershipno">EPS Membership No:</label>
+            <label class="control-label col-md-3" for="epsmembershipno">EPS Membership No.</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.eps_membership_number" placeholder="EPS Membership No:" class="form-control" id="epsmembershipno">
+                <input type="text" v-model="model.pf.eps_membership_number" placeholder="EPS Membership No." class="form-control" id="epsmembershipno">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="universalaccountno">Universal Account No:</label>
+            <label class="control-label col-md-3" for="universalaccountno">Universal Account No.</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.universal_account_number" placeholder="Universal Account No:" class="form-control" id="universalaccountno">
+                <input type="text" v-model="model.pf.universal_account_number" placeholder="Universal Account No." class="form-control" id="universalaccountno">
             </div>
         </div>
 
     <div class="form-group">
-        <label class="control-label col-md-3" for="accumulated">Accumulated Balance As On Date:</label>
+        <label class="control-label col-md-3" for="accumulated">Accumulated Balance As On Date</label>
         <div class="col-md-9">
-            <input type="text" class="form-control" v-model="model.pf.accumulated_balance" id="accumulated" placeholder="Accumulated Balance As On Date:">
+            <input type="text" class="form-control" v-model="model.pf.accumulated_balance" id="accumulated" placeholder="Accumulated Balance As On Date">
         </div>
     </div>
 
     <!----  NOMINEES ----->
     <div v-for="(nominee,index) in model.nominees" class="form-group">
-        <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
+        <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
 
         <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
             <div class="input-group">
-                <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:" id="nominee-update">
+                <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated" id="nominee-update">
                 <span class="input-group-btn">
                         <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
                         <button v-if="index!=0" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>

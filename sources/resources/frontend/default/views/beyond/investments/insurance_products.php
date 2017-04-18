@@ -2,57 +2,57 @@
     <div class="row">
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3" for="nameoftheinsuranceco">Name of the Insurance Co:</label>
+                <label class="control-label col-md-3" for="nameoftheinsuranceco">Name of the Insurance Co.</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.insurance_company_name" placeholder="Name of the Insurance Co:" class="form-control" id="nameoftheinsuranceco">
+                    <input type="text" v-model="model.insurance_product.insurance_company_name" placeholder="Name of the Insurance Co." class="form-control" id="nameoftheinsuranceco">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="nameoftheinsured">Name of the Insured:</label>
+                <label class="control-label col-md-3" for="nameoftheinsured">Name of the Insured</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.insured_name" placeholder="Name of the Insured:" class="form-control" id="nameoftheinsured">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label class="control-label col-md-3" for="policy-name">Policy Name:</label>
-                <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.policy_name" placeholder="Policy Name:" class="form-control" id="policy-name">
+                    <input type="text" v-model="model.insurance_product.insured_name" placeholder="Name of the Insured" class="form-control" id="nameoftheinsured">
                 </div>
             </div>
 
             <div class="form-group">
-                <label class="control-label col-md-3" for="policytype">Policy Type:</label>
+                <label class="control-label col-md-3" for="policy-name">Policy Name</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.policy_type" placeholder="Policy Type:" class="form-control" id="policytype">
+                    <input type="text" v-model="model.insurance_product.policy_name" placeholder="Policy Name" class="form-control" id="policy-name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-3" for="policytype">Policy Type</label>
+                <div class="col-md-9">
+                    <input type="text" v-model="model.insurance_product.policy_type" placeholder="Policy Type" class="form-control" id="policytype">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="policyno">Policy No:</label>
+                <label class="control-label col-md-3" for="policyno">Policy No.</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.policy_number" placeholder="Policy No:" class="form-control" id="policyno">
+                    <input type="text" v-model="model.insurance_product.policy_number" placeholder="Policy No." class="form-control" id="policyno">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date:</label>
+                <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.insurance_product.policy_commencement_date" placeholder="Policy Commencement Date:" class="form-control" id="policycommencementdate">
+                    <input type="date" v-model="model.insurance_product.policy_commencement_date" placeholder="Policy Commencement Date" class="form-control" id="policycommencementdate">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="sumassured">Sum Assured:</label>
+                <label class="control-label col-md-3" for="sumassured">Sum Assured</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.sum_assured" placeholder="Sum Assured:" class="form-control" id="sumassured">
+                    <input type="text" v-model="model.insurance_product.sum_assured" placeholder="Sum Assured" class="form-control" id="sumassured">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="issuingbranchaddress">Issuing Branch Address:</label>
+                <label class="control-label col-md-3" for="issuingbranchaddress">Issuing Branch Address</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.insurance_product.issuing_branch_address" placeholder="Issuing Branch Address:" class="form-control" id="issuingbranchaddress">
+                    <input type="text" v-model="model.insurance_product.issuing_branch_address" placeholder="Issuing Branch Address" class="form-control" id="issuingbranchaddress">
                 </div>
             </div>
             <div class="form-group margin-top">
-                <label class="control-label col-md-3" for="serviceproviderpersonnel">Service Provider Personnel:</label>
+                <label class="control-label col-md-3" for="serviceproviderpersonnel">Service Provider Personnel</label>
                 <div class="col-md-9">
                     <select class="form-control" id="serviceproviderpersonnel" v-model="model.insurance_product.service_provider_personnel">
                         <option value="">Select Service Provider Personnel</option>
@@ -64,27 +64,27 @@
             </div>
             <div  v-if="model.insurance_product.service_provider_personnel=='0'">
                 <div class="form-group">
-                    <label class="control-label col-md-3" for="issuingbranchaddress">Agent Name:</label>
+                    <label class="control-label col-md-3" for="issuingbranchaddress">Agent Name</label>
                     <div class="col-md-9">
-                        <input type="text" v-model="model.insurance_product.agent_name" placeholder="Agent Name:" class="form-control" >
+                        <input type="text" v-model="model.insurance_product.agent_name" placeholder="Agent Name" class="form-control" >
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="control-label col-md-3" for="issuingbranchaddress">Agent Code:</label>
+                    <label class="control-label col-md-3" for="issuingbranchaddress">Agent Code</label>
                     <div class="col-md-9">
-                        <input type="text" v-model="model.insurance_product.agent_code" placeholder="Agent Code:" class="form-control" >
+                        <input type="text" v-model="model.insurance_product.agent_code" placeholder="Agent Code" class="form-control" >
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="control-label col-md-3" for="issuingbranchaddress">Agent Contact:</label>
+                    <label class="control-label col-md-3" for="issuingbranchaddress">Agent Contact</label>
                     <div class="col-md-9">
-                        <input type="text" v-model="model.insurance_product.agent_contact" placeholder="Agent Contact:" class="form-control" >
+                        <input type="text" v-model="model.insurance_product.agent_contact" placeholder="Agent Contact" class="form-control" >
                     </div>
                 </div>
             </div>
             <!----------  MODES   ---------->
             <div class="form-group">
-                <label class="control-label col-md-3">Mode: </label>
+                <label class="control-label col-md-3">Mode</label>
                 <div class="col-md-9">
                     <label for="online" class="radio-inline">
                     <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
@@ -97,7 +97,7 @@
                 </div>
             </div>
             <div class="form-group margin-top" v-if="model.mode.mode_type=='online'">
-                <label class="control-label col-md-3" for="on-line">Online:</label>
+                <label class="control-label col-md-3" for="on-line">Online</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.online_account_type" id="on-line">
                         <option value="">Select</option>
@@ -122,7 +122,7 @@
                 </div>
             </div>
             <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
-                <label class="control-label col-md-3" for="nameofthebank">Stored At/ With:</label>
+                <label class="control-label col-md-3" for="nameofthebank">Stored At/ With</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type">
                         <option value="">Select</option>
@@ -147,7 +147,7 @@
             <!----------  MODES   ---------->
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
+                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
 
                 <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
                     <div class="input-group">

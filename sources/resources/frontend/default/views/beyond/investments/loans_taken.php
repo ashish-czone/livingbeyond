@@ -2,31 +2,31 @@
     <div class="row">
         <div class="col-md-12">
         <div class="form-group">
-            <label class="control-label col-md-3" for="borrowername">Lender Name:</label>
+            <label class="control-label col-md-3" for="borrowername">Lender Name</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_taken.lender_name" placeholder="Lender Name:" class="form-control" id="borrowername">
+                <input type="text" v-model="model.loan_taken.lender_name" placeholder="Lender Name" class="form-control" id="borrowername">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="amountdue">Amount Due:</label>
+            <label class="control-label col-md-3" for="amountdue">Amount Due</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_taken.amount_due" placeholder="Amount Due:" class="form-control" id="amountdue">
+                <input type="text" v-model="model.loan_taken.amount_due" placeholder="Amount Due" class="form-control" id="amountdue">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="dateofgivingloan">Loan Start Date:</label>
+            <label class="control-label col-md-3" for="dateofgivingloan">Loan Start Date</label>
             <div class="col-md-9">
-                <input type="date" v-model="model.loan_taken.date_of_loan_start" placeholder="Date of Giving Loan:" class="form-control" id="dateofgivingloan">
+                <input type="date" v-model="model.loan_taken.date_of_loan_start" placeholder="Date of Giving Loan" class="form-control" id="dateofgivingloan">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="rate-of-intrest">Rate of interest(%):</label>
+            <label class="control-label col-md-3" for="rate-of-intrest">Rate of interest(%)</label>
             <div class="col-md-9">
                 <input type="text" v-model="model.loan_taken.rate_of_interest"  class="form-control" id="rate-of-intrest" placeholder="%">
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="rateofinterest">Rate of Interest:</label>
+            <label class="control-label col-md-3" for="rateofinterest">Rate of Interest</label>
             <div class="col-md-9">
                 <label for="pa" class="radio-inline">
                 <input type="radio" v-model="model.loan_taken.rate_pa_pm" value="pa" id="pa">
@@ -39,7 +39,7 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="interestcalculationmethod">Interest Calculation:</label>
+            <label class="control-label col-md-3" for="interestcalculationmethod">Interest Calculation</label>
             <div class="col-md-9">
                 <label for="simple" class="radio-inline">
                 <input type="radio" v-model="model.loan_taken.interest_calculation_method" value="simple" id="simple">
@@ -52,9 +52,9 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-3" for="witness">Witness:</label>
+            <label class="control-label col-md-3" for="witness">Witness</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.loan_taken.witness" placeholder="Witness:" class="form-control" id="witness">
+                <input type="text" v-model="model.loan_taken.witness" placeholder="Witness" class="form-control" id="witness">
                 <p>comma separated (,) names of loan witness in case of more than one</p>
             </div>
         </div>

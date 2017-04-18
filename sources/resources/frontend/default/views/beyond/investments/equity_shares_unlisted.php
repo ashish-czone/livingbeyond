@@ -3,15 +3,15 @@
             <div class="col-md-12">
                 <div class="form-group">
                     <label class="control-label col-md-3" for="nameofthecompany">
-                        Name of the Company:
+                        Name of the Company
                     </label>
                     <div class="col-md-9">
-                        <input type="text" v-model="model.equity_shares_unlisted.company_name" placeholder="Name of the Company:" class="form-control" id="nameofthecompany" required>
+                        <input type="text" v-model="model.equity_shares_unlisted.company_name" placeholder="Name of the Company" class="form-control" id="nameofthecompany" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3" for="corporateidentificationno">
-                        Corporate Identification No.:
+                        Corporate Identification No.
                     </label>
                     <div class="col-md-9">
                         <input type="text" v-model="model.equity_shares_unlisted.corporate_identification_number" placeholder="Corporate Identification No.(CIN)" class="form-control" id="corporateidentificationno">
@@ -19,25 +19,25 @@
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3" for="noofsharesheld">
-                        No of Shares Held:
+                        No. of Shares Held
                     </label>
                     <div class="col-md-9">
-                        <input type="text" v-model="model.equity_shares_unlisted.number_of_shares_held" placeholder="No of Shares Held:" class="form-control" id="noofsharesheld">
+                        <input type="text" v-model="model.equity_shares_unlisted.number_of_shares_held" placeholder="No. of Shares Held" class="form-control" id="noofsharesheld">
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="control-label col-md-3" for="share-certificate">
-                        Share Certificate Nos:
+                        Share Certificate Nos
                     </label>
                     <div class="col-md-9">
-                        <input type="text" v-model="model.equity_shares_unlisted.share_certificate_number" placeholder="Share Certificate Nos:" class="form-control" id="share-certificate">
+                        <input type="text" v-model="model.equity_shares_unlisted.share_certificate_number" placeholder="Share Certificate Nos" class="form-control" id="share-certificate">
                     </div>
                 </div>
 
                 <!----------  MODES   ---------->
                 <div class="form-group">
                     <label class="control-label col-md-3">
-                        Mode:
+                        Mode
                     </label>
                     <div class="col-md-9">
                         <label class="radio-inline" for="online">
@@ -53,7 +53,7 @@
 
                 <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
                     <label class="control-label col-md-3" for="nameofthebank">
-                        Stored At/ With:
+                        Stored At/ With
                     </label>
                     <div class="col-md-9">
                         <select class="form-control" v-model="model.mode.physical_account_type">

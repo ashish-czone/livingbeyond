@@ -23,18 +23,18 @@
                         <div class="col-md-offset-1 col-md-10">
 
                             <div class="form-group">
-                                <label class="control-label col-md-4" for="pancardno">PAN Card No. :</label>
+                                <label class="control-label col-md-4" for="pancardno">PAN Card No.</label>
                                 <div class="col-md-8">
-                                    <input class="form-control " id="pancardno" name="pan" placeholder="PAN Card No.*" type="text" v-model="user.pan"></div></div>
+                                    <input class="form-control " id="pancardno" name="pan" placeholder="PAN Card No." type="text" v-model="user.pan"></div></div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-4" for="aadharcardno">AADHAAR Card No. :</label>
+                                <label class="control-label col-md-4" for="aadharcardno">AADHAAR Card No. </label>
                                 <div class="col-md-8">
-                                    <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="AADHAAR Card No.*" type="text" v-model="user .aadhaar"></div>
+                                    <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="AADHAAR Card No." type="text" v-model="user .aadhaar"></div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-md-4">Subscription :</label>
+                                <label class="control-label col-md-4">Subscription</label>
                                 <div class="col-md-8" style="margin-top:7px;">
                                     <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">
                                         <input v-bind:id="'type'+index" name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
@@ -45,7 +45,7 @@
 
 
                             <div class="form-group">
-                                <label for="tnc" class="control-label col-md-4">Terms & Conditions :</label>
+                                <label for="tnc" class="control-label col-md-4">Terms & Conditions</label>
                                 <div class="col-md-8">
                                     <input id="tnc" type="checkbox" v-model="user.tnc" class="checkbox" style="margin-top: 5px;">
                                 </div>

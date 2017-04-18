@@ -5,7 +5,7 @@
         <div class="col-md-12">
             <!------ SELECT WITH OTHER ------->
             <div class="form-group">
-                <label class="control-label col-md-3" for="bank">Name of the Bank:</label>
+                <label class="control-label col-md-3" for="bank">Name of the Bank</label>
                 <div class="col-md-9">
 
                     <select class="form-control" id="bank" v-model="model.fixed_deposit.bank_name">
@@ -17,43 +17,43 @@
                 </div>
             </div>
             <div class="form-group" v-if="model.fixed_deposit.bank_name=='0'">
-                <label class="control-label col-md-3" for="bank_name">Other: </label>
+                <label class="control-label col-md-3" for="bank_name">Other </label>
                 <div class="col-md-9">
                     <input v-model="model.fixed_deposit.other_bank" type="text" name="" placeholder="Other" class="form-control" id="bank_name">
                 </div>
             </div>
             <!------ SELECT WITH OTHER ------->
             <div class="form-group">
-                <label class="control-label col-md-3" for="certificate">Certificate/ Deposit No:</label>
+                <label class="control-label col-md-3" for="certificate">Certificate/ Deposit No.</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.deposit_number" type="text" name="certificate" placeholder="Certificate/ Deposit No:" class="form-control" id="certificate">
+                    <input v-model="model.fixed_deposit.deposit_number" type="text" name="certificate" placeholder="Certificate/ Deposit No." class="form-control" id="certificate">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="depositeholder">Name of Deposit Holder:</label>
+                <label class="control-label col-md-3" for="depositeholder">Name of Deposit Holder</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.holder_name" type="text" name="depositeholder" placeholder="Name of Deposit Holder:" class="form-control" id="depositeholder">
+                    <input v-model="model.fixed_deposit.holder_name" type="text" name="depositeholder" placeholder="Name of Deposit Holder" class="form-control" id="depositeholder">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="date">Date of Booking:</label>
+                <label class="control-label col-md-3" for="date">Date of Booking</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.booking_date" type="date" placeholder="Date of Booking:" class="form-control" id="date">
+                    <input v-model="model.fixed_deposit.booking_date" type="date" placeholder="Date of Booking" class="form-control" id="date">
                 </div>
             </div>
             <div class="form-group">
-                <label class="control-label col-md-3" for="date-of-maturity">Date of Maturity:</label>
+                <label class="control-label col-md-3" for="date-of-maturity">Date of Maturity</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.maturity_date" type="date" placeholder="Date of Maturity:" class="form-control" id="date-of-maturity">
+                    <input v-model="model.fixed_deposit.maturity_date" type="date" placeholder="Date of Maturity" class="form-control" id="date-of-maturity">
                 </div>
             </div>
             <!----  NOMINEES ----->
             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated:</label>
+                <label v-if="index==0" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
 
                 <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
                     <div class="input-group">
-                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated:" id="nominee-update">
+                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated" id="nominee-update">
                         <span class="input-group-btn">
                         <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
                         <button v-if="index!=0" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
@@ -64,14 +64,14 @@
             </div>
             <!----  NOMINEES ----->
             <div class="form-group">
-                <label class="control-label col-md-3" for="amount">Amount:</label>
+                <label class="control-label col-md-3" for="amount">Amount</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.amount" type="text" name="amount" placeholder="Amount:" class="form-control" id="amount">
+                    <input v-model="model.fixed_deposit.amount" type="text" name="amount" placeholder="Amount" class="form-control" id="amount">
                 </div>
             </div>
             <!----------  MODES   ---------->
             <div class="form-group">
-                <label class="control-label col-md-3">Mode: </label>
+                <label class="control-label col-md-3">Mode</label>
                 <div class="col-md-9">
                     <label for="online" class="radio-inline">
                         <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
@@ -84,7 +84,7 @@
                 </div>
             </div>
             <div class="form-group margin-top" v-if="model.mode.mode_type=='physical'">
-                <label class="control-label col-md-3" for="nameofthebank">Stored At/ With:</label>
+                <label class="control-label col-md-3" for="nameofthebank">Stored At/ With</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type">
                         <option value="">Select</option>

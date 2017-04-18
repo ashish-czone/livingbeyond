@@ -26,24 +26,24 @@
                 <table class=" table table-bordered table-responsive">
                     <tbody>
                     <tr>
-                        <td>Name :</td>
+                        <td>Name</td>
                         <td><?php echo $user->name; ?></td>
                     </tr>
                     <tr>
-                        <td>Email :</td>
+                        <td>Email</td>
                         <td><?php echo $user->email; ?></td>
                     </tr>
                     <tr>
-                        <td>Mobile No :</td>
+                        <td>Mobile No.</td>
                         <td><?php echo $user->mobile; ?></td>
                     </tr>
                     <tr>
-                        <td>Date Of Birth :</td>
+                        <td>Date Of Birth</td>
                         <td><?php echo $user->date_of_birth ? date("d/m/Y",strtotime($user->date_of_birth)) : ''; ?></td>
                     </tr>
                     <tr>
                         <td>
-                            Profile Pic :
+                            Profile Pic
                         </td>
                         <td>
                             <?php if($user->profile_pic){ ?><img width="150" src="<?php echo asset("/storage").'/'.$user->profile_pic; ?>" /><?php } ?>
@@ -62,18 +62,18 @@
                     </div></div>
                 <table class=" table table-bordered table-responsive">
                     <tr>
-                        <td>Revisit Interval :</td>
+                        <td>Revisit Interval</td>
                         <td>{{ $beyonduser->revisit_interval ? $beyonduser->revisit_interval.' Days' : 'N/A' }}</td>
                     </tr>
                     <tr>
-                        <td>Family Details :</td>
+                        <td>Family Details</td>
                         <td>Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
                             Father: {{ $beyonduser->father?$beyonduser->father:'N/A' }}<br/>
                             Mother: {{ $beyonduser->mother?$beyonduser->mother:'N/A' }}
                         </td>
                     </tr>
                     <tr>
-                        <td>Children :</td>
+                        <td>Children</td>
                         <td><?php $child='';
                             if(count($beyonduser->children)){
                                 foreach ($beyonduser->children as $key=>$childd)
@@ -88,7 +88,7 @@
                             ?></td>
                     </tr>
                     <tr>
-                        <td>Confidants :</td>
+                        <td>Confidants</td>
                         <td><?php
 
                             if(count($beyonduser->confidants)){
@@ -110,7 +110,7 @@
                         </td>
                     </tr>
                     <tr>
-                        <td>Delivery Of Information Post Death :</td>
+                        <td>Delivery Of Information Post Death</td>
                         <td>{{ $beyonduser->deliver_info_post_death?$beyonduser->deliver_info_post_death:'N/A' }}</td>
                     </tr>
                     <tr>

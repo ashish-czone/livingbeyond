@@ -54,17 +54,17 @@
                             <div class="col-md-12">
                                 <div class="text-center"><h4 class="heading">Family Details</h4></div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-2" for="spousename"> Spouse Name:</label>
+                                    <label class="control-label col-md-2" for="spousename"> Spouse Name</label>
                                     <div class="col-md-10">
-                                        <input type="text" name="spouse" v-model="user.spouse"  class="form-control" id="spousename" placeholder="Spouse Name:"/>
+                                        <input type="text" name="spouse" v-model="user.spouse"  class="form-control" id="spousename" placeholder="Spouse Name"/>
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-2" for="childname"> Child Name:</label>
+                                    <label class="control-label col-md-2" for="childname"> Child Name</label>
                                     <div class="col-md-10">
                                         <div class="input-group">
-                                            <input type="text" class="form-control form-add" placeholder="Child Name:"/>
+                                            <input type="text" class="form-control form-add" placeholder="Child Name"/>
                                                 <span class="input-group-btn">
 
                                                     <button @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
@@ -77,7 +77,7 @@
 
                                             <div class="col-md-offset-2 col-md-10">
                                                 <div class="input-group">
-                                                    <input type="text" v-model="user.children[index].child" class="form-control form-add" placeholder="Child Name:"/>
+                                                    <input type="text" v-model="user.children[index].child" class="form-control form-add" placeholder="Child Name"/>
                                                     <span class="input-group-btn">
                                                 <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button>
 
@@ -87,15 +87,15 @@
                                         </div>
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-2" for="fathername">Father Name:</label>
+                                    <label class="control-label col-md-2" for="fathername">Father Name</label>
                                     <div class="col-md-10">
-                                        <input type="text" name="father" v-model="user.father" class="form-control" id="fathername" placeholder="Father Name:"/>
+                                        <input type="text" name="father" v-model="user.father" class="form-control" id="fathername" placeholder="Father Name"/>
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-2" for="mothername">Mother Name: </label>
+                                    <label class="control-label col-md-2" for="mothername">Mother Name </label>
                                     <div class="col-md-10">
-                                        <input type="text" name="mother" v-model="user.mother" class="form-control" id="mothername" placeholder="Mother Name:"/>
+                                        <input type="text" name="mother" v-model="user.mother" class="form-control" id="mothername" placeholder="Mother Name"/>
                                     </div>
                                 </div>
                             </div>
@@ -107,10 +107,10 @@
                                 <div  class="form-group multiple-form-bg">
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="name">Name:</label>
+                                        <label class="control-label col-md-2" for="name">Name</label>
                                         <div class="col-md-10">
                                             <div class="input-group">
-                                                <input type="text" class="form-control form-add" id="name" placeholder="Name:"/>
+                                                <input type="text" class="form-control form-add" id="name" placeholder="Name"/>
                                                 <span class="input-group-btn">
 
                                                     <button type="button" class="btn btn-default btn-adddetail pull-right" @click="add_confidant"><i class="fa fa-plus" aria-hidden="true"></i></button>
@@ -118,21 +118,21 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="form-group"><label class="control-label col-md-2" for="email">Email:</label>
+                                    <div class="form-group"><label class="control-label col-md-2" for="email">Email</label>
                                         <div class="col-md-10">
-                                            <input type="text" class="form-control" id="email" placeholder="Email:"/>
+                                            <input type="text" class="form-control" id="email" placeholder="Email"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="address">Address:</label>
+                                        <label class="control-label col-md-2" for="address">Address</label>
                                         <div class="col-md-10">
-                                            <input type="text" class="form-control" id="address" placeholder="Address:"/>
+                                            <input type="text" class="form-control" id="address" placeholder="Address"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="phone"> Phone:</label>
+                                        <label class="control-label col-md-2" for="phone"> Phone</label>
                                         <div class="col-md-10">
-                                            <input type="text" class="form-control" id="phone" placeholder="Phone:"/>
+                                            <input type="text" class="form-control" id="phone" placeholder="Phone"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
@@ -155,7 +155,7 @@
 
                                 <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="name">Name:</label>
+                                        <label class="control-label col-md-2" for="name">Name</label>
                                         <div class="col-md-10">
                                             <div class="input-group">
                                                 <input type="text" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
@@ -165,21 +165,21 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="form-group"><label class="control-label col-md-2" for="email">Email:</label>
+                                    <div class="form-group"><label class="control-label col-md-2" for="email">Email</label>
                                         <div class="col-md-10">
-                                            <input type="text"  v-model="user.confidants[index].email" class="form-control" id="email" placeholder="Email:"/>
+                                            <input type="text"  v-model="user.confidants[index].email" class="form-control" id="email" placeholder="Email"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="address">Address:</label>
+                                        <label class="control-label col-md-2" for="address">Address</label>
                                         <div class="col-md-10">
-                                            <input type="text"  v-model="user.confidants[index].address" class="form-control" id="address" placeholder="Address:"/>
+                                            <input type="text"  v-model="user.confidants[index].address" class="form-control" id="address" placeholder="Address"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="phone"> Phone:</label>
+                                        <label class="control-label col-md-2" for="phone"> Phone</label>
                                         <div class="col-md-10">
-                                            <input type="text" v-model="user.confidants[index].phone" class="form-control" id="phone" placeholder="Phone:"/>
+                                            <input type="text" v-model="user.confidants[index].phone" class="form-control" id="phone" placeholder="Phone"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
