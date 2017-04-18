@@ -18,9 +18,9 @@
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="enteryouremail">Enter Your Email:</label>
+                                <label class="control-label col-md-3" for="enteryouremail">Enter Your Email</label>
                                 <div class="col-md-9">
-                                    <input id="enteryouremail" type="text" class="form-control" name="email" placeholder="Enter your email *" v-model="user.email" aria-invalid="enteryouremail">
+                                    <input id="enteryouremail" type="text" class="form-control" name="email" placeholder="Enter your email" v-model="user.email" aria-invalid="enteryouremail">
                                 </div>
 
                             </div>

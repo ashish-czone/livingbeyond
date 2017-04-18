@@ -19,12 +19,11 @@
 
 
         <div class="col-md-9">
+            <validation-errors :messages="validationErrors"></validation-errors>
             <section class="form-heading">
                 <h4 class="text-center">User Detail</h4>
             </section>
-
             <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
-                <validation-errors :messages="validationErrors"></validation-errors>
                 <fieldset class="padding-fieldset form-background">
                     <div class="col-md-12">
                         <div class="row">

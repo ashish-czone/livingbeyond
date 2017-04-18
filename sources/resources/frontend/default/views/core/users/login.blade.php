@@ -21,17 +21,17 @@
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
-                                <label class="control-label col-md-2" for="email">Email:</label>
+                                <label class="control-label col-md-2" for="email">Email</label>
                                 <div class="col-md-10">
-                                    <input class="form-control " id="email" name="email" placeholder="Email *" type="text" v-model="user.email">
+                                    <input class="form-control " id="email" name="email" placeholder="Email" type="text" v-model="user.email">
                                 </div>
                             </div>
 
 
                             <div class="form-group">
-                                <label class="control-label col-md-2" for="password">Password:</label>
+                                <label class="control-label col-md-2" for="password">Password</label>
                                 <div class="col-md-10">
-                                    <input class="form-control" id="password" name="password" placeholder="Password *" type="password" v-model="user.password">
+                                    <input class="form-control" id="password" name="password" placeholder="Password" type="password" v-model="user.password">
                                 </div>
 
                             </div>

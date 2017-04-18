@@ -20,17 +20,17 @@
                             <div class="row">
                                 <div class="col-sm-offset-1 col-md-10">
                                     <div class="form-group">
-                                        <label for="password" class="col-md-3 control-label" form="password">Password :</label>
+                                        <label for="password" class="col-md-3 control-label" form="password">Password</label>
 
                                         <div class="col-md-9">
-                                            <input id="password" type="password" class="form-control" name="password" v-model="user.password" placeholder="Password :">
+                                            <input id="password" type="password" class="form-control" name="password" v-model="user.password" placeholder="Password">
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="password-confirm" class="col-md-3 control-label" form="confirmpassword">Confirm Password :</label>
+                                        <label for="password-confirm" class="col-md-3 control-label" form="confirmpassword">Confirm Password</label>
                                         <div class="col-md-9">
                                             <input id="password-confirm" type="password" class="form-control" name="password_confirmation" v-model="user.password_confirmation"
-                                                   placeholder="Confirm Password :">
+                                                   placeholder="Confirm Password">
 
                                         </div>
                                     </div>

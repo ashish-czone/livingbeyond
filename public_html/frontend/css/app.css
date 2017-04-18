@@ -24285,13 +24285,10 @@ section#login .Remember-margin-left {
   /*border: 1px solid #f79036;*/
 }
 
-@media only screen and (min-width: 320px) and (max-width: 640px) {
-  .modal-container {
-    max-width: 390px;
-    padding: 3px;
-  }
-}
+/*@media only screen and (min-width: 320px) and (max-width: 640px) {
 
+  .modal-container{max-width: 390px; padding: 3px;}
+}*/
 .modal-header {
   padding: 15px 15px 0px 15px;
   border: none;

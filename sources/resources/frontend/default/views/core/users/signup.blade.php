@@ -19,34 +19,34 @@
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="username">User Name:</label>
+                                <label class="control-label col-md-3" for="username">User Name</label>
                                 <div class="col-md-9">
-                                    <input class="form-control"  maxlength="100" name="name" placeholder="Name *" type="text" v-model="user.name" id="username">
+                                    <input class="form-control"  maxlength="100" name="name" placeholder="User Name" type="text" v-model="user.name" id="username">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="email">Email:</label>
+                                <label class="control-label col-md-3" for="email">Email</label>
                                 <div class="col-md-9">
-                                    <input class="form-control" id="email" name="email" placeholder="Email *" type="text" v-model="user.email">
+                                    <input class="form-control" id="email" name="email" placeholder="Email" type="text" v-model="user.email">
                                 </div>
 
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="mobileno">Mobile No:</label>
+                                <label class="control-label col-md-3" for="mobileno">Mobile No.</label>
                                 <div class="col-md-9">
-                                    <input class="form-control" maxlength="100" name="mobile" placeholder="Mobile *" type="text" v-model="user.mobile" id="mobileno">
+                                    <input class="form-control" maxlength="100" name="mobile" placeholder="Mobile No." type="text" v-model="user.mobile" id="mobileno">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="password">Password:</label>
+                                <label class="control-label col-md-3" for="password">Password</label>
                                 <div class="col-md-9">
                                     <input class="form-control" id="password" name="password" placeholder="Password" type="password" v-model="user.password">
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="confirmpassword">Confirm Password:</label>
+                                <label class="control-label col-md-3" for="confirmpassword">Confirm Password</label>
                                 <div class="col-md-9">
-                                    <input class="form-control" id="confirmpassword" name="password_confirmation" placeholder="Confirm"
+                                    <input class="form-control" id="confirmpassword" name="password_confirmation" placeholder="Confirm Password"
                                            type="password" v-model="user.password_confirmation">
                                 </div>
                             </div>
