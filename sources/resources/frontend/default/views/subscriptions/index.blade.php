@@ -23,17 +23,6 @@
                         <div class="col-md-offset-1 col-md-10">
 
                             <div class="form-group">
-                                <label class="control-label col-md-4" for="pancardno">PAN Card No.</label>
-                                <div class="col-md-8">
-                                    <input class="form-control " id="pancardno" name="pan" placeholder="PAN Card No." type="text" v-model="user.pan"></div></div>
-
-                            <div class="form-group">
-                                <label class="control-label col-md-4" for="aadharcardno">AADHAAR Card No. </label>
-                                <div class="col-md-8">
-                                    <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="AADHAAR Card No." type="text" v-model="user .aadhaar"></div>
-                            </div>
-
-                            <div class="form-group">
                                 <label class="control-label col-md-4">Subscription</label>
                                 <div class="col-md-8" style="margin-top:7px;">
                                     <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">

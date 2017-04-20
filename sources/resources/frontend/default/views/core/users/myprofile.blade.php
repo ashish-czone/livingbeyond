@@ -73,7 +73,16 @@
                         </td>
                     </tr>
                     <tr>
-                        <td>Children</td>
+                        <td>Address Details </td>
+                        <td>
+                            Address: {{$beyonduser->address?$beyonduser->address:'N/A'}}<br/>
+                            State:  {{$beyonduser->state?$beyonduser->state:'N/A'}}<br/>
+                            City:  {{$beyonduser->city?$beyonduser->city:'N/A'}}<br/>
+                            Pin: {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Children </td>
                         <td><?php $child='';
                             if(count($beyonduser->children)){
                                 foreach ($beyonduser->children as $key=>$childd)

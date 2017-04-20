@@ -38,7 +38,7 @@ methods: {
     },
 
     showPopUp: function(){
-        this.modalTitle = 'Add Consultant';
+        this.modalTitle = 'Add Service Provider';
         this.showModal = true;
         this.errors = {};
         this.obj = {service_provider:''};
@@ -90,7 +90,7 @@ methods: {
             if(response.body.success)
             {
                 this.obj = response.body.data;
-                this.modalTitle = 'Edit Consultant';
+                this.modalTitle = 'Edit Service Provider';
                 this.showModal = true;
             }
         },function(response){
@@ -125,7 +125,7 @@ methods: {
 
     confirmDelete: function(index){
         this.index = index;
-        this.modalTitle = "Delete Consultant";
+        this.modalTitle = "Delete Service Provider";
         this.showModal = true;
 
     },//end of confirmDelete
