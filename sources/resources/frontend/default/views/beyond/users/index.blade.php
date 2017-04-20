@@ -102,6 +102,44 @@
                         </div>
 
                         <div class="row">
+                            <div class="col-md-12">
+
+                                <div class="text-center"><h4 class="heading">Other Details</h4></div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3" for="pancardno">PAN Card No. :</label>
+                                    <div class="col-md-9">
+                                        <input class="form-control " id="pancardno" name="pan" placeholder="PAN Card No.*" type="text" v-model="user.pan"></div></div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3" for="aadharcardno">AADHAAR Card No. :</label>
+                                    <div class="col-md-9">
+                                        <input class="form-control " id="aadharcardno" name="aadhaar" placeholder="AADHAAR Card No.*" type="text" v-model="user.aadhaar"></div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3" for="address">Address:</label>
+                                    <div class="col-md-9">
+                                        <input class="form-control " placeholder="Address" type="text" v-model="user.address" id="address">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3" for="address"></label>
+                                    <div class="col-md-3">
+                                        <input class="form-control " placeholder="City" type="text" v-model="user.city">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input class="form-control " placeholder="State" type="text" v-model="user.state">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input class="form-control " placeholder="Pin" type="text" v-model="user.pin">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="row">
                             <div class="col-md-12"><div class="text-center"><h4 class="heading">Confidants Details</h4></div>
 
                                 <div  class="form-group multiple-form-bg">

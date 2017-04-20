@@ -36,7 +36,7 @@
                     <select class="form-control" v-model="model.mode.physical_account_type" id="stored">
                         <option value="">Select</option>
                         <option value="financial_account">Bank Locker</option>
-                        <option value="consultant">Service Provider Personels</option>
+                        <option value="consultant">Service Provider Personnels</option>
                         <option value="stored_other">Other</option>
                     </select>
 
@@ -51,7 +51,7 @@
 
                     <select v-if="model.mode.physical_account_type=='consultant'" class="form-control margin-top" v-model="model.mode.consultant">
                         <option value="0">
-                            Select Service Provider Personels
+                            Select Service Provider Personnels
                         </option>
                         <option v-bind:selected="consultant.financial_account_id==model.mode.financial_account" v-for="consultant in consultants" v-bind:value="consultant.consultant_id">
                             {{ consultant.name }}

@@ -37,13 +37,6 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label class="control-label col-md-3" for="address">Address:</label>
-                        <div class="col-md-9">
-                            <input class="form-control " placeholder="Address" type="text" v-model="user.address" id="address">
-                        </div>
-                    </div>
-
                     <div class="form-group" v-if="user.profile_pic">
                         <label class="control-label col-md-3">Profile Pic:</label>
                         <div class="col-md-9">
