@@ -12,7 +12,7 @@
         <div class="col-md-9" id="b_section">
             <div class="holding-account">
                 <div class="col-md-10">
-                    <h4 class="text-center">CONSULTANTS</h4>
+                    <h4 class="text-center">Service Provider Personnels</h4>
                 </div>
                 <div class=" col-md-2 text-center">
                         <button type="button" @click="showPopUp" class="btn btn-default">Add New</button>
@@ -62,7 +62,7 @@
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
-                    <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Consultant'">
+                    <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Service Provider'">
                         <validation-errors :messages="validationErrors"></validation-errors>
                         <div class="row">
                             <div class="col-md-12">
@@ -154,8 +154,8 @@
                     </form>
 
                     <div class="form-group">
-                        <div v-if="modalTitle=='Delete Consultant'">
-                            <label class="control-label col-md-12 text-center"> Are you sure want to delete this consultant.
+                        <div v-if="modalTitle=='Delete Service Provider'">
+                            <label class="control-label col-md-12 text-center"> Are you sure want to delete this service provider.
                             </label>
                             <div class="col-md-12 text-center margin-top">
                                 <button class="btn btn-default" @click.prevent="deleteConsultant"> Ok</button>
