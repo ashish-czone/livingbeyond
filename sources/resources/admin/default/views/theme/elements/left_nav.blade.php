@@ -51,15 +51,7 @@ use Czone\Menu\Models\Menu;
                                      'icon' => 'fa-table',
                                      'children' => array(
                                      ),
-                                 ),
-                                 array(
-                                     'title' => 'Log Out',
-                                     'route_alias' => 'admin.logout',
-                                     'route_url' => route('admin.logout'),
-                                     'icon' => 'fa-power-off',
-                                     'children' => array(
-                                     ),
-                                 ),
+                                 )
                             ),
 
                         // ticket menu
@@ -134,7 +126,19 @@ use Czone\Menu\Models\Menu;
                                       'children' => array(
                                       ),
                                   ),
-                            )
+                            ),
+
+                 array(
+
+                     array(
+                         'title' => 'Log Out',
+                         'route_alias' => 'admin.logout',
+                         'route_url' => route('admin.logout'),
+                         'icon' => 'fa-power-off',
+                         'children' => array(
+                         ),
+                     ),
+                 ),
                         ];
 
             foreach ($menu_items as $root_items) {
