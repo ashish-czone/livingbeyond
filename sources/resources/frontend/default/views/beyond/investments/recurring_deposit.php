@@ -50,15 +50,27 @@
             </div>
 
             <!----  NOMINEES ----->
-            <div v-for="(nominee,index) in model.nominees" class="form-group">
-                <label v-if="index==0" class="control-label col-md-3" for="nomineeupdate">Nominee Updated</label>
+            <div class="form-group">
+                <label class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
 
-                <div class="col-md-9" v-bind:class="[index!=0 ? 'col-md-offset-3' : '']">
+                <div class="col-md-9">
                     <div class="input-group">
-                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
                         <span class="input-group-btn">
-                        <button v-if="index==0" type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
-                        <button v-if="index!=0" type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
+                        <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
+                    </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div v-for="(nominee,index) in model.nominees" class="form-group">
+
+                <div class="col-md-9 col-md-offset-3">
+                    <div class="input-group">
+                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated" id="nominee-update">
+                        <span class="input-group-btn">
+
+                        <button type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
                     </span>
                     </div>
 

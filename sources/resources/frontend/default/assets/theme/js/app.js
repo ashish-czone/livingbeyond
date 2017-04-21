@@ -13,7 +13,12 @@ require('./main');
 
 //---
 Vue.component('modal', {
-    template: '#modal-template'
+    template: '#modal-template',
+    methods:{
+        closePopUp: function () {
+            this.$emit('closepopup')
+        }
+    }
 })
 
 

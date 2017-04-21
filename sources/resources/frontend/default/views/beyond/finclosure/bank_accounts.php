@@ -41,7 +41,7 @@
             <label class="control-label col-md-4" for="accounttype">Account Type</label>
             <div class="col-md-8">
                 <select class="form-control" v-model="model.bank_account.account_type" id="accounttype">
-                    <option value="Select Account">Select Account</option>
+                    <option value="0">Select Account Type</option>
                     <option value="savings">Savings</option>
                     <option value="current">Current</option>
                     <option value="overdraft">Overdraft</option>

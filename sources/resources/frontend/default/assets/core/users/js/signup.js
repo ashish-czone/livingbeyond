@@ -3,7 +3,7 @@ Vue.component('signup', {
     props: ['url'],
     data: function(){
         return{
-            user: {},
+            user: {salutation:"mr"},
             message: '',
             // array to hold form errors
             errors: [],

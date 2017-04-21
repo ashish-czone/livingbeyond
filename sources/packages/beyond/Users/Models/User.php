@@ -6,8 +6,8 @@ namespace Beyond\Users\Models;
 
 class User extends \Czone\Core\Users\Models\User
 {
-
-    protected $fillable = ['father', 'spouse','mother','revisit_interval','deliver_info_post_death'];
+    // below fillable is overridden here we are declearing fileds of user model which are only for frontend user and can be changed in user details section of app
+    protected $fillable = ['father', 'spouse','mother','revisit_interval','deliver_info_post_death', 'pan', 'aadhaar','address', 'city', 'state', 'pin'];
 
     public function children()
     {

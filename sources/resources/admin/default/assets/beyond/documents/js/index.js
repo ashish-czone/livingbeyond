@@ -15,7 +15,11 @@ Vue.component('admindocument',{
         }
     },
     created: function(){
-        console.log(this.documentTypes);
+        document.addEventListener("keydown", (e) => {
+            if (this.showModal && e.keyCode == 27) {
+                this.showModal=false;
+            }
+        });
     },
 methods:{
     showPopUp: function(){

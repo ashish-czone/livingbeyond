@@ -69,7 +69,7 @@ defaultModel = function()
         }
         ,
         delete_nominees:[],
-        nominees : [{name: ''}],
+        nominees : [],
         mode :
         {
             mode_type: 'online', financial_account
@@ -152,6 +152,14 @@ Vue.component('investments', {
 
     },
 
+    created:function (){
+        document.addEventListener("keydown", (e) => {
+        if (this.showModal && e.keyCode == 27) {
+            this.showModal=false;
+        }
+    })
+    },
+
     methods: {
         getResults: function(page) {
 
@@ -173,7 +181,9 @@ Vue.component('investments', {
         },
 
         saveInvestment: function(investment_id){
+            // WORKS FOR SAVE AND UPDATE BOTH
             this.validationErrors={};
+            this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name'));
             if(this.model.investment_type)
             {
                 url = investment_id ? this.routeUrl(this.updateUrl, {INVESTMENT_ID: investment_id}) : this.saveUrl;
@@ -192,7 +202,6 @@ Vue.component('investments', {
                     }
                 }
 
-                //return 0;
                 this.save(url, formData);
             }
             else {
@@ -279,7 +288,7 @@ Vue.component('investments', {
 
             this.$set(this.model, 'mode', data.mode ? data.mode : obj.mode);
 
-            this.$set(this.model, 'nominees', data.nominees.length ? data.nominees : obj.nominees );
+            this.$set(this.model, 'delete_documents', obj.delete_documents);
 
             //this.$set(this.model, 'file_titles', [{title:'', image: ''}] );
 
@@ -290,23 +299,6 @@ Vue.component('investments', {
             this.getResults();
 
             return;
-
-           /* this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
-            var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
-            if(url)
-            {
-                this.$http.get(url).then((response) => {
-                    //success
-                    //console.log('success: ', response);
-                    if(response.body.success==1)
-                    {
-                        this.$set(this, 'modelList', response.body);
-                    }
-                },(response) => {
-                    //failed
-                    console.log('fail: ', response);
-                });
-            }*/
         },
 
         setFinancialAccount: function(modelObj, eve){

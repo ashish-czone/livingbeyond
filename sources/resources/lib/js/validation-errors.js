@@ -6,8 +6,8 @@ Vue.component('validation-errors', {
         <span aria-hidden="true">&times;</span>
      </button>
     <div v-for="message in messages">
-       <div v-for="error in message">
-        {{error}}
+       <div v-for="error in message">       
+        <div v-html="error"></div>
         </div>
         
     </div>

@@ -10,6 +10,13 @@ Vue.component('adminnotifications',{
             template: {}
         }
 },
+    created: function(){
+        document.addEventListener("keydown", (e) => {
+            if (this.showModal && e.keyCode == 27) {
+                this.showModal=false;
+            }
+        });
+    },
 methods: {
     updateTemplate: function (id) {
 

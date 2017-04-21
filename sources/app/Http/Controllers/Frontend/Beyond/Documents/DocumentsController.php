@@ -79,6 +79,7 @@ class DocumentsController extends FrontendController
         $document = $this->_documentService->getDocumentById($document->document_id);
         if($document)
         {
+            $document['meta_data'] = json_decode($document['meta_data']);
             return response()->json(['success' => 2, 'document' => $document]);
         }
 

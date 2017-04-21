@@ -17,6 +17,11 @@ Vue.component('consultants',{
 
     created: function(){
         this.getResults();
+        document.addEventListener("keydown", (e) => {
+            if (this.showModal && e.keyCode == 27) {
+                this.showModal=false;
+            }
+        });
     },
 
 methods: {

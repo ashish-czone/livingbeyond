@@ -27,14 +27,14 @@
                     <tbody>
                     <tr>
                         <td>Name</td>
-                        <td><?php echo $user->name; ?></td>
+                        <td><?php echo $user->salutation ? ucfirst($user->salutation).'.' : ''; ?> <?php echo $user->name; ?></td>
                     </tr>
                     <tr>
                         <td>Email</td>
                         <td><?php echo $user->email; ?></td>
                     </tr>
                     <tr>
-                        <td>Mobile No.</td>
+                        <td>Mobile No. (+91)</td>
                         <td><?php echo $user->mobile; ?></td>
                     </tr>
                     <tr>
@@ -63,11 +63,12 @@
                 <table class=" table table-bordered table-responsive">
                     <tr>
                         <td>Revisit Interval</td>
-                        <td>{{ $beyonduser->revisit_interval ? $beyonduser->revisit_interval.' Days' : 'N/A' }}</td>
+                        <td>{{ $beyonduser->revisit_interval ? $revisitIntervals[$beyonduser->revisit_interval] : 'N/A' }}</td>
                     </tr>
                     <tr>
                         <td>Family Details</td>
-                        <td>Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
+                        <td>
+                            Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
                             Father: {{ $beyonduser->father?$beyonduser->father:'N/A' }}<br/>
                             Mother: {{ $beyonduser->mother?$beyonduser->mother:'N/A' }}
                         </td>
@@ -80,6 +81,14 @@
                             City:  {{$beyonduser->city?$beyonduser->city:'N/A'}}<br/>
                             Pin: {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
                         </td>
+                    </tr>
+                    <tr>
+                        <td>PAN</td>
+                        <td>{{$beyonduser->pan?$beyonduser->pan:'N/A'}}</td>
+                    </tr>
+                    <tr>
+                        <td>AADHAAR</td>
+                        <td>{{$beyonduser->aadhaar?$beyonduser->aadhaar:'N/A'}}</td>
                     </tr>
                     <tr>
                         <td>Children </td>
@@ -120,7 +129,17 @@
                     </tr>
                     <tr>
                         <td>Delivery Of Information Post Death</td>
-                        <td>{{ $beyonduser->deliver_info_post_death?$beyonduser->deliver_info_post_death:'N/A' }}</td>
+                        <td>
+                            <?php if($beyonduser->deliver_info_post_death){?>
+                            {{ $beyonduser->deliver_info_post_death=='Document_send_via_mail'?'Complete File Be Sent To The Confidants Over Mail':'' }}
+                            {{ $beyonduser->deliver_info_post_death=='Link_send_for_temp_access'?'Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login':'' }}
+
+                            <?php }else{
+
+                                echo "N/A";
+
+                                 } ?>
+                        </td>
                     </tr>
                     <tr>
                         <td colspan="2" class="border-none"><a href="{!! route('user.index') !!}" class="btn btn-default pull-left">Update Details</a></td>

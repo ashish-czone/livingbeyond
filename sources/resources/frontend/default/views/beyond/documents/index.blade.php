@@ -6,7 +6,7 @@
             <div class="modal-mask">
                 <div class="modal-wrapper">
                     <div class="modal-container">
-                        <button type="button " class="close" aria-label="Close">
+                        <button type="button " class="close" aria-label="Close" v-on:click="closePopUp">
                             <span>&times;</span>
                         </button>
                         <div class="modal-header">
@@ -48,13 +48,6 @@
 
 
             </div>
-            <!--<section class="form-heading-dox">
-                <div class="col-md-2 pull-right margin-top">
-                    <div class="form-group">
-                        <button type="button" class="btn btn-default"  @click="showPopUp()">Add New</button>
-                    </div>
-                </div>
-            </section>-->
 
             <table class="table table-bordered table-responsive document">
                 <thead>
@@ -77,7 +70,7 @@
                             <img v-bind:src="path+'/'+doc.file_path" width="50" height="50"  class="img-bordered"/>
                         </div>
                         <div v-else>
-                            @{{ doc.meta_data.extension }}
+                            <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
                         </div>
                     </td>
                     <td data-title="Actions" class="vert-align">
@@ -102,7 +95,7 @@
         <!--POPUP CODE START---->
         <div class="col-md-9">
 
-            <modal v-if="showModal">
+            <modal v-if="showModal" v-on:closepopup="showModal=false">
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
@@ -134,7 +127,13 @@
                         <div class="form-group" v-if="document.file_path">
                             <label class="control-label col-md-4" for="file">File:</label>
                             <div class="col-md-8">
-                                <img v-bind:src="path+'/'+document.file_path" width="50" height="50" class="img-bordered" id="file"/>
+
+                                <div v-if="image.indexOf(document.meta_data.extension)!=-1">
+                                    <img v-bind:src="path+'/'+document.file_path" width="50" height="50"  class="img-bordered"/>
+                                </div>
+                                <div v-else>
+                                    <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
+                                </div>
                             </div>
                         </div>
 

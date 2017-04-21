@@ -27,7 +27,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     const STATUS_ACTIVE = 'active';
     const STATUS_PENDING = 'pending';
 
-    protected $fillable = ['email', 'name', 'mobile', 'date_of_birth', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'pan', 'aadhaar','address', 'city', 'state', 'pin'];
+    protected $fillable = ['email', 'name', 'mobile', 'date_of_birth', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'salutation'];
 
     protected $hidden = [
         'password', 'remember_token',
@@ -92,7 +92,6 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
             }
 
             return $results;
-
     }
 
 

@@ -1,6 +1,6 @@
 Vue.component('userdetails',{
     template: '#userdetails-template',
-    props: ['userData', 'saveUrl', 'user_id'],
+    props: ['userData', 'saveUrl', 'user_id', 'revisitIntervals'],
     data: function(){
         return {
             delete_children: [],
@@ -80,7 +80,7 @@ Vue.component('userdetails',{
 
                 if(response.body.success == 1)
                 {
-                    this.$set(this, 'user', response.body.user);
+                    location.href = response.body.redirectUrl;
 
                 }
 

@@ -33,17 +33,8 @@
                                 </div>
                                 <div class="col-md-12">
                                     <div class="form-group">
-                                        <label class="radio-inline" for="sevendays">
-                                            <input type="radio" name="visit_interval" v-bind:value="7" v-model="user.revisit_interval" id="sevendays" />7 Days
-                                        </label>
-                                        <label class="radio-inline" for="Fifteendays">
-                                            <input type="radio" name="visit_interval" v-bind:value="15" v-model="user.revisit_interval"  id="Fifteendays"/>15 Days
-                                        </label>
-                                        <label class="radio-inline" for="monthly">
-                                            <input type="radio" name="visit_interval" v-bind:value="30" v-model="user.revisit_interval" id="monthly" />Monthly
-                                        </label>
-                                        <label class="radio-inline" for="quarterly">
-                                            <input type="radio" name="visit_interval" v-bind:value="90" v-model="user.revisit_interval" id="quarterly" /> Quarterly
+                                        <label v-for="(interval, index) in revisitIntervals" class="radio-inline" v-bind:for="'lbl'+index">
+                                            <input type="radio" v-bind:value="index" v-model="user.revisit_interval" v-bind:id="'lbl'+index" />@{{ interval }}
                                         </label>
                                     </div>
                                 </div>
@@ -260,7 +251,7 @@
                                                 Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login
                                             </label>
                                         </div>
-                                        <p class="errors" v-if="errors.deliver_info_post_death"> @{{ errors.deliver_info_post_death[0] }}</p>
+
                                     </div>
                                     <div class="form-group">
                                         <div class="col-md-3 nopadding">
@@ -286,6 +277,7 @@
         <userdetails :user-data= '<?php echo json_encode($user) ?>'
                      save-url= '<?php echo route("user.store") ?>'
                      user_id= '<?php echo $user->id ?>'
+                     :revisit-intervals='<?php echo json_encode($revisitIntervals); ?>'
         >
 
         </userdetails>

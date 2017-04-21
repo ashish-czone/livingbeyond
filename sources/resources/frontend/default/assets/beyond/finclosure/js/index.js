@@ -10,7 +10,7 @@ Vue.component('finclosure', {
         var defaultModel = function() {
             return {
                 type: 'bank_account',
-                bank_account:       {  }
+                bank_account:       { account_type:0 }
                 ,
                 demat_account:{depository:''}
                 ,
@@ -22,8 +22,8 @@ Vue.component('finclosure', {
                 ,
                 delete_joint_account_holders:[],
                 delete_nominees : [],
-                nominees:[{name: ''}],
-                joint_account_holders:[{name: ''}]
+                nominees:[],
+                joint_account_holders:[]
             };
         };
         return {
@@ -43,6 +43,11 @@ Vue.component('finclosure', {
 
     created: function(){
         this.getResults();
+        document.addEventListener("keydown", (e) => {
+            if (this.showModal && e.keyCode == 27) {
+                this.showModal=false;
+            }
+        });
     },
 
 methods:{
@@ -70,7 +75,7 @@ methods:{
 
     editAccount: function (params, index) {
         this.validationErrors={};
-        //this.model.;
+        this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name'));
         this.edit(this.editUrl, params, index);
 
         this.modalTitle = 'Edit Account';
@@ -90,20 +95,19 @@ methods:{
         this.$set(this.model, 'joint_account_holders', data.joint_account_holders.length ? data.joint_account_holders : this.defaultModel().joint_account_holders);
         this.$set(this.model, 'delete_nominees', this.defaultModel().delete_nominees);
         this.$set(this.model, 'delete_joint_account_holders', this.defaultModel().delete_joint_account_holders);
-
+        if(this.model.bank_account){
+            this.$set(this.model.bank_account, 'account_type', this.model.bank_account.account_type?this.model.bank_account.account_type:0);
+        }
     },
 
     saveFinclosure(financial_account_id)
     {
         this.validationErrors={};
-        this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name', 'nominees', 'nominee_id'));
-        this.$set(this.model, 'joint_account_holders', this.ifContainsNullThenRemove(this.model.joint_account_holders, 'name', 'joint_account_id'));
+        this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name'));
+        this.$set(this.model, 'joint_account_holders', this.ifContainsNullThenRemove(this.model.joint_account_holders, 'name'));
 
         var url = financial_account_id ? this.routeUrl(this.updateUrl, {HOLDINGACCOUNT: financial_account_id}) : this.saveUrl;
         this.save(url);
-
-        this.model.nominees.length ? '' : this.addRow('nominees', {name: ''}) ;
-        this.model.joint_account_holders.length ? '' : this.addRow('joint_account_holders', {name: ''}) ;
     },
 
     deleteFinclosure()

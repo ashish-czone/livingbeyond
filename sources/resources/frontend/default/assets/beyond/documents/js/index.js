@@ -1,5 +1,15 @@
 Vue.component('documents', {
         template:'#documents-template',
+
+        ready: function () {
+            console.log('generating');
+            document.addEventListener("keydown", (e) => {
+                if (this.show && e.keyCode == 27) {
+                    this.close();
+                }
+            });
+        },
+
         props: ['path', 'fetchUrl', 'shareUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'pagination'],
         data: function(){
             return {
@@ -31,7 +41,14 @@ Vue.component('documents', {
             //console.log(this.documents);
             this.getResults();
 
+            document.addEventListener("keydown", (e) => {
+                if (this.showModal && e.keyCode == 27) {
+                    this.showModal=false;
+                }
+            });
+
         },
+
         methods:{
             getResults(page) {
                 if (typeof page === 'undefined') {
@@ -91,6 +108,10 @@ Vue.component('documents', {
                 this.document={epilogue: 'yes', type: '', title: '', file_path: ''};
                 this.errors={type:'',title:'',file:''};
             },//end of showPopUp
+
+            close: function () {
+                this.showModal    =   false;
+            },
 
             editDocument: function(id, index){
                 this.clearProps();

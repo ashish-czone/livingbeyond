@@ -55,7 +55,7 @@
         </div>
         <!-------Pop up ---->
         <div class="col-md-9">
-            <modal v-if="showModal">
+            <modal v-if="showModal" v-on:closepopup="showModal=false">
                 <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
                 <div slot="body">
 
@@ -277,7 +277,7 @@
         <div class="modal-mask">
             <div class="modal-wrapper">
                 <div class="modal-container">
-                    <button type="button " aria-label="Close" class="close"><span>×</span></button>
+                    <button type="button " aria-label="Close" class="close" v-on:click="closePopUp"><span>&times;</span></button>
                     <div class="modal-header">
                         <section class="form-heading">
                             <slot name="header">

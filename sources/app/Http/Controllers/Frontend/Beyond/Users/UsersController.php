@@ -30,14 +30,16 @@ class UsersController extends FrontendController
     public function index()
     {
         $user = $this->_userService->getExtendedInfoById(Auth::user()->id);
-        return view("beyond.users.index",compact('user'));
+        $revisitIntervals    =   $this->_userService->getRevisitIntervals();
+        return view("beyond.users.index",compact('user', 'revisitIntervals'));
     }
 
     public function store(UserRequest $request)
     {
         $user = $this->_userService->addPostSubscriptionInfo($request->toArray());
-        $user = $this->_userService->getExtendedInfoById($user->id);
-        return response()->json(['success' => 1, 'user' => $user]);
+        //$user = $this->_userService->getExtendedInfoById($user->id);
+        $redirectUrl = route('myProfile');
+        return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);
     }
 
     /*public function delete(Request $request)

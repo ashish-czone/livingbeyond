@@ -29,7 +29,8 @@ class ProfileController extends FrontendController
     public function index(){
         $user = $this->_userService->getUserById(\Auth::id());
         $beyonduser = $this->_beyondUserService->getExtendedInfoById(\Auth::id());
-        return view('core.users.myprofile', compact('user', 'beyonduser'));
+        $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
+        return view('core.users.myprofile', compact('user', 'beyonduser', 'revisitIntervals'));
     }
 
     public function edit(){

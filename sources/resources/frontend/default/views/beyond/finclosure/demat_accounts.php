@@ -17,9 +17,9 @@
             </div>
         </div>
         <div class="form-group">
-            <label class="control-label col-md-4" for="dp-id">DP ID</label>
+            <label class="control-label col-md-4" for="dp-id">Depository Participant ID</label>
             <div class="col-md-8">
-                <input type="text" v-model="model.demat_account.depository_participant_id" name="dp-id" placeholder="DP ID" class="form-control" id="dp-id">
+                <input type="text" v-model="model.demat_account.depository_participant_id" name="dp-id" placeholder="Depository Participant ID" class="form-control" id="dp-id">
             </div>
         </div>
         <div class="form-group">

@@ -27,7 +27,7 @@
                     <th>S.No.</th>
                     <th>Service Provider</th>
                     <th>Name</th>
-                    <th>Mobile No.</th>
+                    <th>Mobile No. (+91)</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
@@ -58,7 +58,7 @@
             </div>
             <!--POPUP CODE START---->
 
-            <modal v-if="showModal">
+            <modal v-if="showModal" v-on:closepopup="showModal=false">
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
@@ -117,7 +117,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="mobile-no">Mobile No.</label>
+                                    <label class="control-label col-md-4" for="mobile-no">Mobile No. (+91)</label>
                                     <div class="col-md-8">
                                         <input type="text" v-model="obj.mobile" name="mobile-no" placeholder="Mobile No." class="form-control" id="mobile-no">
                                     </div>
@@ -131,7 +131,7 @@
                                 <div class="form-group">
                                     <label class="control-label col-md-4" for="official-mail">Official Mail ID</label>
                                     <div class="col-md-8">
-                                        <input type="text" v-model="obj.office_email" name="official-mail" placeholder="Official Mail ID" class="form-control" id="official-mail">
+                                        <input type="text" v-model="obj.office_email" placeholder="Official Mail ID" class="form-control" id="official-mail">
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -178,7 +178,7 @@
         <div class="modal-mask">
             <div class="modal-wrapper">
                 <div class="modal-container">
-                    <button type="button " class="close" aria-label="Close">
+                    <button type="button " class="close" aria-label="Close" v-on:click="closePopUp">
                         <span>&times;</span>
                     </button>
                     <div class="modal-header">

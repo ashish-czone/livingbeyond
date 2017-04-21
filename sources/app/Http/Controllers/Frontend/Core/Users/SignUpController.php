@@ -82,7 +82,7 @@ class SignUpController extends FrontendController
             ]));
         }
 
-        return redirect()->route('user.forgotPassword');
+        return redirect()->back();
     }
 
     public function verifyEmail($code){

@@ -5,14 +5,14 @@ var gridMixin = {
     methods: {
         reset: function(){
             this.$set(this, 'model', this.defaultModel());
-            this.errors = {};
+            this.validationErrors = {};
         },
         showPopUp: function () {
             this.reset();
             this.showModal=true;
         },
 
-        ifContainsNullThenRemove: function(obj, prop, propname, id){
+        ifContainsNullThenRemove: function(obj, prop){
             //takes an array of objects and remove prop which contains null
             var tmp =   [];
                 if(obj instanceof Array)

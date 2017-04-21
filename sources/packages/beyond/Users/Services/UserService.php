@@ -21,6 +21,15 @@ class UserService extends \Czone\Core\Users\Services\UserService
         $this->_childrenService = $childrenService;
     }
 
+    public function getRevisitIntervals()
+    {
+        return ['7' =>  '7 Days',
+                '15'    =>  '15 Days',
+                '30'    =>  'Monthly',
+                '90'    =>  'Quarterly',
+        ];
+    }
+
     public function getExtendedInfoById($userId){
         $user = User::with("children")->with('confidants')->findOrFail($userId);
         return $user;
@@ -109,7 +118,7 @@ class UserService extends \Czone\Core\Users\Services\UserService
         Mail::send($template,[],function($message) use ($params){
             $message->to($params['email'], Null)
                 ->subject('Living Info');
-            $message->from('info@livingbeyond.in','Living Beyond');
+            $message->from(env("EMAIL_FROM", 'info@livingbeyond.in'),env("EMAIL_FROM_LABEL", 'Living Beyond'));
         });
     }
 

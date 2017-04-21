@@ -400,7 +400,6 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
             if(!empty($data['delete_documents']))
             {
-                //Document::whereIn('document_id', $data['delete_documents'])->delete();
                 foreach($data['delete_documents'] as $document_id)
                 {
                     $this->_documentService->deleteDocument($document_id);
