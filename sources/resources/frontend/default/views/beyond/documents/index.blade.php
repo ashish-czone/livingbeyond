@@ -67,7 +67,7 @@
                     <td data-title="Image" class="vert-align">
 
                         <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
-                            <img v-bind:src="path+'/'+doc.file_path" width="50" height="50"  class="img-bordered"/>
+                            <img v-bind:src="path+'/'+getSrc(doc)" width="50" height="50"  class="img-bordered"/>
                         </div>
                         <div v-else>
                             <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
@@ -99,9 +99,9 @@
                 <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
 
                 <div slot="body">
-
+                    <validation-errors :messages="validationErrors"></validation-errors>
                     <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
-                        <validation-errors :messages="validationErrors"></validation-errors>
+
                         <div class="form-group">
                             <label class="control-label col-md-4" for="documenttype">Document Type:</label>
                             <div class=" col-md-8">
@@ -129,7 +129,7 @@
                             <div class="col-md-8">
 
                                 <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                    <img v-bind:src="path+'/'+document.file_path" width="50" height="50"  class="img-bordered"/>
+                                    <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
                                 </div>
                                 <div v-else>
                                     <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
@@ -210,10 +210,10 @@
                                     <label class="col-md-4 control-label">Doc</label>
                                     <div class="col-md-8">
                                         <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                            <img v-bind:src="path+'/'+document.file_path" width="70" height="70" />
+                                            <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
                                         </div>
                                         <div v-else>
-                                            @{{ document.meta_data.extension }}
+                                            <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
                                         </div>
                                     </div>
                                 </div>

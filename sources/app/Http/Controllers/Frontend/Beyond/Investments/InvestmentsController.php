@@ -3,6 +3,7 @@
     namespace App\Http\Controllers\Frontend\Beyond\Investments;
 
     use App\Http\Controllers\FrontendController;
+    use Beyond\Documents\Services\DocumentService;
     use Beyond\Finclosure\Models\DematAccount;
     use Beyond\Investments\Models\Mode;
     use Beyond\Investments\Services\InvestmentService;
@@ -18,10 +19,12 @@
     class InvestmentsController extends FrontendController
     {
         protected $_invetmentService;
-        public function __construct(InvestmentService $investmentService)
+        protected $_documentService;
+        public function __construct(InvestmentService $investmentService, DocumentService $documentService)
         {
             parent::__construct();
             $this->_invetmentService = $investmentService;
+            $this->_documentService =   $documentService;
         }
 
         public function loadInvestmentsByType(string $investment_type)
@@ -44,7 +47,9 @@
 
             $mutual_funds = MutualFund::select('mutual_funds.financial_account_id', 'organisation_name' , 'financial_accounts.account_number')->join('financial_accounts', 'financial_accounts.financial_account_id', '=', 'mutual_funds.financial_account_id')->where('financial_accounts.user_id', \Auth::id())->get();
 
-            return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants', 'demats', 'mutual_funds'));
+            $mediaTypes = $this->_documentService->getSupportedMediaTypes();
+
+            return view('beyond.investments.index',compact('investmentTypes','banks', 'lockers', 'consultants', 'demats', 'mutual_funds', 'mediaTypes'));
         }
 
 

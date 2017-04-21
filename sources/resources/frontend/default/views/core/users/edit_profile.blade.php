@@ -9,11 +9,11 @@
         ?>
 
         <div class="col-md-9">
+            <validation-errors :messages="validationErrors"></validation-errors>
             <section class="form-heading">
                 <h4 class="text-center">Update Profile</h4>
             </section>
             <form method="POST" @submit.prevent="editProfile" class="form-horizontal">
-                <validation-errors :messages="validationErrors"></validation-errors>
                 <div class="col-md-12 form-background">
                     <div class="form-group">
                         <label class="control-label col-md-3" for="name">Name</label>

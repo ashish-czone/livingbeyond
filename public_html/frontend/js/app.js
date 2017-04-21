@@ -10680,6 +10680,12 @@ Vue.component('documents', {
         },
 
         methods:{
+
+            getSrc: function(doc){
+                //this method is getting used in index.php where table is preparing
+                return doc.thumbnails?doc.thumbnails.SMALL_IMAGE:doc.file_path;
+            },
+
             getResults: function getResults(page) {
                 var this$1 = this;
 
@@ -11176,14 +11182,13 @@ defaultModel = function()
 Vue.component('investments', {
     mixins: [mixins.gridMixin],
     template:"#investments-template",
-    props:['path', 'investmentTypes', 'banks', 'lockers', 'consultants', 'demats', 'mutual_funds', 'saveUrl', 'editUrl', 'updateUrl', 'deleteUrl', 'loadInvestmentsOfTypeUrl'],
+    props:['path', 'investmentTypes', 'banks', 'lockers', 'consultants', 'demats', 'mutual_funds', 'saveUrl', 'editUrl', 'updateUrl', 'deleteUrl', 'loadInvestmentsOfTypeUrl', 'supportedImageTypes'],
     data: function(){
         return{
             validationErrors: {},
             laravelData: {},
             form_data: new FormData(),
             bankName: '',
-            previewImage:[],
             message:'',
             showModal: false,
             modalTitle: '',
@@ -11245,6 +11250,11 @@ Vue.component('investments', {
     },
 
     methods: {
+        getSrc: function(doc){
+            //this method is getting used in index.php
+            return doc.thumbnails?doc.thumbnails.SMALL_IMAGE:doc.file_path;
+        },
+
         getResults: function(page) {
             var this$1 = this;
 
@@ -11282,7 +11292,6 @@ Vue.component('investments', {
                 if(this.$refs.fileInput)
                 {
                     for(var i = 0; i < this.$refs.fileInput.length; i++){
-                        //console.log(this.$refs.fileInput[i].files);
                         if(this$1.$refs.fileInput[i].files.length){
                             formData.append('image['+i+']', this$1.$refs.fileInput[i].files[0]);
                             formData.append('file_titles['+i+']', this$1.model.file_titles[i].title);
@@ -11300,6 +11309,7 @@ Vue.component('investments', {
 
         onFileChange:function(ind) {
             var this$1 = this;
+
 
             //only for browse image preview purpose its not attach files in form data
             if(this.$refs.fileInput)

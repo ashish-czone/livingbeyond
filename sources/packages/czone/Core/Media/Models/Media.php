@@ -12,10 +12,12 @@ class Media extends Model
 
     protected $fillable = ['uploadable_id', 'uploadable_type', 'collection', 'created_by', 'file_path', 'meta_data', 'thumbnails', 'file_size'];
 
-    protected $appends  =   ['meta_data_decoded'];
+    // cast property decodes json to array from database
+    // getting used investments edit
+    /*protected $casts = [
+        'thumbnails' => 'array',
+        'meta_data' =>  'array'
+    ];*/
 
-    public function getMetaDataDecodedAttribute(){
-        return json_decode($this->meta_data, true);
-    }
 
 }

@@ -79,7 +79,7 @@
 
         protected function getBaseQuery()
         {
-            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilogue', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'documents.owner_id as user', 'owner_users.name as owner_name')
+            return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilogue', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'media.thumbnails', 'documents.owner_id as user', 'owner_users.name as owner_name')
                     ->leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
                     ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
                     ->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"));
@@ -229,6 +229,7 @@
             foreach($documents as $document)
             {
                 $document['meta_data'] = json_decode($document['meta_data']);
+                $document['thumbnails'] = $document['thumbnails']?json_decode($document['thumbnails']):NULL;
             }
 
             return $documents;

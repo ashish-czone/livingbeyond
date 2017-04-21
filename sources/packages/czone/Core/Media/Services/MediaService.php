@@ -12,7 +12,16 @@ class MediaService{
     public function addMedia(array $media, array $thumbnailConfig = null){
 
         $file = $media['file'];
-        $path = $file->store('uploads', 'public');
+        //$path = $file->store('uploads', 'public');
+        /*****
+         *  SAURABH
+         */
+        $filename   =   \Auth::id().'_'.time().'.'.$file->extension();
+        $path   =   $file->storeAs('uploads', $filename, 'public');
+
+        /*****
+         *  SAURABH
+         */
 
         if($thumbnailConfig && in_array($file->extension(), $this->supportedImageTypes)){
             $thumbnails = $this->generateThumbnails($path, $thumbnailConfig);
@@ -88,7 +97,17 @@ class MediaService{
     public function editMedia(int $mediaId, array $media, array $thumbnailConfig = null){
 
         $file = $media['file'];
-        $path = $file->store('uploads', 'public');
+        //$path = $file->store('uploads', 'public');
+
+        /*****
+         *  SAURABH
+         */
+        $filename   =   \Auth::id().'_'.time().'.'.$file->extension();
+        $path   =   $file->storeAs('uploads', $filename, 'public');
+
+        /*****
+         *  SAURABH
+         */
 
         if($thumbnailConfig && in_array($file->extension(), $this->supportedImageTypes)){
             $thumbnails = $this->generateThumbnails($path, $thumbnailConfig);

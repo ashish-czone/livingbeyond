@@ -225,13 +225,22 @@
                                         <div class="input-group">
                                             <input type="text" v-model="model.documents[inx].title" class="form-control form-add">
                                             <span class="input-group-btn">
-                                                    <button type="button" @click="removeRow(doc.document_id, inx, 'documents')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
+                                                    <button type="button" @click="removeRow(doc.document_id, inx, 'documents')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
                                                 </span>
                                         </div>
 
                                     </div>
                                     <div class="col-md-offset-3 col-md-9">
-                                        <a target="_blank" v-bind:href="path+'/'+doc.media.file_path"><img width="85" v-bind:src="path+'/'+doc.media.file_path"></a>
+                                        <a target="_blank" v-bind:href="path+'/'+doc.media.file_path">
+                                            @{{doc.media.meta_data.extension}}
+                                            <div v-if="supportedImageTypes.indexOf(doc.media.meta_data.extension)!=-1">
+                                                <img v-bind:src="path+'/'+ getSrc(doc.media)" width="70" />
+                                            </div>
+                                            <div v-else>
+
+                                                <img v-bind:src="path+'/uploads/pdf_default.png'" width="70"  class="img-bordered"/>
+                                            </div>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -312,6 +321,7 @@
                     edit-url= '<?php echo route("investments.edit", "INVESTMENT_ID"); ?>'
                     delete-url= '<?php echo route("investments.delete", "INVESTMENT_ID"); ?>'
                     load-investments-of-type-url= '<?php echo route("investments.load", "INVESTMENT_TYPE") ?>'
+                     :supported-image-types='<?php echo json_encode($mediaTypes) ?>'
         ></investments>
     </div>
 </section>
@@ -321,58 +331,9 @@
 
 <script>
 
-   /* Vue.component('modal', {
-        template: '#modal-template'
-    });*/
-
-   /* var gridComponent = Vue.extend({
-        mixins: [gridMixin]
-    });*/
-
    new Vue({
        el:"#investmentPage"
    });
-
-
-   /*
-    var app = new gridComponent({
-        el:"#investmentPage",
-
-
-           removeEmpty: function(){
-                var obj = {nominees:[], mode:null};
-                //console.log('Before : ', obj.mode);
-
-                if(this.model.mode.mode_type == 'online' && this.model.mode.financial_account != 0)
-                {
-                    obj.mode = this.model.mode;
-                }else if(this.model.mode.mode_type == 'physical' && (this.model.mode.consultant != 0 || this.model.mode.stored_other != '' || this.model.mode.financial_account != 0)){
-                    obj.mode = this.model.mode;
-                }
-
-                if(Array.isArray(this.model.nominees) && this.model.nominees.length) {
-                    for (ind in this.model.nominees) {
-                        if (this.model.nominees[ind].name != '') {
-                            obj.nominees.push(this.model.nominees[ind]);
-                        }
-                    }
-                    obj.delete_nominees = this.model.delete_nominees;
-                }
-                obj.investment_type = this.model.investment_type ? this.model.investment_type : '' ;
-                obj.investment_id = this.model.investment_id ? this.model.investment_id : 0;
-                obj[this.model.investment_type] = this.model[this.model.investment_type];
-                obj.documents = this.model.documents ? this.model.documents : null;
-
-                obj.notes = this.model.notes;
-
-                //console.log('object: ',obj);
-                return obj;
-            },
-
-        },
-
-
-    });*/
 
 </script>
 
