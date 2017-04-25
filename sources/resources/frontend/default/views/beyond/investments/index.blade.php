@@ -133,14 +133,14 @@
                                 <label class="control-label col-md-3" for="file-title">File Title</label>
                                 <div class="col-md-9">
                                     <div class="input-group">
-                                        <input type="text" class="form-control" id="file-title" placeholder="File Title">
+                                        <!--<input type="text" class="form-control" id="file-title" placeholder="File Title">-->
                                         <input type="file" class="file">
 
-                                        <span class="input-group-btn">
+                                       <!-- <span class="input-group-btn">
                                                 <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
                                                 </button>
                                             </span>
-                                        <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
+                                        <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">-->
 
 
                                         <span class="input-group-btn">
@@ -231,13 +231,13 @@
 
                                     </div>
                                     <div class="col-md-offset-3 col-md-9">
+
                                         <a target="_blank" v-bind:href="path+'/'+doc.media.file_path">
-                                            @{{doc.media.meta_data.extension}}
-                                            <div v-if="supportedImageTypes.indexOf(doc.media.meta_data.extension)!=-1">
-                                                <img v-bind:src="path+'/'+ getSrc(doc.media)" width="70" />
+
+                                            <div v-if="supportedImageTypes.indexOf(parseJson(doc.media.meta_data).extension)!=-1">
+                                                <img v-bind:src="path+'/'+getSrc(doc.media)" width="70" />
                                             </div>
                                             <div v-else>
-
                                                 <img v-bind:src="path+'/uploads/pdf_default.png'" width="70"  class="img-bordered"/>
                                             </div>
                                         </a>

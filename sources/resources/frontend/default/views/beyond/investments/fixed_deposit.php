@@ -44,7 +44,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="date-of-maturity">Date of Maturity</label>
                 <div class="col-md-9">
-                    <input v-model="model.fixed_deposit.maturity_date" type="date" placeholder="Date of Maturity" class="form-control" id="date-of-maturity">
+                    <input v-model.trim="model.fixed_deposit.maturity_date" type="date" placeholder="Date of Maturity" class="form-control" id="date-of-maturity">
                 </div>
             </div>
             <!----  NOMINEES ----->

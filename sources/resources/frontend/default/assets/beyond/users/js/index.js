@@ -1,3 +1,4 @@
+var mixins = require('../../../theme/js/mixins/mixins');
 Vue.component('userdetails',{
     template: '#userdetails-template',
     props: ['userData', 'saveUrl', 'user_id', 'revisitIntervals'],
@@ -14,10 +15,25 @@ Vue.component('userdetails',{
 
     },
     methods: {
+        ifContainsNullThenRemove: function(obj, prop){
+            //takes an array of objects and remove prop which contains null
+            var tmp =   [];
+            if(obj instanceof Array)
+            {
+                for(inner in obj)
+                {
+                    if(obj[inner][prop])
+                    {
+                        tmp.push(obj[inner])
+                    }
+                }
+            }
+            return tmp;
+        },
         add_child: function(){
             var child = {user_id: this.user_id, child: ''};
             this.user.children.push(child);
-            console.log('child added ', child);
+            //console.log('child added ', child);
         }, // end of add child
 
         add_confidant: function(){
@@ -28,7 +44,7 @@ Vue.component('userdetails',{
         }, // end of add confidant method
 
         removeChild: function(id, index){
-            console.log(id,' - ',index);
+           // console.log(id,' - ',index);
             this.user.children.splice(index, 1);
 
             if(id)
@@ -55,24 +71,30 @@ Vue.component('userdetails',{
             this.user.delete_confidants = this.delete_confidants;
 
             //below loop removes empty confidants
+
+            //this.user.confidants=this.ifContainsNullThenRemove(this.user.confidants, 'email');
+            tmp =[];
             if(this.user.confidants.length)
             {
                 for(ind in this.user.confidants){
-                    if(this.user.confidants[ind].name=='' && this.user.confidants[ind].email=='' && this.user.confidants[ind].address=='' && this.user.confidants[ind].phone==''){
-                        this.removeConfidant(this.user.confidants[ind].confidant_id, ind);
+                    if(this.user.confidants[ind].name!='' && this.user.confidants[ind].email!='' && this.user.confidants[ind].address!='' && this.user.confidants[ind].phone!=''){
+                        tmp.push(this.user.confidants[ind]);
                     }
                 }
             }
-
+            this.user.confidants=tmp;
+            tmp =[];
             //below loop removes empty children
+
             if(this.user.children.length)
             {
                 for(ind in this.user.children){
-                    if(this.user.children[ind].child==''){
-                        this.removeChild(this.user.children[ind].children_id, ind);
+                    if(this.user.children[ind].child){
+                        tmp.push(this.user.children[ind])
                     }
                 }
             }
+            this.user.children=tmp;
 
             this.$http.post(this.saveUrl, this.user).then((response) => {
                 // SUCCESS
@@ -81,7 +103,6 @@ Vue.component('userdetails',{
                 if(response.body.success == 1)
                 {
                     location.href = response.body.redirectUrl;
-
                 }
 
             }, (response) => {

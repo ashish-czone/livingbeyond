@@ -51,10 +51,9 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-2" for="childname"> Child Name</label>
+                                    <label class="control-label col-md-2" for="childname">Add Child</label>
                                     <div class="col-md-10">
                                         <div class="input-group">
-                                            <input type="text" class="form-control form-add" placeholder="Child Name"/>
                                                 <span class="input-group-btn">
 
                                                     <button @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
@@ -135,47 +134,15 @@
                                 <div  class="form-group multiple-form-bg">
 
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="name">Name</label>
+                                        <label class="control-label col-md-2" for="name">Add Confidant</label>
                                         <div class="col-md-10">
                                             <div class="input-group">
-                                                <input type="text" class="form-control form-add" id="name" placeholder="Name"/>
+
                                                 <span class="input-group-btn">
 
                                                     <button type="button" class="btn btn-default btn-adddetail pull-right" @click="add_confidant"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                             </span>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-group"><label class="control-label col-md-2" for="email">Email</label>
-                                        <div class="col-md-10">
-                                            <input type="text" class="form-control" id="email" placeholder="Email"/>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label col-md-2" for="address">Address</label>
-                                        <div class="col-md-10">
-                                            <input type="text" class="form-control" id="address" placeholder="Address"/>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label class="control-label col-md-2" for="phone"> Phone</label>
-                                        <div class="col-md-10">
-                                            <input type="text" class="form-control" id="phone" placeholder="Phone"/>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="col-md-offset-2 col-md-10">Whether A Informatry Mail Should Be Sent To Confidants Regarding Their Addition</div>
-                                    </div>
-                                    <div class="form-group">
-                                        <div class="col-md-offset-2 col-md-10">
-
-                                            <label class="radio-inline" for="inputyes">
-                                                <input type="radio" name="testing" value="yes" id="inputyes"/>  Yes
-                                            </label>
-
-                                            <label class="radio-inline" for="inputno">
-                                                <input type="radio" name="testing" value="no" id="inputno"/> No
-                                            </label>
                                         </div>
                                     </div>
 

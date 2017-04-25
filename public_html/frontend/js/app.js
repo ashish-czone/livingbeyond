@@ -11252,7 +11252,15 @@ Vue.component('investments', {
     methods: {
         getSrc: function(doc){
             //this method is getting used in index.php
-            return doc.thumbnails?doc.thumbnails.SMALL_IMAGE:doc.file_path;
+            return this.parseJson(doc.thumbnails)?this.parseJson(doc.thumbnails).SMALL_IMAGE:doc.file_path;
+        },
+
+        parseJson: function(str){
+                return JSON.parse(str);
+        },
+
+        setNullIfEmpty: function(currentValue,obj,prop){
+            this.$set(this.model[obj],prop, currentValue?currentValue:null);
         },
 
         getResults: function(page) {
@@ -11414,8 +11422,9 @@ Vue.component('investments', {
 
 /***/ },
 /* 7 */
-/***/ function(module, exports) {
+/***/ function(module, exports, __webpack_require__) {
 
+var mixins = __webpack_require__(0);
 Vue.component('userdetails',{
     template: '#userdetails-template',
     props: ['userData', 'saveUrl', 'user_id', 'revisitIntervals'],
@@ -11432,10 +11441,25 @@ Vue.component('userdetails',{
 
     },
     methods: {
+        ifContainsNullThenRemove: function(obj, prop){
+            //takes an array of objects and remove prop which contains null
+            var tmp =   [];
+            if(obj instanceof Array)
+            {
+                for(inner in obj)
+                {
+                    if(obj[inner][prop])
+                    {
+                        tmp.push(obj[inner])
+                    }
+                }
+            }
+            return tmp;
+        },
         add_child: function(){
             var child = {user_id: this.user_id, child: ''};
             this.user.children.push(child);
-            console.log('child added ', child);
+            //console.log('child added ', child);
         }, // end of add child
 
         add_confidant: function(){
@@ -11446,7 +11470,7 @@ Vue.component('userdetails',{
         }, // end of add confidant method
 
         removeChild: function(id, index){
-            console.log(id,' - ',index);
+           // console.log(id,' - ',index);
             this.user.children.splice(index, 1);
 
             if(id)
@@ -11475,24 +11499,30 @@ Vue.component('userdetails',{
             this.user.delete_confidants = this.delete_confidants;
 
             //below loop removes empty confidants
+
+            //this.user.confidants=this.ifContainsNullThenRemove(this.user.confidants, 'email');
+            tmp =[];
             if(this.user.confidants.length)
             {
                 for(ind in this.user.confidants){
-                    if(this$1.user.confidants[ind].name=='' && this$1.user.confidants[ind].email=='' && this$1.user.confidants[ind].address=='' && this$1.user.confidants[ind].phone==''){
-                        this$1.removeConfidant(this$1.user.confidants[ind].confidant_id, ind);
+                    if(this$1.user.confidants[ind].name!='' && this$1.user.confidants[ind].email!='' && this$1.user.confidants[ind].address!='' && this$1.user.confidants[ind].phone!=''){
+                        tmp.push(this$1.user.confidants[ind]);
                     }
                 }
             }
-
+            this.user.confidants=tmp;
+            tmp =[];
             //below loop removes empty children
+
             if(this.user.children.length)
             {
                 for(ind in this.user.children){
-                    if(this$1.user.children[ind].child==''){
-                        this$1.removeChild(this$1.user.children[ind].children_id, ind);
+                    if(this$1.user.children[ind].child){
+                        tmp.push(this$1.user.children[ind])
                     }
                 }
             }
+            this.user.children=tmp;
 
             this.$http.post(this.saveUrl, this.user).then(function (response) {
                 // SUCCESS

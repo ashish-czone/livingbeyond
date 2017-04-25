@@ -52,7 +52,8 @@
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
-                        'fixed_deposit.bank_name'        => 'required'
+                        'fixed_deposit.bank_name'        => 'required',
+                        //'fixed_deposit.other_bank'  =>  $request['fixed_deposit']['bank_name']?"":"required"
                     ];
                     break;
                 case 'insurance_product':
@@ -129,6 +130,7 @@
                 //  FIXED DEPOSIT
                 'fixed_deposit.deposit_number.required' =>  'Deposit number is required.',
                 'fixed_deposit.bank_name.required'  =>  'Please Select Bank.',
+                'fixed_deposit.other_bank.required' =>  'Please fill bank name in other.',
 
 
                 //  CORPORATE DEPOSIT

@@ -162,7 +162,15 @@ Vue.component('investments', {
     methods: {
         getSrc: function(doc){
             //this method is getting used in index.php
-            return doc.thumbnails?doc.thumbnails.SMALL_IMAGE:doc.file_path;
+            return this.parseJson(doc.thumbnails)?this.parseJson(doc.thumbnails).SMALL_IMAGE:doc.file_path;
+        },
+
+        parseJson: function(str){
+                return JSON.parse(str);
+        },
+
+        setNullIfEmpty: function(currentValue,obj,prop){
+            this.$set(this.model[obj],prop, currentValue?currentValue:null);
         },
 
         getResults: function(page) {
