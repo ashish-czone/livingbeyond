@@ -4,6 +4,7 @@ namespace Czone\Core\Notifications;
 
 use Benwilkins\FCM\FcmMessage;
 use Czone\Core\Notifications\Models\NotificationTemplate;
+use Czone\Sms\SmsMessage;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\NexmoMessage;
 use Illuminate\Notifications\Notification;
@@ -105,6 +106,16 @@ class EventNotification extends Notification
         $message = $this->replacePlaceholders($template->body, $data);
 
         return (new NexmoMessage())
+            ->content($message);
+    }
+
+    public function toSms($notifiable)
+    {
+        $template = $this->getTemplate($this->_event->getAlias(), 'sms');
+        $data = $this->_event->getData();
+        $message = $this->replacePlaceholders($template->body, $data);
+
+        return (new SmsMessage())
             ->content($message);
     }
 

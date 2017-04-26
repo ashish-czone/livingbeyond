@@ -10,7 +10,7 @@ class Confidant extends Model
     protected $table = 'confidants';
     protected $primaryKey = 'confidant_id';
     public $timestamps = false;
-    protected $fillable = ['user_id','name','email','address','phone','notify_confidant'];
+    protected $fillable = ['user_id', 'name', 'email', 'address', 'city', 'state', 'pin', 'phone', 'notify_confidant'];
 
     const   PERMISSION_CAN_VIEW_CONFIDANTS = 'confidants.can_view_confidant';
     const   PERMISSION_CAN_EDIT_CONFIDANTS = 'confidants.can_edit_confidant';

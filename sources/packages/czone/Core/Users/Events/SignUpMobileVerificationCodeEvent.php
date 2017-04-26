@@ -25,7 +25,7 @@ class SignUpMobileVerificationCodeEvent extends AbstractEvent
      * Channels birthday reminder to send
      * @var
      */
-    protected $_channels = ['nexmo'];
+    protected $_channels = ['sms'];
 
     public function __construct($users, array $data)
     {

@@ -117,9 +117,14 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
      * @return string
      */
 
+    public function routeNotificationForSms()
+    {
+        return $this->mobile;
+    }
+
     public function routeNotificationForNexmo()
     {
-        return '91'.$this->mobile;
+        return $this->mobile;
     }
 
     public function routeNotificationForFcm()

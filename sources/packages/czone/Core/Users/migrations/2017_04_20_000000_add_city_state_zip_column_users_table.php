@@ -13,9 +13,9 @@ class AddCityStateZipColumnUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function ($table) {
-            $table->string('city', 150)->nullable();
-            $table->string('state', 150)->nullable();
-            $table->string('pin', 15)->nullable();
+            $table->string('city', 100)->nullable();
+            $table->string('state', 100)->nullable();
+            $table->string('pin', 10)->nullable();
         });
     }
 

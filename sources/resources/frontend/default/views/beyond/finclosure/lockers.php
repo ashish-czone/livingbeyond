@@ -18,6 +18,19 @@
                         <input type="text" v-model="model.locker.address" name="Address" placeholder="Address" class="form-control" id="addres">
                     </div>
                 </div>
+
+                <div class="form-group">
+                    <label class="control-label col-md-4"></label>
+                    <div class="col-md-3">
+                        <input type="text" v-model="model.locker.city" placeholder="City" class="form-control">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" v-model="model.locker.state" placeholder="State" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" v-model="model.locker.pin" placeholder="Pin" class="form-control">
+                    </div>
+                </div>
             </div>
         </div>
 

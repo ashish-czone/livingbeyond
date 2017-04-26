@@ -116,6 +116,21 @@
                                         <input type="text" v-model="obj.office_address" name="office-address" placeholder="Office Address" class="form-control" id="office-address">
                                     </div>
                                 </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-4" for="office-address"></label>
+                                    <div class="col-md-3">
+                                        <input type="text" v-model="obj.city" placeholder="City" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" v-model="obj.state" placeholder="State" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <input type="text" v-model="obj.pin" placeholder="Pin" class="form-control">
+                                    </div>
+                                </div>
+
+
                                 <div class="form-group">
                                     <label class="control-label col-md-4" for="mobile-no">Mobile No. (+91)</label>
                                     <div class="col-md-8">

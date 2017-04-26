@@ -1,6 +1,9 @@
 <?php namespace Czone\Sms;
 
 use Config;
+use Czone\Sms\Gateways\BulkSmsIndiaGateway;
+use Czone\Sms\Gateways\SmsGatewayInterface;
+use Illuminate\Notifications\ChannelManager;
 use Illuminate\Support\ServiceProvider;
 
 class SmsServiceProvider extends ServiceProvider {
@@ -33,8 +36,13 @@ class SmsServiceProvider extends ServiceProvider {
 
         //$this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\\'.ucfirst($gateway).'Gateway');
 
-        $this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\NexmoGateway');
+        $this->app->bind(SmsGatewayInterface::class, BulkSmsIndiaGateway::class);
         $this->app->bind('\Czone\Sms\SmsViewInterface','\Czone\Sms\Sms'.$view.'View');
+
+        $app = $this->app;
+        $this->app->make(ChannelManager::class)->extend('sms', function() use ($app) {
+            return $app->make(SmsChannel::class);
+        });
     }
 
 

@@ -31,7 +31,7 @@ class NotLoggedInEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['nexmo', 'database'];
+    protected $_channels = ['sms', 'database'];
 
     protected $_templates = [
         'log' => '{User:name} not logged in for the last {Event.duration} days'

@@ -12,6 +12,20 @@
                 <input type="text" v-model="model.bank_account.address" name="branch-address" placeholder="Branch Address" class="form-control" id="branchaddress">
             </div>
         </div>
+
+        <div class="form-group">
+            <label class="control-label col-md-4"></label>
+            <div class="col-md-3">
+                <input type="text" v-model="model.bank_account.city" placeholder="City" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <input type="text" v-model="model.bank_account.state" placeholder="State" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <input type="text" v-model="model.bank_account.pin" placeholder="Pin" class="form-control">
+            </div>
+        </div>
+
         <div class="form-group">
             <label class="control-label col-md-4" for="branchcontact">Branch Contact No.</label>
             <div class="col-md-8">

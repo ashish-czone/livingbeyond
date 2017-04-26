@@ -10958,8 +10958,8 @@ Vue.component('finclosure', {
                 ,
                 delete_joint_account_holders:[],
                 delete_nominees : [],
-                nominees:[],
-                joint_account_holders:[]
+                nominees:[{name: ''}],
+                joint_account_holders:[{name: ''}]
             };
         };
         return {
@@ -10986,6 +10986,19 @@ Vue.component('finclosure', {
                 this$1.showModal=false;
             }
         });
+    },
+
+    watch: {
+        'model.nominees': function() {
+           if(!this.model.nominees.length){
+               this.addRow('nominees', {name: ''});
+           }
+        },
+        'model.joint_account_holders': function() {
+            if(!this.model.joint_account_holders.length){
+                this.addRow('joint_account_holders', {name: ''});
+            }
+        }
     },
 
 methods:{
@@ -11056,28 +11069,6 @@ methods:{
         var url = financial_account_id ? this.routeUrl(this.deleteUrl, {HOLDINGACCOUNT: financial_account_id}) : '';
         this.remove(url);
     },
-
-    addRow: function (property) {
-        if(!this.model[property])
-        {
-            this.$set(this.model, property, [{name:''}]);
-        }
-        else {
-            this.model[property].push({name: ''});
-        }
-
-    }, //end of addJointAccount
-
-    removeRow: function (id, index, property) {
-console.log(id, index, property);
-        this.model[property].splice(index, 1);
-        if(id)
-        {
-            this.model['delete_'+property].push(id);
-
-        }
-
-    } // end of removeJointAccount
 
 }
 });
@@ -11438,8 +11429,27 @@ Vue.component('userdetails',{
         };
     },
     created: function () {
-
+        if(!this.user.children.length){
+            this.add_child();
+        }
+        if(!this.user.confidants.length){
+            this.add_confidant();
+        }
     },
+
+    watch: {
+        'user.children': function() {
+            if(!this.user.children.length){
+                this.add_child();
+            }
+        },
+        'user.confidants': function() {
+            if(!this.user.confidants.length){
+                this.add_confidant();
+            }
+        }
+    },
+
     methods: {
         ifContainsNullThenRemove: function(obj, prop){
             //takes an array of objects and remove prop which contains null
@@ -11531,7 +11541,6 @@ Vue.component('userdetails',{
                 if(response.body.success == 1)
                 {
                     location.href = response.body.redirectUrl;
-
                 }
 
             }, function (response) {

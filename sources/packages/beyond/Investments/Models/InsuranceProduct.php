@@ -8,5 +8,5 @@ class InsuranceProduct extends Model
     protected $table = 'investments_insurance_products';
     protected $primaryKey = 'insurance_product_id';
     public $timestamps = false;
-    protected $fillable = ['investment_id', 'insurance_company_name', 'insured_name', 'policy_name', 'policy_type', 'policy_number', 'policy_commencement_date', 'sum_assured', 'issuing_branch_address', 'service_provider_personnel', 'agent_name', 'agent_code', 'agent_contact'];
+    protected $fillable = ['investment_id', 'insurance_company_name', 'insured_name', 'policy_name', 'policy_type', 'policy_number', 'policy_commencement_date', 'sum_assured', 'issuing_branch_address', 'city', 'state', 'pin', 'service_provider_personnel', 'agent_name', 'agent_code', 'agent_contact'];
 }

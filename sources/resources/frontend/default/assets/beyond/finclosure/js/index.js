@@ -22,8 +22,8 @@ Vue.component('finclosure', {
                 ,
                 delete_joint_account_holders:[],
                 delete_nominees : [],
-                nominees:[],
-                joint_account_holders:[]
+                nominees:[{name: ''}],
+                joint_account_holders:[{name: ''}]
             };
         };
         return {
@@ -48,6 +48,19 @@ Vue.component('finclosure', {
                 this.showModal=false;
             }
         });
+    },
+
+    watch: {
+        'model.nominees': function() {
+           if(!this.model.nominees.length){
+               this.addRow('nominees', {name: ''});
+           }
+        },
+        'model.joint_account_holders': function() {
+            if(!this.model.joint_account_holders.length){
+                this.addRow('joint_account_holders', {name: ''});
+            }
+        }
     },
 
 methods:{
@@ -116,28 +129,6 @@ methods:{
         var url = financial_account_id ? this.routeUrl(this.deleteUrl, {HOLDINGACCOUNT: financial_account_id}) : '';
         this.remove(url);
     },
-
-    addRow: function (property) {
-        if(!this.model[property])
-        {
-            this.$set(this.model, property, [{name:''}]);
-        }
-        else {
-            this.model[property].push({name: ''});
-        }
-
-    }, //end of addJointAccount
-
-    removeRow: function (id, index, property) {
-console.log(id, index, property);
-        this.model[property].splice(index, 1);
-        if(id)
-        {
-            this.model['delete_'+property].push(id);
-
-        }
-
-    } // end of removeJointAccount
 
 }
 });

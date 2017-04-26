@@ -12,8 +12,27 @@ Vue.component('userdetails',{
         };
     },
     created: function () {
-
+        if(!this.user.children.length){
+            this.add_child();
+        }
+        if(!this.user.confidants.length){
+            this.add_confidant();
+        }
     },
+
+    watch: {
+        'user.children': function() {
+            if(!this.user.children.length){
+                this.add_child();
+            }
+        },
+        'user.confidants': function() {
+            if(!this.user.confidants.length){
+                this.add_confidant();
+            }
+        }
+    },
+
     methods: {
         ifContainsNullThenRemove: function(obj, prop){
             //takes an array of objects and remove prop which contains null

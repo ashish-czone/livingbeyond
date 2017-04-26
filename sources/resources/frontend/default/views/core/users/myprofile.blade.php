@@ -57,7 +57,7 @@
 
                 <div class="row"><div class="col-md-12">
                         <section class="form-heading">
-                            <h4 class="text-center">Other Details</h4>
+                            <h4 class="text-center">User Details</h4>
                         </section>
                     </div></div>
                 <table class=" table table-bordered table-responsive">
@@ -70,29 +70,8 @@
                         <td>
                             Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
                             Father: {{ $beyonduser->father?$beyonduser->father:'N/A' }}<br/>
-                            Mother: {{ $beyonduser->mother?$beyonduser->mother:'N/A' }}
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Address Details </td>
-                        <td>
-                            Address: {{$beyonduser->address?$beyonduser->address:'N/A'}}<br/>
-                            State:  {{$beyonduser->state?$beyonduser->state:'N/A'}}<br/>
-                            City:  {{$beyonduser->city?$beyonduser->city:'N/A'}}<br/>
-                            Pin: {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>PAN</td>
-                        <td>{{$beyonduser->pan?$beyonduser->pan:'N/A'}}</td>
-                    </tr>
-                    <tr>
-                        <td>AADHAAR</td>
-                        <td>{{$beyonduser->aadhaar?$beyonduser->aadhaar:'N/A'}}</td>
-                    </tr>
-                    <tr>
-                        <td>Children </td>
-                        <td><?php $child='';
+                            Mother: {{ $beyonduser->mother?$beyonduser->mother:'N/A' }}<br/>
+                            Children: <?php $child='';
                             if(count($beyonduser->children)){
                                 foreach ($beyonduser->children as $key=>$childd)
                                 {
@@ -103,7 +82,18 @@
                                 echo 'N/A';
                             }
 
-                            ?></td>
+                            ?>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Other Details</td>
+                        <td>
+                            PAN: {{$beyonduser->pan?$beyonduser->pan:'N/A'}}<br/>
+                            AADHAAR: {{$beyonduser->aadhaar?$beyonduser->aadhaar:'N/A'}}<br/>
+
+                            Address: {{$beyonduser->address?$beyonduser->address:'N/A'}}, {{$beyonduser->state?$beyonduser->state:'N/A'}}, {{$beyonduser->city?$beyonduser->city:'N/A'}}, {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
+
+                        </td>
                     </tr>
                     <tr>
                         <td>Confidants</td>
@@ -114,8 +104,7 @@
                                 {?>
                                     Name: <?php echo $conf->name ?><br/>
                                     Email: <?php echo $conf->email ?><br/>
-                                    Address: <?php echo $conf->address ?><br/>
-                                    Phone: <?php echo $conf->phone ?><br/>
+                                    Address: <?php echo $conf->address.', '.$conf->city.', '.$conf->state.', '.$conf->pin ?><br/>                                       Phone: <?php echo $conf->phone ?><br/>
 
                                     <?php if($key+1!=count($beyonduser->confidants)){ ?>
                                     <br/>

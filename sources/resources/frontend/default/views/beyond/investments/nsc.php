@@ -37,6 +37,19 @@
                     <input type="text" v-model="model.nsc.issuing_institution_address" placeholder="Issuing Institution Address" class="form-control" id="sumassured">
                 </div>
             </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-3"></label>
+                <div class="col-md-3">
+                    <input type="text" v-model="model.nsc.city" placeholder="City" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" v-model="model.nsc.state" placeholder="State" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" v-model="model.nsc.pin" placeholder="Pin" class="form-control">
+                </div>
+            </div>
             <!----  NOMINEES ----->
             <div class="form-group">
                 <label class="control-label col-md-3" for="nominee-update">Nominee Updated</label>

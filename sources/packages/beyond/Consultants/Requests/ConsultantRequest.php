@@ -10,17 +10,10 @@
         {
             return [
                 'service_provider'              =>  'required|string',
-                'mobile'                        =>  'required|digits:10',
                 'personal_email'                =>  'email',
                 'office_email'                  =>  'required|email',
                 'others'                        =>  $request['service_provider']=='other' ? "required": "",
                 'name'                          =>  'required',
-               /* 'designation'                   =>  'string:nullable',
-                'regulatory_membership_number'  =>  'string:nullable',
-                'organisation_name'             =>  'string:nullable',
-                'office_address'                =>  'string:nullable',*/
-                'landline'                      =>  'numeric'
-
             ];
         }
 
