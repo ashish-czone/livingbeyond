@@ -128,32 +128,10 @@
 
                         <!-----------   FILES   ----------->
                         <div v-if="model.investment_type!=''">
-
-                            <div class="form-group">
-                                <label class="control-label col-md-3" for="file-title">File Title</label>
-                                <div class="col-md-9">
-                                    <div class="input-group">
-                                        <!--<input type="text" class="form-control" id="file-title" placeholder="File Title">-->
-                                        <input type="file" class="file">
-
-                                       <!-- <span class="input-group-btn">
-                                                <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
-                                                </button>
-                                            </span>
-                                        <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">-->
-
-
-                                        <span class="input-group-btn">
-                                                    <button title="Add File" type="button" @click="addRow('file_titles',{title:'', image:''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus"></i></button>
-                                        </span>
-                                    </div>
-
-                                </div>
-                            </div>
-
                             <div v-for="(title,ind) in model.file_titles">
                                 <div class="form-group">
-                                    <div class="col-md-9 col-md-offset-3">
+                                    <label v-if="ind=='0'" class="control-label col-md-3" for="file-title">File Title</label>
+                                    <div class="col-md-8" v-bind:class="[ind?'col-md-offset-3':'']">
                                         <div class="input-group">
                                             <input type="text" class="form-control" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
                                             <input @change="onFileChange(ind)" ref="fileInput" type="file" class="file">
@@ -163,7 +141,6 @@
                                                 </button>
                                             </span>
                                             <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
-
 
                                               <span class="input-group-btn">
 
@@ -177,6 +154,10 @@
                                             <img width="85" v-bind:src="model.file_titles[ind].image">
                                         </div>
 
+                                    </div>
+
+                                    <div class="col-md-1" v-if="ind=='0'">
+                                        <button title="Add File" type="button" @click="addRow('file_titles',{title:'', image:''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus"></i></button>
                                     </div>
                                 </div>
                             </div>

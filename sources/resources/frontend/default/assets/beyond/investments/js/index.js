@@ -3,7 +3,7 @@ var mixins = require('../../../theme/js/mixins/mixins');
 defaultModel = function()
 {
     return {
-        file_titles:[],
+        file_titles:[{title:'', image:''}],
         delete_documents: [],
         // above obj will help to remove attached documents with investment
         notes:'',
@@ -69,7 +69,7 @@ defaultModel = function()
         }
         ,
         delete_nominees:[],
-        nominees : [],
+        nominees : [{name:''}],
         mode :
         {
             mode_type: 'online', financial_account
@@ -159,6 +159,20 @@ Vue.component('investments', {
     })
     },
 
+    watch:{
+        'model.file_titles':function(){
+            if(!this.model.file_titles.length){
+                this.addRow('file_titles',{title:'', image:''});
+            }
+        },
+
+        'model.nominees':function(){
+            if(!this.model.nominees.length){
+                this.addRow('nominees',{name:''});
+            }
+        },
+    },
+
     methods: {
         getSrc: function(doc){
             //this method is getting used in index.php
@@ -226,13 +240,13 @@ Vue.component('investments', {
             //only for browse image preview purpose its not attach files in form data
             if(this.$refs.fileInput)
             {
-                for(var i = 0; i < this.$refs.fileInput.length; i++){
-                    //console.log(this.$refs.fileInput[i].files);
-                    if(this.$refs.fileInput[i].files.length){
-                        if(this.$refs.fileInput[i].files[0].type.match('image.*'))
-                        {
-                            this.createImage(this.$refs.fileInput[i].files[0], ind);
-                        }
+                //console.log(this.$refs.fileInput[i].files);
+                if(this.$refs.fileInput[ind].files.length){
+                    if(this.$refs.fileInput[ind].files[0].type.match('image.*'))
+                    {
+                        this.createImage(this.$refs.fileInput[ind].files[0], ind);
+                    }else{
+                        this.model.file_titles[ind].image=this.path+"/uploads/pdf_default.png";
                     }
                 }
             }
@@ -240,12 +254,10 @@ Vue.component('investments', {
 
         },// end of on file change method
 
-        createImage(file, index) {
+        createImage:function(file, index) {
             //console.log(file, index);
             var image = new Image();
             var reader = new FileReader();
-            var vm = this;
-
             reader.onload = (e) => {
                 this.$set(this.model.file_titles[index], 'image', e.target.result);
             };
@@ -302,7 +314,9 @@ Vue.component('investments', {
 
             this.$set(this.model, 'delete_documents', obj.delete_documents);
 
-            //this.$set(this.model, 'file_titles', [{title:'', image: ''}] );
+            this.$set(this.model, 'file_titles', obj.file_titles );
+
+            this.$set(this.model, 'delete_nominees', obj.delete_nominees);
 
         },
 
