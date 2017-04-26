@@ -8,7 +8,7 @@ Vue.component('editprofile', {
             formData: new FormData(),
             errors: [],
             previewImage:'',
-            validationErrors:{}
+            validationErrors:{},
         }
     },
     created: function () {

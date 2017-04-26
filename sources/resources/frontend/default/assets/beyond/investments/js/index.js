@@ -1,6 +1,5 @@
-var mixins = require('../../../theme/js/mixins/mixins');
 
-import Datepicker from 'vuejs-datepicker';
+var mixins = require('../../../theme/js/mixins/mixins');
 
 defaultModel = function()
 {
@@ -97,6 +96,7 @@ Vue.component('investments', {
     mixins: [mixins.gridMixin],
     template:"#investments-template",
     props:['path', 'investmentTypes', 'banks', 'lockers', 'consultants', 'demats', 'mutual_funds', 'saveUrl', 'editUrl', 'updateUrl', 'deleteUrl', 'loadInvestmentsOfTypeUrl', 'supportedImageTypes'],
+
     data: function(){
         return{
             validationErrors: {},
@@ -155,14 +155,10 @@ Vue.component('investments', {
 
     created:function (){
         document.addEventListener("keydown", (e) => {
-        if (this.showModal && e.keyCode == 27) {
-            this.showModal=false;
-        }
-    })
-    },
-
-    components: {
-        Datepicker
+            if (this.showModal && e.keyCode == 27) {
+                this.showModal=false;
+            }
+        })
     },
 
     watch:{
@@ -186,7 +182,7 @@ Vue.component('investments', {
         },
 
         parseJson: function(str){
-                return JSON.parse(str);
+            return JSON.parse(str);
         },
 
         setNullIfEmpty: function(currentValue,obj,prop){
@@ -338,6 +334,6 @@ Vue.component('investments', {
             modelObj.financial_account = eve.target.value;
 
         },
-}
+    }
 
 });
