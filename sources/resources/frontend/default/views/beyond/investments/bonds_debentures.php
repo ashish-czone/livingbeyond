@@ -107,7 +107,7 @@
                     Date of Booking
                 </label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.bond_debenture.booking_date" id="dateofbooking" placeholder="Date of Booking" class="form-control">
+                    <datepicker v-model="model.bond_debenture.booking_date" format="dd/MM/yyyy" input-class="form-control"></datepicker>
                 </div>
             </div>
             <div class="form-group">
@@ -115,7 +115,7 @@
                     Date of Maturity
                 </label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.bond_debenture.maturity_date" id="dateofmaturity" placeholder="Date of Maturity" class="form-control">
+                    <datepicker v-model="model.bond_debenture.maturity_date" format="dd/MM/yyyy" input-class="form-control"></datepicker>
                 </div>
             </div>
 

@@ -17,13 +17,13 @@
                 <div class="col-md-12 form-background">
                     <div class="form-group">
                         <label class="control-label col-md-3" for="name">Name</label>
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                             <select class="form-control" v-model="user.salutation">
                                 <option value="mr">Mr.</option>
                                 <option value="mrs">Mrs.</option>
                             </select>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-7">
                             <input class="form-control " name="name" placeholder="Name" type="text" v-model="user.name" id="name"></div>
                     </div>
                     <div class="form-group">
@@ -39,7 +39,7 @@
                     <div class="form-group">
                         <label class="control-label col-md-3" for="dateofbirth">Date of Birth</label>
                         <div class="col-md-9">
-                            <input class="form-control " name="date_of_birth" placeholder="Date Of Birth" type="date" v-model="user.date_of_birth" id="dateofbirth">
+                            <datepicker v-model="user.date_of_birth" format="dd/MM/yyyy" input-class="form-control"></datepicker>
                         </div>
                     </div>
 

@@ -14,11 +14,11 @@ class UserRequest extends FormRequest{
             'spouse'                    =>  'string|nullable',
             'father'                    =>  'required|string|nullable',
             'mother'                    =>  'string|nullable',
-            'children.*.child'          =>  'required|min:3|string',
-            'confidants.*.name'         =>  'required|string|min:3',
+            'children.*.child'          =>  'required|min:2|string',
+            'confidants.*.name'         =>  'required|string|min:2',
             'confidants.*.email'        =>  'required|email',
-            'confidants.*.address'      =>  'required|min:5',
-            'confidants.*.phone'        =>  'required|digits:10',
+            'confidants.*.address'      =>  'required',
+            'confidants.*.phone'        =>  'required',
             'deliver_info_post_death'   =>  'required',
             'confidants'                =>  'required'
         ];
@@ -35,10 +35,10 @@ class UserRequest extends FormRequest{
         return [
 
             'children.*.child.required'     =>  'Child name is required',
-            'children.*.child.min'          =>  'Child name must be 3 or more characters long',
+            'children.*.child.min'          =>  'Child name must be 2 or more characters long',
             'confidants.*.name.required'    =>  'Please enter confidant name',
             'confidants.*.name.string'      =>  'Please enter alphabatics',
-            'confidants.*.name.min'         =>  'Confidant name must be 3 or more characters long',
+            'confidants.*.name.min'         =>  'Confidant name must be 2 or more characters long',
             'confidants.*.email.required'   =>  'Confidant email is required',
             'confidants.*.email.email'      =>  'Not a valid email',
             'confidants.*.address.required' =>  'Confidant address is required',

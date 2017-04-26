@@ -22,7 +22,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.nsc.date_of_maturity" placeholder="Date of Maturity" class="form-control" id="dateofmaturity">
+                    <datepicker v-model="model.nsc.date_of_maturity" format="dd/MM/yyyy" input-class="form-control"></datepicker>
                 </div>
             </div>
             <div class="form-group">

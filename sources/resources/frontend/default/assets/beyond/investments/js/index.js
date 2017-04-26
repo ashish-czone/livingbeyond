@@ -1,5 +1,7 @@
 var mixins = require('../../../theme/js/mixins/mixins');
 
+import Datepicker from 'vuejs-datepicker';
+
 defaultModel = function()
 {
     return {
@@ -157,6 +159,10 @@ Vue.component('investments', {
             this.showModal=false;
         }
     })
+    },
+
+    components: {
+        Datepicker
     },
 
     watch:{

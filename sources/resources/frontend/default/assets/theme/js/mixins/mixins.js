@@ -1,6 +1,6 @@
 var gridMixin = {
     created: function(){
-        console.log('mixin');
+        //console.log('mixin');
     },
     methods: {
         reset: function(){
@@ -47,7 +47,8 @@ var gridMixin = {
                         this.index='';
                     }
                     else {
-                        this.modelList.push(response.body.data);
+                        //this.modelList.push(response.body.data);
+                        this.getResults();
                     }
 
                     this.showModal = false;

@@ -79,7 +79,6 @@ Vue.http.interceptors.push(function(request, next) {
 
         } else if (response.body.success==1){
             // IF SUCCESS == 1
-            console.log('utility js');
             this.EventBus.$emit('flashMessage', [{
                 text: 'Completed successfully'
             }], 'success');

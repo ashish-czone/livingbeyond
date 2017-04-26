@@ -1,3 +1,4 @@
+import Datepicker from 'vuejs-datepicker';
 
 Vue.component('editprofile', {
     template: "#editpro-template",
@@ -14,6 +15,10 @@ Vue.component('editprofile', {
       this.user.oldpassword='';
         this.user.password='';
         this.user.password_confirmation='';
+    },
+
+    components: {
+        Datepicker
     },
 
     methods: {

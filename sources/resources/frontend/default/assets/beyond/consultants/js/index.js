@@ -69,7 +69,8 @@ methods: {
             }
             else {
                 // save case
-                response.body.success ? this.consultants.push(response.body.data) : '';
+                //response.body.success ? this.consultants.push(response.body.data) : '';
+                this.getResults();
                 this.showModal = false;
             }
             console.log('success: ', response);

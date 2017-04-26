@@ -10,7 +10,7 @@ class ProfileUpdate extends FormRequest{
         return [
             'email' => 'required|email',
             'name'  =>  'required|min:2',
-            'mobile'    =>  'required|digits:10',
+            'mobile'    =>  'required',
             'date_of_birth' =>  'required',
             'imgfile'  => 'mimes:jpeg,jpg,png,bmp'
         ];

@@ -222,8 +222,9 @@ Vue.component('documents', {
                         }
                         else
                         {
-                            this.documents.push(response.body.document);
+                            //this.documents.push(response.body.document);
                             this.clearProps()
+                            this.getResults();
                         }
 
                     }

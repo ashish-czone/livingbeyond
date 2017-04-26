@@ -21,8 +21,6 @@ Vue.component('modal', {
     }
 })
 
-
-
 //---
 require('../../beyond/documents/js/index');
 require('../../beyond/consultants/js/index');

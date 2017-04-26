@@ -83,13 +83,13 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="dateofbooking">Date of Booking</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.corporate_deposit.booking_date" id="dateofbooking" placeholder="Date of Booking" class="form-control">
+                    <datepicker v-model="model.corporate_deposit.booking_date" format="dd/MM/yyyy" input-class="form-control"></datepicker>
                 </div>
             </div>
             <div class="form-group">
                 <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.corporate_deposit.maturity_date" id="dateofmaturity" placeholder="Date of Maturity" class="form-control">
+                    <datepicker v-model="model.corporate_deposit.maturity_date" format="dd/MM/yyyy" input-class="form-control"></datepicker>
                 </div>
             </div>
             <!----  NOMINEES ----->
