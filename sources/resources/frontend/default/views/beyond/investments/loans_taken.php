@@ -16,7 +16,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofgivingloan">Loan Start Date</label>
             <div class="col-md-9">
-                <datepicker v-model="model.loan_taken.date_of_loan_start" format="dd/MM/yyyy" input-class="form-control"></datepicker>
+                <input type="date" v-model="model.loan_taken.date_of_loan_start" class="form-control">
             </div>
         </div>
         <div class="form-group">

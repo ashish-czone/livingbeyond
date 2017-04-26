@@ -13,6 +13,7 @@
                 'office_email'                  =>  'required|email',
                 'others'                        =>  $request['service_provider']=='other' ? "required": "",
                 'name'                          =>  'required',
+                'mobile'                        =>  'required'
             ];
         }
 
