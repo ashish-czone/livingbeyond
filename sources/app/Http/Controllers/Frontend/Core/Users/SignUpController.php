@@ -95,7 +95,10 @@ class SignUpController extends FrontendController
         if($response){
 
             $user = $this->_userService->getUserByEmail($response['email']);
-
+            if($user->status=='active')
+            {
+                return view('core.users.verify_mobile', compact('user'));
+            }
             $otpRequest = [
                 'mobile' => $user->mobile,
                 'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
