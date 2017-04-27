@@ -10,29 +10,23 @@ Vue.component('documents', {
             });
         },
 
-        props: ['path', 'fetchUrl', 'shareUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'pagination'],
+        props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'pagination'],
         data: function(){
             return {
                // path: '',
                 errors: {type: '', title: '', file: ''},
                 formData: new FormData(),
                 document: {epilogue: 'yes', type: '', title: '', file_path: ''},
-               // documents: [],
-               // saveUrl: '',
-               // updateUrl: '',
-               // deleteUrl: '',
-               // editUrl: '',
                 index: '',
                 showModal: false,
                 modalTitle: '',
                 message: '',
-               // documentTypes: [],
-                //image: [],
                 share: {media_id:0, watermark:'',email:''},
                 previewImage:'',
                 laravelData: {},
                 documents: [],
-                validationErrors: {}
+                validationErrors: {},
+                document_download_url:'#'
 
             };
         },
@@ -71,10 +65,28 @@ Vue.component('documents', {
                 });
             },
 
-            shareIt: function(){
+            download: function () {
 
+                this.validationErrors={};
+                var url = this.routeUrl(this.downloadUrl, {MEDIA: this.document.media_id});
+
+                this.$http.get(url+"?watermark="+this.share.watermark, this.share).then((response)=>{
+                    //success
+                    //console.log('success: ', response);
+                    if(response.body.success)
+                    {
+                        var path = response.body.attachment.dirname+"/"+response.body.attachment.basename;
+                        document.getElementById('my_iframe').src = url+"?path="+path;
+                        this.clearProps();
+                    }
+                }, (response)=>{
+                    //fail
+                    if(response.status==422){
+                        this.validationErrors=response.data;
+                    }
+                    //console.log('fail: ', response);
+                });
             },
-
             previewShare: function(){
                this.errors={};
                 var url = this.routeUrl(this.shareUrl, {MEDIA: this.document.media_id});
@@ -83,7 +95,7 @@ Vue.component('documents', {
                 //console.log('url: ',url);
                 this.$http.post(url, this.share).then((response)=>{
                     //success
-                    console.log('success: ', response);
+                    //console.log('success: ', response);
                     if(response.body.success)
                     {
                         //this.$set(this.document,'file_path', response.body.attachment.encoded);
@@ -95,7 +107,7 @@ Vue.component('documents', {
                     if(response.status==422){
                         this.validationErrors=response.data;
                     }
-                    console.log('fail: ', response);
+                    //console.log('fail: ', response);
                 });
             },
 
@@ -275,6 +287,7 @@ Vue.component('documents', {
 
             clearProps: function()
             {
+                this.document_download_url="#";
                 this.share= {media_id:0, watermark:'',email:''}
                 this.showModal = false
                 this.formData=new FormData()

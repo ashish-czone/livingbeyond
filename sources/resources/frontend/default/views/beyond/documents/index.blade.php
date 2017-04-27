@@ -209,18 +209,22 @@
                                 <div class="form-group">
                                     <label class="col-md-4 control-label">Doc</label>
                                     <div class="col-md-8">
+                                        <a target="_blank" v-bind:href="path+'/'+document.file_path" title="click to preview">
                                         <div v-if="image.indexOf(document.meta_data.extension)!=-1">
                                             <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
+
                                         </div>
                                         <div v-else>
                                             <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
                                         </div>
+                                            <div>@{{ document.title }}</div>
+                                            </a>
                                     </div>
                                 </div>
 
                                 <div class="col-md-12 text-center margin-top">
-                                    <a target="_blank" v-bind:href="path+'/'+document.file_path" class="btn btn-default">Preview</a>
-                                    <button class="btn btn-default" @click.prevent="previewShare">ShareIt</button>
+                                    <a id="onlyfordownload" href="#" @click="download" class="btn btn-default">Download</a>
+                                    <button class="btn btn-default" @click.prevent="previewShare">Mail</button>
                                     <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
                                 </div>
 
@@ -240,6 +244,7 @@
                 <documents path="<?php echo asset("/storage") ?>"
                            save-url="{!! route('documents.store') !!}"
                             share-url= "<?php echo route('documents.share', 'MEDIA') ?>"
+                            download-url= "<?php echo route('documents.download', 'MEDIA') ?>"
                             update-url="{!! route('documents.update', 'DOCUMENT') !!}"
                             delete-url="{!! route('documents.delete', 'DOCUMENT') !!}"
                             edit-url="{!! route('documents.edit', 'DOCUMENT') !!}"
@@ -252,7 +257,7 @@
             </div>
 
         </section>
-
+<iframe id="my_iframe" style="display:none;"></iframe>
 @stop
 @section('script')
 <script>

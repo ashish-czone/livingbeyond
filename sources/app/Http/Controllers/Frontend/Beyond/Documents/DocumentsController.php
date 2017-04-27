@@ -5,6 +5,7 @@ use App\Http\Controllers\FrontendController;
 use Beyond\Documents\Requests\DocumentRequest;
 use Beyond\Documents\Requests\DocumentUpdateRequest;
 use Beyond\Documents\Requests\ShareRequest;
+use Beyond\Documents\Requests\DownloadRequest;
 use Beyond\Documents\Services\DocumentService;
 use Beyond\Documents\Models\Document;
 use Czone\Core\Media\Models\Media;
@@ -56,6 +57,24 @@ class DocumentsController extends FrontendController
         });
 
         return response()->json(['success' => 1]);
+    }
+
+    public function download(Media $media, DownloadRequest $request)
+    {
+
+        if($request->input('path')){
+            return response()->download($request->input('path'));
+        }else{
+            $watermark = $request->input('watermark');
+            $attachment = $this->_documentService->addWatermarkToMedia($media->id, $watermark);
+            $attachment->encoded='';
+            return response()->json(['success' => 1,'attachment' => $attachment]);
+        }
+
+    }
+
+    public function downloadFile(){
+
     }
 
     public function store(DocumentRequest $documentRequest)

@@ -6,12 +6,6 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         //  URLS TO MANAGE FRONTEND
 
-        /*
-         * frontend user is not assigned to any user group thats why middleware, permissions are not getting used
-         * although its ready for use
-         *
-         * */
-
         Route::get('documents', ['as' => 'documents', 'uses' => 'Beyond\Documents\DocumentsController@index']);
 
         Route::get('documents/fetch', ['as' => 'documents.fetch', 'uses' => 'Beyond\Documents\DocumentsController@fetch']);
@@ -26,7 +20,7 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         Route::post('documents/share/{media}', ['as' => 'documents.share', 'uses' => 'Beyond\Documents\DocumentsController@share']);
 
-        //   URLS TO MANAGE ADMIN
+        Route::get('documents/download/{media}', ['as' => 'documents.download', 'uses' => 'Beyond\Documents\DocumentsController@download']);
 
     });
 

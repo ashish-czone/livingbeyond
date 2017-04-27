@@ -112,19 +112,22 @@
         public function addWatermarkToMedia($media_id, $watermark)
         {
             $media = Media::findOrFail($media_id);
-            $data = NULL;
+
             $imgextensions = $this->getSupportedMediaTypes();
             $ext = json_decode($media->meta_data);
-
-            if(!Storage::exists('/public/uploads/'.date('d_m_Y'))) {
-                Storage::makeDirectory('/public/uploads/'.date('d_m_Y'));
+            $date = date('d_m_Y');
+            if(!Storage::exists('/public/uploads/'.$date)) {
+                Storage::makeDirectory('/public/uploads/'.$date);
             }
 
             $filename = time().'_watermark';
 
             if(in_array($ext->extension, $imgextensions)){
+
+                //ONLY FOR IMAGES
+
                 $img = Image::make(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path));
-                // use callback to define details
+
                 $width = $img->width();
                 $height = $img->height();
 
@@ -137,19 +140,23 @@
                             $font->angle(45);
                         })
                         //->encode('data-url');
-                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.date('d_m_Y').DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
+                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
             }else{
+
+                //ONLY FOR PDF
+
                 if($ext->extension=='pdf'){
-                    $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.date('d_m_Y').DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
+                    $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
 
                     $data = new \stdClass();
                     $data->mime = 'application/pdf';
-                    $data->dirname = storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.date('d_m_Y'));
+                    $data->dirname = storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date);
                     $data->basename = $filename.'.'.$ext->extension;
                     $data->extension = $ext->extension;
                     $data->filename = $filename;
                 }
             }
+            $data->url  =   asset('storage'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR.$data->basename);
             return $data;
         }
 
