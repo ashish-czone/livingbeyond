@@ -15,7 +15,7 @@
             <section class="form-heading">
                 <h4 class="text-center">Verify OTP</h4>
             </section>
-            <div v-if="user">
+            <div v-if="user.status=='pending'">
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
 
                     <div class="input-group">
