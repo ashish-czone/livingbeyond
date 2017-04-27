@@ -40,7 +40,7 @@
 
         public function getBSectionByUserIdWithPagination(int $user_id)
         {
-            return Consultant::where('user_id', $user_id)->paginate();
+            return Consultant::where('user_id', $user_id)->orderBy('consultants.created_at','desc')->paginate();
         }
 
         public function save(array $data)

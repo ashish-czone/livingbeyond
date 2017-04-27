@@ -128,7 +128,7 @@ class SignUpController extends FrontendController
             ]));
 
             \Auth::loginUsingId($userId, false);
-            $redirectUrl = route('home');
+            $redirectUrl = route('myProfile');
             $response = ['success' => 1, 'redirectUrl' => $redirectUrl];
         }else{
             $response = ['success' => 0];

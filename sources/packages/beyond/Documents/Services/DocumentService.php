@@ -224,6 +224,7 @@
 
             $documents  =   $this->getBaseQuery()
                 ->where('documents.owner_id', '=', $userId)
+                ->orderBy('documents.created_at','desc')
                 ->paginate();
 
             foreach($documents as $document)

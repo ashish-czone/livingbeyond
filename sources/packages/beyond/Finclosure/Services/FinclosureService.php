@@ -76,8 +76,8 @@
                 ->leftJoin('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id')
                 ->leftJoin('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
                 ->leftJoin('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id')
-                ->where('user_id', $user_id)
-                ->orderBy('updated_at', 'desc')
+                ->where('financial_accounts.user_id', $user_id)
+                ->orderBy('financial_accounts.created_at','desc')
                 ->paginate();
             return $financial_accounts;
         }
