@@ -40,7 +40,7 @@
 
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-md-3" for="mobileno">Mobile No. (+91)</label>
+                                <label class="control-label col-md-3" for="mobileno">Mobile No.</label>
                                 <div class="col-md-9">
                                     <input class="form-control" maxlength="100" name="mobile" placeholder="Mobile No." type="text" v-model="user.mobile" id="mobileno">
                                 </div>

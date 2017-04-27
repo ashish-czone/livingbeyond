@@ -27,7 +27,7 @@
                     <th>S.No.</th>
                     <th>Service Provider</th>
                     <th>Name</th>
-                    <th>Mobile No. (+91)</th>
+                    <th>Mobile No.</th>
                     <th>Actions</th>
                 </tr>
                 </thead>
@@ -132,7 +132,7 @@
 
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-4" for="mobile-no">Mobile No. (+91)</label>
+                                    <label class="control-label col-md-4" for="mobile-no">Mobile No.</label>
                                     <div class="col-md-8">
                                         <input type="text" v-model="obj.mobile" name="mobile-no" placeholder="Mobile No." class="form-control" id="mobile-no">
                                     </div>

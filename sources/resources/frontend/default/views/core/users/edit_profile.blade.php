@@ -32,7 +32,7 @@
                             <input class="form-control " name="email" placeholder="Email" type="text" v-model="user.email" id="email" readonly></div>
                     </div>
                     <div class="form-group">
-                        <label class="control-label col-md-3" for="mobileno">Mobile No. (+91)</label>
+                        <label class="control-label col-md-3" for="mobileno">Mobile No.</label>
                         <div class="col-md-9">
                             <input class="form-control " name="mobile" placeholder="Mobile No." type="text" v-model="user.mobile" id="mobileno"></div>
                     </div>

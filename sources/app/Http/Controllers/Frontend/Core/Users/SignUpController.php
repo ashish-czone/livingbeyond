@@ -97,6 +97,7 @@ class SignUpController extends FrontendController
             $user = $this->_userService->getUserByEmail($response['email']);
             if($user->status=='active')
             {
+                //if already active then show invalid link
                 return view('core.users.verify_mobile', compact('user'));
             }
             $otpRequest = [

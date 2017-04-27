@@ -24,7 +24,7 @@ class SignupRequest extends FormRequest{
         return [
             'name'  => 'required|min:2',
             'email' => 'required|email|unique:users',
-            'mobile' => 'required|regex:/[0-9]{10}/',
+            'mobile' => 'required',
             'password'  => 'required|confirmed|min:5',
         ];
     }

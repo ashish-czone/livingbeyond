@@ -34,7 +34,7 @@
                         <td><?php echo $user->email; ?></td>
                     </tr>
                     <tr>
-                        <td>Mobile No. (+91)</td>
+                        <td>Mobile No.</td>
                         <td><?php echo $user->mobile; ?></td>
                     </tr>
                     <tr>
