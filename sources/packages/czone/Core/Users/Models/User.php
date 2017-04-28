@@ -30,8 +30,6 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     protected $fillable = ['email', 'name', 'mobile', 'date_of_birth', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'salutation'];
 
-    protected $appends = ['profile_pic'];
-
     protected $hidden = [
         'password', 'remember_token',
     ];
@@ -43,18 +41,6 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
             $this->attributes['date_of_birth'] =   NULL;
         }
     }
-
-    public function getProfilePicAttribute()
-    {
-        $img    =   Media::where('uploadable_id', \Auth::id())
-                    ->where('uploadable_type', self::class)
-                    ->first();
-        if($img)
-        {
-            //return $img->thumbnails?json_decode($img->thumbnails);
-        }
-    }
-
 
     public function login(array $data) {
         $login = $this->prelogin($data);
