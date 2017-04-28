@@ -9,4 +9,13 @@ class InsuranceProduct extends Model
     protected $primaryKey = 'insurance_product_id';
     public $timestamps = false;
     protected $fillable = ['investment_id', 'insurance_company_name', 'insured_name', 'policy_name', 'policy_type', 'policy_number', 'policy_commencement_date', 'sum_assured', 'issuing_branch_address', 'city', 'state', 'pin', 'service_provider_personnel', 'agent_name', 'agent_code', 'agent_contact'];
+
+    public function setPolicyCommencementDateAttribute($value)
+    {
+        if(trim($value)=="")
+        {
+            $this->attributes['policy_commencement_date'] = NULL;
+        }
+    }
+
 }

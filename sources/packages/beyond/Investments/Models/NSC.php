@@ -9,4 +9,12 @@ class NSC extends Model
     protected $primaryKey = 'certificate_id';
     public $timestamps = false;
     protected $fillable = ['investment_id', 'holder_name', 'certificate_number', 'amount', 'date_of_maturity', 'issuing_institution', 'issuing_institution_address', 'city', 'state', 'pin'];
+
+    public function setDateOfMaturityAttribute($value)
+    {
+        if(trim($value)=="")
+        {
+            $this->attributes['date_of_maturity']   =   NULL;
+        }
+    }
 }
