@@ -49,6 +49,8 @@ $user_details = \Auth::user();
                     </li>
                     <li><a href="<?php echo route('faq'); ?>">FAQ</a>
                     </li>
+                    <li><a href="http://livingbeyond.in/blog">Blog</a>
+                    </li>
                     <li><a href="<?php echo route('contact'); ?>">Contact Us</a>
                     </li>
 
