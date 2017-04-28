@@ -65,13 +65,14 @@
                     <td data-title="Type" class="vert-align">@{{ documentTypes[doc.type]?documentTypes[doc.type]:investmentsDocType[doc.type] }}</td>
                     <td data-title="Title" class="vert-align">@{{ doc.title }}</td>
                     <td data-title="Image" class="vert-align">
-
+                        <a target="_blank" v-bind:href="path+'/'+doc.file_path">
                         <div v-if="image.indexOf(doc.meta_data.extension)!=-1">
                             <img v-bind:src="path+'/'+getSrc(doc)" width="50" height="50"  class="img-bordered"/>
                         </div>
                         <div v-else>
                             <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
                         </div>
+                            </a>
                     </td>
                     <td data-title="Actions" class="vert-align">
                         <a title="update" href="#" @click="editDocument(doc.document_id,index)" class="update">

@@ -6,6 +6,7 @@ use Czone\Core\Notifications\NotificationEventRegistry;
 use Czone\Core\Users\Models\User;
 use Czone\Core\Users\Policies\UserPolicy;
 use Faker\Provider\cs_CZ\DateTime;
+use Illuminate\Auth\Events\Authenticated;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
@@ -53,11 +54,8 @@ class UsersServiceProvider extends ServiceProvider
         Gate::policy(User::class, UserPolicy::class);
 
         // below code update the last logged in column in users table
-        Event::listen(Login::class, function($event) {
-
-            $event->user->last_logged_in = new \DateTime();
-            $event->user->save();
-        });
+        Event::listen(Login::class, \Czone\Core\Users\Listeners\LoginSuccessListener::class);
+        Event::listen(Authenticated::class, \Czone\Core\Users\Listeners\AuthenticatedListener::class);
     }
 
     /**

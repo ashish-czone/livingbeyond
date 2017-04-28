@@ -30,14 +30,6 @@ class LoginController extends FrontendController
         $result = $user->login($request);
         if ($result['status'] == 'success'){
             $redirect_url = route('myProfile');
-            $tmp = Media::select('file_path','thumbnails')
-                    ->where('uploadable_id', '=', \Auth::id())
-                    ->where('collection', '=', 'avatar')->first();
-
-            if($tmp){
-                $thumbnails = json_decode($tmp->thumbnails);
-                session(['avatar' => !is_null($thumbnails) ? $thumbnails->SMALL_IMAGE : $tmp->file_path ]);
-            }
 
             $response = ['success' => 1, 'redirect_url' => $redirect_url];
         } else {

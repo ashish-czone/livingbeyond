@@ -8,6 +8,7 @@ use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Auth\Authenticatable as AuthenticableTrait;
+use Czone\Core\Media\Models\Media;
 use Eloquent;
 
 
@@ -29,6 +30,8 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     protected $fillable = ['email', 'name', 'mobile', 'date_of_birth', 'password', 'status', 'created_at', 'is_super_admin', 'device_token', 'father_name', 'salutation'];
 
+    protected $appends = ['profile_pic'];
+
     protected $hidden = [
         'password', 'remember_token',
     ];
@@ -38,6 +41,17 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
         if(trim($value)=="")
         {
             $this->attributes['date_of_birth'] =   NULL;
+        }
+    }
+
+    public function getProfilePicAttribute()
+    {
+        $img    =   Media::where('uploadable_id', \Auth::id())
+                    ->where('uploadable_type', self::class)
+                    ->first();
+        if($img)
+        {
+            //return $img->thumbnails?json_decode($img->thumbnails);
         }
     }
 
