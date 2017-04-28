@@ -53,7 +53,8 @@ class DocumentsController extends FrontendController
                'mime' => $attachment->mime,
                'name'   => $attachment->basename
            ]);
-            $message->from(env("EMAIL_FROM", 'info@livingbeyond.in'),env("EMAIL_FROM_LABEL", 'Living Beyond'));
+
+            $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
         });
 
         return response()->json(['success' => 1]);

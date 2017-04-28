@@ -118,7 +118,7 @@ class UserService extends \Czone\Core\Users\Services\UserService
         Mail::send($template,[],function($message) use ($params){
             $message->to($params['email'], Null)
                 ->subject('Living Info');
-            $message->from(env("EMAIL_FROM", 'info@livingbeyond.in'),env("EMAIL_FROM_LABEL", 'Living Beyond'));
+            $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
         });
     }
 
