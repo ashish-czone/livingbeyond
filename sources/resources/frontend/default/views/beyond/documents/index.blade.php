@@ -102,10 +102,9 @@
                     <validation-errors :messages="validationErrors"></validation-errors>
                     <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
 
-                        <div class="form-group">
+                        <div class="form-group" v-if="!investmentsDocType[document.type]">
                             <label class="control-label col-md-4" for="documenttype">Document Type:</label>
-                            <div class="col-md-8" v-if="documentTypes[document.type]">
-
+                            <div class="col-md-8">
                                 <select name="type" v-model="document.type" class="form-control" id="documenttype">
                                     <option value="">Select Type</option>
                                     <option v-for="(documentType,index) in documentTypes" :value="index" >
@@ -114,7 +113,7 @@
                                 </select>
 
                             </div>
-                            <div class="col-md-8" v-else="">
+                            <div class="col-md-8">
                                 @{{ investmentsDocType[document.type] }}
                             </div>
                         </div>
