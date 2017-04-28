@@ -62,7 +62,7 @@
                 <tbody>
                 <tr  v-for="(doc,index) in documents">
                     <td data-title="S. No." class="vert-align">@{{ index+1 }}</td>
-                    <td data-title="Type" class="vert-align">@{{ documentTypes[doc.type] }}</td>
+                    <td data-title="Type" class="vert-align">@{{ documentTypes[doc.type]?documentTypes[doc.type]:investmentsDocType[doc.type] }}</td>
                     <td data-title="Title" class="vert-align">@{{ doc.title }}</td>
                     <td data-title="Image" class="vert-align">
 
@@ -104,7 +104,8 @@
 
                         <div class="form-group">
                             <label class="control-label col-md-4" for="documenttype">Document Type:</label>
-                            <div class=" col-md-8">
+                            <div class="col-md-8" v-if="documentTypes[document.type]">
+
                                 <select name="type" v-model="document.type" class="form-control" id="documenttype">
                                     <option value="">Select Type</option>
                                     <option v-for="(documentType,index) in documentTypes" :value="index" >
@@ -112,6 +113,9 @@
                                     </option>
                                 </select>
 
+                            </div>
+                            <div class="col-md-8" v-else="">
+                                @{{ investmentsDocType[document.type] }}
                             </div>
                         </div>
 
@@ -251,6 +255,7 @@
                             fetch-url="{!! route('documents.fetch') !!}"
                             :document-types='<?php echo json_encode($documentTypes) ?>'
                             :image='<?php echo json_encode($mediaTypes) ?>'
+                           :investments-doc-type='<?php echo json_encode($investmentsDocType) ?>'
 
                     ></documents>
 

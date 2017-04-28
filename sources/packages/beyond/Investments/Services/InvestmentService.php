@@ -43,11 +43,20 @@
         const NationalPensionScheme         =   'nps';
         const ProvidentFund                 =   'pf';
         const Others                        =   'other';
+        // below constant is getting used in documents to sync documents and investments
+        const OnlyForInvestmentDocuments              =   'finclosure_docs';
 
         protected $_documentService;
 
         public function __construct(DocumentService $documentService){
             $this->_documentService = $documentService;
+        }
+
+        public function getInvestmentsDocType()
+        {
+            return [
+                self::OnlyForInvestmentDocuments  =>  'Finclosure Documents'
+            ];
         }
 
         public function getInvestmentTypes()
@@ -377,7 +386,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                 {
                     $this->_documentService->addDocument([
                         'investment_id' =>  $data['investment_id'],
-                        'type' => DocumentService::TYPE_OTHER,
+                        'type' => self::OnlyForInvestmentDocuments,
                         'title' => $data['file_titles'][$key] ? $data['file_titles'][$key] : $file->getClientOriginalName(),
                         'owner_id' => $data['owner_id'],
                         'epilogue' => $data['epilogue'],

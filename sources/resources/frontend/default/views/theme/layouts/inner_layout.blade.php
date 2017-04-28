@@ -63,7 +63,7 @@
                     <ul class="nav navbar-nav">
                         <li><a href="<?php echo route('finclosure.index'); ?>">Holding Accounts</a></li>
                         <li><a href="<?php echo route('consultant.index'); ?>">Service Providers Personnel</a></li>
-                        <li><a href="<?php echo route('investments.index'); ?>">Investments</a></li>
+                        <li><a href="<?php echo route('investments.index'); ?>">My Finances</a></li>
                     </ul>
                 </li>
                 <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>

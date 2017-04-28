@@ -8,6 +8,7 @@ use Beyond\Documents\Requests\ShareRequest;
 use Beyond\Documents\Requests\DownloadRequest;
 use Beyond\Documents\Services\DocumentService;
 use Beyond\Documents\Models\Document;
+use Beyond\Investments\Services\InvestmentService;
 use Czone\Core\Media\Models\Media;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Mail;
@@ -16,11 +17,13 @@ use Illuminate\Support\Facades\Mail;
 class DocumentsController extends FrontendController
 {
     protected $_documentService;
+    protected $_investmentService;
 
-    public function __construct(DocumentService $documentService)
+    public function __construct(DocumentService $documentService, InvestmentService $investmentService)
     {
         parent::__construct();
         $this->_documentService = $documentService;
+        $this->_investmentService   =   $investmentService;
     }
 
     public function index()
@@ -28,11 +31,12 @@ class DocumentsController extends FrontendController
 
         $documentTypes = $this->_documentService->getDocumentTypes();
 
-
         $mediaTypes = $this->_documentService->getSupportedMediaTypes();
 
+        $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
 
-        return view('beyond.documents.index', compact('documentTypes', 'documents', 'mediaTypes', 'docsPagination'));
+
+        return view('beyond.documents.index', compact('documentTypes', 'documents', 'mediaTypes', 'investmentsDocType'));
     }
 
     public function fetch(){

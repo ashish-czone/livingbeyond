@@ -81,8 +81,6 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     public static function createResetPasswordLind($userCredentials)
     {
-
-
             $response = self::broker()->sendResetLink(
                 $userCredentials
             );

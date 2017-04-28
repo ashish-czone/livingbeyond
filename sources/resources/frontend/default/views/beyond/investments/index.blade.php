@@ -10,13 +10,13 @@
         ?>
         <div class="col-md-9 select-investment">
 
-            <section class="form-heading"><h4 class="text-center">Investments</h4></section>
+            <section class="form-heading"><h4 class="text-center">My Finances</h4></section>
             <section class="form-heading-invest">
                 <div class="row">
                     <div class="form-group">
                         <div class="col-xs-12 col-sm-12 col-md-10">
                             <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment" style="height:40px;">
-                                <option value="">Select Investment Type</option>
+                                <option value="">Select Finance Type</option>
                                 <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
                             </select>
                         </div>
@@ -59,18 +59,18 @@
                 <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
                 <div slot="body">
 
-                    <form v-if="modalTitle!='Delete Investment'" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
+                    <form v-if="modalTitle!='Delete My Finance'" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
                         <validation-errors :messages="validationErrors"></validation-errors>
 
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="investment">
-                                        Investment Type
+                                        My Finance Type
                                     </label>
                                     <div class="col-md-9">
                                         <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type">
-                                            <option value="">Select Investment Type:</option>
+                                            <option value="">Select Finance Type:</option>
                                             <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
 
                                         </select>
@@ -244,9 +244,9 @@
                         </div>
 
                     </form>
-                    <div class="form-group" v-if="modalTitle=='Delete Investment'">
+                    <div class="form-group" v-if="modalTitle=='Delete My Finance'">
                         <div >
-                            <label class="control-label col-md-12 text-center"> Are you sure want to delete this investment.
+                            <label class="control-label col-md-12 text-center"> Are you sure want to delete this finance.
                             </label>
                             <div class="col-md-12 text-center margin-top">
                                 <button class="btn btn-default" @click="deleteInvestment" > Ok</button>

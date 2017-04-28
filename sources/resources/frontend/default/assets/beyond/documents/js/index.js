@@ -1,16 +1,7 @@
 Vue.component('documents', {
         template:'#documents-template',
 
-        ready: function () {
-            console.log('generating');
-            document.addEventListener("keydown", (e) => {
-                if (this.show && e.keyCode == 27) {
-                    this.close();
-                }
-            });
-        },
-
-        props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'pagination'],
+        props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'investmentsDocType'],
         data: function(){
             return {
                // path: '',

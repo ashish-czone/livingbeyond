@@ -277,7 +277,7 @@ Vue.component('investments', {
         },
 
         callShowPopUp: function(){
-            this.modalTitle = 'Add Investment';
+            this.modalTitle = 'Add My Finance';
             this.showPopUp();
         },
 
@@ -287,7 +287,7 @@ Vue.component('investments', {
 
         confirmDelete: function(index){
             this.index=index;
-            this.modalTitle="Delete Investment";
+            this.modalTitle="Delete My Finance";
             this.showModal=true;
         },//end of confirmDelete
 
@@ -300,7 +300,7 @@ Vue.component('investments', {
 
         editInvestment: function(params, index){
             this.validationErrors={};
-            this.modalTitle = 'Edit Investment';
+            this.modalTitle = 'Edit My Finance';
             this.edit(this.editUrl, params, index);
         },
 
