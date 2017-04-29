@@ -129,35 +129,39 @@
                         <!-----------   FILES   ----------->
                         <div v-if="model.investment_type!=''">
                             <div v-for="(title,ind) in model.file_titles">
-                                <div class="form-group">
-                                    <label v-if="ind=='0'" class="control-label col-md-3" for="file-title">File Title</label>
-                                    <div class="col-md-8" v-bind:class="[ind?'col-md-offset-3':'']">
-                                        <div class="input-group">
-                                            <input type="text" class="form-control" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
-                                            <input @change="onFileChange(ind)" ref="fileInput" type="file" class="file">
+                                <div class="form-group my-finance">
+                                    <label v-if="ind=='0'" class="control-label col-xs-12 col-sm-12 col-md-3" for="file-title">File Title</label>
+                                    <div class="col-xm-12 col-sm-12 col-md-9" v-bind:class="[ind?'col-md-offset-3':'']">
+                                        <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" v-model="model.file_titles[ind].title" id="file-title" placeholder="File Title:">
+                                                <input @change="onFileChange(ind)" ref="fileInput" type="file" class="file">
 
                                             <span class="input-group-btn">
                                                 <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
                                                 </button>
                                             </span>
-                                            <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
+                                                <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
 
                                               <span class="input-group-btn">
-
-                                                        <button title="Remove File" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle-radius"><i class="fa fa-minus"></i>
-                                                        </button>
+                                                  <button title="Remove File" type="button" @click="removeRow(0, ind, 'file_titles')" class="btn btn-default btn-cancle-radius">
+                                                      <i class="fa fa-minus"></i>
+                                                  </button>
                                               </span>
-                                        </div>
 
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                                         <span class="input-group-btn" v-if="ind=='0'">
+                                          <button title="Add File" type="button" @click="addRow('file_titles',{title:'', image:''})" class="btn btn-default btn-adddetail-radius">
+                                              <i class="fa fa-plus"></i>
+                                          </button>
+                                         </span>
+                                        </div>
 
                                         <div v-if="model.file_titles[ind].image">
                                             <img width="85" v-bind:src="model.file_titles[ind].image">
                                         </div>
-
-                                    </div>
-
-                                    <div class="col-md-1" v-if="ind=='0'">
-                                        <button title="Add File" type="button" @click="addRow('file_titles',{title:'', image:''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus"></i></button>
                                     </div>
                                 </div>
                             </div>

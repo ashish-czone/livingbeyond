@@ -100,11 +100,11 @@
                 <label class="control-label col-md-3">Mode</label>
                 <div class="col-md-9">
                     <label for="online" class="radio-inline">
-                    <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
+                        <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
                         Online
                     </label>
                     <label for="physical" class="radio-inline">
-                    <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type">
+                        <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type">
                         Physical
                     </label>
                 </div>
@@ -159,20 +159,26 @@
             </div>
             <!----------  MODES   ---------->
             <!----  NOMINEES ----->
-            <div v-for="(nominee,index) in model.nominees" class="form-group">
+            <div v-for="(nominee,index) in model.nominees" class="form-group my-finance">
                 <label v-if="index=='0'" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
-                <div class="col-md-8" v-bind:class="[index?'col-md-offset-3':'']">
+                <div class="col-xs-12 col-sm-12 col-md-9" v-bind:class="[index?'col-md-offset-3':'']">
+                    <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
                     <div class="input-group">
                         <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated" id="nominee-update">
                         <span class="input-group-btn">
-
-                        <button type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i></button>
-                    </span>
+                            <button type="button" @click="removeRow(nominee.investment_nominee_id, index, 'nominees')" class="btn btn-default btn-cancle">
+                                <i class="fa fa-minus"></i>
+                            </button>
+                         </span>
                     </div>
-
-                </div>
-                <div class="col-md-1" v-if="index=='0'">
-                    <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail" ><i class="fa fa-plus"></i></button>
+                    </div>
+                    <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                        <span class="input-group-btn" v-if="index=='0'">
+                            <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail-radius" >
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </span>
+                    </div>
                 </div>
             </div>
             <!----  NOMINEES ----->

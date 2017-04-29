@@ -67,7 +67,7 @@
 
                     <div slot="body">
 
-                        <form method="POST" class="form-horizontal" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle!='Delete Account'">
+                        <form method="POST" class="form-horizontal user-detail" @submit.prevent="saveFinclosure(model.financial_account_id)" v-if="modalTitle!='Delete Account'">
                             <validation-errors :messages="validationErrors"></validation-errors>
                             <div class="row">
 
@@ -123,19 +123,22 @@
                                                 <label class="control-label col-md-4" for="nomineeupdate">Joint Account Holders, if any</label>
                                                 <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
 
-                                                    <div class="col-md-7" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
-                                                        <div class="input-group">
-                                                            <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any">
+                                                    <div class="col-xs-12 col-sm-7 col-md-8" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
+                                                        <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
+                                                            <div class="input-group">
+                                                                <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any">
                                                             <span class="input-group-btn">
 
                                                                 <button type="button" @click="removeRow(joint_account.joint_account_id, index, 'joint_account_holders')" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button>
                                                             </span>
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                        <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                                                            <span class="input-group-btn" v-if="index=='0'">
 
-                                                    <div class="col-md-1" v-if="index=='0'">
-
-                                                        <button type="button" @click="addRow('joint_account_holders', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                        <button type="button" @click="addRow('joint_account_holders', {name: ''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                    </span>
+                                                        </div>
                                                     </div>
                                                 </div>
 
@@ -147,20 +150,25 @@
                                             <div class="col-md-12">
                                                 <label class="control-label col-md-4" for="nomineeupdate">Nominee Updated</label>
                                             <div v-for="(nominee,index) in model.nominees" class="form-group">
-                                                <div class="col-md-7" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
-
-                                                    <div class="input-group">
-                                                        <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
+                                                <div class="col-md-8" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
+                                                    <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
+                                                        <div class="input-group">
+                                                            <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
                                                         <span class="input-group-btn">
 
                                                             <button type="button" @click="removeRow(nominee.nominee_id, index, 'nominees')" class="btn btn-default btn-cancle"><i class="fa fa-minus"></i> </button>
 
                                                         </span>
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                    <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                                                      <span class="input-group-btn" v-if="index=='0'">
+                                                        <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail-radius">
+                                                            <i class="fa fa-plus" aria-hidden="true"></i>
+                                                        </button>
+                                                    </span>
+                                                    </div>
 
-                                                <div class="col-md-1" v-if="index=='0'">
-                                                    <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                                 </div>
                                             </div>
 

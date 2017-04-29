@@ -24401,7 +24401,48 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
 
 .btn-adddetail-radius {
   border-radius: 5px !important;
-  margin-left: 15px !important;
+  margin-left: 15px;
+}
+
+.my-finance .nopadding {
+  padding: 0px;
+}
+
+.my-finance .btn.btn-default.btn-adddetail-radius {
+  border-radius: 5px !important;
+  float: right !important;
+  margin-right: 1px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 767px) {
+  .my-finance .btn-adddetail-radius {
+    border-radius: 5px !important;
+    margin-left: 0px;
+    margin-top: 15px;
+    float: right;
+  }
+  .my-finance .finance-top {
+    margin-top: 15px;
+  }
+}
+
+.user-detail .nopadding {
+  padding: 0px;
+}
+
+.user-detail .btn.btn-default.btn-adddetail-radius {
+  border-radius: 5px !important;
+  float: right !important;
+  margin-right: 1px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 767px) {
+  .user-detail .btn-adddetail-radius {
+    border-radius: 5px !important;
+    margin-left: 0px;
+    margin-top: 15px;
+    float: right;
+  }
 }
 
 .btn.btn-default.btn-cancle {
@@ -24413,6 +24454,10 @@ section#login #documents-grid .table tbody > tr > td.vert-align a {
   background: #666666 !important;
   border-radius: 5px !important;
   margin-left: 15px;
+}
+
+.document-e .btn.btn-default.cancle-button {
+  margin-left: 0px !important;
 }
 
 #user-details-grid .radio-inline {

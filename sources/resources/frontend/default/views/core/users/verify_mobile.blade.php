@@ -10,34 +10,36 @@
         //--
         ?>
 
-        <div class="col-md-9 center-blocked">
         <div class="col-md-9 col-centered">
+
             <section class="form-heading">
                 <h4 class="text-center">Verify OTP</h4>
             </section>
             <div v-if="user.status=='pending'">
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
+                    <fieldset class="padding-fieldset form-background">
+                        <div class="col-md-offset-1 col-md-10">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">
+                                    Please Enter OTP
+                                </label>
+                                <div class="col-md-9">
+                                    <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.code"></div>
 
-                    <div class="input-group">
-                        <div class="input-group-addon">
-                            <span class="glyphicon glyphicon-user">Please enter OTP</span>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-offset-3 col-md-3">
+                                    <button type="submit" class="btn btn-default btn-block">Submit</button>
+                                </div>
+                            </div>
                         </div>
-                        <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.code">
-
-                    </div>
-                    <div class="form-group">
-                        <div class="col-md-3">
-                            <button type="submit" class="btn btn-default btn-block">Submit</button>
-                        </div>
-                    </div>
+                    </fieldset>
                     <form>
             </div>
 
             <div v-else>
                 Invalid Link
             </div>
-        </div>
-
     </div>
 </template>
 <section id="login">

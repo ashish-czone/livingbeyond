@@ -23,7 +23,7 @@
             <section class="form-heading">
                 <h4 class="text-center">User Detail</h4>
             </section>
-            <form method="POST" class="form-horizontal" @submit.prevent="saveObject">
+            <form method="POST" class="form-horizontal my-finance " @submit.prevent="saveObject">
                 <fieldset class="padding-fieldset form-background">
                     <div class="col-md-12">
                         <div class="row">
@@ -50,20 +50,27 @@
                                     </div>
                                 </div>
 
-                                <div v-for="(childd,index) in user.children" class="form-group">
+                                <div v-for="(childd,index) in user.children" class="form-group user-detail">
                                     <label v-if="index=='0'" class="control-label col-md-3" for="childname"> Child Name</label>
-                                            <div class="col-md-8" v-bind:class="[index!='0' ? 'col-md-offset-2' : '']">
+                                    <div class="col-xs-12 col-sm-12 col-md-9" v-bind:class="[index!='0' ? 'col-md-offset-3' : '']">
+
+                                        <div class="row">
+                                            <div class="col-xs-12 col-sm-10 col-md-10">
                                                 <div class="input-group">
                                                     <input type="text" v-model="user.children[index].child" class="form-control form-add" placeholder="Child Name"/>
                                                     <span class="input-group-btn">
-                                                <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-cancle"><i class="fa fa-minus" aria-hidden="true"></i></button>
-
-                                            </span>
+                                                        <button type="button" @click="removeChild(childd.children_id, index)" class="btn btn-default btn-cancle">
+                                                            <i class="fa fa-minus" aria-hidden="true"></i>
+                                                        </button>
+                                                     </span>
                                                 </div>
                                             </div>
-
-                                            <div class="col-md-1" v-if="index=='0'">
-                                        <button @click="add_child" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                            <div class="col-xs-12 col-sm-2 col-md-2" v-if="index=='0'">
+                                                <button @click="add_child" type="button" class="btn btn-default btn-adddetail-radius">
+                                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -109,10 +116,10 @@
                                     <div class="col-md-3">
                                         <input class="form-control " placeholder="City" type="text" v-model="user.city">
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-3 finance-top">
                                         <input class="form-control " placeholder="State" type="text" v-model="user.state">
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-3 finance-top">
                                         <input class="form-control " placeholder="Pin" type="text" v-model="user.pin">
                                     </div>
                                 </div>
@@ -125,17 +132,20 @@
                                 <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="name">Name</label>
-                                        <div class="col-md-9">
+                                        <div class="col-xs-12 col-sm-12 col-md-9">
                                             <div class="input-group">
                                                 <input type="text" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
                                                 <span class="input-group-btn">
                                                 <button type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
                                             </span>
                                             </div>
+                                            <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                                                <span class="input-group-btn" v-if="index=='0'">
+                                            <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                        </span>
+                                            </div>
                                         </div>
-                                        <div class="col-md-1" v-if="index=='0'">
-                                            <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail"><i class="fa fa-plus" aria-hidden="true"></i></button>
-                                        </div>
+
                                     </div>
                                     <div class="form-group"><label class="control-label col-md-2" for="email">Email</label>
                                         <div class="col-md-10">
@@ -149,14 +159,14 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="address"></label>
+                                        <!--<label class="control-label col-md-2" for="address"></label>-->
                                         <div class="col-md-4">
                                             <input class="form-control " placeholder="City" type="text" v-model="user.confidants[index].city">
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 finance-top ">
                                             <input class="form-control " placeholder="State" type="text" v-model="user.confidants[index].state">
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-3 finance-top">
                                             <input class="form-control " placeholder="Pin" type="text" v-model="user.confidants[index].pin">
                                         </div>
                                     </div>
