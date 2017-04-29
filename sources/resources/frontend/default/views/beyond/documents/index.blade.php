@@ -192,7 +192,7 @@
                         </div>
                     </div>
 
-                    <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal">
+                    <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal document-e">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -226,7 +226,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-12 text-center margin-top">
+                                <div class="col-md-offset-4 col-md-8 margin-top">
                                     <a id="onlyfordownload" href="#" @click="download" class="btn btn-default">Download</a>
                                     <button class="btn btn-default" @click.prevent="previewShare">Mail</button>
                                     <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
