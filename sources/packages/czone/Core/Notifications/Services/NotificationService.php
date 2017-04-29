@@ -2,6 +2,7 @@
     namespace Czone\Core\Notifications\Services;
 
     use Czone\Core\Notifications\Models\Notification;
+    use DB;
 
     class NotificationService{
 
@@ -23,5 +24,15 @@
                 ->paginate();
 
             return $notifications;
+        }
+
+        public function getUserUnreadNotifications($userId = 0)
+        {
+            $unread =   Notification::select('id')
+                        ->where('notifications.notifiable_id', $userId)
+                        ->where('notifications.read_at', NULL)
+                        ->count();
+
+            return $unread;
         }
     }

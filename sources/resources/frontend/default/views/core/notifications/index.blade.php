@@ -30,15 +30,14 @@
                     <td data-title="Notification">
                         <div v-if="notification.data.alias == 'subscription_activated'">
                         Your subscription has been activated on @{{siteDateFormat(notification.data.subscription_activation)}} and will expire on @{{siteDateFormat(notification.data.subscription_expire)}}.
-
-
                         </div>
+
                         <div v-else-if="notification.data.alias == 'subscription_activation_error'">
                             Your subscription couldn't be activated due to an error.<br>
                             <a href="<?php echo route('contact'); ?>">Please contact support</a>.
                         </div>
-                        <div v-else-if="notification.data.alias == 'subscription_expiring'">
 
+                        <div v-else-if="notification.data.alias == 'subscription_expiring'">
                             Your subscription is going to expire. Please <a href="<?php echo route('subscriptions.createorrenew'); ?>">renew</a>.
                         </div>
                     </td>
