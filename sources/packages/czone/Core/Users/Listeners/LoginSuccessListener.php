@@ -1,14 +1,6 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: admin1
- * Date: 28/4/17
- * Time: 5:34 PM
- */
 
 namespace Czone\Core\Users\Listeners;
-
-
 
 use Illuminate\Auth\Events\Login;
 

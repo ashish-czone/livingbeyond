@@ -31,7 +31,7 @@ class NotificationServiceProvider extends ServiceProvider {
        /* $menu_items = self::menu();
         Menu::addItems($menu_items);*/
 
-        $this->loadViewsFrom(__DIR__.'/views', 'templates');
+        //$this->loadViewsFrom(__DIR__.'/views', 'templates');
 
         Gate::policy(NotificationTemplate::class, TemplatePolicy::class);
     }

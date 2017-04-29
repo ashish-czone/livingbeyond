@@ -39,6 +39,7 @@ require('../../core/users/js/signup');
 require('../../core/users/js/verify_mobile');
 require('../../core/authorization/roles/js/index');
 require('../../beyond/investments/js/index');
+require('../../core/notifications/js/index');
 
 
 new Vue({

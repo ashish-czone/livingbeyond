@@ -109,6 +109,8 @@ class SubscriptionService{
         $file = $this->createInvoice($order->user_id, $subscription);
 
         event(new SubscriptionActivatedEvent($user, [
+            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_ACTIVATION =>$subscription->starting_from,
+            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE =>$subscription->expiring_at,
             SubscriptionActivatedEvent::DATA_DURATION_TYPE => $subscription->duration_type,
             SubscriptionActivatedEvent::DATA_DURATION => $subscription->duration,
             SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,

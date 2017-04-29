@@ -6,16 +6,18 @@ use JWTAuth;
 use Request;
 use Response;
 use DB;
+use Czone\Core\Notifications\Services\NotificationService;
 
 class NotificationController extends FrontendController
 {
-
-    public function __construct()
+    protected $_notificationService;
+    public function __construct(NotificationService $notificationService)
     {
         parent::__construct();
+        $this->_notificationService =   $notificationService;
         // Apply the jwt.auth middleware to all methods in this controller
 
-        $this->middleware('jwt.auth');
+        //$this->middleware('jwt.auth');
     }
 
 
@@ -32,5 +34,19 @@ class NotificationController extends FrontendController
             return Response::json(compact('notifications'));
         }
 
+    }
+
+    public function index()
+    {
+        $notifications   =   $this->_notificationService->getUserNotifications(\Auth::id());
+
+        return view('core.notifications.index', compact('notifications'));
+    }
+
+    public function fetch()
+    {
+        $notifications   =   $this->_notificationService->getUserNotificationsPaginated(\Auth::id());
+
+        return response()->json($notifications );
     }
 }

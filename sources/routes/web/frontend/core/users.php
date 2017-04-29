@@ -16,7 +16,7 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     Route::get('email-verification/{code}', ['as' => 'user.emailVerification', 'uses' => 'Core\Users\SignUpController@verifyEmail']);
     Route::post('mobile-verification', ['as' => 'user.mobileVerification', 'uses' => 'Core\Users\SignUpController@verifyMobile']);
 
-
+//------------------------  AUTH URLS
     Route::group(['middleware' => ['auth', 'shareDocument']], function () {
 
         Route::get('logout', ['as' => 'logout', 'uses' => 'Core\Users\LoginController@logout']);
@@ -26,7 +26,6 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
         Route::get('update-profile', ['as' => 'myProfile.edit', 'uses' => 'Core\Users\ProfileController@edit']);
         Route::post('update-profile', ['as' => 'myProfile.update', 'uses' => 'Core\Users\ProfileController@update']);
         Route::post('delete-avatar', ['as' => 'myProfile.avatar.delete', 'uses' => 'Core\Users\ProfileController@deleteImage']);
-
 
     });
 

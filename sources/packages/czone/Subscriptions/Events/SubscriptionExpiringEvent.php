@@ -11,7 +11,7 @@ class SubscriptionExpiringEvent extends AbstractEvent
     protected $_users;
     protected $_data;
 
-    protected $_channels = ['mail'];
+    protected $_channels = ['mail', 'database'];
 
     public function __construct($users, array $data)
     {

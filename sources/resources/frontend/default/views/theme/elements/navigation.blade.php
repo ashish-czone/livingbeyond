@@ -21,7 +21,7 @@ $user_details = \Auth::user();
                         <span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
-                        <li><a href="<?php echo route('subscriptions.create'); ?>">Notification <span class="badge">3</span></a></li>
+                        <li><a href="<?php echo route('notifications'); ?>">Notification <span class="badge">3</span></a></li>
                         <!--<li><a href="<?php /*echo route('documents'); */?>">DOX-E</a></li>-->
                         <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 

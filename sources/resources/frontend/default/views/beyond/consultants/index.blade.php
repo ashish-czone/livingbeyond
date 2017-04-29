@@ -33,7 +33,7 @@
                 </thead>
                 <tbody>
                 <tr v-for="(account, index) in consultants">
-                    <td data-title="S. No.">@{{ index+1 }}</td>
+                    <td data-title="S. No.">@{{ laravelData.from+index }}</td>
                     <td data-title="Service Provider">@{{ serviceProviderTypes[account.service_provider] }}</td>
                     <td data-title="Name">@{{ account.name }}</td>
                     <td data-title="Mobile No.">@{{ account.mobile }}</td>

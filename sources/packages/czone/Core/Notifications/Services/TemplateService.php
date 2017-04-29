@@ -3,6 +3,7 @@
 namespace Czone\Core\Notifications\Services;
 
 use Czone\Core\Notifications\Models\NotificationTemplate;
+use phpDocumentor\Reflection\Types\Integer;
 
 class TemplateService{
 

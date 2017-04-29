@@ -32,7 +32,7 @@
                 </thead>
                 <tbody>
                 <tr v-for="(account, index) in modelList">
-                    <td data-title="S. No.">@{{ index+1 }}</td>
+                    <td data-title="S. No.">@{{ laravelData.from+index }}</td>
                     <td data-title="Institution Name">@{{ account.institution_name }}</td>
                     <td data-title="Account Type">@{{ accountTypes[account.type] }}</td>
                     <td data-title="Account Number">@{{ account.account_number }}</td>

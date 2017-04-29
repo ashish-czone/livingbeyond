@@ -25,7 +25,7 @@ class ResetPasswordEmailEvent extends AbstractEvent
      * Channels birthday reminder to send
      * @var
      */
-    protected $_channels = ['mail'];
+    protected $_channels = ['mail', 'database'];
 
     public function __construct($users, array $data)
     {

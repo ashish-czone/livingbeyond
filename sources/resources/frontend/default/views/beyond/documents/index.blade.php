@@ -61,7 +61,7 @@
                 </thead>
                 <tbody>
                 <tr  v-for="(doc,index) in documents">
-                    <td data-title="S. No." class="vert-align">@{{ index+1 }}</td>
+                    <td data-title="S. No." class="vert-align">@{{ laravelData.from+index }}</td>
                     <td data-title="Type" class="vert-align">@{{ documentTypes[doc.type]?documentTypes[doc.type]:investmentsDocType[doc.type] }}</td>
                     <td data-title="Title" class="vert-align">@{{ doc.title }}</td>
                     <td data-title="Image" class="vert-align">
