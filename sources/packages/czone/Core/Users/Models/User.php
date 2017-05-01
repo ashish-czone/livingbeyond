@@ -36,10 +36,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     public function setDateOfBirthAttribute($value)
     {
-        if(trim($value)=="")
-        {
-            $this->attributes['date_of_birth'] =   NULL;
-        }
+        $this->attributes['date_of_birth'] =   trim($value)==""?NULL:$value;
     }
 
     public function login(array $data) {
