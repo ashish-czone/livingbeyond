@@ -12,9 +12,6 @@ class LoanTaken extends Model
 
     public function setDateOfLoanStartAttribute($value)
     {
-        if(trim($value)=="")
-        {
-            $this->attributes['date_of_loan_start'] = NULL;
-        }
+        $this->attributes['date_of_loan_start'] = trim($value)==""?NULL:$value;
     }
 }

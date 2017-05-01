@@ -87,6 +87,8 @@ class SignUpController extends FrontendController
 
     public function verifyEmail($code){
 
+        $message    =   '';
+
         $verificationCode['code'] = $code;
         $verificationCode['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
 
@@ -115,12 +117,29 @@ class SignUpController extends FrontendController
                         SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
                 );
             }else{
-                dd('click to resend link');
+                $message    =   "We have already sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $user->id)."'>resend</a>";
+                return view('core.users.verify_mobile', compact('user', 'message'));
             }
 
         }
 
-        return view('core.users.verify_mobile', compact('user'));
+        return view('core.users.verify_mobile', compact('user', 'message'));
+    }
+
+    public function resendOtp(User $user)
+    {
+        $message    =   '';
+        // message is a template variable to show message.
+        $otpRequest = [
+            'mobile' => $user->mobile,
+            'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
+        ];
+        $otpCode = $this->_userService->createVerificationCode($otpRequest);
+
+        /*event(new SignUpMobileVerificationCodeEvent($user, [
+                SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
+        );*/
+        return view('core.users.verify_mobile', compact('user', 'message'));
     }
 
     public function verifyMobile(){

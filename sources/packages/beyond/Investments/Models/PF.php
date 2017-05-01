@@ -12,9 +12,6 @@ class PF extends Model
 
     public function setDateOfCommencementOfPfMemebership($value)
     {
-        if(trim($value)=="")
-        {
-            $this->attributes['date_of_commencement_of_pf_membership'] =   NULL;
-        }
+        $this->attributes['date_of_commencement_of_pf_membership'] =   trim($value)==""?NULL:$value;
     }
 }

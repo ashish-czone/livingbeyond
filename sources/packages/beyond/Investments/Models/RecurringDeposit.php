@@ -12,17 +12,11 @@
 
         public function setMaturityDateAttribute($value)
         {
-            if(trim($value)=="")
-            {
-                $this->attributes['maturity_date'] = NULL;
-            }
+            $this->attributes['maturity_date']  =   trim($value)=="" ? NULL : $value;
         }
 
         public function setBookingDateAttribute($value)
         {
-            if(trim($value)=="")
-            {
-                $this->attributes['booking_date'] = NULL;
-            }
+            $this->attributes['booking_date'] = trim($value)=="" ? NULL : $value;
         }
     }

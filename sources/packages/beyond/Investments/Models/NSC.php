@@ -12,9 +12,6 @@ class NSC extends Model
 
     public function setDateOfMaturityAttribute($value)
     {
-        if(trim($value)=="")
-        {
-            $this->attributes['date_of_maturity']   =   NULL;
-        }
+        $this->attributes['date_of_maturity']   =   trim($value)==""?NULL:$value;
     }
 }
