@@ -18,6 +18,8 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     Route::get('email-verification/{code}', ['as' => 'user.emailVerification', 'uses' => 'Core\Users\SignUpController@verifyEmail']);
     Route::post('mobile-verification', ['as' => 'user.mobileVerification', 'uses' => 'Core\Users\SignUpController@verifyMobile']);
 
+    Route::get('generate_epilogue/{user}', ['as'    =>  'user.generate_epilogue', 'uses'    => 'Core\Users\EpilogueController@index']);
+
 //------------------------  AUTH URLS
     Route::group(['middleware' => ['auth', 'shareDocument']], function () {
 

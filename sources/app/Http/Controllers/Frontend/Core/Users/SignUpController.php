@@ -130,16 +130,24 @@ class SignUpController extends FrontendController
     {
         $message    =   '';
         // message is a template variable to show message.
+
+        $verification   =   VerificationCode::select('*')
+            ->where('email', $user->email)
+            ->where('purpose', VerificationCode::SIGN_UP_EMAIL_VERIFICATION)
+            ->first();
+
+
         $otpRequest = [
             'mobile' => $user->mobile,
             'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
         ];
         $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-        /*event(new SignUpMobileVerificationCodeEvent($user, [
+        event(new SignUpMobileVerificationCodeEvent($user, [
                 SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-        );*/
-        return view('core.users.verify_mobile', compact('user', 'message'));
+        );
+
+        return redirect()->route('user.emailVerification', ['code' => $verification->code, 'message'    => '']);
     }
 
     public function verifyMobile(){

@@ -22,6 +22,11 @@
                 ->where('notifications.notifiable_id', $userId)
                 ->orderBy('notifications.created_at', 'desc')
                 ->paginate();
+            $notification_ids   =   $notifications->pluck('id')->all();
+
+            Notification::whereIn('id',$notification_ids)
+                            ->where('read_at', NULL)
+                          ->update(['read_at'=> new \DateTime()])  ;
 
             return $notifications;
         }
