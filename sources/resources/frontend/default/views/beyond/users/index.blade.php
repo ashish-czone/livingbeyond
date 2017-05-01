@@ -132,19 +132,28 @@
                                 <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="name">Name</label>
-                                        <div class="col-xs-12 col-sm-12 col-md-9">
-                                            <div class="input-group">
-                                                <input type="text" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
-                                                <span class="input-group-btn">
-                                                <button type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
+                                        <div class="col-xs-12 col-sm-12 col-md-10">
+                                            <div class="row">
+
+                                                    <div class="col-xs-12 col-sm-12 col-md-10">
+                                                        <div class="input-group">
+                                                            <input type="text" v-model="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
+                                                            <span class="input-group-btn">
+                                                    <button type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
+                                                </span>
+                                                        </div>
+
+                                                    </div>
+
+                                                <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                                                    <span class="input-group-btn" v-if="index=='0'">
+                                                <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                             </span>
-                                            </div>
-                                            <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
-                                                <span class="input-group-btn" v-if="index=='0'">
-                                            <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus" aria-hidden="true"></i></button>
-                                        </span>
+                                                </div>
+
                                             </div>
                                         </div>
+
 
                                     </div>
                                     <div class="form-group"><label class="control-label col-md-2" for="email">Email</label>
@@ -160,7 +169,7 @@
                                     </div>
                                     <div class="form-group">
                                         <!--<label class="control-label col-md-2" for="address"></label>-->
-                                        <div class="col-md-4">
+                                        <div class="col-md-4 col-md-offset-2">
                                             <input class="form-control " placeholder="City" type="text" v-model="user.confidants[index].city">
                                         </div>
                                         <div class="col-md-3 finance-top ">
