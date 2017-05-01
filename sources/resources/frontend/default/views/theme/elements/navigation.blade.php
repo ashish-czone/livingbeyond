@@ -16,12 +16,12 @@ $user_details = \Auth::user();
                 else{ ?>
                     <!-- case: user is logged in-->
                     <a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >
-                        <img src="<?php echo session('avatar') ? asset("/storage").DIRECTORY_SEPARATOR.session('avatar'): asset("/storage").DIRECTORY_SEPARATOR.'uploads/default.png'; ?>" class="img-circle" alt="user-image" width="30" height="30">  My Profile <span class="badge"><?php echo session('notify') ? session('notify') : NULL ?></span>
+                        <img src="<?php echo session('avatar') ? asset("/storage").DIRECTORY_SEPARATOR.session('avatar'): asset("/storage").DIRECTORY_SEPARATOR.'uploads/default.png'; ?>" class="img-circle" alt="user-image" width="30" height="30">  My Profile <span class="badge"><?php echo session('notify') ? session('notify') : '' ?></span>
 
                         <span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
-                        <li><a href="<?php echo route('notifications'); ?>">Notification <span class="badge">3</span></a></li>
+                        <li><a href="<?php echo route('notifications'); ?>">Notification <span class="badge"><?php echo session('notify') ? session('notify') : '' ?></span></a></li>
                         <!--<li><a href="<?php /*echo route('documents'); */?>">DOX-E</a></li>-->
                         <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 

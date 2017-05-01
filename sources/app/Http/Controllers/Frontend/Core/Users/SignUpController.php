@@ -104,12 +104,20 @@ class SignUpController extends FrontendController
                 'mobile' => $user->mobile,
                 'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
             ];
+            $alreadySent    =   VerificationCode::select('*')
+                    ->where('mobile', $user->mobile)
+                    ->where('purpose', VerificationCode::SIGN_UP_MOBILE_VERIFICATION)
+                    ->first();
+            if(!$alreadySent){
+                $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-            $otpCode = $this->_userService->createVerificationCode($otpRequest);
+                event(new SignUpMobileVerificationCodeEvent($user, [
+                        SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
+                );
+            }else{
+                dd('click to resend link');
+            }
 
-            event(new SignUpMobileVerificationCodeEvent($user, [
-                SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-            );
         }
 
         return view('core.users.verify_mobile', compact('user'));
