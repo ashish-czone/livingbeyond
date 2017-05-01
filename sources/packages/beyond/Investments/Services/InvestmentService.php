@@ -199,7 +199,7 @@
             return $model;
         }
 
-        private function getDataByInvestmentType(string $investment_type)
+        public function getDataByInvestmentType(string $investment_type)
         {
             $model = NULL;
             switch($investment_type)
@@ -324,6 +324,16 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                     ->where('investments.user_id', $user_id)
                     ->orderBy('investments.created_at','desc');
             $result = $obj->paginate();
+
+            return $result;
+        }
+
+        public function getInvestmentsByType(int $user_id, string $investment_type)
+        {
+            $obj = $this->getDataByInvestmentType($investment_type)
+                ->where('investments.user_id', $user_id)
+                ->orderBy('investments.created_at','desc');
+            $result = $obj->get();
 
             return $result;
         }
