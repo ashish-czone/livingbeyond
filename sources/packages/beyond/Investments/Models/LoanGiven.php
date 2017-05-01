@@ -12,9 +12,6 @@ class LoanGiven extends Model
 
     public function setDateOfGivingLoanAttribute($value)
     {
-        if(trim($value)=="")
-        {
-            $this->attributes['date_of_giving_loan'] = NULL;
-        }
+         $this->attributes['date_of_giving_loan'] = trim($value)==""?NULL:$value;
     }
 }

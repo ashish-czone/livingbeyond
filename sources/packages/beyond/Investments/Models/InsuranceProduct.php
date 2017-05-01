@@ -12,10 +12,7 @@ class InsuranceProduct extends Model
 
     public function setPolicyCommencementDateAttribute($value)
     {
-        if(trim($value)=="")
-        {
-            $this->attributes['policy_commencement_date'] = NULL;
-        }
+        $this->attributes['policy_commencement_date'] = trim($value)=="" ? NULL : $value;
     }
 
 }
