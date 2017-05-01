@@ -47,7 +47,7 @@
     <div class="container" id="verify-mobile">
         <otp url="<?php echo route("user.mobileVerification") ?>"
             :user='<?php echo json_encode($user) ?>'
-             message="<?php echo $message; ?>"
+             message="<?php echo isset($message)?$message:''; ?>"
         >
         </otp>
     </div>
