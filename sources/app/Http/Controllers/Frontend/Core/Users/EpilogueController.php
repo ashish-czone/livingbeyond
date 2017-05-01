@@ -9,6 +9,6 @@ class EpilogueController extends FrontendController
 {
     public function index(User $user)
     {
-        dd($user);
+        //dd($user);
     }
 }
