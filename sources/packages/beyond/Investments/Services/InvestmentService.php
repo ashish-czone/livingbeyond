@@ -318,11 +318,25 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
         }
 
+        public function getUserInvestmentsByType(int $user_id, string $type)
+        {
+
+            $result = Investment::with($type)
+                ->where('user_id', $user_id)
+                ->where('investment_type',$type)
+                ->with('documents.media')
+                ->with('nominees')
+                ->with('mode')
+                ->get();
+            return $result;
+
+        }
+
         public function getInvestmentsByTypeWithPagination(int $user_id, string $investment_type)
         {
             $obj = $this->getDataByInvestmentType($investment_type)
                     ->where('investments.user_id', $user_id)
-                    ->orderBy('investments.created_at','desc');
+                    ->orderBy('investments.updated_at','desc');
             $result = $obj->paginate();
 
             return $result;
