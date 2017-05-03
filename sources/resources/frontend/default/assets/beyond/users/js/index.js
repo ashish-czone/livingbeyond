@@ -18,6 +18,9 @@ Vue.component('userdetails',{
         if(!this.user.confidants.length){
             this.add_confidant();
         }
+
+        this.$set(this.user,'deliver_info_post_death', this.user.deliver_info_post_death ? this.user.deliver_info_post_death : 'Document_send_via_mail');
+
     },
 
     watch: {
@@ -96,7 +99,7 @@ Vue.component('userdetails',{
             if(this.user.confidants.length)
             {
                 for(ind in this.user.confidants){
-                    if(this.user.confidants[ind].name!='' && this.user.confidants[ind].email!='' && this.user.confidants[ind].address!='' && this.user.confidants[ind].phone!=''){
+                    if(this.user.confidants[ind].name!='' || this.user.confidants[ind].email!='' || this.user.confidants[ind].address!='' || this.user.confidants[ind].phone!=''){
                         tmp.push(this.user.confidants[ind]);
                     }
                 }

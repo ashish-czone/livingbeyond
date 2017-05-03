@@ -11,7 +11,7 @@ class ProfileUpdate extends FormRequest{
             'email' => 'required|email',
             'name'  =>  'required|min:2',
             'mobile'    =>  'required',
-            'date_of_birth' =>  'required',
+            //'date_of_birth' =>  'required',
             'imgfile'  => 'mimes:jpeg,jpg,png,bmp'
         ];
     }

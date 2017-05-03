@@ -30,7 +30,7 @@
 
         public function getAccountByFinancialId(int $financal_account_id)
         {
-            $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE 	financial_accounts.type 
+            $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE financial_accounts.type 
  WHEN 'bank_account' THEN bank_accounts.name
  WHEN 'demat_account' THEN demat_accounts.depository_participant
  WHEN 'mutual_fund' THEN mutual_funds.organisation_name
