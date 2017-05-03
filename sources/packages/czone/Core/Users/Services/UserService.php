@@ -160,9 +160,7 @@ class UserService{
             $code['code'] = $this->getVerificationCode($code);
             $codeRef = VerificationCode::create($code);
         }
-
         return $codeRef;
-
     }
 
     public function verifyCode(array $code){

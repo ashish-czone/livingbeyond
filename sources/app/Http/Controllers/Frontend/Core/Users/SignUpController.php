@@ -44,6 +44,7 @@ class SignUpController extends FrontendController
 
         $code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
         $code['email'] = $request['email'];
+        $code['user_id']  =  $user->id;
 
         $verificationCode = $this->_userService->createVerificationCode($code);
 
@@ -104,11 +105,11 @@ class SignUpController extends FrontendController
             }
             $otpRequest = [
                 'mobile' => $user->mobile,
-                'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
+                'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
+                'user_id'  =>  $user->id
             ];
             $alreadySent    =   VerificationCode::select('*')
-                    ->where('mobile', $user->mobile)
-                    ->where('purpose', VerificationCode::SIGN_UP_MOBILE_VERIFICATION)
+                    ->where('user_id', $user->id)
                     ->first();
             if(!$alreadySent){
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
