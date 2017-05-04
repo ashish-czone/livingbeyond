@@ -99,10 +99,11 @@ class SignUpController extends FrontendController
         if($response){
 
             $user = $this->_userService->getUserByEmail($response['email']);
+            $status=$user->status;
             if($user->status=='active')
             {
                 //if already active then show invalid link
-                return view('core.users.verify_mobile', compact('user'));
+                return view('core.users.verify_mobile', compact('user', 'status'));
             }
             $otpRequest = [
                 'mobile' => $user->mobile,
@@ -119,18 +120,17 @@ class SignUpController extends FrontendController
             if(!$alreadySent){
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-                event(new SignUpMobileVerificationCodeEvent($user, [
+              /* event(new SignUpMobileVerificationCodeEvent($user, [
                         SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-                );
+                );*/
             }else{
-                $status =  User::STATUS_PENDING ;
                 $message    =   "We have already sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $code)."'>resend</a>";
                 return view('core.users.verify_mobile', compact('user', 'message', 'status'));
             }
 
         }
 
-        return view('core.users.verify_mobile', compact('user', 'message'));
+        return view('core.users.verify_mobile', compact('user', 'message', 'status'));
     }
 
     public function resendOtp($code)
@@ -151,9 +151,9 @@ class SignUpController extends FrontendController
                 ];
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-                event(new SignUpMobileVerificationCodeEvent($user, [
+                /*event(new SignUpMobileVerificationCodeEvent($user, [
                         SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-                );
+                );*/
             }
 
         }
