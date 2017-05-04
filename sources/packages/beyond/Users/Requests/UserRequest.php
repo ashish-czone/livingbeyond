@@ -10,7 +10,7 @@ class UserRequest extends FormRequest{
     {
         //define validations
         return [
-            'revisit_interval'          =>  'required|numeric',
+            'revisit_interval'          =>  'required',
             /*'spouse'                    =>  'string|nullable',
             'father'                    =>  'required|string|nullable',
             'mother'                    =>  'string|nullable',

@@ -99,7 +99,7 @@ Vue.component('userdetails',{
             if(this.user.confidants.length)
             {
                 for(ind in this.user.confidants){
-                    if(this.user.confidants[ind].name!='' || this.user.confidants[ind].email!='' || this.user.confidants[ind].address!='' || this.user.confidants[ind].phone!=''){
+                    if(this.user.confidants[ind].name!=''){
                         tmp.push(this.user.confidants[ind]);
                     }
                 }
