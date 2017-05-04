@@ -177,7 +177,7 @@ class UserService{
 
     protected function getVerificationCodeBaseQuery($code){
 
-        $query = VerificationCode::select('id', 'code', 'email', 'mobile');
+        $query = VerificationCode::select('id', 'user_id', 'code', 'email', 'mobile');
         if(isset($code['mobile'])){
             $query->where('mobile', '=', $code['mobile']);
         }elseif(isset($code['email'])){

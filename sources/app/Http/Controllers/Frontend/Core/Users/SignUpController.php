@@ -123,9 +123,9 @@ class SignUpController extends FrontendController
                         SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
                 );
             }else{
-                dd('already sent');
-                $message    =   "We have already sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $user->code)."'>resend</a>";
-                return view('core.users.verify_mobile', compact('user', 'message'));
+                $status =  User::STATUS_PENDING ;
+                $message    =   "We have already sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $code)."'>resend</a>";
+                return view('core.users.verify_mobile', compact('user', 'message', 'status'));
             }
 
         }
@@ -133,36 +133,37 @@ class SignUpController extends FrontendController
         return view('core.users.verify_mobile', compact('user', 'message'));
     }
 
-    public function resendOtp(Int $code)
+    public function resendOtp($code)
     {
 
-        $verification   =   VerificationCode::select('*')
-            ->where('email', $user->email)
-            ->where('purpose', VerificationCode::SIGN_UP_EMAIL_VERIFICATION)
-            ->where('user_id', $user->id)
-            ->first();
+        $verificationCode['code'] = $code;
+        $verificationCode['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
+        $response = $this->_userService->verifyCode($verificationCode);
 
-        if($user->status==User::STATUS_PENDING){
-            $otpRequest = [
-                'mobile' => $user->mobile,
-                'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
-                'user_id'  =>  $user->id
-            ];
-            $otpCode = $this->_userService->createVerificationCode($otpRequest);
+        if($response)
+        {
+            $user = $this->_userService->getUserByEmail($response['email']);
+            if($user->status==User::STATUS_PENDING){
+                $otpRequest = [
+                    'mobile' => $user->mobile,
+                    'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
+                    'user_id'  =>  $user->id
+                ];
+                $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-            event(new SignUpMobileVerificationCodeEvent($user, [
-                    SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-            );
+                event(new SignUpMobileVerificationCodeEvent($user, [
+                        SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
+                );
+            }
+
         }
-
-        return redirect()->route('user.emailVerification', ['code' => $verification->code, 'message'    => '']);
-                                                                // message is a template variable to show message.
+        return redirect()->route('user.emailVerification', ['code' => $code]);
     }
 
     public function verifyMobile(){
 
         $request = Request::all();
-        $userId = $request['id'];
+        //$userId = $request['id'];
         $verificationCode = [
             'code' => $request['code'],
             'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
@@ -170,13 +171,13 @@ class SignUpController extends FrontendController
         $code = $this->_userService->verifyCode($verificationCode);
         if($code){
             $user = ['status' => User::STATUS_ACTIVE];
-            $userObj = $this->_userService->updateProfile($userId, $user);
+            $userObj = $this->_userService->updateProfile($code->user_id, $user);
 
             event(new SignUpCompletionEvent($userObj, [
                 SignUpCompletionEvent::DATA_SUBSCRIPTION_LINK => route('subscriptions.create')
             ]));
 
-            \Auth::loginUsingId($userId, false);
+            \Auth::loginUsingId($code->user_id, false);
             $redirectUrl = route('myProfile');
             $response = ['success' => 1, 'redirectUrl' => $redirectUrl];
         }else{
