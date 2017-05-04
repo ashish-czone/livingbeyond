@@ -71,10 +71,11 @@ class SignUpController extends FrontendController
     public function resendVerification($email)
     {
         $user = $this->_userService->getUserByEmail($email);
-        if($user && $user->status=='pending')
+        if($user && $user->status==User::STATUS_PENDING)
         {
             $code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
             $code['email'] = $email;
+            $code['user_id']  =  $user->id;
 
             $verificationCode = $this->_userService->createVerificationCode($code);
 
@@ -108,9 +109,13 @@ class SignUpController extends FrontendController
                 'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
                 'user_id'  =>  $user->id
             ];
+
             $alreadySent    =   VerificationCode::select('*')
-                    ->where('user_id', $user->id)
-                    ->first();
+                                ->where('user_id', $user->id)
+                                ->where('mobile', $user->mobile)
+                                ->where('purpose', VerificationCode::SIGN_UP_MOBILE_VERIFICATION)
+                                ->first();
+
             if(!$alreadySent){
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
@@ -118,7 +123,8 @@ class SignUpController extends FrontendController
                         SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
                 );
             }else{
-                $message    =   "We have already sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $user->id)."'>resend</a>";
+                dd('already sent');
+                $message    =   "We have already sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $user->code)."'>resend</a>";
                 return view('core.users.verify_mobile', compact('user', 'message'));
             }
 
@@ -127,28 +133,30 @@ class SignUpController extends FrontendController
         return view('core.users.verify_mobile', compact('user', 'message'));
     }
 
-    public function resendOtp(User $user)
+    public function resendOtp(Int $code)
     {
-        $message    =   '';
-        // message is a template variable to show message.
 
         $verification   =   VerificationCode::select('*')
             ->where('email', $user->email)
             ->where('purpose', VerificationCode::SIGN_UP_EMAIL_VERIFICATION)
+            ->where('user_id', $user->id)
             ->first();
 
+        if($user->status==User::STATUS_PENDING){
+            $otpRequest = [
+                'mobile' => $user->mobile,
+                'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
+                'user_id'  =>  $user->id
+            ];
+            $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-        $otpRequest = [
-            'mobile' => $user->mobile,
-            'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
-        ];
-        $otpCode = $this->_userService->createVerificationCode($otpRequest);
-
-        event(new SignUpMobileVerificationCodeEvent($user, [
-                SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-        );
+            event(new SignUpMobileVerificationCodeEvent($user, [
+                    SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
+            );
+        }
 
         return redirect()->route('user.emailVerification', ['code' => $verification->code, 'message'    => '']);
+                                                                // message is a template variable to show message.
     }
 
     public function verifyMobile(){
@@ -157,7 +165,7 @@ class SignUpController extends FrontendController
         $userId = $request['id'];
         $verificationCode = [
             'code' => $request['code'],
-            'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION
+            'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
         ];
         $code = $this->_userService->verifyCode($verificationCode);
         if($code){

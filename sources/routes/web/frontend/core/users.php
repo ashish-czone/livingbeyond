@@ -11,7 +11,7 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
     Route::get('user/resend_verification/{email}', ['as' => 'user.resendVerification', 'uses' => 'Core\Users\SignUpController@resendVerification']);
 
-    Route::get('user/resend_otp/{user}', ['as' => 'user.resendOtp', 'uses' => 'Core\Users\SignUpController@resendOtp']);
+    Route::get('user/resend_otp/{code}', ['as' => 'user.resendOtp', 'uses' => 'Core\Users\SignUpController@resendOtp']);
 
     Route::get('password/reset/{code}', ['as' => 'user.resetPassword', 'uses' => 'Core\Users\ResetPasswordController@resetPassword']);
     Route::post('password/reset', ['as' => 'user.resetPassword.store', 'uses' => 'Core\Users\ResetPasswordController@reset']);
