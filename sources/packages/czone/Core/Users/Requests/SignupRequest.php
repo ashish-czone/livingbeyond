@@ -22,9 +22,9 @@ class SignupRequest extends FormRequest{
         }
 
         return [
-            'name'  => 'required|min:2',
+            'name'  => 'required',
             'email' => 'required|email|unique:users',
-            'mobile' => 'required',
+            'mobile' => 'required|digits:10',
             'password'  => 'required|confirmed|min:5',
         ];
     }
@@ -55,7 +55,7 @@ class SignupRequest extends FormRequest{
             'email.email' => "Please enter valid Email.",
             'email.unique'  =>  'This email is already registered.',
             'mobile.required' => "Please enter Mobile.",
-            'mobile.regex' => "Please enter valid Mobile.",
+            'mobile.digits' => "Please enter valid Mobile.",
             'password.required' => 'Please enter Password.',
             'password.min'  =>  'Password must be 5 character long.',
             'password.confirmed'    =>  'Password and Confirm Password must be same.',

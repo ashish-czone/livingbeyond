@@ -150,12 +150,16 @@ class UserService{
 
         $query = $this->getVerificationCodeBaseQuery($code);
 
+        if(isset($code['user_id'])){
+            $query->where('user_id', '=', $code['user_id']);
+        }
+
         $codeRef = $query
             ->first()
         ;
 
         if(!$codeRef){
-            $this->deleteVerificationCode($code);
+            //$this->deleteVerificationCode($code);
 
             $code['code'] = $this->getVerificationCode($code);
             $codeRef = VerificationCode::create($code);
@@ -177,7 +181,7 @@ class UserService{
 
     protected function getVerificationCodeBaseQuery($code){
 
-        $query = VerificationCode::select('id', 'code', 'email', 'mobile');
+        $query = VerificationCode::select('id', 'user_id', 'code', 'email', 'mobile');
         if(isset($code['mobile'])){
             $query->where('mobile', '=', $code['mobile']);
         }elseif(isset($code['email'])){

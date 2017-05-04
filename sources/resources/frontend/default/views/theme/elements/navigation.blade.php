@@ -9,7 +9,7 @@ $user_details = \Auth::user();
         <div class="container">
             <div class="login-register">
                 <!--Login button / Profile Drop section starts here -->
-                <?php if(!\Auth::id()){ ?>
+                <?php if(!\Auth::check()){ ?>
                     <!-- case: user isn't logged in-->
                     <a href="<?php echo route('login'); ?>" class="btn btn-primary"> Login/ Register</a>
                 <?php }
