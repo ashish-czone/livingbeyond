@@ -14,8 +14,7 @@
                 case 'bank_account':
                     return [
                         'bank_account.name'              =>  'required',
-                        'account_number'                 =>  'required|min:8|numeric',
-                        'holder_name'                    =>  'required|min:3',
+                        'account_number'                 =>  'required',
                         'joint_account_holders.*.name'   =>  'required',
                         'nominees.*.name'                =>  'required'
                     ];
@@ -24,7 +23,7 @@
                 case 'demat_account':
                     return [
                         'demat_account.depository'       =>  'required',
-                        'account_number'                 =>  'required|min:8|numeric',
+                        'account_number'                 =>  'required',
                         'joint_account_holders.*.name'   =>  'required',
                         'nominees.*.name'                =>  'required'
                     ];
@@ -33,7 +32,7 @@
                 case 'mutual_fund':
                     return [
                         'mutual_fund.organisation_name'  =>  'required',
-                        'account_number'                 =>  'required|min:8|numeric',
+                        'account_number'                 =>  'required',
                         'nominees.*.name'                =>  'required'
                     ];
                 break;
@@ -41,7 +40,7 @@
                 case 'locker':
                     return [
                         'locker.bank_locker_agency'             =>  'required',
-                        'account_number'                        =>  'required|min:8|numeric',
+                        'account_number'                        =>  'required',
                         'nominees.*.name'                       =>  'required'
                     ];
                 break;

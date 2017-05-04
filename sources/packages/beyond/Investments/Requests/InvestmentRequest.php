@@ -18,66 +18,65 @@
                 case 'bond_debenture':
                     return [
                         'bond_debenture.bond_debenture_name'   =>  'required',
-                        'certificates.amount' => 'numeric
-'
+
                     ];
                 break;
 
                 case 'corporate_deposit':
                     return[
                         'corporate_deposit.corporate_name'  =>  'required',
-                        'certificates.amount' => 'numeric'
+
 
                     ];
                     break;
                 case 'credit_card':
                     return[
-                        'credit_card.issuer_bank'   =>  'required|numeric',
-                        'credit_card.credit_card_number'    =>  'required',
+                        'credit_card.issuer_bank'   =>  'required',
+                        
                     ];
                     break;
                 case 'equity_shares_listed':
                     return[
                         'equity_shares_listed.demat_account_number' =>  'required',
-                        'equity_shares_listed.number_of_shares_held'    =>  'numeric'
+
 
                     ];
                     break;
                 case 'equity_shares_unlisted':
                     return[
                         'equity_shares_unlisted.company_name'   =>  'required',
-                        'equity_shares_unlisted.number_of_shares_held'     =>  'numeric'
+
                     ];
                     break;
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
-                        'fixed_deposit.bank_name'        => 'required',
+
                         //'fixed_deposit.other_bank'  =>  $request['fixed_deposit']['bank_name']?"":"required"
                     ];
                     break;
                 case 'insurance_product':
                     return[
                         'insurance_product.policy_number'  =>  'required',
-                        'insurance_product.service_provider_personnel' => 'required|numeric'
+
                     ];
                     break;
                 case 'loan_given':
                     return[
                         'loan_given.borrower_name'  =>  'required',
-                        'loan_given.rate_of_interest'   =>  'float'
+
                     ];
                     break;
                 case 'loan_taken':
                     return[
                         'loan_taken.lender_name'    =>  'required',
-                        'loan_taken.rate_of_interest'=> 'float'
+
                     ];
                     break;
                 case 'mutual_fund':
                     return[
                         'mutual_fund.fund_house_name'   =>  'required',
-                        'mutual_fund.units_held'    =>  'numeric'
+
                     ];
                     break;
                 case 'nps':
@@ -99,14 +98,14 @@
                 case 'other':
                     return[
                         'other.investor_name'   =>  'required',
-                        'other.document_number' =>  'required'
+
                     ];
                     break;
                 case 'recurring_deposit':
                     return[
                         //  RECURRING DEPOSIT
                         'recurring_deposit.deposit_number'   =>  'required',
-                        'recurring_deposit.bank_name'   =>  'required',
+
                     ];
                     break;
                 default:

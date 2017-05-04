@@ -15,8 +15,8 @@ class CommonRequest extends FormRequest
         parent::__construct();
 
         $this->_rules=[
-            'type'  => 'required|min:2',
-            'title' => 'required|min:3',
+            'type'  => 'required',
+            'title' => 'required',
             'file'  => 'mimes:jpeg,jpg,png,pdf'
         ];
 
