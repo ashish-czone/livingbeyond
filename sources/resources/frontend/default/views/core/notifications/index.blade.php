@@ -46,7 +46,7 @@
                         </div>
 
                         <div v-else-if="notification.data.alias == 'forgot_password_email'">
-                           Your password reset successfully.
+                           Your password reset mail sent successfully.
                         </div>
                     </td>
                 </tr>

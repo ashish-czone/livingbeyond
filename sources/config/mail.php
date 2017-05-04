@@ -60,11 +60,6 @@ return [
         'name' => 'Livingbeyond',
     ],
 
-    'invoice'   => [
-        'address' => 'invoice@livingbeond.in',
-        'name'  =>  'Livingbeyond'
-    ],
-
     /*
     |--------------------------------------------------------------------------
     | E-Mail Encryption Protocol
