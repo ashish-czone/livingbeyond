@@ -11539,7 +11539,7 @@ Vue.component('userdetails',{
             if(this.user.confidants.length)
             {
                 for(ind in this.user.confidants){
-                    if(this$1.user.confidants[ind].name!='' || this$1.user.confidants[ind].email!='' || this$1.user.confidants[ind].address!='' || this$1.user.confidants[ind].phone!=''){
+                    if(this$1.user.confidants[ind].name!=''){
                         tmp.push(this$1.user.confidants[ind]);
                     }
                 }
