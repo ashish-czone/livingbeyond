@@ -120,9 +120,9 @@ class SignUpController extends FrontendController
             if(!$alreadySent){
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-              /* event(new SignUpMobileVerificationCodeEvent($user, [
+               event(new SignUpMobileVerificationCodeEvent($user, [
                         SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-                );*/
+                );
             }else{
                 $message    =   "We have already sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $code)."'>resend</a>";
                 return view('core.users.verify_mobile', compact('user', 'message', 'status'));
@@ -151,9 +151,9 @@ class SignUpController extends FrontendController
                 ];
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
-                /*event(new SignUpMobileVerificationCodeEvent($user, [
+                event(new SignUpMobileVerificationCodeEvent($user, [
                         SignUpMobileVerificationCodeEvent::DATA_CODE => $otpCode->code])
-                );*/
+                );
             }
 
         }
