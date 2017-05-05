@@ -11,13 +11,7 @@
             //--
             ?>
             <div class="col-md-9">
-                <?php if($user->thumbnails){ ?>
 
-                    <?php
-                    //$thumbnails = json_decode($user->thumbnails);
-                    ?>
-
-                <?php } ?>
                 <div class="row"><div class="col-md-12">
                         <section class="form-heading">
                             <h4 class="text-center">My Profile</h4>
