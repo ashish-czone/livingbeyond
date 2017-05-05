@@ -5,4 +5,9 @@ return [
         'admin' => 'default',
     ],
 
+    'communication'   => [
+        'address' => 'communication@livingbeyond.in',
+        'name'  =>  'Livingbeyond'
+    ]
+
 ];

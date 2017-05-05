@@ -32,9 +32,9 @@ class HomeController extends FrontendController
     {
         $data   =   $contactUsRequest->all();
         Mail::send('theme.contact_us_mail',$data,function($message){
-            $message->to('saurabh.sri@czonetechnologies.com', Null)
-                    ->subject('Living Info')
-                    ->from('info@livingbeyond.in',config("mail.from.name", 'Livingbeyond'));
+            $message->to(config("theme.communication.address"), Null)
+                    ->subject('Living Contact Us')
+                    ->from('info@livingbeyond.in',config("theme.communication.name", 'Living Beyond'));
             // from is not getting set using above code, gmail sets from itself as per user of a/c.
         });
 
