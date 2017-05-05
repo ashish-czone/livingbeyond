@@ -40,6 +40,7 @@ require('../../core/users/js/verify_mobile');
 require('../../core/authorization/roles/js/index');
 require('../../beyond/investments/js/index');
 require('../../core/notifications/js/index');
+require('../../theme/js/contact_us');
 
 
 new Vue({

@@ -39,7 +39,8 @@
                     <div class="form-group">
                         <label class="control-label col-md-3" for="dateofbirth">Date of Birth</label>
                         <div class="col-md-9">
-                            <input type="date" v-model="user.date_of_birth" class="form-control">
+                            <!--<input type="date" v-model="user.date_of_birth" class="form-control">-->
+                            <datepicker v-model="user.date_of_birth"></datepicker>
                         </div>
                     </div>
 

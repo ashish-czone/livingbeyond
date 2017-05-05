@@ -5,4 +5,5 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     Route::get('about-us', ['as' => 'aboutus', 'uses' => 'HomeController@showAboutUs']);
     Route::get('faq', ['as' => 'faq', 'uses' => 'HomeController@showFaq']);
     Route::get('contact', ['as' => 'contact', 'uses' => 'HomeController@showContact']);
+    Route::post('contact', ['as' => 'contact.send', 'uses' => 'HomeController@sendContact']);
 });
