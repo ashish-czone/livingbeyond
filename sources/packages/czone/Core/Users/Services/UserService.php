@@ -61,6 +61,7 @@ class UserService{
         return User::select('users.*', 'media.id as media_id', 'media.file_path as profile_pic', 'media.thumbnails')
             ->leftJoin('media', 'media.uploadable_id', '=', 'users.id')
             ->where('users.id', $userId)
+            ->where('uploadable_type', User::class)
             ->first();
     }
 
