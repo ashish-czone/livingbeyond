@@ -40,8 +40,8 @@ class LoginController extends FrontendController
     }
     public function logout()
     {
-       /* session(['avatar' => NULL ]);
-        session(['notify' => NULL ]);*/
+        session(['avatar' => NULL ]);
+        session(['notify' => NULL ]);
         Auth::logout();
         if(defined('CALLED_VIA_API')){
             $redirect_url = route('home');
