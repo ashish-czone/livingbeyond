@@ -67,7 +67,7 @@
                                     Message:
                                 </label>
                                 <div class="col-xs-12 col-md-10">
-                                    <textarea class="form-control" id="message" v-model.trim="info.message" placeholder="Message:"></textarea>
+                                    <textarea class="form-control" id="message" v-model.trim="info.msg" placeholder="Message:"></textarea>
                                 </div>
                             </div>
 

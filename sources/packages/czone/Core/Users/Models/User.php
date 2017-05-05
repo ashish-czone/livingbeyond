@@ -34,6 +34,12 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
         'password', 'remember_token',
     ];
 
+    public function media()
+    {
+        return $this->hasOne('media', 'uploadable_id')
+                    ->where('uploadable_type', self::class);
+    }
+
     public function setDateOfBirthAttribute($value)
     {
         $this->attributes['date_of_birth'] =   trim($value)==""?NULL:$value;

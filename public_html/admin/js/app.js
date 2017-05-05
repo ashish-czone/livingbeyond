@@ -61,11 +61,208 @@
 /******/ 	__webpack_require__.p = "";
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 32);
+/******/ 	return __webpack_require__(__webpack_require__.s = 35);
 /******/ })
 /************************************************************************/
 /******/ ([
 /* 0 */
+/***/ function(module, exports, __webpack_require__) {
+
+"use strict";
+/* harmony default export */ exports["a"] = {
+  translations: {
+
+    'da': {
+      'months': {
+        'original': ['Januar', 'Februar', 'Marts', 'April', 'Maj', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'December'],
+        'abbr': ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec']
+      },
+      'days': ['Sø', 'Ma', 'Ti', 'On', 'To', 'Fr', 'Lø']
+    },
+
+    'en': {
+      'months': {
+        'original': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        'abbr': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      },
+      'days': ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    },
+
+    'es': {
+      'months': {
+        'original': ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+        'abbr': ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+      },
+      'days': ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sab']
+    },
+
+    'fi': {
+      'months': {
+        'original': ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu'],
+        'abbr': ['tammi', 'helmi', 'maalis', 'huhti', 'touko', 'kesä', 'heinä', 'elo', 'syys', 'loka', 'marras', 'joulu']
+      },
+      'days': ['su', 'ma', 'ti', 'ke', 'to', 'pe', 'la']
+    },
+
+    'fr': {
+      'months': {
+        'original': ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
+        'abbr': ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc']
+      },
+      'days': ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam']
+    },
+
+    'hr': {
+      'months': {
+        'original': ['Siječanj', 'Veljača', 'Ožujak', 'Travanj', 'Svibanj', 'Lipanj', 'Srpanj', 'Kolovoz', 'Rujan', 'Listopad', 'Studeni', 'Prosinac'],
+        'abbr': ['Sij', 'Velj', 'Ožu', 'Tra', 'Svi', 'Lip', 'Srp', 'Kol', 'Ruj', 'Lis', 'Stu', 'Pro']
+      },
+      'days': ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub']
+    },
+
+    'it': {
+      'months': {
+        'original': ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'],
+        'abbr': ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic']
+      },
+      'days': ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab']
+    },
+
+    'lt': {
+      'months': {
+        'original': ['Sausis', 'Vasaris', 'Kovas', 'Balandis', 'Gegužė', 'Birželis', 'Liepa', 'Rugpjūtis', 'Rugsėjis', 'Spalis', 'Lapkritis', 'Gruodis'],
+        'abbr': ['Sau', 'Vas', 'Kov', 'Bal', 'Geg', 'Bir', 'Lie', 'Rugp', 'Rugs', 'Spa', 'Lap', 'Gru']
+      },
+      'days': ['Sek', 'Pir', 'Ant', 'Tre', 'Ket', 'Pen', 'Šeš']
+    },
+
+    'nl': {
+      'months': {
+        'original': ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
+        'abbr': ['jan', 'feb', 'maa', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+      },
+      'days': ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za']
+    },
+
+    'de': {
+      'months': {
+        'original': ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+        'abbr': ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+      },
+      'days': ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.']
+    },
+
+    'pt-br': {
+      'months': {
+        'original': ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+        'abbr': ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+      },
+      'days': ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab']
+    },
+
+    'vi': {
+      'months': {
+        'original': ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+        'abbr': ['T 01', 'T 02', 'T 03', 'T 04', 'T 05', 'T 06', 'T 07', 'T 08', 'T 09', 'T 10', 'T 11', 'T 12']
+      },
+      'days': ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7']
+    },
+
+    'zh': {
+      'months': {
+        'original': ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'],
+        'abbr': ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月']
+      },
+      'days': ['日', '一', '二', '三', '四', '五', '六']
+    },
+
+    'ja': {
+      'months': {
+        'original': ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        'abbr': ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
+      },
+      'days': ['日', '月', '火', '水', '木', '金', '土']
+    },
+
+    'he': {
+      'months': {
+        'original': ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'],
+        'abbr': ['ינו', 'פבר', 'מרץ', 'אפר', 'מאי', 'יונ', 'יול', 'אוג', 'ספט', 'אוק', 'נוב', 'דצמ']
+      },
+      'days': ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש']
+    },
+
+    'cs': {
+      'months': {
+        'original': ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'],
+        'abbr': ['led', 'úno', 'bře', 'dub', 'kvě', 'čer', 'čec', 'srp', 'zář', 'říj', 'lis', 'pro']
+      },
+      'days': ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so']
+    },
+
+    'ru': {
+      'months': {
+        'original': ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+        'abbr': ['Янв', 'Февр', 'Март', 'Апр', 'Май', 'Июнь', 'Июль', 'Авг', 'Сент', 'Окт', 'Нояб', 'Дек']
+      },
+      'days': ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
+    },
+
+    'bg': {
+      'months': {
+        'original': ['Януари', 'Февруари', 'Март', 'Април', 'Май', 'Юни', 'Юли', 'Август', 'Септември', 'Октомври', 'Ноември', 'Декември'],
+        'abbr': ['Ян', 'Фев', 'Мар', 'Апр', 'Май', 'Юни', 'Юли', 'Авг', 'Сеп', 'Окт', 'Ное', 'Дек']
+      },
+      'days': ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
+    },
+
+    'sv': {
+      'months': {
+        'original': ['Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'],
+        'abbr': ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      },
+      'days': ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör']
+    },
+
+    'th': {
+      'months': {
+        'original': ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'],
+        'abbr': ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
+      },
+      'days': ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส']
+    },
+
+    'ro': {
+      'months': {
+        'original': ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie', 'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'],
+        'abbr': ['Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun', 'Iul', 'Aug', 'Sep', 'Oct', 'Noi', 'Dec']
+      },
+      'days': ['D', 'L', 'Ma', 'Mi', 'J', 'V', 'S']
+    },
+
+    'sl-si': {
+      'months': {
+        'original': ['Januar', 'Februar', 'Marec', 'April', 'Maj', 'Junij', 'Julij', 'Avgust', 'September', 'Oktober', 'November', 'December'],
+        'abbr': ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Avg', 'Sep', 'Okt', 'Nov', 'Dec']
+      },
+      'days': ['Ned', 'Pon', 'Tor', 'Sre', 'Čet', 'Pet', 'Sob']
+    },
+
+    'pl': {
+      'months': {
+        'original': ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'],
+        'abbr': ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru']
+      },
+      'days': ['Nd', 'Pn', 'Wt', 'Śr', 'Czw', 'Pt', 'Sob']
+    }
+
+  }
+
+};
+
+
+/***/ },
+/* 1 */
 /***/ function(module, exports) {
 
 var g;
@@ -90,7 +287,7 @@ module.exports = g;
 
 
 /***/ },
-/* 1 */
+/* 2 */
 /***/ function(module, exports) {
 
 
@@ -275,13 +472,13 @@ methods:{
 
 
 /***/ },
-/* 2 */
+/* 3 */
 /***/ function(module, exports) {
 
 
 
 /***/ },
-/* 3 */
+/* 4 */
 /***/ function(module, exports) {
 
 Vue.component('adminroles',{
@@ -423,7 +620,7 @@ Vue.component('adminroles',{
 
 
 /***/ },
-/* 4 */
+/* 5 */
 /***/ function(module, exports) {
 
 Vue.component('adminnotifications',{
@@ -491,7 +688,7 @@ methods: {
 });
 
 /***/ },
-/* 5 */
+/* 6 */
 /***/ function(module, exports) {
 
 Vue.component('adminlist', {
@@ -643,7 +840,7 @@ Vue.component('adminlist', {
 
 
 /***/ },
-/* 6 */
+/* 7 */
 /***/ function(module, exports) {
 
 Vue.component('adminlogin',{
@@ -676,13 +873,13 @@ Vue.component('adminlogin',{
 });
 
 /***/ },
-/* 7 */
+/* 8 */
 /***/ function(module, exports) {
 
 
 
 /***/ },
-/* 8 */
+/* 9 */
 /***/ function(module, exports) {
 
 Vue.component('project',{
@@ -807,7 +1004,7 @@ Vue.component('project',{
 
 
 /***/ },
-/* 9 */
+/* 10 */
 /***/ function(module, exports) {
 
 Vue.component('subscriptions', {
@@ -980,7 +1177,7 @@ Vue.component('subscriptions', {
 
 
 /***/ },
-/* 10 */
+/* 11 */
 /***/ function(module, exports) {
 
 Vue.component('subscriptiontypes', {
@@ -1111,11 +1308,11 @@ Vue.component('subscriptiontypes', {
 
 
 /***/ },
-/* 11 */
+/* 12 */
 /***/ function(module, exports, __webpack_require__) {
 
 
-window._ = __webpack_require__(27);
+window._ = __webpack_require__(30);
 
 /**
  * We'll load jQuery and the Bootstrap jQuery plugin which provides support
@@ -1123,8 +1320,8 @@ window._ = __webpack_require__(27);
  * code may be modified to fit the specific needs of your application.
  */
 
-window.$ = window.jQuery = __webpack_require__(26);
-__webpack_require__(16);
+window.$ = window.jQuery = __webpack_require__(29);
+__webpack_require__(17);
 //require('../../../../node_modules/jquery-form/jquery.form');
 
 
@@ -1134,8 +1331,8 @@ __webpack_require__(16);
  * and simple, leaving you to focus on building your next great project.
  */
 
-window.Vue = __webpack_require__(29);
-__webpack_require__(28);
+window.Vue = __webpack_require__(32);
+__webpack_require__(31);
 /**
  * We'll register a HTTP interceptor to attach the "CSRF" header to each of
  * the outgoing requests issued by this application. The CSRF middleware
@@ -1163,16 +1360,16 @@ Vue.http.interceptors.push(function (request, next) {
 
 
 /***/ },
-/* 12 */
+/* 13 */
 /***/ function(module, exports, __webpack_require__) {
 
-__webpack_require__(17);
-__webpack_require__(19);
-__webpack_require__(20);
 __webpack_require__(18);
+__webpack_require__(20);
+__webpack_require__(21);
+__webpack_require__(19);
 
 /***/ },
-/* 13 */
+/* 14 */
 /***/ function(module, exports) {
 
 Vue.component('ticket', {
@@ -1272,23 +1469,24 @@ Vue.component('ticket', {
 });
 
 /***/ },
-/* 14 */
-/***/ function(module, exports, __webpack_require__) {
-
-__webpack_require__(21);
-
-/***/ },
 /* 15 */
 /***/ function(module, exports, __webpack_require__) {
 
-__webpack_require__(24);
 __webpack_require__(22);
-__webpack_require__(25);
-__webpack_require__(23);
-
 
 /***/ },
 /* 16 */
+/***/ function(module, exports, __webpack_require__) {
+
+__webpack_require__(25);
+__webpack_require__(23);
+__webpack_require__(26);
+__webpack_require__(24);
+__webpack_require__(27);
+
+
+/***/ },
+/* 17 */
 /***/ function(module, exports) {
 
 /*!
@@ -3671,7 +3869,7 @@ if (typeof jQuery === 'undefined') {
 
 
 /***/ },
-/* 17 */
+/* 18 */
 /***/ function(module, exports) {
 
 /*! AdminLTE app.js
@@ -3689,7 +3887,7 @@ if (typeof jQuery === 'undefined') {
 function _init(){"use strict";$.AdminLTE.layout={activate:function(){var a=this;a.fix(),a.fixSidebar(),$(window,".wrapper").resize(function(){a.fix(),a.fixSidebar()})},fix:function(){var a=$(".main-header").outerHeight()+$(".main-footer").outerHeight(),b=$(window).height(),c=$(".sidebar").height();if($("body").hasClass("fixed"))$(".content-wrapper, .right-side").css("min-height",b-$(".main-footer").outerHeight());else{var d;b>=c?($(".content-wrapper, .right-side").css("min-height",b-a),d=b-a):($(".content-wrapper, .right-side").css("min-height",c),d=c);var e=$($.AdminLTE.options.controlSidebarOptions.selector);"undefined"!=typeof e&&e.height()>d&&$(".content-wrapper, .right-side").css("min-height",e.height())}},fixSidebar:function(){return $("body").hasClass("fixed")?("undefined"==typeof $.fn.slimScroll&&window.console&&window.console.error("Error: the fixed layout requires the slimscroll plugin!"),void($.AdminLTE.options.sidebarSlimScroll&&"undefined"!=typeof $.fn.slimScroll&&($(".sidebar").slimScroll({destroy:!0}).height("auto"),$(".sidebar").slimscroll({height:$(window).height()-$(".main-header").height()+"px",color:"rgba(0,0,0,0.2)",size:"3px"})))):void("undefined"!=typeof $.fn.slimScroll&&$(".sidebar").slimScroll({destroy:!0}).height("auto"))}},$.AdminLTE.pushMenu={activate:function(a){var b=$.AdminLTE.options.screenSizes;$(document).on("click",a,function(a){a.preventDefault(),$(window).width()>b.sm-1?$("body").hasClass("sidebar-collapse")?$("body").removeClass("sidebar-collapse").trigger("expanded.pushMenu"):$("body").addClass("sidebar-collapse").trigger("collapsed.pushMenu"):$("body").hasClass("sidebar-open")?$("body").removeClass("sidebar-open").removeClass("sidebar-collapse").trigger("collapsed.pushMenu"):$("body").addClass("sidebar-open").trigger("expanded.pushMenu")}),$(".content-wrapper").click(function(){$(window).width()<=b.sm-1&&$("body").hasClass("sidebar-open")&&$("body").removeClass("sidebar-open")}),($.AdminLTE.options.sidebarExpandOnHover||$("body").hasClass("fixed")&&$("body").hasClass("sidebar-mini"))&&this.expandOnHover()},expandOnHover:function(){var a=this,b=$.AdminLTE.options.screenSizes.sm-1;$(".main-sidebar").hover(function(){$("body").hasClass("sidebar-mini")&&$("body").hasClass("sidebar-collapse")&&$(window).width()>b&&a.expand()},function(){$("body").hasClass("sidebar-mini")&&$("body").hasClass("sidebar-expanded-on-hover")&&$(window).width()>b&&a.collapse()})},expand:function(){$("body").removeClass("sidebar-collapse").addClass("sidebar-expanded-on-hover")},collapse:function(){$("body").hasClass("sidebar-expanded-on-hover")&&$("body").removeClass("sidebar-expanded-on-hover").addClass("sidebar-collapse")}},$.AdminLTE.tree=function(a){var b=this,c=$.AdminLTE.options.animationSpeed;$(document).off("click",a+" li a").on("click",a+" li a",function(a){var d=$(this),e=d.next();if(e.is(".treeview-menu")&&e.is(":visible")&&!$("body").hasClass("sidebar-collapse"))e.slideUp(c,function(){e.removeClass("menu-open")}),e.parent("li").removeClass("active");else if(e.is(".treeview-menu")&&!e.is(":visible")){var f=d.parents("ul").first(),g=f.find("ul:visible").slideUp(c);g.removeClass("menu-open");var h=d.parent("li");e.slideDown(c,function(){e.addClass("menu-open"),f.find("li.active").removeClass("active"),h.addClass("active"),b.layout.fix()})}e.is(".treeview-menu")&&a.preventDefault()})},$.AdminLTE.controlSidebar={activate:function(){var a=this,b=$.AdminLTE.options.controlSidebarOptions,c=$(b.selector),d=$(b.toggleBtnSelector);d.on("click",function(d){d.preventDefault(),c.hasClass("control-sidebar-open")||$("body").hasClass("control-sidebar-open")?a.close(c,b.slide):a.open(c,b.slide)});var e=$(".control-sidebar-bg");a._fix(e),$("body").hasClass("fixed")?a._fixForFixed(c):$(".content-wrapper, .right-side").height()<c.height()&&a._fixForContent(c)},open:function(a,b){b?a.addClass("control-sidebar-open"):$("body").addClass("control-sidebar-open")},close:function(a,b){b?a.removeClass("control-sidebar-open"):$("body").removeClass("control-sidebar-open")},_fix:function(a){var b=this;if($("body").hasClass("layout-boxed")){if(a.css("position","absolute"),a.height($(".wrapper").height()),b.hasBindedResize)return;$(window).resize(function(){b._fix(a)}),b.hasBindedResize=!0}else a.css({position:"fixed",height:"auto"})},_fixForFixed:function(a){a.css({position:"fixed","max-height":"100%",overflow:"auto","padding-bottom":"50px"})},_fixForContent:function(a){$(".content-wrapper, .right-side").css("min-height",a.height())}},$.AdminLTE.boxWidget={selectors:$.AdminLTE.options.boxWidgetOptions.boxWidgetSelectors,icons:$.AdminLTE.options.boxWidgetOptions.boxWidgetIcons,animationSpeed:$.AdminLTE.options.animationSpeed,activate:function(a){var b=this;a||(a=document),$(a).on("click",b.selectors.collapse,function(a){a.preventDefault(),b.collapse($(this))}),$(a).on("click",b.selectors.remove,function(a){a.preventDefault(),b.remove($(this))})},collapse:function(a){var b=this,c=a.parents(".box").first(),d=c.find("> .box-body, > .box-footer, > form  >.box-body, > form > .box-footer");c.hasClass("collapsed-box")?(a.children(":first").removeClass(b.icons.open).addClass(b.icons.collapse),d.slideDown(b.animationSpeed,function(){c.removeClass("collapsed-box")})):(a.children(":first").removeClass(b.icons.collapse).addClass(b.icons.open),d.slideUp(b.animationSpeed,function(){c.addClass("collapsed-box")}))},remove:function(a){var b=a.parents(".box").first();b.slideUp(this.animationSpeed)}}}if("undefined"==typeof jQuery)throw new Error("AdminLTE requires jQuery");$.AdminLTE={},$.AdminLTE.options={navbarMenuSlimscroll:!0,navbarMenuSlimscrollWidth:"3px",navbarMenuHeight:"200px",animationSpeed:500,sidebarToggleSelector:"[data-toggle='offcanvas']",sidebarPushMenu:!0,sidebarSlimScroll:!0,sidebarExpandOnHover:!1,enableBoxRefresh:!0,enableBSToppltip:!0,BSTooltipSelector:"[data-toggle='tooltip']",enableFastclick:!1,enableControlSidebar:!0,controlSidebarOptions:{toggleBtnSelector:"[data-toggle='control-sidebar']",selector:".control-sidebar",slide:!0},enableBoxWidget:!0,boxWidgetOptions:{boxWidgetIcons:{collapse:"fa-minus",open:"fa-plus",remove:"fa-times"},boxWidgetSelectors:{remove:'[data-widget="remove"]',collapse:'[data-widget="collapse"]'}},directChat:{enable:!0,contactToggleSelector:'[data-widget="chat-pane-toggle"]'},colors:{lightBlue:"#3c8dbc",red:"#f56954",green:"#00a65a",aqua:"#00c0ef",yellow:"#f39c12",blue:"#0073b7",navy:"#001F3F",teal:"#39CCCC",olive:"#3D9970",lime:"#01FF70",orange:"#FF851B",fuchsia:"#F012BE",purple:"#8E24AA",maroon:"#D81B60",black:"#222222",gray:"#d2d6de"},screenSizes:{xs:480,sm:768,md:992,lg:1200}},$(function(){"use strict";$("body").removeClass("hold-transition"),"undefined"!=typeof AdminLTEOptions&&$.extend(!0,$.AdminLTE.options,AdminLTEOptions);var a=$.AdminLTE.options;_init(),$.AdminLTE.layout.activate(),$.AdminLTE.tree(".sidebar"),a.enableControlSidebar&&$.AdminLTE.controlSidebar.activate(),a.navbarMenuSlimscroll&&"undefined"!=typeof $.fn.slimscroll&&$(".navbar .menu").slimscroll({height:a.navbarMenuHeight,alwaysVisible:!1,size:a.navbarMenuSlimscrollWidth}).css("width","100%"),a.sidebarPushMenu&&$.AdminLTE.pushMenu.activate(a.sidebarToggleSelector),a.enableBSToppltip&&$("body").tooltip({selector:a.BSTooltipSelector}),a.enableBoxWidget&&$.AdminLTE.boxWidget.activate(),a.enableFastclick&&"undefined"!=typeof FastClick&&FastClick.attach(document.body),a.directChat.enable&&$(document).on("click",a.directChat.contactToggleSelector,function(){var a=$(this).parents(".direct-chat").first();a.toggleClass("direct-chat-contacts-open")}),$('.btn-group[data-toggle="btn-toggle"]').each(function(){var a=$(this);$(this).find(".btn").on("click",function(b){a.find(".btn.active").removeClass("active"),$(this).addClass("active"),b.preventDefault()})})}),function(a){"use strict";a.fn.boxRefresh=function(b){function c(a){a.append(f),e.onLoadStart.call(a)}function d(a){a.find(f).remove(),e.onLoadDone.call(a)}var e=a.extend({trigger:".refresh-btn",source:"",onLoadStart:function(a){return a},onLoadDone:function(a){return a}},b),f=a('<div class="overlay"><div class="fa fa-refresh fa-spin"></div></div>');return this.each(function(){if(""===e.source)return void(window.console&&window.console.log("Please specify a source first - boxRefresh()"));var b=a(this),f=b.find(e.trigger).first();f.on("click",function(a){a.preventDefault(),c(b),b.find(".box-body").load(e.source,function(){d(b)})})})}}(jQuery),function(a){"use strict";a.fn.activateBox=function(){a.AdminLTE.boxWidget.activate(this)},a.fn.toggleBox=function(){var b=a(a.AdminLTE.boxWidget.selectors.collapse,this);a.AdminLTE.boxWidget.collapse(b)},a.fn.removeBox=function(){var b=a(a.AdminLTE.boxWidget.selectors.remove,this);a.AdminLTE.boxWidget.remove(b)}}(jQuery),function(a){"use strict";a.fn.todolist=function(b){var c=a.extend({onCheck:function(a){return a},onUncheck:function(a){return a}},b);return this.each(function(){"undefined"!=typeof a.fn.iCheck?(a("input",this).on("ifChecked",function(){var b=a(this).parents("li").first();b.toggleClass("done"),c.onCheck.call(b)}),a("input",this).on("ifUnchecked",function(){var b=a(this).parents("li").first();b.toggleClass("done"),c.onUncheck.call(b)})):a("input",this).on("change",function(){var b=a(this).parents("li").first();b.toggleClass("done"),a("input",b).is(":checked")?c.onCheck.call(b):c.onUncheck.call(b)})})}}(jQuery);
 
 /***/ },
-/* 18 */
+/* 19 */
 /***/ function(module, exports) {
 
 /**
@@ -3775,7 +3973,7 @@ $(function() {
 
 
 /***/ },
-/* 19 */
+/* 20 */
 /***/ function(module, exports) {
 
 /**
@@ -4121,7 +4319,7 @@ $(function() {
 
 
 /***/ },
-/* 20 */
+/* 21 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __WEBPACK_AMD_DEFINE_RESULT__;;(function () {
@@ -4968,7 +5166,7 @@ var __WEBPACK_AMD_DEFINE_RESULT__;;(function () {
 
 
 /***/ },
-/* 21 */
+/* 22 */
 /***/ function(module, exports) {
 
 /*! iCheck v1.0.1 by Damir Sultanov, http://git.io/arlzeA, MIT Licensed */
@@ -4984,7 +5182,7 @@ d?z:v](x)});d.on("click mousedown mouseup mouseover mouseout touchbegin.i touche
 
 
 /***/ },
-/* 22 */
+/* 23 */
 /***/ function(module, exports) {
 
 Vue.component('flash-message', {
@@ -5046,7 +5244,7 @@ Vue.component('flash-message', {
 })
 
 /***/ },
-/* 23 */
+/* 24 */
 /***/ function(module, exports) {
 
 Vue.component('pagination', {
@@ -5107,7 +5305,7 @@ Vue.component('pagination', {
 
 
 /***/ },
-/* 24 */
+/* 25 */
 /***/ function(module, exports) {
 
 Vue.prototype.routeUrl = function(url, replacements){
@@ -5224,7 +5422,7 @@ Vue.http.interceptors.push(function(request, next) {
 
 
 /***/ },
-/* 25 */
+/* 26 */
 /***/ function(module, exports) {
 
 Vue.component('validation-errors', {
@@ -5253,7 +5451,857 @@ Vue.component('validation-errors', {
 })
 
 /***/ },
-/* 26 */
+/* 27 */
+/***/ function(module, exports, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_js__ = __webpack_require__(28);
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_1__vuejs_datepicker_languages_js__ = __webpack_require__(0);
+
+
+
+Vue.component('datepicker', {
+    template: "\n  <div class=\"datepicker\" :class=\"wrapperClass\">\n    <input\n        :type=\"inline ? 'hidden' : 'text'\"\n        :class=\"inputClass\"\n        :name=\"name\"\n        :id=\"id\"\n        @click=\"showCalendar()\"\n        :value=\"formattedValue\"\n        :placeholder=\"placeholder\"\n        :clear-button=\"clearButton\"\n        readonly>\n    <i class=\"datepicker-clear-button\" v-if=\"clearButton\" @click=\"clearDate()\">&times;</i>\n        <!-- Day View -->\n        <div class=\"calendar\" v-show=\"showDayView\" v-bind:style=\"calendarStyle\">\n            <header>\n                <span\n                    @click=\"previousMonth\"\n                    class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousMonthDisabled(currDate) }\">&lt;</span>\n                <span @click=\"showMonthCalendar\" class=\"up\">{{ currMonthName }} {{ currYear }}</span>\n                <span\n                    @click=\"nextMonth\"\n                    class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextMonthDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span class=\"cell day-header\" v-for=\"d in daysOfWeek\">{{ d }}</span>\n            <span class=\"cell day blank\" v-for=\"d in blankDays\"></span><!--\n            --><span class=\"cell day\"\n                v-for=\"day in days\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected':day.isSelected, 'disabled':day.isDisabled, 'highlighted': day.isHighlighted}\"\n                @click=\"selectDate(day)\">{{ day.date }}</span>\n        </div>\n\n        <!-- Month View -->\n        <div class=\"calendar\" v-show=\"showMonthView\" v-bind:style=\"calendarStyleSecondary\">\n            <header>\n                <span\n                    @click=\"previousYear\"\n                    class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousYearDisabled(currDate) }\">&lt;</span>\n                <span @click=\"showYearCalendar\" class=\"up\">{{ getYear() }}</span>\n                <span\n                    @click=\"nextYear\"\n                    class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextYearDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span class=\"cell month\"\n                v-for=\"month in months\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected': month.isSelected, 'disabled': month.isDisabled }\"\n                @click.stop=\"selectMonth(month)\">{{ month.month }}</span>\n        </div>\n\n        <!-- Year View -->\n        <div class=\"calendar\" v-show=\"showYearView\" v-bind:style=\"calendarStyleSecondary\">\n            <header>\n                <span @click=\"previousDecade\" class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousDecadeDisabled(currDate) }\">&lt;</span>\n                <span>{{ getDecade() }}</span>\n                <span @click=\"nextDecade\" class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextMonthDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span\n                class=\"cell year\"\n                v-for=\"year in years\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected': year.isSelected, 'disabled': year.isDisabled }\"\n                @click.stop=\"selectYear(year)\">{{ year.year }}</span>\n        </div>\n\n  </div>",
+
+    props: {
+        value: {
+            validator: function (val) {
+                return val === null || val instanceof Date || typeof val === 'string'
+            }
+        },
+        name: {
+            value: String
+        },
+        id: {
+            value: String
+        },
+        format: {
+            value: String,
+            default: 'dd MMM yyyy'
+        },
+        language: {
+            value: String,
+            default: 'en'
+        },
+        disabled: {
+            type: Object
+        },
+        highlighted: {
+            type: Object
+        },
+        placeholder: {
+            type: String
+        },
+        inline: {
+            type: Boolean
+        },
+        inputClass: {
+            type: String
+        },
+        wrapperClass: {
+            type: String
+        },
+        mondayFirst: {
+            type: Boolean,
+            default: false
+        },
+        clearButton: {
+            type: Boolean,
+            default: false
+        }
+    },
+    data: function data () {
+        return {
+            /*
+             * Vue cannot observe changes to a Date Object so date must be stored as a timestamp
+             * This represents the first day of the current viewing month
+             * {Number}
+             */
+            currDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime(),
+            /*
+             * Selected Date
+             * {Date}
+             */
+            selectedDate: null,
+            /*
+             * Flags to show calendar views
+             * {Boolean}
+             */
+            showDayView: false,
+            showMonthView: false,
+            showYearView: false,
+            /*
+             * Helper arrays for names
+             */
+            /*
+             * Positioning
+             */
+            calendarHeight: 0
+        }
+    },
+    watch: {
+        value: function value (value) {
+            this.setValue(value)
+        }
+    },
+    computed: {
+
+        formattedValue: function formattedValue () {
+            if (!this.selectedDate) {
+                return null
+            }
+            return __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_js__["a" /* default */].formatDate(new Date(this.selectedDate), this.format, this.translation)
+        },
+        translation: function translation () {
+            return __WEBPACK_IMPORTED_MODULE_1__vuejs_datepicker_languages_js__["a" /* default */].translations[this.language]
+        },
+        currMonthName: function currMonthName () {
+            var d = new Date(this.currDate)
+            return __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_js__["a" /* default */].getMonthNameAbbr(d.getMonth(), this.translation.months.abbr)
+        },
+        currYear: function currYear () {
+            var d = new Date(this.currDate)
+            return d.getFullYear()
+        },
+        /**
+         * Returns the day number of the week less one for the first of the current month
+         * Used to show amount of empty cells before the first in the day calendar layout
+         * @return {Number}
+         */
+        blankDays: function blankDays () {
+            var d = new Date(this.currDate)
+            var dObj = new Date(d.getFullYear(), d.getMonth(), 1, d.getHours(), d.getMinutes())
+            if (this.mondayFirst) {
+                return dObj.getDay() > 0 ? dObj.getDay() - 1 : 6
+            }
+            return dObj.getDay()
+        },
+        daysOfWeek: function daysOfWeek () {
+            if (this.mondayFirst) {
+                var tempDays = this.translation.days.slice()
+                tempDays.push(tempDays.shift())
+                return tempDays
+            }
+            return this.translation.days
+        },
+        days: function days () {
+            var this$1 = this;
+
+            var d = new Date(this.currDate)
+            var days = []
+            // set up a new date object to the beginning of the current 'page'
+            var dObj = new Date(d.getFullYear(), d.getMonth(), 1, d.getHours(), d.getMinutes())
+            var daysInMonth = __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_js__["a" /* default */].daysInMonth(dObj.getFullYear(), dObj.getMonth())
+            for (var i = 0; i < daysInMonth; i++) {
+                days.push({
+                    date: dObj.getDate(),
+                    timestamp: dObj.getTime(),
+                    isSelected: this$1.isSelectedDate(dObj),
+                    isDisabled: this$1.isDisabledDate(dObj),
+                    isHighlighted: this$1.isHighlightedDate(dObj)
+                })
+                dObj.setDate(dObj.getDate() + 1)
+            }
+            return days
+        },
+        months: function months () {
+            var this$1 = this;
+
+            var d = new Date(this.currDate)
+            var months = []
+            // set up a new date object to the beginning of the current 'page'
+            var dObj = new Date(d.getFullYear(), 0, d.getDate(), d.getHours(), d.getMinutes())
+            for (var i = 0; i < 12; i++) {
+                months.push({
+                    month: __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_js__["a" /* default */].getMonthName(i, this$1.translation.months.original),
+                    timestamp: dObj.getTime(),
+                    isSelected: this$1.isSelectedMonth(dObj),
+                    isDisabled: this$1.isDisabledMonth(dObj)
+                })
+                dObj.setMonth(dObj.getMonth() + 1)
+            }
+            return months
+        },
+        years: function years () {
+            var this$1 = this;
+
+            var d = new Date(this.currDate)
+            var years = []
+            // set up a new date object to the beginning of the current 'page'
+            var dObj = new Date(Math.floor(d.getFullYear() / 10) * 10, d.getMonth(), d.getDate(), d.getHours(), d.getMinutes())
+            for (var i = 0; i < 10; i++) {
+                years.push({
+                    year: dObj.getFullYear(),
+                    timestamp: dObj.getTime(),
+                    isSelected: this$1.isSelectedYear(dObj),
+                    isDisabled: this$1.isDisabledYear(dObj)
+                })
+                dObj.setFullYear(dObj.getFullYear() + 1)
+            }
+            return years
+        },
+        calendarStyle: function calendarStyle () {
+            var elSize = {
+                top: 0,
+                height: 0
+            }
+            if (this.$el) {
+                elSize = this.$el.getBoundingClientRect()
+            }
+            var heightNeeded = elSize.top + elSize.height + this.calendarHeight || 0
+            var styles = {}
+            // if the calendar doesn't fit on the window without scrolling position it above the input
+            if (heightNeeded > window.innerHeight) {
+                styles = {
+                    'bottom': elSize.height + 'px'
+                }
+            }
+            if (this.isInline()) {
+                styles.position = 'static'
+            }
+
+            return styles
+        },
+        calendarStyleSecondary: function calendarStyleSecondary () {
+            return (this.isInline()) ? { 'position': 'static' } : {}
+        }
+    },
+    methods: {
+        close: function close () {
+            this.showDayView = this.showMonthView = this.showYearView = false
+        },
+        isOpen: function isOpen () {
+            return this.showDayView || this.showMonthView || this.showYearView
+        },
+        isInline: function isInline () {
+            return typeof this.inline !== 'undefined' && this.inline
+        },
+        showCalendar: function showCalendar () {
+            if (this.isInline()) {
+                return false
+            }
+            if (this.isOpen()) {
+                return this.close()
+            }
+            this.showDayCalendar()
+        },
+        showDayCalendar: function showDayCalendar () {
+            this.close()
+            this.showDayView = true
+            this.$emit('opened')
+        },
+        showMonthCalendar: function showMonthCalendar () {
+            this.close()
+            this.showMonthView = true
+        },
+        showYearCalendar: function showYearCalendar () {
+            this.close()
+            this.showYearView = true
+        },
+
+        setDate: function setDate (timestamp) {
+            this.selectedDate = new Date(timestamp)
+            this.currDate = new Date(this.selectedDate.getFullYear(), this.selectedDate.getMonth(), 1).getTime()
+            this.$emit('selected', new Date(timestamp))
+            this.$emit('input', new Date(timestamp))
+        },
+
+        clearDate: function clearDate () {
+            this.selectedDate = null
+            this.$emit('selected', this.selectedDate)
+            this.$emit('cleared')
+        },
+
+        /**
+         * @param {Object} day
+         */
+        selectDate: function selectDate (day) {
+            if (day.isDisabled) {
+                return false
+            }
+            this.setDate(day.timestamp)
+            if (this.isInline()) {
+                return this.showDayCalendar()
+            }
+            this.close()
+        },
+
+        /**
+         * @param {Object} month
+         */
+        selectMonth: function selectMonth (month) {
+            if (month.isDisabled) {
+                return false
+            }
+            this.currDate = month.timestamp
+            this.showDayCalendar()
+        },
+
+        /**
+         * @param {Object} year
+         */
+        selectYear: function selectYear (year) {
+            if (year.isDisabled) {
+                return false
+            }
+            this.currDate = year.timestamp
+            this.showMonthCalendar()
+        },
+
+        /**
+         * @return {Number}
+         */
+        getMonth: function getMonth () {
+            var d = new Date(this.currDate)
+            return d.getMonth()
+        },
+
+        /**
+         * @return {Number}
+         */
+        getYear: function getYear () {
+            var d = new Date(this.currDate)
+            return d.getFullYear()
+        },
+
+        /**
+         * @return {String}
+         */
+        getDecade: function getDecade () {
+            var d = new Date(this.currDate)
+            var sD = Math.floor(d.getFullYear() / 10) * 10
+            return sD + '\'s'
+        },
+
+        previousMonth: function previousMonth () {
+            if (this.previousMonthDisabled()) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            d.setMonth(d.getMonth() - 1)
+            this.currDate = d.getTime()
+            this.$emit('changedMonth', d)
+        },
+
+        previousMonthDisabled: function previousMonthDisabled () {
+            if (typeof this.disabled === 'undefined' || typeof this.disabled.to === 'undefined' || !this.disabled.to) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            if (
+                this.disabled.to.getMonth() >= d.getMonth() &&
+                this.disabled.to.getFullYear() >= d.getFullYear()
+            ) {
+                return true
+            }
+            return false
+        },
+
+        nextMonth: function nextMonth () {
+            if (this.nextMonthDisabled()) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            var daysInMonth = __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_js__["a" /* default */].daysInMonth(d.getFullYear(), d.getMonth())
+            d.setDate(d.getDate() + daysInMonth)
+            this.currDate = d.getTime()
+            this.$emit('changedMonth', d)
+        },
+
+        nextMonthDisabled: function nextMonthDisabled () {
+            if (typeof this.disabled === 'undefined' || typeof this.disabled.from === 'undefined' || !this.disabled.from) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            if (
+                this.disabled.from.getMonth() <= d.getMonth() &&
+                this.disabled.from.getFullYear() <= d.getFullYear()
+            ) {
+                return true
+            }
+            return false
+        },
+
+        previousYear: function previousYear () {
+            if (this.previousYearDisabled()) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            d.setYear(d.getFullYear() - 1)
+            this.currDate = d.getTime()
+            this.$emit('changedYear')
+        },
+
+        previousYearDisabled: function previousYearDisabled () {
+            if (typeof this.disabled === 'undefined' || typeof this.disabled.to === 'undefined' || !this.disabled.to) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            if (this.disabled.to.getFullYear() >= d.getFullYear()) {
+                return true
+            }
+            return false
+        },
+
+        nextYear: function nextYear () {
+            if (this.nextYearDisabled()) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            d.setYear(d.getFullYear() + 1)
+            this.currDate = d.getTime()
+            this.$emit('changedYear')
+        },
+
+        nextYearDisabled: function nextYearDisabled () {
+            if (typeof this.disabled === 'undefined' || typeof this.disabled.from === 'undefined' || !this.disabled.from) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            if (this.disabled.from.getFullYear() <= d.getFullYear()) {
+                return true
+            }
+            return false
+        },
+
+        previousDecade: function previousDecade () {
+            if (this.previousDecadeDisabled()) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            d.setYear(d.getFullYear() - 10)
+            this.currDate = d.getTime()
+            this.$emit('changedDecade')
+        },
+
+        previousDecadeDisabled: function previousDecadeDisabled () {
+            if (typeof this.disabled === 'undefined' || typeof this.disabled.to === 'undefined' || !this.disabled.to) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            if (Math.floor(this.disabled.to.getFullYear() / 10) * 10 >= Math.floor(d.getFullYear() / 10) * 10) {
+                return true
+            }
+            return false
+        },
+
+        nextDecade: function nextDecade () {
+            if (this.nextDecadeDisabled()) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            d.setYear(d.getFullYear() + 10)
+            this.currDate = d.getTime()
+            this.$emit('changedDecade')
+        },
+
+        nextDecadeDisabled: function nextDecadeDisabled () {
+            if (typeof this.disabled === 'undefined' || typeof this.disabled.from === 'undefined' || !this.disabled.from) {
+                return false
+            }
+            var d = new Date(this.currDate)
+            if (Math.ceil(this.disabled.from.getFullYear() / 10) * 10 <= Math.ceil(d.getFullYear() / 10) * 10) {
+                return true
+            }
+            return false
+        },
+
+        /**
+         * Whether a day is selected
+         * @param {Date}
+         * @return {Boolean}
+         */
+        isSelectedDate: function isSelectedDate (dObj) {
+            return this.selectedDate && this.selectedDate.toDateString() === dObj.toDateString()
+        },
+
+        /**
+         * Whether a day is disabled
+         * @param {Date}
+         * @return {Boolean}
+         */
+        isDisabledDate: function isDisabledDate (date) {
+            var disabled = false
+
+            if (typeof this.disabled === 'undefined') {
+                return false
+            }
+
+            if (typeof this.disabled.dates !== 'undefined') {
+                this.disabled.dates.forEach(function (d) {
+                    if (date.toDateString() === d.toDateString()) {
+                        disabled = true
+                        return true
+                    }
+                })
+            }
+            if (typeof this.disabled.to !== 'undefined' && this.disabled.to && date < this.disabled.to) {
+                disabled = true
+            }
+            if (typeof this.disabled.from !== 'undefined' && this.disabled.from && date > this.disabled.from) {
+                disabled = true
+            }
+            if (typeof this.disabled.days !== 'undefined' && this.disabled.days.indexOf(date.getDay()) !== -1) {
+                disabled = true
+            }
+            return disabled
+        },
+
+        /**
+         * Whether a day is highlighted (only if it is not disabled already)
+         * @param {Date}
+         * @return {Boolean}
+         */
+        isHighlightedDate: function isHighlightedDate (date) {
+            if (this.isDisabledDate(date)) {
+                return false
+            }
+
+            var highlighted = false
+
+            if (typeof this.highlighted === 'undefined') {
+                return false
+            }
+
+            if (typeof this.highlighted.dates !== 'undefined') {
+                this.highlighted.dates.forEach(function (d) {
+                    if (date.toDateString() === d.toDateString()) {
+                        highlighted = true
+                        return true
+                    }
+                })
+            }
+
+            if (this.isDefined(this.highlighted.from) && this.isDefined(this.highlighted.to)) {
+                highlighted = date >= this.highlighted.from && date <= this.highlighted.to
+            }
+
+            if (typeof this.highlighted.days !== 'undefined' && this.highlighted.days.indexOf(date.getDay()) !== -1) {
+                highlighted = true
+            }
+            return highlighted
+        },
+
+        /**
+         * Helper
+         * @param  {mixed}  prop
+         * @return {Boolean}
+         */
+        isDefined: function isDefined (prop) {
+            return typeof prop !== 'undefined' && prop
+        },
+
+        /**
+         * Whether the selected date is in this month
+         * @param {Date}
+         * @return {Boolean}
+         */
+        isSelectedMonth: function isSelectedMonth (date) {
+            return (this.selectedDate &&
+            this.selectedDate.getFullYear() === date.getFullYear() &&
+            this.selectedDate.getMonth() === date.getMonth())
+        },
+
+        /**
+         * Whether a month is disabled
+         * @param {Date}
+         * @return {Boolean}
+         */
+        isDisabledMonth: function isDisabledMonth (date) {
+            var disabled = false
+
+            if (typeof this.disabled === 'undefined') {
+                return false
+            }
+
+            if (typeof this.disabled.to !== 'undefined' && this.disabled.to) {
+                if (
+                    (date.getMonth() < this.disabled.to.getMonth() && date.getFullYear() <= this.disabled.to.getFullYear()) ||
+                    date.getFullYear() < this.disabled.to.getFullYear()
+                ) {
+                    disabled = true
+                }
+            }
+            if (typeof this.disabled.from !== 'undefined' && this.disabled.from) {
+                if (
+                    this.disabled.from &&
+                    (date.getMonth() > this.disabled.from.getMonth() && date.getFullYear() >= this.disabled.from.getFullYear()) ||
+                    date.getFullYear() > this.disabled.from.getFullYear()
+                ) {
+                    disabled = true
+                }
+            }
+            return disabled
+        },
+
+        /**
+         * Whether a year is disabled
+         * @param {Date}
+         * @return {Boolean}
+         */
+        isSelectedYear: function isSelectedYear (date) {
+            return this.selectedDate && this.selectedDate.getFullYear() === date.getFullYear()
+        },
+
+        /**
+         * Whether a month is disabled
+         * @param {Date}
+         * @return {Boolean}
+         */
+        isDisabledYear: function isDisabledYear (date) {
+            var disabled = false
+            if (typeof this.disabled === 'undefined' || !this.disabled) {
+                return false
+            }
+
+            if (typeof this.disabled.to !== 'undefined' && this.disabled.to) {
+                if (date.getFullYear() < this.disabled.to.getFullYear()) {
+                    disabled = true
+                }
+            }
+            if (typeof this.disabled.from !== 'undefined' && this.disabled.from) {
+                if (date.getFullYear() > this.disabled.from.getFullYear()) {
+                    disabled = true
+                }
+            }
+
+            return disabled
+        },
+
+        /**
+         * Set the datepicker value
+         * @param {Date|String|null} date
+         */
+        setValue: function setValue (date) {
+            if (typeof date === 'string') {
+                var parsed = new Date(date)
+                date = isNaN(parsed.valueOf()) ? null : parsed
+            }
+            if (!date) {
+                var d = new Date()
+                this.currDate = new Date(d.getFullYear(), d.getMonth(), 1).getTime()
+                this.selectedDate = null
+                return
+            }
+            this.selectedDate = date
+            this.currDate = new Date(date.getFullYear(), date.getMonth(), 1).getTime()
+        },
+
+        init: function init () {
+            var this$1 = this;
+
+            if (this.value) {
+                this.setValue(this.value)
+            }
+            if (this.isInline()) {
+                this.showDayCalendar()
+            }
+
+            this.$nextTick(function () {
+                this$1.calendarHeight = this$1.$el.querySelector('.calendar').getBoundingClientRect().height
+            })
+
+            document.addEventListener('click', function (e) {
+                if (this$1.$el && !this$1.$el.contains(e.target)) {
+                    if (this$1.isInline()) {
+                        return this$1.showDayCalendar()
+                    }
+                    this$1.close()
+                }
+            }, false)
+        }
+    },
+    /**
+     * Vue 1.x
+     */
+    ready: function ready () {
+        this.init()
+    },
+    /**
+     * Vue 2.x
+     */
+    mounted: function mounted () {
+        this.init()
+    }
+
+})
+
+
+/***/ },
+/* 28 */
+/***/ function(module, exports, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_languages__ = __webpack_require__(0);
+
+
+/* harmony default export */ exports["a"] = {
+
+  /**
+   * Validates a date object
+   * @param {Date} date - an object instantiated with the new Date constructor
+   * @return {Boolean}
+   */
+  isValidDate: function isValidDate (date) {
+    if (Object.prototype.toString.call(date) !== '[object Date]') {
+      return false
+    }
+    return !isNaN(date.getTime())
+  },
+
+  /**
+   * Return abbreviated week day name
+   * @param {Date}
+   * @param {Array}
+   * @return {String}
+   */
+  getDayNameAbbr: function getDayNameAbbr (date, days) {
+    if (typeof date !== 'object') {
+      throw TypeError('Invalid Type')
+    }
+    return days[date.getDay()]
+  },
+
+  /**
+   * Return name of the month
+   * @param {Number|Date}
+   * @param {Array}
+   * @return {String}
+   */
+  getMonthName: function getMonthName (month, months) {
+    if (!months) {
+      throw Error('missing 2nd parameter Months array')
+    }
+    if (typeof month === 'object') {
+      return months[month.getMonth()]
+    }
+    if (typeof month === 'number') {
+      return months[month]
+    }
+    throw TypeError('Invalid type')
+  },
+
+  /**
+   * Return an abbreviated version of the month
+   * @param {Number|Date}
+   * @return {String}
+   */
+  getMonthNameAbbr: function getMonthNameAbbr (month, monthsAbbr) {
+    if (!monthsAbbr) {
+      throw Error('missing 2nd paramter Months array')
+    }
+    if (typeof month === 'object') {
+      return monthsAbbr[month.getMonth()]
+    }
+    if (typeof month === 'number') {
+      return monthsAbbr[month]
+    }
+    throw TypeError('Invalid type')
+  },
+
+  /**
+   * Returns a UTC date with timezone information removed
+   * @param {Date} date
+   * @return {Date}
+   */
+  convertToUTC: function convertToUTC (date) {
+    return new Date(date.getTime() + (date.getTimezoneOffset() * 60000))
+  },
+
+  /**
+   * Return the number of days in the month
+   * @param {Number} year
+   * @param {Number} month - month here is equal to getMonth() i.e index based
+   * @return {Number}
+   */
+  daysInMonth: function daysInMonth (year, month) {
+    return new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  },
+
+  /**
+   * Returns number of days between two dates
+   * @param {Date} start
+   * @param {Date} end
+   * @return {Number}
+   */
+  dayDiff: function dayDiff (start, end) {
+    var MS_PER_DAY = 1000 * 60 * 60 * 24
+
+    // Discard the time and time-zone information.
+    var utc1 = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())
+    var utc2 = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate())
+
+    return Math.floor((utc2 - utc1) / MS_PER_DAY)
+  },
+
+  /**
+   * Get nth suffix for date
+   * @param {Number} day
+   * @return {String}
+   */
+  getNthSuffix: function getNthSuffix (day) {
+    switch (day) {
+      case 1:
+      case 21:
+      case 31:
+        return 'st'
+      case 2:
+      case 22:
+        return 'nd'
+      case 3:
+      case 23:
+        return 'rd'
+      default:
+        return 'th'
+    }
+  },
+
+  /**
+   * Formats date object
+   * @param {Date}
+   * @param {String}
+   * @param {Object}
+   * @return {String}
+   */
+  formatDate: function formatDate (date, format, translation) {
+    translation = (!translation) ? __WEBPACK_IMPORTED_MODULE_0__vuejs_datepicker_languages__["a" /* default */].translations.en : translation
+    var year = date.getFullYear()
+    var month = date.getMonth() + 1
+    var day = date.getDate()
+    var str = format
+      .replace(/dd/, ('0' + day).slice(-2))
+      .replace(/d/, day)
+      .replace(/yyyy/, year)
+      .replace(/yy/, String(year).slice(2))
+      .replace(/MMMM/, this.getMonthName(date.getMonth(), translation.months.original))
+      .replace(/MMM/, this.getMonthNameAbbr(date.getMonth(), translation.months.abbr))
+      .replace(/MM/, ('0' + month).slice(-2))
+      .replace(/M(?!a|ä)/, month)
+      .replace(/su/, this.getNthSuffix(date.getDate()))
+      .replace(/D(?!e|é|i)/, this.getDayNameAbbr(date, translation.days))
+    return str
+  },
+
+  /**
+   * Creates an array of dates for each day in between two dates.
+   * @param {Date} start
+   * @param {Date} end
+   * @return {Array}
+   */
+  createDateArray: function createDateArray (start, end) {
+    var dates = []
+    while (start <= end) {
+      dates.push(new Date(start))
+      start = new Date(start).setDate(new Date(start).getDate() + 1)
+    }
+    return dates
+  }
+
+};
+
+
+/***/ },
+/* 29 */
 /***/ function(module, exports, __webpack_require__) {
 
 var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;/*!
@@ -15479,7 +16527,7 @@ return jQuery;
 
 
 /***/ },
-/* 27 */
+/* 30 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(global, module) {var __WEBPACK_AMD_DEFINE_RESULT__;/**
@@ -32567,10 +33615,10 @@ return jQuery;
   }
 }.call(this));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(0), __webpack_require__(30)(module)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(1), __webpack_require__(33)(module)))
 
 /***/ },
-/* 28 */
+/* 31 */
 /***/ function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -33651,7 +34699,7 @@ var xhrClient = function (request) {
 
 var nodeClient = function (request) {
 
-    var client = __webpack_require__(31);
+    var client = __webpack_require__(34);
 
     return new PromiseObj(function (resolve) {
 
@@ -34105,7 +35153,7 @@ module.exports = plugin;
 
 
 /***/ },
-/* 29 */
+/* 32 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(global) {/*!
@@ -43352,10 +44400,10 @@ return Vue$3;
 
 })));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(0)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(1)))
 
 /***/ },
-/* 30 */
+/* 33 */
 /***/ function(module, exports) {
 
 module.exports = function(module) {
@@ -43381,13 +44429,13 @@ module.exports = function(module) {
 
 
 /***/ },
-/* 31 */
+/* 34 */
 /***/ function(module, exports) {
 
 /* (ignored) */
 
 /***/ },
-/* 32 */
+/* 35 */
 /***/ function(module, exports, __webpack_require__) {
 
 
@@ -43396,7 +44444,7 @@ module.exports = function(module) {
  * include Vue and Vue Resource. This gives a great starting point for
  * building robust, powerful web applications using Vue and Laravel.
  */
-__webpack_require__(11);
+__webpack_require__(12);
 
 /**
  * Next, we will create a fresh Vue application instance and attach it to
@@ -43412,26 +44460,26 @@ const app = new Vue({
 });
 */
 
-__webpack_require__(15);
+__webpack_require__(16);
 
 Vue.component('modal', {
     template: '#modal-template'
 })
 
-__webpack_require__(2);
-__webpack_require__(12);
-//require('../../authorization/admin/js/main');
-__webpack_require__(14);
-__webpack_require__(7);
-__webpack_require__(1);
 __webpack_require__(3);
-__webpack_require__(4);
-__webpack_require__(6);
-__webpack_require__(5);
+__webpack_require__(13);
+//require('../../authorization/admin/js/main');
+__webpack_require__(15);
 __webpack_require__(8);
+__webpack_require__(2);
+__webpack_require__(4);
+__webpack_require__(5);
+__webpack_require__(7);
+__webpack_require__(6);
 __webpack_require__(9);
 __webpack_require__(10);
-__webpack_require__(13)
+__webpack_require__(11);
+__webpack_require__(14)
 
 
 

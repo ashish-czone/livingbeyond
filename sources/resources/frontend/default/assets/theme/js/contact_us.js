@@ -15,7 +15,11 @@ Vue.component('contact-us', {
 
             this.$http.post(this.url, this.info).then((response)=>{
                 // success
-
+                if(response.body.success)
+                {
+                    this.$set(this, 'info', {});
+                    console.log('info empty');
+                }
             }, (response)=>{
                 // failed
                 if(response.status==422){
