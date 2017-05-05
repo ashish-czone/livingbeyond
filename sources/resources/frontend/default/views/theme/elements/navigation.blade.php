@@ -3,7 +3,7 @@ $url = Route::getCurrentRoute()->getPath();
 $login_section = ($url == 'registration')?'none':'block';
 
 $user_details = \Auth::user();
-dd($user_details);
+//dd($user_details);
 ?>
 
     <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
