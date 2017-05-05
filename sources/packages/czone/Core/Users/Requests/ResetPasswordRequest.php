@@ -17,4 +17,13 @@ class ResetPasswordRequest extends FormRequest{
         return true;
     }
 
+    public function messages()
+    {
+        return [
+            'password.requrired'    =>  'Password is required.',
+            'password.confirmed'    =>  'Password and confirm password must match.',
+            'password.min'  =>  'Password must have minimum 5 characters.'
+        ];
+    }
+
 }

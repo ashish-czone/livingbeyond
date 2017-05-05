@@ -11059,6 +11059,7 @@ Vue.component('documents', {
                     {
                         if(this.document.document_id)
                         {
+                            //console.log(response.body.document, this.documents[this.index]);
                             this.documents[this.index] = response.body.document;
                             this.clearProps()
 
@@ -12203,15 +12204,17 @@ Vue.component('pwdreset', {
             this.validationErrors={};
             this.$http.post(this.url, this.user).then( function (response) {
                 if(response.body.success){
-                    this$1.user = {};
-                    this$1.message = 'Password reset successfully, please login.';
+                    //this.user = {};
+                    //this.message = 'Password reset successfully, please login.';
                 }else{
                     this$1.message = response.body.message;
                 }
 
             }, function (response) {
                 // error callback
-                this$1.$set(this$1, 'validationErrors', response.body.message);
+                if(response.status==422){
+                    this$1.validationErrors = response.body;
+                }
             })
         }
     }

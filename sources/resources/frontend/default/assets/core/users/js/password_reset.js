@@ -14,15 +14,17 @@ Vue.component('pwdreset', {
             this.validationErrors={};
             this.$http.post(this.url, this.user).then( (response) => {
                 if(response.body.success){
-                    this.user = {};
-                    this.message = 'Password reset successfully, please login.';
+                    //this.user = {};
+                    //this.message = 'Password reset successfully, please login.';
                 }else{
                     this.message = response.body.message;
                 }
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'validationErrors', response.body.message);
+                if(response.status==422){
+                    this.validationErrors = response.body;
+                }
             })
         }
     }

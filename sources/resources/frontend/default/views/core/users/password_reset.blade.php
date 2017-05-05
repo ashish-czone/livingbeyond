@@ -8,6 +8,7 @@
         //--
         ?>
         <div class="col-md-9 col-centered">
+            <validation-errors :messages="validationErrors"></validation-errors>
             <section class="form-heading">
                 <h4 class="text-center">RESET PASSWORD</h4>
             </section>

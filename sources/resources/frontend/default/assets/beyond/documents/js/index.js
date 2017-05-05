@@ -221,6 +221,7 @@ Vue.component('documents', {
                     {
                         if(this.document.document_id)
                         {
+                            //console.log(response.body.document, this.documents[this.index]);
                             this.documents[this.index] = response.body.document;
                             this.clearProps()
 

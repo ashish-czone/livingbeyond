@@ -106,6 +106,8 @@
             }
             $document = $this->getDocumentById($document->document_id);
 
+            $document->thumbnails = $document->thumbnails?json_decode($document->thumbnails):NULL;
+
             return $document;
         }// end of addDocument
 
@@ -312,6 +314,8 @@
                                 ->update();
 
             $result = $this->getDocumentById($document_id);
+
+            $result->thumbnails = $result->thumbnails?json_decode($result->thumbnails):NULL;
 
             return $result;
 
