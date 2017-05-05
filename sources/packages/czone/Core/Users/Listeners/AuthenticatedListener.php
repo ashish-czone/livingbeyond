@@ -10,7 +10,7 @@ use Czone\Core\Notifications\Services\NotificationService;
 class AuthenticatedListener
 {
     public function handle(Authenticated $event){
-        $profilepic = Media::select('file_path','thumbnails')
+        /*$profilepic = Media::select('file_path','thumbnails')
             ->where('uploadable_id', '=', $event->user->id)
             ->where('collection', '=', 'avatar')->first();
 
@@ -21,6 +21,6 @@ class AuthenticatedListener
 
         $notification   =   new NotificationService();
         $notify =   $notification->getUserUnreadNotifications($event->user->id);
-        session(['notify' => $notify ? $notify : NULL ]);
+        session(['notify' => $notify ? $notify : NULL ]);*/
     }
 }

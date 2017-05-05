@@ -2,6 +2,7 @@
 
 namespace Czone\Core\Users\Models;
 
+use Czone\Core\Notifications\Models\Notification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Auth\Passwords\CanResetPassword;
@@ -34,10 +35,23 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
         'password', 'remember_token',
     ];
 
+   /* public function getProfilePicAttribute()
+    {
+        $file =   $this->media->thumbnails;
+        $file   =   $file ? json_decode($file) : NULL;
+        return $file ? $file->SMALL_IMAGE : NULL;
+    }*/
+
     public function media()
     {
-        return $this->hasOne('media', 'uploadable_id')
+        return $this->hasOne(Media::class, 'uploadable_id')
                     ->where('uploadable_type', self::class);
+    }
+
+    public function unreadNotifications()
+    {
+        return $this->hasMany(Notification::class, 'notifiable_id')
+                    ->where('notifications.read_at', NULL);
     }
 
     public function setDateOfBirthAttribute($value)
@@ -79,6 +93,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     {
         \Auth::loginUsingId($result->id, @$data['remember_me']);
         //return true;
+
         return ['status' => 'success'];
     }
 
