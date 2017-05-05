@@ -10865,6 +10865,8 @@ Vue.component('documents', {
             getSrc: function(doc){
                 //this method is getting used in index.php where table is preparing
                 return doc.thumbnails?doc.thumbnails.SMALL_IMAGE:doc.file_path;
+
+
             },
 
             getResults: function getResults(page) {

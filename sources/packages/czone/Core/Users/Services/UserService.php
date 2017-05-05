@@ -59,9 +59,11 @@ class UserService{
     public function getUserById(int $userId){
 
         return User::select('users.*', 'media.id as media_id', 'media.file_path as profile_pic', 'media.thumbnails')
-            ->leftJoin('media', 'media.uploadable_id', '=', 'users.id')
+            ->leftJoin('media', function($join){
+                $join->on('media.uploadable_id', '=', 'users.id');
+                $join->on('media.uploadable_type', '=', \DB::raw("'".addslashes(User::class)."'"));
+            })
             ->where('users.id', $userId)
-            ->where('uploadable_type', User::class)
             ->first();
     }
 

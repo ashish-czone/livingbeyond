@@ -131,9 +131,8 @@
                         <div class="form-group" v-if="document.file_path">
                             <label class="control-label col-md-4" for="file">File:</label>
                             <div class="col-md-8">
-
                                 <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                    <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
+                                    <img v-bind:src="path+'/'+documents[index].thumbnails.SMALL_IMAGE" width="50" height="50"  class="img-bordered"/>
                                 </div>
                                 <div v-else>
                                     <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
