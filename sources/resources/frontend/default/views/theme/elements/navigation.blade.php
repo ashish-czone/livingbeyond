@@ -2,7 +2,6 @@
 $url = Route::getCurrentRoute()->getPath();
 $login_section = ($url == 'registration')?'none':'block';
 $user   =   \Auth::user();
-  dd($user);
 if($user)
 {
     $profilePic =    $user->media->thumbnails;
