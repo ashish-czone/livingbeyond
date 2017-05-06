@@ -68,7 +68,7 @@
                 <label class="control-label col-md-3" for="serviceproviderpersonnel">Service Provider Personnel</label>
                 <div class="col-md-9">
                     <select class="form-control" id="serviceproviderpersonnel" v-model="model.insurance_product.service_provider_personnel">
-                        <option value="">Select Service Provider Personnel</option>
+                        <option v-bind:value="null">Select Service Provider Personnel</option>
                         <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
                         <option value="0">Other</option>
                     </select>

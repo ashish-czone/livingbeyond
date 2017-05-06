@@ -13,7 +13,6 @@
 
         public function rules(Request $request)
         {
-
             switch($request['investment_type']) {
                 case 'bond_debenture':
                     return [
@@ -38,7 +37,7 @@
                 case 'equity_shares_listed':
                     return[
                         'equity_shares_listed.demat_account_number' =>  'required',
-
+                        'equity_shares_listed.demat_account_number_other' =>  $request['equity_shares_listed.demat_account_number']=='0' ? "required": "",
 
                     ];
                     break;
@@ -51,8 +50,7 @@
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
-
-                        //'fixed_deposit.other_bank'  =>  $request['fixed_deposit']['bank_name']?"":"required"
+                        'fixed_deposit.other_bank'  =>  $request['fixed_deposit.bank_name']=='0'?"required":""
                     ];
                     break;
                 case 'insurance_product':
@@ -119,7 +117,7 @@
             return [
 
                 'recurring_deposit.bank_name.required'  =>  'Bank name is required.',
-                'recurring_deposit.deposit_number.required' =>  'Deposite number is required.',
+                'recurring_deposit.deposit_number.required' =>  'Deposit number is required.',
 
                 'certificates.amount.numeric' => 'Certificate amount must be numeric.',
 
@@ -144,6 +142,7 @@
                 // EQUITY SHARES LISTED
                 'equity_shares_listed.demat_account_number.required' =>  'Demat account number is required.',
                 'equity_shares_listed.number_of_shares_held.required'   =>  'Number of shares held must be numeric.',
+                'equity_shares_listed.demat_account_number_other.required'  =>  'Other is required.',
 
                 //  EQUITY SHARES UNLISTED
                 'equity_shares_unlisted.company_name.required'  =>  'Company name is required.',

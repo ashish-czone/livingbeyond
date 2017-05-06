@@ -15,4 +15,8 @@ class InsuranceProduct extends Model
         $this->attributes['policy_commencement_date'] = trim($value)=="" ? NULL : $value;
     }
 
+    public function setServiceProviderPersonnelAttribute($value)
+    {
+        $this->attributes['service_provider_personnel'] = trim($value)=="" ? NULL : $value;
+    }
 }

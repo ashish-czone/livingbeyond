@@ -23,6 +23,7 @@
                 case 'demat_account':
                     return [
                         'demat_account.depository'       =>  'required',
+                        'demat_account.depository_participant'  =>  'required',
                         'account_number'                 =>  'required',
                         'joint_account_holders.*.name'   =>  'required',
                         'nominees.*.name'                =>  'required'

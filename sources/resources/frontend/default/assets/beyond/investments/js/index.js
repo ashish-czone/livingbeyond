@@ -10,7 +10,7 @@ defaultModel = function()
         notes:'',
         investment_type: '',
         fixed_deposit :{
-            bank_name:'',
+            bank_name:null,
         }
         ,
         corporate_deposit:{
@@ -21,11 +21,11 @@ defaultModel = function()
         }
         ,
         recurring_deposit:{
-            bank_name:'',
+            bank_name:null,
         }
         ,
         equity_shares_listed:{
-            demat_account_number: ''
+            demat_account_number: null
         }
         ,
         equity_shares_unlisted:{
@@ -35,7 +35,7 @@ defaultModel = function()
         }
         ,
         credit_card:{
-            issuer_bank:''
+            issuer_bank:null
         }
         ,
         loan_given:{
@@ -53,7 +53,7 @@ defaultModel = function()
         }
         ,
         insurance_product:{
-            service_provider_personnel:'',
+            service_provider_personnel:null,
         }
         ,
         nps:{

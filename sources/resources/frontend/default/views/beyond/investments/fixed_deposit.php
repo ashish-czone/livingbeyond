@@ -9,7 +9,7 @@
                 <div class="col-md-9">
 
                     <select class="form-control" id="bank" v-model="model.fixed_deposit.bank_name">
-                        <option value="">Select Bank</option>
+                        <option v-bind:value="null">Select Bank</option>
                         <option v-for="(bank, key) in banks" v-bind:value="bank.financial_account_id">{{ bank.name+' - '+bank.account_number }}</option>
                         <option value="0">Other</option>
                     </select>
@@ -94,7 +94,7 @@
                 <label class="control-label col-md-3" for="nameofthebank">Stored At/ With</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type">
-                        <option value="">Select</option>
+                        <option value="">Select Type</option>
                         <option value="financial_account">Bank Locker</option>
                         <option value="consultant">Service Provider Personnels</option>
                         <option value="stored_other">Other</option>

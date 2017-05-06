@@ -133,6 +133,7 @@
             }
             // delete document with media
             $documents = $investment->documents()->select('document_id')->get();
+            dd($documents);
             foreach ($documents as $document)
             {
                 $this->_documentService->deleteDocument($document->document_id);
@@ -205,7 +206,7 @@
             switch($investment_type)
             {
                 case 'fixed_deposit':
-                    $model = Investment::select('fixed_deposit_id', 'investments.investment_id', DB::raw('CASE investments_fixed_deposits.bank_name 
+                    $model = Investment::select('fixed_deposit_id', 'investments.investment_id', DB::raw('CASE investments_fixed_deposits.bank_name  
 WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as bank_name'), 'deposit_number', 'holder_name', 'booking_date', 'maturity_date', 'amount')
                         ->join('investments_fixed_deposits', 'investments_fixed_deposits.investment_id', '=', 'investments.investment_id')
                         ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_fixed_deposits.bank_name')

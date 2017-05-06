@@ -224,7 +224,6 @@ Vue.component('documents', {
                             //console.log(response.body.document, this.documents[this.index]);
                             this.documents[this.index] = response.body.document;
                             this.clearProps()
-
                         }
                         else
                         {

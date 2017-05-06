@@ -28,7 +28,7 @@
                 <label class="control-label col-md-3" for="nameofthebank">Stored At/ With</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type" id="nameofthebank">
-                        <option value="">Select</option>
+                        <option v-bind:value="null">Select</option>
                         <option value="financial_account">Bank Locker</option>
                         <option value="consultant">Service Provider Personnels</option>
                         <option value="stored_other">Other</option>
@@ -51,7 +51,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate" class="form-control" required>
+                    <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate" class="form-control">
                 </div>
             </div>
 
