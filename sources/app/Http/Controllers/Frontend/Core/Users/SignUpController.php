@@ -181,7 +181,7 @@ class SignUpController extends FrontendController
             $redirectUrl = route('myProfile');
             $response = ['success' => 1, 'redirectUrl' => $redirectUrl];
         }else{
-            $response = ['success' => 0, 'message' => 'Invalid code.'];
+            $response = ['success' => 0, 'message' => ['Invalid code.']];
         }
         return response()->json($response);
     }
