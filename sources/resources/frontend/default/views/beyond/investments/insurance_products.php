@@ -36,7 +36,8 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.insurance_product.policy_commencement_date" class="form-control">
+                    <!--<input type="date" v-model="model.insurance_product.policy_commencement_date" class="form-control">-->
+                 <datepicker format="dd/MM/yyyy" v-model="model.insurance_product.policy_commencement_date"></datepicker>
                 </div>
             </div>
             <div class="form-group">

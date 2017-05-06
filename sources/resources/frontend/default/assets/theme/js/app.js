@@ -21,7 +21,7 @@ Vue.component('modal', {
     }
 })
 
-//Vue.component('datepicker', require('vuejs-datepicker'))
+Vue.component('datepicker', require('vuejs-datepicker'))
 
 //---
 require('../../beyond/documents/js/index');

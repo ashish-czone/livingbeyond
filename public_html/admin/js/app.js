@@ -5315,6 +5315,8 @@ Vue.prototype.routeUrl = function(url, replacements){
 }
 
 Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
+    var this$1 = this;
+
 
     /*
      * this method will also remove '' or null values from any key in obj inner/top level
@@ -5335,11 +5337,11 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
             // if the property is an object, but not a File, use recursivity.
             if (obj[property] instanceof Date) {
                 if(obj[property] != null) {
-                    fd.append(formKey, obj[property].toISOString());
+                    fd.append(formKey, this$1.getDBDateFormat(obj[property]));
                 }
             }
             else if (typeof obj[property] === 'object' && !(obj[property] instanceof File)) {
-                propToFormData(obj[property], fd, formKey);
+                this$1.toFormData(obj[property], fd, formKey);
             } else { // if it's a string or a File object
                 if(obj[property] != null){
                     fd.append(formKey, obj[property]);
@@ -5353,7 +5355,7 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
 }
 
 Vue.prototype.siteDateFormat = function(date){
-    var formatedDate = null;
+    var formatedDate = date;
     if(date){
         var today = new Date(date);
         var dd = today.getDate();
@@ -5362,6 +5364,21 @@ Vue.prototype.siteDateFormat = function(date){
         if(dd<10){dd='0'+dd}
         if(mm<10){mm='0'+mm}
         formatedDate = dd+'/'+mm+'/'+yyyy;
+    }
+
+    return formatedDate;
+}
+
+Vue.prototype.getDBDateFormat = function (date){
+    var formatedDate = date;
+    if(date){
+        var today = new Date(date);
+        var dd = today.getDate();
+        var mm = today.getMonth()+1;//January is 0!
+        var yyyy = today.getFullYear();
+        if(dd<10){dd='0'+dd}
+        if(mm<10){mm='0'+mm}
+        formatedDate = yyyy+'-'+mm+'-'+dd;
     }
 
     return formatedDate;
@@ -5461,7 +5478,7 @@ Vue.component('validation-errors', {
 
 
 Vue.component('datepicker', {
-    template: "\n  <div class=\"datepicker\" :class=\"wrapperClass\">\n    <input\n        :type=\"inline ? 'hidden' : 'text'\"\n        :class=\"inputClass\"\n        :name=\"name\"\n        :id=\"id\"\n        @click=\"showCalendar()\"\n        :value=\"formattedValue\"\n        :placeholder=\"placeholder\"\n        :clear-button=\"clearButton\"\n        readonly>\n    <i class=\"datepicker-clear-button\" v-if=\"clearButton\" @click=\"clearDate()\">&times;</i>\n        <!-- Day View -->\n        <div class=\"calendar\" v-show=\"showDayView\" v-bind:style=\"calendarStyle\">\n            <header>\n                <span\n                    @click=\"previousMonth\"\n                    class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousMonthDisabled(currDate) }\">&lt;</span>\n                <span @click=\"showMonthCalendar\" class=\"up\">{{ currMonthName }} {{ currYear }}</span>\n                <span\n                    @click=\"nextMonth\"\n                    class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextMonthDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span class=\"cell day-header\" v-for=\"d in daysOfWeek\">{{ d }}</span>\n            <span class=\"cell day blank\" v-for=\"d in blankDays\"></span><!--\n            --><span class=\"cell day\"\n                v-for=\"day in days\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected':day.isSelected, 'disabled':day.isDisabled, 'highlighted': day.isHighlighted}\"\n                @click=\"selectDate(day)\">{{ day.date }}</span>\n        </div>\n\n        <!-- Month View -->\n        <div class=\"calendar\" v-show=\"showMonthView\" v-bind:style=\"calendarStyleSecondary\">\n            <header>\n                <span\n                    @click=\"previousYear\"\n                    class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousYearDisabled(currDate) }\">&lt;</span>\n                <span @click=\"showYearCalendar\" class=\"up\">{{ getYear() }}</span>\n                <span\n                    @click=\"nextYear\"\n                    class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextYearDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span class=\"cell month\"\n                v-for=\"month in months\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected': month.isSelected, 'disabled': month.isDisabled }\"\n                @click.stop=\"selectMonth(month)\">{{ month.month }}</span>\n        </div>\n\n        <!-- Year View -->\n        <div class=\"calendar\" v-show=\"showYearView\" v-bind:style=\"calendarStyleSecondary\">\n            <header>\n                <span @click=\"previousDecade\" class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousDecadeDisabled(currDate) }\">&lt;</span>\n                <span>{{ getDecade() }}</span>\n                <span @click=\"nextDecade\" class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextMonthDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span\n                class=\"cell year\"\n                v-for=\"year in years\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected': year.isSelected, 'disabled': year.isDisabled }\"\n                @click.stop=\"selectYear(year)\">{{ year.year }}</span>\n        </div>\n\n  </div>",
+    template: "\n    <style lang=\"stylus\">\n\n$width = 300px\n\n.datepicker\n    position relative\n    *\n        box-sizing border-box\n\n.calendar\n    position absolute\n    z-index 100\n    background white\n    width $width\n    border 1px solid #ccc\n    header\n        display block\n        line-height 40px\n        span\n            display inline-block\n            text-align center\n            width (100 - (100/7)*2)%\n            float left\n\n        .prev\n        .next\n            width (100/7)%\n            float left\n            text-indent -10000px\n            position relative\n            &:after\n                content ''\n                position absolute\n                left 50%\n                top 50%\n                transform translateX(-50%) translateY(-50%)\n                border 6px solid transparent\n\n        .prev\n            &:after\n                border-right 10px solid #000\n                margin-left -5px\n            &.disabled:after\n                border-right 10px solid #ddd\n        .next\n            &:after\n                border-left 10px solid #000\n                margin-left 5px\n            &.disabled:after\n                border-left 10px solid #ddd\n\n        .prev:not(.disabled)\n        .next:not(.disabled)\n        .up:not(.disabled)\n            cursor pointer\n            &:hover\n                background #eee\n\n    .disabled\n        color #ddd\n        cursor default\n\n    .cell\n        display inline-block\n        padding 0 5px\n        width (100/7)%\n        height 40px\n        line-height 40px\n        text-align center\n        vertical-align middle\n        border 1px solid transparent\n        &:not(.blank):not(.disabled).day\n        &:not(.blank):not(.disabled).month\n        &:not(.blank):not(.disabled).year\n            cursor pointer\n            &:hover\n                border 1px solid #4bd\n        &.selected\n            background #4bd\n            &:hover\n                background #4bd\n            &.highlighted\n                background #4bd\n        &.highlighted\n            background #cae5ed\n        &.grey\n            color #888\n\n            &:hover\n                background inherit\n\n\n        &.day-header\n            font-size 75%\n            white-space no-wrap\n            cursor inherit\n            &:hover\n                background inherit\n\n    .month,\n    .year\n        width 33.333%\n\n.datepicker-clear-button\n    cursor: pointer\n    font-style: normal\n</style>\n  <div class=\"datepicker\" :class=\"wrapperClass\">\n    <input\n        :type=\"inline ? 'hidden' : 'text'\"\n        :class=\"inputClass\"\n        :name=\"name\"\n        :id=\"id\"\n        @click=\"showCalendar()\"\n        :value=\"formattedValue\"\n        :placeholder=\"placeholder\"\n        :clear-button=\"clearButton\"\n        readonly>\n    <i class=\"datepicker-clear-button\" v-if=\"clearButton\" @click=\"clearDate()\">&times;</i>\n        <!-- Day View -->\n        <div class=\"calendar\" v-show=\"showDayView\" v-bind:style=\"calendarStyle\">\n            <header>\n                <span\n                    @click=\"previousMonth\"\n                    class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousMonthDisabled(currDate) }\">&lt;</span>\n                <span @click=\"showMonthCalendar\" class=\"up\">{{ currMonthName }} {{ currYear }}</span>\n                <span\n                    @click=\"nextMonth\"\n                    class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextMonthDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span class=\"cell day-header\" v-for=\"d in daysOfWeek\">{{ d }}</span>\n            <span class=\"cell day blank\" v-for=\"d in blankDays\"></span><!--\n            --><span class=\"cell day\"\n                v-for=\"day in days\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected':day.isSelected, 'disabled':day.isDisabled, 'highlighted': day.isHighlighted}\"\n                @click=\"selectDate(day)\">{{ day.date }}</span>\n        </div>\n\n        <!-- Month View -->\n        <div class=\"calendar\" v-show=\"showMonthView\" v-bind:style=\"calendarStyleSecondary\">\n            <header>\n                <span\n                    @click=\"previousYear\"\n                    class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousYearDisabled(currDate) }\">&lt;</span>\n                <span @click=\"showYearCalendar\" class=\"up\">{{ getYear() }}</span>\n                <span\n                    @click=\"nextYear\"\n                    class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextYearDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span class=\"cell month\"\n                v-for=\"month in months\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected': month.isSelected, 'disabled': month.isDisabled }\"\n                @click.stop=\"selectMonth(month)\">{{ month.month }}</span>\n        </div>\n\n        <!-- Year View -->\n        <div class=\"calendar\" v-show=\"showYearView\" v-bind:style=\"calendarStyleSecondary\">\n            <header>\n                <span @click=\"previousDecade\" class=\"prev\"\n                    v-bind:class=\"{ 'disabled' : previousDecadeDisabled(currDate) }\">&lt;</span>\n                <span>{{ getDecade() }}</span>\n                <span @click=\"nextDecade\" class=\"next\"\n                    v-bind:class=\"{ 'disabled' : nextMonthDisabled(currDate) }\">&gt;</span>\n            </header>\n            <span\n                class=\"cell year\"\n                v-for=\"year in years\"\n                track-by=\"timestamp\"\n                v-bind:class=\"{ 'selected': year.isSelected, 'disabled': year.isDisabled }\"\n                @click.stop=\"selectYear(year)\">{{ year.year }}</span>\n        </div>\n\n  </div>",
 
     props: {
         value: {

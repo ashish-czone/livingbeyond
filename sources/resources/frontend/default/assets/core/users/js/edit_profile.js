@@ -1,3 +1,4 @@
+import Datepicker from 'vuejs-datepicker';
 
 Vue.component('editprofile', {
     template: "#editpro-template",
@@ -16,9 +17,9 @@ Vue.component('editprofile', {
         this.user.password_confirmation='';
     },
 
-    /*components: {
+    components: {
         Datepicker
-    },*/
+    },
 
     methods: {
         editProfile: function(){
@@ -27,6 +28,7 @@ Vue.component('editprofile', {
              this.formData.append(i, this.user[i]);
                 console.log('key: ', i);
              }*/
+            this.user.date_of_birth=this.getDBDateFormat(this.user.date_of_birth);
 
             var fd = this.toFormData(this.user, this.formData);
 
