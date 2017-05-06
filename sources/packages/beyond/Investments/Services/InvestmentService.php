@@ -131,9 +131,9 @@
                     $investment->other()->delete();
                     break;
             }
+            
             // delete document with media
             $documents = $investment->documents()->select('document_id')->get();
-            dd($documents);
             foreach ($documents as $document)
             {
                 $this->_documentService->deleteDocument($document->document_id);

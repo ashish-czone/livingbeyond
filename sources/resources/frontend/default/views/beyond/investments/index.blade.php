@@ -36,7 +36,7 @@
                 </thead>
                 <tbody>
                 <tr v-for="(item, index) in modelList">
-                    <td data-title="S. No.">@{{ laravelData.from+index }}</td>
+                    <td data-title="S. No.">@{{ laravelData.from ? laravelData.from+index: 1+index }}</td>
 
                     <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
                     <td data-title="Actions" class="vert-align">

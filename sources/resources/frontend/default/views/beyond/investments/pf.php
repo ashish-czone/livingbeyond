@@ -26,7 +26,7 @@
         <div class="form-group">
             <label class="control-label col-md-3" for="dateofcommencement">Date of Commencement of PF Membership</label>
             <div class="col-md-9">
-                <input type="text" v-model="model.pf.date_of_commencement_of_pf_membership" placeholder="Date of Commencement of PF Membership" class="form-control" id="dateofcommencement">
+                <input type="date" v-model="model.pf.date_of_commencement_of_pf_membership" placeholder="Date of Commencement of PF Membership" class="form-control" id="dateofcommencement">
             </div>
         </div>
         <div class="form-group">

@@ -34,9 +34,13 @@
                         <option value="stored_other">Other</option>
                     </select>
 
-                    <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control  margin-top" @change="setFinancialAccount(model.mode, $event)">
-                        <option value="0">Select Locker/Vault</option>
-                        <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency+' - '+locker.account_number }}</option>
+                    <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
+                        <option value="0">
+                            Select Locker/Vault
+                        </option>
+                        <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">
+                            {{ locker.bank_locker_agency+' - '+locker.account_number }}
+                        </option>
                     </select>
 
                     <select v-if="model.mode.physical_account_type=='consultant'" class="form-control  margin-top" v-model="model.mode.consultant">

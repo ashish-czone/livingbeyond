@@ -6,7 +6,7 @@
                     Name of Fund House
                 </label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House" class="form-control" id="nameoffundhouse" required>
+                    <input type="text" v-model="model.mutual_fund.fund_house_name" placeholder="Name of Fund House" class="form-control" id="nameoffundhouse">
                 </div>
             </div>
             <div class="form-group">
@@ -79,8 +79,12 @@
                     </select>
 
                     <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
-                        <option value="0">Select Locker/Vault</option>
-                        <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency+' - '+locker.account_number }}</option>
+                        <option value="0">
+                            Select Locker/Vault
+                        </option>
+                        <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">
+                            {{ locker.bank_locker_agency+' - '+locker.account_number }}
+                        </option>
                     </select>
 
                     <select v-if="model.mode.physical_account_type=='consultant'" class="form-control margin-top" v-model="model.mode.consultant">

@@ -31,6 +31,7 @@
                 case 'credit_card':
                     return[
                         'credit_card.issuer_bank'   =>  'required',
+                        'credit_card.issuer_other_bank' => $request['credit_card.issuer_bank']=='0' ? "required": "",
                         
                     ];
                     break;
@@ -103,7 +104,7 @@
                     return[
                         //  RECURRING DEPOSIT
                         'recurring_deposit.deposit_number'   =>  'required',
-
+                        'recurring_deposit.other_bank'       =>  $request['recurring_deposit.bank_name']=='0'?"required":""
                     ];
                     break;
                 default:
@@ -118,6 +119,7 @@
 
                 'recurring_deposit.bank_name.required'  =>  'Bank name is required.',
                 'recurring_deposit.deposit_number.required' =>  'Deposit number is required.',
+                'recurring_deposit.other_bank.required' =>  'Other is required.',
 
                 'certificates.amount.numeric' => 'Certificate amount must be numeric.',
 
@@ -137,6 +139,7 @@
                 'credit_card.issuer_bank.required'  =>  'Issuer bank is required.',
                 'credit_card.issuer_bank.numeric'  =>  'Issuer bank must be selected from list.',
                 'credit_card.credit_card_number.required'   =>  'Credit card number is required.',
+                'credit_card.issuer_other_bank.required'    =>  'Other is required.',
 
 
                 // EQUITY SHARES LISTED
