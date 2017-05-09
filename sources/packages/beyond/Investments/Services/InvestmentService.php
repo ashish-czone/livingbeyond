@@ -369,10 +369,12 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $this->saveMode($data);
             $this->saveNominee($data);
 
-            $this->saveDocuments($data);
-
+            // filesescaped is getting used to notify user that some files escaped due to file size
+            $filesEscaped   =   $this->saveDocuments($data);
 
             $data = $this->getDataByInvestmentType($investment->investment_type)->where('investments.investment_id', $investment->investment_id)->first();
+
+            $data->filesEscaped =   $filesEscaped;
 
 
             return $data;
@@ -394,36 +396,48 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $this->saveNominee($data);
 
 
-
-            $this->saveDocuments($data);
+// filesescaped is getting used to notify user that some files escaped due to file size
+            $filesEscaped   =   $this->saveDocuments($data);
 
             $data = $this->getDataByInvestmentType($investment->investment_type)->where('investments.investment_id', $investment->investment_id)->first();
 
+            $data->filesEscaped =   $filesEscaped;
 
             return $data;
         }
 
         private function saveDocuments(array $data)
         {
+            // returns true if any file escaped due to file size allowed by system
+
+            $filesEscaped  =   false;
+
             if(!empty($data['image']))
             {
                 foreach($data['image'] as $key=>$file)
                 {
-                    $this->_documentService->addDocument([
+                   $document    =    $this->_documentService->addDocument([
                         'investment_id' =>  $data['investment_id'],
                         'type' => self::OnlyForInvestmentDocuments,
-                        'title' => $data['file_titles'][$key] ? $data['file_titles'][$key] : $file->getClientOriginalName(),
+                        'title' => isset($data['file_titles'][$key]) ? $data['file_titles'][$key] : $file->getClientOriginalName(),
                         'owner_id' => $data['owner_id'],
                         'epilogue' => $data['epilogue'],
                         'created_by' => $data['created_by'],
                         'updated_by' => $data['updated_by'],
                         'file' => $file,
                     ]);
+
+                    if(!$document)
+                    {
+                        $filesEscaped  =   true;
+                    }
                 }
+                return $filesEscaped;
             }
 
             if(!empty($data['documents']))
             {
+                // for edit
                 foreach ($data['documents'] as $document)
                 {
                     $doc    =   Document::findOrFail($document['document_id']);

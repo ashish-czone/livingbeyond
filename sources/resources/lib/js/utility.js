@@ -94,8 +94,10 @@ Vue.http.interceptors.push(function(request, next) {
 
         } else if (response.body.success==1){
             // IF SUCCESS == 1
+            msg =   response.body.message ? response.body.message : 'Completed successfully';
+
             this.EventBus.$emit('flashMessage', [{
-                text: 'Completed successfully'
+                text: msg
             }], 'success');
 
         } else if(response.body.success==0){

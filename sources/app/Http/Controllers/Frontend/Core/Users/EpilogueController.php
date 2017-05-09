@@ -8,6 +8,8 @@ use Beyond\Documents\Services\DocumentService;
 use Beyond\Consultants\Services\ConsultantService;
 use Beyond\Finclosure\Services\FinclosureService;
 use Beyond\Investments\Services\InvestmentService;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\App;
 
 class EpilogueController extends FrontendController
 {
@@ -49,6 +51,22 @@ class EpilogueController extends FrontendController
         }
 
 
-        return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations'));
+        //return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations'));
+
+        if(!Storage::exists('/public/epilogue/'.$user->id)) {
+            Storage::makeDirectory('/public/epilogue/'.$user->id);
+        }
+
+        $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
+
+        $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
+
+        $pdf = App::make('dompdf.wrapper');
+        @$pdf->loadView('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations'))
+            ->setPaper('a4', 'landscape')
+            ->save($file)
+        ;
+
+        echo 'please check file @ '.$file;
     }
 }

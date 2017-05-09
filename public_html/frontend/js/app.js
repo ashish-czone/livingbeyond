@@ -121,10 +121,16 @@ var gridMixin = {
                     else {
                         //this.modelList.push(response.body.data);
                         this$1.getResults();
+
                     }
 
                     this$1.showModal = false;
                     this$1.reset();
+
+                    if(typeof this$1.afterSaveOrUpdate == 'function')
+                    {
+                        this$1.afterSaveOrUpdate(response.body.data);
+                    }
                 }
             }, function (response) {
                 //failed
@@ -11535,6 +11541,17 @@ Vue.component('investments', {
         }, //save investment end
 
 
+        afterSaveOrUpdate: function(data){
+            if(data.filesEscaped)
+            {
+                //this.$set(this,'validationErrors', {error: ['Some files escaped due to size.']});
+                this.EventBus.$emit('flashMessage', [{
+                    text: 'Some files escaped due to size.'
+                }], 'warning');
+            }
+        },
+
+
         onFileChange:function(ind) {
 
             //only for browse image preview purpose its not attach files in form data
@@ -22147,8 +22164,10 @@ Vue.http.interceptors.push(function(request, next) {
 
         } else if (response.body.success==1){
             // IF SUCCESS == 1
+            msg =   response.body.message ? response.body.message : 'Completed successfully';
+
             this.EventBus.$emit('flashMessage', [{
-                text: 'Completed successfully'
+                text: msg
             }], 'success');
 
         } else if(response.body.success==0){

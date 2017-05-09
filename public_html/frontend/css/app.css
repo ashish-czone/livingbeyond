@@ -24645,6 +24645,12 @@ table th {
   }
 }*/
 /*---------------------------End-Subscription-page-select-plan------------------------------*/
+@media only screen and (min-width: 640px) {
+  .my-profile-table tr td:first-child {
+    width: 38%;
+  }
+}
+
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }

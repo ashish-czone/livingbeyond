@@ -49,10 +49,16 @@ var gridMixin = {
                     else {
                         //this.modelList.push(response.body.data);
                         this.getResults();
+
                     }
 
                     this.showModal = false;
                     this.reset();
+
+                    if(typeof this.afterSaveOrUpdate == 'function')
+                    {
+                        this.afterSaveOrUpdate(response.body.data);
+                    }
                 }
             }, (response) => {
                 //failed
