@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use Beyond\Documents\Console\Commands\RemoveWatermarksDir;
+use Czone\Subscriptions\Console\Commands\SubscriptionExpired;
 use Czone\Subscriptions\Console\Commands\SubscriptionExpiring;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -19,6 +20,7 @@ class Kernel extends ConsoleKernel
         'Czone\Core\Users\Console\Commands\BirthdayReminder',
         'Beyond\Documents\Console\Commands\RemoveWatermarksDir',
         'Czone\Subscriptions\Console\Commands\SubscriptionExpiring',
+        'Czone\Subscriptions\Console\Commands\SubscriptionExpired',
     ];
 
     /**
@@ -35,7 +37,9 @@ class Kernel extends ConsoleKernel
         $schedule->command(BirthdayReminder::class, ['--force'])
             ->daily();
 
-        $schedule->command(SubscriptionExpiring::class)->dailyAt("00:05");
+        $schedule->command(SubscriptionExpiring::class)->dailyAt("00:10");
+
+        $schedule->command(SubscriptionExpired::class)->dailyAt("00:05");
 
         $schedule->command(RemoveWatermarksDir::class)->dailyAt("04:00");
     }

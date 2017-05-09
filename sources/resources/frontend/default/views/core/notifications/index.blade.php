@@ -38,7 +38,7 @@
                         </div>
 
                         <div v-else-if="notification.data.alias == 'subscription_expiring'">
-                            Your subscription is going to expire. Please <a href="<?php echo route('subscriptions.createorrenew'); ?>">renew</a>.
+                            Your subscription is going to expire @{{ siteDateFormat(notification.data.subscription_expiring_at) }}. Please <a href="<?php echo route('subscriptions.createorrenew'); ?>">renew</a>.
                         </div>
 
                         <div v-else-if="notification.data.alias == 'birthday_reminder'">

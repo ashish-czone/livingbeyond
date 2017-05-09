@@ -26,19 +26,39 @@ class NotifyNotLoggedInUsers extends Command
 
     public function handle(){
 
-        $duration = 15;
-        $days = date('Y-m-d H:i:s', strtotime("-$duration days"));
-        $users = User::select('id', 'name', 'email', 'mobile')
-            //->where('last_logged_in', '<', $days)
-            ->whereNotNull('last_logged_in')
-            ->get()
+        $periods = ['-10', '', '+2', '+4'];
+        foreach ($periods as $period){
+            $users = User::select('id', 'name', 'email', 'mobile')
+                //Check here that he is actually still a valid subscriber
+                ->whereRaw('DATEDIFF(NOW() - last_logged_in) > (revisit_interval'.$period.')')
+                ->whereNotNull('last_logged_in')
+                ->get()
             ;
 
-        foreach($users as $user){
+            foreach($users as $user){
+                if($period == '-10'){
+                    //Send Epilogue -> UserExpiredEvent
+                    //Send notification to confidants, and user
+                    event(new NotLoggedInEvent($user, [
+                        NotLoggedInEvent::DATA_DURATION => $period
+                    ]));
 
-            event(new NotLoggedInEvent($user, [
-                NotLoggedInEvent::DATA_DURATION => $duration
-            ]));
+
+                }elseif($period == ''){
+                    //Send SMS reminder -> LoginFinalAlertEvent
+                    event(new NotLoggedInEvent($user, [
+                        NotLoggedInEvent::DATA_DURATION => $period
+                    ]));
+
+
+                }else{
+                    event(new NotLoggedInEvent($user, [
+                        NotLoggedInEvent::DATA_DURATION => $period
+                    ]));
+                }
+
+            }
         }
+
     }
 }
