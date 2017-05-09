@@ -11,9 +11,8 @@ class LoginFinalAlertEvent extends AbstractEvent
      */
     protected $_users;
 
-    const DATA_DURATION = "Event.duration";
-
-    const ALIAS = 'not_logged_in';
+    const ALIAS = 'login_final_alert';
+    const DATA_DURATION =   'duration';
 
     /**
      * Duration since when the users did not login
@@ -25,10 +24,10 @@ class LoginFinalAlertEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['email', 'database'];
+    protected $_channels = ['sms', 'email', 'database'];
 
     protected $_templates = [
-        'log' => '{User:name} not logged in for the last {Event.duration} days'
+        'log' => '{User:name} not logged in for the last {Event.duration} days, Now Considered As Dead.'
     ];
 
 

@@ -12,6 +12,7 @@ class UserExpiredEvent extends AbstractEvent
     protected $_users;
 
     const ALIAS = 'user_expired';
+    const DATA_DURATION =   'duration';
 
     /**
      * Duration since when the users did not login
@@ -60,7 +61,7 @@ class UserExpiredEvent extends AbstractEvent
 
     public function getDataKeys(){
         return [
-            self::DATA_DURATION
+
         ];
     }
 

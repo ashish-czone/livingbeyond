@@ -2,6 +2,8 @@
 
 namespace Czone\Core\Users\Console\Commands;
 
+use Czone\Core\Users\Events\LoginFinalAlertEvent;
+use Czone\Core\Users\Events\UserExpiredEvent;
 use Czone\Core\Users\Models\User;
 use Illuminate\Console\Command;
 use Czone\Core\Users\Events\NotLoggedInEvent;
@@ -39,14 +41,14 @@ class NotifyNotLoggedInUsers extends Command
                 if($period == '-10'){
                     //Send Epilogue -> UserExpiredEvent
                     //Send notification to confidants, and user
-                    event(new NotLoggedInEvent($user, [
+                    event(new UserExpiredEvent($user, [
                         NotLoggedInEvent::DATA_DURATION => $period
                     ]));
 
 
                 }elseif($period == ''){
                     //Send SMS reminder -> LoginFinalAlertEvent
-                    event(new NotLoggedInEvent($user, [
+                    event(new LoginFinalAlertEvent($user, [
                         NotLoggedInEvent::DATA_DURATION => $period
                     ]));
 
