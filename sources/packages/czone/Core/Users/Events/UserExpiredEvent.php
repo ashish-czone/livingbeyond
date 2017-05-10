@@ -13,6 +13,8 @@ class UserExpiredEvent extends AbstractEvent
 
     const ALIAS = 'user_expired';
     const DATA_DURATION =   'duration';
+    const DATA_USER_NAME    =   'user_name';
+
 
     /**
      * Duration since when the users did not login
@@ -24,7 +26,7 @@ class UserExpiredEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['email', 'database'];
+    protected $_channels = ['sms','mail', 'database'];
 
     protected $_templates = [
         'log' => '{User:name} not logged in for the last {Event.duration} days'

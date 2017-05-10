@@ -84,6 +84,7 @@ class EventNotification extends Notification
             ->where('notification_templates.channel', $channel)
             ->first()
         ;
+
         return static::$templates[$alias] = $templates;
     }
 

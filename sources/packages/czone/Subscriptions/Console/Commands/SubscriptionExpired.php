@@ -39,7 +39,7 @@ class SubscriptionExpired extends Command{
                 SubscriptionExpiredEvent::DATA_SUBSCRIPTION_RENEW_URL  =>  route('subscriptions.createorrenew')
             ]));
 
-            UserRole::where('user_id', $user)->delete();
+            UserRole::where('user_id', $user->id)->delete();
         }
     }
 }

@@ -6,7 +6,7 @@ use Czone\Core\Notifications\EventNotification;
 use Czone\Core\Users\Events\LoginFinalAlertEvent;
 use Notification;
 
-class NotLoggedInEventListener
+class LoginFinalAlertEventListener
 {
 
     public function handle(LoginFinalAlertEvent $event){

@@ -51,6 +51,14 @@ class UsersServiceProvider extends ServiceProvider
             \Czone\Core\Users\Listeners\SignUpCompletionEventListener::class
         );
 
+        Event::listen(\Czone\Core\Users\Events\LoginFinalAlertEvent::class,
+            \Czone\Core\Users\Listeners\LoginFinalAlertEventListener::class
+        );
+
+        Event::listen(\Czone\Core\Users\Events\UserExpiredEvent::class,
+            \Czone\Core\Users\Listeners\UserExpiredEventListener::class
+        );
+
         Gate::policy(User::class, UserPolicy::class);
 
         // below code update the last logged in column in users table
