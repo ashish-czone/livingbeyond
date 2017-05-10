@@ -14,6 +14,13 @@ class LoginFinalAlertEventListener
         $user = $event->getUsers();
         $event->setData(array_merge($user->getPlaceholders(), $event->getData()));
         Notification::send($user, new EventNotification($event));
+        $confidants = [];
+        foreach ($confidants as $confidant){
+            $event = new LoginFinalAlertEvent($confidant, [
+                'alias' => 'confidant_mail'
+            ]);
+            Notification::send($user, new EventNotification($event));
+        }
 
     }
 }

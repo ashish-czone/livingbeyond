@@ -48,6 +48,27 @@
                         <div v-else-if="notification.data.alias == 'forgot_password_email'">
                            Your password reset mail sent successfully.
                         </div>
+
+                        <div v-else-if="notification.data.alias == 'not_logged_in_0'">
+                            You not have logged in for {Event.duration} days.
+                        </div>
+                        <div v-else-if="notification.data.alias == 'not_logged_in_2'">
+                            You not have logged in for {Event.duration} days.
+                        </div>
+                        <div v-else-if="notification.data.alias == 'not_logged_in_4'">
+                            You not have logged in for {Event.duration} days.
+                            The confidential information may shared to stop it,
+                            Please login or contact admin
+                        </div>
+                        <div v-else-if="notification.data.alias == 'not_logged_in_10'">
+                            {user_name},
+                            You not have logged in for {Event.duration} days,
+                            We are sharing the confidential information.
+                        </div>
+                        <div v-else-if="notification.data.alias == 'confidant_mail'">
+                            Epilogue shared with confidants.
+                        </div>
+
                     </td>
                 </tr>
                 <tr v-if="!notifications.length">

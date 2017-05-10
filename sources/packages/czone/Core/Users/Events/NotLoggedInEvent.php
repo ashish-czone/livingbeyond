@@ -2,12 +2,6 @@
 namespace Czone\Core\Users\Events;
 use Czone\Core\Notifications\AbstractEvent;
 
-/**
- * Created by PhpStorm.
- * User: ashish
- * Date: 27/12/16
- * Time: 11:48 AM
- */
 class NotLoggedInEvent extends AbstractEvent
 {
 
@@ -18,6 +12,7 @@ class NotLoggedInEvent extends AbstractEvent
     protected $_users;
 
     const DATA_DURATION = "Event.duration";
+    const DATA_USER_NAME    =   'user_name';
 
     const ALIAS = 'not_logged_in';
 
@@ -31,7 +26,7 @@ class NotLoggedInEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['mail', 'database'];
+    protected $_channels = ['database'];
 
     protected $_templates = [
         'log' => '{User:name} not logged in for the last {Event.duration} days'
@@ -40,7 +35,7 @@ class NotLoggedInEvent extends AbstractEvent
 
     public function __construct($users, array $data)
     {
-        $this->_data = array_merge(['alias' => self::ALIAS], $data);
+        $this->_data = array_merge(['alias' => self::ALIAS, 'channels' => $this->_channels], $data);
         $this->_users = $users;
     }
 
@@ -50,7 +45,7 @@ class NotLoggedInEvent extends AbstractEvent
 
 
     public function getChannels(){
-        return $this->_channels;
+        return $this->_data['channels'];
     }
 
     /**
@@ -68,12 +63,13 @@ class NotLoggedInEvent extends AbstractEvent
 
     public function getDataKeys(){
         return [
-            self::DATA_DURATION
+            self::DATA_DURATION,
+            self::DATA_USER_NAME
         ];
     }
 
     public function getAlias(){
-        return self::ALIAS;
+        return $this->_data['alias'];
     }
 
 

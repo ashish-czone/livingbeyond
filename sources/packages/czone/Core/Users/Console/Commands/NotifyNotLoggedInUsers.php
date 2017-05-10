@@ -28,8 +28,8 @@ class NotifyNotLoggedInUsers extends Command
 
     public function handle(){
 
-        $periods = ['', '+2', '+4', '+10'];
-        //$periods = ['+4'];
+        $periods = [0, 2, 4, 10];
+
         foreach ($periods as $period){
             $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile')
                 ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
@@ -38,14 +38,22 @@ class NotifyNotLoggedInUsers extends Command
                 //Check here that user is actually still a valid subscriber till the date sending notification
 
                 ->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
-                ->whereRaw('DATEDIFF(NOW(), last_logged_in) > (revisit_interval'.$period.')')
+                ->whereRaw('DATEDIFF(NOW(), last_logged_in) = (revisit_interval+'.$period.')')
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
                 ->get()
             ;
 
             foreach($users as $user){
-                if($period == '+10'){
+
+                event(new NotLoggedInEvent($user, [
+                    NotLoggedInEvent::DATA_DURATION => $period,
+                    NotLoggedInEvent::DATA_USER_NAME=> $user->name,
+                    'alias'=> NotLoggedInEvent::ALIAS.'_'.(int)$period,
+                    'channels' => $period>=4?['sms','mail','database']:['mail','database']
+                ]));
+
+                /*if($period == 10){
                     //Send Epilogue -> UserExpiredEvent
                     //Send notification to confidants, and user
                     event(new UserExpiredEvent($user, [
@@ -53,10 +61,7 @@ class NotifyNotLoggedInUsers extends Command
                         UserExpiredEvent::DATA_USER_NAME=>  $user->name
                     ]));
 
-                    $this->sendEpilogue($user->id);
-
-
-                }elseif($period == '+4'){
+                }elseif($period == 4){
                     //Send SMS reminder -> LoginFinalAlertEvent
                     $this->info('period: '.$period.' users: '.count($users));
                     event(new LoginFinalAlertEvent($user, [
@@ -66,20 +71,14 @@ class NotifyNotLoggedInUsers extends Command
                         LoginFinalAlertEvent::DATA_USER_EMAIL=> $user->email,
                     ]));
 
-
                 }else{
                     event(new NotLoggedInEvent($user, [
-                        NotLoggedInEvent::DATA_DURATION => $period
+                        NotLoggedInEvent::DATA_DURATION => $period,
+                        'alias'=> NotLoggedInEvent::ALIAS.'_'.(int)$period
                     ]));
-                }
-
+                }*/
             }
         }
 
     }// end of handle method
-
-    private function sendEpilogue($user_id)
-    {
-
-    }
 }

@@ -30,7 +30,7 @@ class LoginFinalAlertEvent extends AbstractEvent
     protected $_channels = ['sms', 'mail', 'database'];
 
     protected $_templates = [
-        'log' => '{user_name}[mob: {user_mobile}] not logged in for the last {duration} days, Now Considered As Dead.'
+        'log' => '{user_name}[mob: {user_mobile}] not logged in for the last {duration} days'
     ];
 
 

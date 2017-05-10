@@ -3,23 +3,45 @@
 namespace Beyond\Users\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
 
 class Confidant extends Model
 {
+    use Notifiable;
 
     protected $table = 'confidants';
     protected $primaryKey = 'confidant_id';
     public $timestamps = false;
     protected $fillable = ['user_id', 'name', 'email', 'address', 'city', 'state', 'pin', 'phone', 'notify_confidant'];
 
-    const   PERMISSION_CAN_VIEW_CONFIDANTS = 'confidants.can_view_confidant';
-    const   PERMISSION_CAN_EDIT_CONFIDANTS = 'confidants.can_edit_confidant';
-    const   PERMISSION_CAN_ADD_CONFIDANTS = 'confidants.can_add_confidant';
-    const   PERMISSION_CAN_DELETE_CONFIDANTS = 'confidants.can_delete_confidant';
+    const   PERMISSION_CAN_VIEW_CONFIDANTS      = 'confidants.can_view_confidant';
+    const   PERMISSION_CAN_EDIT_CONFIDANTS      = 'confidants.can_edit_confidant';
+    const   PERMISSION_CAN_ADD_CONFIDANTS       = 'confidants.can_add_confidant';
+    const   PERMISSION_CAN_DELETE_CONFIDANTS    = 'confidants.can_delete_confidant';
 
     public function user()
     {
         return $this->belongsTo('Beyond\User\Models\User');
+    }
+
+    public function routeNotificationForSms()
+    {
+        return $this->phone;
+    }
+
+    public function getPlaceholders(){
+
+        return [
+            'confidnat_id' => $this->confidant_id,
+            'confidnat_name' => $this->name,
+            'confidnat_email' => $this->email,
+            'confidnat_phone' => $this->phone,
+            'confidnat_address' => $this->address,
+            'confidnat_city'    => $this->city,
+            'confidant_state'   =>  $this->state,
+            'confidant_pin'    =>  $this->pin,
+            'confidant_notify'    =>  $this->notify_confidant
+        ];
     }
 
 }

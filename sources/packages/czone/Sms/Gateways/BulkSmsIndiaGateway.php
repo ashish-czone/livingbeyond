@@ -1,10 +1,4 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: admin1
- * Date: 25/4/17
- * Time: 5:05 PM
- */
 
 namespace Czone\Sms\Gateways;
 

@@ -68,7 +68,7 @@ class UserExpiredEvent extends AbstractEvent
     }
 
     public function getAlias(){
-        return self::ALIAS;
+        return $this->_data['alias'];
     }
 
 
