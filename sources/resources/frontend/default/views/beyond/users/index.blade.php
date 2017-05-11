@@ -145,7 +145,7 @@
 
                                                     </div>
 
-                                                <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                                                <div class="col-xs-12 col-sm-2 col-md-2">
                                                     <span class="input-group-btn" v-if="index=='0'">
                                                 <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus" aria-hidden="true"></i></button>
                                             </span>
