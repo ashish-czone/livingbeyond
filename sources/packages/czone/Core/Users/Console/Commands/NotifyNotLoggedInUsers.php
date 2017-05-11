@@ -41,16 +41,18 @@ class NotifyNotLoggedInUsers extends Command
                 ->whereRaw('DATEDIFF(NOW(), last_logged_in) = (revisit_interval+'.$period.')')
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
-                ->get()
+                //->get()
             ;
+echo json_encode($users);
+            echo $users->toSql();
 
             foreach($users as $user){
 
                 event(new NotLoggedInEvent($user, [
                     NotLoggedInEvent::DATA_DURATION => $period,
                     NotLoggedInEvent::DATA_USER_NAME=> $user->name,
-                    'alias'=> NotLoggedInEvent::ALIAS.'_'.(int)$period,
-                    'channels' => $period>=4?['sms','mail','database']:['mail','database']
+                    'alias'=> NotLoggedInEvent::ALIAS.'_'.$period,
+                    'channels' => (int)$period>=4?['sms','mail','database']:['mail','database']
                 ]));
 
                 /*if($period == 10){

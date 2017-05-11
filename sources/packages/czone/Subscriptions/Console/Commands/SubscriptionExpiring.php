@@ -29,16 +29,17 @@ class SubscriptionExpiring extends Command{
     }
 
     private function fireSubscriptionExpiringEvent($duration){
-        $duration   =   date('Y-m-d', strtotime($duration.' day'));
+
+        $expiringAt = date('Y-m-d', strtotime('+'.$duration.' days', strtotime('-1 day')));
         $users = User::select('users.id', 'users.email', 'users.name', 'users.mobile', DB::raw('MAX(subscriptions.expiring_at) as expiring_at'))
                         ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
                         ->groupBy('users.id', 'users.email', 'users.name', 'users.mobile')
-                        ->havingRAW("MAX(subscriptions.expiring_at) = '$duration'")
+                        ->havingRAW("MAX(subscriptions.expiring_at) = '$expiringAt'")
                         ->get();
 
         foreach($users as $user){
             event(new SubscriptionExpiringEvent($user, [
-                SubscriptionExpiringEvent::DATA_DURATION => date("d/m/Y", strtotime($duration)),
+                SubscriptionExpiringEvent::DATA_DURATION => $duration,
                 SubscriptionExpiringEvent::DATA_USER_NAME=> $user->name,
                 SubscriptionExpiringEvent::DATA_USER_EMAIL=> $user->email,
                 SubscriptionExpiringEvent::DATA_USER_MOBILE=> $user->mobile,

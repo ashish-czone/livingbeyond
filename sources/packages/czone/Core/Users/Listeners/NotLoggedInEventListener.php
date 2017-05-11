@@ -13,6 +13,8 @@ class NotLoggedInEventListener
 
     public function handle(NotLoggedInEvent $event){
 
+        echo 'listener working';
+
         $user = $event->getUsers();
 
         $event->setData(array_merge($user->getPlaceholders(), $event->getData()));

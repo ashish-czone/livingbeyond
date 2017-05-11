@@ -17,7 +17,7 @@ class CommonRequest extends FormRequest
         $this->_rules=[
             'type'  => 'required',
             'title' => 'required',
-            'file'  => 'mimes:jpeg,jpg,png,pdf'
+            'file'  => 'max:2048|mimes:jpeg,jpg,png,gif,bmp,pdf',
         ];
 
         $this->_messages=[
