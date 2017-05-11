@@ -39,6 +39,8 @@ Vue.component('documents', {
             getSrc: function(doc){
                 //this method is getting used in index.php where table is preparing
                 return doc.thumbnails?doc.thumbnails.SMALL_IMAGE:doc.file_path;
+
+
             },
 
             getResults(page) {
@@ -219,9 +221,9 @@ Vue.component('documents', {
                     {
                         if(this.document.document_id)
                         {
+                            //console.log(response.body.document, this.documents[this.index]);
                             this.documents[this.index] = response.body.document;
                             this.clearProps()
-
                         }
                         else
                         {

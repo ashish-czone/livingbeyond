@@ -21,7 +21,7 @@ Vue.component('modal', {
     }
 })
 
-//Vue.component('datepicker', require('vuejs-datepicker'))
+Vue.component('datepicker', require('vuejs-datepicker'))
 
 //---
 require('../../beyond/documents/js/index');
@@ -40,6 +40,7 @@ require('../../core/users/js/verify_mobile');
 require('../../core/authorization/roles/js/index');
 require('../../beyond/investments/js/index');
 require('../../core/notifications/js/index');
+require('../../theme/js/contact_us');
 
 
 new Vue({

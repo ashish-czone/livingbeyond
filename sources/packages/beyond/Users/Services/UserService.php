@@ -31,7 +31,9 @@ class UserService extends \Czone\Core\Users\Services\UserService
     }
 
     public function getExtendedInfoById($userId){
-        $user = User::with("children")->with('confidants')->findOrFail($userId);
+        $user = User::with("children")
+                ->with('confidants')
+                ->findOrFail($userId);
         return $user;
     }
 
@@ -115,11 +117,13 @@ class UserService extends \Czone\Core\Users\Services\UserService
 
     private function sendMail($template, $params)
     {
-        Mail::send($template,[],function($message) use ($params){
-            $message->to($params['email'], Null)
-                ->subject('Living Info');
-            $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
-        });
+        if(isset($params['email']) && trim($params['email']) != ""){
+            Mail::send($template,[],function($message) use ($params){
+                $message->to($params['email'], Null)
+                        ->subject('Living Info');
+                $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
+            });
+        }
     }
 
 }

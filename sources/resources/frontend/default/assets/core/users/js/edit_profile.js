@@ -28,6 +28,7 @@ Vue.component('editprofile', {
              this.formData.append(i, this.user[i]);
                 console.log('key: ', i);
              }*/
+            this.user.date_of_birth=this.getDBDateFormat(this.user.date_of_birth);
 
             var fd = this.toFormData(this.user, this.formData);
 

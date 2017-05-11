@@ -44,6 +44,9 @@ class SubscriptionServiceProvider extends ServiceProvider {
         Gate::policy(Subscription::class, SubscriptionPolicy::class);
         Gate::policy(SubscriptionType::class, SubscriptionTypePolicy::class);
 
+        $this->mergeConfigFrom(
+            __DIR__.'/Config/subscription_config.php', 'subscription_config'
+        );
 
     }
 

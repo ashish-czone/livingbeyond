@@ -30,7 +30,7 @@
 
         public function getAccountByFinancialId(int $financal_account_id)
         {
-            $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE 	financial_accounts.type 
+            $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE financial_accounts.type 
  WHEN 'bank_account' THEN bank_accounts.name
  WHEN 'demat_account' THEN demat_accounts.depository_participant
  WHEN 'mutual_fund' THEN mutual_funds.organisation_name
@@ -64,6 +64,57 @@
             return $financial_accounts;
         }
 
+        public function getAccountListOfUserByType($user_id, $type)
+        {
+            $query   =   FinancialAccount::select('*');
+
+            switch($type)
+            {
+                case 'bank_account':
+
+                    $query->join('bank_accounts', 'bank_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id');
+                break;
+
+                case 'demat_account':
+
+                    $query->join('demat_accounts', 'demat_accounts.financial_account_id', '=', 'financial_accounts.financial_account_id');
+                break;
+
+                case 'mutual_fund':
+
+                    $query->join('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id');
+                    break;
+
+                case 'locker':
+
+                    $query->join('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id');
+                    break;
+            }
+
+            $accounts   =   $query
+                            //->join('nominees', 'nominee.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                            //->join('joint_account_holders', 'joint_account_holders.financial_account_id', '=', 'financial_accounts.financial_account_id')
+                            ->where('financial_accounts.user_id', $user_id)
+                            ->where('financial_accounts.type', $type)
+                            ->get();
+
+           return $accounts;
+        }
+
+        /*public function getUserFinancialAccountsWithRelations(int $user_id)
+        {
+            $full_info = FinancialAccount::with('bank_account')
+                ->with('demat_account')
+                ->with('mutual_fund')
+                ->with('locker')
+                ->with('nominees')
+                ->with('joint_account_holders')
+                ->where('financial_accounts.user_id', $user_id)
+                ->get();
+
+            return $full_info;
+        }*/
+
         public function getAccountsListByUserIdWithPagination($user_id)
         {
             $financial_accounts = FinancialAccount::select('financial_accounts.*', DB::raw("CASE 	financial_accounts.type 
@@ -77,7 +128,7 @@
                 ->leftJoin('mutual_funds', 'mutual_funds.financial_account_id', '=', 'financial_accounts.financial_account_id')
                 ->leftJoin('lockers', 'lockers.financial_account_id', '=', 'financial_accounts.financial_account_id')
                 ->where('financial_accounts.user_id', $user_id)
-                ->orderBy('financial_accounts.created_at','desc')
+                ->orderBy('financial_accounts.updated_at','desc')
                 ->paginate();
             return $financial_accounts;
         }

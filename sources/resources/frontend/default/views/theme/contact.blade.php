@@ -1,6 +1,7 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
-    <section id="about" class="about-us">
+<template id="contact-template">
+    <section id="contatct" class="about-us">
         <div class="container">
 
             <div class="section-heading scrollpoint sp-effect3">
@@ -24,14 +25,15 @@
                 </div>-->
 
                 <div class="col-md-12 contact-form">
-                    <form id="contact" method="post" class="form-horizontal" role="form">
+                    <validation-errors :messages="validationErrors"></validation-errors>
+                    <form id="contact" @submit.prevent="sendIt" method="post" class="form-horizontal" role="form">
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label class="control-label col-xs-12 col-md-3" for="name">
                                     Name:
                                 </label>
                                 <div class="col-xs-12 col-md-9">
-                                    <input class="form-control" id="name" name="name" placeholder="Name:" type="text" required autofocus />
+                                    <input autofocus class="form-control" id="name" v-model.trim="info.name" placeholder="Name:" type="text" required />
                                 </div>
                             </div>
                             <div class="form-group">
@@ -39,7 +41,7 @@
                                     Email:
                                 </label>
                                 <div class="col-xs-12 col-md-9">
-                                    <input class="form-control" id="email" name="email" placeholder="Email:" type="email" required />
+                                    <input class="form-control" id="email" v-model.trim="info.email" placeholder="Email:" type="email" required />
                                 </div>
                             </div>
                             <div class="form-group">
@@ -47,7 +49,7 @@
                                     Phone No.:
                                 </label>
                                 <div class="col-xs-12 col-md-9">
-                                    <input class="form-control" id="phone" name="email" placeholder="Phone No.:" type="email" required />
+                                    <input class="form-control" id="phone" v-model.trim="info.phone" placeholder="Phone No.:" type="text" required />
                                 </div>
                             </div>
                             <div class="form-group">
@@ -55,7 +57,7 @@
                                     Address:
                                 </label>
                                 <div class="col-xs-12 col-md-9">
-                                    <input class="form-control" id="address" name="email" placeholder="Address:" type="email" required />
+                                    <input class="form-control" id="address" v-model.trim="info.address" placeholder="Address:" type="text" />
                                 </div>
                             </div>
                         </div>
@@ -65,7 +67,7 @@
                                     Message:
                                 </label>
                                 <div class="col-xs-12 col-md-10">
-                                    <textarea class="form-control" id="message" name="email" placeholder="Message:" type="text" required></textarea>
+                                    <textarea class="form-control" id="message" v-model.trim="info.msg" placeholder="Message:"></textarea>
                                 </div>
                             </div>
 
@@ -86,13 +88,21 @@
         </div>
 
     </section>
-
-
-
-
-
-
-
-
-</div>
+</template>
+    <section>
+        <div class="container" id="template-container">
+            <contact-us
+            url="<?php echo route('contact.send'); ?>"
+            ></contact-us>
+        </div>
+    </section>
 @stop
+
+@section('script')
+<script>
+    // create a root instance
+    new Vue({
+        el: '#template-container'
+    })
+</script>
+@endsection

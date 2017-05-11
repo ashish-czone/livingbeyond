@@ -131,6 +131,7 @@
                     $investment->other()->delete();
                     break;
             }
+            
             // delete document with media
             $documents = $investment->documents()->select('document_id')->get();
             foreach ($documents as $document)
@@ -199,13 +200,13 @@
             return $model;
         }
 
-        private function getDataByInvestmentType(string $investment_type)
+        public function getDataByInvestmentType(string $investment_type)
         {
             $model = NULL;
             switch($investment_type)
             {
                 case 'fixed_deposit':
-                    $model = Investment::select('fixed_deposit_id', 'investments.investment_id', DB::raw('CASE investments_fixed_deposits.bank_name 
+                    $model = Investment::select('fixed_deposit_id', 'investments.investment_id', DB::raw('CASE investments_fixed_deposits.bank_name  
 WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as bank_name'), 'deposit_number', 'holder_name', 'booking_date', 'maturity_date', 'amount')
                         ->join('investments_fixed_deposits', 'investments_fixed_deposits.investment_id', '=', 'investments.investment_id')
                         ->leftJoin('bank_accounts', 'bank_accounts.financial_account_id', '=', 'investments_fixed_deposits.bank_name')
@@ -318,12 +319,36 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
         }
 
+        public function getUserInvestmentsByType(int $user_id, string $type)
+        {
+
+            $result = Investment::with($type)
+                ->where('user_id', $user_id)
+                ->where('investment_type',$type)
+                ->with('documents.media')
+                ->with('nominees')
+                ->with('mode')
+                ->get();
+            return $result;
+
+        }
+
         public function getInvestmentsByTypeWithPagination(int $user_id, string $investment_type)
         {
             $obj = $this->getDataByInvestmentType($investment_type)
                     ->where('investments.user_id', $user_id)
-                    ->orderBy('investments.created_at','desc');
+                    ->orderBy('investments.updated_at','desc');
             $result = $obj->paginate();
+
+            return $result;
+        }
+
+        public function getInvestmentsByType(int $user_id, string $investment_type)
+        {
+            $obj = $this->getDataByInvestmentType($investment_type)
+                ->where('investments.user_id', $user_id)
+                ->orderBy('investments.created_at','desc');
+            $result = $obj->get();
 
             return $result;
         }

@@ -27,7 +27,6 @@ Vue.component('consultants',{
 methods: {
 
     getResults: function(page) {
-        console.log('working');
         if (typeof page === 'undefined') {
             page = 1;
         }

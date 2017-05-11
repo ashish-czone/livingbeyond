@@ -7,7 +7,7 @@
                 <div class="col-md-9">
 
                     <select class="form-control" id="bank" v-model="model.credit_card.issuer_bank">
-                        <option value="">Select Bank</option>
+                        <option v-bind:value="null">Select Bank</option>
                         <option v-for="(bank, key) in banks" v-bind:value="bank.financial_account_id">{{ bank.name+' - '+bank.account_number }}</option>
                         <option value="0">Other</option>
                     </select>

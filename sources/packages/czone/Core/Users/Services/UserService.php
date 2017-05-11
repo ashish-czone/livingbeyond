@@ -59,7 +59,10 @@ class UserService{
     public function getUserById(int $userId){
 
         return User::select('users.*', 'media.id as media_id', 'media.file_path as profile_pic', 'media.thumbnails')
-            ->leftJoin('media', 'media.uploadable_id', '=', 'users.id')
+            ->leftJoin('media', function($join){
+                $join->on('media.uploadable_id', '=', 'users.id');
+                $join->on('media.uploadable_type', '=', \DB::raw("'".addslashes(User::class)."'"));
+            })
             ->where('users.id', $userId)
             ->first();
     }
@@ -150,19 +153,21 @@ class UserService{
 
         $query = $this->getVerificationCodeBaseQuery($code);
 
+        if(isset($code['user_id'])){
+            $query->where('user_id', '=', $code['user_id']);
+        }
+
         $codeRef = $query
             ->first()
         ;
 
         if(!$codeRef){
-            $this->deleteVerificationCode($code);
+            //$this->deleteVerificationCode($code);
 
             $code['code'] = $this->getVerificationCode($code);
             $codeRef = VerificationCode::create($code);
         }
-
         return $codeRef;
-
     }
 
     public function verifyCode(array $code){
@@ -179,7 +184,7 @@ class UserService{
 
     protected function getVerificationCodeBaseQuery($code){
 
-        $query = VerificationCode::select('id', 'code', 'email', 'mobile');
+        $query = VerificationCode::select('id', 'user_id', 'code', 'email', 'mobile');
         if(isset($code['mobile'])){
             $query->where('mobile', '=', $code['mobile']);
         }elseif(isset($code['email'])){

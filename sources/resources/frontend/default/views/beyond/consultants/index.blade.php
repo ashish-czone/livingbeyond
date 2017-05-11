@@ -25,7 +25,7 @@
                 <thead>
                 <tr class="active">
                     <th>S.No.</th>
-                    <th>Service Provider</th>
+                    <th>Service Provider Type</th>
                     <th>Name</th>
                     <th>Mobile No.</th>
                     <th>Actions</th>

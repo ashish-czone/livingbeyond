@@ -1,9 +1,9 @@
 Vue.component('otp', {
    template: "#verifymob-template",
-    props:['url', 'user'],
+    props:['url', 'message', 'status'],
     data:function() {
        return{
-           message: '',
+           user:{},
            // array to hold form errors
            errors: [],
            validationErrors:{}

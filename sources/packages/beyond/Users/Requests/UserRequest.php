@@ -10,17 +10,7 @@ class UserRequest extends FormRequest{
     {
         //define validations
         return [
-            'revisit_interval'          =>  'required|numeric',
-            'spouse'                    =>  'string|nullable',
-            'father'                    =>  'required|string|nullable',
-            'mother'                    =>  'string|nullable',
-            'children.*.child'          =>  'required|min:2|string',
-            'confidants.*.name'         =>  'required|string|min:2',
-            'confidants.*.email'        =>  'required|email',
-            'confidants.*.address'      =>  'required',
-            'confidants.*.phone'        =>  'required',
-            'deliver_info_post_death'   =>  'required',
-            'confidants'                =>  'required'
+            'revisit_interval'          =>  'required'
         ];
     }
 

@@ -24645,6 +24645,34 @@ table th {
   }
 }*/
 /*---------------------------End-Subscription-page-select-plan------------------------------*/
+/*
+.datepicker{
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  background-color: #fff;
+  background-image: none;
+  transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;
+  border-radius: 5px;
+  box-shadow: none;
+  height: 40px;
+  line-height: 40px;
+  padding: 10px 20px;
+  color: #000000;
+  border: 1px solid #E0E0E0;
+  font-weight: 300;
+}
+*/
+.datepicker {
+  /*.form-date {
+    background: #fff;
+  }*/
+}
+
+.datepicker .form-control[readonly] {
+  background: #fff;
+}
+
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }

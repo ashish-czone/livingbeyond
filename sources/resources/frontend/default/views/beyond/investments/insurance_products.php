@@ -36,7 +36,8 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="policycommencementdate">Policy Commencement Date</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.insurance_product.policy_commencement_date" class="form-control">
+                    <!--<input type="date" v-model="model.insurance_product.policy_commencement_date" class="form-control">-->
+                 <datepicker input-class="form-control" placeholder="Select Date" format="dd/MM/yyyy" v-model="model.insurance_product.policy_commencement_date"></datepicker>
                 </div>
             </div>
             <div class="form-group">
@@ -68,7 +69,7 @@
                 <label class="control-label col-md-3" for="serviceproviderpersonnel">Service Provider Personnel</label>
                 <div class="col-md-9">
                     <select class="form-control" id="serviceproviderpersonnel" v-model="model.insurance_product.service_provider_personnel">
-                        <option value="">Select Service Provider Personnel</option>
+                        <option v-bind:value="null">Select Service Provider Personnel</option>
                         <option v-for="consultant in consultants" v-bind:value="consultant.consultant_id">{{ consultant.name }}</option>
                         <option value="0">Other</option>
                     </select>
@@ -145,8 +146,12 @@
                     </select>
 
                     <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
-                        <option value="0">Select Locker/Vault</option>
-                        <option v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency+' - '+locker.account_number }}</option>
+                        <option value="0">
+                            Select Locker/Vault
+                        </option>
+                        <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">
+                            {{ locker.bank_locker_agency+' - '+locker.account_number }}
+                        </option>
                     </select>
 
                     <select v-if="model.mode.physical_account_type=='consultant'" class="form-control margin-top" v-model="model.mode.consultant">

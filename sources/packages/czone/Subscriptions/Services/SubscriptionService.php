@@ -114,7 +114,8 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_DURATION_TYPE => $subscription->duration_type,
             SubscriptionActivatedEvent::DATA_DURATION => $subscription->duration,
             SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,
-            SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf'
+            SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf',
+            SubscriptionActivatedEvent::DATA_CC_ADMIN   =>  config("subscription_config.invoice.address", 'invoice@livingbeond.in')
         ]));
 
         $this->_authorizationService->assignRoleToUser($user->id, UserRole::ROLE_SUBSCRIBER);

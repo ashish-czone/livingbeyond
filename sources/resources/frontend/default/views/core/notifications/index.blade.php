@@ -40,6 +40,14 @@
                         <div v-else-if="notification.data.alias == 'subscription_expiring'">
                             Your subscription is going to expire. Please <a href="<?php echo route('subscriptions.createorrenew'); ?>">renew</a>.
                         </div>
+
+                        <div v-else-if="notification.data.alias == 'birthday_reminder'">
+                            Happy birthday to you.
+                        </div>
+
+                        <div v-else-if="notification.data.alias == 'forgot_password_email'">
+                           Your password reset mail sent successfully.
+                        </div>
                     </td>
                 </tr>
                 <tr v-if="!notifications.length">

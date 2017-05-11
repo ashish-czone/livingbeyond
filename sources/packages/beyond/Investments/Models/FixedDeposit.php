@@ -10,19 +10,23 @@
         public $timestamps = false;
         public $fillable = ['investment_id', 'bank_name', 'other_bank', 'deposit_number', 'holder_name', 'booking_date', 'maturity_date', 'amount'];
 
+        /*protected $casts = [
+            'bank_name' => 'integer',
+        ];*/
+
         public function setMaturityDateAttribute($value)
         {
-            if(trim($value)=="")
-            {
-                $this->attributes['maturity_date'] = NULL;
-            }
+            $this->attributes['maturity_date']  =   trim($value)=="" ? NULL : $value;
         }
 
         public function setBookingDateAttribute($value)
         {
-            if(trim($value)=="")
-            {
-                $this->attributes['booking_date'] = NULL;
-            }
+            $this->attributes['booking_date'] = trim($value)=="" ? NULL : $value;
         }
+
+        public function setBankNameAttribute($value)
+        {
+            $this->attributes['bank_name'] = trim($value)=="" ? NULL : $value;
+        }
+
     }

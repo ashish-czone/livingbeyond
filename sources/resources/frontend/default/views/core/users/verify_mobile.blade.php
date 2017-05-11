@@ -11,11 +11,12 @@
         ?>
 
         <div class="col-md-9 col-centered">
-
+            <div v-html="message"></div>
+        <div class="col-md-9 col-centered">
             <section class="form-heading">
                 <h4 class="text-center">Verify OTP</h4>
             </section>
-            <div v-if="user.status=='pending'">
+            <div v-if="status=='pending'">
                 <form method="POST" @submit.prevent="submit" class="form-horizontal">
                     <fieldset class="padding-fieldset form-background">
                         <div class="col-md-offset-1 col-md-10">
@@ -45,7 +46,8 @@
 <section id="login">
     <div class="container" id="verify-mobile">
         <otp url="<?php echo route("user.mobileVerification") ?>"
-            :user='<?php echo json_encode($user) ?>'
+             message="<?php echo isset($message)?$message:''; ?>"
+             status="<?php echo isset($status)?$status:NULL; ?>"
         >
         </otp>
     </div>

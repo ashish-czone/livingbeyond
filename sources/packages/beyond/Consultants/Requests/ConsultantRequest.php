@@ -9,11 +9,10 @@
         public function rules(Request $request)
         {
             return [
-                'service_provider'              =>  'required|string',
-                'office_email'                  =>  'required|email',
+                'service_provider'              =>  'required',
+                //'office_email'                  =>  'required|email',
                 'others'                        =>  $request['service_provider']=='other' ? "required": "",
-                'name'                          =>  'required',
-                'mobile'                        =>  'required'
+                'name'                          =>  'required'
             ];
         }
 

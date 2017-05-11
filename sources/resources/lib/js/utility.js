@@ -25,11 +25,11 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
             // if the property is an object, but not a File, use recursivity.
             if (obj[property] instanceof Date) {
                 if(obj[property] != null) {
-                    fd.append(formKey, obj[property].toISOString());
+                    fd.append(formKey, this.getDBDateFormat(obj[property]));
                 }
             }
             else if (typeof obj[property] === 'object' && !(obj[property] instanceof File)) {
-                propToFormData(obj[property], fd, formKey);
+                this.toFormData(obj[property], fd, formKey);
             } else { // if it's a string or a File object
                 if(obj[property] != null){
                     fd.append(formKey, obj[property]);
@@ -43,7 +43,7 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
 }
 
 Vue.prototype.siteDateFormat = function(date){
-    var formatedDate = null;
+    var formatedDate = date;
     if(date){
         var today = new Date(date);
         var dd = today.getDate();
@@ -52,6 +52,21 @@ Vue.prototype.siteDateFormat = function(date){
         if(dd<10){dd='0'+dd}
         if(mm<10){mm='0'+mm}
         formatedDate = dd+'/'+mm+'/'+yyyy;
+    }
+
+    return formatedDate;
+}
+
+Vue.prototype.getDBDateFormat = function (date){
+    var formatedDate = date;
+    if(date){
+        var today = new Date(date);
+        var dd = today.getDate();
+        var mm = today.getMonth()+1;//January is 0!
+        var yyyy = today.getFullYear();
+        if(dd<10){dd='0'+dd}
+        if(mm<10){mm='0'+mm}
+        formatedDate = yyyy+'-'+mm+'-'+dd;
     }
 
     return formatedDate;

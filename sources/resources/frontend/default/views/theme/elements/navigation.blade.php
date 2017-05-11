@@ -1,27 +1,35 @@
 <?php
 $url = Route::getCurrentRoute()->getPath();
 $login_section = ($url == 'registration')?'none':'block';
+$user   =   \Auth::user();
+/*if($user)
+{
+    $profilePic =    $user->media->thumbnails;
+    $profilePic =   $profilePic ? json_decode($profilePic) : NULL;
+    $profilePic =   $profilePic ? $profilePic->SMALL_IMAGE : NULL;
 
-$user_details = \Auth::user();
+    $notifications  =   $user->unreadNotifications;
+}*/
+
 ?>
 
     <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
         <div class="container">
             <div class="login-register">
                 <!--Login button / Profile Drop section starts here -->
-                <?php if(!\Auth::id()){ ?>
+                <?php if(!\Auth::check()){ ?>
                     <!-- case: user isn't logged in-->
                     <a href="<?php echo route('login'); ?>" class="btn btn-primary"> Login/ Register</a>
                 <?php }
                 else{ ?>
                     <!-- case: user is logged in-->
                     <a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >
-                        <img src="<?php echo session('avatar') ? asset("/storage").DIRECTORY_SEPARATOR.session('avatar'): asset("/storage").DIRECTORY_SEPARATOR.'uploads/default.png'; ?>" class="img-circle" alt="user-image" width="30" height="30">  My Profile <span class="badge"><?php echo session('notify') ? session('notify') : NULL ?></span>
+                        <img src="<?php echo session('avatar') ? asset("/storage").DIRECTORY_SEPARATOR.session('avatar'): asset("/storage").DIRECTORY_SEPARATOR.'uploads/default.png'; ?>" class="img-circle" alt="user-image" width="30" height="30">  My Profile <span class="badge"><?php echo session('notify') ? session('notify') : '' ?></span>
 
                         <span class="caret"></span></a>
                     <ul class="dropdown-menu">
                         <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
-                        <li><a href="<?php echo route('notifications'); ?>">Notification <span class="badge">3</span></a></li>
+                        <li><a href="<?php echo route('notifications'); ?>">Notification <span class="badge"><?php echo session('notify') ? session('notify') : '' ?></span></a></li>
                         <!--<li><a href="<?php /*echo route('documents'); */?>">DOX-E</a></li>-->
                         <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
@@ -49,7 +57,7 @@ $user_details = \Auth::user();
                     </li>
                     <li><a href="<?php echo route('faq'); ?>">FAQ</a>
                     </li>
-                    <li><a href="http://livingbeyond.in/blog">Blog</a>
+                    <li><a href="<?php echo url('/blog') ?>">Blog</a>
                     </li>
                     <li><a href="<?php echo route('contact'); ?>">Contact Us</a>
                     </li>

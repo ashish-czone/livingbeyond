@@ -28,15 +28,19 @@
                 <label class="control-label col-md-3" for="nameofthebank">Stored At/ With</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type" id="nameofthebank">
-                        <option value="">Select</option>
+                        <option v-bind:value="null">Select</option>
                         <option value="financial_account">Bank Locker</option>
                         <option value="consultant">Service Provider Personnels</option>
                         <option value="stored_other">Other</option>
                     </select>
 
-                    <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control  margin-top" @change="setFinancialAccount(model.mode, $event)">
-                        <option value="0">Select Locker/Vault</option>
-                        <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">{{ locker.bank_locker_agency+' - '+locker.account_number }}</option>
+                    <select v-if="model.mode.physical_account_type=='financial_account'" class="form-control margin-top" @change="setFinancialAccount(model.mode, $event)">
+                        <option value="0">
+                            Select Locker/Vault
+                        </option>
+                        <option v-bind:selected="locker.financial_account_id==model.mode.financial_account" v-for="locker in lockers" v-bind:value="locker.financial_account_id">
+                            {{ locker.bank_locker_agency+' - '+locker.account_number }}
+                        </option>
                     </select>
 
                     <select v-if="model.mode.physical_account_type=='consultant'" class="form-control  margin-top" v-model="model.mode.consultant">
@@ -51,7 +55,7 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="nameofthecorporate">Name of the Corporate</label>
                 <div class="col-md-9">
-                    <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate" class="form-control" required>
+                    <input type="text" v-model="model.corporate_deposit.corporate_name" id="nameofthecorporate" placeholder="Name of the Corporate" class="form-control">
                 </div>
             </div>
 
@@ -83,13 +87,15 @@
             <div class="form-group">
                 <label class="control-label col-md-3" for="dateofbooking">Date of Booking</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.corporate_deposit.booking_date" class="form-control">
+                   <!-- <input type="date" v-model="model.corporate_deposit.booking_date" class="form-control">-->
+                    <datepicker input-class="form-control" placeholder="Select Date" format="dd/MM/yyyy" v-model="model.corporate_deposit.booking_date"></datepicker>
                 </div>
             </div>
             <div class="form-group">
                 <label class="control-label col-md-3" for="dateofmaturity">Date of Maturity</label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.corporate_deposit.maturity_date" class="form-control">
+                    <!--<input type="date" v-model="model.corporate_deposit.maturity_date" class="form-control">-->
+                    <datepicker input-class="form-control" placeholder="Select Date" format="dd/MM/yyyy" v-model="model.corporate_deposit.maturity_date"></datepicker>
                 </div>
             </div>
             <!----  NOMINEES ----->

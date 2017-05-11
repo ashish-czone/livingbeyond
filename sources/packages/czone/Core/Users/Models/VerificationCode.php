@@ -9,7 +9,7 @@ class VerificationCode  extends Model{
     protected $table = 'verification_codes';
     protected $primaryKey = 'id';
 
-    protected $fillable = ['purpose', 'code', 'email', 'mobile'];
+    protected $fillable = ['user_id', 'purpose', 'code', 'email', 'mobile'];
 
     const SIGN_UP_EMAIL_VERIFICATION = 'signup.email_verification';
     const SIGN_UP_MOBILE_VERIFICATION = 'signup.mobile_verification';

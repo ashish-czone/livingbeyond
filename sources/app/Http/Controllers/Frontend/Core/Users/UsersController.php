@@ -45,7 +45,8 @@ class UsersController extends FrontendController
         if (@$user->status == User::STATUS_ACTIVE) {
             $code = [
                 'email' => $user->email,
-                'purpose' => VerificationCode::FORGOT_PASSWORD_EMAIL
+                'purpose' => VerificationCode::FORGOT_PASSWORD_EMAIL,
+                'user_id'   => $user->id
             ];
             $verificationCode = $this->_userService->createVerificationCode($code);
             event(new ResetPasswordEmailEvent($user, [

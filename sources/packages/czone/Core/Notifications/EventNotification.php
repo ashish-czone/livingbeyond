@@ -64,6 +64,11 @@ class EventNotification extends Notification
             ]);
         }
 
+        if(isset($data['Event.cc_admin'])){
+
+            $newMessage->cc($data['Event.cc_admin']);
+        }
+
         return $newMessage;
     }
 

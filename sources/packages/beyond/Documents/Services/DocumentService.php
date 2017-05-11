@@ -106,6 +106,8 @@
             }
             $document = $this->getDocumentById($document->document_id);
 
+            $document->thumbnails = $document->thumbnails?json_decode($document->thumbnails):NULL;
+
             return $document;
         }// end of addDocument
 
@@ -231,7 +233,7 @@
 
             $documents  =   $this->getBaseQuery()
                 ->where('documents.owner_id', '=', $userId)
-                ->orderBy('documents.created_at','desc')
+                ->orderBy('documents.updated_at','desc')
                 ->paginate();
 
             foreach($documents as $document)
@@ -312,6 +314,8 @@
                                 ->update();
 
             $result = $this->getDocumentById($document_id);
+
+            $result->thumbnails = $result->thumbnails?json_decode($result->thumbnails):NULL;
 
             return $result;
 

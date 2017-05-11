@@ -20,7 +20,7 @@
                 <label class="control-label col-md-3" for="nameofthebank">Demat</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.financial_account" id="nameofthebank">
-                        <option value="0">
+                        <option value="-1">
                             Select Demat
                         </option>
                         <option v-for="demat in demats" v-bind:value="demat.financial_account_id">
@@ -107,7 +107,8 @@
                     Date of Booking
                 </label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.bond_debenture.booking_date" class="form-control">
+                    <!--<input type="date" v-model="model.bond_debenture.booking_date" class="form-control">-->
+                    <datepicker input-class="form-control" placeholder="Select Date" format="dd/MM/yyyy" v-model="model.bond_debenture.booking_date"></datepicker>
                 </div>
             </div>
             <div class="form-group">
@@ -115,7 +116,8 @@
                     Date of Maturity
                 </label>
                 <div class="col-md-9">
-                    <input type="date" v-model="model.bond_debenture.maturity_date" class="form-control">
+                    <!--<input type="date" v-model="model.bond_debenture.maturity_date" class="form-control">-->
+                    <datepicker input-class="form-control" placeholder="Select Date"format="dd/MM/yyyy" v-model="model.bond_debenture.maturity_date"></datepicker>
                 </div>
             </div>
 

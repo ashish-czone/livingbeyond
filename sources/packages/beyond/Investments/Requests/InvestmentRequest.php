@@ -13,71 +13,69 @@
 
         public function rules(Request $request)
         {
-
             switch($request['investment_type']) {
                 case 'bond_debenture':
                     return [
                         'bond_debenture.bond_debenture_name'   =>  'required',
-                        'certificates.amount' => 'numeric
-'
+
                     ];
                 break;
 
                 case 'corporate_deposit':
                     return[
                         'corporate_deposit.corporate_name'  =>  'required',
-                        'certificates.amount' => 'numeric'
+
 
                     ];
                     break;
                 case 'credit_card':
                     return[
-                        'credit_card.issuer_bank'   =>  'required|numeric',
-                        'credit_card.credit_card_number'    =>  'required',
+                        'credit_card.issuer_bank'   =>  'required',
+                        'credit_card.issuer_other_bank' => $request['credit_card.issuer_bank']=='0' ? "required": "",
+                        
                     ];
                     break;
                 case 'equity_shares_listed':
                     return[
                         'equity_shares_listed.demat_account_number' =>  'required',
-                        'equity_shares_listed.number_of_shares_held'    =>  'numeric'
+                        'equity_shares_listed.demat_account_number_other' =>  $request['equity_shares_listed.demat_account_number']=='0' ? "required": "",
 
                     ];
                     break;
                 case 'equity_shares_unlisted':
                     return[
                         'equity_shares_unlisted.company_name'   =>  'required',
-                        'equity_shares_unlisted.number_of_shares_held'     =>  'numeric'
+
                     ];
                     break;
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
-                        'fixed_deposit.bank_name'        => 'required',
-                        //'fixed_deposit.other_bank'  =>  $request['fixed_deposit']['bank_name']?"":"required"
+                        'fixed_deposit.other_bank'  =>  $request['fixed_deposit.bank_name']=='0'?"required":""
                     ];
                     break;
                 case 'insurance_product':
                     return[
                         'insurance_product.policy_number'  =>  'required',
-                        'insurance_product.service_provider_personnel' => 'required|numeric'
+
                     ];
                     break;
                 case 'loan_given':
                     return[
                         'loan_given.borrower_name'  =>  'required',
-                        'loan_given.rate_of_interest'   =>  'float'
+
                     ];
                     break;
                 case 'loan_taken':
                     return[
                         'loan_taken.lender_name'    =>  'required',
-                        'loan_taken.rate_of_interest'=> 'float'
+
                     ];
                     break;
                 case 'mutual_fund':
                     return[
                         'mutual_fund.fund_house_name'   =>  'required',
-                        'mutual_fund.units_held'    =>  'numeric'
+
                     ];
                     break;
                 case 'nps':
@@ -99,14 +97,14 @@
                 case 'other':
                     return[
                         'other.investor_name'   =>  'required',
-                        'other.document_number' =>  'required'
+
                     ];
                     break;
                 case 'recurring_deposit':
                     return[
                         //  RECURRING DEPOSIT
                         'recurring_deposit.deposit_number'   =>  'required',
-                        'recurring_deposit.bank_name'   =>  'required',
+                        'recurring_deposit.other_bank'       =>  $request['recurring_deposit.bank_name']=='0'?"required":""
                     ];
                     break;
                 default:
@@ -120,7 +118,8 @@
             return [
 
                 'recurring_deposit.bank_name.required'  =>  'Bank name is required.',
-                'recurring_deposit.deposit_number.required' =>  'Deposite number is required.',
+                'recurring_deposit.deposit_number.required' =>  'Deposit number is required.',
+                'recurring_deposit.other_bank.required' =>  'Other is required.',
 
                 'certificates.amount.numeric' => 'Certificate amount must be numeric.',
 
@@ -140,11 +139,13 @@
                 'credit_card.issuer_bank.required'  =>  'Issuer bank is required.',
                 'credit_card.issuer_bank.numeric'  =>  'Issuer bank must be selected from list.',
                 'credit_card.credit_card_number.required'   =>  'Credit card number is required.',
+                'credit_card.issuer_other_bank.required'    =>  'Other is required.',
 
 
                 // EQUITY SHARES LISTED
                 'equity_shares_listed.demat_account_number.required' =>  'Demat account number is required.',
                 'equity_shares_listed.number_of_shares_held.required'   =>  'Number of shares held must be numeric.',
+                'equity_shares_listed.demat_account_number_other.required'  =>  'Other is required.',
 
                 //  EQUITY SHARES UNLISTED
                 'equity_shares_unlisted.company_name.required'  =>  'Company name is required.',
