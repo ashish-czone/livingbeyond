@@ -13,8 +13,6 @@ class NotLoggedInEventListener
 
     public function handle(NotLoggedInEvent $event){
 
-        echo 'listener working';
-
         $user = $event->getUsers();
 
         $event->setData(array_merge($user->getPlaceholders(), $event->getData()));
@@ -25,12 +23,20 @@ class NotLoggedInEventListener
             $confidants = Confidant::where('user_id', '=', $user->id)->get();
 
             foreach ($confidants as $confidant){
-                $event = new NotLoggedInEvent($confidant, [
-                    'alias' => 'confidant_mail',
-                    'channels' => ['sms','mail','database']
-                ]);
-                Notification::send($confidant, new EventNotification($event));
-            }
+                if($confidant->notify_confidant=='yes'){
+                    $confidant_data  = $confidant->getPlaceholders();
+                    $user_data  =   $user->getPlaceholders();
+                    $data   = array_merge($confidant_data, $user_data);
+
+                    $event = new NotLoggedInEvent($confidant, array_merge($data,[
+                            'alias' => 'confidant_mail',
+                            'channels' => ['mail', 'database']
+                        ])
+                    );
+                    Notification::send($confidant, new EventNotification($event));
+                }// end of if checking for notify confidant
+
+            }// end of foreach
         }
     }
 }

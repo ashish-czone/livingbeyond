@@ -147,9 +147,16 @@ class EventNotification extends Notification
     }
 
     protected function replacePlaceholders($message, $data) {
-
         foreach ($data as $key => $val) {
-            $message = preg_replace('/{' . $key . '}/', $val, $message);
+            if(!is_array($val)) {
+                /*
+                 *
+                 *  placed array check because of channels in events,
+                 *  notify not logged in event has array for channels, it produces error
+                 *
+                 * */
+                $message = preg_replace('/{' . $key . '}/', $val, $message);
+            }
         }
         return $message;
     }

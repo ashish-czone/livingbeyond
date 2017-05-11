@@ -45,7 +45,6 @@ class NotLoggedInEvent extends AbstractEvent
 
 
     public function getChannels(){
-        echo json_encode($this->_data['channels']);
         return $this->_data['channels'];
     }
 

@@ -32,12 +32,12 @@ class Confidant extends Model
     public function getPlaceholders(){
 
         return [
-            'confidnat_id' => $this->confidant_id,
-            'confidnat_name' => $this->name,
-            'confidnat_email' => $this->email,
-            'confidnat_phone' => $this->phone,
-            'confidnat_address' => $this->address,
-            'confidnat_city'    => $this->city,
+            'confidant_id' => $this->confidant_id,
+            'confidant_name' => $this->name,
+            'confidant_email' => $this->email,
+            'confidant_phone' => $this->phone,
+            'confidant_address' => $this->address,
+            'confidant_city'    => $this->city,
             'confidant_state'   =>  $this->state,
             'confidant_pin'    =>  $this->pin,
             'confidant_notify'    =>  $this->notify_confidant

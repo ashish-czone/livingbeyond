@@ -153,7 +153,7 @@ class SubscriptionService{
                 $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration days", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration days"));
         }
 
-        return date(Subscription::DATE_FORMAT,(strtotime ($expiringAt)));
+        return date(Subscription::DATE_FORMAT,strtotime ($expiringAt.' -1 day'));
     }
 
     protected function createInvoice($userId, $subscription){

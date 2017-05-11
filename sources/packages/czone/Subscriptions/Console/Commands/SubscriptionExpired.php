@@ -2,12 +2,14 @@
 
 namespace Czone\Subscriptions\Console\Commands;
 
+use Czone\Subscriptions\Events\SubscriptionExpiredEvent;
 use Czone\Subscriptions\Events\SubscriptionExpiringEvent;
 use Czone\Core\Users\Models\User;
 use Illuminate\Console\Command;
 use Czone\Core\Authorization\Models\UserRole;
 use Czone\Subscriptions\Models\Subscription;
 use DB;
+use Illuminate\Support\Facades\URL;
 
 class SubscriptionExpired extends Command{
 
@@ -39,7 +41,7 @@ class SubscriptionExpired extends Command{
                 SubscriptionExpiredEvent::DATA_SUBSCRIPTION_RENEW_URL  =>  route('subscriptions.createorrenew')
             ]));
 
-            UserRole::where('user_id', $user->id)->delete();
+            //UserRole::where('user_id', $user->id)->delete();
         }
     }
 }

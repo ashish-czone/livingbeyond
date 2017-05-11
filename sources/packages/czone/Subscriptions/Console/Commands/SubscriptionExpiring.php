@@ -43,7 +43,7 @@ class SubscriptionExpiring extends Command{
                 SubscriptionExpiringEvent::DATA_USER_NAME=> $user->name,
                 SubscriptionExpiringEvent::DATA_USER_EMAIL=> $user->email,
                 SubscriptionExpiringEvent::DATA_USER_MOBILE=> $user->mobile,
-                SubscriptionExpiringEvent::DATA_SUBSCRIPTION_EXPIRING_AT=> $user->expiring_at,
+                SubscriptionExpiringEvent::DATA_SUBSCRIPTION_EXPIRING_AT=> date('d/m/Y', strtotime($user->expiring_at)),
                 SubscriptionExpiringEvent::DATA_SUBSCRIPTION_RENEW_URL  =>  route('subscriptions.createorrenew')
             ]));
         }
