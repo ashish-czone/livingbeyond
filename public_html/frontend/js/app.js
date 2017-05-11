@@ -11559,7 +11559,6 @@ Vue.component('investments', {
             {
                 //console.log(this.$refs.fileInput[i].files);
                 if(this.$refs.fileInput[ind].files.length){
-                    console.log(this.$refs.fileInput[ind].files[0].type);
                     if(this.$refs.fileInput[ind].files[0].type.match('image.*'))
                     {
                         this.createImage(this.$refs.fileInput[ind].files[0], ind);
