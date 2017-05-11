@@ -6,7 +6,12 @@ use Czone\Core\Notifications\AbstractEvent;
 class SubscriptionExpiringEvent extends AbstractEvent
 {
     const ALIAS = 'subscription_expiring';
-    const DATA_DURATION = "Event.duration";
+    const DATA_DURATION     = "duration";
+    const DATA_USER_NAME    =   "user_name";
+    const DATA_USER_EMAIL    =   "user_email";
+    const DATA_USER_MOBILE    =   "user_mobile";
+    const DATA_SUBSCRIPTION_EXPIRING_AT    =   "subscription_expiring_at";
+    const DATA_SUBSCRIPTION_RENEW_URL   =   "subscription_renew_url";
 
     protected $_users;
     protected $_data;

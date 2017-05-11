@@ -17,7 +17,7 @@
                             <h4 class="text-center">My Profile</h4>
                         </section>
                     </div></div>
-                <table class=" table table-bordered table-responsive">
+                <table class=" table table-bordered table-responsive my-profile-table">
                     <tbody>
                     <tr>
                         <td>Name</td>
@@ -54,7 +54,7 @@
                             <h4 class="text-center">User Details</h4>
                         </section>
                     </div></div>
-                <table class=" table table-bordered table-responsive">
+                <table class=" table table-bordered table-responsive my-profile-table">
                     <tr>
                         <td>Revisit Interval</td>
                         <td>{{ $beyonduser->revisit_interval ? $revisitIntervals[$beyonduser->revisit_interval] : 'N/A' }}</td>

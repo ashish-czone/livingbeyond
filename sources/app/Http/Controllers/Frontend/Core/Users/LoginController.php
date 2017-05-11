@@ -29,7 +29,7 @@ class LoginController extends FrontendController
         $user = new User();
         $result = $user->login($request);
         if ($result['status'] == 'success'){
-            $redirect_url = route('myProfile');
+            $redirect_url = Session::pull('url.intended', route('myProfile'));
 
             $response = ['success' => 1, 'redirect_url' => $redirect_url];
         } else {

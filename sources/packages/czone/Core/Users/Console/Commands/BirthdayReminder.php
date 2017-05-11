@@ -19,8 +19,7 @@ class BirthdayReminder extends Command{
     public function handle(){
 
         $users = User::select('id', 'name', 'email', 'mobile', 'device_token')
-            //->whereRaw("DATE_FORMAT(date_of_birth,'%m-%d') = DATE_FORMAT(NOW(),'%m-%d')")
-            ->whereNotNull('last_logged_in')
+            ->whereRaw("DATE_FORMAT(date_of_birth,'%m-%d') = DATE_FORMAT(NOW(),'%m-%d')")
             ->get()
         ;
 

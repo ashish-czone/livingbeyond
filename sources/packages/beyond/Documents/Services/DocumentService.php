@@ -74,7 +74,9 @@
 
         public function getSupportedMediaTypes()
         {
+            // this array is getting used by vue js for identifying images
             return ['png','jpg','jpeg','gif','bmp'];
+            // GD Image only supports (jpg, jpeg, png, gif) types excluding pdf, other image file extensions may lead to errors
         }
 
         protected function getBaseQuery()
@@ -87,10 +89,11 @@
 
         public function addDocument(array $data)
         {
-            if(!empty($data['file']) && !$this->canUploadThisMedia(\Auth::id(), $data['file']))
+            if(!empty($data['file']) && !$this->canUploadThisMedia($data['owner_id'], $data['file']))
             {
                 return false;
             }
+
 
             if(!empty($data['file'])){
                 $document = Document::create($data);
@@ -133,7 +136,34 @@
                 $width = $img->width();
                 $height = $img->height();
 
-                $data = $img->text($watermark, $width/2, $height/2, function($font) {
+                $x = strlen($watermark);
+
+                $text_distancexposition =   225;
+
+                while ($x < $img->width()) {
+                    $y = 0;
+
+                    while($y < $img->height()) {
+
+                        $img->text($watermark, $x, $y, function($font) {
+                            $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
+                            $font->size(36);
+                            $font->color(array(0,0,0, 0.3));
+                            $font->align('center');
+                            $font->valign('top');
+                            $font->angle(45);
+                        });
+
+
+                        $y += 70;
+                    }
+
+                    $x += strlen($watermark)*10;
+                }
+
+                $data = $img->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
+
+               /* $data = $img->text($watermark, $width/2, $height/2, function($font) {
                             $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
                             $font->size(36);
                             $font->color(array(0,0,0, 0.3));
@@ -143,6 +173,7 @@
                         })
                         //->encode('data-url');
                         ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
+               */
             }else{
 
                 //ONLY FOR PDF
@@ -169,6 +200,8 @@
                 ->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"))
                 ->sum('media.file_size');
 
+            //dd($occupied->toSql(), $occupied->getBindings());
+
             $occupied = round(($occupied/1024)/1024, 2);
 
 
@@ -188,7 +221,9 @@
             $size   =   $this->getSizeOfUserDocuments($user_id);
             $occupied   =   $size['occupied']+round(($filesize/1024)/1024, 2);
 
-            return ($size['allowed'] > $occupied);
+            $response   =   $size['allowed'] > $occupied;
+
+            return ($response);
         }
 
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
@@ -203,11 +238,11 @@
 
                 $this->pdf->SetFont('Arial', '', 25);
                 $this->pdf->SetTextColor(0,0,0);
-                $this->pdf->SetXY(25, 135);
+                $this->pdf->SetXY(10, 10);
                 //$this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
                 $repeatText = trim($watermarkText)." ";
-                $paddedString = str_repeat($repeatText, 800/strlen($repeatText));
+                $paddedString = str_repeat($repeatText, 1000/strlen($repeatText));
                 //for($j = 1;$j <= 15; $j++){
                     $this->pdf->Write(10, $paddedString);
                 //}

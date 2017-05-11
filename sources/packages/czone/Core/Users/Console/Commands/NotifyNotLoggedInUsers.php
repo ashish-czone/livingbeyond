@@ -2,6 +2,8 @@
 
 namespace Czone\Core\Users\Console\Commands;
 
+use Czone\Core\Users\Events\LoginFinalAlertEvent;
+use Czone\Core\Users\Events\UserExpiredEvent;
 use Czone\Core\Users\Models\User;
 use Illuminate\Console\Command;
 use Czone\Core\Users\Events\NotLoggedInEvent;
@@ -26,19 +28,57 @@ class NotifyNotLoggedInUsers extends Command
 
     public function handle(){
 
-        $duration = 15;
-        $days = date('Y-m-d H:i:s', strtotime("-$duration days"));
-        $users = User::select('id', 'name', 'email', 'mobile')
-            //->where('last_logged_in', '<', $days)
-            ->whereNotNull('last_logged_in')
-            ->get()
+        $periods = [0, 2, 4, 10];
+
+        foreach ($periods as $period){
+            $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile')
+                ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
+                ->groupBy('subscriptions.user_id','users.id', 'users.name', 'users.email', 'users.mobile')
+
+                //Check here that user is actually still a valid subscriber till the date sending notification
+
+                ->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
+                ->whereRaw('DATEDIFF(NOW(), last_logged_in) = (revisit_interval+'.$period.')')
+                ->whereNotNull('revisit_interval')
+                ->whereNotNull('last_logged_in')
+                ->get()
             ;
 
-        foreach($users as $user){
+            foreach($users as $user){
 
-            event(new NotLoggedInEvent($user, [
-                NotLoggedInEvent::DATA_DURATION => $duration
-            ]));
+                event(new NotLoggedInEvent($user, [
+                    NotLoggedInEvent::DATA_DURATION => (int)$period?$period.' days':'today',
+                    NotLoggedInEvent::DATA_USER_NAME=> $user->name,
+                    'alias'=> NotLoggedInEvent::ALIAS.'_'.$period,
+                    'channels' => (int)$period>=4?['sms','mail','database']:['mail','database']
+                ]));
+
+                /*if($period == 10){
+                    //Send Epilogue -> UserExpiredEvent
+                    //Send notification to confidants, and user
+                    event(new UserExpiredEvent($user, [
+                        UserExpiredEvent::DATA_DURATION => $period,
+                        UserExpiredEvent::DATA_USER_NAME=>  $user->name
+                    ]));
+
+                }elseif($period == 4){
+                    //Send SMS reminder -> LoginFinalAlertEvent
+                    $this->info('period: '.$period.' users: '.count($users));
+                    event(new LoginFinalAlertEvent($user, [
+                        LoginFinalAlertEvent::DATA_DURATION => $period,
+                        LoginFinalAlertEvent::DATA_USER_NAME=> $user->name,
+                        LoginFinalAlertEvent::DATA_USER_MOBILE=> $user->mobile,
+                        LoginFinalAlertEvent::DATA_USER_EMAIL=> $user->email,
+                    ]));
+
+                }else{
+                    event(new NotLoggedInEvent($user, [
+                        NotLoggedInEvent::DATA_DURATION => $period,
+                        'alias'=> NotLoggedInEvent::ALIAS.'_'.(int)$period
+                    ]));
+                }*/
+            }
         }
-    }
+
+    }// end of handle method
 }

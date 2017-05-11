@@ -1,10 +1,13 @@
 <?php
 
 namespace Czone\Subscriptions;
+use Czone\Subscriptions\Events\SubscriptionExpiredEvent;
+use Czone\Subscriptions\Listeners\SubscriptionExpiredEventListener;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Subscriptions\Models\SubscriptionType;
 use Czone\Subscriptions\Policies\SubscriptionPolicy;
 use Czone\Subscriptions\Policies\SubscriptionTypePolicy;
+use Doctrine\DBAL\Events;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Event;
@@ -40,6 +43,8 @@ class SubscriptionServiceProvider extends ServiceProvider {
         Event::listen(\Czone\Subscriptions\Events\SubscriptionExpiringEvent::class,
             \Czone\Subscriptions\Listeners\SubscriptionExpiringEventListener::class
         );
+
+        Event::listen(SubscriptionExpiredEvent::class, SubscriptionExpiredEventListener::class);
 
         Gate::policy(Subscription::class, SubscriptionPolicy::class);
         Gate::policy(SubscriptionType::class, SubscriptionTypePolicy::class);

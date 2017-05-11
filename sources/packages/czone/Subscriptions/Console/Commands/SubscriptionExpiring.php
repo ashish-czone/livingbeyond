@@ -21,36 +21,31 @@ class SubscriptionExpiring extends Command{
 
     public function handle(){
 
-        $duration = 10;
-        //$days = date('Y-m-d H:i:s', strtotime("-$duration days"));
-        $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile')
-            ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
-            //->where('last_logged_in', '<', $days)
-            ->whereNotNull('last_logged_in')
-            ->get()
-        ;
-
-        foreach($users as $user){
-
-            event(new SubscriptionExpiringEvent($user, [
-                SubscriptionExpiringEvent::DATA_DURATION => $duration
-            ]));
+        $periods = [2, 5, 10];
+        foreach ($periods as $period){
+            $this->fireSubscriptionExpiringEvent($period);
         }
-        $this->verifySubscriptionExpirations();
+
     }
 
-    private function verifySubscriptionExpirations()
-    {
-        $subscribers = Subscription::select('user_id')
-                        ->where('expiring_at', '=', date('Y-m-d', strtotime('-1 day')))
+    private function fireSubscriptionExpiringEvent($duration){
 
-                        ->pluck('user_id')
-                        ->all();
+        $expiringAt = date('Y-m-d', strtotime('+'.$duration.' days', strtotime('-1 day')));
+        $users = User::select('users.id', 'users.email', 'users.name', 'users.mobile', DB::raw('MAX(subscriptions.expiring_at) as expiring_at'))
+                        ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
+                        ->groupBy('users.id', 'users.email', 'users.name', 'users.mobile')
+                        ->havingRAW("MAX(subscriptions.expiring_at) = '$expiringAt'")
+                        ->get();
 
-        UserRole::whereIn('user_id', $subscribers)
-                            ->delete();
-        File::append('/home/livingb3/public_html/cron.txt', date("H:i:s").' expiration dir\n');
-
-        //$this->line(json_encode($subscribers));
+        foreach($users as $user){
+            event(new SubscriptionExpiringEvent($user, [
+                SubscriptionExpiringEvent::DATA_DURATION => $duration,
+                SubscriptionExpiringEvent::DATA_USER_NAME=> $user->name,
+                SubscriptionExpiringEvent::DATA_USER_EMAIL=> $user->email,
+                SubscriptionExpiringEvent::DATA_USER_MOBILE=> $user->mobile,
+                SubscriptionExpiringEvent::DATA_SUBSCRIPTION_EXPIRING_AT=> date('d/m/Y', strtotime($user->expiring_at)),
+                SubscriptionExpiringEvent::DATA_SUBSCRIPTION_RENEW_URL  =>  route('subscriptions.createorrenew')
+            ]));
+        }
     }
 }

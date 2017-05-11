@@ -13,6 +13,11 @@ class HomeController extends FrontendController
         return view('theme.home');
     }
 
+    public function home()
+    {
+        return redirect()->route('home');
+    }
+
     public function showAboutUs(){
 
         return view('theme.about');

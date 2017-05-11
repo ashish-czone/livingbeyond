@@ -237,6 +237,17 @@ Vue.component('investments', {
         }, //save investment end
 
 
+        afterSaveOrUpdate: function(data){
+            if(data.filesEscaped)
+            {
+                //this.$set(this,'validationErrors', {error: ['Some files escaped due to size.']});
+                this.EventBus.$emit('flashMessage', [{
+                    text: 'Some files escaped due to size.'
+                }], 'warning');
+            }
+        },
+
+
         onFileChange:function(ind) {
 
             //only for browse image preview purpose its not attach files in form data
