@@ -74,7 +74,9 @@
 
         public function getSupportedMediaTypes()
         {
+            // this array is getting used by vue js for identifying images
             return ['png','jpg','jpeg','gif','bmp'];
+            // GD Image only supports (jpg, jpeg, png, gif) types excluding pdf, other image file extensions may lead to errors
         }
 
         protected function getBaseQuery()

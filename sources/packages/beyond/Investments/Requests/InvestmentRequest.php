@@ -10,22 +10,23 @@
         {
             return true;
         }
-
+    
         public function rules(Request $request)
         {
+
             switch($request['investment_type']) {
                 case 'bond_debenture':
                     return [
                         'bond_debenture.bond_debenture_name'   =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
-
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
+                        // GD Image only supports above file types excluding pdf, other image file extensions may lead to errors
                     ];
                 break;
 
                 case 'corporate_deposit':
                     return[
                         'corporate_deposit.corporate_name'  =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
 
                     ];
                     break;
@@ -33,7 +34,7 @@
                     return[
                         'credit_card.issuer_bank'   =>  'required',
                         'credit_card.issuer_other_bank' => $request['credit_card.issuer_bank']=='0' ? "required": "",
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                         
                     ];
                     break;
@@ -41,69 +42,69 @@
                     return[
                         'equity_shares_listed.demat_account_number' =>  'required',
                         'equity_shares_listed.demat_account_number_other' =>  $request['equity_shares_listed.demat_account_number']=='0' ? "required": "",
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
 
                     ];
                     break;
                 case 'equity_shares_unlisted':
                     return[
                         'equity_shares_unlisted.company_name'   =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'fixed_deposit':
                     return[
                         'fixed_deposit.deposit_number'   =>  'required',
                         'fixed_deposit.other_bank'  =>  $request['fixed_deposit.bank_name']=='0'?"required":"",
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'insurance_product':
                     return[
                         'insurance_product.policy_number'  =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'loan_given':
                     return[
                         'loan_given.borrower_name'  =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'loan_taken':
                     return[
                         'loan_taken.lender_name'    =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'mutual_fund':
                     return[
                         'mutual_fund.fund_house_name'   =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'nps':
                     return[
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf',
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf',
                         'nps.permanent_retirement_account_number'   =>  'required',
                     ];
                     break;
                 case 'nsc':
                     return[
                         'nsc.certificate_number'   =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'pf':
                     return[
                         'pf.holder_name'    =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 case 'other':
                     return[
                         'other.investor_name'   =>  'required',
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
 
                     ];
                     break;
@@ -112,7 +113,7 @@
                         //  RECURRING DEPOSIT
                         'recurring_deposit.deposit_number'   =>  'required',
                         'recurring_deposit.other_bank'       =>  $request['recurring_deposit.bank_name']=='0'?"required":"",
-                        'image.*'   =>  'max:2000|mimes:jpeg,jpg,png,gif,bmp,pdf'
+                        'image.*'   =>  'max:2000|mimes:jpeg, jpg, png, gif, pdf'
                     ];
                     break;
                 default:
@@ -126,7 +127,7 @@
             return [
 
                 'image.*.max'   =>  'File size should not exceed 2MB.',
-                'image.*.mimes' =>  'File extension must be jpeg, jpg, png, pdf.',
+                'image.*.mimes' =>  'File extension must be jpeg, jpg, png, gif, pdf.',
 
                 'recurring_deposit.bank_name.required'  =>  'Bank name is required.',
                 'recurring_deposit.deposit_number.required' =>  'Deposit number is required.',

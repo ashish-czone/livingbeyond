@@ -47,10 +47,10 @@ class NotifyNotLoggedInUsers extends Command
             foreach($users as $user){
 
                 event(new NotLoggedInEvent($user, [
-                    NotLoggedInEvent::DATA_DURATION => $period?$period.' days':'today',
+                    NotLoggedInEvent::DATA_DURATION => (int)$period?$period.' days':'today',
                     NotLoggedInEvent::DATA_USER_NAME=> $user->name,
                     'alias'=> NotLoggedInEvent::ALIAS.'_'.$period,
-                    'channels' => (int)$period>=4?['mail','database']:['mail','database']
+                    'channels' => (int)$period>=4?['sms','mail','database']:['mail','database']
                 ]));
 
                 /*if($period == 10){
