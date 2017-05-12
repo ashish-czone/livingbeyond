@@ -19,7 +19,7 @@ Vue.component('signup', {
                 if(response.body.success){
                     this.user = {};
                     this.registeredSuccessfully=response.body.success
-                    this.message = 'Registration successfull <a href="'+this.login_url+'">please login</a>';
+                    this.message = 'Registration successfull, A verification link has been sent to your email, please check.';
                 }else{
                     if(response.status==422){
                         this.validationErrors = response.body;
