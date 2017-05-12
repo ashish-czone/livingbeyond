@@ -52,7 +52,7 @@ class SignUpController extends FrontendController
             SignUpEmailVerificationCodeEvent::DATA_VERIFICATION_LINK => route('user.emailVerification', ['code' => $verificationCode->code])
         ]));
 
-        $response = ['message' => 'A verification link has been sent to your email, please check.'];
+        $response = ['message' => 'A verification link has been sent to your email, please check.', 'success'=>1];
 
         /*if ($success) {
             // Generate Auth token for API

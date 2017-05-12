@@ -13,8 +13,8 @@
             <section class="form-heading">
                 <h4 class="text-center">Sign Up </h4>
             </section>
-
-            <form method="POST" @submit.prevent="signup" class="form-horizontal">
+            <div v-html="message"></div>
+            <form v-if="registeredSuccessfully==0" method="POST" @submit.prevent="signup" class="form-horizontal">
                 <fieldset class="padding-fieldset form-background">
                     <div class="row">
                         <div class="col-md-offset-1 col-md-10">
@@ -84,7 +84,8 @@
 </template>
 <section id="login">
     <div class="container" id="signup-container">
-            <signup url="<?php echo route("registration.store") ?>">
+            <signup url="<?php echo route("registration.store") ?>"
+                login_url="<?php echo route('login') ?>">
             </signup>
     </div>
 </section>

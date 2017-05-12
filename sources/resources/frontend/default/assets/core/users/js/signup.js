@@ -1,13 +1,14 @@
 Vue.component('signup', {
     template: '#signup-template',
-    props: ['url'],
+    props: ['url', 'login_url'],
     data: function(){
         return{
             user: {salutation:"mr"},
             message: '',
             // array to hold form errors
             errors: [],
-            validationErrors:{}
+            validationErrors:{},
+            registeredSuccessfully:0
         }
     },
     methods: {
@@ -17,7 +18,8 @@ Vue.component('signup', {
 
                 if(response.body.success){
                     this.user = {};
-                    //this.message = 'Registration successfull please login';
+                    this.registeredSuccessfully=response.body.success
+                    this.message = 'Registration successfull <a href="'+this.login_url+'">please login</a>';
                 }else{
                     if(response.status==422){
                         this.validationErrors = response.body;
