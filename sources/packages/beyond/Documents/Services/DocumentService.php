@@ -75,7 +75,7 @@
         public function getSupportedMediaTypes()
         {
             // this array is getting used by vue js for identifying images
-            return ['png','jpg','jpeg','gif','bmp'];
+            return ['png','jpg','jpeg','gif'];
             // GD Image only supports (jpg, jpeg, png, gif) types excluding pdf, other image file extensions may lead to errors
         }
 
@@ -163,17 +163,6 @@
 
                 $data = $img->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
 
-               /* $data = $img->text($watermark, $width/2, $height/2, function($font) {
-                            $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
-                            $font->size(36);
-                            $font->color(array(0,0,0, 0.3));
-                            $font->align('center');
-                            $font->valign('top');
-                            $font->angle(45);
-                        })
-                        //->encode('data-url');
-                        ->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
-               */
             }else{
 
                 //ONLY FOR PDF
@@ -242,7 +231,7 @@
                 //$this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
                 $repeatText = trim($watermarkText)." ";
-                $paddedString = str_repeat($repeatText, 1000/strlen($repeatText));
+                $paddedString = str_repeat($repeatText, 1066/strlen($repeatText));
                 //for($j = 1;$j <= 15; $j++){
                     $this->pdf->Write(10, $paddedString);
                 //}

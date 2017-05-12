@@ -8,7 +8,7 @@
         public function rules()
         {
             return [
-                'watermark' => 'max:15'
+                //'watermark' => 'max:15'
             ];
         }
 

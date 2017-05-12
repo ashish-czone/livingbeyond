@@ -9,7 +9,7 @@
         {
             return [
                 'email'  => 'required|email',
-                'watermark' => 'max:15'
+                //'watermark' => 'max:15'
             ];
         }
 

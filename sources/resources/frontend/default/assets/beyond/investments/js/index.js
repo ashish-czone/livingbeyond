@@ -4,7 +4,7 @@ var mixins = require('../../../theme/js/mixins/mixins');
 defaultModel = function()
 {
     return {
-        file_titles:[{title:'', image:''}],
+
         delete_documents: [],
         // above obj will help to remove attached documents with investment
         notes:'',
@@ -99,6 +99,7 @@ Vue.component('investments', {
 
     data: function(){
         return{
+            file_titles:[{title:'', image:''}],
             validationErrors: {},
             laravelData: {},
             form_data: new FormData(),
@@ -162,9 +163,9 @@ Vue.component('investments', {
     },
 
     watch:{
-        'model.file_titles':function(){
-            if(!this.model.file_titles.length){
-                this.addRow('file_titles',{title:'', image:''});
+        'file_titles':function(){
+            if(!this.file_titles.length){
+               this.add_file();
             }
         },
 
@@ -176,6 +177,16 @@ Vue.component('investments', {
     },
 
     methods: {
+        add_file: function()
+        {
+            this.file_titles.push({title:'', image:''});
+        },
+
+        remove_file:function(index)
+        {
+            this.file_titles.splice(index, 1);
+        },
+
         getSrc: function(doc){
             //this method is getting used in index.php
             return this.parseJson(doc.thumbnails)?this.parseJson(doc.thumbnails).SMALL_IMAGE:doc.file_path;
@@ -224,7 +235,7 @@ Vue.component('investments', {
                     for(var i = 0; i < this.$refs.fileInput.length; i++){
                         if(this.$refs.fileInput[i].files.length){
                             formData.append('image['+i+']', this.$refs.fileInput[i].files[0]);
-                            formData.append('file_titles['+i+']', this.model.file_titles[i].title);
+                            formData.set('file_titles['+i+']', this.file_titles[i].title);
                         }
                     }
                 }
@@ -238,6 +249,8 @@ Vue.component('investments', {
 
 
         afterSaveOrUpdate: function(data){
+            this.$set(this,'file_titles', []);
+
             if(data.filesEscaped)
             {
                 //this.$set(this,'validationErrors', {error: ['Some files escaped due to size.']});
@@ -259,7 +272,7 @@ Vue.component('investments', {
                     {
                         this.createImage(this.$refs.fileInput[ind].files[0], ind);
                     }else{
-                        this.model.file_titles[ind].image=this.path+"/uploads/pdf_default.png";
+                        this.file_titles[ind].image=this.path+"/uploads/pdf_default.png";
                     }
                 }
             }
@@ -272,13 +285,13 @@ Vue.component('investments', {
             var image = new Image();
             var reader = new FileReader();
             reader.onload = (e) => {
-                this.$set(this.model.file_titles[index], 'image', e.target.result);
+                this.$set(this.file_titles[index], 'image', e.target.result);
             };
             reader.readAsDataURL(file);
         },
 
         removeImage: function (ind) {
-            this.model.file_titles[ind].image = '';
+            this.file_titles[ind].image = '';
             var imgTextboxes = document.getElementsByClassName('choose');
             for (index in imgTextboxes){
                 if(ind==index){
@@ -289,6 +302,7 @@ Vue.component('investments', {
 
         callShowPopUp: function(){
             this.modalTitle = 'Add My Finance';
+
             this.showPopUp();
         },
 
@@ -336,8 +350,6 @@ Vue.component('investments', {
         loadInvestment: function(){
 
             this.getResults();
-
-            return;
         },
 
         setFinancialAccount: function(modelObj, eve){
