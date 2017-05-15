@@ -7,7 +7,7 @@ use Intervention\Image\Facades\Image;
 
 class MediaService{
 
-    public $supportedImageTypes=['png','jpg','jpeg','gif','bmp'];
+    public $supportedImageTypes=['png','jpg','jpeg','gif'];
 
     public function addMedia(array $media, array $thumbnailConfig = null){
 
@@ -16,7 +16,7 @@ class MediaService{
         /*****
          *  SAURABH
          */
-        $filename   =   \Auth::id().'_'.time().'.'.$file->extension();
+        $filename   =  $media['created_by'].'_'.microtime().'.'.$file->extension();
         $path   =   $file->storeAs('uploads', $filename, 'public');
 
         /*****

@@ -54,12 +54,13 @@ var gridMixin = {
 
                     this.showModal = false;
                     this.reset();
-
-                    if(typeof this.afterSaveOrUpdate == 'function')
-                    {
-                        this.afterSaveOrUpdate(response.body.data);
-                    }
                 }
+
+                if(typeof this.afterSaveOrUpdate == 'function')
+                {
+                    this.afterSaveOrUpdate(response);
+                }
+
             }, (response) => {
                 //failed
                 console.log('failed => ',response);

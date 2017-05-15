@@ -107,7 +107,7 @@
                     $investment->mutual_fund()->delete();
                     break;
                 case 'credit_card':
-                    $investment->credit_card()->delte();
+                    $investment->credit_card()->delete();
                     break;
                 case 'loan_given':
                     $investment->loan_given()->delete();
@@ -353,8 +353,32 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             return $result;
         }
 
+        private function checkCanUploadAllFiles($user_id, $files)
+        {
+            $totalFileSize=0;
+            foreach ($files as $file)
+            {
+                $totalFileSize+=$file->getClientSize();
+            }
+            $userData   =   DocumentService::getSizeOfUserDocuments($user_id);
+
+            $occupied   =   $userData['occupied']+round(($totalFileSize/1024)/1024, 2);
+
+            $response   =   $userData['allowed'] > $occupied;
+
+        }
+
         public function save(array $data)
         {
+            // notify user is filesize is greater than allowed size
+            if(!empty($data['image']))
+            {
+                if(!$this->checkCanUploadAllFiles($data['user_id'], $data['image']))
+                {
+                    return false;
+                }
+            }
+
             $investment = new Investment();
             $investment->fill($data);
             $investment->save();
@@ -369,19 +393,25 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $this->saveMode($data);
             $this->saveNominee($data);
 
-            // filesescaped is getting used to notify user that some files escaped due to file size
-            $filesEscaped   =   $this->saveDocuments($data);
+
+            $this->saveDocuments($data);
 
             $data = $this->getDataByInvestmentType($investment->investment_type)->where('investments.investment_id', $investment->investment_id)->first();
-
-            $data->filesEscaped =   $filesEscaped;
-
 
             return $data;
         }
 
         public function update(int $investment_id, array $data)
         {
+            // notify user is filesize is greater than allowed size
+            if(!empty($data['image']))
+            {
+                if(!$this->checkCanUploadAllFiles($data['user_id'], $data['image']))
+                {
+                    return false;
+                }
+            }
+
             $investment = Investment::findOrFail($investment_id);
             $investment->fill($data);
             $investment->save();
@@ -396,12 +426,11 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             $this->saveNominee($data);
 
 
-// filesescaped is getting used to notify user that some files escaped due to file size
-            $filesEscaped   =   $this->saveDocuments($data);
+
+           $this->saveDocuments($data);
 
             $data = $this->getDataByInvestmentType($investment->investment_type)->where('investments.investment_id', $investment->investment_id)->first();
 
-            $data->filesEscaped =   $filesEscaped;
 
             return $data;
         }

@@ -126,12 +126,13 @@ var gridMixin = {
 
                     this$1.showModal = false;
                     this$1.reset();
-
-                    if(typeof this$1.afterSaveOrUpdate == 'function')
-                    {
-                        this$1.afterSaveOrUpdate(response.body.data);
-                    }
                 }
+
+                if(typeof this$1.afterSaveOrUpdate == 'function')
+                {
+                    this$1.afterSaveOrUpdate(response);
+                }
+
             }, function (response) {
                 //failed
                 console.log('failed => ',response);
@@ -11484,6 +11485,8 @@ Vue.component('investments', {
 
         remove_file:function(index)
         {
+            this.removeImage(index);
+            this.$refs.fileInput.splice(index, 1);
             this.file_titles.splice(index, 1);
         },
 
@@ -11539,7 +11542,7 @@ Vue.component('investments', {
                     for(var i = 0; i < this.$refs.fileInput.length; i++){
                         if(this$1.$refs.fileInput[i].files.length){
                             formData.append('image['+i+']', this$1.$refs.fileInput[i].files[0]);
-                            formData.set('file_titles['+i+']', this$1.file_titles[i].title);
+                            formData.append('file_titles['+i+']', this$1.file_titles[i].title);
                         }
                     }
                 }
@@ -11552,15 +11555,25 @@ Vue.component('investments', {
         }, //save investment end
 
 
-        afterSaveOrUpdate: function(data){
-            this.$set(this,'file_titles', []);
+        afterSaveOrUpdate: function(response){
 
-            if(data.filesEscaped)
+            if(response.body.success==1){
+                this.$set(this,'file_titles', []);
+            }
+
+            /*if(!data)
             {
                 //this.$set(this,'validationErrors', {error: ['Some files escaped due to size.']});
                 this.EventBus.$emit('flashMessage', [{
                     text: 'Some files escaped due to size.'
                 }], 'warning');
+            }*/
+
+            if(response.body.success==2 && !response.body.data)
+            {
+                this.validationErrors = {
+                    error:['Files exceeds allowed size cannot save.']
+                };
             }
         },
 
@@ -11597,9 +11610,11 @@ Vue.component('investments', {
         },
 
         removeImage: function (ind) {
+
             this.file_titles[ind].image = '';
             var imgTextboxes = document.getElementsByClassName('choose');
-            for (index in imgTextboxes){
+            for (index=0;index<imgTextboxes.length; index++){
+
                 if(ind==index){
                     imgTextboxes[index].value='';
                 }
@@ -11647,7 +11662,7 @@ Vue.component('investments', {
 
             this.$set(this.model, 'delete_documents', obj.delete_documents);
 
-            this.$set(this.model, 'file_titles', obj.file_titles );
+            this.$set(this, 'file_titles', []);
 
             this.$set(this.model, 'delete_nominees', obj.delete_nominees);
 

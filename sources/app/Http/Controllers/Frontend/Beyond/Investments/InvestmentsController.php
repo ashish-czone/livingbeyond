@@ -68,7 +68,8 @@
             $data['updated_by'] = \Auth::id();
             $data['epilogue'] = 'no';
             $data = $this->_invetmentService->save($data);
-            return response()->json(['success' => 1, 'data' => $data]);
+
+            return $data?response()->json(['success' => 1, 'data' => $data]) : response()->json(['success' => 2, 'data' => $data]);
         }
 
         public function update(Investment $investment_id, InvestmentRequest $investmentRequest)
