@@ -362,9 +362,11 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             }
             $userData   =   DocumentService::getSizeOfUserDocuments($user_id);
 
-            $occupied   =   $userData['occupied']+round(($totalFileSize/1024)/1024, 2);
+            $occupied   =   $userData['occupied']+round(($totalFileSize/1024)/1024, 1);
 
             $response   =   $userData['allowed'] > $occupied;
+
+            return $response;
 
         }
 

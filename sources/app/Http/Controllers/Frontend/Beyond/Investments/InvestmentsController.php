@@ -80,7 +80,7 @@
             $data['updated_by'] = \Auth::id();
             $data['epilogue'] = 'no';
             $result = $this->_invetmentService->update($investment_id->investment_id, $data);
-            return response()->json(['success' => 1, 'data' => $result]);
+            return $result?response()->json(['success' => 1, 'data' => $result]):response()->json(['success' => 2, 'data' => $result]);
         }
 
         public function destroy(Investment $investment_id)

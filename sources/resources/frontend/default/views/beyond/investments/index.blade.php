@@ -135,17 +135,18 @@
                                         <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
                                             <div class="input-group">
                                                 <input type="text" class="form-control" v-model="file_titles[ind].title" id="file-title" placeholder="File Title:">
-                                                <input @change="onFileChange(ind)" ref="fileInput" type="file" class="file">
+                                                <input @change="onFileChange($event, ind)" type="file" class="file">
 
                                             <span class="input-group-btn">
                                                 <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
                                                 </button>
                                             </span>
-                                                <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen">
+                                                <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen" v-model="file_titles[ind].fakepath">
 
                                               <span class="input-group-btn">
                                                   <button title="Remove File" type="button" @click="remove_file(ind)" class="btn btn-default btn-cancle-radius">
                                                       <i class="fa fa-minus"></i>
+
                                                   </button>
                                               </span>
 

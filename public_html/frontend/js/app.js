@@ -11398,7 +11398,7 @@ Vue.component('investments', {
 
     data: function(){
         return{
-            file_titles:[{title:'', image:''}],
+            file_titles:[{title:'', image:'', fakepath:'', file:null}],
             validationErrors: {},
             laravelData: {},
             form_data: new FormData(),
@@ -11480,15 +11480,54 @@ Vue.component('investments', {
     methods: {
         add_file: function()
         {
-            this.file_titles.push({title:'', image:''});
+            this.file_titles.push({title:'', image:'', fakepath:'', file:null});
         },
 
         remove_file:function(index)
         {
-            this.removeImage(index);
-            this.$refs.fileInput.splice(index, 1);
             this.file_titles.splice(index, 1);
         },
+
+        onFileChange:function(eve, ind) {
+
+            var files = eve.target.files || eve.dataTransfer.files;
+            if (!files.length)
+                return;
+
+
+            if(files[0].type.match('image.*'))
+            {
+                this.createImage(files[0], ind);
+            }else{
+                this.file_titles[ind].image=this.path+"/uploads/pdf_default.png";
+            }
+
+            this.file_titles[ind].fakepath=files[0].name;
+            this.file_titles[ind].file=files[0];
+
+        },// end of on file change method
+
+        createImage:function(file, index) {
+            var this$1 = this;
+
+            //console.log(file, index);
+            var image = new Image();
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                this$1.$set(this$1.file_titles[index], 'image', e.target.result);
+            };
+            reader.readAsDataURL(file);
+        },
+
+        /*removeImage: function (ind) {
+            var imgTextboxes = document.getElementsByClassName('choose');
+            for (index=0;index<imgTextboxes.length; index++){
+
+                if(ind==index){
+                    imgTextboxes[index].value='';
+                }
+            }
+        },*/
 
         getSrc: function(doc){
             //this method is getting used in index.php
@@ -11527,6 +11566,7 @@ Vue.component('investments', {
         saveInvestment: function(investment_id){
             var this$1 = this;
 
+
             // WORKS FOR SAVE AND UPDATE BOTH
             this.validationErrors={};
             this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name'));
@@ -11537,13 +11577,12 @@ Vue.component('investments', {
 
                 var formData = this.toFormData(this.model);
 
-                if(this.$refs.fileInput)
+                for(i in this.file_titles)
                 {
-                    for(var i = 0; i < this.$refs.fileInput.length; i++){
-                        if(this$1.$refs.fileInput[i].files.length){
-                            formData.append('image['+i+']', this$1.$refs.fileInput[i].files[0]);
-                            formData.append('file_titles['+i+']', this$1.file_titles[i].title);
-                        }
+                    if(this$1.file_titles[i].file)
+                    {
+                        formData.append('image['+i+']', this$1.file_titles[i].file);
+                        formData.append('file_titles['+i+']', this$1.file_titles[i].title);
                     }
                 }
 
@@ -11577,53 +11616,9 @@ Vue.component('investments', {
             }
         },
 
-
-        onFileChange:function(ind) {
-
-            //only for browse image preview purpose its not attach files in form data
-            if(this.$refs.fileInput)
-            {
-                //console.log(this.$refs.fileInput[i].files);
-                if(this.$refs.fileInput[ind].files.length){
-                    if(this.$refs.fileInput[ind].files[0].type.match('image.*'))
-                    {
-                        this.createImage(this.$refs.fileInput[ind].files[0], ind);
-                    }else{
-                        this.file_titles[ind].image=this.path+"/uploads/pdf_default.png";
-                    }
-                }
-            }
-
-
-        },// end of on file change method
-
-        createImage:function(file, index) {
-            var this$1 = this;
-
-            //console.log(file, index);
-            var image = new Image();
-            var reader = new FileReader();
-            reader.onload = function (e) {
-                this$1.$set(this$1.file_titles[index], 'image', e.target.result);
-            };
-            reader.readAsDataURL(file);
-        },
-
-        removeImage: function (ind) {
-
-            this.file_titles[ind].image = '';
-            var imgTextboxes = document.getElementsByClassName('choose');
-            for (index=0;index<imgTextboxes.length; index++){
-
-                if(ind==index){
-                    imgTextboxes[index].value='';
-                }
-            }
-        },
-
         callShowPopUp: function(){
+            this.file_titles=[];
             this.modalTitle = 'Add My Finance';
-
             this.showPopUp();
         },
 

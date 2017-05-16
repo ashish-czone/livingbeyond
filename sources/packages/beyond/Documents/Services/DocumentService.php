@@ -189,10 +189,7 @@
                 ->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"))
                 ->sum('media.file_size');
 
-            //dd($occupied->toSql(), $occupied->getBindings());
-
-            $occupied = round(($occupied/1024)/1024, 2);
-
+            $occupied = round(($occupied/1024)/1024, 1);
 
             return  ['occupied' =>  $occupied,
                         'allowed' => config('document_config.user_allowed_file_size'),
