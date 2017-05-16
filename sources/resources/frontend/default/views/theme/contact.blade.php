@@ -29,35 +29,35 @@
                     <form id="contact" @submit.prevent="sendIt" method="post" class="form-horizontal" role="form">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label class="control-label col-xs-12 col-md-3" for="name">
+                                <label class="control-label col-xs-12 col-md-4" for="name">
                                     Name:
                                 </label>
-                                <div class="col-xs-12 col-md-9">
+                                <div class="col-xs-12 col-md-8">
                                     <input autofocus class="form-control" id="name" v-model.trim="info.name" placeholder="Name:" type="text" required />
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-xs-12 col-md-3" for="email">
+                                <label class="control-label col-xs-12 col-md-4" for="email">
                                     Email:
                                 </label>
-                                <div class="col-xs-12 col-md-9">
+                                <div class="col-xs-12 col-md-8">
                                     <input class="form-control" id="email" v-model.trim="info.email" placeholder="Email:" type="email" required />
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="control-label col-xs-12 col-md-3" for="phone">
+                                <label class="control-label col-xs-12 col-md-4" for="phone">
                                     Phone No.:
                                 </label>
-                                <div class="col-xs-12 col-md-9">
+                                <div class="col-xs-12 col-md-8">
                                     <input class="form-control" id="phone" v-model.trim="info.phone" placeholder="Phone No.:" type="text" required />
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-xs-12 col-md-3" for="type">
+                                <label class="control-label col-xs-12 col-md-4" for="type">
                                     Communication Type:
                                 </label>
-                                <div class="col-xs-12 col-md-9">
+                                <div class="col-xs-12 col-md-8">
                                     <select v-model.trim="info.communicationtype" class="form-control" id="type">
                                         <option value="">Select Type</option>
                                         <option value="Feedback">Feedback</option>
@@ -69,10 +69,10 @@
                             </div>
 
                             <div class="form-group">
-                                <label class="control-label col-xs-12 col-md-3" for="address">
+                                <label class="control-label col-xs-12 col-md-4" for="address">
                                     Address:
                                 </label>
-                                <div class="col-xs-12 col-md-9">
+                                <div class="col-xs-12 col-md-8">
                                     <input class="form-control" id="address" v-model.trim="info.address" placeholder="Address:" type="text" />
                                 </div>
                             </div>
