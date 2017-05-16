@@ -52,6 +52,22 @@
                                     <input class="form-control" id="phone" v-model.trim="info.phone" placeholder="Phone No.:" type="text" required />
                                 </div>
                             </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-xs-12 col-md-3" for="type">
+                                    Communication Type:
+                                </label>
+                                <div class="col-xs-12 col-md-9">
+                                    <select v-model.trim="info.communicationtype" class="form-control" id="type">
+                                        <option value="">Select Type</option>
+                                        <option value="Feedback">Feedback</option>
+                                        <option value="Service Issue">Grievance/Service Issue</option>
+                                        <option value="Feature Request">Feature Request</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                </div>
+                            </div>
+
                             <div class="form-group">
                                 <label class="control-label col-xs-12 col-md-3" for="address">
                                     Address:

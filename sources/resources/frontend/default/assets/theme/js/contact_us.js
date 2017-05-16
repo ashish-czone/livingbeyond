@@ -4,7 +4,9 @@ Vue.component('contact-us', {
     props: ['url'],
     data: function(){
         return {
-            info:{},
+            info:{
+                communicationtype:''
+            },
             validationErrors:{}
         }
     },
@@ -17,8 +19,7 @@ Vue.component('contact-us', {
                 // success
                 if(response.body.success)
                 {
-                    this.$set(this, 'info', {});
-                    console.log('info empty');
+                    this.$set(this, 'info', {communicationtype:''});
                 }
             }, (response)=>{
                 // failed

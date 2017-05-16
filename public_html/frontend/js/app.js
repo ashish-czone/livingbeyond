@@ -12490,7 +12490,9 @@ Vue.component('contact-us', {
     props: ['url'],
     data: function(){
         return {
-            info:{},
+            info:{
+                communicationtype:''
+            },
             validationErrors:{}
         }
     },
@@ -12505,8 +12507,7 @@ Vue.component('contact-us', {
                 // success
                 if(response.body.success)
                 {
-                    this$1.$set(this$1, 'info', {});
-                    console.log('info empty');
+                    this$1.$set(this$1, 'info', {communicationtype:''});
                 }
             }, function (response){
                 // failed
