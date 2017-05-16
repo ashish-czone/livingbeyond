@@ -5,12 +5,11 @@
 <p>Name: {{ $name }}</p>
 <p>Email: {{ $email }}</p>
 <p>Phone: {{ $phone }}</p>
-<?php if(isset($address)){?>
-<p>Address: {{ $address }}</p>
-<?php } ?>
-<?php if(isset($msg)){?>
-<p>Message: {{ $msg }}</p>
-<?php } ?>
+
+<p>Address: <?php echo isset($address)?$address:'' ?></p>
+
+<p>Message: <?php echo isset($msg)?$msg:'' ?></p>
+
 
 
 
