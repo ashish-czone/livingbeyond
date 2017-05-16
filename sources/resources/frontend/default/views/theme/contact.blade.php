@@ -102,7 +102,6 @@
                 </div>
             </div>
         </div>
-
     </section>
 </template>
     <section>
