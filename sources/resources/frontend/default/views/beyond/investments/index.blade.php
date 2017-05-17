@@ -141,7 +141,7 @@
                                                 <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
                                                 </button>
                                             </span>
-                                                <input type="text" class="form-control form-image choose" disabled placeholder="No File Chosen" v-model="file_titles[ind].fakepath">
+                                                <input type="text" class="form-control form-image" disabled placeholder="No File Chosen" v-model="file_titles[ind].fakepath">
 
                                               <span class="input-group-btn">
                                                   <button title="Remove File" type="button" @click="remove_file(ind)" class="btn btn-default btn-cancle-radius">

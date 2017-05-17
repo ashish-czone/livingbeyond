@@ -56,10 +56,10 @@ class UserService extends \Czone\Core\Users\Services\UserService
             foreach($keepChildren as $data)
             {
                 if(isset($data['children_id'])){
-                    $confidant = Children::where('user_id', $userId)
+                    $child = Children::where('user_id', $userId)
                         ->where('children_id', $data['children_id'])
                         ->firstOrFail();
-                    $confidant->update($data);
+                    $child->update($data);
                 }else{
                     // Add Children
                     $this->_childrenService->addChild($data);
@@ -90,10 +90,14 @@ class UserService extends \Czone\Core\Users\Services\UserService
                                     ->where('confidant_id', $data['confidant_id'])
                                     ->firstOrFail();
                     $confidant->update($data);
+
                 }else{
                     // Add
-                    $this->_confidantService->addConfidant($data);
-                    $this->sendMail('beyond.users.mail_add_confidant', ['email'=>$data['email']]);
+                    $confidant  =   $this->_confidantService->addConfidant($data);
+                }
+                // send mail to confidant if notify confidant is yes
+                if($confidant->notify_confidant=='yes' && $confidant->email){
+                    $this->sendMail('beyond.users.mail_add_confidant', ['email'=>$confidant->email]);
                 }
             }
         }
@@ -103,14 +107,15 @@ class UserService extends \Czone\Core\Users\Services\UserService
         {
             foreach ($deleteConfidantIds as $confidantId)
             {
-                $tmp=Confidant::where('confidant_id', $confidantId)
+                $confidant  =   Confidant::where('confidant_id', $confidantId)
                     ->where('user_id', $userId)->first();
 
-                $this->sendMail('beyond.users.mail_remove_confidant', ['email'=>$tmp->email]);
+                // send mail to confidant if notify confidant is yes
+                if($confidant->notify_confidant=='yes' && $confidant->email){
+                    $this->sendMail('beyond.users.mail_remove_confidant', ['email'=>$confidant->email]);
+                }
 
-                Confidant::where('confidant_id', $confidantId)
-                    ->where('user_id', $userId)
-                    ->delete();
+                $confidant->delete();
             }
         }
     }

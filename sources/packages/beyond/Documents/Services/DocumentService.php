@@ -168,6 +168,7 @@
                 //ONLY FOR PDF
 
                 if($ext->extension=='pdf'){
+
                     $this->addWatermarkToPdf($watermark, storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path),storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
 
                     $data = new \stdClass();
@@ -179,6 +180,7 @@
                 }
             }
             $data->url  =   asset('storage'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR.$data->basename);
+
             return $data;
         }
 
@@ -205,7 +207,7 @@
             $filesize = $file->getClientSize();
 
             $size   =   $this->getSizeOfUserDocuments($user_id);
-            $occupied   =   $size['occupied']+round(($filesize/1024)/1024, 2);
+            $occupied   =   $size['occupied']+round(($filesize/1024)/1024, 1);
 
             $response   =   $size['allowed'] > $occupied;
 
@@ -228,7 +230,8 @@
                 //$this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
                 $repeatText = trim($watermarkText)." ";
-                $paddedString = str_repeat($repeatText, 1066/strlen($repeatText));
+                $paddedString = str_repeat($repeatText, (1664/(strlen($repeatText))));
+                //$tst=strlen($paddedString);
                 //for($j = 1;$j <= 15; $j++){
                     $this->pdf->Write(10, $paddedString);
                 //}

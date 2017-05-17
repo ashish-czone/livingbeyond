@@ -69,7 +69,7 @@
                             </div>
                             <div v-if="previewImage">
                                 <img width="85" v-bind:src="previewImage">
-                                <button type="button" @click="removeImage">x</button>
+                                <button type="button" @click="removeImage($event,0)">x</button>
                             </div>
                         </div>
                     </div>

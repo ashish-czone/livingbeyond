@@ -47,35 +47,43 @@ class DocumentsController extends FrontendController
 
     public function share(Media $media, ShareRequest $request)
     {
-        Mail::send('beyond.documents.mail', [], function($message) {
-            $data   =   Request::all();
-            $attachment = $this->_documentService->addWatermarkToMedia($data['media_id'], $data['watermark']);
+        try{
+            Mail::send('beyond.documents.mail', [], function($message) {
+                $data   =   Request::all();
+                $attachment = $this->_documentService->addWatermarkToMedia($data['media_id'], $data['watermark']);
 
-            $message->to($data['email'], Null)
+                $message->to($data['email'], Null)
                     ->subject('Document Share');
-           $message->attach($attachment->dirname.DIRECTORY_SEPARATOR.$attachment->basename, [
-               'mime' => $attachment->mime,
-               'name'   => $attachment->basename
-           ]);
+                $message->attach($attachment->dirname.DIRECTORY_SEPARATOR.$attachment->basename, [
+                    'mime' => $attachment->mime,
+                    'name'   => $attachment->basename
+                ]);
 
-            $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
-        });
+                $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
+            });
+        }
+        catch (\Exception $exception){
+            return response()->json(['success' => 0, 'message'  =>  [$exception->getMessage()]]);
+        }
+
 
         return response()->json(['success' => 1]);
     }
 
     public function download(Media $media, DownloadRequest $request)
     {
-
-        if($request->input('path')){
-            return response()->download($request->input('path'));
-        }else{
-            $watermark = $request->input('watermark');
-            $attachment = $this->_documentService->addWatermarkToMedia($media->id, $watermark);
-            $attachment->encoded='';
-            return response()->json(['success' => 1,'attachment' => $attachment]);
+        try{
+            if($request->input('path')){
+                return response()->download($request->input('path'));
+            }else{
+                $watermark = $request->input('watermark');
+                $attachment = $this->_documentService->addWatermarkToMedia($media->id, $watermark);
+                $attachment->encoded='';
+                return response()->json(['success' => 1,'attachment' => $attachment]);
+            }
+        }catch (\Exception $exception){
+            return response()->json(['success' => 0, 'message'  =>  [$exception->getMessage()]]);
         }
-
     }
 
     public function downloadFile(){

@@ -119,9 +119,9 @@
         file.trigger('click');
     });
 
-    /*$(document).on('change', '.file', function(){
+    $(document).on('change', '.file', function(){
         $(this).parent().find('.choose').val($(this).val().replace(/C:\\fakepath\\/i, ''));
-    });*/
+    });
 
 </script>
 </div>

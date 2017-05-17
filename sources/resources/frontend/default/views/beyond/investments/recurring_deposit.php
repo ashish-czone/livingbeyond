@@ -103,7 +103,7 @@
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type">
                         <option value="">Select Type</option>
-                        <option value="financial_account">Bank Locker</option>
+                        <option value="financial_account">Locker/Vault</option>
                         <option value="consultant">Service Provider Personnels</option>
                         <option value="stored_other">Other</option>
                     </select>

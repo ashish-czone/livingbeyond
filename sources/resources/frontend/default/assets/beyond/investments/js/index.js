@@ -304,7 +304,7 @@ Vue.component('investments', {
             if(response.body.success==2 && !response.body.data)
             {
                 this.validationErrors = {
-                    error:['Files exceeds allowed size cannot save.']
+                    error:['Files are too large please check your storage space or contact admin !.']
                 };
             }
         },

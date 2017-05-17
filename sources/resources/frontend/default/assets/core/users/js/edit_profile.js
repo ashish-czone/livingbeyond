@@ -70,13 +70,12 @@ Vue.component('editprofile', {
             reader.readAsDataURL(file);
         },
 
-        removeImage: function (e) {
+        removeImage: function (eve, index) {
             this.previewImage = '';
             this.formData.delete('imgfile');
             var imgTextboxes = document.getElementsByClassName('choose');
-            for (index in imgTextboxes){
-                imgTextboxes[index].value='';
-            }
+            imgTextboxes[index].value='';
+
         },
     }
 });

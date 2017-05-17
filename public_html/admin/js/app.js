@@ -5416,7 +5416,7 @@ Vue.http.interceptors.push(function(request, next) {
             // IF SUCCESS == 0
 
             this.EventBus.$emit('flashMessage', [{
-                text: response.body.message ?  response.body.message[0] : ''
+                text: response.body.message ?  response.body.message[0] : 'Some thing went wrong'
             }], 'danger');
 
         } else if(response.body.message){
