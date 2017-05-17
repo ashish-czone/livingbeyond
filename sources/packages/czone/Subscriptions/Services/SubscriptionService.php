@@ -29,6 +29,8 @@ class SubscriptionService{
         return $result;
     }
 
+
+
     public function getSubscriptions(array $criteria = []){
 
         $query = $this->getBaseQuery();
