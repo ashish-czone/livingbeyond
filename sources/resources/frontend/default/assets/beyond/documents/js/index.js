@@ -1,10 +1,6 @@
-import PulseLoader from 'vue-spinner/src/PulseLoader.vue'
+
 Vue.component('documents', {
         template:'#documents-template',
-
-        components: {
-            'PulseLoader': PulseLoader
-        },
 
         props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'investmentsDocType'],
         data: function(){
@@ -23,9 +19,9 @@ Vue.component('documents', {
                 documents: [],
                 validationErrors: {},
                 document_download_url:'#'
-
             };
         },
+
         created: function(){
             //console.log(this.path);
             //console.log(this.documents);
@@ -216,10 +212,11 @@ Vue.component('documents', {
                         this.formData.append(i, this.document[i]);
                 }
 
-                url = id ? this.routeUrl(this.updateUrl, {DOCUMENT: id}) : this.saveUrl;
+                var url = id ? this.routeUrl(this.updateUrl, {DOCUMENT: id}) : this.saveUrl;
+
 
                 this.$http.post(url,this.formData).then(function(response){
-                    console.log('success: ',response);
+                    //console.log('success: ',response);
                     //  SUCCESS
 
                     if(response.body.success==1)

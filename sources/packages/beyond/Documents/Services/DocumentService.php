@@ -227,10 +227,11 @@
                 $this->pdf->SetFont('Arial', '', 25);
                 $this->pdf->SetTextColor(0,0,0);
                 $this->pdf->SetXY(10, 10);
+                $this->pdf->SetAutoPageBreak(false);
                 //$this->pdf->Rotate(55);
                 $this->pdf->SetAlpha(.1);
                 $repeatText = trim($watermarkText)." ";
-                $paddedString = str_repeat($repeatText, (1664/(strlen($repeatText))));
+                $paddedString = str_repeat($repeatText, 2000);
                 //$tst=strlen($paddedString);
                 //for($j = 1;$j <= 15; $j++){
                     $this->pdf->Write(10, $paddedString);
