@@ -138,7 +138,7 @@
 
                 $x = strlen($watermark);
 
-                $text_distancexposition =   225;
+                $text_distancexposition =   100;
 
                 while ($x < $img->width()) {
                     $y = 0;
@@ -155,10 +155,10 @@
                         });
 
 
-                        $y += 70;
+                        $y += 100;
                     }
 
-                    $x += strlen($watermark)*10;
+                    $x += strlen($watermark)*25;
                 }
 
                 $data = $img->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);

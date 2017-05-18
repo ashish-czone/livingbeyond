@@ -51,7 +51,9 @@ class EpilogueController extends FrontendController
         }
 
 
-        //return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations'));
+        return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations'));
+
+        dd();
 
         if(!Storage::exists('/public/epilogue/'.$user->id)) {
             Storage::makeDirectory('/public/epilogue/'.$user->id);

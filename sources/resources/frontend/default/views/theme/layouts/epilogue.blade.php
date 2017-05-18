@@ -66,7 +66,7 @@ $tableHeaders   = array(
     @foreach ($documents as $document)
     <tr>
         <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $document->title }}</a></td>
+        <td><a href="#doc_<?php echo base64_encode($document->id) ?>">{{ $document->title }}</a></td>
         <td><?php
 
             $meta   =   json_decode($document->meta_data);
@@ -158,38 +158,40 @@ $tableHeaders   = array(
 @endforeach
 @endif
 
-<!--
+
 
 @if (count($documents))
 <br/>--------------DOCUMENTS----------------<br/>
 @foreach ($documents as $document)
-<table class="table table-bordered table-responsive" id="doc_<?php //echo base64_encode($document->document_id) ?>">
-    <tr>
-        <th>Type</th>
-        <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-    </tr>
-    <tr>
-        <th>Title</th>
-        <td>{{ $document->title }}</td>
-    </tr>
-    <tr>
-        <th>Image</th>
-        <td><?php
-           //$meta   =   json_decode($document->meta_data);
-            //if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */*/*/?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php //}else{?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php //} ?></td>
+<a name="doc_<?php echo base64_encode($document->document_id) ?>">
+    <table class="table table-bordered table-responsive" id="doc_<?php echo base64_encode($document->document_id) ?>">
+        <tr>
+            <th>Type</th>
+            <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
         </tr>
-    <tr>
-        <th>Epilogue</th>
-        <td>{{ucfirst($document->epilogue)}}</td>
-    </tr>
-</table>
+        <tr>
+            <th>Title</th>
+            <td>{{ $document->title }}</td>
+        </tr>
+        <tr>
+            <th>Image</th>
+            <td><?php
+                $meta   =   json_decode($document->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); ?>
+                    <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                    <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+                <?php } ?></td>
+        </tr>
+        <tr>
+            <th>Epilogue</th>
+            <td>{{ucfirst($document->epilogue)}}</td>
+        </tr>
+    </table>
+</a>
 @endforeach
 @endif
 
-
+<!--
 
 @if (count($consultants))
 <br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>
