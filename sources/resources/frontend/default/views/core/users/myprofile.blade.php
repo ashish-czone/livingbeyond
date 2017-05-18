@@ -110,20 +110,20 @@
                             ?>
                         </td>
                     </tr>
-                    <tr>
+                    <!--<tr>
                         <td>Delivery Of Information Post Death</td>
                         <td>
-                            <?php if($beyonduser->deliver_info_post_death){?>
+                            <?php /*if($beyonduser->deliver_info_post_death){*/?>
                             {{ $beyonduser->deliver_info_post_death=='Document_send_via_mail'?'Complete File Be Sent To The Confidants Over Mail':'' }}
                             {{ $beyonduser->deliver_info_post_death=='Link_send_for_temp_access'?'Link To Be Sent To Confidants Over Mail - To Access Through A Temporay Login':'' }}
 
-                            <?php }else{
+                            <?php /*}else{
 
                                 echo "N/A";
 
-                                 } ?>
+                                 } */?>
                         </td>
-                    </tr>
+                    </tr>-->
                     <tr>
                         <td colspan="2" class="border-none"><a href="{!! route('user.index') !!}" class="btn btn-default pull-left">Update Details</a></td>
 

@@ -207,7 +207,7 @@
 
                         <div class="row">
                             <div class="col-md-12">
-                                <div class="text-center"><h4 class="heading"> Delivery Of Information Post Death</h4></div>
+                                <!--<div class="text-center"><h4 class="heading"> Delivery Of Information Post Death</h4></div>
                                 <div class=" col-md-offset-2 col-md-10">
                                     <div class="form-group">
                                         <div class="radio">
@@ -228,13 +228,14 @@
                                         </div>
 
                                     </div>
-                                    <div class="form-group">
-                                        <div class="col-md-3 nopadding">
-                                            <button type="submit" class="btn btn-default btn-flat js-submit margint-top">Submit</button>
-                                        </div>
+
+
+
+                                </div>-->
+                                <div class="form-group">
+                                    <div class="col-md-3 nopadding">
+                                        <button type="submit" class="btn btn-default btn-flat js-submit margint-top">Submit</button>
                                     </div>
-
-
                                 </div>
                             </div>
                         </div>
