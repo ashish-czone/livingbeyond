@@ -1,5 +1,10 @@
+import PulseLoader from 'vue-spinner/src/PulseLoader.vue'
 Vue.component('documents', {
         template:'#documents-template',
+
+        components: {
+            'PulseLoader': PulseLoader
+        },
 
         props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'investmentsDocType'],
         data: function(){

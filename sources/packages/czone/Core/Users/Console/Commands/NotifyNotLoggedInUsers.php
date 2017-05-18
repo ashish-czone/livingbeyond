@@ -31,7 +31,7 @@ class NotifyNotLoggedInUsers extends Command
         $periods = [0, 2, 4, 10];
 
         foreach ($periods as $period){
-            $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.last_logged_in', 'users.next_login', 'subscriptions.expiring_at')
+            $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.last_logged_in')
                 ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
                 ->groupBy('subscriptions.user_id','users.id', 'users.name', 'users.email', 'users.mobile')
 
@@ -39,9 +39,7 @@ class NotifyNotLoggedInUsers extends Command
 
                 ->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
                // ->orHavingRaw("MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, INTERVAL revisit_interval+$period day)")
-                //->havingRaw('DATEDIFF(NOW(), (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, revisit_interval) THEN MAX(subscriptions.expiring_at) ELSE last_logged_in END )) = (revisit_interval+'.$period.')')
-
-                ->havingRaw('DATEDIFF(NOW(), (CASE WHEN MAX(subscriptions.expiring_at) < users.next_login THEN MAX(subscriptions.expiring_at) ELSE users.next_login END )) = '.$period)
+                ->havingRaw('DATEDIFF(NOW(), (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, revisit_interval) THEN MAX(subscriptions.expiring_at) ELSE DATE_ADD(last_logged_in, revisit_interval) END )) = '.$period)
 
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')

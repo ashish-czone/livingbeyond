@@ -80,8 +80,12 @@ Vue.http.interceptors.push(function(request, next) {
     // modify request
     //request.method = 'POST';
 
+    console.log('show loading');
+
     // continue to next interceptor
     next(function(response) {
+
+        console.log('hide loading');
 
         // modify response
         if(response.status==422){
