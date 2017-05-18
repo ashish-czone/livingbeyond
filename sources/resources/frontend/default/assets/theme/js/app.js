@@ -42,12 +42,12 @@ require('../../beyond/investments/js/index');
 require('../../core/notifications/js/index');
 require('../../theme/js/contact_us');
 
+PulseLoader = require('vue-spinner/src/PulseLoader.vue');
 
 new Vue({
     el: '#globalmsg'
 });
 
-var PulseLoader = require('vue-spinner/src/PulseLoader.vue');
 
 //
 // Vue.component('todo-item', {

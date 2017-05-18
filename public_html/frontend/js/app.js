@@ -10863,9 +10863,10 @@ methods: {
 
 Vue.component('documents', {
         template:'#documents-template',
-    components: {
-        'PulseLoader': __WEBPACK_IMPORTED_MODULE_0_vue_spinner_src_PulseLoader_vue___default.a
-    },
+
+        components: {
+            'PulseLoader': __WEBPACK_IMPORTED_MODULE_0_vue_spinner_src_PulseLoader_vue___default.a
+        },
 
         props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'investmentsDocType'],
         data: function(){
@@ -22201,8 +22202,12 @@ Vue.http.interceptors.push(function(request, next) {
     // modify request
     //request.method = 'POST';
 
+    console.log('show loading');
+
     // continue to next interceptor
     next(function(response) {
+
+        console.log('hide loading');
 
         // modify response
         if(response.status==422){
@@ -53786,12 +53791,12 @@ __webpack_require__(9);
 __webpack_require__(12);
 __webpack_require__(23);
 
+PulseLoader = __webpack_require__(1);
 
 new Vue({
     el: '#globalmsg'
 });
 
-var PulseLoader = __webpack_require__(1);
 
 //
 // Vue.component('todo-item', {
