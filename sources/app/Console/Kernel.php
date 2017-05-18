@@ -3,6 +3,8 @@
 namespace App\Console;
 
 use Beyond\Documents\Console\Commands\RemoveWatermarksDir;
+use Czone\Core\Users\Console\Commands\BirthdayReminder;
+use Czone\Core\Users\Console\Commands\NotifyNotLoggedInUsers;
 use Czone\Subscriptions\Console\Commands\SubscriptionExpired;
 use Czone\Subscriptions\Console\Commands\SubscriptionExpiring;
 use Illuminate\Console\Scheduling\Schedule;
