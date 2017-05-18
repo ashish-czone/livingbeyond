@@ -18,7 +18,7 @@ Vue.component('modal', {
         closePopUp: function () {
             this.$emit('closepopup')
         }
-    }
+    },
 })
 
 Vue.component('datepicker', require('vuejs-datepicker'))
@@ -42,7 +42,9 @@ require('../../beyond/investments/js/index');
 require('../../core/notifications/js/index');
 require('../../theme/js/contact_us');
 
-PulseLoader = require('vue-spinner/src/PulseLoader.vue');
+
+
+//PulseLoader = require('vue-spinner/src/PulseLoader.vue');
 
 new Vue({
     el: '#globalmsg'

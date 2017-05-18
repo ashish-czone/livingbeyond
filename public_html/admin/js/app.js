@@ -5392,12 +5392,16 @@ Vue.http.interceptors.push(function(request, next) {
     // modify request
     //request.method = 'POST';
 
-    console.log('show loading');
+
+    this.EventBus.$emit('flashMessage', [{
+        text: 'Loading please wait...'
+    }], 'warning');
 
     // continue to next interceptor
     next(function(response) {
 
-        console.log('hide loading');
+
+        this.EventBus.$emit('flashMessage');
 
         // modify response
         if(response.status==422){

@@ -176,7 +176,7 @@
                                 <button class="btn btn-default cancle-button" @click.prevent="showModal = false"> Cancel</button>
                             </div>
                         </div>
-                        <!--<pulse-loader :loading="loading" :color="color" :size="size"></pulse-loader>-->
+                        <!--<pulse-loader :loading="true"></pulse-loader>-->
                     </form>
 
                     <div class="col-md-12">
@@ -269,10 +269,7 @@
 
     // create a root instance
     new Vue({
-        el: '#document-grid1',
-        components: {
-            'PulseLoader': PulseLoader
-        }
+        el: '#document-grid1'
     })
 </script>
 
