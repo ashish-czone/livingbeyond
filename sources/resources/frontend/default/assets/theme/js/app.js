@@ -47,6 +47,8 @@ new Vue({
     el: '#globalmsg'
 });
 
+var PulseLoader = require('vue-spinner/src/PulseLoader.vue');
+
 //
 // Vue.component('todo-item', {
 //     template: '<li>This is a todo</li>'

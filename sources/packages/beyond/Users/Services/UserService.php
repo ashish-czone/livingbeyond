@@ -39,9 +39,9 @@ class UserService extends \Czone\Core\Users\Services\UserService
 
     public function addPostSubscriptionInfo($data)
     {
-        $currentdatetime    =   new \DateTime();
+        //$currentdatetime    =   new \DateTime();
         $user = User::findOrFail($data['id']);
-        $user->next_login   =   $data['revisit_interval']?$currentdatetime->modify('+'.$data['revisit_interval'].' day'):NULL;
+        //$user->next_login   =   $data['revisit_interval']?$currentdatetime->modify('+'.$data['revisit_interval'].' day'):NULL;
         $user->fill($data);
         $user->save();
 
