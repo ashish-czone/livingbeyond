@@ -46,11 +46,11 @@
     <div class="form-group">
         <label class="control-label col-md-3" for="accumulated">Accumulated Balance</label>
         <div class="col-xm-12 col-sm-12 col-md-9">
-            <div class="col-xs-12 col-sm-10 col-md-3 nopadding">
+            <div class="col-xs-12 col-sm-10 col-md-4 nopadding">
                 <input type="text" class="form-control form-add" v-model="model.pf.accumulated_balance" id="accumulated" placeholder="Accumulated Balance">
             </div>
-            <div class="col-xs-12 col-sm-2 col-md-3">
-                As On Date
+            <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
+                <span class="as-on-date">As On Date</span>
             </div>
             <div class="col-xs-12 col-sm-2 col-md-6 nopadding">
                 <datepicker input-class="form-control" placeholder="Select Date" format="dd/MM/yyyy" v-model="model.pf.as_on_date"></datepicker>

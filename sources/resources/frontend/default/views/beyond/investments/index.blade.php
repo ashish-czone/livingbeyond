@@ -160,8 +160,8 @@
                                          </span>
                                         </div>
 
-                                        <div v-if="file_titles[ind].image">
-                                            <img width="85" v-bind:src="file_titles[ind].image">
+                                        <div v-if="file_titles[ind].image" class="col-xs-12 col-sm-12 col-md-12 nopadding img-top">
+                                            <img width="85" v-bind:src="file_titles[ind].image" class="img-thumbnail">
                                         </div>
                                     </div>
                                 </div>

@@ -24651,6 +24651,16 @@ table th {
   }
 }
 
+.img-top {
+  margin-top: 15px;
+}
+
+.as-on-date {
+  display: block;
+  line-height: 40px;
+  text-align: center;
+}
+
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }
