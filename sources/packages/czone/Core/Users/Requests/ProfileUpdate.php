@@ -12,7 +12,7 @@ class ProfileUpdate extends FormRequest{
             'name'  =>  'required|min:2',
             'mobile'    =>  'required',
             //'date_of_birth' =>  'required',
-            'imgfile'  => 'mimes:jpeg,jpg,png,bmp'
+            'imgfile'  => 'mimes:jpeg,jpg,png'
         ];
     }
 
@@ -31,7 +31,7 @@ class ProfileUpdate extends FormRequest{
             'mobile.required'   =>  'Please enter a mobile number.',
             'mobile.digits' =>  'Mobile number must have 10 digits.',
             'date_of_birth.required'    =>  'Please enter a date of birth.',
-            'imgfile.mimes'        => 'File extension must be jpeg, jpg, png, bmp.',
+            'imgfile.mimes'        => 'File extension must be jpeg, jpg, png.',
         ];
     }
 }
