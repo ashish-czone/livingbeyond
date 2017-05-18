@@ -61,7 +61,7 @@
 /******/ 	__webpack_require__.p = "";
 /******/
 /******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 47);
+/******/ 	return __webpack_require__(__webpack_require__.s = 45);
 /******/ })
 /************************************************************************/
 /******/ ([
@@ -12442,8 +12442,8 @@ __webpack_require__(25);
  * and simple, leaving you to focus on building your next great project.
  */
 
-window.Vue = __webpack_require__(44);
-__webpack_require__(43);
+window.Vue = __webpack_require__(42);
+__webpack_require__(41);
 /*const config = {
     errorBagName: 'vErrors', // change if property conflicts.
     fieldsBagName: 'fields',
@@ -42849,12 +42849,10 @@ if (true) {
   }
 }.call(this));
 
-/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(4), __webpack_require__(45)(module)))
+/* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(4), __webpack_require__(43)(module)))
 
 /***/ },
-/* 41 */,
-/* 42 */,
-/* 43 */
+/* 41 */
 /***/ function(module, exports, __webpack_require__) {
 
 "use strict";
@@ -43935,7 +43933,7 @@ var xhrClient = function (request) {
 
 var nodeClient = function (request) {
 
-    var client = __webpack_require__(46);
+    var client = __webpack_require__(44);
 
     return new PromiseObj(function (resolve) {
 
@@ -44389,7 +44387,7 @@ module.exports = plugin;
 
 
 /***/ },
-/* 44 */
+/* 42 */
 /***/ function(module, exports, __webpack_require__) {
 
 /* WEBPACK VAR INJECTION */(function(global) {/*!
@@ -53639,7 +53637,7 @@ return Vue$3;
 /* WEBPACK VAR INJECTION */}.call(exports, __webpack_require__(4)))
 
 /***/ },
-/* 45 */
+/* 43 */
 /***/ function(module, exports) {
 
 module.exports = function(module) {
@@ -53665,13 +53663,13 @@ module.exports = function(module) {
 
 
 /***/ },
-/* 46 */
+/* 44 */
 /***/ function(module, exports) {
 
 /* (ignored) */
 
 /***/ },
-/* 47 */
+/* 45 */
 /***/ function(module, exports, __webpack_require__) {
 
 
