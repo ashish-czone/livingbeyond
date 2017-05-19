@@ -450,7 +450,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                    $document    =    $this->_documentService->addDocument([
                         'investment_id' =>  $data['investment_id'],
                         'type' => self::OnlyForInvestmentDocuments,
-                        'title' => isset($data['file_titles'][$key]) ? $data['file_titles'][$key] : $file->getClientOriginalName(),
+                        'title' => isset($data['file_titles'][$key])&&(trim($data['file_titles'][$key])!='') ? $data['file_titles'][$key] : $file->getClientOriginalName(),
                         'owner_id' => $data['owner_id'],
                         'epilogue' => $data['epilogue'],
                         'created_by' => $data['created_by'],

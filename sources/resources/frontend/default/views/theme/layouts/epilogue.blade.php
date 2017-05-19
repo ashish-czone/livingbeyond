@@ -67,9 +67,6 @@ $tableHeaders   = array(
     <tr>
         <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
         <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $document->title }}</a>
-        
-            <a href="file:///file.jpeg">file</a>
-            <a href="file:\\\file.jpeg">file</a>
         </td>
         <td><?php
 
@@ -195,12 +192,11 @@ $tableHeaders   = array(
 @endforeach
 @endif
 
-<!--
 
 @if (count($consultants))
 <br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>
 @foreach ($consultants as $consultant)
-<table class="table table-bordered table-responsive" id="sp_<?php //echo base64_encode($consultant->consultant_id) ?>">
+<table class="table table-bordered table-responsive" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
     <tr>
         <th>Service Provider</th>
         <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
@@ -251,7 +247,7 @@ $tableHeaders   = array(
 @if (count($financial_accounts_with_details['bank_account']))
 <br/>-----------------Bank Accounts----------------------<br/>
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
-<table class="table table-bordered table-responsive" id="fin_<?php //echo base64_encode($account->financial_account_id) */*/?>">
+<table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <tr>
         <th>Bank Name</th>
         <td>{{ $account->name }}</td>
@@ -298,7 +294,7 @@ $tableHeaders   = array(
 @if (count($financial_accounts_with_details['demat_account']))
 <br/>-----------------Demat Accounts----------------------<br/>
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
-<table class="table table-bordered table-responsive" id="fin_<?php //echo base64_encode($account->financial_account_id) */*/?>">
+<table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <tr>
         <th>Depository</th> <td>{{$account->depository}}</td>
     </tr>
@@ -327,7 +323,7 @@ $tableHeaders   = array(
 @if (count($financial_accounts_with_details['mutual_fund']))
     <br/>-----------------Mutual Funds----------------------<br/>
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
-    <table class="table table-bordered table-responsive" id="fin_<?php //echo base64_encode($account->financial_account_id) */*/?>">
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
         </tr>
@@ -344,7 +340,7 @@ $tableHeaders   = array(
 @if (count($financial_accounts_with_details['locker']))
     <br/>-----------------Lockers----------------------<br/>
     @foreach ($financial_accounts_with_details['locker'] as $account)
-    <table class="table table-bordered table-responsive" id="fin_<?php //echo base64_encode($account->financial_account_id) */*/?>">
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
         </tr>
