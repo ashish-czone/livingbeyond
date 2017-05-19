@@ -60,6 +60,10 @@
                         <td>{{ $beyonduser->revisit_interval ? $revisitIntervals[$beyonduser->revisit_interval] : 'N/A' }}</td>
                     </tr>
                     <tr>
+                        <td>Next Login On</td>
+                        <td>{{ $beyonduser->revisit_interval ? date('d/m/Y', strtotime($beyonduser->last_logged_in.' +'.$beyonduser->revisit_interval.' day')) : 'N/A' }}</td>
+                    </tr>
+                    <tr>
                         <td>Family Details</td>
                         <td>
                             Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
