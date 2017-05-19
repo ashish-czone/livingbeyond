@@ -51,17 +51,15 @@
                 <div class="col-md-9">
                     <input type="text" v-model="model.insurance_product.issuing_branch_address" placeholder="Issuing Branch Address" class="form-control" id="issuingbranchaddress">
                 </div>
-            </div>
 
-            <div class="form-group">
                 <label class="control-label col-md-3"></label>
-                <div class="col-md-3">
+                <div class="col-md-3 margin-top-city">
                     <input type="text" v-model="model.insurance_product.city" placeholder="City" class="form-control">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-3 margin-top">
                     <input type="text" v-model="model.insurance_product.state" placeholder="State" class="form-control">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-3 margin-top">
                     <input type="text" v-model="model.insurance_product.pin" placeholder="Pin" class="form-control">
                 </div>
             </div>

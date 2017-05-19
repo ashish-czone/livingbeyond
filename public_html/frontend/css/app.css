@@ -23951,7 +23951,8 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
 
 @media only screen and (max-width: 768px) {
   .holding-account {
-    height: 100px;
+    height: auto;
+    padding: 10px 20px 10px 20px;
   }
 }
 
@@ -24143,16 +24144,23 @@ section#login {
   margin-top: 100px;
 }
 
-@media only screen and (min-width: 320px) and (max-width: 767px) {
+@media only screen and (min-width: 320px) and (max-width: 639px) {
   section#login {
     margin-top: 80px;
     padding-bottom: 30px;
   }
 }
 
-@media only screen and (min-width: 768px) and (max-width: 1023px) {
+@media only screen and (min-width: 640px) and (max-width: 767px) {
   section#login {
     margin-top: 130px;
+    padding-bottom: 30px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+  section#login {
+    margin-top: 70px;
     padding-bottom: 30px;
   }
 }
@@ -24659,6 +24667,16 @@ table th {
   display: block;
   line-height: 40px;
   text-align: center;
+}
+
+@media only screen and (min-width: 991px) {
+  .margin-top-city {
+    margin-top: 15px;
+  }
+}
+
+.form-control[readonly] {
+  background: #fff;
 }
 
 #subscription-grid .form-group .input-group {

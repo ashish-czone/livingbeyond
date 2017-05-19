@@ -11,17 +11,15 @@
             <div class="col-md-8">
                 <input type="text" v-model="model.bank_account.address" name="branch-address" placeholder="Branch Address" class="form-control" id="branchaddress">
             </div>
-        </div>
 
-        <div class="form-group">
-            <label class="control-label col-md-4"></label>
-            <div class="col-md-3">
+           <label class="control-label col-md-4"></label>
+            <div class="col-md-3 margin-top-city">
                 <input type="text" v-model="model.bank_account.city" placeholder="City" class="form-control">
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 margin-top">
                 <input type="text" v-model="model.bank_account.state" placeholder="State" class="form-control">
             </div>
-            <div class="col-md-2">
+            <div class="col-md-2 margin-top">
                 <input type="text" v-model="model.bank_account.pin" placeholder="Pin" class="form-control">
             </div>
         </div>

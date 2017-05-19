@@ -11,10 +11,10 @@
 
         <div class="col-md-9 consult-tabel" id="b_section">
             <div class="holding-account">
-                <div class="col-md-10">
+                <div class="col-sm-10 col-md-10">
                     <h4 class="text-center">Service Provider Personnels</h4>
                 </div>
-                <div class=" col-md-2 text-center">
+                <div class=" col-sm-2 col-md-2 text-center">
                         <button type="button" @click="showPopUp" class="btn btn-default">Add New</button>
                 </div>
 
@@ -115,17 +115,14 @@
                                     <div class="col-md-8">
                                         <input type="text" v-model="obj.office_address" name="office-address" placeholder="Office Address" class="form-control" id="office-address">
                                     </div>
-                                </div>
-
-                                <div class="form-group">
                                     <label class="control-label col-md-4" for="office-address"></label>
-                                    <div class="col-md-3">
+                                    <div class="col-md-3 margin-top-city">
                                         <input type="text" v-model="obj.city" placeholder="City" class="form-control">
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-3 margin-top">
                                         <input type="text" v-model="obj.state" placeholder="State" class="form-control">
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-2 margin-top">
                                         <input type="text" v-model="obj.pin" placeholder="Pin" class="form-control">
                                     </div>
                                 </div>

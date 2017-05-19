@@ -40,7 +40,7 @@
                             Profile Pic
                         </td>
                         <td>
-                            <?php if($user->profile_pic){ ?><img width="150" src="<?php echo asset("/storage").'/'.$user->profile_pic; ?>" /><?php } ?>
+                            <?php if($user->profile_pic){ ?><img width="85" src="<?php echo asset("/storage").'/'.$user->profile_pic; ?>" class="img-circle" /><?php } ?>
                         </td>
                     </tr>
                     <tr>

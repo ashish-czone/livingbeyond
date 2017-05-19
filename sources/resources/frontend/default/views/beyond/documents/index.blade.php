@@ -104,7 +104,7 @@
                     <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
 
                         <div class="form-group" v-if="!investmentsDocType[document.type]">
-                            <label class="control-label col-md-4" for="documenttype">Document Type:</label>
+                            <label class="control-label col-md-4" for="documenttype">Document Type</label>
                             <div class="col-md-8">
                                 <select name="type" v-model="document.type" class="form-control" id="documenttype">
                                     <option value="">Select Type</option>
@@ -120,7 +120,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="control-label col-md-4" for="title">Title:</label>
+                            <label class="control-label col-md-4" for="title">Title</label>
                             <div class="col-md-8">
                                 <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:" id="title">
 
@@ -129,7 +129,7 @@
                         </div>
 
                         <div class="form-group" v-if="document.file_path">
-                            <label class="control-label col-md-4" for="file">File:</label>
+                            <label class="control-label col-md-4" for="file">File</label>
                             <div class="col-md-8">
                                 <div v-if="image.indexOf(document.meta_data.extension)!=-1">
                                     <img v-bind:src="path+'/'+documents[index].thumbnails.SMALL_IMAGE" width="50" height="50"  class="img-bordered"/>
@@ -141,7 +141,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="control-label col-md-4" for="choosefile">Add File:</label>
+                            <label class="control-label col-md-4" for="choosefile">Add File</label>
                             <div class="col-md-8">
                                 <input @change="onFileChange" type="file" class="file">
                                 <div class="input-group">
@@ -151,8 +151,8 @@
                                 </span>
                                     <input type="text" class="form-control form-image choose" placeholder="No File Chosen" @change="onFileChange" disabled>
                                 </div>
-                                <div v-if="previewImage">
-                                    <img width="85" v-bind:src="previewImage" class="img-circle">
+                                <div v-if="previewImage" class="col-xs-12 col-sm-12 col-md-12 nopadding img-top">
+                                    <img width="85" v-bind:src="previewImage" class="img-thumbnail">
                                     <button type="button" @click="removeImage">x</button>
                                 </div>
                             </div>
@@ -160,7 +160,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="control-label col-md-4">Add to 'The Epilogue':</label>
+                            <label class="control-label col-md-4">Add to 'The Epilogue'</label>
                             <div class="col-md-8">
                                 <label class="radio-inline" for="yes">
                                     <input type="radio" v-model="document.epilogue" value="yes" id="yes">Yes</label>

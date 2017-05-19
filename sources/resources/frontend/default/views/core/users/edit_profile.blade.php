@@ -16,14 +16,14 @@
             <form method="POST" @submit.prevent="editProfile" class="form-horizontal">
                 <div class="col-md-12 form-background">
                     <div class="form-group">
-                        <label class="control-label col-md-3" for="name">Name</label>
-                        <div class="col-md-2">
+                        <label class="control-label col-xs-12 col-sm-12 col-md-3" for="name">Name</label>
+                        <div class="col-xs-3 col-sm-3 col-md-2">
                             <select class="form-control" v-model="user.salutation">
                                 <option value="mr">Mr.</option>
                                 <option value="mrs">Mrs.</option>
                             </select>
                         </div>
-                        <div class="col-md-7">
+                        <div class="col-xs-9 col-sm-9 col-md-7">
                             <input class="form-control " name="name" placeholder="Name" type="text" v-model="user.name" id="name"></div>
                     </div>
                     <div class="form-group">
@@ -67,8 +67,8 @@
                               </span>
                                 <input type="text" class="form-control form-image choose"  disabled placeholder="No file chosen">
                             </div>
-                            <div v-if="previewImage">
-                                <img width="85" v-bind:src="previewImage">
+                            <div v-if="previewImage" class="col-xs-12 col-sm-12 col-md-12 nopadding img-top">
+                                <img width="85" v-bind:src="previewImage" class="img-thumbnail">
                                 <button type="button" @click="removeImage($event,0)">x</button>
                             </div>
                         </div>

@@ -12,10 +12,10 @@
         <div class="col-md-9 holding-account-tabel">
 
             <div class="holding-account">
-                <div class="col-md-10">
+                <div class="col-sm-10 col-md-10">
                     <h4 class="text-center">HOLDING ACCOUNTS</h4>
                 </div>
-                <div class="col-md-2 text-center">
+                <div class="col-sm-2 col-md-2 text-center">
                         <button type="button" class="btn btn-default"  @click="callShowPopUp">Add New</button>
                 </div>
 
@@ -123,7 +123,7 @@
                                                 <label class="control-label col-md-4" for="nomineeupdate">Joint Account Holders, if any</label>
                                                 <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
 
-                                                    <div class="col-xs-12 col-sm-7 col-md-8" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
+                                                    <div class="col-md-8" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
                                                         <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
                                                             <div class="input-group">
                                                                 <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any">
