@@ -140,25 +140,25 @@
 
                 $text_distancexposition =   100;
 
-                while ($x < $img->width()) {
+                while ($x < $width) {
                     $y = 0;
 
-                    while($y < $img->height()) {
+                    while($y <  $height) {
 
                         $img->text($watermark, $x, $y, function($font) {
                             $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
-                            $font->size(36);
-                            $font->color(array(0,0,0, 0.8));
-                            $font->align('center');
+                            $font->size(24);
+                            $font->color(array(0,0,0, 0.2));
+                                $font->align('center');
                             $font->valign('top');
-                            $font->angle(45);
+                            //$font->angle(45);
                         });
 
 
-                        $y += 125;
+                        $y += 50;
                     }
 
-                    $x += strlen($watermark)*13;
+                    $x +=  strlen($watermark)*13+13;
                 }
 
                 $data = $img->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
