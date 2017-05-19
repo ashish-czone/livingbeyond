@@ -148,7 +148,7 @@
                         $img->text($watermark, $x, $y, function($font) {
                             $font->file(public_path('frontend/fonts/Xerox Serif Wide.ttf'));
                             $font->size(24);
-                            $font->color(array(0,0,0, 0.2));
+                            $font->color(array(0,0,0, 0.3));
                                 $font->align('center');
                             $font->valign('top');
                             //$font->angle(45);
