@@ -1,7 +1,9 @@
 <?php
 namespace Czone\Subscriptions\Services;
 
+use Czone\Core\Users\Models\User;
 use Czone\Sales\Orders\Models\Order;
+use Czone\Subscriptions\Console\Commands\SubscriptionExpired;
 use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Subscriptions\Models\SubscriptionType;
@@ -62,7 +64,7 @@ class SubscriptionService{
 
     protected function getBaseQuery(){
 
-        return Subscription::select('subscriptions.subscription_id', 'subscriptions.user_id', 'subscriptions.subscription_type_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.email', 'users.pan', 'users.aadhaar', 'subscription_types.title', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount')
+        return Subscription::select('subscriptions.subscription_id', 'subscriptions.user_id', 'subscriptions.subscription_type_id', 'subscriptions.starting_from', 'subscriptions.expiring_at', 'subscriptions.remarks', 'subscriptions.created_by', 'subscriptions.created_at', 'users.subscription_number', 'users.email', 'users.pan', 'users.aadhaar', 'subscription_types.title', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount')
             ->join('users', 'users.id', '=', 'subscriptions.user_id')
             ->join('subscription_types', 'subscription_types.subscription_type_id', '=', 'subscriptions.subscription_type_id')
             ;
@@ -76,6 +78,7 @@ class SubscriptionService{
     public function addSubscription(array $subscription){
 
         $subscriptionObj = Subscription::create($subscription);
+
         return $subscriptionObj;
     }
 
@@ -105,6 +108,16 @@ class SubscriptionService{
         $subscription->remarks = '';
         $subscription->created_by = $user->id;
         $subscription->save();
+
+        // if user already have subscription(renewal case)
+        if(!$user->subscription_number)
+        {
+            $subscription_number    =   date('Ymd').$order->user_id.mt_rand(1000,9999);
+            $user->subscription_number  =   $subscription_number;
+            $user->update();
+        }
+
+
 
         $subscription = $this->getSubscriptionById($subscription->subscription_id);
 
@@ -146,16 +159,16 @@ class SubscriptionService{
 
         switch ($durationType) {
             case SubscriptionTypeService::DURATION_TYPE_YEAR:
-                $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration years", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration years"));
+                $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration years", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration years -1 day"));
                 break;
             case SubscriptionTypeService::DURATION_TYPE_MONTH:
-                $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration months", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration months"));
+                $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration months", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration months -1 day"));
                 break;
             case SubscriptionTypeService::DURATION_TYPE_DAY:
-                $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration days", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration days"));
+                $expiringAt = $remaining ? date(Subscription::DATE_FORMAT, strtotime("$duration days", strtotime($remaining))) : date(Subscription::DATE_FORMAT, strtotime("$duration days -1 day"));
         }
 
-        return date(Subscription::DATE_FORMAT,strtotime ($expiringAt.' -1 day'));
+        return date(Subscription::DATE_FORMAT,strtotime ($expiringAt));
     }
 
     protected function createInvoice($userId, $subscription){

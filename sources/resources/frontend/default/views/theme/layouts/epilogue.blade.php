@@ -66,7 +66,11 @@ $tableHeaders   = array(
     @foreach ($documents as $document)
     <tr>
         <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        <td><a href="#doc_<?php echo base64_encode($document->id) ?>">{{ $document->title }}</a></td>
+        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $document->title }}</a>
+        
+            <a href="file:///file.jpeg">file</a>
+            <a href="file:\\\file.jpeg">file</a>
+        </td>
         <td><?php
 
             $meta   =   json_decode($document->meta_data);

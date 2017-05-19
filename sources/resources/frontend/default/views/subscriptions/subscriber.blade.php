@@ -15,10 +15,10 @@
             <table class="table table-bordered table-responsive">
                 <tr>
                     <td>
-                        Subscription ID
+                        Subscription Number
                     </td>
                     <td>
-                        @{{ subscriber.subscription_id }}
+                        @{{ subscriber.subscription_number }}
                     </td>
                 </tr>
 

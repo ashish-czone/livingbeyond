@@ -6,8 +6,8 @@ return [
     ],
 
     'communication'   => [
-        //'address' => 'communication@livingbeyond.in',
-        'address' => 'saurabh@czonetechnologies.com',
+        'address' => 'communication@livingbeyond.in',
+        //'address' => 'saurabh@czonetechnologies.com',
         'name'  =>  'Livingbeyond'
     ]
 
