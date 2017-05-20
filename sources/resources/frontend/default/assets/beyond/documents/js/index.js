@@ -8,7 +8,7 @@ Vue.component('documents', {
                // path: '',
                 errors: {type: '', title: '', file: ''},
                 formData: new FormData(),
-                document: {epilogue: 'yes', type: '', title: '', file_path: ''},
+                document: {epilogue: 'no', type: '', title: '', file_path: ''},
                 index: '',
                 showModal: false,
                 modalTitle: '',
@@ -117,7 +117,7 @@ Vue.component('documents', {
                 this.clearProps()
                 this.modalTitle="Add Document";
                 this.showModal=true;
-                this.document={epilogue: 'yes', type: '', title: '', file_path: ''};
+                this.document={epilogue: 'no', type: '', title: '', file_path: ''};
                 this.errors={type:'',title:'',file:''};
             },//end of showPopUp
 
@@ -286,7 +286,7 @@ Vue.component('documents', {
                 this.share= {media_id:0, watermark:'',email:''}
                 this.showModal = false
                 this.formData=new FormData()
-                this.document={epilogue: 'yes', type: '', title: '', file_path: ''}
+                this.document={epilogue: 'no', type: '', title: '', file_path: ''}
                 this.errors={type:'',title:'',file:''}
                 index:''
                 this.modalTitle=''

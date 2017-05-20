@@ -44,7 +44,7 @@ class RemoveWatermarksDir extends Command
             Storage::deleteDirectory('public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$dir);
         }
 
-        File::append('/home/livingb3/public_html/cron.txt', date("H:i:s").' remove dir\n');
+        //File::append('/home/livingb3/public_html/cron.txt', date("H:i:s").' remove dir\n');
         //$this->line();
     }
 }

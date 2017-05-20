@@ -6,6 +6,42 @@
     }
 </style>
 <?php
+
+$date_format    =   'd/m/Y';
+
+function findNReturn($findIn,$key,$val,$need_val1='', $need_val2='')
+{
+    if(!empty($findIn))
+    {
+        foreach($findIn as $find)
+        {
+            if($find[$key]==$val)
+            {
+                return $need_val2!=''?$find[$need_val1].' - '.$find[$need_val2]:$find[$need_val1] ;
+            }
+        }
+    }
+
+    return '';
+}
+
+function getNomineesString($nominees, $key)
+{
+    $str='';
+    if(!empty($nominees))
+    {
+        foreach($nominees as $index =>  $nominee)
+        {
+            $str.= $index==(count($nominees)-1)?$nominee[$key]:$nominee[$key].', ';
+        }
+    }
+    return $str;
+}
+
+$my_finance_mode_physical_type=['financial_account'=>'Locker/Vault', 'consultant'=>'Service Provider Personnels', 'stored_other'=>'Other'];
+
+$my_finance_mode_online_type=["demat_account"=>"Demat Account","mutual_fund"=>"Online Mutual Fund", "bank_account"=>"Bank Account"];
+
 $tableHeaders   = array(
     'fixed_deposit' => array('bank_name'=> 'Bank Name', 'deposit_number'=> "Deposit Number", 'amount'=> 'Amount', 'maturity_date'=> 'Maturity Date'
     ),
@@ -137,6 +173,7 @@ $tableHeaders   = array(
 </div>
 @foreach ($investments as $key=>$investment)
 <!--<br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>-->
+@if(count($investment))
 <div class="holding-account">
     <div class="col-md-10">
         <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
@@ -151,11 +188,14 @@ $tableHeaders   = array(
     @foreach($investment as $invest)
     <tr>
         @foreach($tableHeaders[$key] as $index=>$value)
-        <td>{{$invest[$index]}}</td>
+
+        <td><a href="inv_<?php echo base64_encode($invest->	investment_id) ?>">{{$invest[$index]}}</a></td>
+
         @endforeach
     </tr>
     @endforeach
 </table>
+@endif
 @endforeach
 @endif
 
@@ -196,6 +236,7 @@ $tableHeaders   = array(
 @if (count($consultants))
 <br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>
 @foreach ($consultants as $consultant)
+<a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
 <table class="table table-bordered table-responsive" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
     <tr>
         <th>Service Provider</th>
@@ -239,6 +280,7 @@ $tableHeaders   = array(
     </tr>
 
 </table>
+</a>
 @endforeach
 @endif
 
@@ -247,6 +289,7 @@ $tableHeaders   = array(
 @if (count($financial_accounts_with_details['bank_account']))
 <br/>-----------------Bank Accounts----------------------<br/>
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <tr>
         <th>Bank Name</th>
@@ -288,12 +331,14 @@ $tableHeaders   = array(
         <td>nominee</td>
     </tr>
 </table>
+</a>
 @endforeach
 @endif
 
 @if (count($financial_accounts_with_details['demat_account']))
 <br/>-----------------Demat Accounts----------------------<br/>
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <tr>
         <th>Depository</th> <td>{{$account->depository}}</td>
@@ -317,12 +362,14 @@ $tableHeaders   = array(
         <th>Nominee Updated</th><td>nominee</td>
     </tr>
 </table>
+</a>
 @endforeach
 @endif
 
 @if (count($financial_accounts_with_details['mutual_fund']))
     <br/>-----------------Mutual Funds----------------------<br/>
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
@@ -334,12 +381,14 @@ $tableHeaders   = array(
             <th>Nominee Updated</th><td>nominee</td>
         </tr>
     </table>
+</a>
 @endforeach
 @endif
 
 @if (count($financial_accounts_with_details['locker']))
     <br/>-----------------Lockers----------------------<br/>
     @foreach ($financial_accounts_with_details['locker'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
@@ -354,38 +403,726 @@ $tableHeaders   = array(
             <th>Nominee Updated</th><td>nominee</td>
         </tr>
     </table>
+</a>
     @endforeach
     @endif
 @endif
 
--->
 
-<!--@if (count($investmentsWithRelations))
+@if (count($investmentsWithRelations))
 <br/>--------------------My Finance--------------------------<br/>
 @foreach ($investmentsWithRelations as $key=>$investment)
+@if(count($investment))
 <br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>
 @foreach($investment as $invest)
+
+@if($key=='fixed_deposit')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th>Name of the Bank</th>
+        <td>{{ $invest->fixed_deposit->bank_name?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit->bank_name, 'name', 'account_number'):$invest->fixed_deposit->other_bank }}</td>
+    </tr>
+    <tr>
+        <th>Certificate/ Deposit No.</th>
+        <td>{{$invest->fixed_deposit->deposit_number}}</td>
+    </tr>
+    <tr>
+        <th>Name of Deposit Holder</th>
+        <td>{{$invest->fixed_deposit->holder_name}}</td>
+    </tr>
+    <tr>
+        <th>Date of Booking</th>
+        <td>{{date_format(date_create($invest->fixed_deposit->booking_date), $date_format)}}</td>
+    </tr>
+    <tr>
+        <th>Date of Maturity</th>
+        <td>{{date_format(date_create($invest->fixed_deposit->maturity_date), $date_format)}}</td>
+    </tr>
+    <!-----------nominees-------->
+    <tr>
+        <th>Nominee Updated</th>
+        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+    </tr>
+    <!-----------nominees-------->
+    <tr>
+        <th>Amount</th>
+        <td>{{$invest->fixed_deposit->amount}}</td>
+    </tr>
+    <!--------modes----------->
+    <tr>
+        <th>Mode</th>
+        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+    </tr>
+    @if($invest->mode->mode_type=='physical')
+    <tr>
+        <th>Mode Type</th>
+        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+    </tr>
+    @if($invest->mode->physical_account_type=='financial_account')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='consultant')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='stored_other')
+    <tr>
+        <th>Details</th>
+        <td>{{$invest->mode->stored_other}}</td>
+    </tr>
+    @endif
+
+    @endif
+    <!---------modes------------>
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+</table>
+@elseif($key=='corporate_deposit')
+<table class="table table-bordered table-responsive" >
+
+    <!--------modes----------->
+    <tr>
+        <th>Mode</th>
+        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+    </tr>
+    @if($invest->mode->mode_type=='physical')
+    <tr>
+        <th>Mode Type</th>
+        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+    </tr>
+    @if($invest->mode->physical_account_type=='financial_account')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='consultant')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='stored_other')
+    <tr>
+        <th>Details</th>
+        <td>{{$invest->mode->stored_other}}</td>
+    </tr>
+    @endif
+
+    @endif
+    <!---------modes------------>
+
+    <tr>
+        <th>Name of the Corporate</th>
+        <td>{{$invest->corporate_deposit->corporate_name}}</td>
+    </tr>
+    <tr>
+        <th>Certificate/ Deposit No.</th>
+        <td>{{$invest->corporate_deposit->certificate_number}}</td>
+    </tr>
+    <tr>
+        <th>Certificate Amount</th>
+        <td>{{$invest->corporate_deposit->amount}}</td>
+    </tr>
+    <tr>
+        <th>Name of Deposit Holder</th>
+        <td>{{$invest->corporate_deposit->holder_name}}</td>
+    </tr>
+    <tr>
+        <th>Date of Booking</th>
+        <td>{{ date_format(date_create($invest->corporate_deposit->booking_date), $date_format) }}</td>
+    </tr>
+    <tr>
+        <th>Date of Maturity</th>
+        <td>{{date_format(date_create($invest->corporate_deposit->maturity_date), $date_format)}}</td>
+    </tr>
+
+    <!-----------nominees-------->
+    <tr>
+        <th>Nominee Updated</th>
+        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+    </tr>
+    <!-----------nominees-------->
+
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+
+</table>
+@elseif($key=='bond_debenture')
+<table class="table table-bordered table-responsive" >
+    <!---------modes------------>
+    <tr>
+        <th>Mode</th>
+        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+    </tr>
+    @if($invest->mode->mode_type=='online')
+    <tr>
+        <th>Demat</th>
+        <td>{{findNReturn($financial_accounts_with_details['demat'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+    </tr>
+    @endif
+    @if($invest->mode->mode_type=='physical')
+    <tr>
+        <th>Mode Type</th>
+        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+    </tr>
+    @if($invest->mode->physical_account_type=='financial_account')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='consultant')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='stored_other')
+    <tr>
+        <th>Details</th>
+        <td>{{$invest->mode->stored_other}}</td>
+    </tr>
+    @endif
+
+    @endif
+    <!---------modes------------>
+    <tr>
+        <th>Name of the Corporate</th>
+        <td>{{$invest->bond_debenture->bond_debenture_name}}</td>
+    </tr>
+    <tr>
+        <th>Certificate/Deposit No.</th>
+        <td>{{$invest->bond_debenture->certificate_number}}</td>
+    </tr>
+    <tr>
+        <th>Certificate Amount</th>
+        <td>{{$invest->bond_debenture->amount}}</td>
+    </tr>
+    <tr>
+        <th>Name of Deposit Holder</th>
+        <td>{{$invest->bond_debenture->holder_name}}</td>
+    </tr>
+    <tr>
+        <th>Date of Booking</th>
+        <td>{{ date_format(date_create($invest->bond_debenture->booking_date), $date_format) }}</td>
+    </tr>
+    <tr>
+        <th>Date of Maturity</th>
+        <td>{{ date_format(date_create($invest->bond_debenture->maturity_date), $date_format) }}</td>
+    </tr>
+    <!-----------nominees-------->
+    <tr>
+        <th>Nominee Updated</th>
+        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+    </tr>
+    <!-----------nominees-------->
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+
+
+</table>
+@elseif($key=='recurring_deposit')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th>Name of the Bank</th>
+        <td>{{ $invest->recurring_deposit->bank_name?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->recurring_deposit->bank_name, 'name', 'account_number'):$invest->recurring_deposit->other_bank }}</td>
+    </tr>
+    <tr>
+        <th>Certificate/Deposit No.</th>
+        <td>{{$invest->recurring_deposit->deposit_number}}</td>
+    </tr>
+    <tr>
+        <th>Name of Deposit Holder</th>
+        <td>{{$invest->recurring_deposit->holder_name}}</td>
+    </tr>
+    <tr>
+        <th>Date of Booking</th>
+        <td>{{ date_format(date_create($invest->recurring_deposit->booking_date), $date_format) }}</td>
+    </tr>
+    <tr>
+        <th>Date of Maturity</th>
+        <td>{{ date_format(date_create($invest->recurring_deposit->maturity_date), $date_format) }}</td>
+    </tr>
+
+    <!-----------nominees-------->
+    <tr>
+        <th>Nominee Updated</th>
+        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+    </tr>
+    <!-----------nominees-------->
+
+    <tr>
+        <th>Amount</th>
+        <td>{{$invest->recurring_deposit->amount}}</td>
+    </tr>
+
+    <!---------modes------------>
+    <tr>
+        <th>Mode</th>
+        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+    </tr>
+    @if($invest->mode->mode_type=='physical')
+    <tr>
+        <th>Mode Type</th>
+        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+    </tr>
+    @if($invest->mode->physical_account_type=='financial_account')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='consultant')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='stored_other')
+    <tr>
+        <th>Details</th>
+        <td>{{$invest->mode->stored_other}}</td>
+    </tr>
+    @endif
+
+    @endif
+    <!---------modes------------>
+
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+
+</table>
+@elseif($key=='equity_shares_listed')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th>Name of the Share</th>
+        <td>{{$invest->equity_shares_listed->share_name}}</td>
+    </tr>
+    <tr>
+        <th>No. of Shares held</th>
+        <td>{{$invest->equity_shares_listed->number_of_shares_held}}</td>
+    </tr>
+    <tr>
+        <th>Demat Account</th>
+        <td>
+            {{$invest->equity_shares_listed->demat_account_number?findNReturn($financial_accounts_with_details['demat_account'],'financial_account_id', $invest->equity_shares_listed->demat_account_number, 'depository_participant', 'account_number'):$invest->equity_shares_listed->demat_account_number_other}}
+        </td>
+    </tr>
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+</table>
+@elseif($key=='equity_shares_unlisted')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th>Name of the Company</th>
+        <td>{{$invest->equity_shares_unlisted->company_name}}</td>
+    </tr>
+    <tr>
+        <th>Corporate Identification No.</th>
+        <td>{{$invest->equity_shares_unlisted->	corporate_identification_number}}</td>
+    </tr>
+    <tr>
+        <th>No. of Shares Held</th>
+        <td>{{$invest->equity_shares_unlisted->number_of_shares_held}}</td>
+    </tr>
+    <tr>
+        <th>Share Certificate Nos</th>
+        <td>{{$invest->equity_shares_unlisted->share_certificate_number}}</td>
+    </tr>
+    <!---------modes------------>
+    <tr>
+        <th>Mode</th>
+        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+    </tr>
+    @if($invest->mode->mode_type=='physical')
+    <tr>
+        <th>Mode Type</th>
+        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+    </tr>
+    @if($invest->mode->physical_account_type=='financial_account')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='consultant')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='stored_other')
+    <tr>
+        <th>Details</th>
+        <td>{{$invest->mode->stored_other}}</td>
+    </tr>
+    @endif
+
+    @endif
+    <!---------modes------------>
+
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+</table>
+@elseif($key=='mutual_fund')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th>Name of Fund House</th>
+        <td>{{$invest->mutual_fund->fund_house_name}}</td>
+    </tr>
+    <tr>
+        <th>Name of the Scheme</th>
+        <td>{{$invest->mutual_fund->scheme_name}}</td>
+    </tr>
+    <tr>
+        <th>No. of Units Held</th>
+        <td>{{$invest->mutual_fund->units_held}}</td>
+    </tr>
+    <!---------modes------------>
+    <tr>
+        <th>Mode</th>
+        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+    </tr>
+    @if($invest->mode->mode_type=='online')
+    <tr>
+        <th>Mode Type</th>
+        <td>{{array_key_exists($invest->mode->online_account_type, $my_finance_mode_online_type)?$my_finance_mode_online_type[$invest->mode->online_account_type]:''}}</td>
+    </tr>
+    <tr>
+        <th>Details</th>
+        @if($invest->mode->online_account_type=='bank_account')
+        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'name', 'account_number')}}</td>
+        @elseif($invest->mode->online_account_type=='demat_account')
+        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        @elseif($invest->mode->online_account_type=='mutual_fund')
+        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'organisation_name')}}</td>
+        @endif
+
+    </tr>
+    @endif
+    @if($invest->mode->mode_type=='physical')
+    <tr>
+        <th>Mode Type</th>
+        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+    </tr>
+    @if($invest->mode->physical_account_type=='financial_account')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='consultant')
+    <tr>
+        <th>Details</th>
+        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+    </tr>
+    @elseif($invest->mode->physical_account_type=='stored_other')
+    <tr>
+        <th>Details</th>
+        <td>{{$invest->mode->stored_other}}</td>
+    </tr>
+    @endif
+
+    @endif
+    <!---------modes------------>
+
+    <!-----------nominees-------->
+    <tr>
+        <th>Nominee Updated</th>
+        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+    </tr>
+    <!-----------nominees-------->
+
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+
+</table>
+@elseif($key=='credit_card')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th>Name of Issuer Bank</th>
+        <td>{{$invest->credit_card->issuer_bank?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->credit_card->issuer_bank, 'name', 'account_number'):$invest->credit_card->issuer_other_bank}}</td>
+    </tr>
+    <tr>
+        <th>Credit Card No.</th>
+        <td>{{$invest->credit_card->credit_card_number}}</td>
+    </tr>
+    <tr>
+        <th>Credit Card Type</th>
+        <td>{{$invest->credit_card->card_type}}</td>
+    </tr>
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+</table>
+@elseif($key=='loan_given')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th>Borrower Name</th>
+        <td>{{$invest->loan_given->borrower_name}}</td>
+    </tr>
+    <tr>
+        <th>Amount Due</th>
+        <td>{{$invest->loan_given->amount_due}}</td>
+    </tr>
+    <tr>
+        <th>Date of Giving Loan</th>
+        <td>{{date_format(date_create($invest->loan_given->date_of_giving_loan), $date_format) }}</td>
+    </tr>
+    <tr>
+        <th>Rate of interest(%)</th>
+        <td>{{$invest->loan_given->rate_of_interest}}</td>
+    </tr>
+    <tr>
+        <th>Rate of Interest</th>
+        <td>{{$invest->loan_given->rate_pa_pm}}</td>
+    </tr>
+    <tr>
+        <th>Interest Calculation Method</th>
+        <td>{{$invest->loan_given->	interest_calculation_method}}</td>
+    </tr>
+    <tr>
+        <th>Witness</th>
+        <td>{{$invest->loan_given->witness}}</td>
+    </tr>
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <tr>
+        <th>File</th>
+        <td>
+            <?php
+            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php } ?>
+        </td>
+    </tr>
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
+</table>
+@elseif($key=='loan_taken')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th></th>
+        <td></td>
+    </tr>
+</table>
+@elseif($key=='insurance_product')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th></th>
+        <td></td>
+    </tr>
+</table>
+@elseif($key=='nsc')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th></th>
+        <td></td>
+    </tr>
+</table>
+@elseif($key=='nps')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th></th>
+        <td></td>
+    </tr>
+</table>
+@elseif($key=='pf')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th></th>
+        <td></td>
+    </tr>
+</table>
+@elseif($key=='other')
+<table class="table table-bordered table-responsive" >
+    <tr>
+        <th></th>
+        <td></td>
+    </tr>
+</table>
+@endif
+
+
 {{ $key }}
 @endforeach
+@endif
+<!----end of if checking for investment count----->
 @endforeach
-@endif-->
 
-
-<!--<br/>---------------------Documents----------------------------<br/>
-@foreach ($documents as $document)
-Document: {{ $document }}<br/>
-@endforeach
-<br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>
-@foreach ($consultants as $consultant)
-SPP: {{ $consultant }}<br/>
-@endforeach
-<br/>-----------------Financial Info--------------------------<br/>
-@foreach ($financials as $financial)
-Financial: {{ $financial }}<br/>
-@endforeach
-<br/>--------------------My Finance--------------------------<br/>
-@foreach ($investments as $investment)
-Investment: {{ $investment }}<br/>
-@endforeach-->
+@endif
+<!--end of if checking for count investments with relations--->
 
 @stop
