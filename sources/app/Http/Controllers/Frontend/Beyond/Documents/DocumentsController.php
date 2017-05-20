@@ -82,7 +82,7 @@ class DocumentsController extends FrontendController
                 return response()->json(['success' => 1,'attachment' => $attachment]);
             }
         }catch (\Exception $exception){
-            return response()->json(['success' => 0, 'message'  =>  [$exception->getMessage()]]);
+            return response()->json(['success' => 0, 'message'  =>  ['Could not process',$exception->getMessage()]]);
         }
     }
 
