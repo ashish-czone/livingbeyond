@@ -86,36 +86,6 @@ $tableHeaders   = array(
 );
 
 ?>
-@if (count($documents))
-
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">DOCUMENTS</h4>
-    </div>
-</div>
-<table class="table table-bordered table-responsive">
-    <tr>
-        <th>Type</th>
-        <th>Title</th>
-        <th>Image</th>
-    </tr>
-    @foreach ($documents as $document)
-    <tr>
-        <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $document->title }}</a>
-        </td>
-        <td><?php
-
-            $meta   =   json_decode($document->meta_data);
-            if($meta->extension!='pdf'&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); ?>
-                <img width="100" src="{{asset("/storage")}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
-                <img width="100" src="{{asset("/storage")}}/uploads/pdf_default.png" />
-            <?php } ?></td>
-    </tr>
-    @endforeach
-
-</table>
-@endif
 
 @if (count($consultants))
 <!--<br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>-->
@@ -138,6 +108,54 @@ $tableHeaders   = array(
     </tr>
     @endforeach
 </table>
+
+@foreach ($consultants as $consultant)
+<a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
+    <table class="table table-bordered table-responsive" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
+        <tr>
+            <th>Service Provider</th>
+            <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
+        </tr>
+        <tr>
+            <th>Name</th>
+            <td>{{ $consultant->name }}</td>
+        </tr>
+        <tr>
+            <th>Designation</th>
+            <td>{{ $consultant->designation }}</td>
+        </tr>
+        <tr>
+            <th>Regulatory Membership No./ Code</th>
+            <td>{{ $consultant->regulatory_membership_number }}</td>
+        </tr>
+        <tr>
+            <th>Firm/ Organisation Name</th>
+            <td>{{ $consultant->organisation_name }}</td>
+        </tr>
+        <tr>
+            <th>Office Address</th>
+            <td>{{ $consultant->office_address, $consultant->city, $consultant->state, $consultant->pin }}</td>
+        </tr>
+        <tr>
+            <th>Mobile No.</th>
+            <td>{{ $consultant->mobile }}</td>
+        </tr>
+        <tr>
+            <th>Fixed Landline No.</th>
+            <td>{{ $consultant->landline }}</td>
+        </tr>
+        <tr>
+            <th>Official Mail ID</th>
+            <td>{{ $consultant->office_email }}</td>
+        </tr>
+        <tr>
+            <th>Personal Mail ID</th>
+            <td>{{ $consultant->personal_email }}</td>
+        </tr>
+
+    </table>
+</a>
+@endforeach
 @endif
 
 @if (count($financials))
@@ -161,7 +179,146 @@ $tableHeaders   = array(
     </tr>
     @endforeach
 </table>
+
+
+@if (count($financial_accounts_with_details['bank_account']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Bank Accounts</h4>
+    </div>
+</div>
+@foreach ($financial_accounts_with_details['bank_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+        <tr>
+            <th>Bank Name</th>
+            <td>{{ $account->name }}</td>
+        </tr>
+        <tr>
+            <th>Branch Address</th>
+            <td>{{ $account->address }}, {{ $account->city }}, {{ $account->state }}, {{ $account->pin }}</td>
+        </tr>
+        <tr>
+            <th>Branch Contact No.</th>
+            <td>{{ $account->contact }}</td>
+        </tr>
+        <tr>
+            <th>Branch Email ID</th>
+            <td>{{ $account->email }}</td>
+        </tr>
+        <tr>
+            <th>Account No.</th>
+            <td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Name of Account Holder</th>
+            <td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Branch IFSC Code</th>
+            <td>{{ $account->ifsc }}</td>
+        </tr>
+        <tr>
+            <th>Account Type</th>
+            <td>{{ $account->account_type?$account->account_type:'' }}</td>
+        </tr>
+        <tr>
+            <th>Joint Account Holders</th>
+            <td>joint holders</td>
+        </tr>
+        <th>Nominee Updated</th>
+        <td>nominee</td>
+        </tr>
+    </table>
+</a>
+@endforeach
 @endif
+
+@if (count($financial_accounts_with_details['demat_account']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Demat Accounts</h4>
+    </div>
+</div>
+@foreach ($financial_accounts_with_details['demat_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+        <tr>
+            <th>Depository</th> <td>{{$account->depository}}</td>
+        </tr>
+        <tr>
+            <th>Depository Participant Name</th><td>{{$account->depository_participant}}</td>
+        </tr>
+        <tr>
+            <th>Depository Participant ID</th><td>{{$account->depository_participant_id}}</td>
+        </tr>
+        <tr>
+            <th>Demat A/c No.</th><td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Name of the Account Holder</th><td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Joint Account Holders</th> <td>joint holders</td>
+        </tr>
+        <tr>
+            <th>Nominee Updated</th><td>nominee</td>
+        </tr>
+    </table>
+</a>
+@endforeach
+@endif
+
+@if (count($financial_accounts_with_details['mutual_fund']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Mutual Funds</h4>
+    </div>
+</div>
+@foreach ($financial_accounts_with_details['demat_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+        <tr>
+            <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Folio No/ Investment Account No.</th><td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Nominee Updated</th><td>nominee</td>
+        </tr>
+    </table>
+</a>
+@endforeach
+@endif
+
+@if (count($financial_accounts_with_details['locker']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Lockers</h4>
+    </div>
+</div>
+@foreach ($financial_accounts_with_details['locker'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+        <tr>
+            <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Locker/ Vault No.</th><td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Address</th><td>{{ $account->address }}, {{$account->city}}, {{$account->state}}, {{$account->pin}}</td>
+        </tr>
+        <tr>
+            <th>Nominee Updated</th><td>nominee</td>
+        </tr>
+    </table>
+</a>
+@endforeach
+@endif
+@endif
+
 
 
 @if (count($investments))
@@ -199,237 +356,6 @@ $tableHeaders   = array(
 @endforeach
 @endif
 
-
-
-@if (count($documents))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Documents</h4>
-    </div>
-</div>
-@foreach ($documents as $document)
-<a name="doc_<?php echo base64_encode($document->document_id) ?>">
-    <table class="table table-bordered table-responsive" id="doc_<?php echo base64_encode($document->document_id) ?>">
-        <tr>
-            <th>Type</th>
-            <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        </tr>
-        <tr>
-            <th>Title</th>
-            <td>{{ $document->title }}</td>
-        </tr>
-        <tr>
-            <th>Image</th>
-            <td><?php
-                $meta   =   json_decode($document->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); ?>
-                    <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
-                    <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-                <?php } ?></td>
-        </tr>
-        <tr>
-            <th>Epilogue</th>
-            <td>{{ucfirst($document->epilogue)}}</td>
-        </tr>
-    </table>
-</a>
-@endforeach
-@endif
-
-
-@if (count($consultants))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">SERVICE PROVIDER PERSONNELS</h4>
-    </div>
-</div>
-@foreach ($consultants as $consultant)
-<a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
-<table class="table table-bordered table-responsive" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
-    <tr>
-        <th>Service Provider</th>
-        <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
-    </tr>
-    <tr>
-        <th>Name</th>
-        <td>{{ $consultant->name }}</td>
-    </tr>
-    <tr>
-        <th>Designation</th>
-        <td>{{ $consultant->designation }}</td>
-    </tr>
-    <tr>
-        <th>Regulatory Membership No./ Code</th>
-        <td>{{ $consultant->regulatory_membership_number }}</td>
-    </tr>
-    <tr>
-        <th>Firm/ Organisation Name</th>
-        <td>{{ $consultant->organisation_name }}</td>
-    </tr>
-    <tr>
-        <th>Office Address</th>
-        <td>{{ $consultant->office_address, $consultant->city, $consultant->state, $consultant->pin }}</td>
-    </tr>
-    <tr>
-        <th>Mobile No.</th>
-        <td>{{ $consultant->mobile }}</td>
-    </tr>
-    <tr>
-        <th>Fixed Landline No.</th>
-        <td>{{ $consultant->landline }}</td>
-    </tr>
-    <tr>
-        <th>Official Mail ID</th>
-        <td>{{ $consultant->office_email }}</td>
-    </tr>
-    <tr>
-        <th>Personal Mail ID</th>
-        <td>{{ $consultant->personal_email }}</td>
-    </tr>
-
-</table>
-</a>
-@endforeach
-@endif
-
-@if (count($financials))
-@if (count($financial_accounts_with_details['bank_account']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Bank Accounts</h4>
-    </div>
-</div>
-@foreach ($financial_accounts_with_details['bank_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-<table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <tr>
-        <th>Bank Name</th>
-        <td>{{ $account->name }}</td>
-    </tr>
-    <tr>
-        <th>Branch Address</th>
-        <td>{{ $account->address }}, {{ $account->city }}, {{ $account->state }}, {{ $account->pin }}</td>
-    </tr>
-    <tr>
-        <th>Branch Contact No.</th>
-        <td>{{ $account->contact }}</td>
-    </tr>
-    <tr>
-        <th>Branch Email ID</th>
-        <td>{{ $account->email }}</td>
-    </tr>
-    <tr>
-        <th>Account No.</th>
-        <td>{{ $account->account_number }}</td>
-    </tr>
-    <tr>
-        <th>Name of Account Holder</th>
-        <td>{{ $account->holder_name }}</td>
-    </tr>
-    <tr>
-        <th>Branch IFSC Code</th>
-        <td>{{ $account->ifsc }}</td>
-    </tr>
-    <tr>
-        <th>Account Type</th>
-        <td>{{ $account->account_type?$account->account_type:'' }}</td>
-    </tr>
-    <tr>
-        <th>Joint Account Holders</th>
-        <td>joint holders</td>
-    </tr>
-        <th>Nominee Updated</th>
-        <td>nominee</td>
-    </tr>
-</table>
-</a>
-@endforeach
-@endif
-
-@if (count($financial_accounts_with_details['demat_account']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Demat Accounts</h4>
-    </div>
-</div>
-@foreach ($financial_accounts_with_details['demat_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-<table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <tr>
-        <th>Depository</th> <td>{{$account->depository}}</td>
-    </tr>
-    <tr>
-        <th>Depository Participant Name</th><td>{{$account->depository_participant}}</td>
-    </tr>
-    <tr>
-        <th>Depository Participant ID</th><td>{{$account->depository_participant_id}}</td>
-    </tr>
-    <tr>
-        <th>Demat A/c No.</th><td>{{ $account->account_number }}</td>
-    </tr>
-    <tr>
-        <th>Name of the Account Holder</th><td>{{ $account->holder_name }}</td>
-    </tr>
-    <tr>
-        <th>Joint Account Holders</th> <td>joint holders</td>
-    </tr>
-    <tr>
-        <th>Nominee Updated</th><td>nominee</td>
-    </tr>
-</table>
-</a>
-@endforeach
-@endif
-
-@if (count($financial_accounts_with_details['mutual_fund']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Mutual Funds</h4>
-    </div>
-</div>
-@foreach ($financial_accounts_with_details['demat_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-        <tr>
-            <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
-        </tr>
-        <tr>
-            <th>Folio No/ Investment Account No.</th><td>{{ $account->holder_name }}</td>
-        </tr>
-        <tr>
-            <th>Nominee Updated</th><td>nominee</td>
-        </tr>
-    </table>
-</a>
-@endforeach
-@endif
-
-@if (count($financial_accounts_with_details['locker']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Lockers</h4>
-    </div>
-</div>
-    @foreach ($financial_accounts_with_details['locker'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-        <tr>
-            <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
-        </tr>
-        <tr>
-            <th>Locker/ Vault No.</th><td>{{ $account->account_number }}</td>
-        </tr>
-        <tr>
-            <th>Address</th><td>{{ $account->address }}, {{$account->city}}, {{$account->state}}, {{$account->pin}}</td>
-        </tr>
-        <tr>
-            <th>Nominee Updated</th><td>nominee</td>
-        </tr>
-    </table>
-</a>
-    @endforeach
-    @endif
-@endif
 
 
 @if (count($investmentsWithRelations))
@@ -479,25 +405,25 @@ $tableHeaders   = array(
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
-    @if($invest->mode->mode_type=='physical')
+    @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td>{{array_key_exists($invest->mode['physical_account_type'], $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account'], 'bank_locker_agency', 'account_number')}}</td>
     </tr>
-    @elseif($invest->mode->physical_account_type=='consultant')
+    @elseif($invest->mode['physical_account_type']=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td>{{findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name')}}</td>
     </tr>
-    @elseif($invest->mode->physical_account_type=='stored_other')
+    @elseif($invest->mode['physical_account_type']=='stored_other')
     <tr>
         <th>Details</th>
-        <td>{{$invest->mode->stored_other}}</td>
+        <td>{{$invest->mode['stored_other']}}</td>
     </tr>
     @endif
 
@@ -533,9 +459,9 @@ $tableHeaders   = array(
     <!--------modes----------->
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
-    @if($invest->mode->mode_type=='physical')
+    @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
         <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
@@ -622,15 +548,15 @@ $tableHeaders   = array(
     <!---------modes------------>
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
-    @if($invest->mode->mode_type=='online')
+    @if($invest->mode['mode_type']=='online')
     <tr>
         <th>Demat</th>
         <td>{{findNReturn($financial_accounts_with_details['demat'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
     </tr>
     @endif
-    @if($invest->mode->mode_type=='physical')
+    @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
         <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
@@ -748,9 +674,9 @@ $tableHeaders   = array(
     <!---------modes------------>
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
-    @if($invest->mode->mode_type=='physical')
+    @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
         <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
@@ -861,9 +787,9 @@ $tableHeaders   = array(
     <!---------modes------------>
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
-    @if($invest->mode->mode_type=='physical')
+    @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
         <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
@@ -929,9 +855,9 @@ $tableHeaders   = array(
     <!---------modes------------>
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
-    @if($invest->mode->mode_type=='online')
+    @if($invest->mode['mode_type']=='online')
     <tr>
         <th>Mode Type</th>
         <td>{{array_key_exists($invest->mode->online_account_type, $my_finance_mode_online_type)?$my_finance_mode_online_type[$invest->mode->online_account_type]:''}}</td>
@@ -948,7 +874,7 @@ $tableHeaders   = array(
 
     </tr>
     @endif
-    @if($invest->mode->mode_type=='physical')
+    @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
         <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
@@ -1161,4 +1087,71 @@ $tableHeaders   = array(
 @endif
 <!--end of if checking for count investments with relations--->
 
+<!--------------documents----------------->
+@if (count($documents))
+
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">DOCUMENTS</h4>
+    </div>
+</div>
+<table class="table table-bordered table-responsive">
+    <tr>
+        <th>Type</th>
+        <th>Title</th>
+        <th>Image</th>
+    </tr>
+    @foreach ($documents as $document)
+    @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
+    <tr>
+        <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
+        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $document->title }}</a>
+        </td>
+        <td><?php
+
+            $meta   =   json_decode($document->meta_data);
+            if($meta->extension!='pdf'&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); ?>
+                <img width="100" src="{{asset("/storage")}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                <img width="100" src="{{asset("/storage")}}/uploads/pdf_default.png" />
+            <?php } ?></td>
+    </tr>
+    @endif
+    @endforeach
+
+</table>
+
+<!------------single----->
+@foreach ($documents as $document)
+@if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
+<a name="doc_<?php echo base64_encode($document->document_id) ?>">
+    <table class="table table-bordered table-responsive" id="doc_<?php echo base64_encode($document->document_id) ?>">
+        <tr>
+            <th>Type</th>
+            <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
+        </tr>
+        <tr>
+            <th>Title</th>
+            <td>{{ $document->title }}</td>
+        </tr>
+        <tr>
+            <th>Image</th>
+            <td><?php
+                $meta   =   json_decode($document->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); ?>
+                    <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+                    <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+                <?php } ?></td>
+        </tr>
+        <tr>
+            <th>Epilogue</th>
+            <td>{{ucfirst($document->epilogue)}}</td>
+        </tr>
+    </table>
+</a>
+@endif
+@endforeach
+<!------------single----->
+@endif
+<!--------------documents----------------->
+{{ Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments }}
 @stop
