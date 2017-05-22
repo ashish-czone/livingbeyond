@@ -11592,8 +11592,6 @@ Vue.component('investments', {
                     }
                 }
 
-               //this.$set(this.model, 'file_titles', this.file_titles);
-
                 this.save(url, formData);
             }
             else {
