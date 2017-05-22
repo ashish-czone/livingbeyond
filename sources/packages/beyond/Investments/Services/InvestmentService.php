@@ -2,7 +2,6 @@
     namespace Beyond\Investments\Services;
 
     use Beyond\Documents\Models\Document;
-    use Beyond\Investments\Models\Attachment;
     use Beyond\Investments\Models\Investment;
     use Beyond\Investments\Models\FixedDeposit;
     use Beyond\Investments\Models\Mode;
@@ -23,7 +22,7 @@
     use Beyond\Investments\Models\InsuranceProduct;
     use Beyond\Documents\Services\DocumentService;
     use Illuminate\Support\Facades\DB;
-    use Illuminate\Validation\Rules\In;
+
 
 
     class InvestmentService
@@ -315,6 +314,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                         ->with('mode')
                         ->where('user_id', $user_id)
                         ->findOrFail($id);
+
             return $result;
 
         }
@@ -406,9 +406,9 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
         public function update(int $investment_id, array $data)
         {
             // notify user is filesize is greater than allowed size
-            if(!empty($data['image']))
+            if(!empty($data['file_titles']))
             {
-                if(!$this->checkCanUploadAllFiles($data['user_id'], $data['image']))
+                if(!$this->checkCanUploadAllFiles($data['user_id'], $data['file_titles']))
                 {
                     return false;
                 }

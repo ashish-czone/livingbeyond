@@ -107,7 +107,11 @@ var gridMixin = {
 
             data = obj ? obj : this.model;
 
-            this.$http.post(url, data).then(function (response) {
+            this.$http.post(url, data,  {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+            }).then(function (response) {
                 //success
 
                 if(response.body.success==1)
@@ -11588,6 +11592,8 @@ Vue.component('investments', {
                     }
                 }
 
+               //this.$set(this.model, 'file_titles', this.file_titles);
+
                 this.save(url, formData);
             }
             else {
@@ -22111,7 +22117,7 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
 
     for(var property in obj) {
 
-        if(obj.hasOwnProperty(property)) {
+        //if(obj.hasOwnProperty(property)) {
             if (namespace) {
                 formKey = namespace + '[' + property + ']';
             } else {
@@ -22124,15 +22130,16 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
                     fd.append(formKey, this$1.getDBDateFormat(obj[property]));
                 }
             }
-            else if (typeof obj[property] === 'object' && !(obj[property] instanceof File)) {
+            else if (obj[property] != null && typeof obj[property] === 'object' && !(obj[property] instanceof File)) {
                 this$1.toFormData(obj[property], fd, formKey);
             } else { // if it's a string or a File object
-                if(obj[property] != null){
-                    fd.append(formKey, obj[property]);
-                }
+                //if(obj[property] != null){
+                console.log(property);
+                    fd.append(formKey, obj[property] === null? '': obj[property]);
+                //}
 
             }
-        }
+        //}
     }
 
     return fd;
