@@ -11613,7 +11613,7 @@ Vue.component('investments', {
             if(response.body.success==2 && !response.body.data)
             {
                 this.validationErrors = {
-                    error:['Files are too large please check your storage space or contact admin !.']
+                    error:['Files are too large please check your storage space or contact admin.']
                 };
             }
         },

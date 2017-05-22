@@ -17,6 +17,7 @@ class InsuranceProduct extends Model
 
     public function setServiceProviderPersonnelAttribute($value)
     {
-        $this->attributes['service_provider_personnel'] = trim($value)=="" ? NULL : $value;
+        dd('need to check');
+        $this->attributes['service_provider_personnel'] = $value ? NULL : $value;
     }
 }

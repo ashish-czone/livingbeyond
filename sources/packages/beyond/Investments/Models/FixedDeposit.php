@@ -24,9 +24,8 @@
             $this->attributes['booking_date'] = trim($value)=="" ? NULL : $value;
         }
 
-        public function setBankNameAttribute($value)
+        public function getBankNameAttribute($value)
         {
-            $this->attributes['bank_name'] = trim($value)=="" ? NULL : $value;
         }
 
     }
