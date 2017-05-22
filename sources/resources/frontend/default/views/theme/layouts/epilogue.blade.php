@@ -447,23 +447,23 @@ $tableHeaders   = array(
 <table class="table table-bordered table-responsive" >
     <tr>
         <th>Name of the Bank</th>
-        <td>{{ $invest->fixed_deposit->bank_name?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit->bank_name, 'name', 'account_number'):$invest->fixed_deposit->other_bank }}</td>
+        <td>{{ $invest->fixed_deposit['bank_name']?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit['bank_name'], 'name', 'account_number'):$invest->fixed_deposit['other_bank'] }}</td>
     </tr>
     <tr>
         <th>Certificate/ Deposit No.</th>
-        <td>{{$invest->fixed_deposit->deposit_number}}</td>
+        <td>{{$invest->fixed_deposit['deposit_number']}}</td>
     </tr>
     <tr>
         <th>Name of Deposit Holder</th>
-        <td>{{$invest->fixed_deposit->holder_name}}</td>
+        <td>{{$invest->fixed_deposit['holder_name']}}</td>
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>{{date_format(date_create($invest->fixed_deposit->booking_date), $date_format)}}</td>
+        <td>{{date_format(date_create($invest->fixed_deposit['booking_date']), $date_format)}}</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>{{date_format(date_create($invest->fixed_deposit->maturity_date), $date_format)}}</td>
+        <td>{{date_format(date_create($invest->fixed_deposit['maturity_date']), $date_format)}}</td>
     </tr>
     <!-----------nominees-------->
     <tr>
@@ -473,7 +473,7 @@ $tableHeaders   = array(
     <!-----------nominees-------->
     <tr>
         <th>Amount</th>
-        <td>{{$invest->fixed_deposit->amount}}</td>
+        <td>{{$invest->fixed_deposit['amount']}}</td>
     </tr>
     <!--------modes----------->
     <tr>
