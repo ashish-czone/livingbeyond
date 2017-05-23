@@ -578,3 +578,37 @@ table th {
   }
 }
 .form-control[readonly]{background:#fff; }
+
+/*
+.epologue-table{
+
+  tr{
+    td{
+      width: 50%;
+    }
+  }
+}
+
+.epologue-finance-table{
+
+  tr{
+    th{ width:25%}
+    td{
+      width: 25%;
+      border-collapse:collapse;
+    }
+  }
+}
+*/
+
+
+.epologue-table, .epologue-finance-table, .epologue-my-finance-table{
+
+  tr{
+    th{ width:16.5%}
+    td{
+      width: 16.5%;
+      border-collapse:collapse;
+    }
+  }
+}

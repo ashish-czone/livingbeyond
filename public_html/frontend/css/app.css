@@ -24679,6 +24679,36 @@ table th {
   background: #fff;
 }
 
+/*
+.epologue-table{
+
+  tr{
+    td{
+      width: 50%;
+    }
+  }
+}
+
+.epologue-finance-table{
+
+  tr{
+    th{ width:25%}
+    td{
+      width: 25%;
+      border-collapse:collapse;
+    }
+  }
+}
+*/
+.epologue-table tr th, .epologue-finance-table tr th, .epologue-my-finance-table tr th {
+  width: 16.5%;
+}
+
+.epologue-table tr td, .epologue-finance-table tr td, .epologue-my-finance-table tr td {
+  width: 16.5%;
+  border-collapse: collapse;
+}
+
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }

@@ -7,7 +7,7 @@
     </div>
 </div>
 </a>
-<table class=" table table-bordered table-responsive my-profile-table">
+<table class=" table table-bordered table-responsive epologue-table">
     <tbody>
     <tr>
         <td>Name</td>
@@ -42,7 +42,7 @@
             <h4 class="text-center">User Details</h4>
         </section>
     </div></div>
-<table class=" table table-bordered table-responsive my-profile-table">
+<table class=" table table-bordered table-responsive epologue-table">
     <tr>
         <td>Family Details</td>
         <td>

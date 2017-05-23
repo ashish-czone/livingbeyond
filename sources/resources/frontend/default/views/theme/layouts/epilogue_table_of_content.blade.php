@@ -1,10 +1,11 @@
-<div class="row"><div class="col-md-12">
+<div class="row">
+    <div class="col-md-12">
         <section class="form-heading">
             <h4 class="text-center">Table of contents</h4>
         </section>
     </div>
 </div>
-    <table class="table table-bordered table-responsive">
+    <table class="table table-bordered table-responsive epologue-table">
         <tr>
             <td>1.</td>
             <td><a href="#myprofile">My Profile</a></td>

@@ -101,12 +101,12 @@ $index=0;
 <!--<br/>-----------------Financial Info--------------------------<br/>-->
 <a name="holdingaccounts">
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">Financial Info</h4>
     </div>
 </div>
 </a>
-<table class="table table-bordered table-responsive">
+<table class="table table-bordered table-responsive epologue-finance-table">
     <tr>
         <th>S. No.</th>
         <th>Institution Name</th>
@@ -129,7 +129,7 @@ $index=0;
 
 @if (count($financial_accounts_with_details['bank_account']))
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">Bank Accounts</h4>
     </div>
 </div>
@@ -139,12 +139,12 @@ $index=0
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="holding-account">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <h4 class="text-center">Bank Account #{{ $index+=1 }}</h4>
         </div>
     </div>
 </a>
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Bank Name</th>
             <td>{{ $account->name }}</td>
@@ -190,7 +190,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['demat_account']))
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">Demat Accounts</h4>
     </div>
 </div>
@@ -200,12 +200,12 @@ $index=0
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="holding-account">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <h4 class="text-center">Demat Account #{{$index+=1}}</h4>
         </div>
     </div>
 </a>
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 
         <tr>
             <th>Depository</th> <td>{{$account->depository}}</td>
@@ -234,7 +234,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['mutual_fund']))
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">Mutual Funds</h4>
     </div>
 </div>
@@ -244,12 +244,12 @@ $index=0
 @foreach ($financial_accounts_with_details['mutual_fund'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="holding-account">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <h4 class="text-center">Mutual Fund #{{$index+=1}}</h4>
         </div>
     </div>
 </a>
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
         </tr>
@@ -265,7 +265,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['locker']))
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">Lockers</h4>
     </div>
 </div>
@@ -275,12 +275,12 @@ $index=0
 @foreach ($financial_accounts_with_details['locker'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="holding-account">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <h4 class="text-center">Locker #{{$index+=1}}</h4>
         </div>
     </div>
 </a>
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
         </tr>
@@ -302,12 +302,12 @@ $index=0
 <!--<br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>-->
 <a name="serviceproviderpersonnels">
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">SERVICE PROVIDER PERSONNELS</h4>
     </div>
 </div>
     </a>
-<table class="table table-bordered table-responsive">
+<table class="table table-bordered table-responsive epologue-finance-table ">
     <tr>
         <th>S. No.</th>
         <th>Service Provider Type</th>
@@ -332,12 +332,12 @@ $index=0
 @foreach ($consultants as $consultant)
 <a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
     <div class="holding-account">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <h4 class="text-center">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</h4>
         </div>
     </div>
 </a>
-    <table class="table table-bordered table-responsive" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
+    <table class="table table-bordered table-responsive epologue-finance-table" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
         <tr>
             <th>Service Provider</th>
             <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
@@ -388,7 +388,7 @@ $index=0
 <!--<br/>--------------------My Finance--------------------------<br/>-->
 <a name="myfinance">
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">My Finance</h4>
     </div>
 </div>
@@ -397,11 +397,11 @@ $index=0
 <!--<br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>-->
 @if(count($investment))
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
     </div>
 </div>
-<table class="table table-bordered table-responsive">
+<table class="table table-bordered table-responsive epologue-my-finance-table">
     <tr>
         <th>S. No.</th>
         @foreach($tableHeaders[$key] as $header)
@@ -433,7 +433,7 @@ $index=0
 @foreach ($investmentsWithRelations as $key=>$investment)
 @if(count($investment))
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
     </div>
 </div>
@@ -443,13 +443,13 @@ $ind=0
 @foreach($investment as $invest)
 <a name="inv_<?php echo base64_encode($invest->investment_id) ?>">
     <div class="holding-account">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4>
         </div>
     </div>
     </a>
 @if($key=='fixed_deposit')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of the Bank</th>
         <td>{{ $invest->fixed_deposit['bank_name']?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit['bank_name'], 'name', 'account_number'):$invest->fixed_deposit['other_bank'] }}</td>
@@ -534,7 +534,7 @@ $ind=0
     </tr>
 </table>
 @elseif($key=='corporate_deposit')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
 
     <!--------modes----------->
     <tr>
@@ -807,7 +807,7 @@ $ind=0
 
 </table>
 @elseif($key=='equity_shares_listed')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of the Share</th>
         <td>{{$invest->equity_shares_listed->share_name}}</td>
@@ -847,7 +847,7 @@ $ind=0
     </tr>
 </table>
 @elseif($key=='equity_shares_unlisted')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of the Company</th>
         <td>{{$invest->equity_shares_unlisted->company_name}}</td>
@@ -919,7 +919,7 @@ $ind=0
     </tr>
 </table>
 @elseif($key=='mutual_fund')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of Fund House</th>
         <td>{{$invest->mutual_fund->fund_house_name}}</td>
@@ -1012,7 +1012,7 @@ $ind=0
 
 </table>
 @elseif($key=='credit_card')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of Issuer Bank</th>
         <td>{{$invest->credit_card->issuer_bank?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->credit_card->issuer_bank, 'name', 'account_number'):$invest->credit_card->issuer_other_bank}}</td>
@@ -1050,7 +1050,7 @@ $ind=0
     </tr>
 </table>
 @elseif($key=='loan_given')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Borrower Name</th>
         <td>{{$invest->loan_given->borrower_name}}</td>
@@ -1104,7 +1104,7 @@ $ind=0
     </tr>
 </table>
 @elseif($key=='loan_taken')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Borrower Name</th>
         <td>{{$invest->loan_taken->lender_name}}</td>
@@ -1159,7 +1159,7 @@ $ind=0
 </table>
 
 @elseif($key=='insurance_product')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of the Insurance Co.</th>
         <td>{{$invest->insurance_product->insurance_company_name}}</td>
@@ -1278,7 +1278,7 @@ $ind=0
 
 </table>
 @elseif($key=='nsc')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of the Holder</th>
         <td>{{$invest->nsc->holder_name}}</td>
@@ -1339,7 +1339,7 @@ $ind=0
 
 </table>
 @elseif($key=='nps')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Name of the Account holder</th>
         <td>{{$invest->nps->holder_name}}</td>
@@ -1394,7 +1394,7 @@ $ind=0
 
 </table>
 @elseif($key=='pf')
-<table class="table table-bordered table-responsive" >
+<table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
         <th>Type of PF</th>
         <td>{{$invest->pf->pf_type}}</td>
@@ -1519,12 +1519,12 @@ $ind=0
 @if (count($documents))
 <a name="doxe">
 <div class="holding-account">
-    <div class="col-md-10">
+    <div class="col-md-12">
         <h4 class="text-center">DOCUMENTS</h4>
     </div>
 </div>
     </a>
-<table class="table table-bordered table-responsive">
+<table class="table table-bordered table-responsive epologue-my-finance-table">
     <tr>
         <th>S. No.</th>
         <th>Type</th>
@@ -1562,12 +1562,12 @@ $index=0
 @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
     <a name="doc_<?php echo base64_encode($document->document_id) ?>">
         <div class="holding-account">
-            <div class="col-md-10">
+            <div class="col-md-12">
                 <h4 class="text-center">DOCUMENT - {{ $index+=1 }}</h4>
             </div>
         </div>
     </a>
-    <table class="table table-bordered table-responsive" id="doc_<?php echo base64_encode($document->document_id) ?>">
+    <table class="table table-bordered table-responsive epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
         <tr>
             <th>Type</th>
             <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
