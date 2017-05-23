@@ -237,6 +237,9 @@
                                         <button type="submit" class="btn btn-default btn-flat js-submit margint-top">Submit</button>
                                     </div>
                                 </div>
+                                <div class="col-md-3">
+                                    <a href="{{ url()->previous() }}" class="btn btn-default cancle-button js-submit">Cancel</a>
+                                </div>
                             </div>
                         </div>
                     </div>

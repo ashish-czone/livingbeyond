@@ -35,11 +35,7 @@ var gridMixin = {
 
             data = obj ? obj : this.model;
 
-            this.$http.post(url, data,  {
-                headers: {
-                    'Content-Type': 'multipart/form-data'
-                }
-            }).then((response) => {
+            this.$http.post(url, data).then((response) => {
                 //success
 
                 if(response.body.success==1)

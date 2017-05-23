@@ -97,9 +97,15 @@
 
                         </div>
                     </div>
+
+
                     <div class="col-md-offset-3 col-md-3">
                         <button type="submit" class="btn btn-default">Submit</button>
                     </div>
+                    <div class="col-md-3">
+                        <a href="{{ url()->previous() }}" class="btn btn-default cancle-button js-submit">Cancel</a>
+                    </div>
+
                 </div>
 
             </form>
