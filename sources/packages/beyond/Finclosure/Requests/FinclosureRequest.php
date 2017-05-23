@@ -8,8 +8,7 @@
     {
         public function rules(Request $request)
         {
-
-            switch($request['type'])
+            switch($request->input('type'))
             {
                 case 'bank_account':
                     return [
