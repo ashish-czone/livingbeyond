@@ -8,13 +8,18 @@ use Beyond\Documents\Services\DocumentService;
 use Beyond\Consultants\Services\ConsultantService;
 use Beyond\Finclosure\Services\FinclosureService;
 use Beyond\Investments\Services\InvestmentService;
+use Beyond\Users\Services\UserService;
+use Beyond\Users\Services\UserService as BeyondUserService;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\App;
 
 class EpilogueController extends FrontendController
 {
     protected $_documentService, $_consultantService, $_finclosureService, $_investmentService;
-    public function __construct(DocumentService $documentService, ConsultantService $consultantService, FinclosureService $finclosureService, InvestmentService $investmentService)
+
+    protected $_userService, $_beyondUserService;
+
+    public function __construct(DocumentService $documentService, ConsultantService $consultantService, FinclosureService $finclosureService, InvestmentService $investmentService, UserService $userService, BeyondUserService $beyondUserService)
     {
         parent::__construct();
 
@@ -22,6 +27,8 @@ class EpilogueController extends FrontendController
         $this->_consultantService   =   $consultantService;
         $this->_finclosureService   =   $finclosureService;
         $this->_investmentService   =   $investmentService;
+        $this->_userService         =   $userService;
+        $this->_beyondUserService   =   $beyondUserService;
     }
 
     public function index(User $user)
@@ -50,10 +57,16 @@ class EpilogueController extends FrontendController
             $investmentsWithRelations[$key] =   $this->_investmentService->getUserInvestmentsByType($user->id, $key);
         }
 
+        // user profile data
 
-        return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations'));
+        $user = $this->_userService->getUserById($user->id);
+        $beyonduser = $this->_beyondUserService->getExtendedInfoById($user->id);
+        $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
-dd();
+
+        return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+
+
 
         if(!Storage::exists('/public/epilogue/'.$user->id)) {
             Storage::makeDirectory('/public/epilogue/'.$user->id);
@@ -64,11 +77,11 @@ dd();
         $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        @$pdf->loadView('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations'))
+        @$pdf->loadView('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
             ->setPaper('a4', 'landscape')
             ->save($file)
         ;
 
-        echo 'please check file @ '.$file;
+        return response()->download($file);
     }
 }

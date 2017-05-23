@@ -1,0 +1,98 @@
+
+<a name="myprofile">
+<div class="row"><div class="col-md-12">
+        <section class="form-heading">
+            <h4 class="text-center">My Profile</h4>
+        </section>
+    </div>
+</div>
+</a>
+<table class=" table table-bordered table-responsive my-profile-table">
+    <tbody>
+    <tr>
+        <td>Name</td>
+        <td><?php echo $user->salutation ? ucfirst($user->salutation).'.' : ''; ?> <?php echo $user->name; ?></td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td><?php echo $user->email; ?></td>
+    </tr>
+    <tr>
+        <td>Mobile No.</td>
+        <td><?php echo $user->mobile; ?></td>
+    </tr>
+    <tr>
+        <td>Date Of Birth</td>
+        <td><?php echo $user->date_of_birth ? date("d/m/Y",strtotime($user->date_of_birth)) : ''; ?></td>
+    </tr>
+    <tr>
+        <td>
+            Profile Pic
+        </td>
+        <td>
+            <?php if($user->profile_pic){ ?><img width="85" src="<?php echo asset("/storage").'/'.$user->profile_pic; ?>" class="img-circle" /><?php } ?>
+        </td>
+    </tr>
+
+    </tbody>
+</table>
+
+<div class="row"><div class="col-md-12">
+        <section class="form-heading">
+            <h4 class="text-center">User Details</h4>
+        </section>
+    </div></div>
+<table class=" table table-bordered table-responsive my-profile-table">
+    <tr>
+        <td>Family Details</td>
+        <td>
+            Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
+            Father: {{ $beyonduser->father?$beyonduser->father:'N/A' }}<br/>
+            Mother: {{ $beyonduser->mother?$beyonduser->mother:'N/A' }}<br/>
+            Children: <?php $child='';
+            if(count($beyonduser->children)){
+                foreach ($beyonduser->children as $key=>$childd)
+                {
+                    $child    .=  ($key+1!=count($beyonduser->children))? $childd->child.', ' : $childd->child;
+                }
+                echo $child;
+            }else{
+                echo 'N/A';
+            }
+
+            ?>
+        </td>
+    </tr>
+    <tr>
+        <td>Other Details</td>
+        <td>
+            PAN: {{$beyonduser->pan?$beyonduser->pan:'N/A'}}<br/>
+            AADHAAR: {{$beyonduser->aadhaar?$beyonduser->aadhaar:'N/A'}}<br/>
+
+            Address: {{$beyonduser->address?$beyonduser->address:'N/A'}}, {{$beyonduser->state?$beyonduser->state:'N/A'}}, {{$beyonduser->city?$beyonduser->city:'N/A'}}, {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
+
+        </td>
+    </tr>
+    <tr>
+        <td>Confidants</td>
+        <td><?php
+
+            if(count($beyonduser->confidants)){
+                foreach ($beyonduser->confidants as $key=>$conf)
+                {?>
+                    Name: <?php echo $conf->name ?><br/>
+                    Email: <?php echo $conf->email ?><br/>
+                    Address: <?php echo $conf->address.', '.$conf->city.', '.$conf->state.', '.$conf->pin ?><br/>                                       Phone: <?php echo $conf->phone ?><br/>
+
+                    <?php if($key+1!=count($beyonduser->confidants)){ ?>
+                    <br/>
+                <?php } ?>
+                <?php }
+            }else{
+                echo 'N/A';
+            }
+            ?>
+        </td>
+    </tr>
+
+</table>

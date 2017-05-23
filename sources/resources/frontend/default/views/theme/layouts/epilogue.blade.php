@@ -87,30 +87,256 @@ $tableHeaders   = array(
 
 ?>
 
+@include('theme.layouts.epilogue_table_of_content')
+
+@include('theme.layouts.my_profile');
+
+@php
+
+$index=0;
+
+@endphp
+
+@if (count($financials))
+<!--<br/>-----------------Financial Info--------------------------<br/>-->
+<a name="holdingaccounts">
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Financial Info</h4>
+    </div>
+</div>
+</a>
+<table class="table table-bordered table-responsive">
+    <tr>
+        <th>S. No.</th>
+        <th>Institution Name</th>
+        <th>Account Type</th>
+        <th>Account Number</th>
+    </tr>
+    @foreach ($financials as $financial)
+    @php
+        $index+=1;
+    @endphp
+    <tr>
+        <td><a href="#fin_<?php echo base64_encode($financial->financial_account_id) ?>">{{ $index }}</a></td>
+        <td>{{ $financial->institution_name }}</td>
+        <td>{{ $financialTypes[$financial->type] }}</td>
+        <td>{{ $financial->account_number }}</td>
+    </tr>
+    @endforeach
+</table>
+
+
+@if (count($financial_accounts_with_details['bank_account']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Bank Accounts</h4>
+    </div>
+</div>
+@php
+$index=0
+@endphp
+@foreach ($financial_accounts_with_details['bank_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <div class="holding-account">
+        <div class="col-md-10">
+            <h4 class="text-center">Bank Account #{{ $index+=1 }}</h4>
+        </div>
+    </div>
+</a>
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+        <tr>
+            <th>Bank Name</th>
+            <td>{{ $account->name }}</td>
+        </tr>
+        <tr>
+            <th>Branch Address</th>
+            <td>{{ $account->address }}, {{ $account->city }}, {{ $account->state }}, {{ $account->pin }}</td>
+        </tr>
+        <tr>
+            <th>Branch Contact No.</th>
+            <td>{{ $account->contact }}</td>
+        </tr>
+        <tr>
+            <th>Branch Email ID</th>
+            <td>{{ $account->email }}</td>
+        </tr>
+        <tr>
+            <th>Account No.</th>
+            <td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Name of Account Holder</th>
+            <td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Branch IFSC Code</th>
+            <td>{{ $account->ifsc }}</td>
+        </tr>
+        <tr>
+            <th>Account Type</th>
+            <td>{{ $account->account_type?$account->account_type:'' }}</td>
+        </tr>
+        <tr>
+            <th>Joint Account Holders</th>
+            <td>joint holders</td>
+        </tr>
+        <th>Nominee Updated</th>
+        <td>nominee</td>
+        </tr>
+    </table>
+@endforeach
+@endif
+
+@if (count($financial_accounts_with_details['demat_account']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Demat Accounts</h4>
+    </div>
+</div>
+@php
+$index=0
+@endphp
+@foreach ($financial_accounts_with_details['demat_account'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <div class="holding-account">
+        <div class="col-md-10">
+            <h4 class="text-center">Demat Account #{{$index+=1}}</h4>
+        </div>
+    </div>
+</a>
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+
+        <tr>
+            <th>Depository</th> <td>{{$account->depository}}</td>
+        </tr>
+        <tr>
+            <th>Depository Participant Name</th><td>{{$account->depository_participant}}</td>
+        </tr>
+        <tr>
+            <th>Depository Participant ID</th><td>{{$account->depository_participant_id}}</td>
+        </tr>
+        <tr>
+            <th>Demat A/c No.</th><td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Name of the Account Holder</th><td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Joint Account Holders</th> <td>joint holders</td>
+        </tr>
+        <tr>
+            <th>Nominee Updated</th><td>nominee</td>
+        </tr>
+    </table>
+@endforeach
+@endif
+
+@if (count($financial_accounts_with_details['mutual_fund']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Mutual Funds</h4>
+    </div>
+</div>
+@php
+$index=0
+@endphp
+@foreach ($financial_accounts_with_details['mutual_fund'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <div class="holding-account">
+        <div class="col-md-10">
+            <h4 class="text-center">Mutual Fund #{{$index+=1}}</h4>
+        </div>
+    </div>
+</a>
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+        <tr>
+            <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Folio No/ Investment Account No.</th><td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Nominee Updated</th><td>nominee</td>
+        </tr>
+    </table>
+@endforeach
+@endif
+
+@if (count($financial_accounts_with_details['locker']))
+<div class="holding-account">
+    <div class="col-md-10">
+        <h4 class="text-center">Lockers</h4>
+    </div>
+</div>
+@php
+$index=0
+@endphp
+@foreach ($financial_accounts_with_details['locker'] as $account)
+<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <div class="holding-account">
+        <div class="col-md-10">
+            <h4 class="text-center">Locker #{{$index+=1}}</h4>
+        </div>
+    </div>
+</a>
+    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+        <tr>
+            <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
+        </tr>
+        <tr>
+            <th>Locker/ Vault No.</th><td>{{ $account->account_number }}</td>
+        </tr>
+        <tr>
+            <th>Address</th><td>{{ $account->address }}, {{$account->city}}, {{$account->state}}, {{$account->pin}}</td>
+        </tr>
+        <tr>
+            <th>Nominee Updated</th><td>nominee</td>
+        </tr>
+    </table>
+@endforeach
+@endif
+@endif
+
 @if (count($consultants))
 <!--<br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>-->
+<a name="serviceproviderpersonnels">
 <div class="holding-account">
     <div class="col-md-10">
         <h4 class="text-center">SERVICE PROVIDER PERSONNELS</h4>
     </div>
 </div>
+    </a>
 <table class="table table-bordered table-responsive">
     <tr>
+        <th>S. No.</th>
         <th>Service Provider Type</th>
         <th>Name</th>
         <th>Mobile</th>
     </tr>
+    @php
+    $index=0
+    @endphp
     @foreach ($consultants as $consultant)
     <tr>
+        <td><a href="#sp_<?php echo base64_encode($consultant->consultant_id) ?>">{{$index+=1}}</a></td>
         <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
-        <td><a href="#sp_<?php echo base64_encode($consultant->consultant_id) ?>">{{ $consultant->name }}</a></td>
+        <td>{{ $consultant->name }}</td>
         <td>{{ $consultant->mobile }}</td>
     </tr>
     @endforeach
 </table>
-
+@php
+$index=0
+@endphp
 @foreach ($consultants as $consultant)
 <a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
+    <div class="holding-account">
+        <div class="col-md-10">
+            <h4 class="text-center">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</h4>
+        </div>
+    </div>
+</a>
     <table class="table table-bordered table-responsive" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
         <tr>
             <th>Service Provider</th>
@@ -154,180 +380,19 @@ $tableHeaders   = array(
         </tr>
 
     </table>
-</a>
 @endforeach
 @endif
-
-@if (count($financials))
-<!--<br/>-----------------Financial Info--------------------------<br/>-->
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Financial Info</h4>
-    </div>
-</div>
-<table class="table table-bordered table-responsive">
-    <tr>
-        <th>Institution Name</th>
-        <th>Account Type</th>
-        <th>Account Number</th>
-    </tr>
-    @foreach ($financials as $financial)
-    <tr>
-        <td>{{ $financial->institution_name }}</td>
-        <td>{{ $financialTypes[$financial->type] }}</td>
-        <td><a href="#fin_<?php echo base64_encode($financial->financial_account_id) ?>"> {{ $financial->account_number }}</a></td>
-    </tr>
-    @endforeach
-</table>
-
-
-@if (count($financial_accounts_with_details['bank_account']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Bank Accounts</h4>
-    </div>
-</div>
-@foreach ($financial_accounts_with_details['bank_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-        <tr>
-            <th>Bank Name</th>
-            <td>{{ $account->name }}</td>
-        </tr>
-        <tr>
-            <th>Branch Address</th>
-            <td>{{ $account->address }}, {{ $account->city }}, {{ $account->state }}, {{ $account->pin }}</td>
-        </tr>
-        <tr>
-            <th>Branch Contact No.</th>
-            <td>{{ $account->contact }}</td>
-        </tr>
-        <tr>
-            <th>Branch Email ID</th>
-            <td>{{ $account->email }}</td>
-        </tr>
-        <tr>
-            <th>Account No.</th>
-            <td>{{ $account->account_number }}</td>
-        </tr>
-        <tr>
-            <th>Name of Account Holder</th>
-            <td>{{ $account->holder_name }}</td>
-        </tr>
-        <tr>
-            <th>Branch IFSC Code</th>
-            <td>{{ $account->ifsc }}</td>
-        </tr>
-        <tr>
-            <th>Account Type</th>
-            <td>{{ $account->account_type?$account->account_type:'' }}</td>
-        </tr>
-        <tr>
-            <th>Joint Account Holders</th>
-            <td>joint holders</td>
-        </tr>
-        <th>Nominee Updated</th>
-        <td>nominee</td>
-        </tr>
-    </table>
-</a>
-@endforeach
-@endif
-
-@if (count($financial_accounts_with_details['demat_account']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Demat Accounts</h4>
-    </div>
-</div>
-@foreach ($financial_accounts_with_details['demat_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-        <tr>
-            <th>Depository</th> <td>{{$account->depository}}</td>
-        </tr>
-        <tr>
-            <th>Depository Participant Name</th><td>{{$account->depository_participant}}</td>
-        </tr>
-        <tr>
-            <th>Depository Participant ID</th><td>{{$account->depository_participant_id}}</td>
-        </tr>
-        <tr>
-            <th>Demat A/c No.</th><td>{{ $account->account_number }}</td>
-        </tr>
-        <tr>
-            <th>Name of the Account Holder</th><td>{{ $account->holder_name }}</td>
-        </tr>
-        <tr>
-            <th>Joint Account Holders</th> <td>joint holders</td>
-        </tr>
-        <tr>
-            <th>Nominee Updated</th><td>nominee</td>
-        </tr>
-    </table>
-</a>
-@endforeach
-@endif
-
-@if (count($financial_accounts_with_details['mutual_fund']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Mutual Funds</h4>
-    </div>
-</div>
-@foreach ($financial_accounts_with_details['demat_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-        <tr>
-            <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
-        </tr>
-        <tr>
-            <th>Folio No/ Investment Account No.</th><td>{{ $account->holder_name }}</td>
-        </tr>
-        <tr>
-            <th>Nominee Updated</th><td>nominee</td>
-        </tr>
-    </table>
-</a>
-@endforeach
-@endif
-
-@if (count($financial_accounts_with_details['locker']))
-<div class="holding-account">
-    <div class="col-md-10">
-        <h4 class="text-center">Lockers</h4>
-    </div>
-</div>
-@foreach ($financial_accounts_with_details['locker'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <table class="table table-bordered table-responsive" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-        <tr>
-            <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
-        </tr>
-        <tr>
-            <th>Locker/ Vault No.</th><td>{{ $account->account_number }}</td>
-        </tr>
-        <tr>
-            <th>Address</th><td>{{ $account->address }}, {{$account->city}}, {{$account->state}}, {{$account->pin}}</td>
-        </tr>
-        <tr>
-            <th>Nominee Updated</th><td>nominee</td>
-        </tr>
-    </table>
-</a>
-@endforeach
-@endif
-@endif
-
 
 
 @if (count($investments))
 <!--<br/>--------------------My Finance--------------------------<br/>-->
+<a name="myfinance">
 <div class="holding-account">
     <div class="col-md-10">
         <h4 class="text-center">My Finance</h4>
     </div>
 </div>
+    </a>
 @foreach ($investments as $key=>$investment)
 <!--<br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>-->
 @if(count($investment))
@@ -338,15 +403,20 @@ $tableHeaders   = array(
 </div>
 <table class="table table-bordered table-responsive">
     <tr>
+        <th>S. No.</th>
         @foreach($tableHeaders[$key] as $header)
         <th>{{ $header }}</th>
         @endforeach
     </tr>
+    @php
+    $ind=0
+    @endphp
     @foreach($investment as $invest)
     <tr>
+        <td><a href="#inv_<?php echo base64_encode($invest->investment_id) ?>">{{ $ind+=1 }}</a></td>
         @foreach($tableHeaders[$key] as $index=>$value)
 
-        <td><a href="inv_<?php echo base64_encode($invest->	investment_id) ?>">{{$invest[$index]}}</a></td>
+        <td>{{$invest[$index]}}</td>
 
         @endforeach
     </tr>
@@ -367,7 +437,17 @@ $tableHeaders   = array(
         <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
     </div>
 </div>
+@php
+$ind=0
+@endphp
 @foreach($investment as $invest)
+<a name="inv_<?php echo base64_encode($invest->investment_id) ?>">
+    <div class="holding-account">
+        <div class="col-md-10">
+            <h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4>
+        </div>
+    </div>
+    </a>
 @if($key=='fixed_deposit')
 <table class="table table-bordered table-responsive" >
     <tr>
@@ -435,17 +515,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
-        </td>
-    </tr>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <!--<img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" />--><?php /*}else{*/?>
+                <!--<img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />-->
+            <?php /*} */?>
+        <!--</td>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -524,17 +604,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -616,17 +696,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
-        </td>
-    </tr>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <!--<img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" />--><?php /*}else{*/?>
+    <!--<img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />-->
+    <?php /*} */?>
+    <!--</td>
+</tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -707,17 +787,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
+                <img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -748,17 +828,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -820,17 +900,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -912,17 +992,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -951,17 +1031,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -1005,17 +1085,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -1059,17 +1139,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -1178,17 +1258,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -1239,17 +1319,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -1294,17 +1374,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -1360,17 +1440,17 @@ $tableHeaders   = array(
         <th>File Title</th>
         <td>{{$doc->title}}</td>
     </tr>
-    <tr>
+    <!--<tr>
         <th>File</th>
         <td>
             <?php
-            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); ?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*            $meta   =   json_decode($doc->media->meta_data);
+            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php } ?>
+            <?php /*} */?>
         </td>
-    </tr>
+    </tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -1401,9 +1481,31 @@ $tableHeaders   = array(
         <th>Date of Maturity</th>
         <td>{{date_format(date_create($invest->other->date_of_maturity), $date_format)}}</td>
     </tr>
+    <!------files----->
+    @foreach($invest->documents as $doc)
+    <tr>
+        <th>File Title</th>
+        <td>{{$doc->title}}</td>
+    </tr>
+    <!--<tr>
+        <th>File</th>
+        <td>
+            <?php
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
+                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+            <?php /*} */?>
+        </td>
+    </tr>-->
+    <!------files----->
+    @endforeach
+    <tr>
+        <th>Notes</th>
+        <td>{{$invest->notes}}</td>
+    </tr>
 
 </table>
-
 @endif
 @endforeach
 @endif
@@ -1415,31 +1517,37 @@ $tableHeaders   = array(
 
 <!--------------documents----------------->
 @if (count($documents))
-
+<a name="doxe">
 <div class="holding-account">
     <div class="col-md-10">
         <h4 class="text-center">DOCUMENTS</h4>
     </div>
 </div>
+    </a>
 <table class="table table-bordered table-responsive">
     <tr>
+        <th>S. No.</th>
         <th>Type</th>
         <th>Title</th>
-        <th>Image</th>
+        <!--<th>Image</th>-->
     </tr>
+    @php
+    $index=0;
+    @endphp
     @foreach ($documents as $document)
     @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-    <tr>
-        <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $document->title }}</a>
-        </td>
-        <td><?php
 
+    <tr>
+        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $index+=1 }}</a></td>
+        <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
+        <td>{{ $document->title }} </td>
+       <!-- <td><?php
+/*
             $meta   =   json_decode($document->meta_data);
-            if($meta->extension!='pdf'&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); ?>
-                <img width="100" src="{{asset("/storage")}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+            if($meta->extension!='pdf'&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */?>
+                <img width="100" src="{{asset("/storage")}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset("/storage")}}/uploads/pdf_default.png" />
-            <?php } ?></td>
+            <?php /*} */?></td>-->
     </tr>
     @endif
     @endforeach
@@ -1447,9 +1555,18 @@ $tableHeaders   = array(
 </table>
 
 <!------------single----->
+@php
+$index=0
+@endphp
 @foreach ($documents as $document)
 @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-<a name="doc_<?php echo base64_encode($document->document_id) ?>">
+    <a name="doc_<?php echo base64_encode($document->document_id) ?>">
+        <div class="holding-account">
+            <div class="col-md-10">
+                <h4 class="text-center">DOCUMENT - {{ $index+=1 }}</h4>
+            </div>
+        </div>
+    </a>
     <table class="table table-bordered table-responsive" id="doc_<?php echo base64_encode($document->document_id) ?>">
         <tr>
             <th>Type</th>
@@ -1459,21 +1576,20 @@ $tableHeaders   = array(
             <th>Title</th>
             <td>{{ $document->title }}</td>
         </tr>
-        <tr>
+        <!--<tr>
             <th>Image</th>
             <td><?php
-                $meta   =   json_decode($document->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); ?>
-                    <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php }else{?>
+/*                $meta   =   json_decode($document->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */?>
+                    <img width="100" src="{{asset('/storage')}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
                     <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-                <?php } ?></td>
-        </tr>
+                <?php /*} */?></td>
+        </tr>-->
         <tr>
             <th>Epilogue</th>
             <td>{{ucfirst($document->epilogue)}}</td>
         </tr>
     </table>
-</a>
 @endif
 @endforeach
 <!------------single----->
