@@ -28,7 +28,7 @@ class NotifyNotLoggedInUsers extends Command
 
     public function handle(){
 
-        $periods = [0, 2, 4, 10];
+        $periods = [0, 2, 4, 15];
 
         foreach ($periods as $period){
             $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.last_logged_in')
@@ -37,7 +37,8 @@ class NotifyNotLoggedInUsers extends Command
 
                 //Check here that user is actually still a valid subscriber till the date sending notification
 
-                ->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
+                //->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
+                ->havingRaw("MAX(subscriptions.expiring_at) > last_logged_in")
                // ->orHavingRaw("MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, INTERVAL revisit_interval+$period day)")
                 ->havingRaw('DATEDIFF(NOW(), (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, revisit_interval) THEN MAX(subscriptions.expiring_at) ELSE DATE_ADD(last_logged_in, revisit_interval) END )) = '.$period)
 

@@ -64,7 +64,7 @@ class EpilogueController extends FrontendController
         $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
 
-        return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+        //return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
 
 
 
@@ -79,8 +79,7 @@ class EpilogueController extends FrontendController
         $pdf = App::make('dompdf.wrapper');
         @$pdf->loadView('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
             ->setPaper('a4', 'landscape')
-            ->save($file)
-        ;
+            ->save($file);
 
         return response()->download($file);
     }

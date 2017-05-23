@@ -140,12 +140,15 @@
 
                 $text_distancexposition =   100;
 
-                while ($x < $width) {
+                $repeatText = trim($watermark)." ";
+                $paddedString = str_repeat($repeatText, 500);
+
+
                     $y = 0;
 
                     while($y <  $height) {
 
-                        $img->text($watermark, $x, $y, function($font) {
+                        $img->text($paddedString, $x, $y, function($font) {
                             $font->file(public_path('frontend/fonts/arial.ttf'));
                             $font->size(24);
                             $font->color(array(0,0,0, 0.3));
@@ -158,8 +161,7 @@
                         $y += 50;
                     }
 
-                    $x +=  strlen($watermark)*13+13;
-                }
+
 
                 $data = $img->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
 
