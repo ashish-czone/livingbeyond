@@ -44,8 +44,7 @@ class NotifyNotLoggedInUsers extends Command
 
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
-                ->get()
-            ;
+                ->get();
 
             foreach($users as $user){
 
