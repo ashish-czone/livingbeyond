@@ -97,9 +97,10 @@ class UserService extends \Czone\Core\Users\Services\UserService
                     // Add
                     $confidant  =   $this->_confidantService->addConfidant($data);
                 }
+
                 // send mail to confidant if notify confidant is yes
                 if($confidant->notify_confidant=='yes' && $confidant->email){
-                    $this->sendMail('beyond.users.mail_add_confidant', ['email'=>$confidant->email]);
+                    $this->sendMail('beyond.users.mail_add_confidant', ['email'=>$confidant->email, 'confidant_name'=>$confidant->name,'user_name'   =>  \Auth::user()->name, 'subject'=>\Auth::user()->name.' has assigned YOU an important Responsibility']);
                 }
             }
         }
@@ -114,7 +115,7 @@ class UserService extends \Czone\Core\Users\Services\UserService
 
                 // send mail to confidant if notify confidant is yes
                 if($confidant->notify_confidant=='yes' && $confidant->email){
-                    $this->sendMail('beyond.users.mail_remove_confidant', ['email'=>$confidant->email]);
+                    $this->sendMail('beyond.users.mail_remove_confidant', ['email'=>$confidant->email, 'confidant_name'=>$confidant->name,'user_name'   =>  \Auth::user()->name, 'subject'=>\Auth::user()->name.' Removed you as Confidant']);
                 }
 
                 $confidant->delete();
@@ -125,9 +126,9 @@ class UserService extends \Czone\Core\Users\Services\UserService
     private function sendMail($template, $params)
     {
         if(isset($params['email']) && trim($params['email']) != ""){
-            Mail::send($template,[],function($message) use ($params){
+            Mail::send($template,$params,function($message) use ($params){
                 $message->to($params['email'], Null)
-                        ->subject('Living Info');
+                        ->subject($params['subject']);
                 $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
             });
         }

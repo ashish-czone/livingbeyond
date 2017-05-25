@@ -15,11 +15,9 @@ class NotLoggedInEventListener
 
         $user = $event->getUsers();
 
-        $event->setData(array_merge($user->getPlaceholders(), $event->getData()));
-        Notification::send($user, new EventNotification($event));
-
-        if($event->getAlias()   ==  'not_logged_in_10')
+        if($event->getAlias()   ==  'not_logged_in_15')
         {
+            // code to send epilogue
             $confidants = Confidant::where('user_id', '=', $user->id)->get();
 
             foreach ($confidants as $confidant){
@@ -29,14 +27,18 @@ class NotLoggedInEventListener
                 $data   = array_merge($confidant_data, $user_data);
 
                 $event = new NotLoggedInEvent($confidant, array_merge($data,[
-                        'alias' => 'confidant_mail',
+                        'alias' => 'not_logged_in_15',
                         'channels' => ['mail', 'database']
                     ])
                 );
                 Notification::send($confidant, new EventNotification($event));
 
-
             }// end of foreach
+        }else{
+            // work for all not logged in event excepting last one 15 the day to epilogue shoot
+            $event->setData(array_merge($user->getPlaceholders(), $event->getData()));
+            Notification::send($user, new EventNotification($event));
         }
+
     }
 }

@@ -50,9 +50,11 @@ class EventNotification extends Notification
         $template = $this->getTemplate($this->_event->getAlias(), 'email');
         $data = $this->_event->getData();
         $message = $this->replacePlaceholders($template->body, $data);
+        $subject    =   $this->replacePlaceholders($template->subject, $data);
 
         $newMessage =  (new MailMessage)
-                ->subject($template->subject)
+                //->subject($template->subject)
+                    ->subject($subject)
                 ->line($message)
             ;
 
@@ -64,9 +66,14 @@ class EventNotification extends Notification
             ]);
         }
 
-        if(isset($data['Event.cc_admin'])){
+        if(isset($data['cc'])){
 
-            $newMessage->cc($data['Event.cc_admin']);
+            $newMessage->cc($data['cc']);
+        }
+
+        if(isset($data['from']) &&  isset($data['from_name'])){
+
+            $newMessage->from($data['from'],$data['from_name']);
         }
 
         return $newMessage;

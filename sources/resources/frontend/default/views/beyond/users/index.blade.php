@@ -238,11 +238,9 @@
 
                                     </div>
                                     <div class="col-md-3">
-                                        <a href="{{ url()->previous() }}" class="btn btn-default cancle-button js-submit">Cancel</a>
+                                        <a href="{{ route('myProfile') }}" class="btn btn-default cancle-button js-submit">Cancel</a>
                                     </div>
-
                                 </div>
-
                             </div>
                         </div>
                     </div>

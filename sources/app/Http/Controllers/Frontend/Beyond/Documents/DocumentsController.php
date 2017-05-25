@@ -48,18 +48,18 @@ class DocumentsController extends FrontendController
     public function share(Media $media, ShareRequest $request)
     {
         try{
-            Mail::send('beyond.documents.mail', [], function($message) {
+            Mail::send('beyond.documents.email', ['user_name'   => \Auth::user()->name ], function($message) {
                 $data   =   Request::all();
                 $attachment = $this->_documentService->addWatermarkToMedia($data['media_id'], $data['watermark']);
 
                 $message->to($data['email'], Null)
-                    ->subject('Document Share');
+                    ->subject('LIVING BEYOND – '.\Auth::user()->name.' SHARED A FILE');
                 $message->attach($attachment->dirname.DIRECTORY_SEPARATOR.$attachment->basename, [
                     'mime' => $attachment->mime,
                     'name'   => $attachment->basename
                 ]);
 
-                $message->from(config("mail.from.address", 'info@livingbeyond.in'),config("mail.from.name", 'Livingbeyond'));
+                $message->from(config("document_config.from", 'info@livingbeyond.in'),config("document_config.from_name", 'Livingbeyond'));
             });
         }
         catch (\Exception $exception){

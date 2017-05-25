@@ -21,7 +21,7 @@ class SubscriptionExpiring extends Command{
 
     public function handle(){
 
-        $periods = [2, 5, 10];
+        $periods = [1, 7, 14];
         foreach ($periods as $period){
             $this->fireSubscriptionExpiringEvent($period);
         }

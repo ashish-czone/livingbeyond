@@ -173,9 +173,9 @@ class SignUpController extends FrontendController
             $user = ['status' => User::STATUS_ACTIVE];
             $userObj = $this->_userService->updateProfile($code->user_id, $user);
 
-           /* event(new SignUpCompletionEvent($userObj, [
+            event(new SignUpCompletionEvent($userObj, [
                 SignUpCompletionEvent::DATA_SUBSCRIPTION_LINK => route('subscriptions.create')
-            ]));*/
+            ]));
 
             \Auth::loginUsingId($code->user_id, false);
             $redirectUrl = route('myProfile');

@@ -112,7 +112,7 @@ class SubscriptionService{
         // if user already have subscription(renewal case)
         if(!$user->subscription_number)
         {
-            $subscription_number    =   date('Ymd').$order->user_id.mt_rand(1000,9999);
+            $subscription_number    =   date('Ymd').$order->user_id.mt_rand(0,9);
             $user->subscription_number  =   $subscription_number;
             $user->update();
         }
@@ -128,6 +128,7 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE =>$subscription->expiring_at,
             SubscriptionActivatedEvent::DATA_DURATION_TYPE => $subscription->duration_type,
             SubscriptionActivatedEvent::DATA_DURATION => $subscription->duration,
+            SubscriptionActivatedEvent::DATA_SUBSCRIBER_ID    =>   $user->subscription_number,
             SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,
             SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf',
             SubscriptionActivatedEvent::DATA_CC_ADMIN   =>  config("subscription_config.invoice.address", 'invoice@livingbeond.in')

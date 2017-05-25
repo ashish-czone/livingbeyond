@@ -10,9 +10,10 @@ class SubscriptionActivatedEvent extends AbstractEvent
     const DATA_DURATION = "Event.duration";
     const DATA_ATTACHMENT = "Event.attachment";
     const DATA_ATTACHMENT_NAME = "Event.attachment.name";
-    const DATA_CC_ADMIN =   "Event.cc_admin";
-    const   DATA_SUBSCRIPTION_EXPIRE    =   'subscription_expire';
-    const   DATA_SUBSCRIPTION_ACTIVATION    =   'subscription_activation';
+    const DATA_CC_ADMIN =   "cc";
+    const DATA_SUBSCRIPTION_EXPIRE    =   'subscription_expire';
+    const DATA_SUBSCRIPTION_ACTIVATION    =   'subscription_activation';
+    const DATA_SUBSCRIBER_ID            = 'subscriber_id';
 
     protected $_users;
     protected $_data;
