@@ -24721,8 +24721,8 @@ table th {
   margin: auto;
   width: 100%;
   text-align: center;
-  padding-top: 120px;
-  padding-bottom: 50px;
+  padding-top: 50px;
+  padding-bottom: 30px;
 }
 
 .epilogue-description {
@@ -24731,9 +24731,9 @@ table th {
 }
 
 .epilogue-description p {
-  font-size: 30px;
+  font-size: 21px;
   color: #000011;
-  padding-bottom: 60px;
+  padding-bottom: 30px;
 }
 
 .epilogue-beyond-logo {
@@ -24742,12 +24742,12 @@ table th {
 
 .epilogue-beyond-logo img {
   border: 1px solid #ddd;
-  padding: 30px;
+  padding: 25px;
 }
 
 .epilogue-beyond-logo h5 {
-  margin-top: 30px;
-  padding-bottom: 120px;
+  margin-top: 20px;
+  padding-bottom: 50px;
 }
 
 .epilogue-beyond-logo h5 a {

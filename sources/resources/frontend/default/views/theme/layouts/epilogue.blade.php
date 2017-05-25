@@ -1565,7 +1565,7 @@ $index=0
     <a name="doc_<?php echo base64_encode($document->document_id) ?>">
         <div class="holding-account">
             <div class="col-md-12">
-                <h4 class="text-center">DOCUMENT - {{ $index+=1 }}</h4>
+                <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
             </div>
         </div>
     </a>

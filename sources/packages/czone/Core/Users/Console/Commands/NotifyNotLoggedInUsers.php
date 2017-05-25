@@ -41,7 +41,7 @@ class NotifyNotLoggedInUsers extends Command
                 //->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
                 ->havingRaw("MAX(subscriptions.expiring_at) > last_logged_in")
                // ->orHavingRaw("MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, INTERVAL revisit_interval+$period day)")
-                ->havingRaw('DATEDIFF(NOW(), (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) THEN MAX(subscriptions.expiring_at) ELSE DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) END )) = '.$period)
+                ->havingRaw('DATEDIFF(NOW() - INTERVAL 1 DAY, (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) THEN MAX(subscriptions.expiring_at) ELSE DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) END )) = '.$period)
 
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
