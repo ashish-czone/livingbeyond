@@ -58,7 +58,7 @@ class NotifyNotLoggedInUsers extends Command
                     NotLoggedInEvent::DATA_SCHEDULED_LOGIN_DATE =>  date_add(date_create($user->last_logged_in), date_interval_create_from_date_string($user->revisit_interval.' days'))->format('d/m/Y'),
                     NotLoggedInEvent::DATA_EPILOGUE_DATE    =>  date_add(date_add(date_create($user->last_logged_in), date_interval_create_from_date_string($user->revisit_interval.' days')), date_interval_create_from_date_string('15 days'))->format('d/m/Y'),
                     'alias'=> NotLoggedInEvent::ALIAS.'_'.$period,
-                    'channels' => (int)$period>=4?['mail','database']:['mail','database']
+                    'channels' => ['mail']
                 ]));
 
                 /*if($period == 10){
