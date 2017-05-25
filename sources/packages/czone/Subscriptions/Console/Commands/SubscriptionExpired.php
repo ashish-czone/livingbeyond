@@ -31,7 +31,8 @@ class SubscriptionExpired extends Command{
         $users = User::select('users.id', 'users.email', 'users.name', 'users.mobile', DB::raw('MAX(subscriptions.expiring_at) as expiring_at'))
             ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
             ->groupBy('users.id', 'users.email', 'users.name', 'users.mobile')
-            ->havingRAW("MAX(subscriptions.expiring_at) = '".date('Y-m-d', strtotime('-1 day'))."'")
+            // strtotime('-3 day') cron runs after one day and we have to send mail after 2days of subscription expired
+            ->havingRAW("MAX(subscriptions.expiring_at) = '".date('Y-m-d', strtotime('-3 day'))."'")
             ->get();
 
         foreach($users as $user){

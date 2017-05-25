@@ -8,5 +8,8 @@ return [
         'width' => 150,
         'height' => 150
         ]
-    ]
+    ],
+
+    'from'  =>  'DOX-E@LIVINGBEYOND.IN',
+    'from_name' =>  'Living Beyond'
 ];

@@ -28,31 +28,37 @@ class NotifyNotLoggedInUsers extends Command
 
     public function handle(){
 
-        $periods = [0, 2, 4, 15];
+        //$periods = [0, 2, 4, 15];
+        $periods = [-3, -1, 1, 7, 14, 15];
 
         foreach ($periods as $period){
-            $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.last_logged_in')
+            $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.last_logged_in', 'users.revisit_interval')
                 ->join('subscriptions', 'subscriptions.user_id', '=', 'users.id')
-                ->groupBy('subscriptions.user_id','users.id', 'users.name', 'users.email', 'users.mobile')
+                ->groupBy('subscriptions.user_id','users.id', 'users.name', 'users.email', 'users.mobile','users.last_logged_in', 'users.revisit_interval')
 
                 //Check here that user is actually still a valid subscriber till the date sending notification
 
                 //->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
                 ->havingRaw("MAX(subscriptions.expiring_at) > last_logged_in")
                // ->orHavingRaw("MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, INTERVAL revisit_interval+$period day)")
-                ->havingRaw('DATEDIFF(NOW(), (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, revisit_interval) THEN MAX(subscriptions.expiring_at) ELSE DATE_ADD(last_logged_in, revisit_interval) END )) = '.$period)
+                ->havingRaw('DATEDIFF(NOW(), (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) THEN MAX(subscriptions.expiring_at) ELSE DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) END )) = '.$period)
 
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
-                ->get();
+                ->get()
+            ;
+
+            //$this->line(NotLoggedInEvent::ALIAS.'_'.$period.'_'.count($users));
 
             foreach($users as $user){
 
                 event(new NotLoggedInEvent($user, [
                     NotLoggedInEvent::DATA_DURATION => (int)$period?$period.' days':'today',
                     NotLoggedInEvent::DATA_USER_NAME=> $user->name,
+                    NotLoggedInEvent::DATA_SCHEDULED_LOGIN_DATE =>  date_add(date_create($user->last_logged_in), date_interval_create_from_date_string($user->revisit_interval.' days'))->format('d/m/Y'),
+                    NotLoggedInEvent::DATA_EPILOGUE_DATE    =>  date_add(date_add(date_create($user->last_logged_in), date_interval_create_from_date_string($user->revisit_interval.' days')), date_interval_create_from_date_string('15 days'))->format('d/m/Y'),
                     'alias'=> NotLoggedInEvent::ALIAS.'_'.$period,
-                    'channels' => (int)$period>=4?['sms','mail','database']:['mail','database']
+                    'channels' => (int)$period>=4?['mail','database']:['mail','database']
                 ]));
 
                 /*if($period == 10){
