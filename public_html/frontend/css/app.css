@@ -24709,6 +24709,52 @@ table th {
   border-collapse: collapse;
 }
 
+.container-fluid.epilogue {
+  padding: 0px;
+}
+
+.epilogue-cover {
+  background: url("../images/epilogue_pattern.jpg") repeat;
+}
+
+.epilogue-heading {
+  margin: auto;
+  width: 100%;
+  text-align: center;
+  padding-top: 120px;
+  padding-bottom: 50px;
+}
+
+.epilogue-description {
+  width: 100%;
+  text-align: center;
+}
+
+.epilogue-description p {
+  font-size: 30px;
+  color: #000011;
+  padding-bottom: 60px;
+}
+
+.epilogue-beyond-logo {
+  text-align: center;
+}
+
+.epilogue-beyond-logo img {
+  border: 1px solid #ddd;
+  padding: 30px;
+}
+
+.epilogue-beyond-logo h5 {
+  margin-top: 30px;
+  padding-bottom: 120px;
+}
+
+.epilogue-beyond-logo h5 a {
+  color: #0561c1;
+  text-decoration: underline;
+}
+
 #subscription-grid .form-group .input-group {
   margin-bottom: 0px;
 }
