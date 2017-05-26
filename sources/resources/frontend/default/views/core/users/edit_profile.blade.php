@@ -99,10 +99,8 @@
                     </div>
 
 
-                    <div class="col-md-offset-3 col-md-3">
+                    <div class="col-md-offset-3 col-md-6">
                         <button type="submit" class="btn btn-default">Submit</button>
-                    </div>
-                    <div class="col-md-3">
                         <a href="{{ route('myProfile') }}" class="btn btn-default cancle-button js-submit">Cancel</a>
                     </div>
 
