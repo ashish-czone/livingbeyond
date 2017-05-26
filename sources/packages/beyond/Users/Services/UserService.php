@@ -13,7 +13,7 @@ use Mail;
 class UserService extends \Czone\Core\Users\Services\UserService
 {
    protected $_confidantService;
-    protected $_childrenService;
+   protected $_childrenService;
 
     public function __construct(ConfidantService $confidantService, ChildrenService $childrenService)
     {
