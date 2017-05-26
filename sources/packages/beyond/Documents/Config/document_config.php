@@ -10,6 +10,7 @@ return [
         ]
     ],
 
-    'from'  =>  'DOX-E@LIVINGBEYOND.IN',
+    'mail_from'  =>  'dox-e@livingbeyond.in',
+    'mail_password'  =>  'amit@fin1',
     'from_name' =>  'Living Beyond'
 ];
