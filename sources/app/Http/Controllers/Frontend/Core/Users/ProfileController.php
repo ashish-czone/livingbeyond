@@ -63,12 +63,12 @@ class ProfileController extends FrontendController
                 'password.confirmed' => 'Confirm password is not matched with password'
             ])->validate();
 
-            if($request['password'] && $request['oldpassword'])
+            if(!empty($request['password']) && !empty($request['oldpassword']))
             {
                 $request['password'] = \Hash::make(@$request['password']);
             }
             else{
-                unset($request['password']);
+                if(!empty($request['password'])){unset($request['password']);}
             }
 
 
