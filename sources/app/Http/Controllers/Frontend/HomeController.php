@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\FrontendController;
 use Czone\Core\Theme\Requests\ContactUsRequest;
 use Illuminate\Support\Facades\Mail;
+use Swift_SmtpTransport;
+use Swift_Mailer;
 
 
 class HomeController extends FrontendController
@@ -37,9 +39,10 @@ class HomeController extends FrontendController
     {
         $data   =   $contactUsRequest->all();
         Mail::send('theme.contact_us_mail',$data,function($message){
-            $message->to(config("theme.communication.address"), Null)
-                    ->subject('Living Contact Us')
-                    ->from(config("theme.communication.address", 'info@livingbeyond.in'),config("theme.communication.name", 'Living Beyond'));
+            $message->to(config("theme.communication.mail_from"), Null)
+                    ->subject('Living Beyond Contact Us')
+                    //->from(config("theme.communication.address", 'info@livingbeyond.in'),config("theme.communication.name", 'Living Beyond'));
+            ;
             // from is not getting set using above code, gmail sets from itself as per user of a/c.
         });
 

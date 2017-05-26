@@ -12,6 +12,8 @@ use Beyond\Investments\Services\InvestmentService;
 use Czone\Core\Media\Models\Media;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Mail;
+use Swift_SmtpTransport;
+use Swift_Mailer;
 
 
 class DocumentsController extends FrontendController
@@ -45,8 +47,22 @@ class DocumentsController extends FrontendController
         return response()->json($docsPagination);
     }
 
+
     public function share(Media $media, ShareRequest $request)
     {
+        // Backup your default mailer
+        $backup = Mail::getSwiftMailer();
+        // Setup your gmail mailer
+        $transport = Swift_SmtpTransport::newInstance('smtp.gmail.com', 587, 'tls');
+        $transport->setUsername(config("document_config.mail_from"));
+        $transport->setPassword(config("document_config.mail_password"));
+        // Any other mailer configuration stuff needed...
+
+        $gmail = new Swift_Mailer($transport);
+
+        // Set the mailer as gmail
+        Mail::setSwiftMailer($gmail);
+
         try{
             Mail::send('beyond.documents.email', ['user_name'   => \Auth::user()->name ], function($message) {
                 $data   =   Request::all();
@@ -58,13 +74,15 @@ class DocumentsController extends FrontendController
                     'mime' => $attachment->mime,
                     'name'   => $attachment->basename
                 ]);
-
-                $message->from(config("document_config.from", 'info@livingbeyond.in'),config("document_config.from_name", 'Livingbeyond'));
             });
         }
         catch (\Exception $exception){
+            // Restore your original mailer
+            Mail::setSwiftMailer($backup);
             return response()->json(['success' => 0, 'message'  =>  [$exception->getMessage()]]);
         }
+        // Restore your original mailer
+        Mail::setSwiftMailer($backup);
 
 
         return response()->json(['success' => 1]);

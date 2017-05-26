@@ -6,9 +6,10 @@ return [
     ],
 
     'communication'   => [
-        'address' => 'communication@livingbeyond.in',
+        'mail_from' => 'communications@livingbeyond.in',
         //'address' => 'saurabh@czonetechnologies.com',
-        'name'  =>  'Livingbeyond'
+        'mail_password' =>  'amit@fin1',
+        'name'  =>  'Living Beyond'
     ]
 
 ];
