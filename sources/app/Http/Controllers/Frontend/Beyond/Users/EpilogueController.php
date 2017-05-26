@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Frontend\Core\Users;
+namespace App\Http\Controllers\Frontend\Beyond\Users;
 
 use App\Http\Controllers\FrontendController;
 use Beyond\Users\Models\User;
@@ -64,7 +64,7 @@ class EpilogueController extends FrontendController
         $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
 
-        //return view('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+        return view('beyond.epilogue.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
 
 
 
@@ -77,7 +77,7 @@ class EpilogueController extends FrontendController
         $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        @$pdf->loadView('theme.layouts.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
+        @$pdf->loadView('beyond.epilogue.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
             ->setPaper('a4', 'landscape')
             ->save($file);
 

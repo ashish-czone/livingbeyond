@@ -87,11 +87,11 @@ $tableHeaders   = array(
 
 ?>
 
-@include('theme.layouts.the_epilogue_cover')
+@include('beyond.epilogue.the_epilogue_cover')
 
-@include('theme.layouts.epilogue_table_of_content')
+@include('beyond.epilogue.epilogue_table_of_content')
 
-@include('theme.layouts.my_profile');
+@include('beyond.epilogue.epilogue_my_profile');
 
 @php
 

@@ -19,9 +19,6 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
         Route::post('mobile-verification', ['as' => 'user.mobileVerification', 'uses' => 'Core\Users\SignUpController@verifyMobile']);
     });
 
-
-    Route::get('generate_epilogue/{user}', ['as'    =>  'user.generate_epilogue', 'uses'    => 'Core\Users\EpilogueController@index']);
-
 //------------------------  AUTH URLS
     Route::group(['middleware' => ['auth', 'shareDocument']], function () {
 

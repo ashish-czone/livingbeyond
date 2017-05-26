@@ -2,6 +2,8 @@
 
     Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend'], 'namespace' => 'Frontend'], function(){
 
+        Route::get('generate_epilogue/{user}', ['as'    =>  'user.generate_epilogue', 'uses'    => 'Beyond\Users\EpilogueController@index']);
+
         Route::group(['middleware' => ['auth', 'shareDocument']], function(){
 
             Route::get('user/details', ['as'=>'user.index', 'uses'=>'Beyond\Users\UsersController@index']);
