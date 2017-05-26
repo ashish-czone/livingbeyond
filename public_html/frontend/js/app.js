@@ -21719,7 +21719,7 @@ var appMaster = {
     },
     placeHold: function(){
         // run Placeholdem on all elements with placeholders
-        //Placeholdem(document.querySelectorAll('[placeholder]'));
+        Placeholdem(document.querySelectorAll('[placeholder]'));
     }
 
 }; // AppMaster
@@ -21739,7 +21739,7 @@ $(document).ready(function() {
 
     appMaster.scrollMenu();
 
-    appMaster.placeHold();
+    //appMaster.placeHold();
 
 });
 
