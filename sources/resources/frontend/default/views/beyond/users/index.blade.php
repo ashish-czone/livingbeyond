@@ -112,7 +112,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="control-label col-md-3" for="address"></label>
+                                    <label class="control-label col-md-3" for="city"></label>
                                     <div class="col-md-3">
                                         <input class="form-control " placeholder="City" type="text" v-model.trim="user.city">
                                     </div>
@@ -131,13 +131,13 @@
                             <div class="col-md-12"><div class="text-center"><h4 class="heading">Confidants Details</h4></div>
                                 <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="name">Name</label>
+                                        <label class="control-label col-md-2" for="confname">Name</label>
                                         <div class="col-xs-12 col-sm-12 col-md-10">
                                             <div class="row">
 
                                                     <div class="col-xs-12 col-sm-12 col-md-10">
                                                         <div class="input-group">
-                                                            <input type="text" v-model.trim="user.confidants[index].name" class="form-control form-add" id="name" placeholder="Name:"/>
+                                                            <input type="text" v-model.trim="user.confidants[index].name" class="form-control form-add" id="confname" placeholder="Name:"/>
                                                             <span class="input-group-btn">
                                                     <button type="button" class="btn btn-default btn-cancle pull-right" @click="removeConfidant(conf.confidant_id ? conf.confidant_id : 0 , index)"><i class="fa fa-minus" aria-hidden="true"></i></button>
                                                 </span>
@@ -156,15 +156,15 @@
 
 
                                     </div>
-                                    <div class="form-group"><label class="control-label col-md-2" for="email">Email</label>
+                                    <div class="form-group"><label class="control-label col-md-2" for="confemail">Email</label>
                                         <div class="col-md-10">
-                                            <input type="text"  v-model.trim="user.confidants[index].email" class="form-control" id="email" placeholder="Email"/>
+                                            <input type="text"  v-model.trim="user.confidants[index].email" class="form-control" id="confemail" placeholder="Email"/>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="control-label col-md-2" for="address">Address</label>
+                                        <label class="control-label col-md-2" for="confaddress">Address</label>
                                         <div class="col-md-10">
-                                            <input type="text"  v-model.trim="user.confidants[index].address" class="form-control" id="address" placeholder="Address"/>
+                                            <input type="text"  v-model.trim="user.confidants[index].address" class="form-control" id="confaddress" placeholder="Address"/>
                                         </div>
                                     </div>
                                     <div class="form-group">

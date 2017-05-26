@@ -97,7 +97,6 @@ class SubscriptionService{
 
     public function activateSubscription(int $orderId, $user){
 
-
         $order = Order::findOrFail($orderId);
 
         $subscription = new Subscription();
@@ -109,10 +108,12 @@ class SubscriptionService{
         $subscription->created_by = $user->id;
         $subscription->save();
 
-        // if user already have subscription(renewal case)
+        //check to take care if user already have subscription number (renewal case)
         if(!$user->subscription_number)
         {
-            $subscription_number    =   date('Ymd').$order->user_id.mt_rand(0,9);
+            $modified_id    =   (6-strlen($user->id))?str_repeat('0',6-strlen($user->id)).$user->id:$user->id;
+            // above code adds 0 before digits which are less than 100000
+            $subscription_number    =   date('Ymd').$modified_id.mt_rand(0,9);
             $user->subscription_number  =   $subscription_number;
             $user->update();
         }

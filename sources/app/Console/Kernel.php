@@ -33,15 +33,13 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command(NotifyNotLoggedInUsers::class, ['--force'])
-                  ->daily();
+        $schedule->command(NotifyNotLoggedInUsers::class, ['--force'])->daily();
 
-        $schedule->command(BirthdayReminder::class)
-            ->dailyAt("05:00");
+        $schedule->command(BirthdayReminder::class)->dailyAt("05:00");
 
         $schedule->command(SubscriptionExpiring::class)->dailyAt("00:10");
 
-        $schedule->command(SubscriptionExpired::class)->dailyAt("00:05");
+        $schedule->command(SubscriptionExpired::class)->dailyAt("00:02");
 
         $schedule->command(RemoveWatermarksDir::class)->dailyAt("04:00");
     }

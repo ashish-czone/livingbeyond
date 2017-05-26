@@ -86,6 +86,21 @@ class UserService extends \Czone\Core\Users\Services\UserService
         {
             foreach($keepConfidants as $data)
             {
+                if((!empty($data['name']) && !empty($data['email'] ) && (!empty($data['notify_confidant'])) && trim($data['email'])!='')){
+                    $alreadyExists  =   Confidant::select('email', 'notify_confidant')
+                                        ->where('user_id', '=', $userId)
+                                        ->where('email', '=', $data['email'])
+                                        ->get();
+
+                    if($alreadyExists->isEmpty() && $data['notify_confidant']=='yes')
+                    {
+                        // send mail to confidant if notify confidant is yes
+                            $this->sendMail('beyond.users.mail_add_confidant', ['email'=>$data['email'], 'confidant_name'=>$data['name'],'user_name'   =>  \Auth::user()->name, 'subject'=>\Auth::user()->name.' has assigned YOU an important Responsibility']);
+
+                    }
+                }
+
+
                 if(isset($data['confidant_id'])){
                     //Update
                     $confidant = Confidant::where('user_id', $userId)
@@ -96,11 +111,6 @@ class UserService extends \Czone\Core\Users\Services\UserService
                 }else{
                     // Add
                     $confidant  =   $this->_confidantService->addConfidant($data);
-                }
-
-                // send mail to confidant if notify confidant is yes
-                if($confidant->notify_confidant=='yes' && $confidant->email){
-                    $this->sendMail('beyond.users.mail_add_confidant', ['email'=>$confidant->email, 'confidant_name'=>$confidant->name,'user_name'   =>  \Auth::user()->name, 'subject'=>\Auth::user()->name.' has assigned YOU an important Responsibility']);
                 }
             }
         }
@@ -114,9 +124,9 @@ class UserService extends \Czone\Core\Users\Services\UserService
                     ->where('user_id', $userId)->first();
 
                 // send mail to confidant if notify confidant is yes
-                if($confidant->notify_confidant=='yes' && $confidant->email){
+               /* if($confidant->notify_confidant=='yes' && $confidant->email){
                     $this->sendMail('beyond.users.mail_remove_confidant', ['email'=>$confidant->email, 'confidant_name'=>$confidant->name,'user_name'   =>  \Auth::user()->name, 'subject'=>\Auth::user()->name.' Removed you as Confidant']);
-                }
+                }*/
 
                 $confidant->delete();
             }
