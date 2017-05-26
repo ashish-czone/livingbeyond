@@ -53,11 +53,10 @@ class ProfileController extends FrontendController
            return  \Hash::check($value, Auth::user()->password);
         });
 
-        if(!empty($request['password']) && !empty($request['oldpassword']))
-        {
+
             $validator = Validator::make($request, [
-                'oldpassword' => $request['password']!='' ? 'old_password|required' : 'old_password',
-                'password'  => $request['oldpassword']!='' ? 'required|confirmed|min:5' : 'confirmed|min:5',
+                'oldpassword' => !empty($request['password']) ? 'old_password|required' : 'old_password',
+                'password'  => !empty($request['oldpassword']) ? 'required|confirmed|min:5' : 'confirmed|min:5',
             ], ['oldpassword.required' => 'Current password is required',
                 'oldpassword.old_password' => 'Invalid current password',
                 'password.required' => 'Password is required',
@@ -71,7 +70,7 @@ class ProfileController extends FrontendController
             else{
                 unset($request['password']);
             }
-        }
+
 
 
 
