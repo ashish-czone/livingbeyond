@@ -53,22 +53,27 @@ class ProfileController extends FrontendController
            return  \Hash::check($value, Auth::user()->password);
         });
 
-        $validator = Validator::make($request, [
-            'oldpassword' => $request['password']!='' ? 'old_password|required' : 'old_password',
-            'password'  => $request['oldpassword']!='' ? 'required|confirmed|min:5' : 'confirmed|min:5',
-        ], ['oldpassword.required' => 'Current password is required',
-            'oldpassword.old_password' => 'Invalid current password',
-            'password.required' => 'Password is required',
-            'password.confirmed' => 'Confirm password is not matched with password'
-        ])->validate();
-
-        if($request['password'] && $request['oldpassword'])
+        if(!empty($request['password']) && !empty($request['oldpassword']))
         {
-            $request['password'] = \Hash::make(@$request['password']);
+            $validator = Validator::make($request, [
+                'oldpassword' => $request['password']!='' ? 'old_password|required' : 'old_password',
+                'password'  => $request['oldpassword']!='' ? 'required|confirmed|min:5' : 'confirmed|min:5',
+            ], ['oldpassword.required' => 'Current password is required',
+                'oldpassword.old_password' => 'Invalid current password',
+                'password.required' => 'Password is required',
+                'password.confirmed' => 'Confirm password is not matched with password'
+            ])->validate();
+
+            if($request['password'] && $request['oldpassword'])
+            {
+                $request['password'] = \Hash::make(@$request['password']);
+            }
+            else{
+                unset($request['password']);
+            }
         }
-        else{
-            unset($request['password']);
-        }
+
+
 
 
         if(!empty($request['imgfile'])){
