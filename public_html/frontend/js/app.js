@@ -12070,9 +12070,7 @@ Vue.component('editprofile', {
         }
     },
     created: function () {
-      this.user.oldpassword='';
-        this.user.password='';
-        this.user.password_confirmation='';
+
     },
 
     components: {
