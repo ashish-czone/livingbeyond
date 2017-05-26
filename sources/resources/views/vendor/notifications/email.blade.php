@@ -71,7 +71,8 @@ $style = [
                     <tr>
                         <td style="{{ $style['email-masthead'] }}">
                             <a style="{{ $fontFamily }} {{ $style['email-masthead_name'] }}" href="{{ url('/') }}" target="_blank">
-                                {{ config('app.name') }}
+                                <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" alt="logo" />
+                                {{-- config('app.name') --}}
                             </a>
                         </td>
                     </tr>

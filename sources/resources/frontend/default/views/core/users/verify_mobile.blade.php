@@ -12,7 +12,7 @@
 
         <div class="col-md-9 col-centered">
             <div v-html="message"></div>
-        <div class="col-md-9 col-centered">
+        <div class="col-md-12 col-centered">
             <section class="form-heading">
                 <h4 class="text-center">Verify OTP</h4>
             </section>
