@@ -68,11 +68,8 @@ class ProfileController extends FrontendController
                 $request['password'] = \Hash::make(@$request['password']);
             }
             else{
-                if(!empty($request['password'])){unset($request['password']);}
+               unset($request['password']);
             }
-
-
-
 
 
         if(!empty($request['imgfile'])){
