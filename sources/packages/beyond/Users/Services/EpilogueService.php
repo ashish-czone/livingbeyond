@@ -24,6 +24,8 @@
             $this->_investmentService   =   $investmentService;
             $this->_userService         =   $userService;
             $this->_beyondUserService   =   $beyondUserService;
+
+            set_time_limit(0);
         }
 
         public function generateEpilogueOfUser($userId)
