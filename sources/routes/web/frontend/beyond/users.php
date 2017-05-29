@@ -2,7 +2,9 @@
 
     Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend'], 'namespace' => 'Frontend'], function(){
 
-        Route::get('generate_epilogue/{user}', ['as'    =>  'user.generate_epilogue', 'uses'    => 'Beyond\Users\EpilogueController@index']);
+        Route::get('generate_epilogue/', ['as'    =>  'user.generate_epilogue', 'uses'    => 'Beyond\Users\EpilogueController@index']);
+
+        Route::get('download_epilogue/', ['as'    =>  'user.download_epilogue', 'uses'    => 'Beyond\Users\EpilogueController@download']);
 
         Route::group(['middleware' => ['auth', 'shareDocument']], function(){
 

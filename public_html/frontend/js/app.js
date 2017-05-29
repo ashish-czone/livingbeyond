@@ -22167,6 +22167,11 @@ Vue.prototype.getDBDateFormat = function (date){
     return formatedDate;
 }
 
+Vue.prototype.getEpilogueOfUser=function(userid)
+{
+    console.log(userid);
+}
+
 var eventBus = new Vue({});
 Vue.prototype.EventBus = eventBus;
 
@@ -53692,6 +53697,28 @@ Vue.component('modal', {
             this.$emit('closepopup')
         }
     },
+})
+
+Vue.component('sidemenu',{
+    props:['epilogueUrl'],
+    template:'<a href="#" @click.prevent="getEpilogueOfUser()">My Epilogue</a>',
+
+    methods:{
+        getEpilogueOfUser:function () {
+            this.$http.get(this.epilogueUrl).then(function (response){
+                //success
+                //console.log(response);
+
+            }, function (response){
+                //fail
+
+            })
+
+            this.EventBus.$emit('flashMessage',[{
+                text:'You will get a mail with link to download file with in 3 min.'
+            }],'success');
+        }
+    }
 })
 
 Vue.component('datepicker', __webpack_require__(1))

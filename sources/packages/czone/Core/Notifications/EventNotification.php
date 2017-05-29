@@ -81,10 +81,6 @@ class EventNotification extends Notification
 
     protected function getTemplate($alias, $channel){
 
-        if(isset(static::$templates[$alias])){
-            return static::$templates[$alias];
-        }
-
         $templates = NotificationTemplate::select('notification_templates.template_id', 'notification_templates.subject', 'notification_templates.body', 'notification_templates.event_id', 'notification_templates.channel')
             ->leftJoin('notification_events', 'notification_events.event_id', '=', 'notification_templates.event_id')
             ->where('notification_events.alias', $alias)

@@ -21,6 +21,28 @@ Vue.component('modal', {
     },
 })
 
+Vue.component('sidemenu',{
+    props:['epilogueUrl'],
+    template:'<a href="#" @click.prevent="getEpilogueOfUser()">My Epilogue</a>',
+
+    methods:{
+        getEpilogueOfUser:function () {
+            this.$http.get(this.epilogueUrl).then((response)=> {
+                //success
+                //console.log(response);
+
+            }, (response)=>{
+                //fail
+
+            })
+
+            this.EventBus.$emit('flashMessage',[{
+                text:'You will get a mail with link to download file with in 3 min.'
+            }],'success');
+        }
+    }
+})
+
 Vue.component('datepicker', require('vuejs-datepicker'))
 
 //---

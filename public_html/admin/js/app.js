@@ -5385,6 +5385,11 @@ Vue.prototype.getDBDateFormat = function (date){
     return formatedDate;
 }
 
+Vue.prototype.getEpilogueOfUser=function(userid)
+{
+    console.log(userid);
+}
+
 var eventBus = new Vue({});
 Vue.prototype.EventBus = eventBus;
 

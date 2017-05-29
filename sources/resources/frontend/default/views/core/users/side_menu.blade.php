@@ -5,7 +5,7 @@
         <!--<div class="panel-heading">
             Disk Space: {{ number_format($filesize/1024,2) }}/{{ $allowed_filesize }} MB
         </div>-->
-        <ul class="list-group list-unstyled">
+        <ul class="list-group list-unstyled" id="user-menu">
            <!-- <li><a href="<?php //echo route('login'); ?>">User Login</a></li>-->
            <!-- <li><a href="<?php //echo route('registration'); ?>">User Sign Up</a></li>-->
             <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
@@ -18,8 +18,10 @@
                 </ul>
             </li>
             <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
+            <li><sidemenu epilogue-url="{{ route('user.generate_epilogue') }}"></sidemenu></li>
             <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
         </ul>
     </div>
 </div>
+
 <?php } ?>

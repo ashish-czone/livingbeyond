@@ -141,3 +141,11 @@
     </div>
 </section>
 @stop
+
+@section('script')
+<script>
+    new Vue({
+        el:'#login'
+    });
+</script>
+@stop
