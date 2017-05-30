@@ -84,8 +84,8 @@
 
             // user profile data
 
-            $user = $this->_userService->getUserById($user->id);
-            $beyonduser = $this->_beyondUserService->getExtendedInfoById($user->id);
+            $user = $this->_userService->getUserById((int)$user->id);
+            $beyonduser = $this->_beyondUserService->getExtendedInfoById((int)$user->id);
             $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
 

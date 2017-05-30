@@ -48,7 +48,7 @@ class SendEpilogues extends Command
         foreach ($requests as $req)
         {
             $user   =   User::findOrFail($req->user_id);
-            $epilouge   =   $this->_epilogueService->generateEpilogueOfUser($req->user_id);
+            $epilouge   =   $this->_epilogueService->generateEpilogueOfUser((int)$req->user_id);
 
             dd(route('user.download_epilogue', $epilouge->code));
 
