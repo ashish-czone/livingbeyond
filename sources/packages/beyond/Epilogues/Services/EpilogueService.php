@@ -1,6 +1,6 @@
 <?php
 
-    namespace Beyond\Users\Services;
+    namespace Beyond\Epilogues\Services;
 
     use Beyond\Users\Models\User;
     use Beyond\Documents\Services\DocumentService;
@@ -11,6 +11,8 @@
     use Beyond\Users\Services\UserService as BeyondUserService;
     use Illuminate\Support\Facades\Storage;
     use Illuminate\Support\Facades\App;
+    use Beyond\Epilogues\Models\Epilogue;
+    use Illuminate\Support\Facades\View;
 
     class EpilogueService{
 
@@ -24,13 +26,38 @@
             $this->_investmentService   =   $investmentService;
             $this->_userService         =   $userService;
             $this->_beyondUserService   =   $beyondUserService;
+        }
 
-            set_time_limit(0);
+        public function registerLinkToGenerateEpilogueOfUser($userId)
+        {
+            $user   = User::findOrFail($userId);
+            $epilogue   =   Epilogue::where('user_id', '=', $user->id)
+                                        ->first();
+            if($epilogue)
+            {
+                return $epilogue;
+            }
+
+            $epilogue   =   Epilogue::create(['user_id'=>$user->id, 'status'=>0]);
+
+            return $epilogue;
         }
 
         public function generateEpilogueOfUser($userId)
         {
+            View::addLocation(resource_path('frontend/default/views/'));
+
             $user   = User::findOrFail($userId);
+            $epilogue   =   Epilogue::where('user_id', '=', $user->id)
+                                    ->firstOrFail();
+            if($epilogue)
+            {
+                if($epilogue->path && $epilogue->code)
+                {
+                    return $epilogue;
+                }
+            }
+
             $documents          =   $this->_documentService->getDocumentsOfUser($user->id);
             $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
             $documentTypes      =   $this->_documentService->getDocumentTypes();
@@ -62,7 +89,7 @@
             $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
 
-            //return view('beyond.epilogue.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+            //return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
 
 
 
@@ -76,11 +103,16 @@
 
             $pdf = App::make('dompdf.wrapper');
 
-            @$pdf->loadView('beyond.epilogue.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
+            @$pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
                 ->setPaper('a4', 'landscape')
                 ->save($file);
 
-            return $file;
+            $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
+
+            $epilogue->fill(['code'=>$code, 'filename'=>$user->id .'_epilogue.pdf', 'path'=>$path, 'extension'=>'pdf', 'status'=>1])
+                                ->save();
+
+            return $epilogue;
 
         }
     }

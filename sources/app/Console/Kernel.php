@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use Beyond\Documents\Console\Commands\RemoveWatermarksDir;
+use Beyond\Epilogues\Console\Commands\SendEpilogues;
 use Czone\Core\Users\Console\Commands\BirthdayReminder;
 use Czone\Core\Users\Console\Commands\NotifyNotLoggedInUsers;
 use Czone\Subscriptions\Console\Commands\SubscriptionExpired;
@@ -23,6 +24,7 @@ class Kernel extends ConsoleKernel
         'Beyond\Documents\Console\Commands\RemoveWatermarksDir',
         'Czone\Subscriptions\Console\Commands\SubscriptionExpiring',
         'Czone\Subscriptions\Console\Commands\SubscriptionExpired',
+        'Beyond\Epilogues\Console\Commands\SendEpilogues'
     ];
 
     /**

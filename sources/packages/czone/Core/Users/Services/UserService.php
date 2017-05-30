@@ -199,7 +199,7 @@ class UserService{
         return $query;
     }
 
-    protected function getVerificationCode($code){
+    public function getVerificationCode($code){
 
         if(isset($code['mobile'])){
             $digits = 4;

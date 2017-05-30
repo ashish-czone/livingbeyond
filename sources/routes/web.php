@@ -24,6 +24,7 @@ include_once('web/frontend/beyond/finclosure.php');
 include_once('web/frontend/beyond/users.php');
 include_once('web/frontend/beyond/consultants.php');
 include_once('web/frontend/beyond/investments.php');
+include_once('web/frontend/beyond/epilogues.php');
 include_once ('web/frontend/core/notifications.php');
 //------
 

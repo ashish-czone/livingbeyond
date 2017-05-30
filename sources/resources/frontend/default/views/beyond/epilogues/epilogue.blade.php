@@ -1,5 +1,3 @@
-@extends('theme.layouts.default')
-@section('content')
 <style>
     header, footer, .copyright{
         display: none;
@@ -87,11 +85,11 @@ $tableHeaders   = array(
 
 ?>
 
-@include('beyond.epilogue.the_epilogue_cover')
+@include('beyond.epilogues.the_epilogue_cover')
 
-@include('beyond.epilogue.epilogue_table_of_content')
+@include('beyond.epilogues.epilogue_table_of_content')
 
-@include('beyond.epilogue.epilogue_my_profile');
+@include('beyond.epilogues.epilogue_my_profile');
 
 @php
 
@@ -1597,4 +1595,3 @@ $index=0
 <!------------single----->
 @endif
 <!--------------documents----------------->
-@stop

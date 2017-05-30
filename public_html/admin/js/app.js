@@ -1197,6 +1197,7 @@ Vue.component('subscriptiontypes', {
     created: function(){
         var this$1 = this;
 
+
         document.addEventListener("keydown", function (e) {
             if (this$1.showModal && e.keyCode == 27) {
                 this$1.showModal=false;

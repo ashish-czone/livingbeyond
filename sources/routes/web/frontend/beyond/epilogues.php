@@ -1,0 +1,10 @@
+<?php
+
+
+Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend'], 'namespace' => 'Frontend'], function(){
+
+    Route::get('generate_epilogue/', ['as'    =>  'user.generate_epilogue', 'uses'    => 'Beyond\Epilogues\EpilogueController@index']);
+
+    Route::get('download_epilogue/{code}', ['as'    =>  'user.download_epilogue', 'uses'    => 'Beyond\Epilogues\EpilogueController@download']);
+
+});
