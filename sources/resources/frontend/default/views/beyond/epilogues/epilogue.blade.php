@@ -1,3 +1,5 @@
+@extends('theme.layouts.default_pdf')
+@section('content')
 <style>
     header, footer, .copyright{
         display: none;
@@ -1607,3 +1609,4 @@ $index=0
 <!------------single----->
 @endif
 <!--------------documents----------------->
+@stop

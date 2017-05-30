@@ -1,8 +1,7 @@
-
 <a name="myprofile">
 <div class="row"><div class="col-md-12">
         <section class="form-heading">
-            <h4 class="text-center">My Profile</h4>
+            <h4 class="text-center">User Profile</h4>
         </section>
     </div>
 </div>
