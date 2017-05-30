@@ -84,13 +84,29 @@ $style = [
                             <tr>
                                 <td style="{{ $fontFamily }} {{ $style['email-body_cell'] }}">
 
-                                    <p style="margin-bottom: 0cm"><a name="__DdeLink__862_1126426562"></a>
-                                        HELLO !</p>
-                                    <p style="margin-bottom: 0cm"><br>
+                                    <p align="justify" style="margin-bottom: 0cm">HELLO {user_name}</p>
+                                    <p align="justify" style="margin-bottom: 0cm"><br>
                                     </p>
-                                    <p style="margin-bottom: 0cm">Click the following link to download epilogue.</p>
-                                    <p style="margin-bottom: 0cm"><br>
+                                    <p align="justify" style="margin-bottom: 0cm">GREETINGS FROM
+                                        LIVING BEYOND!</p>
+                                    <p align="justify" style="margin-bottom: 0cm"><br>
                                     </p>
+                                    <p align="justify" style="margin-bottom: 0cm">As per your request,
+                                        you may access the Epilogue files by clicking the link below,
+                                        which shall be available uptil {avail_till}.
+                                    </p>
+                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    </p>
+                                    <p align="justify" style="margin-bottom: 0cm">(this link should be
+                                        made available only for limited time – 48 hours, after which the
+                                        epilogue files on the server should be deleted).</p>
+                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    </p>
+                                    <p align="justify" style="margin-bottom: 0cm">{download_link}
+                                    </p>
+                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    </p>
+                                    <p align="justify" style="margin-bottom: 0cm">HAPPY LIVING!</p>
 
                                     <!-- Action Button -->
                                     @if (isset($actionText))

@@ -182,6 +182,7 @@ return [
         Beyond\Consultants\ConsultantsServiceProvider::class,
         Beyond\Finclosure\FinclosureServiceProvider::class,
         Beyond\Investments\InvetmentsServiceProvider::class,
+        Beyond\Epilogues\EpilogueServiceProvider::class,
 
         Collective\Html\HtmlServiceProvider::class,
 
