@@ -254,6 +254,7 @@
 
             return $this->getBaseQuery()
                 ->where('documents.owner_id', '=', $userId)
+                ->orderBy('documents.updated_at','desc')
                 ->get();
         }
 

@@ -96,6 +96,7 @@
                             //->join('joint_account_holders', 'joint_account_holders.financial_account_id', '=', 'financial_accounts.financial_account_id')
                             ->where('financial_accounts.user_id', $user_id)
                             ->where('financial_accounts.type', $type)
+                            ->orderBy('updated_at', 'desc')
                             ->get();
 
            return $accounts;

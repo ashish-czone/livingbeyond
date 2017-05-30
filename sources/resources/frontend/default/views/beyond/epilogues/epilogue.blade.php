@@ -102,7 +102,7 @@ $index=0;
 <a name="holdingaccounts">
 <div class="holding-account">
     <div class="col-md-12">
-        <h4 class="text-center">Financial Info</h4>
+        <h4 class="text-center">Holding Accounts</h4>
     </div>
 </div>
 </a>
@@ -128,11 +128,14 @@ $index=0;
 
 
 @if (count($financial_accounts_with_details['bank_account']))
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">Bank Accounts</h4>
+<a href="#">
+    <div class="holding-account">
+        <div class="col-md-12">
+            <h4 class="text-center">Bank Accounts</h4>
+        </div>
     </div>
-</div>
+</a>
+
 @php
 $index=0
 @endphp
@@ -169,13 +172,14 @@ $index=0
             <th>Name of Account Holder</th>
             <td>{{ $account->holder_name }}</td>
         </tr>
-        <tr>
-            <th>Branch IFSC Code</th>
-            <td>{{ $account->ifsc }}</td>
-        </tr>
+
         <tr>
             <th>Account Type</th>
             <td>{{ $account->account_type?$account->account_type:'' }}</td>
+        </tr>
+        <tr>
+            <th>Branch IFSC Code</th>
+            <td>{{ $account->ifsc }}</td>
         </tr>
         <tr>
             <th>Joint Account Holders</th>
@@ -189,11 +193,14 @@ $index=0
 @endif
 
 @if (count($financial_accounts_with_details['demat_account']))
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">Demat Accounts</h4>
+<a href="#">
+    <div class="holding-account">
+        <div class="col-md-12">
+            <h4 class="text-center">Demat Accounts</h4>
+        </div>
     </div>
-</div>
+</a>
+
 @php
 $index=0
 @endphp
@@ -233,11 +240,13 @@ $index=0
 @endif
 
 @if (count($financial_accounts_with_details['mutual_fund']))
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">Mutual Funds</h4>
+<a href="#">
+    <div class="holding-account">
+        <div class="col-md-12">
+            <h4 class="text-center">Mutual Funds</h4>
+        </div>
     </div>
-</div>
+</a>
 @php
 $index=0
 @endphp
@@ -264,11 +273,14 @@ $index=0
 @endif
 
 @if (count($financial_accounts_with_details['locker']))
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">Lockers</h4>
+
+<a href="">
+    <div class="holding-account">
+        <div class="col-md-12">
+            <h4 class="text-center">Lockers</h4>
+        </div>
     </div>
-</div>
+</a>
 @php
 $index=0
 @endphp
