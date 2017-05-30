@@ -28,17 +28,17 @@
             ];
         }
 
-        public function getBSectionById(int $consultant_id)
+        public function getBSectionById($consultant_id)
         {
             return Consultant::findOrFail($consultant_id);
         }
 
-        public function getBSectionByUserId(int $user_id)
+        public function getBSectionByUserId($user_id)
         {
             return Consultant::where('user_id', $user_id)->get();
         }
 
-        public function getBSectionByUserIdWithPagination(int $user_id)
+        public function getBSectionByUserIdWithPagination($user_id)
         {
             return Consultant::where('user_id', $user_id)->orderBy('consultants.updated_at','desc')->paginate();
         }
@@ -51,14 +51,14 @@
             return $bSection;
         }
 
-        public function update(int $consultant_id, array $data)
+        public function update($consultant_id, array $data)
         {
             $bSection = Consultant::findOrFail($consultant_id);
             $bSection->update($data);
             return $bSection;
         }
 
-        public function delete(int $consultant_id)
+        public function delete($consultant_id)
         {
             return Consultant::findOrFail($consultant_id)->delete();
         }

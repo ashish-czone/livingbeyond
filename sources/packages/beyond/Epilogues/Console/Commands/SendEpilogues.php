@@ -52,9 +52,9 @@ class SendEpilogues extends Command
 
             dd(route('user.download_epilogue', $epilouge->code));
 
-                    Mail::send('beyond.epilogues.epilogue_mail', ['actionText' => 'Your Epilogue', 'actionUrl'=>route('user.download_epilogue', $epilouge->code), 'level'=>'default'], function ($message) use ($user) {
+                    Mail::send('beyond.epilogues.epilogue_mail', ['download_link'=>route('user.download_epilogue', $epilouge->code), 'user_name'=>$user->name, 'avail_till'=>date('d/m/Y', strtotime('+90 day'))], function ($message) use ($user) {
                    $message->to($user->email, Null)
-                       ->subject('LIVING BEYOND – EPILOGUE');
+                       ->subject('THE EPILOGUE FOR '.$user->name);
                });
         }
     }
