@@ -93,14 +93,6 @@ $style = [
                                     </p>
                                     <p align="justify" style="margin-bottom: 0cm">As per your request,
                                         you may access the Epilogue files by clicking the link below,
-                                        which shall be available uptil {avail_till}.
-                                    </p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
-                                    </p>
-                                    <p align="justify" style="margin-bottom: 0cm">(this link should be
-                                        made available only for limited time – 48 hours, after which the
-                                        epilogue files on the server should be deleted).</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
                                     </p>
                                     <p align="justify" style="margin-bottom: 0cm">{download_link}
                                     </p>

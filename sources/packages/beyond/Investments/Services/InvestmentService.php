@@ -79,7 +79,7 @@
                 ];
         }
 
-        public function delete(int $investment_id)
+        public function delete($investment_id)
         {
             $investment = Investment::findOrFail($investment_id);
             switch($investment->investment_type)
@@ -304,7 +304,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             return $model;
         }
 
-        public function getInvestmentById(int $user_id, int $id)
+        public function getInvestmentById($user_id, $id)
         {
             $investment = Investment::findOrFail($id);
 
@@ -319,7 +319,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
         }
 
-        public function getUserInvestmentsByType(int $user_id, string $type)
+        public function getUserInvestmentsByType($user_id, $type)
         {
 
             $result = Investment::with($type)
