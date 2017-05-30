@@ -343,7 +343,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             return $result;
         }
 
-        public function getInvestmentsByType(int $user_id, string $investment_type)
+        public function getInvestmentsByType($user_id, $investment_type)
         {
             $obj = $this->getDataByInvestmentType($investment_type)
                 ->where('investments.user_id', $user_id)
