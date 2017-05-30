@@ -6,33 +6,59 @@
                 <ul>
                     <!-- SLIDE  -->
                     <li data-transition="fade" data-slotamount="7" data-masterspeed="1500" >
-                        <div class="tp-caption lfl fadeout hidden-xs"
-                             data-x="left"
-                             data-y="bottom"
-                             data-hoffset="30"
-                             data-voffset="0"
-                             data-speed="500"
-                             data-start="700"
-                             data-easing="Power4.easeOut">
+                        <div class="tp-caption-img">
                             <img src="<?php echo asset('frontend/images/freeze/Slides/hand-freeze.png');?>" alt="" class="img-responsive">
                         </div>
+                       <div class="tp-caption-text">
+                           <span class="living-quote">
+                           “When I am gone,
+                               <br>
 
-                        <div class="tp-caption lfl fadeout visible-xs"
-                             data-x="left"
-                             data-y="center"
-                             data-hoffset="700"
-                             data-voffset="0"
-                             data-speed="500"
-                             data-start="700"
-                             data-easing="Power4.easeOut">
-                            <img src="<?php echo asset('frontend/images/freeze/iphone-freeze.png');?>" alt="" >
+                           I cannot be replaced…<br>
+
+                           But I will take care,<br>
+
+                           that you are taken care of...<br>
+
+                           It is therefore,<br>
+
+                           I leave for you…<br>
+
+                           this message,<br>
+
+                           Now instead”
+                               </span>
+
+                           <span class="pagraph-living">
+                               <p>
+                               LivingBeyond.in is an online ‘FINCLOSURE’ – a term coined by amalgamating the term ‘Financial’
+
+                            with the term ‘Enclosure’. An enclosure means an area that is ‘surrounded by a barrier’,
+
+                            thereby keeping it safe and secured, accessible only to authorized persons. LivingBeyond.in,
+
+                            therefore, is an online facility to keep one’s financial records in an organized and secured
+
+                            manner – accessible only to the registered user during his lifetime!
+
+                               </p>
+                               <p>
+                            And what happens after the unfortunate demise of the user??? LivingBeyond.in doubles up as a
+
+                            trusted ‘privy’ and shares the ‘FINCLOSURE’ information, as per the instructions of the user. So,
+
+                            the financial information is not only stored in an organized manner and a secured environment
+
+                            for the user, but is also shared with the ones for whom it is intended, thereby assuring the user
+
+                            that his hard earned savings are not wasted.
+                               </p>
+                           </span>
+
                         </div>
-                       <div class="tp-caption large_white_bold sft" data-x="550" data-y="center" data-hoffset="0" data-voffset="-80" data-speed="500" data-start="1200" data-easing="Power4.easeOut">
-                            Lorem Ipsum
-                        </div>
-                        <div class="tp-caption sfb hidden-xs" data-x="550" data-y="center" data-hoffset="0" data-voffset="85" data-speed="1000" data-start="1700" data-easing="Power4.easeOut">
+                        <!--<div class="tp-caption-btn">
                             <a href="#" class="btn btn-primary inverse btn-lg">Click here</a>
-                        </div>
+                        </div>-->
                     </li>
                 </ul>
             </div>
