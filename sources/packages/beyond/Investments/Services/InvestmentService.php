@@ -199,7 +199,7 @@
             return $model;
         }
 
-        public function getDataByInvestmentType(string $investment_type)
+        public function getDataByInvestmentType($investment_type)
         {
             $model = NULL;
             switch($investment_type)
