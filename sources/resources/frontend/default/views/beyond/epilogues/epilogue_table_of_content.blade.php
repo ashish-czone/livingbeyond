@@ -8,11 +8,11 @@
     <table class="table table-bordered table-responsive epologue-table">
         <tr>
             <td>1.</td>
-            <td><a href="#myprofile">My Profile</a></td>
+            <td><a href="#myprofile">User Profile</a></td>
         </tr>
         <tr>
             <td>2.</td>
-            <td><a href="#finclosure">Finclosure</a></td>
+            <td><a href="#finclosure">The Finclosure</a></td>
         </tr>
         <tr>
             <td>2.1</td>
@@ -20,7 +20,7 @@
         </tr>
         <tr>
             <td>2.2</td>
-            <td><a href="#serviceproviderpersonnels">Service Provider Personnels</a></td>
+            <td><a href="#serviceproviderpersonnels">Service Provider Personnel</a></td>
         </tr>
         <tr>
             <td>2.3</td>
@@ -28,6 +28,6 @@
         </tr>
         <tr>
             <td>3.</td>
-            <td><a href="#doxe">Doxe</a></td>
+            <td><a href="#doxe">DOX-E</a></td>
         </tr>
     </table>

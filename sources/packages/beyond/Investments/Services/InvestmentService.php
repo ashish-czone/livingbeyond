@@ -328,6 +328,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                 ->with('documents.media')
                 ->with('nominees')
                 ->with('mode')
+                ->orderBy('investments.updated_at', 'desc')
                 ->get();
             return $result;
 
@@ -347,7 +348,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
         {
             $obj = $this->getDataByInvestmentType($investment_type)
                 ->where('investments.user_id', $user_id)
-                ->orderBy('investments.created_at','desc');
+                ->orderBy('investments.updated_at','desc');
             $result = $obj->get();
 
             return $result;

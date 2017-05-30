@@ -35,7 +35,9 @@
 
         public function getBSectionByUserId($user_id)
         {
-            return Consultant::where('user_id', $user_id)->get();
+            return Consultant::where('user_id', $user_id)
+                                ->orderBy('updated_at', 'desc')
+                                ->get();
         }
 
         public function getBSectionByUserIdWithPagination($user_id)
