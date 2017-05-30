@@ -103,9 +103,10 @@
 
             $pdf = App::make('dompdf.wrapper');
 
-            @$pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
+            $pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
                 ->setPaper('a4', 'landscape')
                 ->save($file);
+
 
             $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 

@@ -56,7 +56,7 @@ class UserService{
         return User::select('users.*');
     }
 
-    public function getUserById(int $userId){
+    public function getUserById($userId){
 
         return User::select('users.*', 'media.id as media_id', 'media.file_path as profile_pic', 'media.thumbnails')
             ->leftJoin('media', function($join){

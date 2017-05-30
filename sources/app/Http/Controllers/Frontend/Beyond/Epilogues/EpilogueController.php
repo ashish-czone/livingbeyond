@@ -20,6 +20,8 @@ class EpilogueController extends FrontendController
 
     public function index()
     {
+        //echo $this->_epilogueService->generateEpilogueOfUser(81);
+        //dd();
         $user = User::findOrFail(\Auth::id());
         $requestRegistered = $this->_epilogueService->registerLinkToGenerateEpilogueOfUser($user->id);
 
