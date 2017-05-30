@@ -21,10 +21,8 @@ class EpilogueController extends FrontendController
     {
         $user = User::findOrFail(\Auth::id());
         $file = $this->_epilogueService->generateEpilogueOfUser($user->id);
-        Mail::send('beyond.epilogue.epilogue_mail', ['actionText' => 'Your Epilogue', 'actionUrl'=>route('user.download_epilogue').'?path='.$file, 'level'=>'default'], function ($message) use ($user) {
-            $message->to($user->email, Null)
-                ->subject('LIVING BEYOND – EPILOGUE');
-        });
+
+        echo $file;
     }
 
     public function download(Request $request)

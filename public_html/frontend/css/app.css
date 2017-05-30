@@ -22049,6 +22049,14 @@ body {
   position: relative;
 }
 
+/* @font-face kit by Fonts2u (http://www.fonts2u.com) */
+@font-face {
+  font-family: "Lucida Blackletter";
+  src: url("../Aro.eot?") format("eot"), url("../Aro.woff") format("woff"), url("../Aro.ttf") format("truetype"), url("../Aro.svg#LucidaBlackletter") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
 pre {
   -moz-tab-size: 8;
   -o-tab-size: 8;
@@ -23880,6 +23888,14 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
   background-repeat: no-repeat;
 }
 
+/* @font-face kit by Fonts2u (http://www.fonts2u.com) */
+@font-face {
+  font-family: "Lucida Blackletter";
+  src: url("../Aro.eot?") format("eot"), url("../Aro.woff") format("woff"), url("../Aro.ttf") format("truetype"), url("../Aro.svg#LucidaBlackletter") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
 .my-profile .table tr:last-child, .subscription-details .table tr:last-child {
   border-left: 0;
   border-right: 0;
@@ -24734,6 +24750,7 @@ table th {
   font-size: 21px;
   color: #000011;
   padding-bottom: 30px;
+  font-family: "Times New Roman", serif;
 }
 
 .epilogue-beyond-logo {
@@ -24741,7 +24758,6 @@ table th {
 }
 
 .epilogue-beyond-logo img {
-  border: 1px solid #ddd;
   padding: 25px;
 }
 

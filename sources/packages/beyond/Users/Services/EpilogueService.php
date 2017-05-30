@@ -31,35 +31,35 @@
         public function generateEpilogueOfUser($userId)
         {
             $user   = User::findOrFail($userId);
-            $documents          =   $this->_documentService->getDocumentsOfUser($user->id);
-            $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
-            $documentTypes      =   $this->_documentService->getDocumentTypes();
-            $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);
-            $consultantTypes    =   $this->_consultantService->getServiceProviderTypes();
-            $financials         =   $this->_finclosureService->getAccountsListByUserId($user->id);
-            $financialTypes     =   $this->_finclosureService->getAccountTypes();
-            $financial_accounts_with_details =   [];
-            foreach ($financialTypes as $key=>$value)
-            {
-                $financial_accounts_with_details[$key] = $this->_finclosureService->getAccountListOfUserByType($user->id, $key);
-            }
+            /* $documents          =   $this->_documentService->getDocumentsOfUser($user->id);
+             $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
+             $documentTypes      =   $this->_documentService->getDocumentTypes();
+             $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);
+             $consultantTypes    =   $this->_consultantService->getServiceProviderTypes();
+             $financials         =   $this->_finclosureService->getAccountsListByUserId($user->id);
+             $financialTypes     =   $this->_finclosureService->getAccountTypes();
+             $financial_accounts_with_details =   [];
+             foreach ($financialTypes as $key=>$value)
+             {
+                 $financial_accounts_with_details[$key] = $this->_finclosureService->getAccountListOfUserByType($user->id, $key);
+             }
 
-            $investmentTypes    =   $this->_investmentService->getInvestmentTypes();
-            $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
+             $investmentTypes    =   $this->_investmentService->getInvestmentTypes();
+             $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
 
-            $investments    =   [];
-            $investmentsWithRelations   =   [];
-            foreach ($investmentTypes as $key=>$value)
-            {
-                $investments[$key]  =   $this->_investmentService->getInvestmentsByType($user->id, $key);
-                $investmentsWithRelations[$key] =   $this->_investmentService->getUserInvestmentsByType($user->id, $key);
-            }
+             $investments    =   [];
+             $investmentsWithRelations   =   [];
+             foreach ($investmentTypes as $key=>$value)
+             {
+                 $investments[$key]  =   $this->_investmentService->getInvestmentsByType($user->id, $key);
+                 $investmentsWithRelations[$key] =   $this->_investmentService->getUserInvestmentsByType($user->id, $key);
+             }
 
-            // user profile data
+             // user profile data
 
-            $user = $this->_userService->getUserById($user->id);
-            $beyonduser = $this->_beyondUserService->getExtendedInfoById($user->id);
-            $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
+             $user = $this->_userService->getUserById($user->id);
+             $beyonduser = $this->_beyondUserService->getExtendedInfoById($user->id);
+             $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();*/
 
 
             //return view('beyond.epilogue.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));

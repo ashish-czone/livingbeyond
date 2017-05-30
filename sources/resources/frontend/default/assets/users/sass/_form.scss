@@ -1,3 +1,17 @@
+
+
+/* @font-face kit by Fonts2u (http://www.fonts2u.com) */ @font-face {
+  font-family:"Lucida Blackletter";
+  src:url("../Aro.eot?") format("eot"),
+  url("../Aro.woff") format("woff"),
+  url("../Aro.ttf") format("truetype"),
+  url("../Aro.svg#LucidaBlackletter")
+  format("svg");
+  font-weight:normal;
+  font-style:normal;
+}
+
+
 .my-profile, .subscription-details{
   .table{
     tr{
@@ -620,6 +634,7 @@ table th {
 
   p{
     font-size: 21px; color: #000011;padding-bottom: 30px;
+
   }
 
 }
@@ -627,7 +642,7 @@ table th {
   text-align: center;
 
   img {
-    border: 1px solid #ddd;
+    //border: 1px solid #ddd;
     padding: 25px;
   }
 
