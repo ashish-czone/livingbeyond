@@ -87,16 +87,16 @@ $tableHeaders   = array(
 
 ?>
 
-<!--
+
 @include('beyond.epilogues.the_epilogue_cover')
 
 @include('beyond.epilogues.epilogue_table_of_content')
 
 @include('beyond.epilogues.epilogue_my_profile')
 
-@include('beyond.epilogues.disclaimer');
 
--->
+
+
 @php
 
 $index=0;

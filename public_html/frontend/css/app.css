@@ -24844,7 +24844,7 @@ table th {
   margin: auto;
   width: 100%;
   text-align: center;
-  padding-top: 50px;
+  padding-top: 30px;
   padding-bottom: 30px;
 }
 
@@ -24868,13 +24868,22 @@ table th {
 }
 
 .epilogue-beyond-logo h5 {
-  margin-top: 20px;
-  padding-bottom: 50px;
+  margin-top: 0px;
+  padding-bottom: 25px;
 }
 
 .epilogue-beyond-logo h5 a {
   color: #0561c1;
   text-decoration: underline;
+}
+
+.disclaimer {
+  text-align: left;
+}
+
+.epilogue-copyright {
+  text-align: left;
+  padding-bottom: 25px;
 }
 
 #subscription-grid .form-group .input-group {
