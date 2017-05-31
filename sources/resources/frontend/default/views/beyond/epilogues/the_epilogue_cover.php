@@ -30,7 +30,17 @@
         <img src="<?php echo asset('frontend/images/living_beyond_epilogue_logo.png')?>" width="300px" />
         <h5> <a href="<?php echo route('home'); ?>">www.livingbeyond.in</a> </h5>
     </div>
-
+    <div class="container">
+        <div class="disclaimer">
+            <p>
+                <strong>Disclaimer:</strong> This document has been prepared by compiling the particulars updated by the user on www.livingbeyond.in. "Living Beyond" or it's owners do not take under any responsibility regarding correctness
+                and completeness of the information contained herein
+            </p>
+        </div>
+        <div class="epilogue-copyright">
+            <p><strong>Copyright:</strong> This compilation is a copyright of www.livingbeyond.in</p>
+        </div>
+    </div>
 </div>
 
 </div>

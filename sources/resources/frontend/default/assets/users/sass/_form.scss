@@ -630,7 +630,10 @@ table th {
 .container-fluid.epilogue{padding: 0px;}
 .epilogue-cover{ background: url("../images/epilogue_pattern.jpg") repeat;}
 
-.epilogue-heading{margin: auto;width: 100%; text-align: center;padding-top: 50px;padding-bottom: 30px;}
+.epilogue-heading{margin: auto;width: 100%; text-align: center;
+  padding-top: 30px;
+  //padding-top: 50px;
+  padding-bottom: 30px;}
 .epilogue-description{width: 100%; text-align: center;
 
   p{
@@ -647,7 +650,10 @@ table th {
     padding: 25px;
   }
 
-  h5 { margin-top: 20px;padding-bottom: 50px;
+  h5 { margin-top: 0px;
+    //margin-top: 20px;
+    padding-bottom: 25px;
+    //padding-bottom: 50px;
     a {
       color: #0561c1;
       text-decoration: underline;
@@ -655,3 +661,6 @@ table th {
 
   }
 }
+
+.disclaimer{text-align: left;}
+.epilogue-copyright{text-align: left; padding-bottom: 25px;}

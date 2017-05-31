@@ -50,32 +50,7 @@
 
                     remark to the journey of life!!!
                 </p>
-                <p>
-                    LivingBeyond.in is designed in a manner which allows the user to systematically organize his
 
-                    financial records in a comprehensive way, &amp; to maintain the privacy of his financial assets &amp;
-
-                    liability during his lifetime, and yet share these details and records with his trusted allies when
-
-                    the need arise – that is, after his death. The system is entirely USER DEPENDENT - the
-
-                    effectiveness of the service is entirely dependent on the accuracy and completeness of the
-
-                    information updated by the user.
-                </p>
-                <p>
-                    A Registered user can browse through the website and check out the entire site contents.
-
-                    However, he will need to be a paid subscriber to start using the service fully.
-                </p>
-                <p>
-
-                    The user maintains database of his financial assets and liabilities in ‘the FINCLOSURE’, where he
-
-                    needs to update the Holding Accounts Section, Service Provider Personnel Section and My
-
-                    Finance Section to derive the maximum benefit from this service.
-                </p>
             </div>
         </div>
     </div>
