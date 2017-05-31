@@ -45,7 +45,7 @@ class UsersController extends FrontendController
         $user   =   User::findOrFail(\Auth::id());
         $user->optout   =   1;
         $user->save();
-        return response()->json(['success'=>1, 'message'=>'You have successfully opted out!']);
+        return response()->json(['success'=>1, 'message'=>'YOU HAVE SUCCESFULLY OPTED OUT!']);
     }
 
     public function store(UserRequest $request)

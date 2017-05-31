@@ -15,25 +15,32 @@
                </p>
            </div>
             <div v-else="">
-                <p align="center" style="margin-bottom: 0cm; line-height: 100%">YOU
-                    HAVE CHOSEN TO OPT-OUT !!!</p>
-                <p align="center" style="margin-bottom: 0cm; line-height: 100%"><br>
-                </p>
-                <p align="center" style="margin-bottom: 0cm; line-height: 100%">ARE
-                    YOU SURE YOU WANT TO OPT OUT OF LIVING BEYOND SUBSCRIPTION?</p>
-                <p align="center" style="margin-bottom: 0cm; line-height: 100%"><br>
-                </p>
-                <p align="center" style="margin-bottom: 0cm; line-height: 100%">PLEASE
-                    NOTE THAT YOUR SUSBCRIPTION WILL BE TERMINATED WITH IMMEDIATE
-                    EFFECT. IF YOU CHOOSE TO CONTINUE WITH OPT OUT, YOU SPECIFICALLY
-                    AGREE THAT NO AMOUNT SHALL BE REFUNDED TOWARDS YOUR UNEXPIRED
-                    SUBSCRIPTION PERIOD.</p>
+                <div v-if="!content">
+                    <p align="center" style="margin-bottom: 0cm; line-height: 100%">YOU
+                        HAVE CHOSEN TO OPT-OUT !!!</p>
+                    <p align="center" style="margin-bottom: 0cm; line-height: 100%"><br>
+                    </p>
+                    <p align="center" style="margin-bottom: 0cm; line-height: 100%">ARE
+                        YOU SURE YOU WANT TO OPT OUT OF LIVING BEYOND SUBSCRIPTION?</p>
+                    <p align="center" style="margin-bottom: 0cm; line-height: 100%"><br>
+                    </p>
+                    <p align="center" style="margin-bottom: 0cm; line-height: 100%">PLEASE
+                        NOTE THAT YOUR SUSBCRIPTION WILL BE TERMINATED WITH IMMEDIATE
+                        EFFECT. IF YOU CHOOSE TO CONTINUE WITH OPT OUT, YOU SPECIFICALLY
+                        AGREE THAT NO AMOUNT SHALL BE REFUNDED TOWARDS YOUR UNEXPIRED
+                        SUBSCRIPTION PERIOD.</p>
+                </div>
+                <div v-else="">
+                    @{{content}}
+                </div>
 
-                <div class="form-horizontal">
+
+                <div class="form-horizontal" v-if="!content">
                     <div class="form-group">
-                        <label class="control-label col-md-6">Are you sure you want to opt out of our service?</label>
-                        <div class="col-md-6">
+                        <label class="control-label col-md-3"></label>
+                        <div class="col-md-9">
                             <button @click="optoutme" type="button" class="btn btn-default">Yes</button>
+                            <button @click="clickedCancel" type="button" class="btn btn-default cancle-button js-submit">Cancel</button>
                         </div>
                     </div>
                 </div>

@@ -11852,20 +11852,27 @@ Vue.component('optout',{
     props:['optoutUrl','optout'],
     data: function(){
         return {
-            flag:false
+            flag:false,
+            content:null
         }
     },
     created:function(){
         this.flag   =   parseInt(this.optout)?true:false;
     },
     methods:{
+        clickedCancel:function(){
+            this.content='THANKS! YOU HAVE CHOSEN NOT TO OPT OUT.';
+        },
+
         optoutme:function(){
+            var this$1 = this;
+
 
             this.$http.post(this.optoutUrl).then(function (response){
                 //success
                     if(response.body.success==1)
                     {
-                        //this.flag=true;
+                        this$1.content=response.body.message;
                     }
             },function (response){
                 //fail
