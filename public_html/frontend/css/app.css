@@ -22249,7 +22249,7 @@ header .navbar-default.scrolled ul.navbar-nav {
 }
 
 .section-heading {
-  margin: 60px 0 80px;
+  margin: 30px 0 30px;
   text-align: center;
 }
 
@@ -22311,7 +22311,6 @@ section#about .about-item i.fa {
   -webkit-transition: all 0.25s ease-in-out;
   transition: all 0.25s ease-in-out;
   width: 104px;
-  cursor: pointer;
 }
 
 section#features .media i.fa {
@@ -22326,10 +22325,16 @@ section#features .media i.fa {
 section#features .media .media-heading {
   padding-top: 0px;
   font-weight: 300;
+  text-align: right;
+}
+
+.left {
+  text-align: left !important;
 }
 
 section#features .media .media-body {
   color: #999999;
+  text-align: justify;
 }
 
 section#features .media.feature {
@@ -22545,7 +22550,7 @@ section#support .media .media-heading a {
 
 section {
   position: relative;
-  padding-bottom: 90px;
+  padding-bottom: 50px;
 }
 
 @media only screen and (max-width: 768px) {
@@ -22637,7 +22642,7 @@ section::after {
 
 .tp-caption-text {
   display: inline-block;
-  width: 50%;
+  width: 47%;
   float: left;
 }
 
@@ -22660,9 +22665,8 @@ section::after {
   font-size: 16px;
   color: #7b5d32;
   line-height: 24px;
-  margin-top: 125px;
-  text-align: center;
-  text-transform: uppercase;
+  margin-top: 150px;
+  text-align: justify;
 }
 
 @media only screen and (min-width: 320px) and (max-width: 767px) {
@@ -23293,13 +23297,13 @@ form .form-control:focus {
 /*===============================Start footer css================================*/
 footer {
   background-color: #F3F3F3;
-  min-height: 350px;
+  min-height: 170px;
   text-align: left;
-  padding-bottom: 50px;
+  padding-bottom: 10px;
 }
 
 .footerleft {
-  margin-top: 50px;
+  margin-top: 13px;
   padding: 0 15px;
 }
 
@@ -23321,6 +23325,8 @@ footer {
   font-size: 13px !important;
   margin-bottom: 15px;
   text-align: left;
+  margin-left: 35px;
+  line-height: 25px;
 }
 
 .footerleft p i {
@@ -23360,9 +23366,11 @@ footer {
 }
 
 .social:hover {
-  -webkit-transform: scale(1.1);
-  -moz-transform: scale(1.1);
-  -o-transform: scale(1.1);
+  color: #f79036;
+}
+
+.devloped {
+  text-align: right !important;
 }
 
 .icon-ul {
@@ -23384,23 +23392,24 @@ footer {
 
 .copyright {
   min-height: 40px;
-  background-color: #555;
+  background-color: #f3f3f3;
   font-size: 13px;
 }
 
 .copyright p {
   text-align: left;
-  color: #FFF;
-  padding: 10px 0;
+  color: #666;
+  padding: 0px 0;
   margin-bottom: 0px;
 }
 
 .copyright a {
-  color: #ffffff;
+  color: #666;
+  text-decoration: underline;
 }
 
 .copyright a:hover {
-  color: #ffffff;
+  color: #525151;
   text-decoration: underline;
 }
 
@@ -23442,19 +23451,19 @@ footer {
 
 .bottom_ul li {
   float: left;
-  line-height: 40px;
+  line-height: 23px;
 }
 
 .bottom_ul li:after {
   content: "/";
-  color: #FFF;
+  color: #666;
   margin-right: 8px;
   margin-left: 8px;
 }
 
 .bottom_ul li a {
-  color: #FFF;
-  font-size: 12px;
+  color: #666;
+  font-size: 13px;
 }
 
 .bottom_ul li:last-child:after {
@@ -23465,37 +23474,29 @@ footer {
 .social {
   margin: 0px;
   padding: 0px;
+  cursor: pointer;
 }
 
 .social li {
+  list-style-type: none;
   background: none repeat scroll 0 0 #B5B5B5;
   border: 2px solid #B5B5B5;
   border-radius: 50%;
   float: left;
-  height: 36px;
-  line-height: 36px;
-  margin: 0 8px 0 0;
-  padding: 0;
+  height: 25px;
+  line-height: 21px;
+  padding: 0px 2px;
   text-align: center;
-  width: 36px;
-  transition: all 0.5s ease 0s;
+  width: 25px;
+  /* transition: all 0.5s ease 0s;
   -moz-transition: all 0.5s ease 0s;
   -webkit-transition: all 0.5s ease 0s;
   -ms-transition: all 0.5s ease 0s;
-  -o-transition: all 0.5s ease 0s;
-  list-style-type: none;
-}
-
-.social li:hover {
-  transform: scale(1.15) rotate(360deg);
-  -webkit-transform: scale(1.1) rotate(360deg);
-  -moz-transform: scale(1.1) rotate(360deg);
-  -ms-transform: scale(1.1) rotate(360deg);
-  -o-transform: scale(1.1) rotate(360deg);
+  -o-transition: all 0.5s ease 0s; list-style-type: none;*/
 }
 
 .social li a {
-  color: #EDEFF1;
+  color: #fff;
 }
 
 .social li:hover {
@@ -23504,9 +23505,8 @@ footer {
 }
 
 .social li a i {
-  font-size: 16px;
-  margin: 0 0 0 5px;
-  color: #EDEFF1 !important;
+  font-size: 13px;
+  color: #fff !important;
 }
 
 /*===============================End footer css================================*/
@@ -23590,17 +23590,28 @@ footer {
 }
 
 section#why-finclosure {
-  margin-top: 60px;
+  margin-top: 0px;
 }
 
 section#why-finclosure p {
   line-height: 25px;
+  text-align: justify;
   /*column-count: 2;
   -moz-column-count: 2;
   -webkit-column-count: 2;
   column-gap: 30px;
   -moz-column-gap: 30px;
   -webkit-column-gap: 30px;*/
+}
+
+.no-padding-finclosure {
+  padding-right: 15px;
+  padding-left: 0px;
+}
+
+.no-padding-finclosure-right {
+  padding-right: 0px;
+  padding-left: 15px;
 }
 
 header .navbar-default.scrolled .navbar-brand {

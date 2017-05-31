@@ -11,25 +11,32 @@
                         </div>
                        <div class="tp-caption-text">
                            <span class="living-quote">
-                           “When I am gone,
-                               <br>
+                           <p>
+                               LivingBeyond.in is an online ‘FINCLOSURE’ – a term coined by amalgamating the term ‘Financial’
 
-                           I cannot be replaced…<br>
+                               with the term ‘Enclosure’. An enclosure means an area that is ‘surrounded by a barrier’,
 
-                           But I will take care,<br>
+                               thereby keeping it safe and secured, accessible only to authorized persons. LivingBeyond.in,
 
-                           that you are taken care of...<br>
+                               therefore, is an online facility to keep one’s financial records in an organized and secured
 
-                           It is therefore,<br>
+                               manner – accessible only to the registered user during his lifetime!
 
-                           I leave for you…<br>
+                           </p>
+                               <p>
+                                   And what happens after the unfortunate demise of the user??? LivingBeyond.in doubles up as a
 
-                           this message,<br>
+                                   trusted ‘privy’ and shares the ‘FINCLOSURE’ information, as per the instructions of the user. So,
 
-                           Now instead”
+                                   the financial information is not only stored in an organized manner and a secured environment
+
+                                   for the user, but is also shared with the ones for whom it is intended, thereby assuring the user
+
+                                   that his hard earned savings are not wasted.
+                               </p>
                                </span>
 
-                           <span class="pagraph-living">
+                          <!-- <span class="pagraph-living">
                                <p>
                                LivingBeyond.in is an online ‘FINCLOSURE’ – a term coined by amalgamating the term ‘Financial’
 
@@ -53,7 +60,7 @@
 
                             that his hard earned savings are not wasted.
                                </p>
-                           </span>
+                           </span>-->
 
                         </div>
                         <!--<div class="tp-caption-btn">
