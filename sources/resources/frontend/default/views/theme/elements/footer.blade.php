@@ -8,9 +8,9 @@
                         <img src="<?php echo asset('frontend/images/freeze/logo.png');?>" alt="">
                     </a></div>
                 <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley.</p>
-                <p><i class="fa fa-map-pin"></i> New Delhi - 110085, INDIA</p>
+                <p><i class="fa fa-map-pin"></i> New Delhi, INDIA</p>
                 <!--<p><i class="fa fa-phone"></i> Phone (India) : +099996 19050</p>-->
-                <p><i class="fa fa-envelope"></i> E-mail : ommunications@livingbeyond.in</p>
+                <p><i class="fa fa-envelope"></i> E-mail : communications@livingbeyond.in</p>
 
             </div>
             <div class="col-md-2 col-sm-6 paddingtop-bottom">

@@ -91,7 +91,9 @@ $tableHeaders   = array(
 
 @include('beyond.epilogues.epilogue_table_of_content')
 
-@include('beyond.epilogues.epilogue_my_profile');
+@include('beyond.epilogues.epilogue_my_profile')
+
+@include('beyond.epilogues.disclaimer');
 
 @php
 
