@@ -1333,5 +1333,13 @@ form .form-control:focus {
 
 section#why-finclosure{margin-top: 60px;
 
-p{line-height: 22px;}
+p{line-height: 25px;
+  /*column-count: 2;
+  -moz-column-count: 2;
+  -webkit-column-count: 2;
+  column-gap: 30px;
+  -moz-column-gap: 30px;
+  -webkit-column-gap: 30px;*/
+
+}
 }

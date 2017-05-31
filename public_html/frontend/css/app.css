@@ -23594,7 +23594,13 @@ section#why-finclosure {
 }
 
 section#why-finclosure p {
-  line-height: 22px;
+  line-height: 25px;
+  /*column-count: 2;
+  -moz-column-count: 2;
+  -webkit-column-count: 2;
+  column-gap: 30px;
+  -moz-column-gap: 30px;
+  -webkit-column-gap: 30px;*/
 }
 
 header .navbar-default.scrolled .navbar-brand {
