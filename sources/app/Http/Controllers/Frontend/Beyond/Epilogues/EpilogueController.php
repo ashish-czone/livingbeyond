@@ -42,6 +42,7 @@ class EpilogueController extends FrontendController
             return response()->download($epilouge->path.DIRECTORY_SEPARATOR.$epilouge->filename);
         }
 
-        echo 'invalid link';
+        //return response()->json(['success'=>0, 'message'=>'Invalid link']);
+        return redirect()->route('home');
     }
 }
