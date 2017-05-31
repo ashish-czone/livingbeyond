@@ -46,6 +46,7 @@ require('../../beyond/documents/js/index');
 require('../../beyond/consultants/js/index');
 require('../../beyond/finclosure/js/index');
 require('../../beyond/users/js/index');
+require('../../beyond/users/js/optout');
 require('../../subscriptions/js/index');
 require('../../subscriptions/js/subscriber');
 require('../../core/users/js/change_password');

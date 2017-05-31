@@ -15,6 +15,7 @@ class NotLoggedInEvent extends AbstractEvent
     const DATA_USER_NAME    =   'user_name';
     const DATA_SCHEDULED_LOGIN_DATE =   'scheduled_login_date';
     const DATA_EPILOGUE_DATE    =   'epilogue_date';
+    const DATA_OPTOUT_LINK      =   'optout_link';
 
     const ALIAS = 'not_logged_in';
 

@@ -45,6 +45,9 @@ class NotifyNotLoggedInUsers extends Command
 
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
+
+                // to exclude optout users
+                ->where('optout', '<>', 1)
                 ->get()
             ;
 
@@ -57,6 +60,7 @@ class NotifyNotLoggedInUsers extends Command
                     NotLoggedInEvent::DATA_USER_NAME=> $user->name,
                     NotLoggedInEvent::DATA_SCHEDULED_LOGIN_DATE =>  date_add(date_create($user->last_logged_in), date_interval_create_from_date_string($user->revisit_interval.' days'))->format('d/m/Y'),
                     NotLoggedInEvent::DATA_EPILOGUE_DATE    =>  date_add(date_add(date_create($user->last_logged_in), date_interval_create_from_date_string($user->revisit_interval.' days')), date_interval_create_from_date_string('15 days'))->format('d/m/Y'),
+                    NotLoggedInEvent::DATA_OPTOUT_LINK  =>  route('user.optout'),
                     'alias'=> NotLoggedInEvent::ALIAS.'_'.$period,
                     'channels' => $period > 7 ? ['mail'] : ['sms','mail']
                 ]));

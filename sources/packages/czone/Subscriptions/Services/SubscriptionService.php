@@ -120,6 +120,9 @@ class SubscriptionService{
             $user->update();
         }
 
+        // if user optedOut then again optIn him/her
+        $user->optout=0;
+        $user->update();
 
 
         $subscription = $this->getSubscriptionById($subscription->subscription_id);
