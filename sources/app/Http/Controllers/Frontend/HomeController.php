@@ -40,7 +40,7 @@ class HomeController extends FrontendController
         $data   =   $contactUsRequest->all();
         Mail::send('theme.contact_us_mail',$data,function($message){
             $message->to(config("theme.communication.mail_from"), Null)
-                    ->subject('Living Beyond Contact Us')
+                    ->subject(isset($data['name'])?'COMMUNICATION RECEIVED FROM '.$data['name']:'COMMUNICATION RECEIVED FROM ')
                     //->from(config("theme.communication.address", 'info@livingbeyond.in'),config("theme.communication.name", 'Living Beyond'));
             ;
             // from is not getting set using above code, gmail sets from itself as per user of a/c.
