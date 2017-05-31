@@ -58,7 +58,7 @@
                 }
             }
 
-            $documents          =   $this->_documentService->getDocumentsOfUser($user->id);
+            $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
             $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
             $documentTypes      =   $this->_documentService->getDocumentTypes();
             $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);
@@ -89,7 +89,7 @@
             $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
 
-            return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+            //return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
 
 
 

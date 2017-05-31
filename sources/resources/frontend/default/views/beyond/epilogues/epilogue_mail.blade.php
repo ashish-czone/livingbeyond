@@ -84,7 +84,7 @@ $style = [
                             <tr>
                                 <td style="{{ $fontFamily }} {{ $style['email-body_cell'] }}">
 
-                                    <p align="justify" style="margin-bottom: 0cm">HELLO {user_name}</p>
+                                    <p align="justify" style="margin-bottom: 0cm">HELLO {{$user_name}}</p>
                                     <p align="justify" style="margin-bottom: 0cm"><br>
                                     </p>
                                     <p align="justify" style="margin-bottom: 0cm">GREETINGS FROM
@@ -94,7 +94,7 @@ $style = [
                                     <p align="justify" style="margin-bottom: 0cm">As per your request,
                                         you may access the Epilogue files by clicking the link below,
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">{download_link}
+                                    <p align="justify" style="margin-bottom: 0cm">{{$download_link}}
                                     </p>
                                     <p align="justify" style="margin-bottom: 0cm"><br>
                                     </p>

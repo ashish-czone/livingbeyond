@@ -82,9 +82,13 @@
         protected function getBaseQuery()
         {
             return Document::select('documents.document_id', 'documents.type', 'documents.title', 'documents.epilogue', 'media.file_path', 'media.id as media_id', 'media.meta_data', 'media.thumbnails', 'documents.owner_id as user', 'owner_users.name as owner_name')
-                    ->leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
-                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id')
-                    ->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"));
+                    //->leftJoin('media','media.uploadable_id', '=', 'documents.document_id')
+                    ->leftJoin('media', function($join){
+                            $join->on('media.uploadable_id', '=', 'documents.document_id');
+                            $join->on('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"));
+                    })
+                    ->leftJoin('users as owner_users', 'owner_users.id', '=', 'documents.owner_id');
+                    //->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"));
         }
 
         public function addDocument(array $data)
@@ -250,12 +254,20 @@
             }
         }
 
-        public function getDocumentsOfUser($userId){
+        public function getDocumentsOfUser($userId, array $fillter){
 
-            return $this->getBaseQuery()
-                ->where('documents.owner_id', '=', $userId)
-                ->orderBy('documents.updated_at','desc')
+            $query  = $this->getBaseQuery()
+                ->where('documents.owner_id', '=', $userId);
+
+                if(!empty($fillter) && isset($fillter['epilogue']))
+                {
+                    $query  =   $query->where('epilogue', '=', $fillter['epilogue']);
+                }
+
+            $query  =   $query->orderBy('documents.updated_at','desc')
                 ->get();
+
+            return $query;
         }
 
         public function getDocumentsOfUserWithPagination($userId){

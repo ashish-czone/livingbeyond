@@ -87,12 +87,14 @@ $tableHeaders   = array(
 
 ?>
 
+<!--
 @include('beyond.epilogues.the_epilogue_cover')
 
 @include('beyond.epilogues.epilogue_table_of_content')
 
 @include('beyond.epilogues.epilogue_my_profile');
 
+-->
 @php
 
 $index=0;
@@ -397,7 +399,13 @@ $index=0
     </table>
 @endforeach
 @endif
-
+<!--
+<br/>
+{{json_encode($investments)}}
+<br/>
+<br/>
+{{json_encode($investmentsWithRelations)}}
+-->
 @if (count($investments))
 <!--<br/>--------------------My Finance--------------------------<br/>-->
 <a name="myfinance">
