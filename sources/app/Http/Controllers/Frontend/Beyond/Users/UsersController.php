@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend\Beyond\Users;
 
 
 use App\Http\Controllers\FrontendController;
+use Beyond\Users\Models\User;
 use Beyond\Users\Services\UserService;
 use Beyond\Users\Services\ConfidantService;
 use Beyond\Users\Services\ChildrenService;
@@ -32,6 +33,19 @@ class UsersController extends FrontendController
         $user = $this->_userService->getExtendedInfoById(Auth::user()->id);
         $revisitIntervals    =   $this->_userService->getRevisitIntervals();
         return view("beyond.users.index",compact('user', 'revisitIntervals'));
+    }
+
+    public function optout()
+    {
+        return view('beyond.users.opt_out');
+    }
+
+    public function save_optout()
+    {
+        $user   =   User::findOrFail(\Auth::id());
+        $user->optout   =   1;
+        $user->save();
+        return response()->json(['success'=>1, 'message'=>'You have successfully opted out!']);
     }
 
     public function store(UserRequest $request)
