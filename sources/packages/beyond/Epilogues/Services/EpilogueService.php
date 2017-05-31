@@ -54,7 +54,7 @@
             {
                 if($epilogue->path && $epilogue->code)
                 {
-                    //return $epilogue;
+                    return $epilogue;
                 }
             }
 
