@@ -1173,7 +1173,7 @@ form .form-control:focus {
   .footerleft { margin-top:36px;}
 }
 .logofooter { margin-bottom:10px; font-size:25px; color:#fff; font-weight:700;}
-.footerleft p { color:#666; font-size:13px !important; margin-bottom:15px;text-align: left;}
+.footerleft p { color:#666; font-size:13px !important; margin-bottom:15px;text-align: left;margin-left: 35px;line-height: 25px;}
 .footerleft p i { width:20px; color:#999;}
 .paddingtop-bottom {  margin-top:50px;}
 .footer-ul { list-style-type:none;  padding-left:0px; margin-left:2px;}
@@ -1187,6 +1187,7 @@ form .form-control:focus {
   //-o-transform: scale(1.1);
   color: #f79036;
 }
+.devloped{text-align: right !important;}
 .icon-ul { list-style-type:none !important; margin:0px; padding:0px;}
 .icon-ul li { line-height:75px; width:100%; float:left;}
 .icon { float:left; margin-right:5px;}

@@ -3,19 +3,16 @@
 <footer>
     <div class="container">
         <div class="row">
-            <div class="col-md-3 col-sm-6 footerleft ">
+            <div class="col-md-4 col-sm-6 footerleft ">
                 <div class="logofooter"> <a href="<?php echo route('home'); ?>">
                         <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" alt="" width="150">
                     </a></div>
-                <p>Owned by Finacumen Consultants Pvt Ltd.</p>
-
-
-            </div>
-            <div class="col-md-1 paddingtop-bottom">
                 <ul class="social">
                     <li> <a href="#"> <i class=" fa fa-facebook">   </i> </a> </li>
 
-                </ul>
+                </ul> <p>Owned by Finacumen Consultants Pvt Ltd.</p>
+
+
             </div>
             <div class="col-md-4 col-sm-6 paddingtop-bottom">
                 <ul class="bottom_ul">
@@ -27,7 +24,7 @@
                 </ul>
             </div>
             <div class="col-md-4 col-sm-6 paddingtop-bottom copyright">
-                <p>Developed By: <a href="http://www.czonetechnologies.com/" target="_blank"> CZONE TECHNOLOGIES</a></p>
+                <p class="devloped">Developed By: <a href="http://www.czonetechnologies.com/" target="_blank"> CZONE TECHNOLOGIES</a></p>
             </div>
 
             <div class="col-md-12">

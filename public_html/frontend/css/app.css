@@ -23325,6 +23325,8 @@ footer {
   font-size: 13px !important;
   margin-bottom: 15px;
   text-align: left;
+  margin-left: 35px;
+  line-height: 25px;
 }
 
 .footerleft p i {
@@ -23365,6 +23367,10 @@ footer {
 
 .social:hover {
   color: #f79036;
+}
+
+.devloped {
+  text-align: right !important;
 }
 
 .icon-ul {
