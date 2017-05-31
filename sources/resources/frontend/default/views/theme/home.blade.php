@@ -5,14 +5,15 @@
 <section id="why-finclosure">
     <div class="container">
 
-        <!--<div class="section-heading scrollpoint sp-effect3">
+        <div class="section-heading scrollpoint sp-effect3">
             <h1>Why this FINCLOSURE?</h1>
             <div class="divider"></div>
-            <p>Living Beyond Page</p>
-        </div>-->
+            <!--<p>Living Beyond Page</p>-->
+        </div>
 
         <div class="row">
             <div class="col-md-12">
+                <div class="col-md-6 no-padding-finclosure">
                 <p>
                     Because LIFE IS UNCERTAIN. And our busy and stressful lifestyles leave very little time in our
 
@@ -24,9 +25,11 @@
 
                     family – with or without us being there for them.
                 </p>
+                </div>
+                <div class="col-md-6 no-padding-finclosure-right">
                 <p>
 
-                    At times, we wish to be secretive about our finances, so that we may accumulate some ‘hidden
+                    Because at times, we wish to be secretive about our finances, so that we may accumulate some ‘hidden
 
                     assets’ to be used only in times of most critical emergencies, or sometimes we are simply being
 
@@ -40,6 +43,7 @@
 
                     And LIFE IS UNCERTAIN!!
                 </p>
+                </div>
                 <p>
 
                     And ‘THE FINCLOSURE’ is a step towards being better prepared for such uncertainty. The
@@ -50,6 +54,7 @@
 
                     remark to the journey of life!!!
                 </p>
+                <p class="text-center">Click here to <a href="<?php echo route('registration');?>" > <strong>register</strong> </a> and explore!</p>
 
             </div>
         </div>
@@ -125,7 +130,7 @@
                         </a>
                         <div class="media-body">
                             <h3 class="media-heading">The Epilogue</h3>
-                            your financial record is shared with the Confidants in the form a duly
+                            Your financial record is shared with the Confidants in the form a duly
 
                             compiled easy to navigate pdf file
                         </div>
@@ -147,28 +152,23 @@
                     </div>
                     <div class="media text-right feature">
                         <a class="pull-right" href="#">
-                            <i class="fa fa-pencil fa-2x"></i>
+                            <i class="fa fa-comment fa-2x"></i>
                         </a>
                         <div class="media-body">
-                            <h3 class="media-heading">Watermarking</h3>
-                            create watermarked copies of the documents stored in Dox-E before
-
-                            submitting them to any organization or person for any purpose, and download or share
-
-                            them over mail. A perfect way to reduce the potential misuse of your critical documents
-
-                            when submitted to others.
+                            <h3 class="media-heading">Notes</h3>
+                            Option to add explanatory/informatory notes to all Financial Records, an easy way to leave instructions or directions for users of this information, making things easier for them.
                         </div>
                     </div>
                     <div class="media text-right feature">
                         <a class="pull-right" href="#">
-                            <i class="fa fa-calendar fa-2x"></i>
+                            <i class="fa fa-share-alt fa-2x"></i>
                         </a>
                         <div class="media-body">
-                            <h3 class="media-heading">APP</h3>
-                            give description about Mobile APP
+                            <h3 class="media-heading">Document Sharing</h3>
+                            Download or directly share the documents stored in Dox-E over email for them.
                         </div>
                     </div>
+
                 </div>
                 <div class="col-md-4 col-sm-4" >
                     <img src="<?php echo asset('frontend/images/freeze/iphone-freeze.png') ?>" class="img-responsive scrollpoint sp-effect5" alt="">
@@ -179,23 +179,19 @@
                             <i class="fa fa-envelope fa-2x"></i>
                         </a>
                         <div class="media-body">
-                            <h3 class="media-heading">The Epilogue Letter</h3>
-                            leave your message to your loved ones-speak your heart out!! this
+                            <h3 class="media-heading left">The Epilogue Letter</h3>
+                            Leave your message to your loved ones-speak your heart out!! this
 
                             letter can be stored in Dox-E and forms part of the Epilogue
                         </div>
                     </div>
                     <div class="media feature">
                         <a class="pull-left" href="#">
-                            <i class="fa fa-share-alt fa-2x"></i>
+                            <i class="fa fa-pencil fa-2x"></i>
                         </a>
                         <div class="media-body">
-                            <h3 class="media-heading">Document Sharing</h3>
-                            download or directly share the documents stored in Dox-E over
-
-                            email
-
-                            for them.
+                            <h3 class="media-heading left">Watermarking</h3>
+                            Create watermarked copies of the documents stored in Dox-E before submitting them to any organization or person for any purpose, and download or share them over mail. A perfect way to reduce the potential misuse of your critical documents when submitted to others.
                         </div>
                     </div>
                     <div class="media feature">
@@ -203,13 +199,13 @@
                             <i class="fa fa-calendar fa-2x"></i>
                         </a>
                         <div class="media-body">
-                            <h3 class="media-heading">Login Schedule</h3>
-                            define your login schedule as per your convenience with options to
+                            <h3 class="media-heading left">Login Schedule</h3>
+                            Define your login schedule as per your convenience with options to
 
                             choose from 7 days, 15 days, monthly and quarterly login revisit intervals.
                         </div>
                     </div>
-                    <div class="media feature">
+                    <!--<div class="media feature">
                         <a class="pull-left" href="#">
                             <i class="fa fa-comment fa-2x"></i>
                         </a>
@@ -221,14 +217,14 @@
 
                             for them.
                         </div>
-                    </div>
+                    </div>-->
                     <div class="media active feature">
                         <a class="pull-left" href="#">
                             <i class="fa fa-plus fa-2x"></i>
                         </a>
                         <div class="media-body">
-                            <h3 class="media-heading">And much more!</h3>
-                            ALSO GIVE INFO ABOUT SECURITY FEATURES, ENCRYPTION , HTTPS ETC.
+                            <h3 class="media-heading left">And much more!</h3>
+                            Also give info about security features, encryption, htttps etc.
                         </div>
                     </div>
                 </div>

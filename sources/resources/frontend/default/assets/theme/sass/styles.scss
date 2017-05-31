@@ -203,7 +203,7 @@ header .navbar-default.scrolled ul.navbar-nav {
   bottom: -70px;
 }
 .section-heading {
-  margin: 60px 0 80px;
+  margin: 30px 0 30px;
   text-align: center;
 }
 @media only screen and (min-width:320px) and (max-width:768px){
@@ -267,7 +267,7 @@ section#about .about-item i.fa {
   -ms-transition: all 0.25s ease-in-out;
   -o-transition: all 0.25s ease-in-out;
   transition: all 0.25s ease-in-out;
-  width: 104px;cursor: pointer;
+  width: 104px;//cursor: pointer;
 }
 section#features .media i.fa {
   -webkit-border-radius: 50%;
@@ -287,11 +287,13 @@ section#features .media i.fa {
 section#features .media .media-heading {
   padding-top: 0px;
  // padding-top: 10px;
-  font-weight: 300;
+  font-weight: 300;text-align: right;
 }
+.left{text-align: left!important;}
 section#features .media .media-body {
-  color: #999999;
+  color: #999999;text-align: justify;
 }
+
 section#features .media.feature {
   margin-top: 25px;
 }
@@ -513,7 +515,7 @@ section#support .media .media-heading a {
 
 section {
   position: relative;
-  padding-bottom: 90px;
+  padding-bottom: 50px;
 }
 @media only screen and (max-width:768px){
   section{padding-bottom:30px;}
@@ -582,12 +584,12 @@ section::after {
 }
 
 .tp-caption-img{display: inline-block; width: 50%;float: left;}
-.tp-caption-text{display: inline-block; width: 50%;float: left;}
+.tp-caption-text{display: inline-block; width: 47%;float: left;}
 .tp-caption-btn{display: inline-block;text-align: center;}
 .pagraph-living{font-size: 14px; margin-top: 15px;color: #8a693a;display: block;font-family: 'Lato';}
 
 .living-quote{display: block; font-family: 'Lato'; font-size: 16px; color: #7b5d32;line-height: 24px;
-  margin-top: 125px;text-align: center;text-transform: uppercase;
+  margin-top: 150px;text-align: justify;
 }
 @media only screen and (min-width:320px) and (max-width:767px){
 
@@ -929,6 +931,7 @@ section#about .about-item:hover h3 {
 section#features {
   background: #f6f6f6;
 }
+
 section#features header h1:after {
   background: #f79036;
 }
@@ -1162,8 +1165,10 @@ form .form-control:focus {
 
 /*===============================Start footer css================================*/
 
- footer { background-color:#F3F3F3; min-height:350px; text-align: left; padding-bottom: 50px;}
-.footerleft { margin-top:50px; padding:0 15px; }
+ footer { background-color:#F3F3F3; min-height:170px; text-align: left; padding-bottom: 10px;}
+.footerleft { margin-top:13px;
+
+  padding:0 15px; }
 @media only screen and (max-width:991px){
   .footerleft { margin-top:36px;}
 }
@@ -1177,17 +1182,18 @@ form .form-control:focus {
 .footer-ul i { margin-right:10px;}
 .footer-ul li a:hover {transition: color 0.2s linear 0s, background 0.2s linear 0s; color:#ff670f; }
 .social:hover {
-  -webkit-transform: scale(1.1);
-  -moz-transform: scale(1.1);
-  -o-transform: scale(1.1);
+  //-webkit-transform: scale(1.1);
+  //-moz-transform: scale(1.1);
+  //-o-transform: scale(1.1);
+  color: #f79036;
 }
 .icon-ul { list-style-type:none !important; margin:0px; padding:0px;}
 .icon-ul li { line-height:75px; width:100%; float:left;}
 .icon { float:left; margin-right:5px;}
-.copyright { min-height:40px; background-color:#555;font-size: 13px;
-          p { text-align:left; color:#FFF; padding:10px 0; margin-bottom:0px;}
-  a{ color:#ffffff;
-  &:hover{color:#ffffff; text-decoration:underline;}
+.copyright { min-height:40px; background-color:#f3f3f3;font-size: 13px;
+          p { text-align:left; color:#666; padding:0px 0; margin-bottom:0px;}
+  a{ color:#666;text-decoration: underline;
+  &:hover{color:#525151; text-decoration:underline;}
   }
 }
 .copyright .nopadding:last-child p{text-align:right;}
@@ -1198,52 +1204,55 @@ form .form-control:focus {
 .post p { font-size:13px; color:#666; line-height:20px;}
 .post p span { display:block; color:#8f8f8f;}
 .bottom_ul { list-style-type:none; float:left; margin-bottom:0px;padding: 0px;font-size: 13px;}
-.bottom_ul li { float:left; line-height:40px;}
-.bottom_ul li:after { content:"/"; color:#FFF; margin-right:8px; margin-left:8px;}
-.bottom_ul li a { color:#FFF;  font-size:12px;}
+.bottom_ul li { float:left; line-height:23px;}
+.bottom_ul li:after { content:"/"; color:#666; margin-right:8px; margin-left:8px;}
+.bottom_ul li a { color:#666;  font-size:13px;}
 
 .bottom_ul li:last-child:after{display: none;}
 /*===================================social css=============================*/
-.social{margin:0px; padding:0px;}
-.social li {
+.social{margin:0px; padding:0px;cursor: pointer;}
+.social li {list-style-type: none;
   background: none repeat scroll 0 0 #B5B5B5;
   border: 2px solid #B5B5B5;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
-  -o-border-radius: 50%;
+ -o-border-radius: 50%;
   -ms-border-radius: 50%;
   border-radius: 50%;
   float: left;
-  height: 36px;
-  line-height: 36px;
-  margin: 0 8px 0 0;
-  padding: 0;
+  height: 25px;
+  line-height:21px;
+ // margin: 0 8px 0 0;
+  padding:0px 2px;
   text-align: center;
-  width: 36px;
-  transition: all 0.5s ease 0s;
+  width:25px;
+ /* transition: all 0.5s ease 0s;
   -moz-transition: all 0.5s ease 0s;
   -webkit-transition: all 0.5s ease 0s;
   -ms-transition: all 0.5s ease 0s;
-  -o-transition: all 0.5s ease 0s; list-style-type: none;
+  -o-transition: all 0.5s ease 0s; list-style-type: none;*/
 }
 .social li:hover {
-  transform: scale(1.15) rotate(360deg);
-  -webkit-transform: scale(1.1) rotate(360deg);
-  -moz-transform: scale(1.1) rotate(360deg);
-  -ms-transform: scale(1.1) rotate(360deg);
-  -o-transform: scale(1.1) rotate(360deg);
+  //transform: scale(1.15) rotate(360deg);
+  //-webkit-transform: scale(1.1) rotate(360deg);
+  //-moz-transform: scale(1.1) rotate(360deg);
+ // -ms-transform: scale(1.1) rotate(360deg);
+  //-o-transform: scale(1.1) rotate(360deg);
 }
 .social li a {
-  color: #EDEFF1;
+  color: #fff;
 }
 .social li:hover {
-  border: 2px solid #f79036;
+ border: 2px solid #f79036;
   background: #f79036;
+  //color: #f79036;
+
+
 }
 .social li a i {
-  font-size: 16px;
-  margin: 0 0 0 5px;
-  color: #EDEFF1 !important;
+  font-size: 13px;
+ // margin: 0 0 0 5px;
+  color: #fff !important;
 }
 /*===============================End footer css================================*/
 
@@ -1331,9 +1340,9 @@ form .form-control:focus {
   float: none;
   margin: auto;}
 
-section#why-finclosure{margin-top: 60px;
+section#why-finclosure{margin-top: 0px;
 
-p{line-height: 25px;
+p{line-height: 25px;text-align: justify;
   /*column-count: 2;
   -moz-column-count: 2;
   -webkit-column-count: 2;
@@ -1343,3 +1352,7 @@ p{line-height: 25px;
 
 }
 }
+
+.no-padding-finclosure{padding-right: 15px;padding-left: 0px;}
+
+.no-padding-finclosure-right{padding-right: 0px;padding-left: 15px;}
