@@ -87,12 +87,14 @@ $tableHeaders   = array(
 
 ?>
 
+<!--
 @include('beyond.epilogues.the_epilogue_cover')
 
 @include('beyond.epilogues.epilogue_table_of_content')
 
 @include('beyond.epilogues.epilogue_my_profile');
 
+-->
 @php
 
 $index=0;
@@ -187,8 +189,9 @@ $index=0
             <th>Joint Account Holders</th>
             <td>joint holders</td>
         </tr>
-        <th>Nominee Updated</th>
-        <td>nominee</td>
+        <tr>
+            <th>Nominee Updated</th>
+            <td>nominee</td>
         </tr>
     </table>
 @endforeach
@@ -262,10 +265,10 @@ $index=0
 </a>
     <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
-            <th>Name of the Organisation</th><td>{{ $account->account_number }}</td>
+            <th>Name of the Organisation</th><td>{{ $account->organisation_name }}</td>
         </tr>
         <tr>
-            <th>Folio No/ Investment Account No.</th><td>{{ $account->holder_name }}</td>
+            <th>Folio No/ Investment Account No.</th><td>{{ $account->account_number }}</td>
         </tr>
         <tr>
             <th>Nominee Updated</th><td>nominee</td>
@@ -317,7 +320,7 @@ $index=0
 <a name="serviceproviderpersonnels">
 <div class="holding-account">
     <div class="col-md-12">
-        <h4 class="text-center">SERVICE PROVIDER PERSONNELS</h4>
+        <h4 class="text-center">SERVICE PROVIDER PERSONNEL</h4>
     </div>
 </div>
     </a>
@@ -396,8 +399,13 @@ $index=0
     </table>
 @endforeach
 @endif
-
-
+<!--
+<br/>
+{{json_encode($investments)}}
+<br/>
+<br/>
+{{json_encode($investmentsWithRelations)}}
+-->
 @if (count($investments))
 <!--<br/>--------------------My Finance--------------------------<br/>-->
 <a name="myfinance">
@@ -436,32 +444,17 @@ $index=0
     </tr>
     @endforeach
 </table>
-@endif
-@endforeach
-@endif
-
-
-
-@if (count($investmentsWithRelations))
-
-@foreach ($investmentsWithRelations as $key=>$investment)
-@if(count($investment))
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
-    </div>
-</div>
 @php
 $ind=0
 @endphp
-@foreach($investment as $invest)
+@foreach($investmentsWithRelations[$key] as $invest)
 <a name="inv_<?php echo base64_encode($invest->investment_id) ?>">
     <div class="holding-account">
         <div class="col-md-12">
             <h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4>
         </div>
     </div>
-    </a>
+</a>
 @if($key=='fixed_deposit')
 <table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
@@ -533,13 +526,13 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <!--<img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" />--><?php /*}else{*/?>
-                <!--<img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />-->
-            <?php /*} */?>
-        <!--</td>
-    </tr>-->
+    <!--<img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />-->
+    <?php /*} */?>
+    <!--</td>
+</tr>-->
     <!------files----->
     @endforeach
     <tr>
@@ -622,8 +615,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -805,8 +798,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
                 <img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -846,8 +839,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -918,8 +911,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1010,8 +1003,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1049,8 +1042,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1103,8 +1096,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1157,8 +1150,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1276,8 +1269,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1337,8 +1330,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1392,8 +1385,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1458,8 +1451,8 @@ $ind=0
         <th>File</th>
         <td>
             <?php
-/*            $meta   =   json_decode($doc->media->meta_data);
-            if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
+    /*            $meta   =   json_decode($doc->media->meta_data);
+                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
                 <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
                 <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
             <?php /*} */?>
@@ -1522,12 +1515,10 @@ $ind=0
 </table>
 @endif
 @endforeach
-@endif
-<!----end of if checking for investment count----->
-@endforeach
 
 @endif
-<!--end of if checking for count investments with relations--->
+@endforeach
+@endif
 
 <!--------------documents----------------->
 @if (count($documents))

@@ -54,11 +54,11 @@
             {
                 if($epilogue->path && $epilogue->code)
                 {
-                    return $epilogue;
+                    //return $epilogue;
                 }
             }
 
-            $documents          =   $this->_documentService->getDocumentsOfUser($user->id);
+            $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
             $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
             $documentTypes      =   $this->_documentService->getDocumentTypes();
             $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);

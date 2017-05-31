@@ -69,7 +69,7 @@
                                         My Finance Type
                                     </label>
                                     <div class="col-md-9">
-                                        <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type">
+                                        <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type" :disabled="model.investment_id?true:false">
                                             <option value="">Select Finance Type:</option>
                                             <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
 

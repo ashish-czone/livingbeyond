@@ -35,10 +35,6 @@ Vue.component('sidemenu',{
                 //fail
 
             })
-
-            this.EventBus.$emit('flashMessage',[{
-                text:'You will get a mail with link to download file with in 3 min.'
-            }],'success');
         }
     }
 })
