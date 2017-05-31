@@ -15,10 +15,12 @@ use DB;
 class SubscriptionService{
 
     protected $_authorizationService;
+    protected $_subscriptionTypeService;
 
-    public function __construct(AuthorizationService $authorizationService)
+    public function __construct(AuthorizationService $authorizationService, SubscriptionTypeService $subscriptionTypeService)
     {
         $this->_authorizationService    =   $authorizationService;
+        $this->_subscriptionTypeService =   $subscriptionTypeService;
     }
 
     public function isActiveSubscriber(int $user_id)
@@ -124,10 +126,12 @@ class SubscriptionService{
 
         $file = $this->createInvoice($order->user_id, $subscription);
 
+        $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
+
         event(new SubscriptionActivatedEvent($user, [
             SubscriptionActivatedEvent::DATA_SUBSCRIPTION_ACTIVATION =>$subscription->starting_from,
-            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE =>$subscription->expiring_at,
-            SubscriptionActivatedEvent::DATA_DURATION_TYPE => $subscription->duration_type,
+            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE =>date('d/m/Y', strtotime($subscription->expiring_at)),
+            SubscriptionActivatedEvent::DATA_DURATION_TYPE => $durationTypes[$subscription->duration_type],
             SubscriptionActivatedEvent::DATA_DURATION => $subscription->duration,
             SubscriptionActivatedEvent::DATA_SUBSCRIBER_ID    =>   $user->subscription_number,
             SubscriptionActivatedEvent::DATA_ATTACHMENT => $file,
