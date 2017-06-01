@@ -108,28 +108,6 @@
 
             $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
 
-            //-----zip test
-            $zip    =   new Zipper();
-            try{
-                $zip->make(storage_path('app/public/epilogue').DIRECTORY_SEPARATOR.'test.zip');
-                //$zip->close();
-            }catch (Exception $e){
-                echo $e->getMessage();
-            }
-
-
-
-
-
-
-            /*$zip    =   Zippy::load();
-            $archive = $zip->create('test.zip', array(
-                'folder' => $path
-            ), true);*/
-            return;
-
-            //-----zip test
-
             $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
 
             $pdf = App::make('dompdf.wrapper');
@@ -139,18 +117,33 @@
                 ->save($file);
 
 
+            //-----zip
+            $zip    =   new Zipper();
+            $epilogue_title =   $user->name.'_Epilogue.zip';
+            try{
+
+                $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf');
+
+                foreach ($documents as $doc)
+                {
+                    $zip->add(storage_path('app/public/'.$doc->file_path));
+                }
+
+                $zip->close();
+
+            }catch (Exception $e){
+                echo $e->getMessage();
+            }
+
+            //-----zip
+
             $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
-            /*$epilogue->fill(['code'=>$code, 'filename'=>$user->id .'_epilogue.pdf', 'path'=>$path, 'extension'=>'pdf', 'status'=>1])
-                                ->save();*/
+            $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'status'=>1])
+                                ->save();
 
 
             return $epilogue;
-
-        }
-
-        private function zipEpilogue(User $user)
-        {
 
         }
     }

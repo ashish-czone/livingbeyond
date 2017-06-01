@@ -36,6 +36,7 @@ class EpilogueController extends FrontendController
     public function download($code)
     {
         $epilouge   =   Epilogue::where('code', '=', $code)
+                                ->where('status', '=', 1)
                                 ->first();
         if($epilouge)
         {
