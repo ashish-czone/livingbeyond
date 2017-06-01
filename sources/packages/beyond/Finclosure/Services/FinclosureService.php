@@ -102,19 +102,17 @@
            return $accounts;
         }
 
-        /*public function getUserFinancialAccountsWithRelations(int $user_id)
+        public function getUserFinancialAccountsWithRelations(int $user_id, $type)
         {
-            $full_info = FinancialAccount::with('bank_account')
-                ->with('demat_account')
-                ->with('mutual_fund')
-                ->with('locker')
+            $full_info = FinancialAccount::with($type)
                 ->with('nominees')
                 ->with('joint_account_holders')
                 ->where('financial_accounts.user_id', $user_id)
+                ->where('financial_accounts.type', '=', $type)
                 ->get();
 
             return $full_info;
-        }*/
+        }
 
         public function getAccountsListByUserIdWithPagination($user_id)
         {

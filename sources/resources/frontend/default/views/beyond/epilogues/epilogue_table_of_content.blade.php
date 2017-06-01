@@ -12,7 +12,7 @@
         </tr>
         <tr>
             <td>2.</td>
-            <td><a href="#finclosure">The Finclosure</a></td>
+            <td>The Finclosure</td>
         </tr>
         <tr>
             <td>2.1</td>

@@ -189,11 +189,11 @@ $index=0
         </tr>
         <tr>
             <th>Joint Account Holders</th>
-            <td>joint holders</td>
+            <td>{{getNomineesString($account->joint_account_holders, 'name')}}</td>
         </tr>
         <tr>
             <th>Nominee Updated</th>
-            <td>nominee</td>
+            <td>{{getNomineesString($account->nominees, 'name')}}</td>
         </tr>
     </table>
 @endforeach
@@ -237,10 +237,12 @@ $index=0
             <th>Name of the Account Holder</th><td>{{ $account->holder_name }}</td>
         </tr>
         <tr>
-            <th>Joint Account Holders</th> <td>joint holders</td>
+            <th>Joint Account Holders</th>
+            <td>{{getNomineesString($account->joint_account_holders, 'name')}}</td>
         </tr>
         <tr>
-            <th>Nominee Updated</th><td>nominee</td>
+            <th>Nominee Updated</th>
+            <td>{{getNomineesString($account->nominees, 'name')}}</td>
         </tr>
     </table>
 @endforeach
@@ -273,7 +275,8 @@ $index=0
             <th>Folio No/ Investment Account No.</th><td>{{ $account->account_number }}</td>
         </tr>
         <tr>
-            <th>Nominee Updated</th><td>nominee</td>
+            <th>Nominee Updated</th>
+            <td>{{getNomineesString($account->nominees, 'name')}}</td>
         </tr>
     </table>
 @endforeach
@@ -310,7 +313,8 @@ $index=0
             <th>Address</th><td>{{ $account->address }}, {{$account->city}}, {{$account->state}}, {{$account->pin}}</td>
         </tr>
         <tr>
-            <th>Nominee Updated</th><td>nominee</td>
+            <th>Nominee Updated</th>
+            <td>{{getNomineesString($account->nominees, 'name')}}</td>
         </tr>
     </table>
 @endforeach

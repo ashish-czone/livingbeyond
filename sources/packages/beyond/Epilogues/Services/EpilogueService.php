@@ -54,7 +54,7 @@
             {
                 if($epilogue->path && $epilogue->code)
                 {
-                    return $epilogue;
+                    //return $epilogue;
                 }
             }
 
@@ -64,12 +64,15 @@
             $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);
             $consultantTypes    =   $this->_consultantService->getServiceProviderTypes();
             $financials         =   $this->_finclosureService->getAccountsListByUserId($user->id);
+
             $financialTypes     =   $this->_finclosureService->getAccountTypes();
             $financial_accounts_with_details =   [];
             foreach ($financialTypes as $key=>$value)
             {
-                $financial_accounts_with_details[$key] = $this->_finclosureService->getAccountListOfUserByType($user->id, $key);
+                //$financial_accounts_with_details[$key] = $this->_finclosureService->getAccountListOfUserByType($user->id, $key);
+                $financial_accounts_with_details[$key] = $this->_finclosureService->getUserFinancialAccountsWithRelations($user->id, $key);
             }
+            //dd($financial_accounts_with_details);
 
             $investmentTypes    =   $this->_investmentService->getInvestmentTypes();
             $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
