@@ -54,7 +54,7 @@
             {
                 if($epilogue->path && $epilogue->code)
                 {
-                    //return $epilogue;
+                    return $epilogue;
                 }
             }
 
@@ -72,7 +72,6 @@
                 //$financial_accounts_with_details[$key] = $this->_finclosureService->getAccountListOfUserByType($user->id, $key);
                 $financial_accounts_with_details[$key] = $this->_finclosureService->getUserFinancialAccountsWithRelations($user->id, $key);
             }
-            //dd($financial_accounts_with_details);
 
             $investmentTypes    =   $this->_investmentService->getInvestmentTypes();
             $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
@@ -92,7 +91,7 @@
             $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
 
-            return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+            //return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
 
 
 
