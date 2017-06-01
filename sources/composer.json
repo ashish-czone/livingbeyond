@@ -18,7 +18,8 @@
         "doctrine/dbal": "^2.5",
         "setasign/fpdi": "^1.6",
         "setasign/fpdf": "^1.8",
-        "setasign/fpdi-fpdf": "^1.6"
+        "setasign/fpdi-fpdf": "^1.6",
+        "chumper/zipper": "1.0.x"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",

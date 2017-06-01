@@ -2,7 +2,7 @@
 
 return [
     // allowed_file_size must be in MB
-    'user_allowed_file_size' => '2',
+    'user_allowed_file_size' => '75',
     'thumbnails' => [
         'SMALL_IMAGE' => [
         'width' => 150,
