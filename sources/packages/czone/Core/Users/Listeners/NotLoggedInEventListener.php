@@ -2,15 +2,23 @@
 
 namespace Czone\Core\Users\Listeners;
 
+use Beyond\Epilogues\Services\EpilogueService;
 use Czone\Core\Notifications\EventNotification;
 use Czone\Core\Users\Events\NotLoggedInEvent;
 use Beyond\Users\Models\Confidant;
 use Czone\Core\Users\Events\UserExpiredEvent;
 use Notification;
-use Beyond\Users\Services\EpilogueService;
+
 
 class NotLoggedInEventListener
 {
+    protected $_epilogueService;
+
+    public function __construct(EpilogueService $epilogueService)
+    {
+        parent::__construct();
+        $this->_epilogueService =   $epilogueService;
+    }
 
     public function handle(NotLoggedInEvent $event){
 
@@ -22,8 +30,7 @@ class NotLoggedInEventListener
             $confidants = Confidant::where('user_id', '=', $user->id)->get();
 
             // code here to generate epilogue
-            $epilogueService    =   new EpilogueService();
-            $file   =   $epilogueService->generateEpilogueOfUser($user->id);
+            $epilogue   =   $this->_epilogueService->generateEpilogueOfUser($user->id);
             // code here to generate epilogue
 
             foreach ($confidants as $confidant){
@@ -32,7 +39,7 @@ class NotLoggedInEventListener
                 $user_data  =   $user->getPlaceholders();
                 $data   = array_merge($confidant_data, $user_data);
 
-                $data['epilogue_link']  =   route('user.download_epilogue').'?path='.$file;
+                $data['epilogue_link']  =   route('user.download_epilogue', $epilogue->code);
 
                 $event = new NotLoggedInEvent($confidant, array_merge($data,[
                         'alias' => 'not_logged_in_15',

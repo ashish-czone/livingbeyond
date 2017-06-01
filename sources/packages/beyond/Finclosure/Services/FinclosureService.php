@@ -102,7 +102,7 @@
            return $accounts;
         }
 
-        public function getUserFinancialAccountsWithRelations(int $user_id, $type)
+        public function getUserFinancialAccountsWithRelations($user_id, $type)
         {
             $full_info = FinancialAccount::with($type)
                 ->with('nominees')
