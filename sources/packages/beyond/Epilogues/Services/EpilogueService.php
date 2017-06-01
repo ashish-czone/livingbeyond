@@ -2,6 +2,7 @@
 
     namespace Beyond\Epilogues\Services;
 
+    use Alchemy\Zippy\Zippy;
     use Beyond\Users\Models\User;
     use Beyond\Documents\Services\DocumentService;
     use Beyond\Consultants\Services\ConsultantService;
@@ -9,10 +10,13 @@
     use Beyond\Investments\Services\InvestmentService;
     use Beyond\Users\Services\UserService;
     use Beyond\Users\Services\UserService as BeyondUserService;
+    use Chumper\Zipper\Zipper;
+    use Dompdf\Exception;
     use Illuminate\Support\Facades\Storage;
     use Illuminate\Support\Facades\App;
     use Beyond\Epilogues\Models\Epilogue;
     use Illuminate\Support\Facades\View;
+    use Symfony\Component\Debug\Exception\FatalThrowableError;
 
     class EpilogueService{
 
@@ -45,9 +49,12 @@
 
         public function generateEpilogueOfUser($userId)
         {
+
+
             View::addLocation(resource_path('frontend/default/views/'));
 
             $user   = User::findOrFail($userId);
+
             $epilogue   =   Epilogue::where('user_id', '=', $user->id)
                                     ->firstOrFail();
             if($epilogue)
@@ -101,6 +108,28 @@
 
             $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
 
+            //-----zip test
+            $zip    =   new Zipper();
+            try{
+                $zip->make(storage_path('app/public/epilogue').DIRECTORY_SEPARATOR.'test.zip');
+                //$zip->close();
+            }catch (Exception $e){
+                echo $e->getMessage();
+            }
+
+
+
+
+
+
+            /*$zip    =   Zippy::load();
+            $archive = $zip->create('test.zip', array(
+                'folder' => $path
+            ), true);*/
+            return;
+
+            //-----zip test
+
             $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
 
             $pdf = App::make('dompdf.wrapper');
@@ -112,10 +141,9 @@
 
             $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
-            $epilogue->fill(['code'=>$code, 'filename'=>$user->id .'_epilogue.pdf', 'path'=>$path, 'extension'=>'pdf', 'status'=>1])
-                                ->save();
+            /*$epilogue->fill(['code'=>$code, 'filename'=>$user->id .'_epilogue.pdf', 'path'=>$path, 'extension'=>'pdf', 'status'=>1])
+                                ->save();*/
 
-            $this->zipEpilogue($user);
 
             return $epilogue;
 
