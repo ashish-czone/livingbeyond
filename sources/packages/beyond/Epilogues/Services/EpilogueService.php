@@ -122,7 +122,7 @@
             $epilogue_title =   $user->name.'_Epilogue.zip';
             try{
 
-                $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf');
+                $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
 
                 foreach ($documents as $doc)
                 {
@@ -130,6 +130,8 @@
                 }
 
                 $zip->close();
+
+                unlink($file);
 
             }catch (Exception $e){
                 echo $e->getMessage();

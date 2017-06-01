@@ -159,7 +159,7 @@
 
                         </div>
 
-                        <div class="form-group" v-if="document.type!=theEpilogueLetter">
+                        <div class="form-group" v-if="(document.type!=theEpilogueLetter && documentTypes.hasOwnProperty(document.type)) || document.type==''">
                             <label class="control-label col-md-4">Add to 'The Epilogue'</label>
                             <div class="col-md-8">
                                 <label class="radio-inline" for="yes">
