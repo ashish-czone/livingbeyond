@@ -117,7 +117,7 @@ class SubscriptionService{
             // above code adds 0 before digits which are less than 100000
             $subscription_number    =   date('Ymd').$modified_id.mt_rand(0,9);
             $user->subscription_number  =   $subscription_number;
-            $user->update();
+            $user->save();
         }
 
         // if user optedOut then again optIn him/her
