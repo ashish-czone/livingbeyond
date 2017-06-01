@@ -54,6 +54,8 @@ class SendEpilogues extends Command
                    $message->to($user->email, Null)
                        ->subject('THE EPILOGUE FOR '.$user->name);
                });
+            $req->status    =   1;
+            $req->save();
         }
     }
 }
