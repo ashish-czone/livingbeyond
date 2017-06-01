@@ -16,7 +16,7 @@ class MediaService{
         /*****
          *  SAURABH
          */
-        $filename   =  $media['created_by'].'_'.microtime().'.'.$file->extension();
+        $filename   = !empty(trim($media['file_title']))? $media['file_title'].'.'.time().'.'.$file->extension() :$media['created_by'].'.'.time().'.'.$file->extension();
         $path   =   $file->storeAs('uploads', $filename, 'public');
 
         /*****

@@ -115,7 +115,14 @@
             $epilogue->fill(['code'=>$code, 'filename'=>$user->id .'_epilogue.pdf', 'path'=>$path, 'extension'=>'pdf', 'status'=>1])
                                 ->save();
 
+            $this->zipEpilogue($user);
+
             return $epilogue;
+
+        }
+
+        private function zipEpilogue(User $user)
+        {
 
         }
     }

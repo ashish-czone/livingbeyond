@@ -98,10 +98,10 @@
                 return false;
             }
 
-
             if(!empty($data['file'])){
                 $document = Document::create($data);
                 $mediaData = [
+                    'file_title'        =>  $document->title,
                     'uploadable_id'     => $document->document_id,
                     'uploadable_type'   => Document::class,
                     'collection'        => $document->type,

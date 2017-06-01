@@ -2,7 +2,7 @@
 Vue.component('documents', {
         template:'#documents-template',
 
-        props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'investmentsDocType'],
+        props: ['path', 'fetchUrl', 'shareUrl', 'downloadUrl', 'saveUrl', 'updateUrl', 'deleteUrl', 'editUrl', 'documentTypes', 'image', 'investmentsDocType', 'theEpilogueLetter'],
         data: function(){
             return {
                // path: '',
@@ -36,6 +36,18 @@ Vue.component('documents', {
         },
 
         methods:{
+
+            checkType:function(){
+                if(this.document.type==this.theEpilogueLetter)
+                {
+                    this.document.title =   "The Epilogue Letter";
+                    this.document.epilogue  =   'yes';
+                }
+                else {
+                    this.document.title =   "";
+                    this.document.epilogue  =   'no';
+                }
+            },
 
             getSrc: function(doc){
                 //this method is getting used in index.php where table is preparing
