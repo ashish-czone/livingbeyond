@@ -207,7 +207,7 @@ return [
         Intervention\Image\ImageServiceProvider::class,
         Benwilkins\FCM\FcmNotificationServiceProvider::class,
 
-        Chumper\Zipper\ZipperServiceProvider::class
+        //Chumper\Zipper\ZipperServiceProvider::class
 
     ],
 

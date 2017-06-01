@@ -112,7 +112,7 @@
             $zip    =   new Zipper();
             try{
                 $zip->make(storage_path('app/public/epilogue').DIRECTORY_SEPARATOR.'test.zip');
-                //$zip->close();
+                $zip->close();
             }catch (Exception $e){
                 echo $e->getMessage();
             }
@@ -126,7 +126,7 @@
             $archive = $zip->create('test.zip', array(
                 'folder' => $path
             ), true);*/
-            return;
+
 
             //-----zip test
 
