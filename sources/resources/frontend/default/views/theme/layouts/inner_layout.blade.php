@@ -67,6 +67,7 @@
                     </ul>
                 </li>
                 <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
+                <li><a href="{{ route('user.generate_epilogue') }}">My Epilogue</a></li>
                 <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
         </ul>
     </nav>
