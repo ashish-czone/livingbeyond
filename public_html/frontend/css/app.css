@@ -5,7 +5,7 @@
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/master/LICENSE)
  */
 /*! normalize.css v3.0.3 | MIT License | github.com/necolas/normalize.css */
-@import url(http://fonts.googleapis.com/css?family=Lato:300,400,700,900);
+@import url(https://fonts.googleapis.com/css?family=Lato:300,400,700,900);
 html {
   font-family: sans-serif;
   -ms-text-size-adjust: 100%;
@@ -22049,14 +22049,6 @@ body {
   position: relative;
 }
 
-/* @font-face kit by Fonts2u (http://www.fonts2u.com) */
-@font-face {
-  font-family: "Lucida Blackletter";
-  src: url("../Aro.eot?") format("eot"), url("../Aro.woff") format("woff"), url("../Aro.ttf") format("truetype"), url("../Aro.svg#LucidaBlackletter") format("svg");
-  font-weight: normal;
-  font-style: normal;
-}
-
 pre {
   -moz-tab-size: 8;
   -o-tab-size: 8;
@@ -22262,6 +22254,7 @@ header .navbar-default.scrolled ul.navbar-nav {
 
 .section-heading h1 {
   display: inline-block;
+  font-size: 45px;
   font-size: 55px;
   font-weight: 300;
   margin-bottom: 0;
@@ -22646,6 +22639,34 @@ section::after {
   float: left;
 }
 
+@media only screen and (min-width: 320px) and (max-width: 767px) {
+  .tp-caption-img {
+    width: 100%;
+  }
+  .tp-caption-text {
+    width: 100%;
+  }
+  .tp-caption-text .living-quote {
+    margin-top: 20px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+  .tp-caption-img {
+    width: 100%;
+  }
+  .tp-caption-text {
+    width: 100%;
+  }
+  .tp-caption-text .living-quote {
+    margin-top: 20px;
+  }
+  .tp-banner ul {
+    margin-top: 90px;
+    padding-left: 0px;
+  }
+}
+
 .tp-caption-btn {
   display: inline-block;
   text-align: center;
@@ -22661,7 +22682,7 @@ section::after {
 
 .living-quote {
   display: block;
-  font-family: 'Lato';
+  font-family: 'Lato', Arial;
   font-size: 16px;
   color: #7b5d32;
   line-height: 24px;
@@ -22990,7 +23011,7 @@ section#about .about-item:hover i.fa {
 }
 
 section#about .about-item h3 {
-  margin-bottom: 33px;
+  margin-bottom: 20px;
 }
 
 section#about .about-item h3.margin-top-25 {
@@ -23303,7 +23324,7 @@ footer {
 }
 
 .footerleft {
-  margin-top: 13px;
+  margin-top: 50px;
   padding: 0 15px;
 }
 
@@ -23320,12 +23341,12 @@ footer {
   font-weight: 700;
 }
 
-.footerleft p {
+.footerleft span {
   color: #666;
   font-size: 13px !important;
   margin-bottom: 15px;
   text-align: left;
-  margin-left: 35px;
+  margin-left: 0px;
   line-height: 25px;
 }
 
@@ -23370,7 +23391,7 @@ footer {
 }
 
 .devloped {
-  text-align: right !important;
+  text-align: right;
 }
 
 .icon-ul {
@@ -23397,7 +23418,6 @@ footer {
 }
 
 .copyright p {
-  text-align: left;
   color: #666;
   padding: 0px 0;
   margin-bottom: 0px;
@@ -23411,6 +23431,22 @@ footer {
 .copyright a:hover {
   color: #525151;
   text-decoration: underline;
+}
+
+.all-right {
+  text-align: center;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 991px) {
+  .devloped {
+    text-align: left !important;
+  }
+  .all-right {
+    text-align: left;
+  }
+  .paddingtop-bottom {
+    margin-top: 20px;
+  }
 }
 
 .copyright .nopadding:last-child p {
@@ -23475,6 +23511,7 @@ footer {
   margin: 0px;
   padding: 0px;
   cursor: pointer;
+  display: inline-block;
 }
 
 .social li {
@@ -23488,6 +23525,7 @@ footer {
   padding: 0px 2px;
   text-align: center;
   width: 25px;
+  margin: 0px 10px;
   /* transition: all 0.5s ease 0s;
   -moz-transition: all 0.5s ease 0s;
   -webkit-transition: all 0.5s ease 0s;
@@ -23612,6 +23650,62 @@ section#why-finclosure p {
 .no-padding-finclosure-right {
   padding-right: 0px;
   padding-left: 15px;
+  margin-bottom: 15px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 991px) {
+  .no-padding-finclosure-right {
+    padding-left: 0px;
+  }
+}
+
+.click-here {
+  text-align: center;
+  display: block;
+  margin-top: 20px;
+}
+
+.click-here strong.register {
+  font-size: 18px;
+}
+
+.fowllow {
+  display: inline-block;
+  line-height: 25px;
+  vertical-align: top;
+}
+
+.all-right-fowllow {
+  text-align: center;
+  margin-bottom: 19px;
+  margin-top: 8px;
+}
+
+.fa-facebook {
+  background: none repeat scroll 0 0 #B5B5B5;
+  border: 2px solid #B5B5B5;
+  border-radius: 50%;
+  float: left;
+  height: 25px;
+  line-height: 21px;
+  padding: 4px 2px;
+  text-align: center;
+  width: 25px;
+  margin: 0px 10px;
+  color: #fff;
+}
+
+.fa-facebook:hover {
+  border: 2px solid #f79036;
+  background: #f79036;
+}
+
+.facebook {
+  float: left;
+}
+
+.follow {
+  float: left;
 }
 
 header .navbar-default.scrolled .navbar-brand {
@@ -24002,14 +24096,6 @@ section#about.about-us .about-item.text-left-faq .panel-heading {
   background-image: url(../images/ticket/default.png);
   height: 115px;
   background-repeat: no-repeat;
-}
-
-/* @font-face kit by Fonts2u (http://www.fonts2u.com) */
-@font-face {
-  font-family: "Lucida Blackletter";
-  src: url("../Aro.eot?") format("eot"), url("../Aro.woff") format("woff"), url("../Aro.ttf") format("truetype"), url("../Aro.svg#LucidaBlackletter") format("svg");
-  font-weight: normal;
-  font-style: normal;
 }
 
 .my-profile .table tr:last-child, .subscription-details .table tr:last-child {

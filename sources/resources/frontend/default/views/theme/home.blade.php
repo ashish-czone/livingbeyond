@@ -15,10 +15,13 @@
             <div class="col-md-12">
                 <div class="col-md-6 no-padding-finclosure">
                 <p>
-                    Because LIFE IS UNCERTAIN. And our busy and stressful lifestyles leave very little time in our
+                    Because LIFE IS UNCERTAIN.</p>
+                    <p>
+                    And our busy and stressful lifestyles leave very little time in our
 
                     hands to be organized in a profound manner about ‘Money’ – our own hard earned money!!
-
+</p>
+                    <p>
                     We work hard throughout our lives, putting in extra efforts, at times sacrificing our family time,
 
                     making adjustments to our wishes and dreams, to ensure a financially secured future for our
@@ -54,7 +57,7 @@
 
                     remark to the journey of life!!!
                 </p>
-                <p class="text-center">Click here to <a href="<?php echo route('registration');?>" > <strong>register</strong> </a> and explore!</p>
+                <span class="click-here">Click here to <a href="<?php echo route('registration');?>" > <strong class="register">register</strong> </a> and explore!</span>
 
             </div>
         </div>
@@ -83,7 +86,7 @@
                         </div>
                         <div class="col-md-2-work" >
                             <div class="about-item scrollpoint sp-effect5">
-                                <i class="fa fa-user-plus fa-2x"></i>
+                                <i class="fa fa-plus fa-2x"></i>
                                 <h3>Add Confidants</h3>
                                 <p>Your Trusted Allies – persons with whom one shares a secret or private matter, entrusted with the responsibility of sorting out finances after user’s demise</p>
                             </div>
@@ -91,7 +94,7 @@
                         <div class="col-md-2-work" >
                             <div class="about-item scrollpoint sp-effect5">
                                 <i class="fa fa-refresh fa-2x"></i>
-                                <h3 class="margin-top-25">Update the ‘FINCLOSURE’</h3>
+                                <h3>the ‘FINCLOSURE’</h3>
                                 <p>Update Holding Accounts Section, Service Provider Personnel Section & My Finance Section, & add documentary records for various financial instruments</p>
                             </div>
                         </div>
@@ -99,7 +102,7 @@
                             <div class="about-item scrollpoint sp-effect1">
                                 <i class="fa fa-clock-o fa-2x"></i>
                                 <h3>Regular Logins</h3>
-                                <p>Follow defined login schedule - mark your presence by logging in regularly, & prevent disclosure of financial information to confidants during your Lifetime</p>
+                                <p>Follow defined login schedule - mark your presence by regular logins & prevent disclosure of financial information to confidants during your Lifetime</p>
                             </div>
                         </div>
                         <div class="col-md-2-work" >
@@ -130,7 +133,7 @@
                         </a>
                         <div class="media-body">
                             <h3 class="media-heading">The Epilogue</h3>
-                            Your financial record is shared with the Confidants in the form a duly
+                            Your financial record is shared with the Confidants in the form of a duly
 
                             compiled easy to navigate pdf file
                         </div>
@@ -145,7 +148,7 @@
 
                             one place to another, ‘Doxy’, reframed as ‘Dox-E’ - Living Beyond is also your digital
 
-                            document storage to store documents in pdf, jpeg… formats in a sorted manner and
+                            document storage to store documents in pdf & jpeg formats in a sorted manner and
 
                             carry them with you on the go!
                         </div>
@@ -180,9 +183,9 @@
                         </a>
                         <div class="media-body">
                             <h3 class="media-heading left">The Epilogue Letter</h3>
-                            Leave your message to your loved ones-speak your heart out!! this
+                            Leave message for your loved ones-speak your heart out!! this
 
-                            letter can be stored in Dox-E and forms part of the Epilogue
+                            letter can be stored in Dox-E & forms part of the Epilogue
                         </div>
                     </div>
                     <div class="media feature">
@@ -218,13 +221,13 @@
                             for them.
                         </div>
                     </div>-->
-                    <div class="media active feature">
+                    <div class="media feature">
                         <a class="pull-left" href="#">
                             <i class="fa fa-plus fa-2x"></i>
                         </a>
                         <div class="media-body">
                             <h3 class="media-heading left">And much more!</h3>
-                            Also give info about security features, encryption, htttps etc.
+                            Appropriate info about SSL encryption & HTTPS is to be given...
                         </div>
                     </div>
                 </div>
@@ -302,7 +305,7 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="review-person">
-                                    <img src="http://api.randomuser.me/portraits/women/94.jpg" alt="" class="img-responsive">
+                                    <img src="<?php echo asset('frontend/images/freeze/94.jpg') ?>" class="img-responsive">
                                 </div>
                             </div>
                             <div class="col-md-10">
@@ -326,7 +329,8 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="review-person">
-                                    <img src="http://api.randomuser.me/portraits/men/70.jpg" alt="" class="img-responsive">
+                                    <img src="<?php echo asset('frontend/images/freeze/70.jpg') ?>" alt="" class="img-responsive">
+
                                 </div>
                             </div>
                             <div class="col-md-10">
@@ -350,7 +354,7 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="review-person">
-                                    <img src="http://api.randomuser.me/portraits/men/93.jpg" alt="" class="img-responsive">
+                                    <img src="<?php echo asset('frontend/images/freeze/93.jpg') ?>" alt="" class="img-responsive">
                                 </div>
                             </div>
                             <div class="col-md-10">

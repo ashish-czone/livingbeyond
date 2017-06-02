@@ -1,19 +1,7 @@
-@import url(http://fonts.googleapis.com/css?family=Lato:300,400,700,900);
+@import url(https://fonts.googleapis.com/css?family=Lato:300,400,700,900);
 body {
   position: relative;
 }
-
-/* @font-face kit by Fonts2u (http://www.fonts2u.com) */ @font-face {
-  font-family:"Lucida Blackletter";
-  src:url("../Aro.eot?") format("eot"),
-  url("../Aro.woff") format("woff"),
-  url("../Aro.ttf") format("truetype"),
-  url("../Aro.svg#LucidaBlackletter")
-  format("svg");
-  font-weight:normal;
-  font-style:normal;
-}
-
 
 pre {
   tab-size: 8;
@@ -215,6 +203,7 @@ header .navbar-default.scrolled ul.navbar-nav {
 }
 .section-heading h1 {
   display: inline-block;
+  font-size: 45px;
   font-size: 55px;
   font-weight: 300;
   margin-bottom: 0;
@@ -585,10 +574,31 @@ section::after {
 
 .tp-caption-img{display: inline-block; width: 50%;float: left;}
 .tp-caption-text{display: inline-block; width: 47%;float: left;}
+
+@media only screen and (min-width: 320px) and (max-width: 767px){
+  .tp-caption-img{
+    width: 100%;
+  }
+  .tp-caption-text{width: 100%;
+
+  .living-quote{margin-top: 20px;}
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px){
+  .tp-caption-img{
+    width: 100%;
+  }
+  .tp-caption-text{width: 100%;
+
+    .living-quote{margin-top: 20px;}
+  }
+  .tp-banner ul{margin-top: 90px;padding-left: 0px;}
+}
 .tp-caption-btn{display: inline-block;text-align: center;}
 .pagraph-living{font-size: 14px; margin-top: 15px;color: #8a693a;display: block;font-family: 'Lato';}
 
-.living-quote{display: block; font-family: 'Lato'; font-size: 16px; color: #7b5d32;line-height: 24px;
+.living-quote{display: block; font-family: 'Lato', Arial; font-size: 16px; color: #7b5d32;line-height: 24px;
   margin-top: 150px;text-align: justify;
 }
 @media only screen and (min-width:320px) and (max-width:767px){
@@ -921,7 +931,8 @@ section#about .about-item:hover i.fa {
   background: #f79036;
 }
 section#about .about-item h3{
-  margin-bottom: 33px;
+ // margin-bottom: 33px;
+  margin-bottom: 20px;
 }
 section#about .about-item h3.margin-top-25 {margin-bottom: 7px;}
 
@@ -1166,14 +1177,15 @@ form .form-control:focus {
 /*===============================Start footer css================================*/
 
  footer { background-color:#F3F3F3; min-height:170px; text-align: left; padding-bottom: 10px;}
-.footerleft { margin-top:13px;
+.footerleft { //margin-top:13px;
+  margin-top: 50px;
 
   padding:0 15px; }
 @media only screen and (max-width:991px){
   .footerleft { margin-top:36px;}
 }
 .logofooter { margin-bottom:10px; font-size:25px; color:#fff; font-weight:700;}
-.footerleft p { color:#666; font-size:13px !important; margin-bottom:15px;text-align: left;margin-left: 35px;line-height: 25px;}
+.footerleft span { color:#666; font-size:13px !important; margin-bottom:15px;text-align: left;margin-left: 0px;line-height: 25px;}
 .footerleft p i { width:20px; color:#999;}
 .paddingtop-bottom {  margin-top:50px;}
 .footer-ul { list-style-type:none;  padding-left:0px; margin-left:2px;}
@@ -1187,15 +1199,23 @@ form .form-control:focus {
   //-o-transform: scale(1.1);
   color: #f79036;
 }
-.devloped{text-align: right !important;}
+.devloped{text-align: right;}
 .icon-ul { list-style-type:none !important; margin:0px; padding:0px;}
 .icon-ul li { line-height:75px; width:100%; float:left;}
 .icon { float:left; margin-right:5px;}
 .copyright { min-height:40px; background-color:#f3f3f3;font-size: 13px;
-          p { text-align:left; color:#666; padding:0px 0; margin-bottom:0px;}
+          p { color:#666; padding:0px 0; margin-bottom:0px;}
   a{ color:#666;text-decoration: underline;
   &:hover{color:#525151; text-decoration:underline;}
   }
+}
+.all-right{text-align: center;}
+
+@media only screen and (min-width: 320px) and (max-width: 991px){
+
+  .devloped{text-align: left !important;}
+  .all-right{text-align: left;}
+  .paddingtop-bottom{ margin-top:20px; }
 }
 .copyright .nopadding:last-child p{text-align:right;}
 @media only screen and (max-width: 991px) {
@@ -1211,7 +1231,7 @@ form .form-control:focus {
 
 .bottom_ul li:last-child:after{display: none;}
 /*===================================social css=============================*/
-.social{margin:0px; padding:0px;cursor: pointer;}
+.social{margin:0px; padding:0px;cursor: pointer;display: inline-block;}
 .social li {list-style-type: none;
   background: none repeat scroll 0 0 #B5B5B5;
   border: 2px solid #B5B5B5;
@@ -1227,6 +1247,7 @@ form .form-control:focus {
   padding:0px 2px;
   text-align: center;
   width:25px;
+  margin: 0px 10px;
  /* transition: all 0.5s ease 0s;
   -moz-transition: all 0.5s ease 0s;
   -webkit-transition: all 0.5s ease 0s;
@@ -1356,4 +1377,46 @@ p{line-height: 25px;text-align: justify;
 
 .no-padding-finclosure{padding-right: 15px;padding-left: 0px;}
 
-.no-padding-finclosure-right{padding-right: 0px;padding-left: 15px;}
+.no-padding-finclosure-right{padding-right: 0px;padding-left: 15px;margin-bottom: 15px;}
+
+@media only screen and (min-width: 320px) and (max-width: 991px) {
+  .no-padding-finclosure-right{padding-left: 0px;}
+}
+
+.click-here{text-align: center; display: block;margin-top: 20px;
+strong.register{ font-size: 18px;}
+}
+
+.fowllow{ display: inline-block; line-height: 25px;vertical-align: top;}
+
+.all-right-fowllow{
+  text-align: center;
+  margin-bottom: 19px;
+  margin-top: 8px;
+}
+
+.fa-facebook{background: none repeat scroll 0 0 #B5B5B5;
+  border: 2px solid #B5B5B5;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -o-border-radius: 50%;
+  -ms-border-radius: 50%;
+  border-radius: 50%;
+  float: left;
+  height: 25px;
+  line-height:21px;
+  // margin: 0 8px 0 0;
+  padding:4px 2px;
+  text-align: center;
+  width:25px;
+  margin: 0px 10px;
+color: #fff;
+}
+
+.fa-facebook:hover{
+  border: 2px solid #f79036;
+  background: #f79036;
+}
+.facebook{ float: left;}
+.follow{
+  float: left;}

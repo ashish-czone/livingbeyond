@@ -3,18 +3,18 @@
 <footer>
     <div class="container">
         <div class="row">
-            <div class="col-md-4 col-sm-6 footerleft ">
-                <div class="logofooter"> <a href="<?php echo route('home'); ?>">
-                        <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" alt="" width="150">
-                    </a></div>
-                <ul class="social">
-                    <li> <a href="#"> <i class=" fa fa-facebook">   </i> </a> </li>
-
-                </ul> <p>Owned by Finacumen Consultants Pvt Ltd.</p>
-
-
+            <div class="col-xs-12 col-sm-6 col-md-4 footerleft ">
+                <!--<div class="logofooter"> <a href="<?php /*echo route('home'); */?>">
+                        <img src="<?php /*echo asset('frontend/images/freeze/logo.png'); */?>" alt="" width="150">
+                    </a></div>-->
+               <span class="follow">Follow us on</span>
+                <span class="facebook">
+                <a href="https://www.facebook.com/thefinclosure/">
+                            <i class=" fa fa-facebook">   </i>
+                </a>
+                    </span>
             </div>
-            <div class="col-md-4 col-sm-6 paddingtop-bottom">
+            <div class="col-xs-12 col-sm-12 col-md-4 paddingtop-bottom">
                 <ul class="bottom_ul">
                     <li><a href="<?php echo route('home'); ?>">Living Beyond</a></li>
                     <li><a href="<?php echo route('aboutus'); ?>">About Us</a></li>
@@ -23,17 +23,28 @@
 
                 </ul>
             </div>
-            <div class="col-md-4 col-sm-6 paddingtop-bottom copyright">
+            <div class="col-xs-12 col-sm-12 col-md-4 paddingtop-bottom copyright">
                 <p class="devloped">Developed By: <a href="http://www.czonetechnologies.com/" target="_blank"> CZONE TECHNOLOGIES</a></p>
             </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 ">
+                <div class="all-right-fowllow">
+                <span class="fowllow">
 
-            <div class="col-md-12">
-                <div class="text-center">
-                    <p>© 2017 - All Rights with Finacumen Consultants Pvt Ltd.</p>
+
+                </span>
+
                 </div>
             </div>
         </div>
+<div class="row">
+    <div class="col-md-12">
 
+            <p class="all-right">&copy; 2017 - Owned & maintained by FINACUMEN CONSULTANTS PVT LTD</p>
+
+    </div>
+</div>
     <!--<div class="copyright">
         <div class="container">
             <div class="row">
