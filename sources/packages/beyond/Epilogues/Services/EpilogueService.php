@@ -1,157 +1,152 @@
 <?php
 
-    namespace Beyond\Epilogues\Services;
+namespace Beyond\Epilogues\Services;
 
-    use Alchemy\Zippy\Zippy;
-    use Beyond\Users\Models\User;
-    use Beyond\Documents\Services\DocumentService;
-    use Beyond\Consultants\Services\ConsultantService;
-    use Beyond\Finclosure\Services\FinclosureService;
-    use Beyond\Investments\Services\InvestmentService;
-    use Beyond\Users\Services\UserService;
-    use Beyond\Users\Services\UserService as BeyondUserService;
-    use Chumper\Zipper\Zipper;
-    use Dompdf\Exception;
-    use Illuminate\Support\Facades\Storage;
-    use Illuminate\Support\Facades\App;
-    use Beyond\Epilogues\Models\Epilogue;
-    use Illuminate\Support\Facades\View;
-    use Symfony\Component\Debug\Exception\FatalThrowableError;
+use Alchemy\Zippy\Zippy;
+use Beyond\Users\Models\User;
+use Beyond\Documents\Services\DocumentService;
+use Beyond\Consultants\Services\ConsultantService;
+use Beyond\Finclosure\Services\FinclosureService;
+use Beyond\Investments\Services\InvestmentService;
+use Beyond\Users\Services\UserService;
+use Beyond\Users\Services\UserService as BeyondUserService;
+use Chumper\Zipper\Zipper;
+use Dompdf\Exception;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\App;
+use Beyond\Epilogues\Models\Epilogue;
+use Illuminate\Support\Facades\View;
+use Symfony\Component\Debug\Exception\FatalThrowableError;
 
-    class EpilogueService{
+class EpilogueService{
 
-        protected $_documentService,$_consultantService, $_finclosureService, $_investmentService, $_userService, $_beyondUserService;
+    protected $_documentService,$_consultantService, $_finclosureService, $_investmentService, $_userService, $_beyondUserService;
 
-        public function __construct(DocumentService $documentService, ConsultantService $consultantService, FinclosureService $finclosureService, InvestmentService $investmentService, UserService $userService, BeyondUserService $beyondUserService)
+    public function __construct(DocumentService $documentService, ConsultantService $consultantService, FinclosureService $finclosureService, InvestmentService $investmentService, UserService $userService, BeyondUserService $beyondUserService)
+    {
+        $this->_documentService     =   $documentService;
+        $this->_consultantService   =   $consultantService;
+        $this->_finclosureService   =   $finclosureService;
+        $this->_investmentService   =   $investmentService;
+        $this->_userService         =   $userService;
+        $this->_beyondUserService   =   $beyondUserService;
+    }
+
+    public function registerLinkToGenerateEpilogueOfUser($userId)
+    {
+        $user   = User::findOrFail($userId);
+        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
+            ->first();
+        if($epilogue)
         {
-            $this->_documentService     =   $documentService;
-            $this->_consultantService   =   $consultantService;
-            $this->_finclosureService   =   $finclosureService;
-            $this->_investmentService   =   $investmentService;
-            $this->_userService         =   $userService;
-            $this->_beyondUserService   =   $beyondUserService;
+            $epilogue->processed=0;
+            $epilogue->save();
+            return $epilogue;
         }
 
-        public function registerLinkToGenerateEpilogueOfUser($userId)
+        $epilogue   =   Epilogue::create(['user_id'=>$user->id, 'processed'=>0]);
+
+        return $epilogue;
+    }
+
+    public function generateEpilogueOfUser($userId)
+    {
+        View::addLocation(resource_path('frontend/default/views/'));
+
+        $user   = User::findOrFail($userId);
+
+        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
+            ->firstOrFail();
+        if($epilogue)
         {
-            $user   = User::findOrFail($userId);
-            $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-                                        ->first();
-            if($epilogue)
+            if($epilogue->path && $epilogue->code)
             {
                 return $epilogue;
             }
-
-            $epilogue   =   Epilogue::create(['user_id'=>$user->id, 'status'=>0]);
-
-            return $epilogue;
         }
 
-        public function generateEpilogueOfUser($userId)
+        $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
+        $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
+        $documentTypes      =   $this->_documentService->getDocumentTypes();
+        $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);
+        $consultantTypes    =   $this->_consultantService->getServiceProviderTypes();
+        $financials         =   $this->_finclosureService->getAccountsListByUserId($user->id);
+
+        $financialTypes     =   $this->_finclosureService->getAccountTypes();
+        $financial_accounts_with_details =   [];
+        foreach ($financialTypes as $key=>$value)
         {
-
-
-            View::addLocation(resource_path('frontend/default/views/'));
-
-            $user   = User::findOrFail($userId);
-
-            $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-                                    ->firstOrFail();
-            if($epilogue)
-            {
-                if($epilogue->path && $epilogue->code)
-                {
-                    return $epilogue;
-                }
-            }
-
-            $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
-            $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
-            $documentTypes      =   $this->_documentService->getDocumentTypes();
-            $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);
-            $consultantTypes    =   $this->_consultantService->getServiceProviderTypes();
-            $financials         =   $this->_finclosureService->getAccountsListByUserId($user->id);
-
-            $financialTypes     =   $this->_finclosureService->getAccountTypes();
-            $financial_accounts_with_details =   [];
-            foreach ($financialTypes as $key=>$value)
-            {
-                //$financial_accounts_with_details[$key] = $this->_finclosureService->getAccountListOfUserByType($user->id, $key);
-                $financial_accounts_with_details[$key] = $this->_finclosureService->getUserFinancialAccountsWithRelations($user->id, $key);
-            }
-
-            $investmentTypes    =   $this->_investmentService->getInvestmentTypes();
-            $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
-
-            $investments    =   [];
-            $investmentsWithRelations   =   [];
-            foreach ($investmentTypes as $key=>$value)
-            {
-                $investments[$key]  =   $this->_investmentService->getInvestmentsByType($user->id, $key);
-                $investmentsWithRelations[$key] =   $this->_investmentService->getUserInvestmentsByType($user->id, $key);
-            }
-
-            // user profile data
-
-            $user = $this->_userService->getUserById((int)$user->id);
-            $beyonduser = $this->_beyondUserService->getExtendedInfoById((int)$user->id);
-            $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
-
-
-            //return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
-
-
-
-            if(!Storage::exists('/public/epilogue/'.$user->id)) {
-                Storage::makeDirectory('/public/epilogue/'.$user->id);
-            }
-
-            $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
-
-            //-----zip test
-            $zip    =   new Zipper();
-            try{
-                $zip->make(storage_path('app/public/epilogue').DIRECTORY_SEPARATOR.'test.zip');
-                $zip->close();
-            }catch (Exception $e){
-                echo $e->getMessage();
-            }
-
-
-
-
-
-
-            /*$zip    =   Zippy::load();
-            $archive = $zip->create('test.zip', array(
-                'folder' => $path
-            ), true);*/
-
-
-            //-----zip test
-
-            $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
-
-            $pdf = App::make('dompdf.wrapper');
-
-            @$pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
-                ->setPaper('a4', 'landscape')
-                ->save($file);
-
-
-            $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
-
-            /*$epilogue->fill(['code'=>$code, 'filename'=>$user->id .'_epilogue.pdf', 'path'=>$path, 'extension'=>'pdf', 'status'=>1])
-                                ->save();*/
-
-
-            return $epilogue;
-
+            //$financial_accounts_with_details[$key] = $this->_finclosureService->getAccountListOfUserByType($user->id, $key);
+            $financial_accounts_with_details[$key] = $this->_finclosureService->getUserFinancialAccountsWithRelations($user->id, $key);
         }
 
-        private function zipEpilogue(User $user)
+        $investmentTypes    =   $this->_investmentService->getInvestmentTypes();
+        $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
+
+        $investments    =   [];
+        $investmentsWithRelations   =   [];
+        foreach ($investmentTypes as $key=>$value)
         {
-
+            $investments[$key]  =   $this->_investmentService->getInvestmentsByType($user->id, $key);
+            $investmentsWithRelations[$key] =   $this->_investmentService->getUserInvestmentsByType($user->id, $key);
         }
+
+        // user profile data
+
+        $user = $this->_userService->getUserById((int)$user->id);
+        $beyonduser = $this->_beyondUserService->getExtendedInfoById((int)$user->id);
+        $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
+
+
+        //return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+
+
+
+        if(!Storage::exists('/public/epilogue/'.$user->id)) {
+            Storage::makeDirectory('/public/epilogue/'.$user->id);
+        }
+
+        $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
+
+        $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
+
+        $pdf = App::make('dompdf.wrapper');
+
+        @$pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
+            ->setPaper('a4', 'landscape')
+            ->save($file);
+
+
+        //-----zip
+        $zip    =   new Zipper();
+        $epilogue_title =   $user->name.'_Epilogue.zip';
+        try{
+
+            $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
+
+            foreach ($documents as $doc)
+            {
+                $zip->add(storage_path('app/public/'.$doc->file_path));
+            }
+
+            $zip->close();
+
+            unlink($file);
+
+        }catch (Exception $e){
+            echo $e->getMessage();
+        }
+
+        //-----zip
+
+        $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
+
+        $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
+            ->save();
+
+
+        return $epilogue;
+
     }
+}
 
