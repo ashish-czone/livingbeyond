@@ -373,6 +373,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
         public function save(array $data)
         {
+
             // notify user is filesize is greater than allowed size
             if(!empty($data['image']))
             {
@@ -407,9 +408,9 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
         public function update(int $investment_id, array $data)
         {
             // notify user is filesize is greater than allowed size
-            if(!empty($data['file_titles']))
+            if(!empty($data['image']))
             {
-                if(!$this->checkCanUploadAllFiles($data['user_id'], $data['file_titles']))
+                if(!$this->checkCanUploadAllFiles($data['user_id'], $data['image']))
                 {
                     return false;
                 }

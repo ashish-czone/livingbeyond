@@ -74,7 +74,7 @@ Vue.component('documents', {
             download: function () {
 
                 this.validationErrors={};
-                var url = this.routeUrl(this.downloadUrl, {MEDIA: this.document.media_id});
+                var url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
 
                 this.$http.get(url+"?watermark="+this.share.watermark, this.share).then((response)=>{
                     //success
@@ -95,7 +95,7 @@ Vue.component('documents', {
             },
             previewShare: function(){
                this.errors={};
-                var url = this.routeUrl(this.shareUrl, {MEDIA: this.document.media_id});
+                var url = this.routeUrl(this.shareUrl, {DOCUMENT: this.document.document_id});
 
                 this.$set(this.share, 'media_id', this.document.media_id)
                 //console.log('url: ',url);

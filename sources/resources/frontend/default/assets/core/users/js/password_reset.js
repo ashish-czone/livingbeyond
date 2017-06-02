@@ -3,7 +3,7 @@ Vue.component('pwdreset', {
     props:['url', 'user'],
     data: function(){
         return {
-            message: '',
+            message: null,
             // array to hold form errors
             errors: [],
             validationErrors:{}
@@ -14,8 +14,8 @@ Vue.component('pwdreset', {
             this.validationErrors={};
             this.$http.post(this.url, this.user).then( (response) => {
                 if(response.body.success){
-                    //this.user = {};
-                    //this.message = 'Password reset successfully, please login.';
+                    this.user = {};
+                    this.message = 'Password reset successfully, please login.';
                 }else{
                     this.message = response.body.message;
                 }

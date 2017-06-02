@@ -17,7 +17,7 @@
                 <div v-if="user">
 
                     <form method="POST" @submit.prevent="submit" class="form-horizontal">
-                        <fieldset class="padding-fieldset form-background">
+                        <fieldset v-if="!message" class="padding-fieldset form-background">
                             <div class="row">
                                 <div class="col-sm-offset-1 col-md-10">
                                     <div class="form-group">
@@ -45,6 +45,7 @@
                                 </div>
                             </div>
                         </fieldset>
+                        <div v-else="">@{{message}}</div>
                     </form>
                 </div>
                 <div v-else>

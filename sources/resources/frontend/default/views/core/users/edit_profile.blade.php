@@ -48,6 +48,7 @@
                         <label class="control-label col-md-3">Profile Pic</label>
                         <div class="col-md-9">
                             <img width="70" height="70" v-bind:src="path+'/'+user.profile_pic" class="img-circle">
+                            <button type="button" @click="removeProfilePhoto">x</button>
                         </div>
                     </div>
 
@@ -114,7 +115,7 @@
 <section id="login">
     <div class="container" id="edit-profile">
         <editprofile url="<?php echo route('myProfile.update') ?>"
-                        :user='<?php echo json_encode($user) ?>'
+                        :usr='<?php echo json_encode($user) ?>'
                      path="<?php echo asset('/storage') ?>"
         >
         </editprofile>

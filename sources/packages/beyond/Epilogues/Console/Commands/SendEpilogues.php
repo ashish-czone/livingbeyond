@@ -43,7 +43,7 @@ class SendEpilogues extends Command
      */
     public function handle()
     {
-        $requests   =   Epilogue::where('status', '=', 0)
+        $requests   =   Epilogue::where('processed', '=', 0)
                                 ->get();
         foreach ($requests as $req)
         {

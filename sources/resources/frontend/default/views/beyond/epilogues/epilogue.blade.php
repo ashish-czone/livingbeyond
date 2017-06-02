@@ -424,11 +424,14 @@ $index=0
 @foreach ($investments as $key=>$investment)
 <!--<br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>-->
 @if(count($investment))
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
+<a href="#">
+    <div class="holding-account">
+        <div class="col-md-12">
+            <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
+        </div>
     </div>
-</div>
+</a>
+
 <table class="table table-bordered table-responsive epologue-my-finance-table">
     <tr>
         <th>S. No.</th>

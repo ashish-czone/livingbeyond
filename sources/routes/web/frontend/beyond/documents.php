@@ -18,9 +18,10 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         Route::post('documents/delete/{document}', ['as' => 'documents.delete', 'uses' => 'Beyond\Documents\DocumentsController@delete', 'middleware' => 'can:delete,'.\Beyond\Documents\Models\Document::class.',document']);
 
-        Route::post('documents/share/{media}', ['as' => 'documents.share', 'uses' => 'Beyond\Documents\DocumentsController@share']);
+        Route::post('documents/share/{document}', ['as' => 'documents.share', 'uses' => 'Beyond\Documents\DocumentsController@share', 'middleware'=>'can:share,'.\Beyond\Documents\Models\Document::class.',document']);
 
-        Route::get('documents/download/{media}', ['as' => 'documents.download', 'uses' => 'Beyond\Documents\DocumentsController@download']);
+        Route::get('documents/download/{document}', ['as' => 'documents.download', 'uses' => 'Beyond\Documents\DocumentsController@download', 'middleware'=>'can:share,'.\Beyond\Documents\Models\Document::class.',document']);
+
 
     });
 

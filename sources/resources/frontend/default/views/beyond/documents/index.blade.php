@@ -159,7 +159,7 @@
 
                         </div>
 
-                        <div class="form-group" v-if="document.type!=theEpilogueLetter">
+                        <div class="form-group" v-if="(document.type!=theEpilogueLetter && documentTypes.hasOwnProperty(document.type)) || document.type==''">
                             <label class="control-label col-md-4">Add to 'The Epilogue'</label>
                             <div class="col-md-8">
                                 <label class="radio-inline" for="yes">
@@ -247,8 +247,8 @@
 
                 <documents path="<?php echo asset("/storage") ?>"
                            save-url="{!! route('documents.store') !!}"
-                            share-url= "<?php echo route('documents.share', 'MEDIA') ?>"
-                            download-url= "<?php echo route('documents.download', 'MEDIA') ?>"
+                            share-url= "<?php echo route('documents.share', 'DOCUMENT') ?>"
+                            download-url= "<?php echo route('documents.download', 'DOCUMENT') ?>"
                             update-url="{!! route('documents.update', 'DOCUMENT') !!}"
                             delete-url="{!! route('documents.delete', 'DOCUMENT') !!}"
                             edit-url="{!! route('documents.edit', 'DOCUMENT') !!}"

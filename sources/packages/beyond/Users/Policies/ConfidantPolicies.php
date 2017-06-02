@@ -27,18 +27,16 @@
 
         public function edit(User $user, Confidant $confidant){
 
-            if($this->isOwner($user, $confidant)){
+            if($this->isOwner($user, $confidant) && $this->_authorizationService->hasPermission($user->id, Confidant::PERMISSION_CAN_EDIT_CONFIDANTS)){
                 return true;
             }
-            return $this->_authorizationService->hasPermission($user->id, Confidant::PERMISSION_CAN_EDIT_CONFIDANTS);
         }
 
         public function delete(User $user, Confidant $confidant){
 
-            if($this->isOwner($user, $confidant)){
+            if($this->isOwner($user, $confidant) && $this->_authorizationService->hasPermission($user->id, Confidant::PERMISSION_CAN_DELETE_CONFIDANTS)){
                 return true;
             }
-            return $this->_authorizationService->hasPermission($user->id, Confidant::PERMISSION_CAN_DELETE_CONFIDANTS);
         }
 
         private function isOwner($user, $confidant){

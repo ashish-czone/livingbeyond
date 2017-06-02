@@ -27,18 +27,16 @@
 
         public function edit(User $user, FinancialAccount $financialAccount){
 
-            if($this->isFinclosureOwner($user, $financialAccount)){
+            if($this->isFinclosureOwner($user, $financialAccount) && $this->_authorizationService->hasPermission($user->id, FinancialAccount::PERMISSION_CAN_EDIT_FINCOSURES)){
                 return true;
             }
-            return $this->_authorizationService->hasPermission($user->id, FinancialAccount::PERMISSION_CAN_EDIT_FINCOSURES);
         }
 
         public function delete(User $user, FinancialAccount $financialAccount){
 
-            if($this->isFinclosureOwner($user, $financialAccount)){
+            if($this->isFinclosureOwner($user, $financialAccount) && $this->_authorizationService->hasPermission($user->id, FinancialAccount::PERMISSION_CAN_DELETE_FINCOSURES)){
                 return true;
             }
-            return $this->_authorizationService->hasPermission($user->id, FinancialAccount::PERMISSION_CAN_DELETE_FINCOSURES);
         }
 
         private function isFinclosureOwner($user, $financialAccount){

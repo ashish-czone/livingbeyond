@@ -20,7 +20,7 @@ class EpilogueTable extends Migration
             $table->string('path')->nullable();
             $table->string('filename')->nullable();
             $table->string('extension')->nullable();
-            $table->tinyInteger('status')->comment('0- uncompleted, 1- completed');
+            $table->tinyInteger('processed')->comment('0- uncompleted, 1- completed');
             $table->timestamps();
         });
     }
