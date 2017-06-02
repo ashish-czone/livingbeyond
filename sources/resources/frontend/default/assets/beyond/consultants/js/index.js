@@ -58,21 +58,21 @@ methods: {
         }
         this.$http.post(url, this.obj).then((response)=>{
             //SUCCESS
-
-            if(id)
-            {
-                // update case
-                this.consultants[this.index] = response.body.success ? response.body.data : this.consultants[this.index];
-                this.index = '';
-                this.showModal = false;
+            if(response.body.success==1) {
+                if (id) {
+                    // update case
+                    this.consultants[this.index] = response.body.success ? response.body.data : this.consultants[this.index];
+                    this.index = '';
+                    this.showModal = false;
+                }
+                else {
+                    // save case
+                    //response.body.success ? this.consultants.push(response.body.data) : '';
+                    this.getResults();
+                    this.showModal = false;
+                }
             }
-            else {
-                // save case
-                //response.body.success ? this.consultants.push(response.body.data) : '';
-                this.getResults();
-                this.showModal = false;
-            }
-            console.log('success: ', response);
+            //console.log('success: ', response);
         }, (response)=>{
             //FAILED
             console.log('failed: ', response);
