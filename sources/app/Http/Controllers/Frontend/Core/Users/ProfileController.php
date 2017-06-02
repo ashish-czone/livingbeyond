@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Frontend\Core\Users;
 
 use App\Http\Controllers\FrontendController;
+use Czone\Core\Media\Models\Media;
 use Czone\Core\Media\Services\MediaService;
 use Czone\Core\Users\Models\User;
 use Czone\Core\Users\Services\UserService;
@@ -73,6 +74,13 @@ class ProfileController extends FrontendController
                unset($request['password']);
             }
 
+        //---code to remove profile pic
+        if(empty($request['profile_pic']))
+        {
+            $this->deleteProfileImage();
+            session(['avatar' => 'uploads/default.png']);
+        }
+
 
         if(!empty($request['imgfile'])){
             $request['uploadable_id'] = \Auth::id();
@@ -100,7 +108,11 @@ class ProfileController extends FrontendController
         $request['uploadable_type'] = User::class;
         $request['collection'] = 'avatar';
 
-        $this->_mediaService->deleteImage($request);
+        Media::where('uploadable_id', '=', \Auth::id())
+                            ->where('uploadable_type', '=', User::class)
+                            ->where('collection', '=', 'avatar')
+                            ->delete();
+
         return response()->json(['success' => 1]);
     }
 }

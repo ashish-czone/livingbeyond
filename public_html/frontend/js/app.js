@@ -10919,7 +10919,7 @@ Vue.component('documents', {
 
 
                 this.validationErrors={};
-                var url = this.routeUrl(this.downloadUrl, {MEDIA: this.document.media_id});
+                var url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
 
                 this.$http.get(url+"?watermark="+this.share.watermark, this.share).then(function (response){
                     //success
@@ -10942,7 +10942,7 @@ Vue.component('documents', {
                var this$1 = this;
 
                this.errors={};
-                var url = this.routeUrl(this.shareUrl, {MEDIA: this.document.media_id});
+                var url = this.routeUrl(this.shareUrl, {DOCUMENT: this.document.document_id});
 
                 this.$set(this.share, 'media_id', this.document.media_id)
                 //console.log('url: ',url);
@@ -12113,13 +12113,14 @@ Vue.component('changepassword', {
 
 Vue.component('editprofile', {
     template: "#editpro-template",
-    props: ['url', 'user', 'path'],
+    props: ['url', 'usr', 'path'],
     data: function() {
         return {
             formData: new FormData(),
             errors: [],
             previewImage:'',
             validationErrors:{},
+            user: this.usr
         }
     },
     created: function () {
@@ -12131,6 +12132,10 @@ Vue.component('editprofile', {
     },
 
     methods: {
+        removeProfilePhoto: function(){
+            this.user.profile_pic=null;
+        },
+
         editProfile: function(){
             var this$1 = this;
 
@@ -12139,7 +12144,7 @@ Vue.component('editprofile', {
              this.formData.append(i, this.user[i]);
                 console.log('key: ', i);
              }*/
-            this.user.date_of_birth=this.getDBDateFormat(this.user.date_of_birth);
+            //this.user.date_of_birth=this.getDBDateFormat(this.user.date_of_birth);
 
             var fd = this.toFormData(this.user, this.formData);
 
@@ -12160,6 +12165,7 @@ Vue.component('editprofile', {
 
         },
         onFileChange: function onFileChange(e) {
+
             var files = e.target.files || e.dataTransfer.files;
             if (!files.length){
                 return;
@@ -12294,7 +12300,7 @@ Vue.component('pwdreset', {
     props:['url', 'user'],
     data: function(){
         return {
-            message: '',
+            message: null,
             // array to hold form errors
             errors: [],
             validationErrors:{}
@@ -12307,8 +12313,8 @@ Vue.component('pwdreset', {
             this.validationErrors={};
             this.$http.post(this.url, this.user).then( function (response) {
                 if(response.body.success){
-                    //this.user = {};
-                    //this.message = 'Password reset successfully, please login.';
+                    this$1.user = {};
+                    this$1.message = 'Password reset successfully, please login.';
                 }else{
                     this$1.message = response.body.message;
                 }
@@ -22193,10 +22199,10 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
 Vue.prototype.siteDateFormat = function(date){
     var formatedDate = date;
     if(date){
-        var today = new Date(date);
-        var dd = today.getDate();
-        var mm = today.getMonth()+1;//January is 0!
-        var yyyy = today.getFullYear();
+        var dt = new Date(date);
+        var dd = dt.getDate();
+        var mm = dt.getMonth()+1;//January is 0!
+        var yyyy = dt.getFullYear();
         if(dd<10){dd='0'+dd}
         if(mm<10){mm='0'+mm}
         formatedDate = dd+'/'+mm+'/'+yyyy;
@@ -22208,10 +22214,10 @@ Vue.prototype.siteDateFormat = function(date){
 Vue.prototype.getDBDateFormat = function (date){
     var formatedDate = date;
     if(date){
-        var today = new Date(date);
-        var dd = today.getDate();
-        var mm = today.getMonth()+1;//January is 0!
-        var yyyy = today.getFullYear();
+        var dt = new Date(date);
+        var dd = dt.getDate();
+        var mm = dt.getMonth()+1;//January is 0!
+        var yyyy = dt.getFullYear();
         if(dd<10){dd='0'+dd}
         if(mm<10){mm='0'+mm}
         formatedDate = yyyy+'-'+mm+'-'+dd;
@@ -22246,6 +22252,12 @@ Vue.http.interceptors.push(function(request, next) {
 
         // modify response
         if(response.status==422){
+
+        }else if(response.status==401){
+
+            this.EventBus.$emit('flashMessage', [{
+                text: response.error
+            }], 'warning');
 
         } else if(response.status==500){
 

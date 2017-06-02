@@ -45,7 +45,8 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     public function media()
     {
         return $this->hasOne(Media::class, 'uploadable_id')
-                    ->where('uploadable_type', self::class);
+                    ->where('uploadable_type', self::class)
+                    ->where('collection', 'avatar');
     }
 
     public function unreadNotifications()

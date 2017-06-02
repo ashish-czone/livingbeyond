@@ -12,6 +12,7 @@ use Beyond\Investments\Services\InvestmentService;
 use Czone\Core\Media\Models\Media;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Mail;
+use PhpParser\Comment\Doc;
 use Swift_SmtpTransport;
 use Swift_Mailer;
 
@@ -48,7 +49,7 @@ class DocumentsController extends FrontendController
     }
 
 
-    public function share(Media $media, ShareRequest $request)
+    public function share(Document $document, ShareRequest $request)
     {
         // Backup your default mailer
         $backup = Mail::getSwiftMailer();
@@ -88,9 +89,12 @@ class DocumentsController extends FrontendController
         return response()->json(['success' => 1]);
     }
 
-    public function download(Media $media, DownloadRequest $request)
+    public function download(Document $document, DownloadRequest $request)
     {
         try{
+            $media  =   Media::where('uploadable_id', '=', $document->document_id)
+                        ->where('uploadable_type', '=', Document::class)
+                        ->first();
             if($request->input('path')){
                 return response()->download($request->input('path'));
             }else{

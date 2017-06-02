@@ -11,6 +11,7 @@
         const PERMISSION_CAN_ADD_DOCUMENTS    = 'documents.can_add_documents';
         const PERMISSION_CAN_EDIT_DOCUMENTS   = 'documents.can_edit_documents';
         const PERMISSION_CAN_DELETE_DOCUMENTS = 'documents.can_delete_documents';
+        const PERMISSION_CAN_SHARE_DOCUMENTS    =   'documents.can_share_documents';
 
         protected $perPage = 15;
 

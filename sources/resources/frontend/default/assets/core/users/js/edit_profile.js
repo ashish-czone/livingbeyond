@@ -2,13 +2,14 @@ import Datepicker from 'vuejs-datepicker';
 
 Vue.component('editprofile', {
     template: "#editpro-template",
-    props: ['url', 'user', 'path'],
+    props: ['url', 'usr', 'path'],
     data: function() {
         return {
             formData: new FormData(),
             errors: [],
             previewImage:'',
             validationErrors:{},
+            user: this.usr
         }
     },
     created: function () {
@@ -20,13 +21,17 @@ Vue.component('editprofile', {
     },
 
     methods: {
+        removeProfilePhoto: function(){
+            this.user.profile_pic=null;
+        },
+
         editProfile: function(){
             this.validationErrors={};
             /*for(var i in this.user){
              this.formData.append(i, this.user[i]);
                 console.log('key: ', i);
              }*/
-            this.user.date_of_birth=this.getDBDateFormat(this.user.date_of_birth);
+            //this.user.date_of_birth=this.getDBDateFormat(this.user.date_of_birth);
 
             var fd = this.toFormData(this.user, this.formData);
 
@@ -47,6 +52,7 @@ Vue.component('editprofile', {
 
         },
         onFileChange(e) {
+
             var files = e.target.files || e.dataTransfer.files;
             if (!files.length){
                 return;

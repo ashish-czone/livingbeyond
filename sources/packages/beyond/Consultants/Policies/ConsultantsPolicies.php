@@ -18,20 +18,16 @@
 
         public function edit(User $user, Consultant $consultant){
 
-            if($user->id == $consultant->user_id){
+            if($user->id == $consultant->user_id && $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_EDIT_CONSULTANTS)){
                 return true;
             }
-
-            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_EDIT_CONSULTANTS);
         }
 
         public function delete(User $user, Consultant $consultant){
 
-            if($user->id == $consultant->user_id){
+            if($user->id == $consultant->user_id && $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_DELETE_CONSULTANTS)){
                 return true;
             }
-
-            return $this->_authorizationService->hasPermission($user->id, Consultant::PERMISSION_CAN_DELETE_CONSULTANTS);
         }
 
         public function view(User $user){

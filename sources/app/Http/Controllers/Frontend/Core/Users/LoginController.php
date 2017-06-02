@@ -38,6 +38,22 @@ class LoginController extends FrontendController
 
         return response()->json($response);
     }
+
+    private function getProfilepic()
+    {
+        $pic    =   NULL;
+        $profilepic = Media::select('file_path','thumbnails')
+            ->where('uploadable_id', '=', \Auth::id())
+            ->where('uploadable_type', '=', \Beyond\Users\Models\User::class)
+            ->where('collection', '=', 'avatar')->first();
+
+        if($profilepic){
+            $thumbnails = json_decode($profilepic->thumbnails);
+             $pic    =   !is_null($thumbnails) ? $thumbnails->SMALL_IMAGE : $profilepic->file_path;
+        }
+        return $pic;
+    }
+
     public function logout()
     {
         session(['avatar' => NULL ]);

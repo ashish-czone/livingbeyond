@@ -5359,10 +5359,10 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
 Vue.prototype.siteDateFormat = function(date){
     var formatedDate = date;
     if(date){
-        var today = new Date(date);
-        var dd = today.getDate();
-        var mm = today.getMonth()+1;//January is 0!
-        var yyyy = today.getFullYear();
+        var dt = new Date(date);
+        var dd = dt.getDate();
+        var mm = dt.getMonth()+1;//January is 0!
+        var yyyy = dt.getFullYear();
         if(dd<10){dd='0'+dd}
         if(mm<10){mm='0'+mm}
         formatedDate = dd+'/'+mm+'/'+yyyy;
@@ -5374,10 +5374,10 @@ Vue.prototype.siteDateFormat = function(date){
 Vue.prototype.getDBDateFormat = function (date){
     var formatedDate = date;
     if(date){
-        var today = new Date(date);
-        var dd = today.getDate();
-        var mm = today.getMonth()+1;//January is 0!
-        var yyyy = today.getFullYear();
+        var dt = new Date(date);
+        var dd = dt.getDate();
+        var mm = dt.getMonth()+1;//January is 0!
+        var yyyy = dt.getFullYear();
         if(dd<10){dd='0'+dd}
         if(mm<10){mm='0'+mm}
         formatedDate = yyyy+'-'+mm+'-'+dd;
@@ -5412,6 +5412,12 @@ Vue.http.interceptors.push(function(request, next) {
 
         // modify response
         if(response.status==422){
+
+        }else if(response.status==401){
+
+            this.EventBus.$emit('flashMessage', [{
+                text: response.error
+            }], 'warning');
 
         } else if(response.status==500){
 

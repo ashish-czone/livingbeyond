@@ -39,18 +39,18 @@
                                         ->first();
             if($epilogue)
             {
+                $epilogue->processed=0;
+                $epilogue->save();
                 return $epilogue;
             }
 
-            $epilogue   =   Epilogue::create(['user_id'=>$user->id, 'status'=>0]);
+            $epilogue   =   Epilogue::create(['user_id'=>$user->id, 'processed'=>0]);
 
             return $epilogue;
         }
 
         public function generateEpilogueOfUser($userId)
         {
-
-
             View::addLocation(resource_path('frontend/default/views/'));
 
             $user   = User::findOrFail($userId);
@@ -141,7 +141,7 @@
 
             $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
-            $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'status'=>1])
+            $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
                                 ->save();
 
 

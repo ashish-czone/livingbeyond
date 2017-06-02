@@ -5,6 +5,7 @@ use Czone\Core\Policies\ModelPolicy;
 use Czone\Core\Authorization\Services\AuthorizationService;
 use Czone\Core\Users\Models\User;
 use Beyond\Documents\Models\Document;
+use Czone\Core\Media\Models\Media;
 
 class DocumentPolicy extends ModelPolicy
 {
@@ -34,23 +35,35 @@ class DocumentPolicy extends ModelPolicy
 
     public function edit(User $user, Document $document){
 
-        if($this->isDocumentOwner($user, $document)){
+        if($this->isDocumentOwner($user, $document) && $this->_authorizationService->hasPermission($user->id, Document::PERMISSION_CAN_EDIT_DOCUMENTS)){
             return true;
         }
-        return $this->_authorizationService->hasPermission($user->id, Document::PERMISSION_CAN_EDIT_DOCUMENTS);
     }
 
     public function delete(User $user, Document $document){
 
-        if($this->isDocumentOwner($user, $document)){
+        if($this->isDocumentOwner($user, $document) && $this->_authorizationService->hasPermission($user->id, Document::PERMISSION_CAN_EDIT_DOCUMENTS)){
             return true;
         }
-        return $this->_authorizationService->hasPermission($user->id, Document::PERMISSION_CAN_DELETE_DOCUMENTS);
+    }
+
+    public function share(User $user, Document $document){
+
+        if($this->isDocumentOwner($user, $document) && $this->_authorizationService->hasPermission($user->id, Document::PERMISSION_CAN_SHARE_DOCUMENTS)){
+            return true;
+        }
+    }
+
+    private function isMediaOwner($user,$media)
+    {
+        if($media->created_by == $user->id){
+            return true;
+        }
     }
 
     private function isDocumentOwner($user, $document){
 
-        if($document->created_by == $user->id){
+        if($document->owner_id == $user->id){
             return true;
         }
     }

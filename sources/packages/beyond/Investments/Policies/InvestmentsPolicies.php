@@ -29,18 +29,16 @@
 
         public function edit(User $user, Investment $investment){
 
-            if($this->isInvestmentOwner($user, $investment)){
+            if($this->isInvestmentOwner($user, $investment) && $this->_authorizationService->hasPermission($user->id, Investment::PERMISSION_CAN_EDIT_INVESTMENTS)){
                 return true;
             }
-            return $this->_authorizationService->hasPermission($user->id, Investment::PERMISSION_CAN_EDIT_INVESTMENTS);
         }
 
         public function delete(User $user, Investment $investment){
 
-            if($this->isInvestmentOwner($user, $investment)){
+            if($this->isInvestmentOwner($user, $investment) && $this->_authorizationService->hasPermission($user->id, Investment::PERMISSION_CAN_DELETE_INVESTMENTS)){
                 return true;
             }
-            return $this->_authorizationService->hasPermission($user->id, Investment::PERMISSION_CAN_DELETE_INVESTMENTS);
         }
 
         private function isInvestmentOwner($user, $investment){
