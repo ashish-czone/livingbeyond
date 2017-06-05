@@ -38,7 +38,7 @@ class EpilogueService{
             ->first();
         if($epilogue)
         {
-            $epilogue->processed=0;
+            $epilogue->processed    =   0;
             $epilogue->save();
             return $epilogue;
         }
