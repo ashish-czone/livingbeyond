@@ -225,8 +225,7 @@
 
             $pagecount = $this->pdf->setSourceFile($existingFilepath);
 
-            if(!empty(trim($watermarkText)))
-            {
+
                 // if watermark left empty then above check not run below code
                 for($i = 1; $i <= $pagecount; $i++){
                     $this->pdf->addPage();//<- moved from outside loop
@@ -251,7 +250,7 @@
                     $this->pdf->SetAlpha(1);
                     $this->pdf->Rotate(0);//<-added
                 }
-            }
+
 
             if($newFilepath){
                 $this->pdf->Output($newFilepath, 'F');
