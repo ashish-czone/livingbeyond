@@ -60,6 +60,8 @@ class EpilogueService{
         {
             if($epilogue->path && $epilogue->code)
             {
+                $epilogue->processed    =   1;
+                $epilogue->save();
                 return $epilogue;
             }
         }
