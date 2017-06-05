@@ -8,34 +8,36 @@
 <?php
 
 $date_format    =   'd/m/Y';
-
-function findNReturn($findIn,$key,$val,$need_val1='', $need_val2='')
+if(!function_exists('findNReturn'))
 {
-    if(!empty($findIn))
+    function findNReturn($findIn,$key,$val,$need_val1='', $need_val2='')
     {
-        foreach($findIn as $find)
+        if(!empty($findIn))
         {
-            if($find[$key]==$val)
+            foreach($findIn as $find)
             {
-                return $need_val2!=''?$find[$need_val1].' - '.$find[$need_val2]:$find[$need_val1] ;
+                if($find[$key]==$val)
+                {
+                    return $need_val2!=''?$find[$need_val1].' - '.$find[$need_val2]:$find[$need_val1] ;
+                }
             }
         }
-    }
 
-    return '';
+        return '';
+    }
 }
 
-function getNomineesString($nominees, $key)
-{
-    $str='';
-    if(!empty($nominees))
+if(!function_exists('getNomineesString')) {
+    function getNomineesString($nominees, $key)
     {
-        foreach($nominees as $index =>  $nominee)
-        {
-            $str.= $index==(count($nominees)-1)?$nominee[$key]:$nominee[$key].', ';
+        $str = '';
+        if (!empty($nominees)) {
+            foreach ($nominees as $index => $nominee) {
+                $str .= $index == (count($nominees) - 1) ? $nominee[$key] : $nominee[$key] . ', ';
+            }
         }
+        return $str;
     }
-    return $str;
 }
 
 $my_finance_mode_physical_type=['financial_account'=>'Locker/Vault', 'consultant'=>'Service Provider Personnels', 'stored_other'=>'Other'];
