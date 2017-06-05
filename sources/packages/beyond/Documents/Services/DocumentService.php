@@ -143,9 +143,11 @@
                 $x = 0;
 
                 $text_distancexposition =   100;
-
-                $repeatText = trim($watermark)." ";
-                $paddedString = str_repeat($repeatText, 500);
+                if(!empty(trim($watermark)))
+                {
+                    // if watermark left empty then above check not run below code
+                    $repeatText = trim($watermark)." ";
+                    $paddedString = str_repeat($repeatText, 500);
 
 
                     $y = 0;
@@ -164,8 +166,7 @@
 
                         $y += 50;
                     }
-
-
+                }
 
                 $data = $img->save(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR).$filename.'.'.$ext->extension);
 
@@ -223,30 +224,34 @@
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
 
             $pagecount = $this->pdf->setSourceFile($existingFilepath);
+            if(!emtpy(trim($watermarkText)))
+            {
+                // if watermark left empty then above check not run below code
+                for($i = 1; $i <= $pagecount; $i++){
+                    $this->pdf->addPage();//<- moved from outside loop
+                    $tplidx = $this->pdf->importPage($i);
+                    $this->pdf->useTemplate($tplidx, 10, 10, 200);
+                    // now write some text above the imported page
 
-            for($i = 1; $i <= $pagecount; $i++){
-                $this->pdf->addPage();//<- moved from outside loop
-                $tplidx = $this->pdf->importPage($i);
-                $this->pdf->useTemplate($tplidx, 10, 10, 200);
-                // now write some text above the imported page
+                    $this->pdf->SetFont('Arial', '', 18);
+                    $this->pdf->SetTextColor(0,0,0);
+                    $this->pdf->SetXY(10, 10);
 
-                $this->pdf->SetFont('Arial', '', 18);
-                $this->pdf->SetTextColor(0,0,0);
-                $this->pdf->SetXY(10, 10);
-
-                $this->pdf->SetAutoPageBreak(false);
-                //$this->pdf->Rotate(55);
-                $this->pdf->SetAlpha(.07);
-                $repeatText = trim($watermarkText)." ";
-                $paddedString = str_repeat($repeatText, 2000);
-                //$tst=strlen($paddedString);
-                //for($j = 1;$j <= 15; $j++){
+                    $this->pdf->SetAutoPageBreak(false);
+                    //$this->pdf->Rotate(55);
+                    $this->pdf->SetAlpha(.07);
+                    $repeatText = trim($watermarkText)." ";
+                    $paddedString = str_repeat($repeatText, 2000);
+                    //$tst=strlen($paddedString);
+                    //for($j = 1;$j <= 15; $j++){
                     $this->pdf->Write(20, $paddedString);
-                //}
+                    //}
 
-                $this->pdf->SetAlpha(1);
-                $this->pdf->Rotate(0);//<-added
+                    $this->pdf->SetAlpha(1);
+                    $this->pdf->Rotate(0);//<-added
+                }
             }
+
             if($newFilepath){
                 $this->pdf->Output($newFilepath, 'F');
             }else{
