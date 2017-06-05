@@ -226,30 +226,30 @@
             $pagecount = $this->pdf->setSourceFile($existingFilepath);
 
 
-                // if watermark left empty then above check not run below code
-                for($i = 1; $i <= $pagecount; $i++){
-                    $this->pdf->addPage();//<- moved from outside loop
-                    $tplidx = $this->pdf->importPage($i);
-                    $this->pdf->useTemplate($tplidx, 10, 10, 200);
+            // if watermark left empty then above check not run below code
+            for($i = 1; $i <= $pagecount; $i++){
+                $this->pdf->addPage();//<- moved from outside loop
+                $tplidx = $this->pdf->importPage($i);
+                $this->pdf->useTemplate($tplidx, 10, 10, 200);
                     // now write some text above the imported page
 
-                    $this->pdf->SetFont('Arial', '', 18);
-                    $this->pdf->SetTextColor(0,0,0);
-                    $this->pdf->SetXY(10, 10);
+                $this->pdf->SetFont('Arial', '', 18);
+                $this->pdf->SetTextColor(0,0,0);
+                $this->pdf->SetXY(10, 10);
 
-                    $this->pdf->SetAutoPageBreak(false);
+                $this->pdf->SetAutoPageBreak(false);
                     //$this->pdf->Rotate(55);
-                    $this->pdf->SetAlpha(.07);
-                    $repeatText = trim($watermarkText)." ";
-                    $paddedString = str_repeat($repeatText, 2000);
+                $this->pdf->SetAlpha(.07);
+                $repeatText = trim($watermarkText)." ";
+                $paddedString = str_repeat($repeatText, 2000);
                     //$tst=strlen($paddedString);
                     //for($j = 1;$j <= 15; $j++){
-                    $this->pdf->Write(20, $paddedString);
+                $this->pdf->Write(20, $paddedString);
                     //}
 
-                    $this->pdf->SetAlpha(1);
-                    $this->pdf->Rotate(0);//<-added
-                }
+                $this->pdf->SetAlpha(1);
+                $this->pdf->Rotate(0);//<-added
+            }
 
 
             if($newFilepath){
