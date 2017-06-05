@@ -2,7 +2,6 @@
 
 namespace Beyond\Epilogues\Services;
 
-use Alchemy\Zippy\Zippy;
 use Beyond\Users\Models\User;
 use Beyond\Documents\Services\DocumentService;
 use Beyond\Consultants\Services\ConsultantService;
