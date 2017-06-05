@@ -80,7 +80,7 @@ class DocumentsController extends FrontendController
         catch (\Exception $exception){
             // Restore your original mailer
             Mail::setSwiftMailer($backup);
-            return response()->json(['success' => 0, 'message'  =>  [$exception->getMessage()]]);
+            return response()->json(['success' => 0, 'message'  =>  ['Could not process this file.',$exception->getMessage()]]);
         }
         // Restore your original mailer
         Mail::setSwiftMailer($backup);

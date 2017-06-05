@@ -224,6 +224,7 @@
         private function addWatermarkToPdf($watermarkText, $existingFilepath, $newFilepath = null){
 
             $pagecount = $this->pdf->setSourceFile($existingFilepath);
+
             if(!empty(trim($watermarkText)))
             {
                 // if watermark left empty then above check not run below code
