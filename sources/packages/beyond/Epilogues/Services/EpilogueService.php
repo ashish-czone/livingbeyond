@@ -55,7 +55,7 @@ class EpilogueService{
         $user   = User::findOrFail($userId);
 
         $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-            ->firstOrFail();
+                        ->firstOrFail();
         if($epilogue)
         {
             if($epilogue->path && $epilogue->code)
@@ -143,7 +143,7 @@ class EpilogueService{
         $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
         $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
-            ->save();
+                    ->save();
 
 
         return $epilogue;

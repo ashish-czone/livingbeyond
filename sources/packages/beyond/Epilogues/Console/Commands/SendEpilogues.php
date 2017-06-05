@@ -50,7 +50,7 @@ class SendEpilogues extends Command
             $user   =   User::findOrFail($req->user_id);
             $epilouge   =   $this->_epilogueService->generateEpilogueOfUser((int)$req->user_id);
                     Mail::send('beyond.epilogues.epilogue_mail', ['download_link'=>route('user.download_epilogue', $epilouge->code), 'user_name'=>$user->name, 'avail_till'=>date('d/m/Y', strtotime('+90 day'))], function ($message) use ($user) {
-                   $message->to($user->email, Null)
+                   $message->to($user->email, NULL)
                        ->subject('THE EPILOGUE FOR '.$user->name);
                });
 
