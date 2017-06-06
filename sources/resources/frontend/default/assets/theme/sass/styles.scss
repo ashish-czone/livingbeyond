@@ -1176,7 +1176,7 @@ form .form-control:focus {
 
 /*===============================Start footer css================================*/
 
- footer { background-color:#F3F3F3; min-height:170px; text-align: left; padding-bottom: 10px;}
+ footer { background-color:#F3F3F3; min-height:130px; text-align: left; padding-bottom: 10px;}
 .footerleft { //margin-top:13px;
   margin-top: 50px;
 
@@ -1185,7 +1185,12 @@ form .form-control:focus {
   .footerleft { margin-top:36px;}
 }
 .logofooter { margin-bottom:10px; font-size:25px; color:#fff; font-weight:700;}
-.footerleft span { color:#666; font-size:13px !important; margin-bottom:15px;text-align: left;margin-left: 0px;line-height: 25px;}
+.footerleft span { color:#666; font-size:13px !important; margin-bottom:28px;text-align: left;margin-left: 0px;line-height: 25px;}
+@media only screen and (min-width:320px) and (max-width:991px) {
+  .footerleft span{
+    margin-bottom: 0px;
+  }
+}
 .footerleft p i { width:20px; color:#999;}
 .paddingtop-bottom {  margin-top:50px;}
 .footer-ul { list-style-type:none;  padding-left:0px; margin-left:2px;}
