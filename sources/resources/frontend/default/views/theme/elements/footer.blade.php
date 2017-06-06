@@ -27,7 +27,7 @@
                 <p class="devloped">Developed By: <a href="http://www.czonetechnologies.com/" target="_blank"> CZONE TECHNOLOGIES</a></p>
             </div>
         </div>
-        <div class="row">
+       <!-- <div class="row">
             <div class="col-md-12 ">
                 <div class="all-right-fowllow">
                 <span class="fowllow">
@@ -37,7 +37,7 @@
 
                 </div>
             </div>
-        </div>
+        </div>-->
 <div class="row">
     <div class="col-md-12">
 
