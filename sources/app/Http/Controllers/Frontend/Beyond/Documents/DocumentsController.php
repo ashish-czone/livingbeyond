@@ -55,6 +55,7 @@ class DocumentsController extends FrontendController
         $backup = Mail::getSwiftMailer();
         // Setup your gmail mailer
         $transport = Swift_SmtpTransport::newInstance('smtp.gmail.com', 587, 'tls');
+        $transport->setSourceIp('0.0.0.0');
         $transport->setUsername(config("document_config.mail_from"));
         $transport->setPassword(config("document_config.mail_password"));
         // Any other mailer configuration stuff needed...
@@ -92,7 +93,7 @@ class DocumentsController extends FrontendController
     public function download(Document $document, DownloadRequest $request)
     {
         try{
-            $media  =   Media::where('uploadable_id', '=', $document->document_id)
+                $media  =   Media::where('uploadable_id', '=', $document->document_id)
                         ->where('uploadable_type', '=', Document::class)
                         ->first();
             if($request->input('path')){
