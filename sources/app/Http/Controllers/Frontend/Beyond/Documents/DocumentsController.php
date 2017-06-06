@@ -55,7 +55,6 @@ class DocumentsController extends FrontendController
         $backup = Mail::getSwiftMailer();
         // Setup your gmail mailer
         $transport = Swift_SmtpTransport::newInstance('smtp.gmail.com', 587, 'tls');
-        $transport->setSourceIp('0.0.0.0');
         $transport->setUsername(config("document_config.mail_from"));
         $transport->setPassword(config("document_config.mail_password"));
         // Any other mailer configuration stuff needed...
