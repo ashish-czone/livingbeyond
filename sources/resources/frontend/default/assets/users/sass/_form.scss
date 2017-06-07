@@ -365,22 +365,25 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 .btn-adddetail-radius{border-radius:5px !important; margin-left:15px;}
 .my-finance{
   .nopadding{padding: 0px;}
-  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;}
+  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;
+    margin-bottom:15px;}
 }
 @media only screen and (min-width: 320px) and (max-width:767px) {
   .my-finance{
-    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px; margin-top: 15px;float: right;}
+    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px;float: right;}
     .finance-top{margin-top: 15px;}
   }
 
 }
 .user-detail{
   .nopadding{padding: 0px;}
-  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;}
+  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;
+    margin-bottom: 15px;
+  }
 }
 @media only screen and (min-width: 320px) and (max-width:767px) {
   .user-detail{
-    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px; margin-top: 15px;float: right;}
+    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px; float: right;}
   }
 
 }
@@ -651,3 +654,9 @@ table th {
 
 .disclaimer{text-align: left;}
 .epilogue-copyright{text-align: left; padding-bottom: 25px;}
+
+/*
+::-webkit-scrollbar {
+  display: none;
+}*/
+

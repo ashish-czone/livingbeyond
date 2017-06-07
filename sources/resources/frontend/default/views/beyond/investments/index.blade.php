@@ -132,7 +132,16 @@
                                 <div class="form-group my-finance">
                                     <label v-if="ind=='0'" class="control-label col-xs-12 col-sm-12 col-md-3" for="file-title">File Title</label>
                                     <div class="col-xm-12 col-sm-12 col-md-9" v-bind:class="[ind?'col-md-offset-3':'']">
-                                        <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
+
+                                        <div class="col-xs-6 col-sm-4 col-md-3 nopadding">
+                                         <span class="input-group-btn" v-if="ind=='0'">
+                                          <button title="Add File" type="button" @click="add_file()" class="btn btn-default btn-block btn-adddetail-radius">
+                                              Add <i class="fa fa-plus"></i>
+                                          </button>
+                                         </span>
+                                        </div>
+
+                                        <div class="col-xs-12 col-sm-12 col-md-12 nopadding">
                                             <div class="input-group">
                                                 <input type="text" class="form-control" v-model="file_titles[ind].title" id="file-title" placeholder="File Title:">
                                                 <input @change="onFileChange($event, ind)" type="file" class="file">
@@ -151,13 +160,6 @@
                                               </span>
 
                                             </div>
-                                        </div>
-                                        <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
-                                         <span class="input-group-btn" v-if="ind=='0'">
-                                          <button title="Add File" type="button" @click="add_file()" class="btn btn-default btn-adddetail-radius">
-                                              <i class="fa fa-plus"></i>
-                                          </button>
-                                         </span>
                                         </div>
 
                                         <div v-if="file_titles[ind].image" class="col-xs-12 col-sm-12 col-md-12 nopadding img-top">
