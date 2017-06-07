@@ -1497,7 +1497,7 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>{{@if($invest->other->date_of_maturity)date_format(date_create($invest->other->date_of_maturity), $date_format)}}@endif</td>
+        <td>@if($invest->other->date_of_maturity){{date_format(date_create($invest->other->date_of_maturity), $date_format)}}@endif</td>
     </tr>
     <!------files----->
     @foreach($invest->documents as $doc)
