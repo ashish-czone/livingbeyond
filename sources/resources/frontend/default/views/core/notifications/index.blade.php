@@ -29,7 +29,7 @@
 
                     <td data-title="Notification">
                         <div v-if="notification.data.alias == 'subscription_activated'">
-                        Your subscription has been activated on @{{siteDateFormat(notification.data.subscription_activation)}} and will expire on @{{siteDateFormat(notification.data.subscription_expire)}}.
+                        Your subscription has been activated on @{{siteDateFormat(notification.data.subscription_activation)}} and will expire on @{{notification.data.subscription_expire}}.
                         </div>
 
                         <div v-else-if="notification.data.alias == 'subscription_activation_error'">
