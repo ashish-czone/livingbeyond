@@ -228,7 +228,7 @@
 
                                 <div class="col-md-offset-4 col-md-8 margin-top">
                                     <a id="onlyfordownload" href="#" @click="download" class="btn btn-default">Download</a>
-                                    <button class="btn btn-default" @click.prevent="previewShare">Mail</button>
+                                    <button class="btn btn-default" @click.prevent="mailIt">Mail</button>
                                     <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
                                 </div>
 

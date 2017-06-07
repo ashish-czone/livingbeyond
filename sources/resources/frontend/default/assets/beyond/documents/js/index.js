@@ -81,7 +81,8 @@ Vue.component('documents', {
                     //console.log('success: ', response);
                     if(response.body.success)
                     {
-                        var path = response.body.attachment.dirname+"/"+response.body.attachment.basename;
+                        //var path = response.body.attachment.dirname+"/"+response.body.attachment.basename;
+                        var path = response.body.attachment;
                         document.getElementById('my_iframe').src = url+"?path="+path;
                         this.clearProps();
                     }
@@ -93,7 +94,8 @@ Vue.component('documents', {
                     //console.log('fail: ', response);
                 });
             },
-            previewShare: function(){
+            mailIt: function(){
+                // method to mail document
                this.errors={};
                 var url = this.routeUrl(this.shareUrl, {DOCUMENT: this.document.document_id});
 

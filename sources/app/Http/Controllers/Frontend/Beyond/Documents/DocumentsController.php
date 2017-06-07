@@ -96,12 +96,13 @@ class DocumentsController extends FrontendController
                         ->where('uploadable_type', '=', Document::class)
                         ->first();
             if($request->input('path')){
-                return response()->download($request->input('path'));
+                //return response()->download($request->input('path'));
+                return response()->download(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$request->input('path')));
             }else{
                 $watermark = $request->input('watermark');
                 $attachment = $this->_documentService->addWatermarkToMedia($media->id, $watermark);
                 $attachment->encoded='';
-                return response()->json(['success' => 1,'attachment' => $attachment]);
+                return response()->json(['success' => 1,'attachment' => $attachment->dir.DIRECTORY_SEPARATOR.$attachment->basename]);
             }
         }catch (\Exception $exception){
             return response()->json(['success' => 0, 'message'  =>  ['Could not process this file.',$exception->getMessage()]]);

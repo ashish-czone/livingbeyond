@@ -187,6 +187,7 @@
                 }
             }
             $data->url  =   asset('storage'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$date.DIRECTORY_SEPARATOR.$data->basename);
+            $data->dir  =   $date;
 
             return $data;
         }
