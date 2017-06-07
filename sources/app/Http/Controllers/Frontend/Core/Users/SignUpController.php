@@ -40,7 +40,7 @@ class SignUpController extends FrontendController
         $request['created_at'] = date('Y-m-d H:i:s');
         $request['status'] = User::STATUS_PENDING;
 
-        $user = $this->_userService->addUeventser($request);
+        $user = $this->_userService->addUser($request);
 
         $code['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
         $code['email'] = $request['email'];
