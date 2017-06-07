@@ -35,7 +35,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command(NotifyNotLoggedInUsers::class, ['--force'])->daily();
+        $schedule->command(NotifyNotLoggedInUsers::class)->daily();
 
         $schedule->command(BirthdayReminder::class)->dailyAt("05:00");
 
