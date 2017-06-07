@@ -96,9 +96,6 @@ $tableHeaders   = array(
 
 @include('beyond.epilogues.epilogue_my_profile')
 
-
-
-
 @php
 
 $index=0;

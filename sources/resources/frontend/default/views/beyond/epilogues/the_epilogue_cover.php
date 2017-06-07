@@ -3,7 +3,7 @@
 <div class="epilogue-cover">
 
     <div class="epilogue-heading">
-        <img src="<?php echo asset('frontend/images/epilogue_heading.png') ?>" alt="The Epilogue"  width="350px">
+        <img src="<?php echo asset('frontend/images/epilogue_heading.png') ?>" alt="The Epilogue"  width="300px">
     </div>
 
     <div class="epilogue-description">
