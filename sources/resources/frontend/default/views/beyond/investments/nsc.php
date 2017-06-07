@@ -37,8 +37,6 @@
                 <div class="col-md-9">
                     <input type="text" v-model="model.nsc.issuing_institution_address" placeholder="Issuing Institution Address" class="form-control" id="sumassured">
                 </div>
-
-                <label class="control-label col-md-3"></label>
                 <div class="col-md-3 margin-top-city">
                     <input type="text" v-model="model.nsc.city" placeholder="City" class="form-control">
                 </div>
