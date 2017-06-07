@@ -482,11 +482,11 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>{{date_format(date_create($invest->fixed_deposit['booking_date']), $date_format)}}</td>
+        <td>@if($invest->fixed_deposit['booking_date']){{date_format(date_create($invest->fixed_deposit['booking_date']), $date_format)}}@endif</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>{{date_format(date_create($invest->fixed_deposit['maturity_date']), $date_format)}}</td>
+        <td>@if($invest->fixed_deposit['maturity_date']){{date_format(date_create($invest->fixed_deposit['maturity_date']), $date_format)}}@endif</td>
     </tr>
     <!-----------nominees-------->
     <tr>
@@ -602,11 +602,11 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>{{ date_format(date_create($invest->corporate_deposit->booking_date), $date_format) }}</td>
+        <td>@if($invest->corporate_deposit->booking_date){{ date_format(date_create($invest->corporate_deposit->booking_date), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>{{date_format(date_create($invest->corporate_deposit->maturity_date), $date_format)}}</td>
+        <td>@if($invest->corporate_deposit->maturity_date){{date_format(date_create($invest->corporate_deposit->maturity_date), $date_format)}}@endif</td>
     </tr>
 
     <!-----------nominees-------->
@@ -696,11 +696,11 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>{{ date_format(date_create($invest->bond_debenture->booking_date), $date_format) }}</td>
+        <td>@if($invest->bond_debenture->booking_date){{ date_format(date_create($invest->bond_debenture->booking_date), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>{{ date_format(date_create($invest->bond_debenture->maturity_date), $date_format) }}</td>
+        <td>@if($invest->bond_debenture->maturity_date){{ date_format(date_create($invest->bond_debenture->maturity_date), $date_format) }}@endif</td>
     </tr>
     <!-----------nominees-------->
     <tr>
@@ -750,11 +750,11 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>{{ date_format(date_create($invest->recurring_deposit->booking_date), $date_format) }}</td>
+        <td>@if($invest->recurring_deposit->booking_date){{ date_format(date_create($invest->recurring_deposit->booking_date), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>{{ date_format(date_create($invest->recurring_deposit->maturity_date), $date_format) }}</td>
+        <td>@if($invest->recurring_deposit->maturity_date){{ date_format(date_create($invest->recurring_deposit->maturity_date), $date_format) }}@endif</td>
     </tr>
 
     <!-----------nominees-------->
@@ -1079,7 +1079,7 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Giving Loan</th>
-        <td>{{date_format(date_create($invest->loan_given->date_of_giving_loan), $date_format) }}</td>
+        <td>@if($invest->loan_given->date_of_giving_loan){{date_format(date_create($invest->loan_given->date_of_giving_loan), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Rate of interest(%)</th>
@@ -1133,7 +1133,7 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Giving Loan</th>
-        <td>{{date_format(date_create($invest->loan_taken->date_of_loan_start), $date_format) }}</td>
+        <td>@if($invest->loan_taken->date_of_loan_start){{date_format(date_create($invest->loan_taken->date_of_loan_start), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Rate of interest(%)</th>
@@ -1200,7 +1200,7 @@ $ind=0
     </tr>
     <tr>
         <th>Policy Commencement Date</th>
-        <td>{{date_format(date_create($invest->insurance_product->policy_commencement_date), $date_format)}} </td>
+        <td>@if($invest->insurance_product->policy_commencement_date){{date_format(date_create($invest->insurance_product->policy_commencement_date), $date_format)}}@endif </td>
     </tr>
     <tr>
         <th>Sum Assured</th>
@@ -1312,7 +1312,7 @@ $ind=0
     <tr>
         <th>Date of Maturity</th>
         <td>
-            {{date_format(date_create($invest->nsc->date_of_maturity), $date_format)}}
+            @if($invest->nsc->date_of_maturity){{date_format(date_create($invest->nsc->date_of_maturity), $date_format)}}@endif
         </td>
     </tr>
     <tr>
@@ -1376,7 +1376,7 @@ $ind=0
     </tr>
     <tr>
         <th>As On Date</th>
-        <td>{{date_format(date_create($invest->nps->as_on_date), $date_format)}}</td>
+        <td>@if($invest->nps->as_on_date){{date_format(date_create($invest->nps->as_on_date), $date_format)}}@endif</td>
     </tr>
 
     <!-----------nominees-------->
@@ -1427,7 +1427,7 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Commencement of PF Membership</th>
-        <td>{{date_format(date_create($invest->pf->date_of_commencement_of_pf_membership), $date_format)}} </td>
+        <td>@if($invest->pf->date_of_commencement_of_pf_membership){{date_format(date_create($invest->pf->date_of_commencement_of_pf_membership), $date_format)}}@endif </td>
     </tr>
     <tr>
         <th>EPS Membership No.</th>
@@ -1443,7 +1443,7 @@ $ind=0
     </tr>
     <tr>
         <th>As On Date</th>
-        <td> {{date_format(date_create($invest->pf->as_on_date), $date_format)}}</td>
+        <td> @if($invest->pf->as_on_date){{date_format(date_create($invest->pf->as_on_date), $date_format)}}@endif</td>
     </tr>
     <!-----------nominees-------->
     <tr>
@@ -1497,7 +1497,7 @@ $ind=0
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>{{date_format(date_create($invest->other->date_of_maturity), $date_format)}}</td>
+        <td>{{@if($invest->other->date_of_maturity)date_format(date_create($invest->other->date_of_maturity), $date_format)}}@endif</td>
     </tr>
     <!------files----->
     @foreach($invest->documents as $doc)
