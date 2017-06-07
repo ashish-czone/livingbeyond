@@ -623,11 +623,11 @@ table th {
 .epilogue-heading{margin: auto;width: 100%; text-align: center;
   padding-top: 30px;
   //padding-top: 50px;
-  padding-bottom: 30px;}
+  padding-bottom: 25px;}
 .epilogue-description{width: 100%; text-align: center;
 
   p{
-    font-size: 21px; color: #000011;padding-bottom: 30px;
+    font-size: 21px; color: #000011;padding-bottom: 0px;
 
   }
 
@@ -638,11 +638,14 @@ table th {
   img {
     //border: 1px solid #ddd;
     padding: 25px;
+    padding-bottom: 15px;
+    //padding: 25px;
+
   }
 
   h5 { margin-top: 0px;
     //margin-top: 20px;
-    padding-bottom: 25px;
+    padding-bottom: 10px;
     //padding-bottom: 50px;
     a {
       color: #0561c1;
@@ -653,7 +656,7 @@ table th {
 }
 
 .disclaimer{text-align: left;}
-.epilogue-copyright{text-align: left; padding-bottom: 25px;}
+.epilogue-copyright{text-align: left; padding-bottom: 30px;}
 
 /*
 ::-webkit-scrollbar {
