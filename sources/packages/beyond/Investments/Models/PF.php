@@ -15,7 +15,7 @@ class PF extends Model
         $this->attributes['date_of_commencement_of_pf_membership'] =   trim($value)==""?NULL:$value;
     }
 
-    public function setAsOnDateAttribute($value)
+    public function setAsOnDateAttribute($value)epli
     {
         $this->attributes['as_on_date'] =   trim($value)==""?NULL:$value;
     }

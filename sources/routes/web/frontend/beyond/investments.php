@@ -14,8 +14,9 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
             Route::post('investments/delete/{investment_id}', ['as' => 'investments.delete', 'uses' => 'Beyond\Investments\InvestmentsController@destroy', 'middleware' => 'can:delete,'.\Beyond\Investments\Models\Investment::class.',investment_id']);
 
+            Route::get('investments/load/{investment_type}', ['as' => 'investments.load', 'uses' => 'Beyond\Investments\InvestmentsController@loadInvestmentsByType']);
+
         });
 
-            Route::get('investments/load/{investment_type}', ['as' => 'investments.load', 'uses' => 'Beyond\Investments\InvestmentsController@loadInvestmentsByType']);
 
     });
