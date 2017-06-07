@@ -124,7 +124,14 @@
                                                 <div class="form-group" v-for="(joint_account, index) in model.joint_account_holders">
 
                                                     <div class="col-md-8" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
-                                                        <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
+                                                        <div class="col-xs-6 col-sm-4 col-md-3 nopadding">
+                                                            <span class="input-group-btn" v-if="index=='0'">
+
+                                                        <button type="button" @click="addRow('joint_account_holders', {name: ''})" class="btn btn-default btn-block btn-adddetail-radius">Add <i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                    </span>
+                                                        </div>
+
+                                                        <div class="col-xs-12 col-sm-10 col-md-12 nopadding">
                                                             <div class="input-group">
                                                                 <input type="text" v-model="model.joint_account_holders[index].name" class="form-control form-add" placeholder="Joint Account Holders, if any">
                                                             <span class="input-group-btn">
@@ -133,12 +140,7 @@
                                                             </span>
                                                             </div>
                                                         </div>
-                                                        <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
-                                                            <span class="input-group-btn" v-if="index=='0'">
 
-                                                        <button type="button" @click="addRow('joint_account_holders', {name: ''})" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus" aria-hidden="true"></i></button>
-                                                    </span>
-                                                        </div>
                                                     </div>
                                                 </div>
 
@@ -151,7 +153,14 @@
                                                 <label class="control-label col-md-4" for="nomineeupdate">Nominee Updated</label>
                                             <div v-for="(nominee,index) in model.nominees" class="form-group">
                                                 <div class="col-md-8" v-bind:class="[index!='0' ? 'col-md-offset-4' : '']">
-                                                    <div class="col-xs-12 col-sm-10 col-md-10 nopadding">
+                                                    <div class="col-xs-6 col-sm-4 col-md-3 nopadding">
+                                                      <span class="input-group-btn" v-if="index=='0'">
+                                                        <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-block btn-adddetail-radius">
+                                                           Add <i class="fa fa-plus" aria-hidden="true"></i>
+                                                        </button>
+                                                    </span>
+                                                    </div>
+                                                    <div class="col-xs-12 col-sm-10 col-md-12 nopadding">
                                                         <div class="input-group">
                                                             <input type="text" v-model="model.nominees[index].name" class="form-control form-add" placeholder="Nominee Updated">
                                                         <span class="input-group-btn">
@@ -161,13 +170,7 @@
                                                         </span>
                                                         </div>
                                                     </div>
-                                                    <div class="col-xs-12 col-sm-2 col-md-2 nopadding">
-                                                      <span class="input-group-btn" v-if="index=='0'">
-                                                        <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-adddetail-radius">
-                                                            <i class="fa fa-plus" aria-hidden="true"></i>
-                                                        </button>
-                                                    </span>
-                                                    </div>
+
 
                                                 </div>
                                             </div>

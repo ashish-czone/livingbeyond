@@ -55,7 +55,14 @@
                                     <div class="col-xs-12 col-sm-12 col-md-9" v-bind:class="[index!='0' ? 'col-md-offset-3' : '']">
 
                                         <div class="row">
-                                            <div class="col-xs-12 col-sm-10 col-md-10">
+
+                                            <div class="col-xs-6 col-sm-4 col-md-3" v-if="index=='0'">
+                                                <button @click="add_child" type="button" class="btn btn-default btn-block btn-adddetail-radius">
+                                                   Add <i class="fa fa-plus" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+
+                                            <div class="col-xs-12 col-sm-12 col-md-12">
                                                 <div class="input-group">
                                                     <input type="text" v-model.trim="user.children[index].child" class="form-control form-add" placeholder="Child Name"/>
                                                     <span class="input-group-btn">
@@ -65,11 +72,7 @@
                                                      </span>
                                                 </div>
                                             </div>
-                                            <div class="col-xs-12 col-sm-2 col-md-2" v-if="index=='0'">
-                                                <button @click="add_child" type="button" class="btn btn-default btn-adddetail-radius">
-                                                    <i class="fa fa-plus" aria-hidden="true"></i>
-                                                </button>
-                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -130,12 +133,20 @@
                         <div class="row">
                             <div class="col-md-12"><div class="text-center"><h4 class="heading">Confidants Details</h4></div>
                                 <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
+                                   <div class="col-md-12 nopadding">
+                                        <div class="col-md-offset-2 col-xs-6 col-sm-4 col-md-3 ">
+                                                    <span class="input-group-btn" v-if="index=='0'">
+                                                <button @click="add_confidant" type="button" class="btn btn-default btn-block btn-adddetail-radius">Add <i class="fa fa-plus" aria-hidden="true"></i></button>
+                                            </span>
+                                        </div>
+                                   </div>
+
                                     <div class="form-group">
                                         <label class="control-label col-md-2" for="confname">Name</label>
                                         <div class="col-xs-12 col-sm-12 col-md-10">
                                             <div class="row">
 
-                                                    <div class="col-xs-12 col-sm-12 col-md-10">
+                                                    <div class="col-xs-12 col-sm-12 col-md-12">
                                                         <div class="input-group">
                                                             <input type="text" v-model.trim="user.confidants[index].name" class="form-control form-add" id="confname" placeholder="Name:"/>
                                                             <span class="input-group-btn">
@@ -145,11 +156,7 @@
 
                                                     </div>
 
-                                                <div class="col-xs-12 col-sm-2 col-md-2">
-                                                    <span class="input-group-btn" v-if="index=='0'">
-                                                <button @click="add_confidant" type="button" class="btn btn-default btn-adddetail-radius"><i class="fa fa-plus" aria-hidden="true"></i></button>
-                                            </span>
-                                                </div>
+
 
                                             </div>
                                         </div>

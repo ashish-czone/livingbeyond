@@ -365,22 +365,25 @@ section#login #documents-grid .table tbody>tr>td.vert-align{
 .btn-adddetail-radius{border-radius:5px !important; margin-left:15px;}
 .my-finance{
   .nopadding{padding: 0px;}
-  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;}
+  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;
+    margin-bottom:15px;}
 }
 @media only screen and (min-width: 320px) and (max-width:767px) {
   .my-finance{
-    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px; margin-top: 15px;float: right;}
+    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px;float: right;}
     .finance-top{margin-top: 15px;}
   }
 
 }
 .user-detail{
   .nopadding{padding: 0px;}
-  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;}
+  .btn.btn-default.btn-adddetail-radius{border-radius:5px !important; float:right!important;margin-right: 1px;
+    margin-bottom: 15px;
+  }
 }
 @media only screen and (min-width: 320px) and (max-width:767px) {
   .user-detail{
-    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px; margin-top: 15px;float: right;}
+    .btn-adddetail-radius{border-radius:5px !important; margin-left:0px; float: right;}
   }
 
 }
@@ -618,14 +621,13 @@ table th {
 .epilogue-cover{ background: url("../images/epilogue_pattern.jpg") repeat;}
 
 .epilogue-heading{margin: auto;width: 100%; text-align: center;
-  padding-top: 20px;
+  padding-top: 30px;
   //padding-top: 50px;
-  padding-bottom: 10px;
-}
+  padding-bottom: 30px;}
 .epilogue-description{width: 100%; text-align: center;
 
   p{
-    font-size: 20px; color: #000011;padding-bottom: 10px;
+    font-size: 21px; color: #000011;padding-bottom: 30px;
 
   }
 
@@ -636,13 +638,11 @@ table th {
   img {
     //border: 1px solid #ddd;
     padding: 25px;
-    padding-top: 10px;
-
   }
 
   h5 { margin-top: 0px;
     //margin-top: 20px;
-    padding-bottom: 15px;
+    padding-bottom: 25px;
     //padding-bottom: 50px;
     a {
       color: #0561c1;
@@ -653,4 +653,10 @@ table th {
 }
 
 .disclaimer{text-align: left;}
-.epilogue-copyright{text-align: left; padding-bottom: 10px;}
+.epilogue-copyright{text-align: left; padding-bottom: 25px;}
+
+/*
+::-webkit-scrollbar {
+  display: none;
+}*/
+
