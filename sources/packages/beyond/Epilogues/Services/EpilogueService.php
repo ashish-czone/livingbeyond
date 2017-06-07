@@ -54,18 +54,6 @@ class EpilogueService{
 
         $user   = User::findOrFail($userId);
 
-        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-                        ->firstOrFail();
-        if($epilogue)
-        {
-            if($epilogue->path && $epilogue->code)
-            {
-                $epilogue->processed    =   1;
-                $epilogue->save();
-                return $epilogue;
-            }
-        }
-
         $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
         $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
         $documentTypes      =   $this->_documentService->getDocumentTypes();
@@ -140,10 +128,21 @@ class EpilogueService{
 
         //-----zip
 
+        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
+            ->firstOrFail();
+        if($epilogue)
+       {
+           if($epilogue->path && $epilogue->code)
+           {
+               $epilogue->processed    =   1;
+               $epilogue->save();
+               return $epilogue;
+           }
+       }
+
         $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
-        $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
-                    ->save();
+        $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])->save();
 
 
         return $epilogue;
