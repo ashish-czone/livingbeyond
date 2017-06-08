@@ -89,7 +89,7 @@ class ProfileController extends FrontendController
             $request['created_by'] = \Auth::id();
             $thumbnailConfig = Config::get('users.thumbnails.profile');
             $request['file']   =  $request['imgfile'];
-            $mobj = is_numeric($request['media_id']) && $request['media_id'] ? $this->_mediaService->editMedia($request['media_id'], ['file'=>$request['imgfile']], $thumbnailConfig) : $this->_mediaService->addMedia($request, $thumbnailConfig);
+            $mobj = is_numeric($request['media_id']) && $request['media_id'] ? $this->_mediaService->editMedia($request['media_id'], $request, $thumbnailConfig) : $this->_mediaService->addMedia($request, $thumbnailConfig);
             $thumbnails = json_decode($mobj->thumbnails);
             session(['avatar' => $thumbnails->SMALL_IMAGE]);
         }
@@ -104,14 +104,16 @@ class ProfileController extends FrontendController
 
     public function deleteProfileImage(){
 
-        $request['uploadable_id'] = \Auth::id();
+        /*$request['uploadable_id'] = \Auth::id();
         $request['uploadable_type'] = User::class;
-        $request['collection'] = 'avatar';
+        $request['collection'] = 'avatar';*/
 
-        Media::where('uploadable_id', '=', \Auth::id())
+        $media  =   Media::where('uploadable_id', '=', \Auth::id())
                             ->where('uploadable_type', '=', User::class)
                             ->where('collection', '=', 'avatar')
-                            ->delete();
+                            ->first();
+
+        $this->_mediaService->deleteMedia($media->id);
 
         return response()->json(['success' => 1]);
     }

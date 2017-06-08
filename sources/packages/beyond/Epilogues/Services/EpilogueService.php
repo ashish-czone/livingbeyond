@@ -144,9 +144,7 @@ class EpilogueService{
 
         $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])->save();
 
-
         return $epilogue;
-
     }
 }
 
