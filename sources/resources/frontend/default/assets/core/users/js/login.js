@@ -23,6 +23,9 @@ Vue.component('login', {
             this.validationErrors={};
             this.$http.post(this.url, this.user).then( (response) => {
                 if(response.body.success){
+                    if(myapp != undefined){
+                        myapp.sendRegistrationToken();
+                    }
                     location.href = response.body.redirect_url;
                 }else{
                     if(response.status==422){
