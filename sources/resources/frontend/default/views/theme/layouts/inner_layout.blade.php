@@ -50,7 +50,8 @@
         </div>
     </div>
 </div>
-<div class="navbar-inverse side-collapse in mobile-nav">
+
+<div id="mob-nav" class="navbar-inverse side-collapse in mobile-nav">
 
     <button role="close-slide-menu" type="button " aria-label="Close" class="close"><span>×</span></button>
     <nav role="navigation" class="navbar-collapse">
@@ -67,7 +68,7 @@
                     </ul>
                 </li>
                 <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
-                <li><a href="{{ route('user.generate_epilogue') }}">My Epilogue</a></li>
+                <li><sidemenu epilogue-url="{{ route('user.generate_epilogue') }}"></sidemenu></li>
                 <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
         </ul>
     </nav>
@@ -80,8 +81,6 @@
 <div class="wrapper" style="margin-top: 69px;">
 @yield('content')
     <?php echo view("theme.elements.footer"); ?>
-
-
 </div>
 <!--<script src="<?php /*echo asset('frontend/js/jquery-1.11.1.min.js'); */?>"></script>
 <script src="<?php /*echo asset('frontend/js/bootstrap.min.js'); */?>"></script>
@@ -100,6 +99,11 @@
 </script>
 @yield('script')
 <script>
+
+    new Vue({
+        el: "#mob-nav"
+    });
+
     $(document).ready(function() {
         var sideslider = $('[data-toggle=collapse-side]');
         var sel = sideslider.attr('data-target');
