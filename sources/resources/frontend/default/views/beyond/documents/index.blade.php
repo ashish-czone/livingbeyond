@@ -192,7 +192,7 @@
                         </div>
                     </div>
 
-                    <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal document-e">
+                    <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal document-e hiden-overflow">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">

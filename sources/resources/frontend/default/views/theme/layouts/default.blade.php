@@ -50,6 +50,7 @@
         </div>
     </div>
 </div>
+
 <header>
     <?php echo view("theme.elements.navigation"); ?>
     <?php echo view("theme.elements.slider"); ?>
