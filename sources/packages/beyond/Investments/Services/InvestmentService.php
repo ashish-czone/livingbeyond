@@ -429,8 +429,6 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
             $this->saveNominee($data);
 
-
-
            $this->saveDocuments($data);
 
             $data = $this->getDataByInvestmentType($investment->investment_type)->where('investments.investment_id', $investment->investment_id)->first();
@@ -474,9 +472,10 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                 // for edit
                 foreach ($data['documents'] as $document)
                 {
-                    $doc    =   Document::findOrFail($document['document_id']);
+                    /*$doc    =   Document::findOrFail($document['document_id']);
                     $doc->fill($document);
-                    $doc->save();
+                    $doc->save();*/
+                    $this->_documentService->updateDocument($document['document_id'], $document);
                 }
             }
 

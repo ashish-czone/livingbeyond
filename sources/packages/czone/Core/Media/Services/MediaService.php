@@ -102,7 +102,10 @@ class MediaService{
         /*****
          *  SAURABH
          */
-        $filename   =   \Auth::id().'_'.time().'.'.$file->extension();
+        //$filename   =   \Auth::id().'_'.time().'.'.$file->extension();
+        //$path   =   $file->storeAs('uploads', $filename, 'public');
+
+        $filename   = isset($media['file_title']) && !empty(trim($media['file_title'])) ? $media['file_title'].'.'.time().'.'.$file->extension() : $media['created_by'].'.'.time().'.'.$file->extension();
         $path   =   $file->storeAs('uploads', $filename, 'public');
 
         /*****

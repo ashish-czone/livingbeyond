@@ -91,33 +91,6 @@
                     //->where('media.uploadable_type', '=', DB::raw("'".addslashes(Document::class)."'"));
         }
 
-        public function addDocument(array $data)
-        {
-            if(!empty($data['file']) && !$this->canUploadThisMedia($data['owner_id'], $data['file']))
-            {
-                return false;
-            }
-
-            if(!empty($data['file'])){
-                $document = Document::create($data);
-                $mediaData = [
-                    'file_title'        =>  $document->title,
-                    'uploadable_id'     => $document->document_id,
-                    'uploadable_type'   => Document::class,
-                    'collection'        => $document->type,
-                    'created_by'        => $document->created_by,
-                    'file'              => $data['file']
-                ];
-                $thumbnailConfig = Config::get('document_config.thumbnails');
-                $this->_mediaService->addMedia($mediaData, $thumbnailConfig);
-            }
-            $document = $this->getDocumentById($document->document_id);
-
-            $document->thumbnails = $document->thumbnails?json_decode($document->thumbnails):NULL;
-
-            return $document;
-        }// end of addDocument
-
         public function addWatermarkToMedia($media_id, $watermark)
         {
             $media = Media::findOrFail($media_id);
@@ -328,6 +301,33 @@
 
         }
 
+        public function addDocument(array $data)
+        {
+            if(!empty($data['file']) && !$this->canUploadThisMedia($data['owner_id'], $data['file']))
+            {
+                return false;
+            }
+
+            if(!empty($data['file'])){
+                $document = Document::create($data);
+                $mediaData = [
+                    'file_title'        => $document->title,
+                    'uploadable_id'     => $document->document_id,
+                    'uploadable_type'   => Document::class,
+                    'collection'        => $document->type,
+                    'created_by'        => $document->created_by,
+                    'file'              => $data['file']
+                ];
+                $thumbnailConfig = Config::get('document_config.thumbnails');
+                $this->_mediaService->addMedia($mediaData, $thumbnailConfig);
+            }
+            $document = $this->getDocumentById($document->document_id);
+
+            $document->thumbnails = $document->thumbnails?json_decode($document->thumbnails):NULL;
+
+            return $document;
+        }// end of addDocument
+
         public function updateDocument($document_id, array $updates)
         {
             if(!empty($updates['file']) && !$this->canUploadThisMedia(\Auth::id(), $updates['file']))
@@ -344,6 +344,8 @@
                 $this->_mediaService->editMedia(
                     $result->media_id,
                     [
+                        'created_by'        => $result->user,
+                        'file_title'        => $updates['title'],
                         'uploadable_id'     => $document_id,
                         'uploadable_type'   => Document::class,
                         'collection'        => $updates['type'],
@@ -353,12 +355,44 @@
                 );
 
                 unset($updates['file']);
+            }else{
+                // if user changes document title the file name will be rename
+                $document   =   Document::findOrFail($document_id);
+
+                if(!empty($updates['title']) && $updates['title']!=$document->title)
+                {
+                    $media  =   Media::findOrFail($result->media_id);
+                    $newName    =   $this->renameMedia($updates['title'], $media->file_path);
+                    // rename main file
+                    rename(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media->file_path), storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$newName));
+                    $media->file_path   =   $newName;
+
+                    //rename thumbnails
+                    if(!empty($media->thumbnails))
+                    {
+                        $media_thumbnails   =   json_decode($media->thumbnails, true);
+                        foreach ($thumbnailConfig as $key=>$dimensions)
+                        {
+                            $newName    =   $this->renameMedia($updates['title'], $media_thumbnails[$key]);
+                            rename(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$media_thumbnails[$key]), storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.$newName));
+                            $media_thumbnails[$key] =   $newName;
+                        }
+                        $media->thumbnails  =   json_encode($media_thumbnails);
+                    }
+
+
+                    $media->save();
+                }
             }
+
 
 
             Document::findOrFail($document_id)
                                 ->fill($updates)
                                 ->update();
+
+
+
 
             $result = $this->getDocumentById($document_id);
 
@@ -366,6 +400,20 @@
 
             return $result;
 
+        }
+
+        private function renameMedia($newTitle, $oldPath)
+        {
+            $path_array =   explode(DIRECTORY_SEPARATOR, $oldPath);
+            if(is_array($path_array))
+            {
+                $filename_array =   explode('.', $path_array[1]);
+                $filename_array[0]  =  $newTitle;
+
+                $path_array[1]  =   implode('.', $filename_array);
+            }
+
+            return implode(DIRECTORY_SEPARATOR, $path_array);
         }
 
         public function deleteDocument($document_id)

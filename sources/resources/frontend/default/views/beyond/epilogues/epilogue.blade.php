@@ -87,6 +87,8 @@ $tableHeaders   = array(
     ),
 );
 
+$investmentDatesOnly    =   array('date_of_maturity','maturity_date')
+
 ?>
 
 
@@ -445,9 +447,11 @@ $index=0
     <tr>
         <td><a href="#inv_<?php echo base64_encode($invest->investment_id) ?>">{{ $ind+=1 }}</a></td>
         @foreach($tableHeaders[$key] as $index=>$value)
-
-        <td>{{$invest[$index]}}</td>
-
+            @if(in_array($index,$investmentDatesOnly) && !empty($invest[$index]))
+                <td>{{date_format(date_create($invest[$index]), $date_format)}}</td>
+            @else
+                <td>{{$invest[$index]}}</td>
+            @endif
         @endforeach
     </tr>
     @endforeach
@@ -528,7 +532,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -617,7 +621,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -709,7 +713,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -800,7 +804,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -841,7 +845,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -913,7 +917,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1005,7 +1009,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1044,7 +1048,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1098,7 +1102,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1152,7 +1156,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1271,7 +1275,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1332,7 +1336,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1387,7 +1391,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1453,7 +1457,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1500,7 +1504,7 @@ $ind=0
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>{{$doc->title}}</td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
     <!--<tr>
         <th>File</th>
@@ -1553,7 +1557,7 @@ $ind=0
     <tr>
         <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $index+=1 }}</a></td>
         <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        <td>{{ $document->title }} </td>
+        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
        <!-- <td><?php
 /*
             $meta   =   json_decode($document->meta_data);
@@ -1587,7 +1591,7 @@ $index=0
         </tr>
         <tr>
             <th>Title</th>
-            <td>{{ $document->title }}</td>
+            <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
         </tr>
         <!--<tr>
             <th>Image</th>

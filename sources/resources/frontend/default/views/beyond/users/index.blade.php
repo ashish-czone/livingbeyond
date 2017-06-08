@@ -31,7 +31,7 @@
                                 <div class="text-center">
                                     <h4 class="heading">Specify Re-visit Interval</h4>
                                 </div>
-                                <div class="col-md-12">
+                                <div class="col-md-12 quarterly">
                                     <div class="form-group">
                                         <label v-for="(interval, index) in revisitIntervals" class="radio-inline" v-bind:for="'lbl'+index">
                                             <input type="radio" v-bind:value="index" v-model="user.revisit_interval" v-bind:id="'lbl'+index" />@{{ interval }}
@@ -133,7 +133,7 @@
                         <div class="row">
                             <div class="col-md-12"><div class="text-center"><h4 class="heading">Confidants Details</h4></div>
                                 <div v-for="(conf,index) in user.confidants" class="form-group multiple-form-bg">
-                                   <div class="col-md-12 nopadding">
+                                   <div class="col-xs-12 col-sm-12 col-md-12 nopadding">
                                         <div class="col-md-offset-2 col-xs-6 col-sm-4 col-md-3 ">
                                                     <span class="input-group-btn" v-if="index=='0'">
                                                 <button @click="add_confidant" type="button" class="btn btn-default btn-block btn-adddetail-radius">Add <i class="fa fa-plus" aria-hidden="true"></i></button>
