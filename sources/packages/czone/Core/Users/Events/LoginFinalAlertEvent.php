@@ -27,7 +27,7 @@ class LoginFinalAlertEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['sms', 'mail', 'database'];
+    protected $_channels = ['sms', 'mail', 'database', 'fcm'];
 
     protected $_templates = [
         'log' => '{user_name}[mob: {user_mobile}] not logged in for the last {duration} days'

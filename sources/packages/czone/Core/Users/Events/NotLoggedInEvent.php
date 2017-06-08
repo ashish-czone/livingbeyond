@@ -29,7 +29,7 @@ class NotLoggedInEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['database'];
+    protected $_channels = ['database', 'fcm'];
 
     protected $_templates = [
         'log' => '{User:name} not logged in for the last {Event.duration} days'
