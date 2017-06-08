@@ -56,7 +56,7 @@
                 <label v-if="index=='0'" class="control-label col-md-3" for="nominee-update">Nominee Updated</label>
                 <div class="col-xs-12 col-sm-12 col-md-9" v-bind:class="[index?'col-md-offset-3':'']">
 
-                    <div class="col-xs-12 col-sm-4 col-md-3 nopadding">
+                    <div class="col-xs-6 col-sm-4 col-md-3 nopadding">
                         <span class="input-group-btn" v-if="index=='0'">
                     <button type="button" @click="addRow('nominees', {name: ''})" class="btn btn-default btn-block btn-adddetail-radius" >Add <i class="fa fa-plus"></i></button>
                 </span>

@@ -274,7 +274,8 @@ section#login .Remember-margin-left{ margin-left:10px;}
 .modal-container {
   max-width: 900px;
   margin: 0px auto;
-  padding: 30px 30px 30px 30px;
+  padding: 15px;
+  //padding: 30px 30px 30px 30px;
   background-color: #fff;
   border-radius: 5px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
@@ -295,7 +296,7 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 .modal-body {
-  margin: 0px 15px 0px 15px;height:500px; overflow: auto;border:1px solid #E0E0E0;padding: 30px 15px;
+  margin: 0px 15px 0px 15px; height:500px; overflow: auto; border:1px solid #E0E0E0; padding: 30px 15px;
 }
 
 .modal-default-button {
@@ -663,3 +664,19 @@ table th {
   display: none;
 }*/
 
+@media only screen and (min-width:320px) and (max-width:767px) {
+
+  .my-finance {
+
+    .quarterly {
+
+      .radio-inline {
+
+        &:last-child {
+          margin-left: 0px;
+
+        }
+      }
+    }
+  }
+}

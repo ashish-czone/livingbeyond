@@ -127,11 +127,12 @@
                         </div>
 
                         <!-----------   FILES   ----------->
-                        <div v-if="model.investment_type!=''">
-                            <div v-for="(title,ind) in file_titles">
+
+                        <div v-if="model.investment_type!=''" class="col-md-12">
+                            <div v-for="(title,ind) in file_titles" class="row">
                                 <div class="form-group my-finance">
                                     <label v-if="ind=='0'" class="control-label col-xs-12 col-sm-12 col-md-3" for="file-title">File Title</label>
-                                    <div class="col-xm-12 col-sm-12 col-md-9" v-bind:class="[ind?'col-md-offset-3':'']">
+                                    <div class="col-xs-12 col-sm-12 col-md-9" v-bind:class="[ind?'col-md-offset-3':'']">
 
                                         <div class="col-xs-6 col-sm-4 col-md-3 nopadding">
                                          <span class="input-group-btn" v-if="ind=='0'">
@@ -140,6 +141,7 @@
                                           </button>
                                          </span>
                                         </div>
+
 
                                         <div class="col-xs-12 col-sm-12 col-md-12 nopadding">
                                             <div class="input-group">
