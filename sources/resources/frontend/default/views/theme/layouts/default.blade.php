@@ -32,14 +32,6 @@
     </div>
 </div>
 
-<div class="flash-message">
-    <div class="flash-message-detail">
-        <div id="globalmsg">
-            <flash-message></flash-message>
-        </div>
-    </div>
-</div>
-
 <div class="pre-loader">
     <div class="load-con">
         <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" class="animated fadeInDown" alt="">
@@ -50,6 +42,30 @@
         </div>
     </div>
 </div>
+
+<div id="mob-nav" class="navbar-inverse side-collapse in mobile-nav">
+
+    <button role="close-slide-menu" type="button " aria-label="Close" class="close"><span>×</span></button>
+    <nav role="navigation" class="navbar-collapse">
+        <ul class="nav navbar-nav">
+            <!-- <li><a href="<?php echo route('login'); ?>">User Login</a></li>-->
+            <!-- <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>-->
+            <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
+            <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
+            <li>The Finclosure
+                <ul class="nav navbar-nav">
+                    <li><a href="<?php echo route('finclosure.index'); ?>">Holding Accounts</a></li>
+                    <li><a href="<?php echo route('consultant.index'); ?>">Service Providers Personnel</a></li>
+                    <li><a href="<?php echo route('investments.index'); ?>">My Finances</a></li>
+                </ul>
+            </li>
+            <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
+            <li><sidemenu epilogue-url="{{ route('user.generate_epilogue') }}"></sidemenu></li>
+            <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
+        </ul>
+    </nav>
+</div>
+
 <header>
     <?php echo view("theme.elements.navigation"); ?>
     <?php echo view("theme.elements.slider"); ?>
@@ -78,6 +94,38 @@
         appMaster.preLoader();
     });
 </script>-->
+
+<script>
+
+    new Vue({
+        el: "#mob-nav"
+    });
+
+    $(document).ready(function() {
+        var sideslider = $('[data-toggle=collapse-side]');
+        var sel = sideslider.attr('data-target');
+        var sel2 = sideslider.attr('data-target-2');
+
+        var toggleSlideMenu = function (event) {
+            $(sel).toggleClass('in');
+            $(sel2).toggleClass('out');
+        };
+        sideslider.click(toggleSlideMenu);
+        $('[role="close-slide-menu"]').click(toggleSlideMenu);
+
+
+
+    });
+    $(document).on('click', '.browse', function(){
+        var file = $(this).parent().parent().parent().find('.file');
+        file.trigger('click');
+    });
+
+    $(document).on('change', '.file', function(){
+        $(this).parent().find('.choose').val($(this).val().replace(/C:\\fakepath\\/i, ''));
+    });
+
+</script>
 </body>
 
 </html>

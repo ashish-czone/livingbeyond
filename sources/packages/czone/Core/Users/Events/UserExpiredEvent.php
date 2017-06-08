@@ -26,7 +26,7 @@ class UserExpiredEvent extends AbstractEvent
      * Channels notification to send
      * @var
      */
-    protected $_channels = ['sms','mail', 'database'];
+    protected $_channels = ['sms','mail', 'database', 'fcm'];
 
     protected $_templates = [
         'log' => '{User:name} not logged in for the last {Event.duration} days'

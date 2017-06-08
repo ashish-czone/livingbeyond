@@ -50,6 +50,7 @@
         </div>
     </div>
 </div>
+
 <div id="mob-nav" class="navbar-inverse side-collapse in mobile-nav">
 
     <button role="close-slide-menu" type="button " aria-label="Close" class="close"><span>×</span></button>
@@ -80,8 +81,6 @@
 <div class="wrapper" style="margin-top: 69px;">
 @yield('content')
     <?php echo view("theme.elements.footer"); ?>
-
-
 </div>
 <!--<script src="<?php /*echo asset('frontend/js/jquery-1.11.1.min.js'); */?>"></script>
 <script src="<?php /*echo asset('frontend/js/bootstrap.min.js'); */?>"></script>

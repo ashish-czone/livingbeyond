@@ -10,7 +10,7 @@ class SubscriptionActivationErrorEvent extends AbstractEvent
     protected $_users;
     protected $_data;
 
-    protected $_channels = ['mail', 'database'];
+    protected $_channels = ['mail', 'database', 'fcm'];
 
     public function __construct($users, array $data)
     {
