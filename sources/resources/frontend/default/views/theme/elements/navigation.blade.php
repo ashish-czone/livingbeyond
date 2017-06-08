@@ -43,7 +43,7 @@ $user   =   \Auth::user();
                 <a class="navbar-brand" href="<?php echo route('home'); ?>">
                     <img src="<?php echo asset('frontend/images/freeze/logo.png');?>" alt="" class="logo">
                 </a>
-              <!-- <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+              <!--<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
                     <span class="fa fa-bars fa-lg"></span>
                 </button>-->
             </div>

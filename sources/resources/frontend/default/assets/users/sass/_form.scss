@@ -129,6 +129,12 @@ a{color:#f79036;
 
 .inner-layout-style{ background:#fff; /*background:#F2F5E5;*/ overflow-x: hidden;}
 .form-background{border: 1px solid #E0E0E0;background:#FBFBFB; /*background: rgba(217, 225, 182, 0.13)*/ padding: 20px 20px 20px 20px;}
+@media only screen and (min-width: 320px) and (max-width: 767px){
+  .form-background{
+    padding: 20px 0px;
+  }
+
+}
 
 .padding-fieldset{padding:20px 40px 40px 40px;}
 @media only screen and (max-width:767px){
@@ -156,7 +162,7 @@ section#login .btn.btn-default.cancle-button{ background:#666666;margin-left:10p
 @media only screen and (max-width:350px){
   section#login .btn.btn-default.cancle-button{
     margin-left: 0px;
-    margin-top: 10px;
+    //margin-top: 10px;
   }
 
 }
@@ -664,7 +670,7 @@ table th {
   display: none;
 }*/
 
-@media only screen and (min-width:320px) and (max-width:767px) {
+/*@media only screen and (min-width:320px) and (max-width:767px) {
 
   .my-finance {
 
@@ -672,11 +678,65 @@ table th {
 
       .radio-inline {
 
-        &:last-child {
+        &:nth-of-type(3) {
           margin-left: 0px;
+
+        }
+        &:nth-of-type(4) {
+          margin-left: 10px;
 
         }
       }
     }
   }
+}*/
+
+@media only screen and (min-width:320px) and (max-width:480px) {
+  .custom-input-group.input-group .input-group-btn {
+    width:55%;
+    display:block;
+    margin-bottom:5px;
+
+    .btn{padding:5px 13px;}
+
+
+  }
+  .custom-input-group.input-group .input-group-btn .btn {
+    width: 75%;
+  }
+  .custom-input-group.input-group .input-group-btn .btn:last-child {
+    border-radius:0 4px 4px 0
+  }
+  .custom-input-group {
+    display: block
+  }
+  .custom-input-group.input-group  .input-group-addon {
+    clear: both;
+    display: block;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .custom-input-group.input-group .input-group-addon + .form-control {
+    border-radius: 4px;
+    margin-bottom: 5px;
+  }
+
+  .custom-input-group{
+    .form-control{ width: 50%;}
+  }
 }
+
+.hiden-overflow{
+  overflow: hidden;
+}
+
+@media only screen and (min-width: 320px) and (max-width:480px) {
+
+  .finance {
+    .btn.btn-default.cancle-button {
+      margin-top: 0px!important;
+    }
+  }
+}
+

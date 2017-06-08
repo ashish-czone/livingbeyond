@@ -1,6 +1,6 @@
 <fieldset>
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 nopadding">
             <!------ SELECT WITH OTHER ------->
             <div class="form-group">
                 <label class="control-label col-md-3" for="bank">Name of Issuer Bank</label>

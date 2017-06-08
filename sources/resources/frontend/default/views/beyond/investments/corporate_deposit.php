@@ -1,6 +1,6 @@
 <fieldset>
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 nopadding">
             <!----------  MODES   ---------->
             <div class="form-group">
                 <label class="control-label col-md-3">Mode</label>
