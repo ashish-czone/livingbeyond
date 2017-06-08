@@ -87,6 +87,8 @@ $tableHeaders   = array(
     ),
 );
 
+$investmentDatesOnly    =   array('date_of_maturity','maturity_date')
+
 ?>
 
 
@@ -445,9 +447,11 @@ $index=0
     <tr>
         <td><a href="#inv_<?php echo base64_encode($invest->investment_id) ?>">{{ $ind+=1 }}</a></td>
         @foreach($tableHeaders[$key] as $index=>$value)
-
-        <td>{{$invest[$index]}}</td>
-
+            @if(in_array($index,$investmentDatesOnly) && !empty($invest[$index]))
+                <td>{{date_format(date_create($invest[$index]), $date_format)}}</td>
+            @else
+                <td>{{$invest[$index]}}</td>
+            @endif
         @endforeach
     </tr>
     @endforeach
