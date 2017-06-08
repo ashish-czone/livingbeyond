@@ -34,12 +34,15 @@ class EpilogueService{
     public function registerLinkToGenerateEpilogueOfUser($userId)
     {
         $user   = User::findOrFail($userId);
-        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-            ->first();
+        $epilogue   =   Epilogue::where('user_id', '=', $user->id)->first();
         if($epilogue)
         {
-            $epilogue->processed    =   0;
-            $epilogue->save();
+            if($epilogue->processed ==  1)
+            {
+                $epilogue->processed    =   0;
+                $epilogue->save();
+            }
+
             return $epilogue;
         }
 
