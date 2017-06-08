@@ -40,7 +40,7 @@
 <div class="row">
     <div class="col-md-12">
 
-            <p class="all-right">&copy; 2017 - Owned & maintained by FINACUMEN CONSULTANTS PVT LTD</p>
+            <p class="all-right">&copy; {{date('Y')}} - Owned & maintained by FINACUMEN CONSULTANTS PVT LTD</p>
 
     </div>
 </div>
