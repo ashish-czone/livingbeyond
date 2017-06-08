@@ -47,6 +47,9 @@ class SendEpilogues extends Command
                                 ->get();
         foreach ($requests as $req)
         {
+            $req->start_at  =   new \DateTime();
+            $req->save();
+
             $user   =   User::findOrFail($req->user_id);
             $epilouge   =   $this->_epilogueService->generateEpilogueOfUser((int)$req->user_id);
                     Mail::send('beyond.epilogues.epilogue_mail', ['download_link'=>route('user.download_epilogue', $epilouge->code), 'user_name'=>$user->name, 'avail_till'=>date('d/m/Y', strtotime('+90 day'))], function ($message) use ($user) {
@@ -54,6 +57,8 @@ class SendEpilogues extends Command
                        ->subject('THE EPILOGUE FOR '.$user->name);
                });
 
+            $req->end_at  =   new \DateTime();
+            $req->save();
         }
     }
 }
