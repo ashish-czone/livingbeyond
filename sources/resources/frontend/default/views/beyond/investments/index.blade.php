@@ -59,11 +59,11 @@
                 <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
                 <div slot="body">
 
-                    <form v-if="modalTitle!='Delete My Finance'" class="form-horizontal" @submit.prevent="saveInvestment(model.investment_id)">
+                    <form v-if="modalTitle!='Delete My Finance'" class="form-horizontal hiden-overflow" @submit.prevent="saveInvestment(model.investment_id)">
                         <validation-errors :messages="validationErrors"></validation-errors>
 
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-12 nopadding">
                                 <div class="form-group">
                                     <label class="control-label col-md-3" for="investment">
                                         My Finance Type
@@ -128,7 +128,7 @@
 
                         <!-----------   FILES   ----------->
 
-                        <div v-if="model.investment_type!=''" class="col-md-12">
+                        <div v-if="model.investment_type!=''" class="col-md-12 nopadding">
                             <div v-for="(title,ind) in file_titles" class="row">
                                 <div class="form-group my-finance">
                                     <label v-if="ind=='0'" class="control-label col-xs-12 col-sm-12 col-md-3" for="file-title">File Title</label>
@@ -144,7 +144,8 @@
 
 
                                         <div class="col-xs-12 col-sm-12 col-md-12 nopadding">
-                                            <div class="input-group">
+                                            <div class="input-group custom-input-group">
+
                                                 <input type="text" class="form-control" v-model="file_titles[ind].title" id="file-title" placeholder="File Title:">
                                                 <input @change="onFileChange($event, ind)" type="file" class="file">
 
@@ -239,16 +240,20 @@
 
                         <!-----------------NOTES-------------->
                         <div class="form-group" v-if="model.investment_type!=''">
+                            <div class="row">
                             <label class="control-label col-md-3" for="notes">Notes</label>
                             <div class="col-md-9">
                                 <input type="text" class="form-control" v-model="model.notes" id="notes" placeholder="Notes">
                             </div>
+                            </div>
                         </div>
                         <!-----------------END NOTES-------------->
-                        <div class="col-md-offset-3 col-md-4">
-                            <div class="form-group margin-top">
-                                <button type="submit" v-if="model.investment_type!=''" class="btn btn-default">Submit</button>
-                                <button type="button" @click="showModal=false; reset()" class="btn btn-default cancle-button">Cancel</button>
+                        <div class="row">
+                            <div class="col-md-offset-3 col-md-4 finance">
+                                <div class="form-group margin-top">
+                                    <button type="submit" v-if="model.investment_type!=''" class="btn btn-default">Submit</button>
+                                    <button type="button" @click="showModal=false; reset()" class="btn btn-default cancle-button">Cancel</button>
+                                </div>
                             </div>
                         </div>
 

@@ -1,6 +1,6 @@
 <fieldset>
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12 nopadding">
             <div class="form-group">
                 <label class="control-label col-md-3" for="nameoftheinsuranceco">Name of the Insurance Co.</label>
                 <div class="col-md-9">
