@@ -34,8 +34,9 @@ class EpilogueService{
     public function registerLinkToGenerateEpilogueOfUser($userId)
     {
         $user   = User::findOrFail($userId);
-        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-                                ->groupBy('user_id')
+        $epilogue   =   Epilogue::select('epilogue_id','user_id','processed')
+                                ->where('user_id', '=', $user->id)
+                                ->groupBy('epilogue_id','user_id','processed', 'created_at', 'updated_at')
                                 ->havingRaw('MAX(created_at)')
                                 ->orderBy('updated_at', 'desc')
                                 ->first();
