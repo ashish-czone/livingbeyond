@@ -103,7 +103,7 @@ class EpilogueService{
 
         $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
 
-        $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
+        $file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
 
