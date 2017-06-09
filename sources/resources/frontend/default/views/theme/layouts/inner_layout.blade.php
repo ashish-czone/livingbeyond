@@ -53,8 +53,9 @@
 
 <div id="mob-nav" class="navbar-inverse side-collapse in mobile-nav">
 
-    <button role="close-slide-menu" type="button " aria-label="Close" class="close"><span>×</span></button>
+
     <nav role="navigation" class="navbar-collapse">
+        <button role="close-slide-menu" type="button " aria-label="Close" class="close"><span>×</span></button>
         <ul class="nav navbar-nav">
                 <!-- <li><a href="<?php echo route('login'); ?>">User Login</a></li>-->
                 <!-- <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>-->
