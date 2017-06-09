@@ -12,11 +12,6 @@
         <h1><small>Payment</small></h1>
 {{--do not use Form::open because we don't want the hidden token field --}}
 
-                    {{ Form::hidden('Orderid', $order->getOrderId()) }}
-                    {{ Form::hidden('Amount', $order->getAmount()) }}
-                    {{ Form::hidden('Description', $order->getDescription()) }}
-                    {{ Form::hidden('Redirecturl', route('payment.redirectUrl')) }}
-
                     <form  method="post" action="{{route('payment.postForm')}}" name="frmTransaction" id="frmTransaction" >
                         <table width="600" cellpadding="2" cellspacing="2" border="0">
                             <tr>
