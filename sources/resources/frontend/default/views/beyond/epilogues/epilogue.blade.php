@@ -18,7 +18,7 @@ if(!function_exists('findNReturn'))
             {
                 if($find[$key]==$val)
                 {
-                    return $need_val2!=''?$find[$need_val1].' - '.$find[$need_val2]:$find[$need_val1] ;
+                    return !empty($need_val2)?$find[$need_val1].' - '.$find[$need_val2]:$find[$need_val1] ;
                 }
             }
         }
