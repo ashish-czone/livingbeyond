@@ -73,9 +73,8 @@ class ProfileController extends FrontendController
             else{
                unset($request['password']);
             }
-
         //---code to remove profile pic
-        if(empty($request['profile_pic']))
+        if(empty($request['profile_pic']) && !is_null($user->media()->first()))
         {
             $this->deleteProfileImage();
             session(['avatar' => 'uploads/default.png']);
