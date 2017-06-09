@@ -105,7 +105,10 @@ class EpilogueService{
 
         $file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.pdf';
 
+        echo 'Starting to create PDF...'.$file.' Time:'.date('H:i:s');
+
         $pdf = App::make('dompdf.wrapper');
+
 
         @$pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
             ->setPaper('a4', 'landscape')
@@ -115,6 +118,7 @@ class EpilogueService{
         //-----zip
         $zip    =   new Zipper();
         $epilogue_title =   $user->name.'_Epilogue.zip';
+        echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
         try{
 
             $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);

@@ -9,6 +9,7 @@
                         echo view('core.users.side_menu');
                         //--
                         ?>
+                    <div class="col-md-9">
         <h1><small>Payment</small></h1>
 {{--do not use Form::open because we don't want the hidden token field --}}
 
@@ -188,5 +189,6 @@
                         </div>
                 </div>
         </section>
+</div>
 
 @stop
