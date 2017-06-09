@@ -105,12 +105,15 @@ class EpilogueService{
 
         $file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.pdf';
 
-        echo 'Starting to create PDF...'.$file.' Time:'.date('H:i:s');
+        echo 'Starting to generate HTML... Time:'.date('H:i:s');
 
         $pdf = App::make('dompdf.wrapper');
 
+        $html = View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
 
-        @$pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
+        echo 'Starting to create pdf...'.$file.' Time:'.date('H:i:s');
+
+        @$pdf->loadHTML($html)
             ->setPaper('a4', 'landscape')
             ->save($file);
 
@@ -138,6 +141,8 @@ class EpilogueService{
 
         //-----zip
 
+        echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
+
         $query  =   $this->getLatestRecordBaseQuery();
         $epilogue   =   $query->where('user_id', '=', $user->id)->first();
 
@@ -153,7 +158,9 @@ class EpilogueService{
 
         $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
-        $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])->save();
+        $epilogue
+            ->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
+            ->save();
 
         return $epilogue;
     }
