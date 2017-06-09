@@ -41,7 +41,7 @@
                                 <td class="fieldName" width="50%"><span class="error">*</span> Sale Amount</td>
                                 <td  align="left" width="50%"> <input name="amount" type="text" value="<?php echo  rand(100,999);?>" /> <select name="currency" >
                                         <option value="INR">INR</option>
-
+`
                                     </select></td>
                             </tr>
                             <tr>
