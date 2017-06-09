@@ -60,7 +60,7 @@
 
 
             <!--POPUP CODE START---->
-            <div class="col-md-9">
+            <div class="modal-center">
                 <modal v-if="showModal" v-on:closepopup="showModal=false">
 
                     <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
