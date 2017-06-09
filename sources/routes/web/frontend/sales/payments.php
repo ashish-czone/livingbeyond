@@ -4,6 +4,9 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     Route::group(['middleware' => ['auth', 'shareDocument']], function () {
 
         Route::get('payment', ['as' => 'payment.url', 'uses' => 'Sales\Orders\PaymentController@displayForm']);
+        Route::get('payment/postForm', ['as' => 'payment.postForm', 'uses' => 'Sales\Orders\PaymentController@postForm']);
+        Route::get('payment/response', ['as' => 'payment.response', 'uses' => 'Sales\Orders\PaymentController@response']);
+        Route::get('payment/confirmation', ['as' => 'payment.confirmation', 'uses' => 'Sales\Orders\PaymentController@confirmation']);
 
         Route::get('payment/redirect', ['as' => 'payment.redirectUrl', 'uses' => 'Sales\Orders\PaymentController@callback']);
     });

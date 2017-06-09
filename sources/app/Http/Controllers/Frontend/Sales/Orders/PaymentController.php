@@ -27,11 +27,26 @@ class PaymentController extends FrontendController
         $this->_userService = $userService;
     }
 
+    //pay.php
     public function displayForm($orderId){
         $order = Order::find($orderId);
         $this->_gateway->setOrder($order);
 
         return view('sales.orders.payment_form', compact('order'));
+    }
+
+    //post.php
+    public function postForm(){
+        return view('sales.orders.payment_postform');
+    }
+
+    //response.php
+    public function response(){
+        return view('sales.orders.payment_response');
+    }
+
+    public function confirmation(){
+        return view('sales.orders.payment_confirmation');
     }
 
     public function payment(){
