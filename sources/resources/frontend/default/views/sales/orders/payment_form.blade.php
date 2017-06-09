@@ -50,7 +50,7 @@
                             </tr>
                             <tr>
                                 <td class="fieldName"><span class="error">*</span> Return Url</td>
-                                <td align="left"><input name="return_url" type="text" size="60" value="http://127.0.0.1/hdfcpg/response.php" /></td>
+                                <td align="left"><input name="return_url" type="text" size="60" value="{{route('payment.response')}}" /></td>
                             </tr>
                             <tr>
                                 <td class="fieldName"><span class="error">*</span> Mode</td>
