@@ -236,7 +236,7 @@ header .navbar-default.scrolled ul.navbar-nav {
 }
 section#about {
   position: relative;
-  border-top: 1px solid #f6f6f6;
+  //border-top: 1px solid #f6f6f6;
 }
 section#about .about-item {
   text-align: center;
@@ -1368,6 +1368,7 @@ form .form-control:focus {
   margin: auto;}
 
 section#why-finclosure{margin-top: 0px;
+  border-bottom: 1px solid #f6f6f6;
 
 p{line-height: 25px;text-align: justify;
   /*column-count: 2;

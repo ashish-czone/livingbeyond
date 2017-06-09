@@ -78,7 +78,7 @@
     <?php echo view("theme.elements.navigation"); ?>
 </header>
 
-<div class="wrapper" style="margin-top: 69px;">
+<div class="wrapper">
 @yield('content')
     <?php echo view("theme.elements.footer"); ?>
 </div>
