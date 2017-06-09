@@ -31,15 +31,19 @@ class EpilogueService{
         $this->_beyondUserService   =   $beyondUserService;
     }
 
+    public function getLatestRecordBaseQuery()
+    {
+        return Epilogue::select('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at','created_at', 'updated_at')
+            ->groupBy('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at', 'created_at', 'updated_at')
+            ->havingRaw('MAX(created_at)')
+            ->orderBy('updated_at', 'desc');
+    }
+
     public function registerLinkToGenerateEpilogueOfUser($userId)
     {
         $user   = User::findOrFail($userId);
-        $epilogue   =   Epilogue::select('epilogue_id','user_id','processed')
-                                ->where('user_id', '=', $user->id)
-                                ->groupBy('epilogue_id','user_id','processed', 'created_at', 'updated_at')
-                                ->havingRaw('MAX(created_at)')
-                                ->orderBy('updated_at', 'desc')
-                                ->first();
+        $query  =   $this->getLatestRecordBaseQuery();
+        $epilogue   =   $query->where('user_id', '=', $user->id)->first();
         if($epilogue && $epilogue->processed    ==  0)
         {
             return $epilogue;
@@ -130,8 +134,9 @@ class EpilogueService{
 
         //-----zip
 
-        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-            ->firstOrFail();
+        $query  =   $this->getLatestRecordBaseQuery();
+        $epilogue   =   $query->where('user_id', '=', $user->id)->first();
+
         if($epilogue)
        {
            if($epilogue->path && $epilogue->code)
