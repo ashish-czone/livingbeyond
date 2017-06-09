@@ -45,7 +45,7 @@ class Kernel extends ConsoleKernel
 
         $schedule->command(RemoveWatermarksDir::class)->dailyAt("04:00");
 
-        $schedule->command(SendEpilogues::class)->everyTenMinutes();
+        $schedule->command(SendEpilogues::class)->hourly();
     }
 
     /**
