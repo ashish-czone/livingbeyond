@@ -12,47 +12,62 @@
         <h1><small>Payment</small></h1>
 {{--do not use Form::open because we don't want the hidden token field --}}
 
+                    {{ Form::hidden('Orderid', $order->getOrderId()) }}
+                    {{ Form::hidden('Amount', $order->getAmount()) }}
+                    {{ Form::hidden('Description', $order->getDescription()) }}
+                    {{ Form::hidden('Redirecturl', route('payment.redirectUrl')) }}
+
                     <form  method="post" action="{{route('payment.postForm')}}" name="frmTransaction" id="frmTransaction" >
                         <table width="600" cellpadding="2" cellspacing="2" border="0">
                             <tr>
                                 <th colspan="2">Transaction Details</th>
                             </tr>
-                            <tr>
+                            <tr style="display: none">
                                 <td class="fieldName"><span class="error">*</span> Channel</td>
-                                <td align="left"><select name="channel" >
+                                <td align="left"><!--<select name="channel" >
                                         <option value="10">Standard</option>
-                                    </select></td>
+                                    </select>-->
+                                <input type="hidden" name="channel" value="10">
+                                </td>
                             </tr>
 
-                            <tr>
+                            <tr style="display: none">
                                 <td class="fieldName" width="50%"><span class="error">*</span> Account Id</td>
-                                <td  align="left" width="50%"> <input name="account_id" type="text" value=""/><br><span><font color="red"> Please Enter your Account ID provided.</font></span> </td>
+                                <td  align="left" width="50%"> <!--<input name="account_id" type="text" value=""/><br><span><font color="red"> Please Enter your Account ID provided.</font></span> -->
+                                    <input type="hidden" name="account_id" value="24723">
+
+                                </td>
                             </tr>
-                            <tr>
+                            <tr style="display:none">
                                 <td class="fieldName" width="50%"><span class="error">*</span> Secret Key</td>
                                 <td  align="left" width="50%"> <input name="secretkey" type="text" value="" size="35"/><br><span><font color="red"> Please Enter your Secret Key provided.</font></span></td>
                             </tr>
                             <tr>
-                                <td class="fieldName" width="50%"><span class="error">*</span> Reference No</td>
+                                <td class="fieldName" width="50%"><span class="error">*</span> Order No</td>
 
-                                <td  align="left" width="50%"> <input name="reference_no" type="text" value="<?php echo time();?>" /></td>
+                                <td  align="left" width="50%">
+                                    <input name="reference_no" type="text" value="{{ $order->getOrderId() }}" />
+
+                                </td>
                             </tr>
                             <tr>
-                                <td class="fieldName" width="50%"><span class="error">*</span> Sale Amount</td>
-                                <td  align="left" width="50%"> <input name="amount" type="text" value="<?php echo  rand(100,999);?>" /> <select name="currency" >
+                                <td class="fieldName" width="50%"><span class="error">*</span>Amount</td>
+                                <td  align="left" width="50%">
+                                    <input name="amount" type="text" value="{{$order->getAmount()}}" />
+                                    <select name="currency" >
                                         <option value="INR">INR</option>
 `
                                     </select></td>
                             </tr>
                             <tr>
                                 <td class="fieldName"><span class="error">*</span> Description</td>
-                                <td align="left"><input name="description" type="text" value="Test Product" /></td>
+                                <td align="left"><input name="description" type="text" value="{{ $order->getDescription() }}" /></td>
                             </tr>
-                            <tr>
+                            <tr style="display: none;">
                                 <td class="fieldName"><span class="error">*</span> Return Url</td>
-                                <td align="left"><input name="return_url" type="text" size="60" value="{{route('payment.response')}}" /></td>
+                                <td align="left"><input name="return_url" type="hidden" size="60" value="{{route('payment.response')}}" /></td>
                             </tr>
-                            <tr>
+                            <tr style="display: none">
                                 <td class="fieldName"><span class="error">*</span> Mode</td>
                                 <td align="left"><select name="mode" >
                                         <option value="LIVE" selected>LIVE</option>
