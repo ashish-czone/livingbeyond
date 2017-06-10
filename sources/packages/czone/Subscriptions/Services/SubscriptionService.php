@@ -116,7 +116,6 @@ class SubscriptionService{
         $subscription->expiring_at = $this->calculateExpiringAt($order->subscription_type_id, $user->id);
         $subscription->remarks = '';
         $subscription->created_by = $user->id;
-        $subscription->Response =   json_encode($details);
         $subscription->save();
 
 
