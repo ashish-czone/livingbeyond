@@ -9,8 +9,6 @@
         //--
         ?>
 
-        {{ isset($response)?dd(json_encode($response)):'' }}
-
         <?php if(!empty($response['success'])){ ?>
             <?php if($response['success']){ ?>
                 <p>Congratulations, your subscription has been activated.</p>
