@@ -113,7 +113,7 @@ class PaymentController extends FrontendController
         $user = $this->_userService->getExtendedInfoById(\Auth::user()->id);
         //return view('sales.orders.payment_response', compact('response'));
         $revisitIntervals    =   $this->_userService->getRevisitIntervals();
-        return redirect()->route('user.index', compact('response', 'user', 'revisitIntervals', $response));
+        return redirect()->route('user.index', compact('response', 'user', 'revisitIntervals'));
         //return view('beyond.users.index', compact('response', 'user', 'revisitIntervals'));
     }
 
