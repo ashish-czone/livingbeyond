@@ -181,9 +181,9 @@
                             <tr>
 
                                 <td valign="top" align="center" colspan="2">
-                                    <input name="submitted" value="Submit" type="submit" />&nbsp;
+                                    <input class="btn btn-default" name="submitted" value="Submit" type="submit" />&nbsp;
 
-                                    <input value="Reset" type="reset" />                            </td>
+                                    <input class="btn btn-default cancle-button" value="Reset" type="reset" />                            </td>
                             </tr>
 
                         </table>
