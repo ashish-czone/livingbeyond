@@ -97,7 +97,7 @@ class SubscriptionService{
         $subscription->delete();
     }
 
-    public function activateSubscription(int $orderId, $user){
+    public function activateSubscription(int $orderId, $user,array $details){
 
         $order = Order::findOrFail($orderId);
 
@@ -108,7 +108,10 @@ class SubscriptionService{
         $subscription->expiring_at = $this->calculateExpiringAt($order->subscription_type_id, $user->id);
         $subscription->remarks = '';
         $subscription->created_by = $user->id;
+        $subscription->Response =   json_encode($details);
         $subscription->save();
+        // BELOW LINE IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
+        $subscription->fill($details)->save();
 
         //check to take care if user already have subscription number (renewal case)
         if(!$user->subscription_number)
