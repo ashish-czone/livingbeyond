@@ -73,12 +73,6 @@ class ProfileController extends FrontendController
             else{
                unset($request['password']);
             }
-        //---code to remove profile pic
-        if(empty($request['profile_pic']) && !is_null($user->media()->first()))
-        {
-            $this->deleteProfileImage();
-            session(['avatar' => 'uploads/default.png']);
-        }
 
 
         if(!empty($request['imgfile'])){
@@ -91,6 +85,14 @@ class ProfileController extends FrontendController
             $mobj = is_numeric($request['media_id']) && $request['media_id'] ? $this->_mediaService->editMedia($request['media_id'], $request, $thumbnailConfig) : $this->_mediaService->addMedia($request, $thumbnailConfig);
             $thumbnails = json_decode($mobj->thumbnails);
             session(['avatar' => $thumbnails->SMALL_IMAGE]);
+        }
+        else{
+            //---code to remove profile pic
+            if(empty($request['profile_pic']) && !is_null($user->media()->first()))
+            {
+                $this->deleteProfileImage();
+                session(['avatar' => 'uploads/default.png']);
+            }
         }
         //-----Saurabh
 
@@ -113,6 +115,7 @@ class ProfileController extends FrontendController
                             ->first();
 
         $this->_mediaService->deleteMedia($media->id);
+
 
         return response()->json(['success' => 1]);
     }

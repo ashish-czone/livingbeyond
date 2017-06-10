@@ -27,7 +27,7 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
         Route::post('change-password', ['as' => 'changePassword.store', 'uses' => 'Core\Users\UsersController@storeChangePassword']);
         Route::get('my-profile', ['as' => 'myProfile', 'uses' => 'Core\Users\ProfileController@index']);
         Route::get('update-profile', ['as' => 'myProfile.edit', 'uses' => 'Core\Users\ProfileController@edit']);
-        Route::post('update-profile', ['as' => 'myProfile.update', 'uses' => 'Core\Users\ProfileController@update']);
+        Route::post('update-myprofile', ['as' => 'myProfile.update', 'uses' => 'Core\Users\ProfileController@update']);
         Route::post('delete-avatar', ['as' => 'myProfile.avatar.delete', 'uses' => 'Core\Users\ProfileController@deleteImage']);
 
     });
