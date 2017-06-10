@@ -1,27 +1,78 @@
-@extends('theme.layouts.inner_layout')
-@section('content')
+<?php
+session_start();
+$HASHING_METHOD = 'sha512'; // md5,sha1
 
-<section id="login">
-    <div class="container">
+// This response.php used to receive and validate response.
+if(!isset($_SESSION['SECRET_KEY']) || empty($_SESSION['SECRET_KEY']))
+    $_SESSION['SECRET_KEY'] = '4b5adbbb35c3e5b1ffa42aca78e405f5'; //set your secretkey here
 
-        <div class="row" id="subscription-grid">
+$hashData = $_SESSION['SECRET_KEY'];
+ksort($_POST);
+foreach ($_POST as $key => $value){
+    if (strlen($value) > 0 && $key != 'SecureHash') {
+        $hashData .= '|'.$value;
+    }
+}
+if (strlen($hashData) > 0) {
+    $secureHash = strtoupper(hash($HASHING_METHOD , $hashData));
+
+    if($secureHash == $_POST['SecureHash']){
+
+        if($_POST['ResponseCode'] == 0){
+            // update response and the order's payment status as SUCCESS in to database
+
+            //for demo purpose, its stored in session
+            $_POST['paymentStatus'] = 'SUCCESS';
+            $_SESSION['paymentResponse'][$_POST['PaymentID']] = $_POST;
+
+        } else {
+            // update response and the order's payment status as FAILED in to database
+
+            //for demo purpose, its stored in session
+            $_POST['paymentStatus'] = 'FAILED';
+            $_SESSION['paymentResponse'][$_POST['PaymentID']] = $_POST;
+        }
+        // Redirect to confirm page with reference.
+        $confirmData = array();
+        $confirmData['PaymentID'] = $_POST['PaymentID'];
+        $confirmData['Status'] = $_POST['paymentStatus'];
+        $confirmData['Amount'] = $_POST['Amount'];
+
+        $hashData = $_SESSION['SECRET_KEY'];
+
+        ksort($confirmData);
+        foreach ($confirmData as $key => $value){
+            if (strlen($value) > 0) {
+                $hashData .= '|'.$value;
+            }
+        }
+        if (strlen($hashData) > 0) {
+            $secureHash = strtoupper(hash($HASHING_METHOD , $hashData));
+        }
+        ?>
+        <html>
+        <body onLoad="document.payment.submit();">
+        <h3>Processing Order!</h3>
+        <form action="{{route('payment.redirectUrl')}}" name="payment" method="POST">
             <?php
-            //-- including common side menu
-            echo view('core.users.side_menu');
-            //--
+            foreach($confirmData as $key => $value) {
+                ?>
+                <input type="hidden" value="<?php echo $value;?>" name="<?php echo $key;?>"/>
+                <?php
+            }
             ?>
+            <input type="hidden" value="<?php echo $secureHash; ?>" name="SecureHash"/>
+        </form>
+        </body>
+        </html>
+        <?php
 
-    <h1><small>Payment</small></h1>
-
-    <?php if($response['success']){ ?>
-    <p>Congratulations, your subscription has been activated.</p>
-        <p>Please fill details <a href="{!! route('user.index') !!}">Here</a></p>
-    <?php } else { ?>
-    <p>There was some error in payment.</p>
-    <p>Error Code : {{ $response['message'] }}</p>
-
-    <?php } ?>
-            </div>
-        </div>
-    </section>
-@stop
+    } else {
+        echo '<h1>Error!</h1>';
+        echo '<p>Hash validation failed</p>';
+    }
+} else {
+    echo '<h1>Error!</h1>';
+    echo '<p>Invalid response</p>';
+}
+?>

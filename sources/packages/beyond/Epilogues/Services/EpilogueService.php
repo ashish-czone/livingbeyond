@@ -31,14 +31,20 @@ class EpilogueService{
         $this->_beyondUserService   =   $beyondUserService;
     }
 
+    public function getLatestRecordBaseQuery()
+    {
+        return Epilogue::select('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at','created_at', 'updated_at')
+            //->groupBy('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at', 'created_at', 'updated_at')
+            //->havingRaw('MAX(created_at)')
+                ->where('processed', '=', 0)
+            ->orderBy('created_at', 'desc');
+    }
+
     public function registerLinkToGenerateEpilogueOfUser($userId)
     {
         $user   = User::findOrFail($userId);
-        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-                                ->groupBy('user_id')
-                                ->havingRaw('MAX(created_at)')
-                                ->orderBy('updated_at', 'desc')
-                                ->first();
+        $query  =   $this->getLatestRecordBaseQuery();
+        $epilogue   =   $query->where('user_id', '=', $user->id)->first();
         if($epilogue && $epilogue->processed    ==  0)
         {
             return $epilogue;
@@ -49,11 +55,14 @@ class EpilogueService{
         return $epilogue;
     }
 
-    public function generateEpilogueOfUser($userId)
+    public function generateEpilogueOfUser($epilogue_id)
     {
         View::addLocation(resource_path('frontend/default/views/'));
 
-        $user   = User::findOrFail($userId);
+        //$query  =   $this->getLatestRecordBaseQuery();
+        $epilogue   =   Epilogue::findOrFail($epilogue_id);
+
+        $user   = User::findOrFail($epilogue->user_id);
 
         $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
         $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
@@ -98,11 +107,17 @@ class EpilogueService{
 
         $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
 
-        $file = $path . DIRECTORY_SEPARATOR . $user->id .'_epilogue'. '.pdf';
+        $file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.pdf';
+
+        echo 'Starting to generate HTML... Time:'.date('H:i:s');
 
         $pdf = App::make('dompdf.wrapper');
 
-        @$pdf->loadView('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))
+        $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
+
+        echo 'Starting to create pdf...'.$file.' Time:'.date('H:i:s');
+
+        @$pdf->loadHTML($html)
             ->setPaper('a4', 'landscape')
             ->save($file);
 
@@ -110,6 +125,7 @@ class EpilogueService{
         //-----zip
         $zip    =   new Zipper();
         $epilogue_title =   $user->name.'_Epilogue.zip';
+        echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
         try{
 
             $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
@@ -129,8 +145,9 @@ class EpilogueService{
 
         //-----zip
 
-        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-            ->firstOrFail();
+        echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
+
+
         if($epilogue)
        {
            if($epilogue->path && $epilogue->code)
@@ -143,7 +160,9 @@ class EpilogueService{
 
         $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
-        $epilogue->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])->save();
+        $epilogue
+            ->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
+            ->save();
 
         return $epilogue;
     }

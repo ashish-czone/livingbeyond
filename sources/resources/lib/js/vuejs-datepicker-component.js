@@ -260,8 +260,8 @@ $width = 300px
         }
     },
     watch: {
-        value (value) {
-            this.setValue(value)
+        value (val) {
+            this.setValue(val)
         }
     },
     computed: {
