@@ -101,7 +101,7 @@ class PaymentController extends FrontendController
         if($response['paymentStatus']=='SUCCESS')
         {
             //$request = Request::all();
-            $orderId = $response['reference_no'];
+            $orderId = $response['MerchantRefNo'];
 
             $this->_subscriptionService->activateSubscription($orderId, \Auth::user());
             $response = ['success' => 1];
