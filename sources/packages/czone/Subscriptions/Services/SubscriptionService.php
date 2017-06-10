@@ -99,7 +99,7 @@ class SubscriptionService{
 
     public function activateSubscription(int $orderId, $user,array $details){
 
-        $order = Order::findOrFail($orderId);
+        $order = Order::firstOrFail($orderId);
         // BELOW LINEs IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
         $order->MerchantRefNo   =   $details['MerchantRefNo'];
         $order->PaymentID       =   $details['PaymentID'];
