@@ -439,6 +439,26 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
 
         private function saveDocuments(array $data)
         {
+            if(!empty($data['documents']))
+            {
+                // for edit
+                foreach ($data['documents'] as $document)
+                {
+                    /*$doc    =   Document::findOrFail($document['document_id']);
+                    $doc->fill($document);
+                    $doc->save();*/
+                    $this->_documentService->updateDocument($document['document_id'], $document);
+                }
+            }
+
+            if(!empty($data['delete_documents']))
+            {
+                foreach($data['delete_documents'] as $document_id)
+                {
+                    $this->_documentService->deleteDocument($document_id);
+                }
+            }
+
             // returns true if any file escaped due to file size allowed by system
 
             $filesEscaped  =   false;
@@ -467,25 +487,7 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
                 return $filesEscaped;
             }
 
-            if(!empty($data['documents']))
-            {
-                // for edit
-                foreach ($data['documents'] as $document)
-                {
-                    /*$doc    =   Document::findOrFail($document['document_id']);
-                    $doc->fill($document);
-                    $doc->save();*/
-                    $this->_documentService->updateDocument($document['document_id'], $document);
-                }
-            }
 
-            if(!empty($data['delete_documents']))
-            {
-                foreach($data['delete_documents'] as $document_id)
-                {
-                    $this->_documentService->deleteDocument($document_id);
-                }
-            }
         }
 
         private function saveNominee(array $data)
