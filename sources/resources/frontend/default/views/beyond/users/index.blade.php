@@ -10,7 +10,9 @@
         ?>
 
         <?php if(!empty(session('success'))){ ?>
-            <?php if(session('success')){ ?>
+            <?php if(session('success')){
+                session(['success'=>NULL])
+                ?>
                 <p>Congratulations, your subscription has been activated.</p>
             <?php } else { ?>
                 <p>There was some error in payment.</p>
