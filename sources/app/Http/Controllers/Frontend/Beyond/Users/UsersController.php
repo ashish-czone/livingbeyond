@@ -30,9 +30,10 @@ class UsersController extends FrontendController
 
     public function index()
     {
+        $response = Request::all();
         $user = $this->_userService->getExtendedInfoById(Auth::user()->id);
         $revisitIntervals    =   $this->_userService->getRevisitIntervals();
-        return view("beyond.users.index",compact('user', 'revisitIntervals'));
+        return view("beyond.users.index",compact('user', 'revisitIntervals', 'response'));
     }
 
     public function optout()
