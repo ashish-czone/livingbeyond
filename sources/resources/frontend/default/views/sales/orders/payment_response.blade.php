@@ -52,7 +52,7 @@ if (strlen($hashData) > 0) {
         ?>
         <html>
         <body onLoad="document.payment.submit();">
-        <form action="{{route('payment.confirmation')}}" name="payment" method="POST">
+        <form action="{{route('payment.redirectUrl')}}" name="payment" method="POST">
             <?php
             foreach($confirmData as $key => $value) {
                 ?>
