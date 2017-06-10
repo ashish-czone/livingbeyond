@@ -100,8 +100,13 @@ class SubscriptionService{
     public function activateSubscription(int $orderId, $user,array $details){
 
         $order = Order::findOrFail($orderId);
-
-        $details['Response']    =   json_encode($details);
+        $order->MerchantRefNo   =   $details['MerchantRefNo'];
+        $order->PaymentID       =   $details['PaymentID'];
+        $order->RequestID       =   $details['RequestID'];
+        $order->TransactionID   =   $details['TransactionID'];
+        $order->paymentStatus   =   $details['paymentStatus'];
+        $order->Response        =   $details['Response'];
+        $order->save();
 
         // BELOW LINE IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
         $order->fill($details)->save();
