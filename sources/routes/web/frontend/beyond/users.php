@@ -7,7 +7,7 @@
             Route::get('user/optout', ['as'=>'user.optout', 'uses'=>'Beyond\Users\UsersController@optout']);
             Route::post('user/optout/save', ['as'=>'user.optout.save', 'uses'=>'Beyond\Users\UsersController@save_optout']);
 
-            Route::get('user/details', ['as'=>'user.index', 'uses'=>'Beyond\Users\UsersController@index']);
+            Route::post('user/details', ['as'=>'user.index', 'uses'=>'Beyond\Users\UsersController@index']);
 
             Route::post('user/store', ['as'=>'user.store', 'uses'=>'Beyond\Users\UsersController@store', 'middleware' => 'can:add,'.\Beyond\Users\Models\Confidant::class]);
 
