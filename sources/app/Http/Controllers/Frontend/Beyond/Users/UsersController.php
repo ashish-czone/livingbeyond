@@ -28,10 +28,10 @@ class UsersController extends FrontendController
         $this->_childrenService = $childrenService;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $response = $this->request->all();
-
+        $response = $request->all();
+        var_dump($response);
         $user = $this->_userService->getExtendedInfoById(Auth::user()->id);
         $revisitIntervals    =   $this->_userService->getRevisitIntervals();
         return view("beyond.users.index", compact('user', 'revisitIntervals', 'response'));
