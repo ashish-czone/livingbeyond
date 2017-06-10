@@ -63,7 +63,7 @@ class PaymentController extends FrontendController
 
         //$result = $this->_gateway->getPaymentResult(Input::all());
 
-        dd('i am in callback');
+        //dd('i am in callback');
 
         session_start();
         $HASHING_METHOD = 'sha512';  // md5,sha1
@@ -74,7 +74,7 @@ class PaymentController extends FrontendController
 
         $hashData = $_SESSION['SECRET_KEY'];
         $response = array();
-        print_r($_POST);
+        //print_r($_POST);
 
         ksort($_POST);
         foreach ($_POST as $key => $value){
@@ -100,20 +100,15 @@ class PaymentController extends FrontendController
 
         if($response['paymentStatus']=='SUCCESS')
         {
-
-        }
-
-        if($result == GatewayInterface::PAYMENT_RESULT_OK){
-
-            $request = Request::all();
-            $orderId = $request['order_id'];
+            //$request = Request::all();
+            $orderId = $response['reference_no'];
 
             $this->_subscriptionService->activateSubscription($orderId, \Auth::user());
             $response = ['success' => 1];
 
         }else{
             event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
-            $response = ['success' => 0, 'message' => $result];
+            $response = ['success' => 0, 'message' => 'Invalid request could not process.'];
         }
         $user = $this->_userService->getExtendedInfoById(\Auth::user()->id);
         //return view('sales.orders.payment_response', compact('response'));
