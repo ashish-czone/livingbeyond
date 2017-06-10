@@ -46,7 +46,7 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
 Vue.prototype.siteDateFormat = function(date){
     var formatedDate = date;
     if(date){
-        var dt = new Date(date);
+        var dt = new Date(date.split("-").join("/"));
         var dd = dt.getDate();
         var mm = dt.getMonth()+1;//January is 0!
         var yyyy = dt.getFullYear();
