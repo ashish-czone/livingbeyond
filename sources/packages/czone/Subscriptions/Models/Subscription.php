@@ -16,6 +16,6 @@ class Subscription extends Model
     const PERMISSION_CAN_EDIT_SUBSCRIPTIONS = 'subscriptions.can_edit_subscription';
     const PERMISSION_CAN_DELETE_SUBSCRIPTIONS = 'subscriptions.can_delete_subscription';
 
-    protected $fillable = ['subscription_type_id', 'user_id', 'starting_from', 'expiring_at', 'remarks', 'MerchantRefNo', 'PaymentID', 'RequestID', 'TransactionID', 'paymentStatus', 'Amount', 'created_by'];
+    protected $fillable = ['subscription_type_id', 'user_id', 'starting_from', 'expiring_at', 'remarks', 'created_by'];
 
 }

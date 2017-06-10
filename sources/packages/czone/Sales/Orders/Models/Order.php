@@ -12,7 +12,7 @@ class Order extends Model implements PayableInterface
     protected $table = 'orders';
     protected $primaryKey = 'order_id';
 
-    //protected $fillable = ['user_id', 'description', 'amount', 'subscription_type_id'];
+    protected $fillable = ['MerchantRefNo', 'PaymentID', 'RequestID', 'TransactionID', 'paymentStatus'];
 
     protected $guarded = [];
 

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddPaymentResponseColumnsSubscriptionTable extends Migration
+class AddPaymentResponseColumnsOrdersTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,12 @@ class AddPaymentResponseColumnsSubscriptionTable extends Migration
      */
     public function up()
     {
-        Schema::table('subscriptions', function (Blueprint $table) {
+        Schema::table('orders', function (Blueprint $table) {
             $table->integer('MerchantRefNo')->nullable();
             $table->integer('PaymentID')->nullable();
             $table->integer('RequestID')->nullable();
             $table->integer('TransactionID')->nullable();
-            $table->integer('paymentStatus')->nullable();
+            $table->string('paymentStatus')->nullable();
             $table->float('Amount')->nullable();
             $table->text('Response')->nullable();
         });
@@ -31,7 +31,7 @@ class AddPaymentResponseColumnsSubscriptionTable extends Migration
      */
     public function down()
     {
-        Schema::table('subscriptions', function (Blueprint $table) {
+        Schema::table('orders', function (Blueprint $table) {
             $table->dropColumn('MerchantRefNo');
             $table->dropColumn('PaymentID');
             $table->dropColumn('RequestID');

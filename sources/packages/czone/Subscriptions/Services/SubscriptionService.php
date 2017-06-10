@@ -101,6 +101,11 @@ class SubscriptionService{
 
         $order = Order::findOrFail($orderId);
 
+        $details['Response']    =   json_encode($details);
+
+        // BELOW LINE IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
+        $order->fill($details)->save();
+
         $subscription = new Subscription();
         $subscription->subscription_type_id = $order->subscription_type_id;
         $subscription->user_id = $order->user_id;
@@ -110,8 +115,7 @@ class SubscriptionService{
         $subscription->created_by = $user->id;
         $subscription->Response =   json_encode($details);
         $subscription->save();
-        // BELOW LINE IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
-        $subscription->fill($details)->save();
+
 
         //check to take care if user already have subscription number (renewal case)
         if(!$user->subscription_number)
