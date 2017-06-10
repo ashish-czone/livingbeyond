@@ -9,12 +9,11 @@
         //--
         ?>
 
-        <?php if(!empty($response['success'])){ ?>
-            <?php if($response['success']){ ?>
+        <?php if(!empty(session('success'))){ ?>
+            <?php if(session('success')){ ?>
                 <p>Congratulations, your subscription has been activated.</p>
             <?php } else { ?>
                 <p>There was some error in payment.</p>
-                <p>Error Code : {{ $response['message'] }}</p>
             <?php } ?>
         <?php } ?>
 

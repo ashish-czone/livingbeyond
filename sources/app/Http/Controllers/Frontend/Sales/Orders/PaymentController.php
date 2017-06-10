@@ -106,16 +106,16 @@ class PaymentController extends FrontendController
             $orderId = $response['MerchantRefNo'];
 
             $this->_subscriptionService->activateSubscription($orderId, \Auth::user(), $response);
-            $response = ['success' => 1];
+            session(['success' => 1]);
 
         }else{
             event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
-            $response = ['success' => 0, 'message' => 'Invalid request could not process.'];
+            session(['success' => 0]);
         }
 
         //return view('sales.orders.payment_response', compact('response'));
 
-        return redirect()->route('user.index', compact('response'));
+        return redirect()->route('user.index');
         //return view('beyond.users.index', compact('response', 'user', 'revisitIntervals'));
     }
 
