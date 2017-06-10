@@ -61,6 +61,8 @@ class SendEpilogues extends Command
                 $req->end_at  =   new \DateTime();
                 $req->save();
             }
+        }else{
+            echo "No pending requests to process";
         }
 
     }
