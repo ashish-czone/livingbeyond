@@ -43,6 +43,8 @@ class SendEpilogues extends Command
      */
     public function handle()
     {
+        set_time_limit(0);
+
         $requests   =   Epilogue::whereNull('start_at')
                                 ->get();
         if(!empty($requests)){
