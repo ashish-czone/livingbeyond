@@ -74,7 +74,7 @@ class PaymentController extends FrontendController
 
         $hashData = $_SESSION['SECRET_KEY'];
         $response = array();
-        //print_r($_POST);
+        print_r($_POST);
 
         ksort($_POST);
         foreach ($_POST as $key => $value){
