@@ -78,54 +78,54 @@
                             <tr>
                                 <td class="fieldName"><span class="error"></span> Name</td>
                                 <td align="left">
-                                    <input name="name" type="text" value="Test Name" /></td>
+                                    <input name="name" type="text" value="{{ \Auth::user()->name }}" /></td>
                             </tr>
 
                             <tr>
 
                                 <td class="fieldName"><span class="error"></span>Address</td>
                                 <td align="left">
-                                    <textarea name="address">Test Address</textarea>            </td>
+                                    <textarea name="address">{{ \Auth::user()->address }}</textarea>            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>City</td>
 
                                 <td align="left">
-                                    <input name="city" type="text" value="Mumbai" />            </td>
+                                    <input name="city" type="text" value="{{ \Auth::user()->city }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName">State/Province</td>
                                 <td align="left">
-                                    <input name="state" type="text" value="MH" />            </td>
+                                    <input name="state" type="text" value="{{ \Auth::user()->state }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>ZIP/Postal Code</td>
                                 <td align="left">
-                                    <input name="postal_code" type="text" value="400069" />            </td>
+                                    <input name="postal_code" type="text" value="{{ \Auth::user()->pin }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Country</td>
                                 <td align="left">
-                                    <input name="country" type="text" value="IND" />            </td>
+                                    <input name="country" type="text" value="IND" /> </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Email</td>
                                 <td align="left">
-                                    <input name="email" type="text" value="test@test.com" />            </td>
+                                    <input name="email" type="text" value="{{ \Auth::user()->email }}" />            </td>
                             </tr>
 
                             <tr>
 
                                 <td class="fieldName"><span class="error"></span>Telephone</td>
-                                <td align="left"><input name="phone" type="text" value="2211112222" /></td>
+                                <td align="left"><input name="phone" type="text" value="{{ \Auth::user()->mobile }}" /></td>
                             </tr>
 
-                            <tr>
+                            <!--<tr>
                                 <th colspan="2">Delivery Address</th>
                             </tr>
 
@@ -172,7 +172,7 @@
                                 <td class="fieldName">Telephone</td>
                                 <td align="left"><input name="ship_phone" type="text" value="2211112222" /></td>
                             </tr>
-
+-->
                             <tr>
 
                                 <td valign="top" align="center" colspan="2">
@@ -181,11 +181,6 @@
                                     <input value="Reset" type="reset" />                            </td>
                             </tr>
 
-                            <tr>
-                                <td valign="top" align="center" colspan="2">
-                                    <span class="error"></span>
-                                    <span>denotes required field</span>            </td>
-                            </tr>
                         </table>
                     </form>
                         </div>
