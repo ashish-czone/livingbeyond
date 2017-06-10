@@ -110,7 +110,8 @@
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Country</td>
                                 <td align="left">
-                                    <input disabled name="country" type="text" value="IND" /> </td>
+                                    {{ 'INDIA' }}
+                                    <input name="country" type="hidden" value="IND" /> </td>
                             </tr>
 
                             <tr>
