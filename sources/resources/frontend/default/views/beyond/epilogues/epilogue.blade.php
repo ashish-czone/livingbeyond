@@ -92,11 +92,10 @@ $investmentDatesOnly    =   array('date_of_maturity','maturity_date')
 ?>
 
 
-@include('beyond.epilogues.the_epilogue_cover')
 
 @include('beyond.epilogues.epilogue_table_of_content')
 
-@include('beyond.epilogues.epilogue_my_profile')
+
 
 @php
 
