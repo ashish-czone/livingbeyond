@@ -11,6 +11,7 @@ use Czone\Subscriptions\Events\SubscriptionActivationErrorEvent;
 use Czone\Subscriptions\Services\SubscriptionService;
 use Beyond\Users\Services\UserService;
 use Illuminate\Support\Facades\Input;
+use Czone\Sales\Orders\Requests\OrderRequest;
 use Request;
 
 class PaymentController extends FrontendController
@@ -36,7 +37,8 @@ class PaymentController extends FrontendController
     }
 
     //post.php
-    public function postForm(){
+    public function postForm(OrderRequest $orderRequest){
+
         return view('sales.orders.payment_postform');
     }
 

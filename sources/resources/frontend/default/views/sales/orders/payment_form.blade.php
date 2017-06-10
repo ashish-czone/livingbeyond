@@ -78,52 +78,52 @@
                             <tr>
                                 <td class="fieldName"><span class="error"></span> Name</td>
                                 <td align="left">
-                                    <input name="name" type="text" value="{{ \Auth::user()->name }}" /></td>
+                                    <input required name="name" type="text" value="{{ \Auth::user()->name }}" /></td>
                             </tr>
 
                             <tr>
 
                                 <td class="fieldName"><span class="error"></span>Address</td>
                                 <td align="left">
-                                    <textarea name="address">{{ \Auth::user()->address }}</textarea>            </td>
+                                    <textarea required name="address">{{ \Auth::user()->address }}</textarea>            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>City</td>
 
                                 <td align="left">
-                                    <input name="city" type="text" value="{{ \Auth::user()->city }}" />            </td>
+                                    <input required name="city" type="text" value="{{ \Auth::user()->city }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName">State/Province</td>
                                 <td align="left">
-                                    <input name="state" type="text" value="{{ \Auth::user()->state }}" />            </td>
+                                    <input required name="state" type="text" value="{{ \Auth::user()->state }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>ZIP/Postal Code</td>
                                 <td align="left">
-                                    <input name="postal_code" type="text" value="{{ \Auth::user()->pin }}" />            </td>
+                                    <input required name="postal_code" type="text" value="{{ \Auth::user()->pin }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Country</td>
                                 <td align="left">
-                                    {{ 'INDIA' }}
-                                    <input name="country" type="hidden" value="IND" /> </td>
+
+                                    <input required name="country" type="hidden" value="IND" /> </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Email</td>
                                 <td align="left">
-                                    <input name="email" type="text" value="{{ \Auth::user()->email }}" />            </td>
+                                    <input required name="email" type="text" value="{{ \Auth::user()->email }}" />            </td>
                             </tr>
 
                             <tr>
 
                                 <td class="fieldName"><span class="error"></span>Telephone</td>
-                                <td align="left"><input name="phone" type="text" value="{{ \Auth::user()->mobile }}" /></td>
+                                <td align="left"><input required name="phone" type="text" value="{{ \Auth::user()->mobile }}" /></td>
                             </tr>
 
                             <!--<tr>
