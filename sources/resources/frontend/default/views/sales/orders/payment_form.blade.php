@@ -10,11 +10,15 @@
                         //--
                         ?>
                     <div class="col-md-9">
-        <h1><small>Payment</small></h1>
+                        <div class="holding-account">
+                            <div class="col-md-10">
+                                <h4 class="text-center">Payment</h4>
+                            </div>
+                        </div>
 {{--do not use Form::open because we don't want the hidden token field --}}
 
-                    <form  method="post" action="{{route('payment.postForm')}}" name="frmTransaction" id="frmTransaction" >
-                        <table width="600" cellpadding="2" cellspacing="2" border="0">
+                    <form class="form-horizontal"  method="post" action="{{route('payment.postForm')}}" name="frmTransaction" id="frmTransaction" >
+                        <table class="table table-bordered table-responsive document">
                             <tr>
                                 <th colspan="2">Transaction Details</th>
                             </tr>
@@ -78,52 +82,52 @@
                             <tr>
                                 <td class="fieldName"><span class="error"></span> Name</td>
                                 <td align="left">
-                                    <input required name="name" type="text" value="{{ \Auth::user()->name }}" /></td>
+                                    <input required name="name" class="form-control" type="text" value="{{ \Auth::user()->name }}" /></td>
                             </tr>
 
                             <tr>
 
                                 <td class="fieldName"><span class="error"></span>Address</td>
                                 <td align="left">
-                                    <textarea required name="address">{{ \Auth::user()->address }}</textarea>            </td>
+                                    <textarea class="form-control" required name="address">{{ \Auth::user()->address }}</textarea>            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>City</td>
 
                                 <td align="left">
-                                    <input required name="city" type="text" value="{{ \Auth::user()->city }}" />            </td>
+                                    <input class="form-control" required name="city" type="text" value="{{ \Auth::user()->city }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName">State/Province</td>
                                 <td align="left">
-                                    <input required name="state" type="text" value="{{ \Auth::user()->state }}" />            </td>
+                                    <input class="form-control" required name="state" type="text" value="{{ \Auth::user()->state }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>ZIP/Postal Code</td>
                                 <td align="left">
-                                    <input required name="postal_code" type="text" value="{{ \Auth::user()->pin }}" />            </td>
+                                    <input class="form-control" required name="postal_code" type="text" value="{{ \Auth::user()->pin }}" />            </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Country</td>
                                 <td align="left">
 
-                                    <input required name="country" type="hidden" value="IND" /> </td>
+                                    <input class="form-control"  required name="country" type="text" value="IND" /> </td>
                             </tr>
 
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Email</td>
                                 <td align="left">
-                                    <input required name="email" type="text" value="{{ \Auth::user()->email }}" />            </td>
+                                    <input class="form-control" required name="email" type="text" value="{{ \Auth::user()->email }}" />            </td>
                             </tr>
 
                             <tr>
 
                                 <td class="fieldName"><span class="error"></span>Telephone</td>
-                                <td align="left"><input required name="phone" type="text" value="{{ \Auth::user()->mobile }}" /></td>
+                                <td align="left"><input class="form-control" required name="phone" type="text" value="{{ \Auth::user()->mobile }}" /></td>
                             </tr>
 
                             <!--<tr>
