@@ -43,7 +43,7 @@
 
                                 <td  align="left" width="50%">
                                     {{ $order->getOrderId() }}
-                                    <input disabled name="reference_no" type="hidden" value="{{ $order->getOrderId() }}" />
+                                    <input name="reference_no" type="hidden" value="{{ $order->getOrderId() }}" />
 
                                 </td>
                             </tr>
@@ -51,7 +51,7 @@
                                 <td class="fieldName" width="50%"><span class="error"></span>Amount</td>
                                 <td  align="left" width="50%">
                                     {{$order->getAmount()}}
-                                    <input disabled name="amount" type="hidden" value="{{$order->getAmount()}}" />
+                                    <input name="amount" type="hidden" value="{{$order->getAmount()}}" />
                                     <input name="currency" type="hidden" value="INR" >
                                 </td>
                             </tr>
@@ -59,7 +59,7 @@
                                 <td class="fieldName"><span class="error"></span> Description</td>
                                 <td align="left">
                                     {{ $order->getDescription() }}
-                                    <input disabled name="description" type="hidden" value="{{ $order->getDescription() }}" /></td>
+                                    <input name="description" type="hidden" value="{{ $order->getDescription() }}" /></td>
                             </tr>
                             <tr style="display: none;">
                                 <td class="fieldName"><span class="error"></span> Return Url</td>
