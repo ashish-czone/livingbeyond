@@ -55,11 +55,14 @@ class EpilogueService{
         return $epilogue;
     }
 
-    public function generateEpilogueOfUser($userId)
+    public function generateEpilogueOfUser($epilogue_id)
     {
         View::addLocation(resource_path('frontend/default/views/'));
 
-        $user   = User::findOrFail($userId);
+        //$query  =   $this->getLatestRecordBaseQuery();
+        $epilogue   =   Epilogue::findOrFail($epilogue_id);
+
+        $user   = User::findOrFail($epilogue->user_id);
 
         $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
         $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
@@ -144,8 +147,6 @@ class EpilogueService{
 
         echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
 
-        $query  =   $this->getLatestRecordBaseQuery();
-        $epilogue   =   $query->where('user_id', '=', $user->id)->first();
 
         if($epilogue)
        {
