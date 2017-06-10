@@ -106,7 +106,7 @@ class SubscriptionService{
         $order->RequestID       =   $details['RequestID'];
         $order->TransactionID   =   $details['TransactionID'];
         $order->paymentStatus   =   $details['paymentStatus'];
-        $order->Response        =   $details['Response'];
+        $order->Response        =   json_encode($details);
         $order->save();
 
         $subscription = new Subscription();
