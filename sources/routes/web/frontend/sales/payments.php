@@ -8,6 +8,6 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
         Route::post('payment/response', ['as' => 'payment.response', 'uses' => 'Sales\Orders\PaymentController@response']);
         Route::post('payment/confirmation', ['as' => 'payment.confirmation', 'uses' => 'Sales\Orders\PaymentController@confirmation']);
 
-        Route::get('payment/redirect', ['as' => 'payment.redirectUrl', 'uses' => 'Sales\Orders\PaymentController@callback']);
+        Route::post('payment/redirect', ['as' => 'payment.redirectUrl', 'uses' => 'Sales\Orders\PaymentController@callback']);
     });
 });
