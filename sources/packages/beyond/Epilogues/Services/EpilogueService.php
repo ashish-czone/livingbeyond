@@ -34,9 +34,10 @@ class EpilogueService{
     public function getLatestRecordBaseQuery()
     {
         return Epilogue::select('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at','created_at', 'updated_at')
-            ->groupBy('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at', 'created_at', 'updated_at')
-            ->havingRaw('MAX(created_at)')
-            ->orderBy('updated_at', 'desc');
+            //->groupBy('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at', 'created_at', 'updated_at')
+            //->havingRaw('MAX(created_at)')
+                ->where('processed', '=', 0)
+            ->orderBy('created_at', 'desc');
     }
 
     public function registerLinkToGenerateEpilogueOfUser($userId)

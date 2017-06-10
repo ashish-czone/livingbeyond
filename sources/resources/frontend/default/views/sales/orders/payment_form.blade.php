@@ -19,7 +19,7 @@
                                 <th colspan="2">Transaction Details</th>
                             </tr>
                             <tr style="display: none">
-                                <td class="fieldName"><span class="error">*</span> Channel</td>
+                                <td class="fieldName"><span class="error"></span> Channel</td>
                                 <td align="left"><!--<select name="channel" >
                                         <option value="10">Standard</option>
                                     </select>-->
@@ -28,43 +28,45 @@
                             </tr>
 
                             <tr style="display: none">
-                                <td class="fieldName" width="50%"><span class="error">*</span> Account Id</td>
+                                <td class="fieldName" width="50%"><span class="error"></span> Account Id</td>
                                 <td  align="left" width="50%"> <!--<input name="account_id" type="text" value=""/><br><span><font color="red"> Please Enter your Account ID provided.</font></span> -->
                                     <input type="hidden" name="account_id" value="24723">
 
                                 </td>
                             </tr>
                             <tr style="display:none">
-                                <td class="fieldName" width="50%"><span class="error">*</span> Secret Key</td>
-                                <td  align="left" width="50%"> <input name="secretkey" type="text" value="" size="35"/><br><span><font color="red"> Please Enter your Secret Key provided.</font></span></td>
+                                <td class="fieldName" width="50%"><span class="error"></span> Secret Key</td>
+                                <td  align="left" width="50%"> <!--<input name="secretkey" type="hidden" value="" size="35"/>--><br><span><font color="red"> Please Enter your Secret Key provided.</font></span></td>
                             </tr>
                             <tr>
-                                <td class="fieldName" width="50%"><span class="error">*</span> Order No</td>
+                                <td class="fieldName" width="50%"><span class="error"></span> Order No</td>
 
                                 <td  align="left" width="50%">
-                                    <input name="reference_no" type="text" value="{{ $order->getOrderId() }}" />
+                                    {{ $order->getOrderId() }}
+                                    <input disabled name="reference_no" type="hidden" value="{{ $order->getOrderId() }}" />
 
                                 </td>
                             </tr>
                             <tr>
-                                <td class="fieldName" width="50%"><span class="error">*</span>Amount</td>
+                                <td class="fieldName" width="50%"><span class="error"></span>Amount</td>
                                 <td  align="left" width="50%">
-                                    <input name="amount" type="text" value="{{$order->getAmount()}}" />
-                                    <select name="currency" >
-                                        <option value="INR">INR</option>
-`
-                                    </select></td>
+                                    {{$order->getAmount()}}
+                                    <input disabled name="amount" type="hidden" value="{{$order->getAmount()}}" />
+                                    <input name="currency" type="hidden" value="INR" >
+                                </td>
                             </tr>
                             <tr>
-                                <td class="fieldName"><span class="error">*</span> Description</td>
-                                <td align="left"><input name="description" type="text" value="{{ $order->getDescription() }}" /></td>
+                                <td class="fieldName"><span class="error"></span> Description</td>
+                                <td align="left">
+                                    {{ $order->getDescription() }}
+                                    <input disabled name="description" type="hidden" value="{{ $order->getDescription() }}" /></td>
                             </tr>
                             <tr style="display: none;">
-                                <td class="fieldName"><span class="error">*</span> Return Url</td>
+                                <td class="fieldName"><span class="error"></span> Return Url</td>
                                 <td align="left"><input name="return_url" type="hidden" size="60" value="{{route('payment.response')}}" /></td>
                             </tr>
                             <tr style="display: none">
-                                <td class="fieldName"><span class="error">*</span> Mode</td>
+                                <td class="fieldName"><span class="error"></span> Mode</td>
                                 <td align="left"><select name="mode" >
                                         <option value="LIVE" selected>LIVE</option>
                                     </select></td>
@@ -74,20 +76,20 @@
                             </tr>
 
                             <tr>
-                                <td class="fieldName"><span class="error">*</span> Name</td>
+                                <td class="fieldName"><span class="error"></span> Name</td>
                                 <td align="left">
                                     <input name="name" type="text" value="Test Name" /></td>
                             </tr>
 
                             <tr>
 
-                                <td class="fieldName"><span class="error">*</span>Address</td>
+                                <td class="fieldName"><span class="error"></span>Address</td>
                                 <td align="left">
                                     <textarea name="address">Test Address</textarea>            </td>
                             </tr>
 
                             <tr>
-                                <td class="fieldName"><span class="error">*</span>City</td>
+                                <td class="fieldName"><span class="error"></span>City</td>
 
                                 <td align="left">
                                     <input name="city" type="text" value="Mumbai" />            </td>
@@ -100,26 +102,26 @@
                             </tr>
 
                             <tr>
-                                <td class="fieldName"><span class="error">*</span>ZIP/Postal Code</td>
+                                <td class="fieldName"><span class="error"></span>ZIP/Postal Code</td>
                                 <td align="left">
                                     <input name="postal_code" type="text" value="400069" />            </td>
                             </tr>
 
                             <tr>
-                                <td class="fieldName"><span class="error">*</span>Country</td>
+                                <td class="fieldName"><span class="error"></span>Country</td>
                                 <td align="left">
                                     <input name="country" type="text" value="IND" />            </td>
                             </tr>
 
                             <tr>
-                                <td class="fieldName"><span class="error">*</span>Email</td>
+                                <td class="fieldName"><span class="error"></span>Email</td>
                                 <td align="left">
                                     <input name="email" type="text" value="test@test.com" />            </td>
                             </tr>
 
                             <tr>
 
-                                <td class="fieldName"><span class="error">*</span>Telephone</td>
+                                <td class="fieldName"><span class="error"></span>Telephone</td>
                                 <td align="left"><input name="phone" type="text" value="2211112222" /></td>
                             </tr>
 
@@ -181,7 +183,7 @@
 
                             <tr>
                                 <td valign="top" align="center" colspan="2">
-                                    <span class="error">*</span>
+                                    <span class="error"></span>
                                     <span>denotes required field</span>            </td>
                             </tr>
                         </table>
