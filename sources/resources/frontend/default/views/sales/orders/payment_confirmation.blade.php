@@ -31,6 +31,12 @@ if (strlen($hashData) > 0) {
     echo '<p>Invalid response</p>';
     exit;
 }
+
+if($response['paymentStatus']=='SUCCESS')
+{
+
+}
+
 ?>
 <HTML>
 <HEAD>

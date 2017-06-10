@@ -110,7 +110,7 @@
                             <tr>
                                 <td class="fieldName"><span class="error"></span>Country</td>
                                 <td align="left">
-                                    <input name="country" type="text" value="IND" /> </td>
+                                    <input disabled name="country" type="text" value="IND" /> </td>
                             </tr>
 
                             <tr>
