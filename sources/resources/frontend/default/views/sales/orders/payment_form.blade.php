@@ -18,7 +18,7 @@
                                 @endforeach
                             </ul>
                         </div>
-                        @endi
+                        @endif
                         <div class="holding-account">
                             <div class="col-md-10">
                                 <h4 class="text-center">Payment</h4>
