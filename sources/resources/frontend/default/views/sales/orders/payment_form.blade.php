@@ -28,7 +28,7 @@
 {{--do not use Form::open because we don't want the hidden token field --}}
 
                     <form class="form-horizontal"  method="post" action="{{route('payment.postForm')}}" name="frmTransaction" id="frmTransaction" >
-                        <table class="table table-bordered table-responsive document">
+                        <table class="table table-bordered table-responsive document transaction-detail">
                             <tr>
                                 <th colspan="2">Transaction Details</th>
                             </tr>
@@ -53,17 +53,17 @@
                                 <td  align="left" width="50%"> <!--<input name="secretkey" type="hidden" value="" size="35"/>--><br><span><font color="red"> Please Enter your Secret Key provided.</font></span></td>
                             </tr>
                             <tr>
-                                <td class="fieldName" width="50%"><span class="error"></span> Order No</td>
+                                <td><span class="error"></span> Order No</td>
 
-                                <td  align="left" width="50%">
+                                <td>
                                     {{ $order->getOrderId() }}
                                     <input name="reference_no" type="hidden" value="{{ $order->getOrderId() }}" />
 
                                 </td>
                             </tr>
                             <tr>
-                                <td class="fieldName" width="50%"><span class="error"></span>Amount</td>
-                                <td  align="left" width="50%">
+                                <td><span class="error"></span>Amount</td>
+                                <td>
                                     {{$order->getAmount()}}
                                     <input name="amount" type="hidden" value="{{$order->getAmount()}}" />
                                     <input name="currency" type="hidden" value="INR" >

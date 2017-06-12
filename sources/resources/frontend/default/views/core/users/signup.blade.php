@@ -20,14 +20,14 @@
                         <div class="col-md-offset-1 col-md-10">
                             <div class="form-group">
                                 <label class="control-label col-md-3" for="username">Name</label>
-                                <div class="col-md-9">
-                                    <div class="col-md-3 nopadding">
+                                <div class="col-md-9 nopadding">
+                                    <div class="col-xs-4 col-sm-3 col-md-3">
                                     <select class="form-control" v-model="user.salutation">
                                         <option value="mr">Mr.</option>
                                         <option value="mrs">Mrs.</option>
                                     </select>
                                     </div>
-                                    <div class="col-md-9 nopadding">
+                                    <div class="col-xs-8 col-sm-9 col-md-9">
                                         <input class="form-control"  maxlength="100" name="name" placeholder="Name" type="text" v-model="user.name" id="username">
                                     </div>
                                 </div>
