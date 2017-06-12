@@ -23,6 +23,7 @@
                     return [
                         'demat_account.depository'       =>  'required',
                         'demat_account.depository_participant'  =>  'required',
+                        'demat_account.depository_participant_id'  =>  'required',
                         'account_number'                 =>  'required',
                         'joint_account_holders.*.name'   =>  'required',
                         'nominees.*.name'                =>  'required'
