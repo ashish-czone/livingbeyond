@@ -141,7 +141,7 @@
                 'bond_debenture.bond_debenture_name.required' => 'Bond/Debenture name is required.',
 
                 //  FIXED DEPOSIT
-                'fixed_deposit.deposit_number.required' =>  'Deposit number is required.',
+                'fixed_deposit.deposit_number.required' =>  'Certificate/ Deposit number is required.',
                 'fixed_deposit.bank_name.required'  =>  'Please Select Bank.',
                 'fixed_deposit.other_bank.required' =>  'Please fill bank name in other.',
 
