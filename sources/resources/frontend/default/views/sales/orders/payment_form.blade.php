@@ -11,12 +11,13 @@
                         ?>
                     <div class="col-md-9">
                         @if (count($errors) > 0)
-                        <div class="alert alert-danger">
-                            <ul>
+                        <div class="validation-errors alert alert-danger" role="alert" transition="fade">
+                            <button type="button" class="close" @click="remove()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
                                 @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
+                                <div>{{ $error }}</div>
                                 @endforeach
-                            </ul>
                         </div>
                         @endif
                         <div class="holding-account">
