@@ -61,7 +61,7 @@
                 'account_number.numeric'    =>  'Account number must be numeric.',
                 'holder_name.required'   => 'Holder name is required.',
                 'holder_name.min'   => 'Holder name must be 3 or more character long.',
-                'locker.bank_locker_agency.required' => 'Bank locker agency is required.',
+                'locker.bank_locker_agency.required' => 'Name of the Bank/ Vault Agency is required.',
                 'nominees.*.name.required'  => 'Nominee name is required.',
                 'mutual_fund.organisation_name.required' => 'Organisation name is required.',
                 'locker.address.required'   => 'Address is required.',
