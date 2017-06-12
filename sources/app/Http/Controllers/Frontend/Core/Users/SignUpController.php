@@ -163,7 +163,7 @@ class SignUpController extends FrontendController
     public function verifyMobile(){
 
         $request = Request::all();
-
+        // code validation
         $validator = Validator::make($request, [
             'code' => 'required'
 
