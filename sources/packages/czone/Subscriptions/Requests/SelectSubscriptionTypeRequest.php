@@ -23,7 +23,7 @@ class SelectSubscriptionTypeRequest extends FormRequest{
     {
         return [
             'tnc.required'  =>  'Please check Terms & Conditions.',
-            'subscription_type_id.required' => 'Please select a subscription type.',
+            'subscription_type_id.required' => 'Please select a plan.',
         ];
     }
 }
