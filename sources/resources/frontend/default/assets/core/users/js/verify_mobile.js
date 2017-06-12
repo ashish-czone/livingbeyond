@@ -16,12 +16,16 @@ Vue.component('otp', {
                 if(response.body.success){
                     location.href = response.body.redirectUrl;
                 }else{
-                    this.$set(this, 'validationErrors', response.data);
+                    if(response.status==422){
+                        this.validationErrors = response.body;
+                    }
                 }
 
             }, (response) => {
                 // error callback
-                this.$set(this, 'validationErrors', response.body.message);
+                if(response.status==422){
+                    this.validationErrors = response.body;
+                }
             })
         }
     }

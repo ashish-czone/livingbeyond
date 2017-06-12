@@ -164,11 +164,16 @@ class SignUpController extends FrontendController
 
         $request = Request::all();
         // code validation
-        $validator = Validator::make($request, [
+        $validator = \Validator::make($request, [
             'code' => 'required'
 
         ], ['code.required' => 'Code is required'
-        ])->validate();
+        ]);
+
+        if($validator->fails())
+        {
+            return response()->json($validator->errors());
+        }
 
         //$userId = $request['id'];
         $verificationCode = [

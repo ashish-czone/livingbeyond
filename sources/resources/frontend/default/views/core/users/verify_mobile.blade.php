@@ -11,7 +11,7 @@
         ?>
 
         <div class="col-md-9 col-centered">
-            <div v-html="message"></div>
+            <validation-errors :messages="validationErrors"></validation-errors>
         <div class="col-md-12 col-centered">
             <section class="form-heading">
                 <h4 class="text-center">Verify OTP</h4>
