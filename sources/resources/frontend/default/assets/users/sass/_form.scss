@@ -261,9 +261,10 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 .modal-mask {
-  position: fixed;
+  position: absolute;
+  //position: fixed;
   z-index: 9998;
-  top: 0;
+  top: -150px;
   left: 0;
   width: 100%;
   height: 100%;
@@ -302,8 +303,13 @@ section#login .Remember-margin-left{ margin-left:10px;}
 }
 
 .modal-body {
-  margin: 0px 15px 0px 15px; height:500px; overflow: auto; border:1px solid #E0E0E0; padding: 30px 15px;
+  margin: 0px 15px 0px 15px;
+  //height:500px;
+  overflow: auto;
+  border:1px solid #E0E0E0;
+  padding: 30px 15px;
 }
+
 
 .modal-default-button {
   float: right;
@@ -747,4 +753,25 @@ table th {
   form .form-control{
    padding: 10px 7px 10px 7px!important;
   }
+}
+@media only screen and (min-width: 320px) and (max-width: 640px) {
+
+  .transaction-detail {
+
+      tr {
+        td{ width:100%; text-align: left;
+        &:first-child{ font-weight: 700;}
+        }
+        th {
+          display: block;
+        }
+      }
+    }
+  }
+
+.password-reset{
+  border: 1px solid #E0E0E0;
+  background: #F3F3F3;
+  padding: 10px 20px;
+  //text-transform: uppercase;
 }
