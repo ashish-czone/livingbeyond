@@ -17,13 +17,13 @@
                 <div class="col-md-12 form-background">
                     <div class="form-group">
                         <label class="control-label col-xs-12 col-sm-12 col-md-3" for="name">Name</label>
-                        <div class="col-xs-3 col-sm-3 col-md-2">
+                        <div class="col-xs-4 col-sm-3 col-md-2 mr">
                             <select class="form-control" v-model="user.salutation">
                                 <option value="mr">Mr.</option>
                                 <option value="mrs">Mrs.</option>
                             </select>
                         </div>
-                        <div class="col-xs-9 col-sm-9 col-md-7">
+                        <div class="col-xs-8 col-sm-9 col-md-7">
                             <input class="form-control " name="name" placeholder="Name" type="text" v-model="user.name" id="name"></div>
                     </div>
                     <div class="form-group">
