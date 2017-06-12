@@ -21,7 +21,7 @@ class OrderRequest extends FormRequest{
             'city'  =>  'required',
             'state'  =>  'required',
             'postal_code'  =>  'required',
-            'country'  =>  'required|max:3',
+            'country'  =>  'required|size:3',
             'email'  =>  'required',
             'phone'  =>  'required',
         ];
@@ -47,7 +47,7 @@ class OrderRequest extends FormRequest{
             'state.required' =>  'State is required.',
             'postal_code.required' =>  'Postal Code is required.',
             'country.required' =>  'Country is required.',
-            'country.max' =>  'Country\'s ISO Code is required.',
+            'country.size' =>  'Country\'s ISO Code is required.',
             'email.required' =>  'Email is required.',
             'phone.required' =>  'Phone is required.',
         ];
