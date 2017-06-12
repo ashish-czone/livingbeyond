@@ -90,7 +90,7 @@
 
 .flash-message{
   position: relative;
-  top: 0;z-index: 10000;
+  top: 0;z-index: 10006;
   .flash-message-detail{
     position: fixed;
     top: 0px;
@@ -741,3 +741,10 @@ table th {
 }
 
 .modal-center{position: absolute;}
+
+@media only screen and (min-width: 320px) and (max-width:360px) {
+
+  form .form-control{
+   padding: 10px 7px 10px 7px!important;
+  }
+}
