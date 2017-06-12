@@ -24,7 +24,7 @@
                 'office_address.string'         =>  'Office address must be string.',
                 'office_email.required'         =>  'Office email is required.',
                 'landline.numeric'              =>  'Landline must be numeric.',
-                'service_provider.required'     =>  'Service Provider is required.',
+                'service_provider.required'     =>  'Service Provider Type is required.',
                 'service_provider.string'       =>  'Service Provider must be string.',
                 'name.required'                 =>  'Name is required.',
                 'mobile.required'               =>  'Mobile is required.',
