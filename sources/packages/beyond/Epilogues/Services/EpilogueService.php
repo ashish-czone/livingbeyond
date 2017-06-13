@@ -108,7 +108,7 @@ class EpilogueService{
 
         $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
 
-        $file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.pdf';
+        $file = $path . DIRECTORY_SEPARATOR . str_slug($user->name) .'_epilogue'. '.pdf';
 
         echo 'Starting to generate HTML... Time:'.date('H:i:s');
 
