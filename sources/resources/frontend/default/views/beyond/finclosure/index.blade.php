@@ -2,6 +2,7 @@
 @section('content')
 
 <template id="finclosure-template">
+
     <div class="row">
         <?php
         //-- including common side menu

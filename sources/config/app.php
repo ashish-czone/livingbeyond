@@ -206,6 +206,7 @@ return [
 
         Intervention\Image\ImageServiceProvider::class,
         Benwilkins\FCM\FcmNotificationServiceProvider::class,
+        Elibyy\TCPDF\ServiceProvider::class,
 
         //Chumper\Zipper\ZipperServiceProvider::class
 
@@ -262,7 +263,8 @@ return [
 
         'Form' => Collective\Html\FormFacade::class,
         'Html' => Collective\Html\HtmlFacade::class,
-        'Zipper' => Chumper\Zipper\Zipper::class
+        'Zipper' => Chumper\Zipper\Zipper::class,
+        'PDF' => Elibyy\TCPDF\Facades\TCPDF::class
 
     ],
 
