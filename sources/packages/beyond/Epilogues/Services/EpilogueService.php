@@ -127,7 +127,7 @@ class EpilogueService{
 
         //-----zip
         $zip    =   new Zipper();
-        $epilogue_title =   $user->name.'_Epilogue.zip';
+        $epilogue_title =   str_replace("/", '-', $user->name).'_Epilogue.zip';
         echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
         try{
 
