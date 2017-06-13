@@ -5,6 +5,25 @@
         display: none;
     }
 </style>
+<style>
+    .epologue-table { border: 1px solid #ddd;}
+    .epilogue-table td{border: 1px solid #ddd;}
+    .epologue-table th{ font-weight: bold;}
+
+    .epologue-finance-table tr th,.epologue-my-finance-table tr th,.epologue-table tr th {width:16.5%;}
+    .epologue-finance-table tr td,.epologue-my-finance-table tr td,.epologue-table tr td {width:16.5%;border-collapse:collapse;}
+    .epilogue-description, .epilogue-heading {width:100%;text-align:center;}
+    .container-fluid.epilogue {padding:0;}
+
+    .epilogue-heading{padding-top:30px;padding-bottom:25px;}
+    .epilogue-description p {font-size:21px;color:#001;padding-bottom:0;}
+    .epilogue-beyond-logo {text-align:center;}
+    .epilogue-beyond-logo img {padding:25px 25px 15px;}
+    .epilogue-beyond-logo h5 {margin-top:0;padding-bottom:10px;}
+    .epilogue-beyond-logo h5 a {color:#0561c1;text-decoration:underline;}
+    .disclaimer {text-align:left;}
+    .epilogue-copyright {text-align:left;padding-bottom:30px;}
+</style>
 <?php
 
 $date_format    =   'd/m/Y';
