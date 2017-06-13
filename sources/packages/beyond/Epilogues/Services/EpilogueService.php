@@ -112,19 +112,19 @@ class EpilogueService{
 
         echo 'Starting to generate HTML... Time:'.date('H:i:s');
 
-        //$pdf = App::make('dompdf.wrapper');
+        $pdf = App::make('dompdf.wrapper');
 
         $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
 
         echo 'Starting to create pdf...'.$file.' Time:'.date('H:i:s');
 
-        PDF::SetTitle('Epilogue');
+        /*PDF::SetTitle('Epilogue');
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
-        PDF::Output($file);
-        /*@$pdf->loadHTML($html)
+        PDF::Output($file, 'F');*/
+        @$pdf->loadHTML($html)
             ->setPaper('a4', 'landscape')
-            ->save($file);*/
+            ->save($file);
 
 
         //-----zip
