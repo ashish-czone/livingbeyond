@@ -24,14 +24,7 @@
         <td>Date Of Birth</td>
         <td><?php echo $user->date_of_birth ? date("d/m/Y",strtotime($user->date_of_birth)) : ''; ?></td>
     </tr>
-    <tr>
-        <td>
-            Profile Pic
-        </td>
-        <td>
-            <?php if($user->profile_pic){ ?><img width="85" src="<?php echo asset("/storage").'/'.$user->profile_pic; ?>" class="img-circle" /><?php } ?>
-        </td>
-    </tr>
+
 
     </tbody>
 </table>
