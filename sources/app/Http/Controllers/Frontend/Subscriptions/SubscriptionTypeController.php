@@ -46,21 +46,22 @@ class SubscriptionTypeController extends FrontendController{
 
     public function store(SelectSubscriptionTypeRequest $selectSubscriptionTypeRequest){
 
-        $userId = \Auth::id();
+
+        //$userId = \Auth::id();
         $request = Request::all();
 
         //$this->_userService->updateProfile($userId, $request);
-        $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
+        /*$subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
 
         $order['user_id'] = $userId;
         $durationType = $this->_subscriptionTypeService->getDurationTypeOptions();
         $order['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $durationType[$subscriptionType->duration_type];
         $order['amount'] = $subscriptionType->amount;
-        $order['subscription_type_id'] = $subscriptionType->subscription_type_id;
-        $order = $this->_orderService->addOrder($order);
+        $order['subscription_type_id'] = $subscriptionType->subscription_type_id;*/
+        //$order = $this->_orderService->addOrder($order);
 
-        $redirectUrl =  route('payment.create', ['order_id' => $order->order_id]);
-        session(['order_id' => $order->order_id]);
+        $redirectUrl =  route('payment.url');
+        session(['subscription_type_id'=>$request['subscription_type_id']]);
         return response()->json(['success' => 1, 'redirect_url' => $redirectUrl]);
     }
 }

@@ -3,10 +3,10 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
     Route::group(['middleware' => ['auth', 'shareDocument']], function () {
 
-        Route::get('order/{order_id}', ['as' => 'payment.create', 'uses' => 'Sales\Orders\PaymentController@displayForm']);
+        //Route::get('order/{order_id}', ['as' => 'payment.create', 'uses' => 'Sales\Orders\PaymentController@displayForm']);
 
         //Route::post('payment', ['as' => 'payment.url', 'uses' => 'Sales\Orders\PaymentController@payment']);
 
-        Route::get('payment/response', ['as' => 'payment.redirectUrl', 'uses' => 'Sales\Orders\PaymentController@callback']);
+        //Route::get('payment/response', ['as' => 'payment.redirectUrl', 'uses' => 'Sales\Orders\PaymentController@callback']);
     });
 });
