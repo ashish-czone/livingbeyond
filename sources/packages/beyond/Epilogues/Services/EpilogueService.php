@@ -37,7 +37,8 @@ class EpilogueService{
         return Epilogue::select('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at','created_at', 'updated_at')
             //->groupBy('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at', 'created_at', 'updated_at')
             //->havingRaw('MAX(created_at)')
-                ->where('processed', '=', 0)
+                //->where('processed', '=', 0)
+                ->whereNull('start_at')
             ->orderBy('created_at', 'desc');
     }
 
@@ -46,7 +47,7 @@ class EpilogueService{
         $user   = User::findOrFail($userId);
         $query  =   $this->getLatestRecordBaseQuery();
         $epilogue   =   $query->where('user_id', '=', $user->id)->first();
-        if($epilogue && $epilogue->processed    ==  0)
+        if($epilogue)
         {
             return $epilogue;
         }
@@ -58,10 +59,9 @@ class EpilogueService{
 
     public function generateEpilogueOfUser($epilogue_id)
     {
-        View::addLocation(resource_path('frontend/default/views/'));
-
-        //$query  =   $this->getLatestRecordBaseQuery();
         $epilogue   =   Epilogue::findOrFail($epilogue_id);
+
+        View::addLocation(resource_path('frontend/default/views/'));
 
         $user   = User::findOrFail($epilogue->user_id);
 
@@ -110,13 +110,17 @@ class EpilogueService{
 
         $file = $path . DIRECTORY_SEPARATOR . str_replace("/", '-', $user->name) .'_epilogue'. '.pdf';
 
+        //$file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.html';
+
         echo 'Starting to generate HTML... Time:'.date('H:i:s');
 
 
 
         $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
 
-        echo 'Starting to create pdf...'.$file.' Time:'.date('H:i:s');
+        echo 'Starting to create pdf file...'.$file.' Time:'.date('H:i:s');
+
+        //file_put_contents($file, $html);
 
         PDF::SetTitle('Epilogue');
         PDF::AddPage();
@@ -152,14 +156,14 @@ class EpilogueService{
 
 
         if($epilogue)
-       {
-           if($epilogue->path && $epilogue->code)
-           {
-               $epilogue->processed    =   1;
-               $epilogue->save();
-               return $epilogue;
-           }
-       }
+        {
+            if($epilogue->path && $epilogue->code)
+            {
+                $epilogue->processed    =   1;
+                $epilogue->save();
+                return $epilogue;
+            }
+        }
 
         $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 

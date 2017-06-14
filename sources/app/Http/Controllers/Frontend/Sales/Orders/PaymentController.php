@@ -30,7 +30,7 @@ class PaymentController extends FrontendController
 
     //pay.php
     public function displayForm($orderId){
-        $order = Order::find($orderId);
+        $order = Order::findOrFail($orderId);
         $this->_gateway->setOrder($order);
 
         return view('sales.orders.payment_form', compact('order'));

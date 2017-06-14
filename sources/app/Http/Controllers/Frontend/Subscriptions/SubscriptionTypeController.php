@@ -49,7 +49,7 @@ class SubscriptionTypeController extends FrontendController{
         $userId = \Auth::id();
         $request = Request::all();
 
-        $this->_userService->updateProfile($userId, $request);
+        //$this->_userService->updateProfile($userId, $request);
         $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
 
         $order['user_id'] = $userId;
@@ -60,7 +60,7 @@ class SubscriptionTypeController extends FrontendController{
         $order = $this->_orderService->addOrder($order);
 
         $redirectUrl =  route('payment.create', ['order_id' => $order->order_id]);
-
+        session(['order_id' => $order->order_id]);
         return response()->json(['success' => 1, 'redirect_url' => $redirectUrl]);
     }
 }
