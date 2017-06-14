@@ -10,7 +10,22 @@ class SelectSubscriptionTypeRequest extends FormRequest{
         return [
 
             'subscription_type_id' => 'required',
-            'tnc'   =>  'required'
+            'tnc'   =>  'required',
+
+            //'reference_no'  =>  'required',
+            //'amount'  =>  'required',
+            'currency'  =>  'required',
+            //'description'  =>  'required',
+            //'return_url'  =>  'required',
+            'mode'  =>  'required',
+            'name'  =>  'required',
+            'address'  =>  'required',
+            'city'  =>  'required',
+            'state'  =>  'required',
+            'postal_code'  =>  'required',
+            'country'  =>  'required|size:3',
+            'email'  =>  'required',
+            'phone'  =>  'required',
         ];
     }
 
@@ -24,6 +39,22 @@ class SelectSubscriptionTypeRequest extends FormRequest{
         return [
             'tnc.required'  =>  'Please check Terms & Conditions.',
             'subscription_type_id.required' => 'Please select a plan.',
+
+            'reference_no.required' =>  'Reff No is required.',
+            'amount.required'   =>  'Amount is required.',
+            'currency.required' =>  'Currency is required.',
+            'description.required'   =>  'Description is required.',
+            'return_url.required' =>  'Return url is required.',
+            'mode.required' =>  'Mode is required.',
+            'name.required' =>  'Name is required.',
+            'address.required' =>  'Address is required.',
+            'city.required' =>  'City is required.',
+            'state.required' =>  'State is required.',
+            'postal_code.required' =>  'Postal Code is required.',
+            'country.required' =>  'Country is required.',
+            'country.size' =>  'Country\'s ISO Code is required.',
+            'email.required' =>  'Email is required.',
+            'phone.required' =>  'Phone is required.',
         ];
     }
 }

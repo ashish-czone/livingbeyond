@@ -10,13 +10,22 @@
 
         <div class="col-md-9">
 
-                <validation-errors :messages="validationErrors"></validation-errors>
+            @if (count($errors) > 0)
+            <div class="validation-errors alert alert-danger" role="alert" transition="fade">
+                <button type="button" class="close" @click="remove()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                @foreach ($errors->all() as $error)
+                <div>{{ $error }}</div>
+                @endforeach
+            </div>
+            @endif
 
             <section class="form-heading">
                 <h4 class="text-center">Subscription </h4>
             </section>
 
-            <form method="POST" @submit.prevent="subscribe" class="form-horizontal">
+            <form method="POST" v-bind:action="url" class="form-horizontal">
 
                 <fieldset class="padding-fieldset form-background">
                     <div class="row ">
@@ -31,12 +40,68 @@
                                     </div>
                                 </div>
                             </div>
+                            <!---------------------- payment form -------------------------->
+                            <input type="hidden" name="channel" value="10">
+                            <input type="hidden" name="account_id" value="24723">
+                            <input type="hidden" name="mode" value="LIVE">
+                            <input name="currency" type="hidden" value="INR" >
 
+                            <div>
+                                <label class="control-label">Billing Address</label>
+                            </div>
 
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Name</label>
+                                <div class="col-md-8">
+                                    <input required name="name" class="form-control" type="text" value="{{ \Auth::user()->name }}" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Email</label>
+                                <div class="col-md-8">
+                                    <input class="form-control" required name="email" type="text" value="{{ \Auth::user()->email }}" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Phone</label>
+                                <div class="col-md-8"><input class="form-control" required name="phone" type="text" value="{{ \Auth::user()->mobile }}" /></div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Address</label>
+                                <div class="col-md-8">
+                                    <textarea class="form-control" required name="address">{{ \Auth::user()->address }}</textarea>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4">City</label>
+                                <div class="col-md-8">
+                                    <input class="form-control" required name="city" type="text" value="{{ \Auth::user()->city }}" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4">State/Province</label>
+                                <div class="col-md-8">
+                                    <input class="form-control" required name="state" type="text" value="{{ \Auth::user()->state }}" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4">ZIP/Postal Code</label>
+                                <div class="col-md-8">
+                                    <input class="form-control" required name="postal_code" type="text" value="{{ \Auth::user()->pin }}" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Country</label>
+                                <div class="col-md-8">
+                                    <input class="form-control"  required name="country" type="text" value="IND" />
+                                </div>
+                            </div>
+
+                            <!---------------------- payment form -------------------------->
                             <div class="form-group">
                                 <label for="tnc" class="control-label col-md-4">Terms & Conditions</label>
                                 <div class="col-md-8">
-                                    <input id="tnc" type="checkbox" v-model="user.tnc" class="checkbox" style="margin-top: 5px;">
+                                    <input id="tnc" type="checkbox" name="tnc" class="checkbox" style="margin-top: 5px;">
                                 </div>
                             </div>
 
@@ -57,7 +122,7 @@
 <section id="login">
     <div class="container" id="subscription-grid">
         <subscription :usr='<?php echo $user ?>'
-                      url='<?php echo route("payment.url") ?>'
+                      url='<?php echo route("payment.postForm") ?>'
                       :subscription-types='<?php echo $subscriptionTypes ?>'
         >
 
