@@ -178,12 +178,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/benwilkins/laravel-fcm-notification.git",
-                "reference": "356708a05652acf1ed09c470eb5891bd61a281ae"
+                "reference": "3b6e15c57b8f3c8586c68159d124d99febf11d8b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/benwilkins/laravel-fcm-notification/zipball/356708a05652acf1ed09c470eb5891bd61a281ae",
-                "reference": "356708a05652acf1ed09c470eb5891bd61a281ae",
+                "url": "https://api.github.com/repos/benwilkins/laravel-fcm-notification/zipball/3b6e15c57b8f3c8586c68159d124d99febf11d8b",
+                "reference": "3b6e15c57b8f3c8586c68159d124d99febf11d8b",
                 "shasum": ""
             },
             "require": {
@@ -203,7 +203,7 @@
                 }
             ],
             "description": "Laravel FCM (Firebase Cloud Messaging) Notification Channel",
-            "time": "2017-05-25 16:22:18"
+            "time": "2017-06-13 19:49:18"
         },
         {
             "name": "chumper/zipper",
