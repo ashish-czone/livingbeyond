@@ -2,9 +2,12 @@
 
 namespace App\Exceptions;
 
+
 use Exception;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exception\HttpResponseException;
+use Illuminate\Validation\ValidationException;
 use Psr\Log\LoggerInterface;
 use Redirect;
 
@@ -58,17 +61,38 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-        if ($exception instanceof \Illuminate\Auth\Access\AuthorizationException)
+
+        // If the request wants JSON (AJAX doesn't always want JSON)
+        if ($request->wantsJson() && ( ! $exception instanceof HttpResponseException ) && ( ! $exception instanceof AuthenticationException ) && ( ! $exception instanceof ValidationException ))
         {
-            if ($request->expectsJson())
+            // Define the response
+            $response = [
+                'errors' => 'Sorry, something went wrong.'
+            ];
+
+            // If the app is in debug mode
+            if (config('app.debug'))
             {
-                return response()->json(['error' => $exception->getMessage()], 401);
+                // Add the exception class name, message and stack trace to response
+                $response['exception'] = get_class($exception); // Reflection might be better here
+                $response['error'] = $exception->getMessage();
+                $response['trace'] = $exception->getTrace();
             }
-            else
+
+            // Default response of 400
+            $status = 400;
+
+            // If this exception is an instance of HttpException
+            if ($this->isHttpException($exception))
             {
-                return redirect()->route('unauthorized.index', ['message' => $exception->getMessage()]);
+                // Grab the HTTP status code from the Exception
+                $status = $exception->getStatusCode();
             }
+
+            // Return a JSON response with the response array and status code
+            return response()->json($response, $status);
         }
+
         return parent::render($request, $exception);
     }
 

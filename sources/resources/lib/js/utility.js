@@ -94,25 +94,9 @@ Vue.http.interceptors.push(function(request, next) {
     // continue to next interceptor
     next(function(response) {
 
-
         this.EventBus.$emit('flashMessage');
-
         // modify response
-        if(response.status==422){
-            //Validation errors, nothing needs to be done
-        }else if(response.status==401){
-            //unauthorized user
-            this.EventBus.$emit('flashMessage', [{
-                text: "Unauthorized access. Please login."
-            }], 'danger');
-
-        } else if(response.status==500){
-
-            this.EventBus.$emit('flashMessage', [{
-                text: 'Internal server error'
-            }], 'danger');
-
-        } else if (response.body.success==1){
+        if (response.body.success==1){
             // IF SUCCESS == 1
             msg =   response.body.message ? response.body.message : 'Completed successfully';
 
@@ -127,17 +111,9 @@ Vue.http.interceptors.push(function(request, next) {
                 text: response.body.message ?  response.body.message[0] : 'Some thing went wrong'
             }], 'danger');
 
-        } else if(response.body.message){
-            // FOR PERMISSION ERROR
+        } else if(response.ok == false && response.status != 422){
             this.EventBus.$emit('flashMessage', [{
-                text: response.body.message
-            }], 'warning');
-
-            //window.scrollTo(0, 0);
-
-        } else if(response.ok == false){
-            this.EventBus.$emit('flashMessage', [{
-                text: response.statusText
+                text: response.body.error? response.body.error : response.statusText
             }], 'danger');
         }
         //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
