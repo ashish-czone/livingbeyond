@@ -56,6 +56,7 @@ class PaymentController extends FrontendController
         $_POST['reference_no']    =   $order->order_id;
         $_POST['amount']          =   $order->amount;
         $_POST['description']     =   $order->description;
+        $_POST['return_url']      =   route('payment.response');
 
         return view('sales.orders.payment_postform');
     }
