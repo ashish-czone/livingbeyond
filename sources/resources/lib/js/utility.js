@@ -99,9 +99,9 @@ Vue.http.interceptors.push(function(request, next) {
 
         // modify response
         if(response.status==422){
-
+            //Validation errors, nothing needs to be done
         }else if(response.status==401){
-
+            //unauthorized user
             this.EventBus.$emit('flashMessage', [{
                 text: response.error
             }], 'warning');
@@ -135,10 +135,10 @@ Vue.http.interceptors.push(function(request, next) {
 
             //window.scrollTo(0, 0);
 
-        } else {
-            /*this.EventBus.$emit('flashMessage', [{
+        } else if(response.ok == false){
+            this.EventBus.$emit('flashMessage', [{
                 text: 'Something went wrong, please try again!'
-            }], null);*/
+            }], 'danger');
         }
         //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
         document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
