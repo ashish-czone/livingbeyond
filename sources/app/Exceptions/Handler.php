@@ -60,9 +60,9 @@ class Handler extends ExceptionHandler
     {
         if ($exception instanceof \Illuminate\Auth\Access\AuthorizationException)
         {
-            if ($request->ajax())
+            if ($request->expectsJson())
             {
-                return response()->json(['message' => $exception->getMessage()]);
+                return response()->json(['error' => $exception->getMessage()], 401);
             }
             else
             {

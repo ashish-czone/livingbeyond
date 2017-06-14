@@ -103,8 +103,8 @@ Vue.http.interceptors.push(function(request, next) {
         }else if(response.status==401){
             //unauthorized user
             this.EventBus.$emit('flashMessage', [{
-                text: response.error
-            }], 'warning');
+                text: "Unauthorized access. Please login."
+            }], 'danger');
 
         } else if(response.status==500){
 
@@ -137,7 +137,7 @@ Vue.http.interceptors.push(function(request, next) {
 
         } else if(response.ok == false){
             this.EventBus.$emit('flashMessage', [{
-                text: 'Something went wrong, please try again!'
+                text: response.statusText
             }], 'danger');
         }
         //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
