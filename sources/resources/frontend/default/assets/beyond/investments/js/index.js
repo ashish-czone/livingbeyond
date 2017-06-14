@@ -177,6 +177,11 @@ Vue.component('investments', {
     },
 
     methods: {
+
+        loadInvestment: function(){
+            this.getResults();
+        },
+
         add_file: function()
         {
             this.file_titles.push({title:'', image:'', fakepath:'', file:null});
@@ -356,10 +361,6 @@ Vue.component('investments', {
 
         },
 
-        loadInvestment: function(){
-
-            this.getResults();
-        },
 
         setFinancialAccount: function(modelObj, eve){
             //console.log(eve.target.value, ' - ', modelObj);

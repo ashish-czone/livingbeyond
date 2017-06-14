@@ -1,6 +1,69 @@
 @extends('admin.layouts.default')
 @section('content')
 <template id="roles-template">
+    <modal v-if="showModal" @close="showModal = false" v-on:closepopup="showModal=false">
+        <!--
+          you can use custom content here to overwrite
+          default content
+        -->
+        <h3 slot="header">@{{ modalTitle }}</h3>
+
+        <div slot="body">
+            <form method="POST" @submit.prevent="saveRole(role.role_id)" v-if="!this.showDeleteModal">
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <p class="control has-icon has-icon-right">
+                        <input type="text" name="title" class="form-control" v-model="role.title" value="">
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label for="checkbox">Is Admin</label>
+                    <input type="checkbox" id="checkbox" name="model" value="0" v-model="role.admin">
+
+                </div>
+
+                <div class="form-group">
+                    <label>Permissions</label>
+
+                    <table class="table table-bordered">
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li v-for="(group, index) in groups">
+                                        <input type="checkbox" :value="group.group_id" v-model="selectedGroups">
+                                        <label :for="group.group_id">@{{ group.title }}</label>
+                                        <ul>
+                                            <li v-for="(permission, index) in permissions[group.group_id]">
+                                                <input type="checkbox" :value="permission.permission_id" v-model="rolePermission">
+                                                <label :for="permission.permission_id">@{{ permission.permission }}</label>
+                                            </li>
+
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+
+                <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
+                <button type="submit" class="btn btn-primary"> Submit</button>
+            </form>
+
+            <div v-if="this.showDeleteModal">
+                Are you sure want to delete this role.
+
+                <div>
+                    <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
+                    <button class="btn btn-primary" @click.prevent="deleteRole"> Ok</button>
+                </div>
+            </div>
+        </div>
+
+    </modal>
     <div class="box">
         <div class="box-header with-border">
             <button type="button" class="btn btn-primary btn-flat" style="float: right"  @click="createRole()">Add New</button>
@@ -29,70 +92,6 @@
                 </tbody>
             </table>
         </div>
-
-        <modal v-if="showModal" @close="showModal = false">
-            <!--
-              you can use custom content here to overwrite
-              default content
-            -->
-            <h3 slot="header">@{{ modalTitle }}</h3>
-
-            <div slot="body">
-                <form method="POST" @submit.prevent="saveRole(role.role_id)" v-if="!this.showDeleteModal">
-
-                    <div class="form-group">
-                        <label>Title</label>
-                        <p class="control has-icon has-icon-right">
-                            <input type="text" name="title" class="form-control" v-model="role.title" value="">
-                        </p>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="checkbox">Is Admin</label>
-                        <input type="checkbox" id="checkbox" name="model" value="0" v-model="role.admin">
-
-                    </div>
-
-                    <div class="form-group">
-                        <label>Permissions</label>
-
-                        <table class="table table-bordered">
-                            <tr>
-                                <td>
-                                    <ul>
-                                        <li v-for="(group, index) in groups">
-                                            <input type="checkbox" :value="group.group_id" v-model="selectedGroups">
-                                            <label :for="group.group_id">@{{ group.title }}</label>
-                                            <ul>
-                                                <li v-for="(permission, index) in permissions[group.group_id]">
-                                                    <input type="checkbox" :value="permission.permission_id" v-model="rolePermission">
-                                                    <label :for="permission.permission_id">@{{ permission.permission }}</label>
-                                                </li>
-
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-
-
-                    <button class="btn btn-primary" @click.prevent="showModal = false"> Cancel</button>
-                    <button type="submit" class="btn btn-primary"> Submit</button>
-                </form>
-
-                <div v-if="this.showDeleteModal">
-                    Are you sure want to delete this role.
-
-                    <div>
-                        <button class="btn btn-primary" @click="showModal = showDeleteModal = false"> Cancel</button>
-                        <button class="btn btn-primary" @click.prevent="deleteRole"> Ok</button>
-                    </div>
-                </div>
-            </div>
-
-        </modal>
 
     </div>
 </template>

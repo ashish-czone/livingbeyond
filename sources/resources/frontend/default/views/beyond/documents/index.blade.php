@@ -29,8 +29,152 @@
         </transition>
     </script>
 <template id="documents-template">
-    <div class="row">
 
+    <div class="row">
+        <!--POPUP CODE START---->
+        <modal v-if="showModal" v-on:closepopup="showModal=false">
+            <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
+
+            <div slot="body">
+                <validation-errors :messages="validationErrors"></validation-errors>
+                <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
+
+                    <div class="form-group" v-if="!investmentsDocType[document.type]">
+                        <label class="control-label col-md-4" for="documenttype">Document Type</label>
+                        <div class="col-md-8">
+                            <select name="type" @change="checkType" v-model="document.type" class="form-control" id="documenttype">
+                                <option value="">Select Type</option>
+                                <option v-for="(documentType,index) in documentTypes" :value="index" >
+                                    @{{documentType}}
+                                </option>
+                            </select>
+
+                        </div>
+                        <div class="col-md-8">
+                            @{{ investmentsDocType[document.type] }}
+                        </div>
+                    </div>
+
+                    <div class="form-group" v-if="document.type!=theEpilogueLetter">
+                        <label class="control-label col-md-4" for="title">Title</label>
+                        <div class="col-md-8">
+                            <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:" id="title">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group" v-if="document.file_path">
+                        <label class="control-label col-md-4" for="file">File</label>
+                        <div class="col-md-8">
+                            <div v-if="image.indexOf(document.meta_data.extension)!=-1">
+                                <img v-bind:src="path+'/'+documents[index].thumbnails.SMALL_IMAGE" width="50" height="50"  class="img-bordered"/>
+                            </div>
+                            <div v-else>
+                                <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label col-md-4" for="choosefile">Add File</label>
+                        <div class="col-md-8">
+                            <input @change="onFileChange" type="file" class="file">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                    <button class="browse btn btn-default btn-image" type="button"> Browse
+                                    </button>
+                                </span>
+                                <input type="text" class="form-control form-image choose" placeholder="No File Chosen" @change="onFileChange" disabled>
+                            </div>
+                            <div v-if="previewImage" class="col-xs-12 col-sm-12 col-md-12 nopadding img-top">
+                                <img width="85" v-bind:src="previewImage" class="img-thumbnail">
+                                <button type="button" @click="removeImage">x</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group" v-if="(document.type!=theEpilogueLetter && documentTypes.hasOwnProperty(document.type)) || document.type==''">
+                        <label class="control-label col-md-4">Add to 'The Epilogue'</label>
+                        <div class="col-md-8">
+                            <label class="radio-inline" for="yes">
+                                <input type="radio" v-model="document.epilogue" value="yes" id="yes">Yes</label>
+                            <label class="radio-inline" for="no">
+                                <input type="radio" v-model="document.epilogue" value="no" id="no">No
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-4 col-md-8">
+                            <button type="submit" class="btn btn-default"> Submit</button>
+                            <button class="btn btn-default cancle-button" @click.prevent="showModal = false"> Cancel</button>
+                        </div>
+                    </div>
+                    <!--<pulse-loader :loading="true"></pulse-loader>-->
+                </form>
+
+                <div class="col-md-12">
+
+                    <div v-if="modalTitle=='Delete Document'" class="form-group">
+                        <label class="control-label col-md-12 text-center"> Are you sure want to delete this document.
+                        </label>
+                        <div class="col-md-12 text-center margin-top">
+                            <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
+                            <button class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal document-e">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">Email: </label>
+                                <div class="col-md-8">
+                                    <input v-model="share.email" class="form-control" placeholder="Email:" type="text">
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4 ">Watermark: </label>
+                                <div class="col-md-8">
+                                    <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">Doc</label>
+                                <div class="col-md-8">
+                                    <a target="_blank" v-bind:href="path+'/'+document.file_path" title="click to preview">
+                                        <div v-if="image.indexOf(document.meta_data.extension)!=-1">
+                                            <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
+
+                                        </div>
+                                        <div v-else>
+                                            <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
+                                        </div>
+                                        <div>@{{ document.title }}</div>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="col-md-offset-4 col-md-8 margin-top">
+                                <a id="onlyfordownload" href="#" @click="download" class="btn btn-default">Download</a>
+                                <button class="btn btn-default" @click.prevent="mailIt">Mail</button>
+                                <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </modal>
+        <!--POPUP CODE END---->
         <?php
         //-- including common side menu
         echo view('core/users.side_menu');
@@ -92,154 +236,6 @@
             </table>
             <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
         </div>
-
-        <!--POPUP CODE START---->
-        <div class="col-md-9">
-
-            <modal v-if="showModal" v-on:closepopup="showModal=false">
-                <h4 slot="header" class="text-center">@{{modalTitle}}</h4>
-
-                <div slot="body">
-                    <validation-errors :messages="validationErrors"></validation-errors>
-                    <form method="POST" @submit.prevent="saveDocument(document.document_id)" v-if="modalTitle=='Add Document' || modalTitle == 'Edit Document'" class="form-horizontal">
-
-                        <div class="form-group" v-if="!investmentsDocType[document.type]">
-                            <label class="control-label col-md-4" for="documenttype">Document Type</label>
-                            <div class="col-md-8">
-                                <select name="type" @change="checkType" v-model="document.type" class="form-control" id="documenttype">
-                                    <option value="">Select Type</option>
-                                    <option v-for="(documentType,index) in documentTypes" :value="index" >
-                                        @{{documentType}}
-                                    </option>
-                                </select>
-
-                            </div>
-                            <div class="col-md-8">
-                                @{{ investmentsDocType[document.type] }}
-                            </div>
-                        </div>
-
-                        <div class="form-group" v-if="document.type!=theEpilogueLetter">
-                            <label class="control-label col-md-4" for="title">Title</label>
-                            <div class="col-md-8">
-                                <input type="text" name="title" class="form-control" v-model="document.title" placeholder="Name:" id="title">
-
-                            </div>
-
-                        </div>
-
-                        <div class="form-group" v-if="document.file_path">
-                            <label class="control-label col-md-4" for="file">File</label>
-                            <div class="col-md-8">
-                                <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                    <img v-bind:src="path+'/'+documents[index].thumbnails.SMALL_IMAGE" width="50" height="50"  class="img-bordered"/>
-                                </div>
-                                <div v-else>
-                                    <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="control-label col-md-4" for="choosefile">Add File</label>
-                            <div class="col-md-8">
-                                <input @change="onFileChange" type="file" class="file">
-                                <div class="input-group">
-                                <span class="input-group-btn">
-                                    <button class="browse btn btn-default btn-image" type="button"> Browse
-                                    </button>
-                                </span>
-                                    <input type="text" class="form-control form-image choose" placeholder="No File Chosen" @change="onFileChange" disabled>
-                                </div>
-                                <div v-if="previewImage" class="col-xs-12 col-sm-12 col-md-12 nopadding img-top">
-                                    <img width="85" v-bind:src="previewImage" class="img-thumbnail">
-                                    <button type="button" @click="removeImage">x</button>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="form-group" v-if="(document.type!=theEpilogueLetter && documentTypes.hasOwnProperty(document.type)) || document.type==''">
-                            <label class="control-label col-md-4">Add to 'The Epilogue'</label>
-                            <div class="col-md-8">
-                                <label class="radio-inline" for="yes">
-                                    <input type="radio" v-model="document.epilogue" value="yes" id="yes">Yes</label>
-                                <label class="radio-inline" for="no">
-                                    <input type="radio" v-model="document.epilogue" value="no" id="no">No
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <div class="col-md-offset-4 col-md-8">
-                                <button type="submit" class="btn btn-default"> Submit</button>
-                                <button class="btn btn-default cancle-button" @click.prevent="showModal = false"> Cancel</button>
-                            </div>
-                        </div>
-                        <!--<pulse-loader :loading="true"></pulse-loader>-->
-                    </form>
-
-                    <div class="col-md-12">
-
-                        <div v-if="modalTitle=='Delete Document'" class="form-group">
-                            <label class="control-label col-md-12 text-center"> Are you sure want to delete this document.
-                            </label>
-                            <div class="col-md-12 text-center margin-top">
-                                <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
-                                <button class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal document-e">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label class="col-md-4 control-label">Email: </label>
-                                    <div class="col-md-8">
-                                        <input v-model="share.email" class="form-control" placeholder="Email:" type="text">
-
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 ">Watermark: </label>
-                                    <div class="col-md-8">
-                                        <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="col-md-4 control-label">Doc</label>
-                                    <div class="col-md-8">
-                                        <a target="_blank" v-bind:href="path+'/'+document.file_path" title="click to preview">
-                                        <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                            <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
-
-                                        </div>
-                                        <div v-else>
-                                            <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
-                                        </div>
-                                            <div>@{{ document.title }}</div>
-                                            </a>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-offset-4 col-md-8 margin-top">
-                                    <a id="onlyfordownload" href="#" @click="download" class="btn btn-default">Download</a>
-                                    <button class="btn btn-default" @click.prevent="mailIt">Mail</button>
-                                    <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </modal>
-        </div>
-        <!--POPUP CODE END---->
     </div>
 </template>
         <section id="login">

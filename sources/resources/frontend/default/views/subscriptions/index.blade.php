@@ -57,7 +57,7 @@
 <section id="login">
     <div class="container" id="subscription-grid">
         <subscription :usr='<?php echo $user ?>'
-                      url='<?php echo route("order.store") ?>'
+                      url='<?php echo route("payment.url") ?>'
                       :subscription-types='<?php echo $subscriptionTypes ?>'
         >
 
