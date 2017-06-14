@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend\Sales\Orders;
 
 use App\Http\Controllers\FrontendController;
 use Czone\Sales\Orders\Models\Order;
+use Czone\Sales\Orders\Services\OrderService;
 use Czone\Sales\Payments\GatewayInterface;
 use Czone\Subscriptions\Events\SubscriptionActivatedEvent;
 use Czone\Subscriptions\Events\SubscriptionActivationErrorEvent;
@@ -22,36 +23,39 @@ class PaymentController extends FrontendController
     protected $_gateway;
     protected $_subscriptionService;
     protected $_userService;
-    protected $_subscriptionTypeService
+    protected $_subscriptionTypeService;
+    protected $_orderService;
 
-    public function __construct(GatewayInterface $gateway, SubscriptionTypeService $subscriptionTypeService, SubscriptionService $subscriptionService, UserService $userService)
+    public function __construct(GatewayInterface $gateway, SubscriptionTypeService $subscriptionTypeService, SubscriptionService $subscriptionService, UserService $userService, OrderService $orderService)
     {
         parent::__construct();
         $this->_gateway = $gateway;
         $this->_subscriptionService = $subscriptionService;
         $this->_subscriptionTypeService =   $subscriptionTypeService;
         $this->_userService = $userService;
+        $this->_orderService    =   $orderService;
     }
 
-    //pay.php
-    public function displayForm(SelectSubscriptionTypeRequest $request){
+
+
+    //post.php
+    public function postForm(SelectSubscriptionTypeRequest $request){
 
         $userId = \Auth::id();
         $request = Request::all();
 
-
         $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
 
+         $order['user_id'] = $userId;
+         $durationType = $this->_subscriptionTypeService->getDurationTypeOptions();
+         $order['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $durationType[$subscriptionType->duration_type];
+         $order['amount'] = $subscriptionType->amount;
+         $order['subscription_type_id'] = $subscriptionType->subscription_type_id;
+         $order = $this->_orderService->addOrder($order);
 
-        $durationType = $this->_subscriptionTypeService->getDurationTypeOptions();
-        $request['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $durationType[$subscriptionType->duration_type];
-        $request['amount'] = $subscriptionType->amount;
-
-        return view('sales.orders.payment_form', compact('request'));
-    }
-
-    //post.php
-    public function postForm(OrderRequest $orderRequest){
+        $_POST['reference_no']    =   $order->order_id;
+        $_POST['amount']          =   $order->amount;
+        $_POST['description']     =   $order->description;
 
         return view('sales.orders.payment_postform');
     }

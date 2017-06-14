@@ -52,29 +52,29 @@
                                 <td class="fieldName" width="50%"><span class="error"></span> Secret Key</td>
                                 <td  align="left" width="50%"> <!--<input name="secretkey" type="hidden" value="" size="35"/>--><br><span><font color="red"> Please Enter your Secret Key provided.</font></span></td>
                             </tr>
-                            <tr>
+                            <!--<tr>
                                 <td><span class="error"></span> Order No</td>
 
                                 <td>
-                                    {{ $order->getOrderId() }}
-                                    <input name="reference_no" type="hidden" value="{{ $order->getOrderId() }}" />
+                                    {{-- $order->getOrderId() --}}
+                                    <input name="reference_no" type="hidden" value="{{-- $order->getOrderId() --}}" />
 
                                 </td>
                             </tr>
                             <tr>
                                 <td><span class="error"></span>Amount</td>
                                 <td>
-                                    {{$order->getAmount()}}
-                                    <input name="amount" type="hidden" value="{{$order->getAmount()}}" />
+                                    {{$request['amount']}}
+                                    <input name="amount" type="hidden" value="{{$request['amount']}}" />
                                     <input name="currency" type="hidden" value="INR" >
                                 </td>
                             </tr>
                             <tr>
                                 <td class="fieldName"><span class="error"></span> Description</td>
                                 <td align="left">
-                                    {{ $order->getDescription() }}
-                                    <input name="description" type="hidden" value="{{ $order->getDescription() }}" /></td>
-                            </tr>
+                                    {{$request['description']}}
+                                    <input name="description" type="hidden" value="{{$request['description']}}" /></td>
+                            </tr>-->
                             <tr style="display: none;">
                                 <td class="fieldName"><span class="error"></span> Return Url</td>
                                 <td align="left"><input name="return_url" type="hidden" size="60" value="{{route('payment.response')}}" /></td>
