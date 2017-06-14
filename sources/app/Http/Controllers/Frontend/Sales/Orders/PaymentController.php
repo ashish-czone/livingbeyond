@@ -58,6 +58,11 @@ class PaymentController extends FrontendController
         $_POST['description']     =   $order->description;
         $_POST['return_url']      =   route('payment.response');
 
+        /***
+
+         write code mail reff no to user and admin
+         **/
+
         return view('sales.orders.payment_postform');
     }
 
@@ -119,15 +124,27 @@ class PaymentController extends FrontendController
             exit;
         }
 
+
+        $orderId = $response['MerchantRefNo'];
+        $order    =   Order::findOrFail($orderId);
+
+        if(!is_null($order->paymentStatus))
+        {
+            echo '<h1>Error</h1>';
+            echo 'Invalid reffrence number';
+            exit;
+        }
+
+
         if($response['paymentStatus']=='SUCCESS')
         {
             //$request = Request::all();
-            $orderId = $response['MerchantRefNo'];
-
-            $this->_subscriptionService->activateSubscription($orderId, \Auth::user(), $response);
+            $this->_subscriptionService->activateSubscription($order->order_id, \Auth::user(), $response);
             session(['success' => 1]);
 
         }else{
+            $order->paymentStatus   =   'FAILED';
+            $order->save();
             event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
             session(['success' => 0]);
         }
