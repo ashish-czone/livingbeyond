@@ -2,6 +2,7 @@
 
 namespace Czone\Core\Users\Listeners;
 
+use Beyond\Epilogues\Models\Epilogue;
 use Beyond\Epilogues\Services\EpilogueService;
 use Czone\Core\Notifications\EventNotification;
 use Czone\Core\Users\Events\NotLoggedInEvent;
@@ -30,7 +31,9 @@ class NotLoggedInEventListener
             $confidants = Confidant::where('user_id', '=', $user->id)->get();
 
             // code here to generate epilogue
-            $epilogue   =   $this->_epilogueService->generateEpilogueOfUser($user->id);
+            // generate an epilogue req first
+            $epilogue   =   $this->_epilogueService->registerLinkToGenerateEpilogueOfUser($user->id);
+            $epilogue   =   $this->_epilogueService->generateEpilogueOfUser($epilogue->epilogue_id);
             // code here to generate epilogue
 
             foreach ($confidants as $confidant){
