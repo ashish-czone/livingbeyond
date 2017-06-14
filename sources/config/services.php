@@ -40,5 +40,7 @@ return [
         'secret' => env('NEXMO_SECRET'),
         'sms_from' => '15556666666',
     ],
-
+    'fcm' => [
+        'key' => env('FCM_KEY')
+    ]
 ];

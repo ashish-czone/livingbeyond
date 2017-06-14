@@ -154,7 +154,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     public function routeNotificationForFcm()
     {
-        return $this->device_token;
+        return $this->device_tokens;
     }
 
 }
