@@ -3,59 +3,8 @@
 
 <template id="investments-template">
     <div class="row">
-        <?php
-        //-- including common side menu
-        echo view('core.users.side_menu');
-        //--
-        ?>
-        <div class="col-md-9 select-investment">
-
-            <section class="form-heading"><h4 class="text-center">My Finances</h4></section>
-            <section class="form-heading-invest">
-                <div class="row">
-                    <div class="form-group">
-                        <div class="col-xs-12 col-sm-12 col-md-10">
-                            <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment" style="height:40px;">
-                                <option value="">Select Finance Type</option>
-                                <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
-                            </select>
-                        </div>
-                        <div class="col-xs-12 col-sm-3 col-md-2">
-                            <button @click="callShowPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <table class="table table-bordered table-responsive investment" v-if="investmentSelector">
-                <thead>
-                <tr>
-                    <th>S. No.</th>
-                    <th v-for="header in tableHeaders[investmentSelector]">@{{ header }}</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr v-for="(item, index) in modelList">
-                    <td data-title="S. No.">@{{ laravelData.from ? laravelData.from+index: 1+index }}</td>
-
-                    <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
-                    <td data-title="Actions" class="vert-align">
-                        <a title="update" href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)" class="update">
-                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                        </a>
-                        <a href="#" @click="confirmDelete(index)" title="delete" class="delete">
-                            <i class="fa fa-fw fa-trash-o"></i>
-                        </a>
-                    </td>
-                </tr>
-                <tr v-if="modelList.length==0"><td colspan="7">Records Not Found</td></tr>
-                </tbody>
-            </table>
-            <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
-        </div>
         <!-------Pop up ---->
-        <div class="col-md-9">
-            <modal v-if="showModal" v-on:closepopup="showModal=false">
+        <modal v-if="showModal" v-on:closepopup="showModal=false">
                 <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
                 <div slot="body">
 
@@ -69,7 +18,7 @@
                                         My Finance Type
                                     </label>
                                     <div class="col-md-9">
-                                        <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type" :disabled="model.investment_id?true:false">
+                                        <select @change="loadInvestment" class="form-control" id="investment" v-model="model.investment_type">
                                             <option value="">Select Finance Type:</option>
                                             <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
 
@@ -149,13 +98,13 @@
                                                 <input type="text" class="form-control" v-model="file_titles[ind].title" id="file-title" placeholder="File Title:">
                                                 <input @change="onFileChange($event, ind)" type="file" class="file">
 
-                                            <span class="input-group-btn">
+                                                <span class="input-group-btn">
                                                 <button class="browse btn btn-default btn-image image-margin-left" type="button"> Browse
                                                 </button>
                                             </span>
                                                 <input type="text" class="form-control form-image" disabled placeholder="No File Chosen" v-model="file_titles[ind].fakepath">
 
-                                              <span class="input-group-btn">
+                                                <span class="input-group-btn">
                                                   <button title="Remove File" type="button" @click="remove_file(ind)" class="btn btn-default btn-cancle-radius">
                                                       <i class="fa fa-minus"></i>
 
@@ -241,10 +190,10 @@
                         <!-----------------NOTES-------------->
                         <div class="form-group" v-if="model.investment_type!=''">
                             <div class="row">
-                            <label class="control-label col-md-3" for="notes">Notes</label>
-                            <div class="col-md-9">
-                                <input type="text" class="form-control" v-model="model.notes" id="notes" placeholder="Notes">
-                            </div>
+                                <label class="control-label col-md-3" for="notes">Notes</label>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control" v-model="model.notes" id="notes" placeholder="Notes">
+                                </div>
                             </div>
                         </div>
                         <!-----------------END NOTES-------------->
@@ -270,8 +219,58 @@
                     </div>
                 </div>
             </modal>
-        </div>
         <!-------Pop up ---->
+        <?php
+        //-- including common side menu
+        echo view('core.users.side_menu');
+        //--
+        ?>
+        <div class="col-md-9 select-investment">
+
+            <section class="form-heading"><h4 class="text-center">My Finances</h4></section>
+            <section class="form-heading-invest">
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-xs-12 col-sm-12 col-md-10">
+                            <select id="selectInvestment" class="form-control" v-model="investmentSelector" @change="loadInvestment" style="height:40px;">
+                                <option value="">Select Finance Type</option>
+                                <option v-for="(type,key) in investmentTypes" v-bind:value="key">@{{ type }}</option>
+                            </select>
+                        </div>
+                        <div class="col-xs-12 col-sm-3 col-md-2">
+                            <button @click="callShowPopUp" class="btn btn-default investment-btn" type="button">Add New</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <table class="table table-bordered table-responsive investment" v-if="investmentSelector">
+                <thead>
+                <tr>
+                    <th>S. No.</th>
+                    <th v-for="header in tableHeaders[investmentSelector]">@{{ header }}</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr v-for="(item, index) in modelList">
+                    <td data-title="S. No.">@{{ laravelData.from ? laravelData.from+index: 1+index }}</td>
+
+                    <td v-bind:data-title="header" v-for="(header, key) in tableHeaders[investmentSelector]">@{{ key=='maturity_date'||key == 'date_of_maturity'?formatDate(item[key]):item[key]  }}</td>
+                    <td data-title="Actions" class="vert-align">
+                        <a title="update" href="#" @click="editInvestment({INVESTMENT_ID:item.investment_id}, index)" class="update">
+                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                        </a>
+                        <a href="#" @click="confirmDelete(index)" title="delete" class="delete">
+                            <i class="fa fa-fw fa-trash-o"></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr v-if="modelList.length==0"><td colspan="7">Records Not Found</td></tr>
+                </tbody>
+            </table>
+            <pagination :data="laravelData" v-on:pagination-change-page="getResults"></pagination>
+        </div>
+
     </div>
 </template>
 
