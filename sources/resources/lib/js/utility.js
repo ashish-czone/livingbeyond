@@ -112,8 +112,10 @@ Vue.http.interceptors.push(function(request, next) {
             }], 'danger');
 
         } else if(response.ok == false && response.status != 422){
+            var error = response.body.error || response.statusText || "An error occurred";
+
             this.EventBus.$emit('flashMessage', [{
-                text: response.body.error? response.body.error : response.statusText
+                text: error
             }], 'danger');
         }
         //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
