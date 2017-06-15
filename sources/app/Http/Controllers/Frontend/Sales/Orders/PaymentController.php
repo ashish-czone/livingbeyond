@@ -136,7 +136,7 @@ class PaymentController extends FrontendController
         }
 
 
-        if($response['paymentStatus']=='SUCCESS')
+        if($response['paymentStatus']=='SUCCESS' && $order->user_id==\Auth::id())
         {
             //$request = Request::all();
             $this->_subscriptionService->activateSubscription($order->order_id, \Auth::user(), $response);
