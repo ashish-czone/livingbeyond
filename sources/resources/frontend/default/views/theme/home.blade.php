@@ -57,7 +57,7 @@
 
                     remark to the journey of life!!!
                 </p>
-                <span class="click-here">Click here to <a href="<?php echo route('registration');?>" > <strong class="register">register</strong> </a> and explore!</span>
+                <span class="click-here"><a href="<?php echo route('registration');?>" > <strong class="register">Register NOW....</strong> </a> & Be Prepared!!!</span>
 
             </div>
         </div>
@@ -128,7 +128,7 @@
             <div class="row">
                 <div class="col-md-4 col-sm-4 scrollpoint sp-effect1">
                     <div class="media text-right feature">
-                        <a class="pull-right" href="#">
+                        <a class="pull-right">
                             <i class="fa fa-cogs fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -139,7 +139,7 @@
                         </div>
                     </div>
                     <div class="media text-right feature">
-                        <a class="pull-right" href="#">
+                        <a class="pull-right">
                             <i class="fa fa-file-text fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -154,7 +154,7 @@
                         </div>
                     </div>
                     <div class="media text-right feature">
-                        <a class="pull-right" href="#">
+                        <a class="pull-right">
                             <i class="fa fa-comment fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -163,7 +163,7 @@
                         </div>
                     </div>
                     <div class="media text-right feature">
-                        <a class="pull-right" href="#">
+                        <a class="pull-right">
                             <i class="fa fa-share-alt fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -175,10 +175,11 @@
                 </div>
                 <div class="col-md-4 col-sm-4" >
                     <img src="<?php echo asset('frontend/images/freeze/iphone-freeze.png') ?>" class="img-responsive scrollpoint sp-effect5" alt="">
+                    <span class="click-here">Click to <a href="<?php echo route('registration');?>" > <strong class="register">register</strong> </a> & explore!</span>
                 </div>
                 <div class="col-md-4 col-sm-4 scrollpoint sp-effect2">
                     <div class="media feature">
-                        <a class="pull-left" href="#">
+                        <a class="pull-left">
                             <i class="fa fa-envelope fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -189,7 +190,7 @@
                         </div>
                     </div>
                     <div class="media feature">
-                        <a class="pull-left" href="#">
+                        <a class="pull-left">
                             <i class="fa fa-pencil fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -198,7 +199,7 @@
                         </div>
                     </div>
                     <div class="media feature">
-                        <a class="pull-left" href="#">
+                        <a class="pull-left">
                             <i class="fa fa-calendar fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -222,12 +223,12 @@
                         </div>
                     </div>-->
                     <div class="media feature">
-                        <a class="pull-left" href="#">
+                        <a class="pull-left">
                             <i class="fa fa-plus fa-2x"></i>
                         </a>
                         <div class="media-body">
                             <h3 class="media-heading left">And much more!</h3>
-                            Appropriate info about SSL encryption & HTTPS is to be given...
+                            Mobile optimized, Fast loading design, User friendly interface, SSL layer with 64 bit encryption
                         </div>
                     </div>
                 </div>
