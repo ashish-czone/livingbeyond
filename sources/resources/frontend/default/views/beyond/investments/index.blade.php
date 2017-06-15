@@ -1,10 +1,9 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
-
 <template id="investments-template">
     <div class="row">
         <!-------Pop up ---->
-        <modal v-if="showModal" v-on:closepopup="showModal=false">
+        <modal v-if="showModal" v-on:closepopup="showModal=false; reset()">
                 <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
                 <div slot="body">
 

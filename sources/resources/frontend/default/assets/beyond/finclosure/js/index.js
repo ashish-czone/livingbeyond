@@ -1,7 +1,6 @@
 var mixins = require('../../../theme/js/mixins/mixins');
 
 
-
 Vue.component('finclosure', {
     mixins: [mixins.gridMixin],
     template: "#finclosure-template",
@@ -46,6 +45,7 @@ Vue.component('finclosure', {
         document.addEventListener("keydown", (e) => {
             if (this.showModal && e.keyCode == 27) {
                 this.showModal=false;
+                this.index = '';
             }
         });
     },

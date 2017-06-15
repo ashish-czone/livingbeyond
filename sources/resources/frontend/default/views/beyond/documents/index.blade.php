@@ -125,7 +125,7 @@
                         </label>
                         <div class="col-md-12 text-center margin-top">
                             <button class="btn btn-default" @click.prevent="deleteDocument"> Ok</button>
-                            <button class="btn btn-default cancle-button" @click="showModal = false"> Cancel</button>
+                            <button class="btn btn-default cancle-button" @click.prevent="showModal = false"> Cancel</button>
                         </div>
 
                     </div>
@@ -166,9 +166,9 @@
                             </div>
 
                             <div class="col-md-offset-4 col-md-8 margin-top">
-                                <a id="onlyfordownload" href="#" @click="download" class="btn btn-default">Download</a>
+                                <a id="onlyfordownload" href="#" @click.prevent="download" class="btn btn-default">Download</a>
                                 <button class="btn btn-default" @click.prevent="mailIt">Mail</button>
-                                <button class="btn btn-default cancle-button" @click="showModal = false">Cancel</button>
+                                <button class="btn btn-default cancle-button" @click.prevent="showModal = false">Cancel</button>
                             </div>
 
                         </div>

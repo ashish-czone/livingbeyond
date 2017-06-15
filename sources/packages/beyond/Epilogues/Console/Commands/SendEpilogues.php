@@ -50,8 +50,8 @@ class SendEpilogues extends Command
         if(!empty($requests)){
             foreach ($requests as $req)
             {
-                $req->start_at  =   new \DateTime();
-                $req->save();
+                /*$req->start_at  =   new \DateTime();
+                $req->save();*/
 
                 $user   =   User::findOrFail($req->user_id);
                 $epilouge   =   $this->_epilogueService->generateEpilogueOfUser((int)$req->epilogue_id);

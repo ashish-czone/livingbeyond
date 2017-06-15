@@ -158,6 +158,7 @@ Vue.component('investments', {
         document.addEventListener("keydown", (e) => {
             if (this.showModal && e.keyCode == 27) {
                 this.showModal=false;
+                this.reset();
             }
         })
     },
@@ -249,6 +250,8 @@ Vue.component('investments', {
             if (typeof page === 'undefined') {
                 page = 1;
             }
+
+            console.log(this.model.investment_type+' mdl-sel '+this.investmentSelector);
 
             this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
             var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';

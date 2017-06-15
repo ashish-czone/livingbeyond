@@ -11173,7 +11173,6 @@ Vue.component('documents', {
 var mixins = __webpack_require__(0);
 
 
-
 Vue.component('finclosure', {
     mixins: [mixins.gridMixin],
     template: "#finclosure-template",
@@ -11220,6 +11219,7 @@ Vue.component('finclosure', {
         document.addEventListener("keydown", function (e) {
             if (this$1.showModal && e.keyCode == 27) {
                 this$1.showModal=false;
+                this$1.index = '';
             }
         });
     },
@@ -11475,6 +11475,7 @@ Vue.component('investments', {
         document.addEventListener("keydown", function (e) {
             if (this$1.showModal && e.keyCode == 27) {
                 this$1.showModal=false;
+                this$1.reset();
             }
         })
     },
@@ -11570,6 +11571,8 @@ Vue.component('investments', {
             if (typeof page === 'undefined') {
                 page = 1;
             }
+
+            console.log(this.model.investment_type+' mdl-sel '+this.investmentSelector);
 
             this.investmentSelector = this.model.investment_type!='' ? this.model.investment_type : this.investmentSelector
             var url = this.investmentSelector ? this.routeUrl(this.loadInvestmentsOfTypeUrl, {INVESTMENT_TYPE: this.investmentSelector}) : '';
