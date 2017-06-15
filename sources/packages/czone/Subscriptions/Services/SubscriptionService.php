@@ -136,7 +136,7 @@ class SubscriptionService{
 
         $subscription = $this->getSubscriptionById($subscription->subscription_id);
 
-        $file = $this->createInvoice($order->user_id, $subscription);
+        $file = $this->createInvoice($order->user_id, $order, $subscription);
 
         $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
 
@@ -191,13 +191,17 @@ class SubscriptionService{
         return date(Subscription::DATE_FORMAT,strtotime ($expiringAt));
     }
 
-    protected function createInvoice($userId, $subscription){
+    protected function createInvoice($userId, $order, $subscription){
+
+        $user   = User::findOrFail($userId);
+
+        $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
 
         $path = storage_path('app/public/invoice'.DIRECTORY_SEPARATOR);
         $file = $path . 'subscription_activated_' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        @$pdf->loadView('sales.orders.invoice', $subscription)
+        @$pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes])
             ->setPaper('a4', 'landscape')
             ->save($file)
         ;
