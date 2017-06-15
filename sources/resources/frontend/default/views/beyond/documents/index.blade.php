@@ -3,6 +3,8 @@
 
     <script type="text/x-template" id="modal-template">
         <transition name="modal">
+            <div>
+                <div class="modal-bg"></div>
             <div class="modal-mask">
                 <div class="modal-wrapper">
                     <div class="modal-container">
@@ -26,6 +28,7 @@
                     </div>
                 </div>
             </div>
+                </div>
         </transition>
     </script>
 <template id="documents-template">

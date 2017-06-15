@@ -24,7 +24,7 @@
 
                            </p>
                                <p>
-                                   And what happens after the unfortunate demise of the user??? LivingBeyond.in doubles up as a
+                                   And what happens after the unfortunate insert and untimely demise of the user??? LivingBeyond.in doubles up as a
 
                                    trusted ‘privy’ and shares the ‘FINCLOSURE’ information, as per the instructions of the user. So,
 

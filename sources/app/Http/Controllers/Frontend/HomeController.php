@@ -35,6 +35,7 @@ class HomeController extends FrontendController
         return view('theme.contact');
     }
 
+
     public function sendContact(ContactUsRequest $contactUsRequest)
     {
         $data   =   $contactUsRequest->all();

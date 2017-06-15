@@ -69,7 +69,7 @@
         <div class="container">
 
             <div class="section-heading scrollpoint sp-effect3">
-                <h1>How it works</h1>
+                <h1>How it works ?</h1>
                 <div class="divider"></div>
                 <!--<p>Living Beyond Page</p>-->
             </div>
