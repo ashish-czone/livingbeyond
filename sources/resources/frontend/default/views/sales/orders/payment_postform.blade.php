@@ -23,6 +23,9 @@ foreach ($_POST as $key => $value){
 if (strlen($hashData) > 0) {
     $secureHash = strtoupper(hash($HASHING_METHOD, $hashData));
 }
+
+dd($_POST);
+
 ?>
 <html>
 <body onLoad="document.payment.submit();">
