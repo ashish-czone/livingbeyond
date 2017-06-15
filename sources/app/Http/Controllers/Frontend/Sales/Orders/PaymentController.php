@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend\Sales\Orders;
 
 
 use App\Http\Controllers\FrontendController;
+use Beyond\Users\Models\User;
 use Czone\Sales\Orders\Models\Order;
 use Czone\Sales\Orders\Services\OrderService;
 use Czone\Sales\Payments\GatewayInterface;
@@ -16,6 +17,7 @@ use Beyond\Users\Services\UserService;
 use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Illuminate\Support\Facades\Input;
 use Czone\Sales\Orders\Requests\OrderRequest;
+use Illuminate\Support\Facades\Mail;
 use Request;
 
 class PaymentController extends FrontendController
@@ -41,12 +43,12 @@ class PaymentController extends FrontendController
     //post.php
     public function postForm(SelectSubscriptionTypeRequest $request){
 
-        $userId = \Auth::id();
+        $user = User::findOrFail(\Auth::id());
         $request = Request::all();
 
         $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
 
-         $order['user_id'] = $userId;
+         $order['user_id'] = $user->id;
          $durationType = $this->_subscriptionTypeService->getDurationTypeOptions();
          $order['description'] = $subscriptionType->title . " Membership for " . $subscriptionType->duration . ' ' . $durationType[$subscriptionType->duration_type];
          $order['amount'] = $subscriptionType->amount;
@@ -59,9 +61,15 @@ class PaymentController extends FrontendController
         $_POST['return_url']      =   route('payment.response');
 
         /***
-
-         write code mail reff no to user and admin
+            code mail reff no to user and admin
+         *
          **/
+
+        Mail::send('sales.orders.order_initiation_user_mail',['user'=>$user->toArray(), 'order'=>$order->toArray()], function($message) use ($user, $order){
+                $message->to($user->email);
+            $message->subject($order->order_id. ' – SUBSCRIPTION PAYMENT INITIATED');
+            $message->cc(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
+        });
 
         return view('sales.orders.payment_postform');
     }
