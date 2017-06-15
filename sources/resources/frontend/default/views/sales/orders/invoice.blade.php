@@ -89,7 +89,7 @@
         <td>
             <p style="margin-bottom: 0cm"><font color="#000000">Subscription
                     for ‘The Finclosure’ &amp; ‘Dox-E’ on </font><a href="http://www.livingbeyond.in">www.livingbeyond.in</a><font color="#000000">
-                    for @if(!empty($subscription->duration_type)){{ $subscription->duration_type.' '.$duration_types[$subscription->duration_type] }}@endif</font></p>
+                    for @if(!empty($subscription->duration_type)){{ $subscription->duration.' '.$duration_types[$subscription->duration_type] }}@endif</font></p>
             <p style="margin-bottom: 0cm"><br>
             </p>
             <p style="margin-bottom: 0cm"><font color="#000000">ORDER REF NO – @if(!empty($order->order_id)){{ $order->order_id }}@endif
