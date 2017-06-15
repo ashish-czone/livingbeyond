@@ -40,6 +40,10 @@ class HomeController extends FrontendController
         return view('theme.tnc');
     }
 
+    public function showPP(){
+
+        return view('theme.privacy_policy');
+    }
 
     public function sendContact(ContactUsRequest $contactUsRequest)
     {
