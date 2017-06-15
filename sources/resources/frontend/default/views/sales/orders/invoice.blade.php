@@ -1,3 +1,4 @@
+@extends('theme.layouts.default_pdf')
 <p align="center" style="margin-bottom: 0cm; line-height: 100%">
     <a style="{{ $fontFamily }} {{ $style['email-masthead_name'] }}" href="{{ url('/') }}" target="_blank">
         <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" alt="logo" />
