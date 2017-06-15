@@ -10,7 +10,12 @@ return [
         ]
     ],
 
-    'mail_from'  =>  'dox-e@livingbeyond.in',
-    'mail_password'  =>  'amit@fin1',
+    'MAIL_DRIVER'   =>  'smtp',
+    'MAIL_HOST' =>  'smtp.gmail.com',
+    'MAIL_USERNAME' =>  'dox-e@livingbeyond.in',
+    'MAIL_PASSWORD' =>  'amit@fin1',
+    'MAIL_PRETEND'  =>  false,
+    'MAIL_PORT' =>  587,
+    'MAIL_ENCRYPTION'   =>  'tls',
     'from_name' =>  'Living Beyond'
 ];
