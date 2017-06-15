@@ -76,10 +76,6 @@
     </tbody></table>
 <p style="margin-bottom: 0cm; line-height: 100%"><br>
 </p>
-<p style="margin-bottom: 0cm; line-height: 100%"><br>
-</p>
-<p style="margin-bottom: 0cm; line-height: 100%"><br>
-</p>
 <table class="table table-bordered table-responsive document transaction-detail" >
     <tbody><tr>
         <td>
@@ -91,8 +87,6 @@
     </tr>
     <tr>
         <td>
-            <p style="margin-bottom: 0cm"><br>
-            </p>
             <p style="margin-bottom: 0cm"><font color="#000000">Subscription
                     for ‘The Finclosure’ &amp; ‘Dox-E’ on </font><a href="http://www.livingbeyond.in">www.livingbeyond.in</a><font color="#000000">
                     for @if(!empty($subscription->duration_type)){{ $subscription->duration_type.' '.$durationTypes[$subscription->duration_type] }}@endif</font></p>
@@ -136,17 +130,7 @@
 </p>
 <p style="margin-bottom: 0cm; line-height: 100%"><br>
 </p>
-<p style="margin-bottom: 0cm; line-height: 100%"><br>
-</p>
-<p style="margin-bottom: 0cm; line-height: 100%">
-    <br>
-</p>
-<p style="margin-bottom: 0cm; line-height: 100%"><br>
-</p>
-<p style="margin-bottom: 0cm; line-height: 100%"><br>
-</p>
-<p style="margin-bottom: 0cm; line-height: 100%"><br>
-</p>
+
 <p align="center" style="margin-bottom: 0cm; line-height: 100%">(This
     is a system generated invoice)</p>
 <div title="footer">
