@@ -35,7 +35,7 @@
                                 <label class="control-label col-md-4">Subscription</label>
                                 <div class="col-md-8" style="margin-top:7px;">
                                     <div v-for="(subscriptionType, index) in subscriptionTypes" class="list-group">
-                                        <input v-bind:id="'type'+index" name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline">
+                                        <input v-bind:id="'type'+index" name="subscription_type_id" type="radio" :value="subscriptionType.subscription_type_id" v-model="user.subscription_type_id" class="radio-inline"  :checked="subscriptionType.subscription_type_id==parseInt('{{old('subscription_type_id')}}')?true:false">
                                         <label v-bind:for="'type'+index">@{{ subscriptionType.title }} Rs. @{{ subscriptionType.amount }}</label>
                                     </div>
                                 </div>
@@ -53,47 +53,48 @@
                             <div class="form-group">
                                 <label class="control-label col-md-4">Name</label>
                                 <div class="col-md-8">
-                                    <input required name="name" class="form-control" type="text" value="{{ \Auth::user()->name }}" />
+                                    <input required name="name" class="form-control" type="text" value="@if(old('name')!=''){{old('name')}}@else{{ \Auth::user()->name }}@endif" />
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-4">Email</label>
                                 <div class="col-md-8">
-                                    <input class="form-control" required name="email" type="text" value="{{ \Auth::user()->email }}" />
+                                    <input class="form-control" required name="email" type="text" value="@if(old('email')!=''){{old('email')}}@else{{ \Auth::user()->email }}@endif" />
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-4">Phone</label>
-                                <div class="col-md-8"><input class="form-control" required name="phone" type="text" value="{{ \Auth::user()->mobile }}" /></div>
+                                <div class="col-md-8"><input class="form-control" required name="phone" type="text" value="@if(old('phone')!=''){{old('phone')}}@else{{ \Auth::user()->mobile }}@endif" /></div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-4">Address</label>
                                 <div class="col-md-8">
-                                    <textarea class="form-control" required name="address">{{ \Auth::user()->address }}</textarea>
+                                    <textarea class="form-control" required name="address">@if(old('address')!=''){{old('address')}}@else{{ \Auth::user()->address }}@endif</textarea>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-4">City</label>
                                 <div class="col-md-8">
-                                    <input class="form-control" required name="city" type="text" value="{{ \Auth::user()->city }}" />
+                                    <input class="form-control" required name="city" type="text" value="@if(old('city')!=''){{old('city')}}@else{{ \Auth::user()->city }}@endif" />
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-4">State/Province</label>
                                 <div class="col-md-8">
-                                    <input class="form-control" required name="state" type="text" value="{{ \Auth::user()->state }}" />
+                                    <input class="form-control" required name="state" type="text" value="@if(old('state')!=''){{old('state')}}@else{{ \Auth::user()->state }}@endif" />
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-4">ZIP/Postal Code</label>
                                 <div class="col-md-8">
-                                    <input class="form-control" required name="postal_code" type="text" value="{{ \Auth::user()->pin }}" />
+                                    <input class="form-control" required name="postal_code" type="text" value="@if(old('postal_code')!=''){{old('postal_code')}}@else{{ \Auth::user()->pin }}@endif" />
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="control-label col-md-4">Country</label>
                                 <div class="col-md-8">
-                                    <input class="form-control"  required name="country" type="text" value="IND" />
+                                    <input type="text" class="form-control" disabled value="INDIA">
+                                    <input class="form-control"  required name="country" type="hidden" value="IND" />
                                 </div>
                             </div>
 
