@@ -38,8 +38,6 @@ class PaymentController extends FrontendController
         $this->_orderService    =   $orderService;
     }
 
-
-
     //post.php
     public function postForm(SelectSubscriptionTypeRequest $request){
 
