@@ -35,10 +35,6 @@ class HomeController extends FrontendController
         return view('theme.contact');
     }
 
-    public function showTnc()
-    {
-        return view('theme.tnc');
-    }
 
     public function sendContact(ContactUsRequest $contactUsRequest)
     {

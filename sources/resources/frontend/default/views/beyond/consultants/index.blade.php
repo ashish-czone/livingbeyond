@@ -12,7 +12,7 @@
                 <form method="POST" class="form-horizontal" @submit.prevent="saveBSection(obj.consultant_id)" v-if="modalTitle!='Delete Service Provider'">
                     <validation-errors :messages="validationErrors"></validation-errors>
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 nopadding">
 
                             <div class="form-group">
                                 <label class="control-label col-md-4" for="service_provider">Service Provider Type</label>
@@ -188,6 +188,8 @@
 
 <script type="text/x-template" id="modal-template">
     <transition name="modal">
+        <div>
+            <div class="modal-bg"></div>
         <div class="modal-mask">
             <div class="modal-wrapper">
                 <div class="modal-container">
@@ -211,6 +213,7 @@
                 </div>
             </div>
         </div>
+            </div>
     </transition>
 </script>
 
