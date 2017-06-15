@@ -137,7 +137,7 @@ class PaymentController extends FrontendController
         if(!is_null($order->paymentStatus))
         {
             echo '<h1>Error</h1>';
-            echo 'Invalid reffrence number';
+            echo 'Invalid reference number: '.$response['MerchantRefNo'];
             exit;
         }
 
