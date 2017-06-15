@@ -2,14 +2,38 @@
 
 namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\FrontendController;
+use Beyond\Users\Models\User;
 use Czone\Core\Theme\Requests\ContactUsRequest;
+use Czone\Subscriptions\Services\SubscriptionService;
+use Czone\Subscriptions\Services\SubscriptionTypeService;
 use Illuminate\Support\Facades\Mail;
 use Swift_SmtpTransport;
 use Swift_Mailer;
+use Czone\Sales\Orders\Models\Order;
 
 
 class HomeController extends FrontendController
 {
+    protected $_subscriptionService;
+    protected $_subscriptionTypeService;
+    public function __construct(SubscriptionTypeService $subscriptionTypeService, SubscriptionService $subscriptionService)
+    {
+        $this->_subscriptionTypeService =   $subscriptionTypeService;
+        $this->_subscriptionService =   $subscriptionService;
+    }
+
+    public function invoice()
+    {
+
+        $subscription=$this->_subscriptionService->getSubscriptionById(90);
+        $order = Order::findOrFail(150);
+        $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
+        $user   =   User::findOrFail(81);
+        $params =   ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes];
+
+        return view('sales.orders.invoice', $params);
+    }
+
     public function index(){
 
         return view('theme.home');

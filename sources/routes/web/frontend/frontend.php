@@ -9,4 +9,5 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     Route::get('privacy_policy', ['as' => 'privacy_policy', 'uses' => 'HomeController@showPP']);
     Route::get('contact', ['as' => 'contact', 'uses' => 'HomeController@showContact']);
     Route::post('contact', ['as' => 'contact.send', 'uses' => 'HomeController@sendContact']);
+    Route::get('invoice', ['as'=>'invoice', 'uses'=>'HomeController@invoice']);
 });
