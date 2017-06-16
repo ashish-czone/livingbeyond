@@ -28,7 +28,6 @@ class SubscriptionTypeController extends FrontendController{
     }
 
     public function index(){
-
         $user = \Auth::user();
         $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
         $subscriber =   $this->_subscriptionService->isActiveSubscriber($user->id);

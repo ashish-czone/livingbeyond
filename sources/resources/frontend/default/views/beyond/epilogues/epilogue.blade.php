@@ -1,4 +1,96 @@
 
+<style>
+
+    table {
+        font-size: 16px;
+        border-collapse: collapse;
+    }
+
+    th{ height:50px; font-weight: bold;}
+    td{ height: 40px;}
+
+    table, td, th {
+        border: 1px solid #ddd;
+    }
+
+.epologue-table{
+    width:100%;
+    border: 1px solid #ddd;
+  tr{
+    td{
+      width: 50%;    border: 1px solid #ddd;
+    }
+  }
+}
+
+.epologue-finance-table{
+    width:100%;
+    border: 1px solid #ddd;
+
+  tr{
+    th{ width:25%}
+    td{
+      width: 25%;
+      border-collapse:collapse;border: 1px solid #ddd;
+    }
+  }
+}
+
+
+
+    .epologue-table, .epologue-finance-table, .epologue-my-finance-table{
+
+      tr{
+        th{ width:16.5%}
+        td{
+          width: 16.5%;
+          border-collapse:collapse;border: 1px solid #ddd;
+        }
+      }
+    }
+    .container-fluid.epilogue{padding: 0px;}
+    .epilogue-cover{}
+
+    .epilogue-heading{margin: auto;width: 100%; text-align: center;
+      padding-top: 30px;
+      //padding-top: 50px;
+      padding-bottom: 25px;}
+    .epilogue-description{width: 100%; text-align: center;
+
+      p{
+        font-size: 21px; color: #000011;padding-bottom: 0px;
+
+      }
+
+    }
+    .epilogue-beyond-logo {
+      text-align: center;
+
+      img {
+        //border: 1px solid #ddd;
+        padding: 25px;
+        padding-bottom: 15px;
+        //padding: 25px;
+
+      }
+
+      h5 { margin-top: 0px;
+        //margin-top: 20px;
+        padding-bottom: 10px;
+        //padding-bottom: 50px;
+        a {
+          color: #0561c1;
+          text-decoration: underline;
+        }
+
+      }
+    }
+
+    .disclaimer{text-align: left;}
+    .epilogue-copyright{text-align: left; padding-bottom: 30px;}
+</style>
+
+
 <?php
 
 $date_format    =   'd/m/Y';
