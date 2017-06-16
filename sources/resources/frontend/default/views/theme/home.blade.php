@@ -256,38 +256,28 @@
             <div class="slider filtering scrollpoint sp-effect5" >
 
                 <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/signup.jpg') ?>" alt="">
-                    <h4>Sign Up</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/user_detail.jpg') ?>" alt="">
+                    <!--<h4>Sign Up</h4>-->
                 </div>
                 <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/calendar.jpg') ?>" alt="">
-                    <h4>Event Calendar</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/holding_account.jpg') ?>" alt="">
+                    <!--<h4>Event Calendar</h4>-->
                 </div>
                 <div class="two">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/options.jpg') ?>" alt="">
-                    <h4>Some Options</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/Service_provider_personal.jpg') ?>" alt="">
+
+                   <!-- <h4>Some Options</h4>-->
                 </div>
                 <div class="three">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/sales.jpg') ?>" alt="">
-                    <h4>Sales Analysis</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/dox-e.jpg') ?>" alt="">
+                  <!--  <h4>Sales Analysis</h4>-->
                 </div>
 
                 <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/signup.jpg') ?>" alt="">
-                    <h4>Sign Up</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/notification.jpg') ?>" alt="">
+                   <!-- <h4>Sign Up</h4>-->
                 </div>
-                <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/calendar.jpg') ?>" alt="">
-                    <h4>Event Calendar</h4>
-                </div>
-                <div class="two">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/options.jpg') ?>" alt="">
-                    <h4>Some Options</h4>
-                </div>
-                <div class="three">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/sales.jpg') ?>" alt="">
-                    <h4>Sales Analysis</h4>
-                </div>
+
             </div>
         </div>
     </section>
