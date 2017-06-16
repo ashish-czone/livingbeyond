@@ -16,7 +16,7 @@ class MediaService{
         /*****
          *  SAURABH
          */
-        $filename   = isset($media['file_title']) && !empty(trim($media['file_title']))? $media['file_title'].'.'.time().'.'.$file->extension() :$media['created_by'].'.'.time().'.'.$file->extension();
+        $filename   = (isset($media['file_title']) && !empty(trim($media['file_title'])))? str_replace("/", '-',$media['file_title']).'.'.time().'.'.$file->extension() :$media['created_by'].'.'.time().'.'.$file->extension();
         $path   =   $file->storeAs('uploads', $filename, 'public');
 
         /*****
@@ -105,7 +105,7 @@ class MediaService{
         //$filename   =   \Auth::id().'_'.time().'.'.$file->extension();
         //$path   =   $file->storeAs('uploads', $filename, 'public');
 
-        $filename   = isset($media['file_title']) && !empty(trim($media['file_title'])) ? $media['file_title'].'.'.time().'.'.$file->extension() : $media['created_by'].'.'.time().'.'.$file->extension();
+        $filename   = (isset($media['file_title']) && !empty(trim($media['file_title']))) ? str_replace("/", '-',$media['file_title']).'.'.time().'.'.$file->extension() : $media['created_by'].'.'.time().'.'.$file->extension();
         $path   =   $file->storeAs('uploads', $filename, 'public');
 
         /*****

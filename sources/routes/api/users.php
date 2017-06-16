@@ -14,4 +14,11 @@ Route::group(['middleware' => ['cors'], 'namespace' => 'Frontend\Core\Users'], f
     Route::any('verify-otp', ['as' => 'api.verifyotp', 'uses' => 'ResetPasswordController@verifyOtp']);
     Route::post('user/update/{user}', ['as' => 'api.deviceToken.store', 'uses' => 'UsersController@update']);
 
+    //------------------------  AUTH URLS
+    //Route::group(['middleware'  =>  ['auth']], function (){
+
+        Route::post('user/store_device_token', ['as'=>'user.store_device_token', 'uses'=>'UsersController@storeDeviceToken']);
+
+    //});
+//------------------------  AUTH URLS
 });

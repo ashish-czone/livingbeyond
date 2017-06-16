@@ -31,6 +31,6 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
         Route::post('delete-avatar', ['as' => 'myProfile.avatar.delete', 'uses' => 'Core\Users\ProfileController@deleteImage']);
 
     });
-
+    //------------------------  AUTH URLS
 
 });

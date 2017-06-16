@@ -35,6 +35,8 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
         'password', 'remember_token',
     ];
 
+    protected $casts = ['device_token' => 'array'];
+
    /* public function getProfilePicAttribute()
     {
         $file =   $this->media->thumbnails;
