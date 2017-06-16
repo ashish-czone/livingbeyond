@@ -18,6 +18,12 @@ class EpilogueController extends FrontendController
         $this->_epilogueService =   $epilogueService;
     }
 
+    public function demo()
+    {
+        echo $this->_epilogueService->generateEpilogueOfUser(81, 'HTML');
+        dd();
+    }
+
     public function index()
     {
         //echo $this->_epilogueService->generateEpilogueOfUser(81);

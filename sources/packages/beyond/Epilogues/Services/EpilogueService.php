@@ -57,7 +57,7 @@ class EpilogueService{
         return $epilogue;
     }
 
-    public function generateEpilogueOfUser(int $userId)
+    public function generateEpilogueOfUser(int $userId, $format=NULL)
     {
         //$epilogue   =   Epilogue::findOrFail($epilogue_id);
 
@@ -97,9 +97,10 @@ class EpilogueService{
         $beyonduser = $this->_beyondUserService->getExtendedInfoById((int)$user->id);
         $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
-
-        //return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
-
+        if($format=='HTML')
+        {
+            return view('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'));
+        }
 
 
         if(!Storage::exists('/public/epilogue/'.$user->id)) {
