@@ -12,32 +12,32 @@
 |
 */
 //--- section for FRONTEND routes
-include_once('web/frontend/frontend.php');
-include_once('web/frontend/sms.php');
-include_once('web/frontend/subscriptions.php');
-include_once('web/frontend/tickets.php');
-include_once('web/frontend/core/users.php');
-include_once('web/frontend/sales/orders.php');
-include_once('web/frontend/sales/payments.php');
-include_once('web/frontend/beyond/documents.php');
-include_once('web/frontend/beyond/finclosure.php');
-include_once('web/frontend/beyond/users.php');
-include_once('web/frontend/beyond/consultants.php');
-include_once('web/frontend/beyond/investments.php');
-include_once('web/frontend/beyond/epilogues.php');
-include_once ('web/frontend/core/notifications.php');
+include('web/frontend/frontend.php');
+include('web/frontend/sms.php');
+include('web/frontend/subscriptions.php');
+include('web/frontend/tickets.php');
+include('web/frontend/core/users.php');
+include('web/frontend/sales/orders.php');
+include('web/frontend/sales/payments.php');
+include('web/frontend/beyond/documents.php');
+include('web/frontend/beyond/finclosure.php');
+include('web/frontend/beyond/users.php');
+include('web/frontend/beyond/consultants.php');
+include('web/frontend/beyond/investments.php');
+include('web/frontend/beyond/epilogues.php');
+include ('web/frontend/core/notifications.php');
 //------
 
 
 //---section for ADMIN routes
-include_once('web/admin/projects.php');
-include_once('web/admin/subscriptions.php');
-include_once('web/admin/tickets.php');
+include('web/admin/projects.php');
+include('web/admin/subscriptions.php');
+include('web/admin/tickets.php');
 
-include_once('web/admin/core/users.php');
-include_once('web/admin/core/authorization.php');
-include_once('web/admin/core/notification.php');
-include_once('web/admin/beyond/documents.php');
+include('web/admin/core/users.php');
+include('web/admin/core/authorization.php');
+include('web/admin/core/notification.php');
+include('web/admin/beyond/documents.php');
 //------
 
 

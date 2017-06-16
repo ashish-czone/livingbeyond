@@ -26,8 +26,8 @@
         </p>
     </div>
 
-    <div class="epilogue-beyond-logo">
-        <img src="<?php echo base_path('../public_html/frontend/images/living_beyond_epilogue_logo.png')?>" width="300px" />
+    <div class="epilogue-beyond-logo" align="center">
+        <img src="<?php echo base_path('../public_html/frontend/images/living_beyond_epilogue_logo.png')?>" width="200px"  />
         <h5> <a href="<?php echo route('home'); ?>">www.livingbeyond.in</a> </h5>
     </div>
     <div class="container">

@@ -44,7 +44,7 @@
                             <input type="hidden" name="channel" value="10">
                             <input type="hidden" name="account_id" value="24723">
                             <input type="hidden" name="mode" value="LIVE">
-                            <input name="currency" type="hidden" value="INR" >
+                            <input type="hidden" name="currency" value="INR" >
 
                             <div>
                                 <label class="control-label">Billing Address</label>

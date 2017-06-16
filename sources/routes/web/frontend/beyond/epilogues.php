@@ -7,4 +7,6 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
     Route::get('download_epilogue/{code}', ['as'    =>  'user.download_epilogue', 'uses'    => 'Beyond\Epilogues\EpilogueController@download']);
 
+    Route::get('demo_epilogue', ['as'    =>  'user.download_epilogue', 'uses'    => 'Beyond\Epilogues\EpilogueController@demo']);
+
 });

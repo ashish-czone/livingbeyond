@@ -101,6 +101,7 @@ class SubscriptionService{
 
         $order = Order::findOrFail($orderId);
         // BELOW LINEs IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
+        $order->invoice_no      =   Order::max('invoice_no')+1;
         $order->MerchantRefNo   =   $details['MerchantRefNo'];
         $order->PaymentID       =   $details['PaymentID'];
         $order->RequestID       =   $details['RequestID'];
@@ -165,12 +166,10 @@ class SubscriptionService{
         {
             $remaining =   Subscription::select(DB::raw('max(expiring_at) as remaining'))
                             ->where('user_id', $user_id)
-                            ->where('expiring_at', '>', date(Subscription::DATE_FORMAT))
+                            ->where('expiring_at', '>=', date(Subscription::DATE_FORMAT))
                             ->first();
             $remaining = $remaining->remaining ? $remaining->remaining : NULL;
         }
-
-
 
         $subscriptionType = SubscriptionType::findOrFail($subscription_type_id);
         $durationType = $subscriptionType->duration_type;
