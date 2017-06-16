@@ -12,15 +12,17 @@
                 <div class="col-md-12 col-sm-12 col-xs-12">
                     <div class="about-item scrollpoint sp-effect2">
 
-                        <div class="about-misson">
-                            <h3>A Vision Dedicated to the Missile Man Of India</h3>
+
+                            <h2>A Vision Dedicated to the Missile Man Of India</h2>
+                        <br>
+                        <br>
                             <div class="row">
-                                <div class="col-md-9>
+                                <div class="col-md-9">
                                     <img src="<?php echo asset('frontend/images/LB_About_Us.jpg') ?>" class="img-responsive" >
 
                                 </div>
 
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <p>
                                         March ahead;<br>
                                         DO NOT let yourself tire,<br>
@@ -36,8 +38,8 @@
                                 </div>
 
                             </div>
-                        </div>
 
+                    <div class="about-misson">
                         <div class="row">
                             <div class="col-md-12">
                                 <p>Mission: “To enable
@@ -45,7 +47,7 @@
                                     human life and the unforeseen situations over which we do not have
                                     any control”</p>
 
-                                <P ALIGN=JUSTIFY STYLE="margin-bottom: 0in"><A NAME="_GoBack"></A>It
+                                <p>It
                                     is usually observed that most of us are too busy to maintain updated
                                     records of our financial investments in a systematic &amp; organized
                                     manner; and often at the time of an untimely contingency, our family
@@ -53,10 +55,12 @@
                                     amounts have been lying in the form of unclaimed dividend, unclaimed
                                     shares, bank deposits, insurance policies, Provident Funds &amp; so
                                     on with various agencies– just because the legal heirs weren’t
-                                    aware of the investments made by their family members.</P>
-                                <P ALIGN=JUSTIFY STYLE="margin-bottom: 0in"><BR>
-                                </P>
-                                <P ALIGN=JUSTIFY STYLE="margin-bottom: 0in">Living Beyond aims to
+                                    aware of the investments made by their family members.</p>
+
+                                </p>
+
+
+                                <p>Living Beyond aims to
                                     provide a solution for this uncertain situation, which everyone of us
                                     may face sometime. Its Founder, Amit Porwal, is a professionally
                                     qualified Chartered Accountant with an experience of more than 15
@@ -65,7 +69,7 @@
                                     the past. Starting as a Solopreneur, Amit brought together
                                     professionals with wide experience in the fields of Information
                                     Technology, Taxation, Banking, Legal &amp; Accounts, who have been
-                                    vital in giving a concrete shape to the concept of Finclosure.</P>
+                                    vital in giving a concrete shape to the concept of Finclosure.</p>
 
                                 </P>
                             </div>
