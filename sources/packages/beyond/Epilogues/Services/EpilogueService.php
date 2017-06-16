@@ -57,13 +57,13 @@ class EpilogueService{
         return $epilogue;
     }
 
-    public function generateEpilogueOfUser($epilogue_id)
+    public function generateEpilogueOfUser(int $userId)
     {
-        $epilogue   =   Epilogue::findOrFail($epilogue_id);
+        //$epilogue   =   Epilogue::findOrFail($epilogue_id);
 
-        View::addLocation(resource_path('frontend/default/views/'));
+        //View::addLocation(resource_path('frontend/default/views/'));
 
-        $user   = User::findOrFail($epilogue->user_id);
+        $user   = User::findOrFail($userId);
 
         $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
         $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
@@ -106,19 +106,19 @@ class EpilogueService{
             Storage::makeDirectory('/public/epilogue/'.$user->id);
         }
 
-        $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
+        $path = public_path('storage/epilogue'.DIRECTORY_SEPARATOR.$user->id);
 
         $file = $path . DIRECTORY_SEPARATOR . str_replace("/", '-', $user->name) .'_epilogue'. '.pdf';
 
         //$file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.html';
 
-        echo 'Starting to generate HTML... Time:'.date('H:i:s');
+        //echo 'Starting to generate HTML... Time:'.date('H:i:s');
 
 
 
         $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
 
-        echo 'Starting to create pdf file...'.$file.' Time:'.date('H:i:s');
+        //echo 'Starting to create pdf file...'.$file.' Time:'.date('H:i:s');
 
         //file_put_contents($file, $html);
 
@@ -138,7 +138,7 @@ class EpilogueService{
         //-----zip
         $zip    =   new Zipper();
         $epilogue_title =   str_replace("/", '-', $user->name).'_Epilogue.zip';
-        echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
+        //echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
         try{
 
             $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
@@ -158,10 +158,10 @@ class EpilogueService{
 
         //-----zip
 
-        echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
+        //echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
 
 
-        if($epilogue)
+       /* if($epilogue)
         {
             if($epilogue->path && $epilogue->code)
             {
@@ -169,15 +169,15 @@ class EpilogueService{
                 $epilogue->save();
                 return $epilogue;
             }
-        }
+        }*/
 
-        $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
+        //$code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
-        $epilogue
+       /* $epilogue
             ->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
-            ->save();
+            ->save();*/
 
-        return $epilogue;
+        return $path.DIRECTORY_SEPARATOR.$epilogue_title;
     }
 
 }

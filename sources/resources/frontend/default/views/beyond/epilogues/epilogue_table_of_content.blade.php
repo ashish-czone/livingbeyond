@@ -8,7 +8,7 @@
     <table class="table table-bordered table-responsive epologue-table">
         <tr>
             <td>1.</td>
-            <td><a href="#myprofile">User Profile</a></td>
+            <td><a href="[url]#myprofile[/url]">User Profile</a></td>
         </tr>
         <tr>
             <td>2.</td>
