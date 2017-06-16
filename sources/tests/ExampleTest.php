@@ -18,7 +18,11 @@ class ExampleTest extends TestCase
     }
 
     public function testRegistration(){
-        $this->visitRoute('home')
-            ->see('Log in');
+        $this->visitRoute('login')
+            ->see('Log in')
+            ->type('saurabh.sri@czonetechnologies.com', 'email')
+            ->type('123456', 'password')
+            ->press('Submit')
+            ->seePageIs('/my-profile');
     }
 }
