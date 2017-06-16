@@ -17,7 +17,7 @@
                         <ol>
                             <li>
                                 <p><u><strong>Confidential Relationship, Potential Conflicts of Interest &amp; Disclosure of User Information</strong></u><u>:</u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The terms and conditions of this service, and all information and recommendations furnished by Living Beyond to the User and/or its Confidants, shall be treated as confidential by the parties, and shall not be disclosed to third parties except as provided for in herein and except as required by applicable laws, Rules or Regulations, and in response to appropriate requests of regulatory authorities, or as otherwise expressly agreed to in writing by the parties.</p>
                                     </li>
