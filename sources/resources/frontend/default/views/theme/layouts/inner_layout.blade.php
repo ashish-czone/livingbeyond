@@ -129,6 +129,16 @@
         $(this).parent().find('.choose').val($(this).val().replace(/C:\\fakepath\\/i, ''));
     });
 
+
+    // -------------
+    window.onclick = function(event) {
+        var _this = $(event.target);
+        console.log(_this);
+        if(_this.closest('.navbar-toggle').length == 0) {
+            $('#mob-nav').addClass('in');
+        }
+    }
+    // -------------
 </script>
 
 </div>

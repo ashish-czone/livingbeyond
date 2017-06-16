@@ -244,15 +244,15 @@
             <div class="section-heading scrollpoint sp-effect3">
                 <h1>Demo</h1>
                 <div class="divider"></div>
-                <p>See what’s included in the App</p>
+                <!--<p>See what’s included in the App</p>-->
             </div>
 
-            <div class="filter scrollpoint sp-effect3">
+           <!-- <div class="filter scrollpoint sp-effect3">
                 <a href="javascript:void(0)" class="button js-filter-all active">All Screens</a>
                 <a href="javascript:void(0)" class="button js-filter-one">User Access</a>
                 <a href="javascript:void(0)" class="button js-filter-two">Social Network</a>
                 <a href="javascript:void(0)" class="button js-filter-three">Media Players</a>
-            </div>
+            </div>-->
             <div class="slider filtering scrollpoint sp-effect5" >
 
                 <div class="one">
@@ -306,7 +306,7 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="review-person">
-                                    <img src="<?php echo asset('frontend/images/freeze/94.jpg') ?>" class="img-responsive">
+                                    <img src="<?php echo asset('frontend/images/freeze/93.jpg') ?>" class="img-responsive">
                                 </div>
                             </div>
                             <div class="col-md-10">
@@ -330,7 +330,7 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="review-person">
-                                    <img src="<?php echo asset('frontend/images/freeze/70.jpg') ?>" alt="" class="img-responsive">
+                                    <img src="<?php echo asset('frontend/images/freeze/93.jpg') ?>" alt="" class="img-responsive">
 
                                 </div>
                             </div>
