@@ -27,6 +27,7 @@ Vue.component('sidemenu',{
 
     methods:{
         getEpilogueOfUser:function () {
+            window.location.href=this.epilogueUrl;
             this.$http.get(this.epilogueUrl).then((response)=> {
                 //success
                 //console.log(response);
