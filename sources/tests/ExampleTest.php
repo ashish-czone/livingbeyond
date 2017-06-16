@@ -13,7 +13,12 @@ class ExampleTest extends TestCase
      */
     public function testBasicExample()
     {
-        $this->visit('/')
-             ->see('Laravel');
+        $this->visitRoute('home')
+             ->see('LivingBeyond');
+    }
+
+    public function testRegistration(){
+        $this->visitRoute('home')
+            ->see('Log in');
     }
 }
