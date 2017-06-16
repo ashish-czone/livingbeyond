@@ -1,4 +1,96 @@
 
+<style>
+
+    table {
+        font-size: 16px;
+        border-collapse: collapse;
+    }
+
+    th{ height:50px; font-weight: bold;}
+    td{ height: 40px;}
+
+    table, td, th {
+        border: 1px solid #ddd;
+    }
+
+.epologue-table{
+    width:100%;
+    border: 1px solid #ddd;
+  tr{
+    td{
+      width: 50%;    border: 1px solid #ddd;
+    }
+  }
+}
+
+.epologue-finance-table{
+    width:100%;
+    border: 1px solid #ddd;
+
+  tr{
+    th{ width:25%}
+    td{
+      width: 25%;
+      border-collapse:collapse;border: 1px solid #ddd;
+    }
+  }
+}
+
+
+
+    .epologue-table, .epologue-finance-table, .epologue-my-finance-table{
+
+      tr{
+        th{ width:16.5%}
+        td{
+          width: 16.5%;
+          border-collapse:collapse;border: 1px solid #ddd;
+        }
+      }
+    }
+    .container-fluid.epilogue{padding: 0px;}
+    .epilogue-cover{}
+
+    .epilogue-heading{margin: auto;width: 100%; text-align: center;
+      padding-top: 30px;
+      //padding-top: 50px;
+      padding-bottom: 25px;}
+    .epilogue-description{width: 100%; text-align: center;
+
+      p{
+        font-size: 21px; color: #000011;padding-bottom: 0px;
+
+      }
+
+    }
+    .epilogue-beyond-logo {
+      text-align: center;
+
+      img {
+        //border: 1px solid #ddd;
+        padding: 25px;
+        padding-bottom: 15px;
+        //padding: 25px;
+
+      }
+
+      h5 { margin-top: 0px;
+        //margin-top: 20px;
+        padding-bottom: 10px;
+        //padding-bottom: 50px;
+        a {
+          color: #0561c1;
+          text-decoration: underline;
+        }
+
+      }
+    }
+
+    .disclaimer{text-align: left;}
+    .epilogue-copyright{text-align: left; padding-bottom: 30px;}
+</style>
+
+
 <?php
 
 $date_format    =   'd/m/Y';
@@ -528,17 +620,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <!--<img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" />--><?php /*}else{*/?>
-    <!--<img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />-->
-    <?php /*} */?>
-    <!--</td>
-</tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -617,17 +699,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -709,17 +781,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <!--<img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" />--><?php /*}else{*/?>
-    <!--<img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />-->
-    <?php /*} */?>
-    <!--</td>
-</tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -800,17 +862,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
-                <img width="100" src="{{--asset('/storage')--}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -841,17 +893,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -913,17 +955,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{--asset('/storage')--}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1005,17 +1037,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1044,17 +1066,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1098,17 +1110,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1152,17 +1154,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1271,17 +1263,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1332,17 +1314,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1387,17 +1359,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1453,17 +1415,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1500,17 +1452,7 @@ $ind=0
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
-    <!--<tr>
-        <th>File</th>
-        <td>
-            <?php
-    /*            $meta   =   json_decode($doc->media->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$doc->media->thumbnails){ $thumb=json_decode($doc->media->thumbnails, true); */?>
-                <img width="100" src="{{asset('/storage')}}/{{ $thumb['SMALL_IMAGE'] }}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-            <?php /*} */?>
-        </td>
-    </tr>-->
+
     <!------files----->
     @endforeach
     <tr>
@@ -1552,13 +1494,7 @@ $ind=0
         <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $index+=1 }}</a></td>
         <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
-       <!-- <td><?php
-/*
-            $meta   =   json_decode($document->meta_data);
-            if($meta->extension!='pdf'&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */?>
-                <img width="100" src="{{asset("/storage")}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
-                <img width="100" src="{{asset("/storage")}}/uploads/pdf_default.png" />
-            <?php /*} */?></td>-->
+
     </tr>
     @endif
     @endforeach
@@ -1587,15 +1523,7 @@ $index=0
             <th>Title</th>
             <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
         </tr>
-        <!--<tr>
-            <th>Image</th>
-            <td><?php
-/*                $meta   =   json_decode($document->meta_data);
-                if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */?>
-                    <img width="100" src="{{asset('/storage')}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
-                    <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-                <?php /*} */?></td>
-        </tr>-->
+
         <tr>
             <th>Epilogue</th>
             <td>{{ucfirst($document->epilogue)}}</td>

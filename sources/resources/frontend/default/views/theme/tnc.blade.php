@@ -11,14 +11,14 @@
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
-                    <div class="about-item text-left-faq">
+                    <div class=" terms-n-condintion scrollpoint sp-effect2">
 
 
                         <p>Please read the terms and conditions in full before you use the website.</p>
                         <ol>
                             <li>
                                 <p><u><strong>General:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>These terms and conditions cover the use of/for the services provided on <a href="http://www.livingbeyond.in">www.livingbeyond.in</a> (hereinafter referred to as &lsquo;Living Beyond&rsquo; or the &lsquo;website&rsquo; interchangeably) by Finacumen Consultants Pvt. Ltd (herein after referred to as &lsquo;Finacumen&rsquo;) to the User/you (hereinafter referred to as the User) on its Web Portal as well as Mobile Applications.</p>
                                     </li>
@@ -45,18 +45,20 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="2">
+
+
                             <li>
                                 <p><u><strong>Services/Products:</strong></u></p>
+                                <div class="order-list" style="padding-bottom: 10px;">Living Beyond shall offer services to the Users as detailed on the website from time to time only against payment for such services.</div>
+
                             </li>
-                        </ol>
-                        <p>Living Beyond shall offer services to the Users as detailed on the website from time to time only against payment for such services.</p>
-                        <ol start="3">
+
+
+
                             <li>
                                 <p><u><strong>FINCLOSURE</strong></u>:</p>
-                                <ol>
-                                    <ol>
+
+                                    <ol class="order-list">
                                         <li>
                                             <p>The User understands and accepts that in the section named as the Finclosure on the website, the User will upload/update information regarding his financial relationships/arrangements in the prescribed format.</p>
                                         </li>
@@ -70,14 +72,14 @@
                                             <p>The Scheduled Login Date shall be determined by the website in accordance with the Revisit interval opted by the User with reference to the latest visit/login on the website by the User.</p>
                                         </li>
                                     </ol>
-                                </ol>
+
                             </li>
-                        </ol>
-                        <ol start="4">
+
+
                             <li>
                                 <p><u><strong>Dox-E:</strong></u></p>
-                                <ol>
-                                    <ol>
+
+                                    <ol class="order-list">
                                         <li>
                                             <p>The User understands and accepts that in the Section named as the Dox-E on the website, the User can upload any document of the User which can be maintained by the User in DOX-E and shared externally whenever required at the option of the User.</p>
                                         </li>
@@ -97,13 +99,13 @@
                                             <p>The website or Finacumen shall not be liable for any external sharing of documents by the User itself to any external source.</p>
                                         </li>
                                     </ol>
-                                </ol>
+
                             </li>
-                        </ol>
-                        <ol start="5">
+
+
                             <li>
                                 <p><u><strong>Charges &amp; Payments</strong></u>:</p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p><span lang="nl-NL">Payments </span>in the form of subscription charges as specified by Living Beyond from time to time shall be payable by the User in order to avail services offered by Living Beyond.</p>
                                     </li>
@@ -118,11 +120,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="6">
+
+
                             <li>
                                 <p><u><strong>Revisit Interval</strong></u>:</p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The User understands that the User must mandatorily choose, from among the options available on the website, the time interval within which the User shall be required to revisit &amp; logon to the website repeatedly.</p>
                                     </li>
@@ -137,11 +139,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="7">
+
+
                             <li>
                                 <p><span lang="fr-FR"><u><strong>Nomination</strong></u></span><u><strong> of the Confidant(s):</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The User understands and accepts that for availing the services of Living Beyond, the User will<span lang="it-IT"> designate one or more </span>Confidant(s), in the manner prescribed on the website, to whom details pertaining to the Financial information of the User shall be disclosed in the event of unfortunate demise of the User.</p>
                                     </li>
@@ -156,11 +158,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="8">
+
+
                             <li>
                                 <p><u><strong>Liabilities &amp; Responsibilities of the User:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The User is bound to disclose true information/data as required to be maintained on the website.</p>
                                     </li>
@@ -190,11 +192,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="9">
+
+
                             <li>
                                 <p><u><strong>Representations &amp; Obligations of Living Beyond &amp; Finacumen Consultants Private Limited</strong></u>:</p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>Living Beyond does not guarantee or expressly make any representations save and except as disclosed herein.</p>
                                     </li>
@@ -209,11 +211,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="10">
+
+
                             <li>
-                                <p><u><strong>Confidential Relationship, Potential Conflicts of Interest &amp; Disclosure of User Information</strong></u><u>:</u></p>
-                                <ol>
+                                <p><u><strong>Confidential Relationship, Potential Conflicts of Interest &amp; Disclosure of User Information</strong></u>:</p>
+                                <ol class="order-list">
                                     <li>
                                         <p>The terms and conditions of this service, and all information and recommendations furnished by Living Beyond to the User and/or its Confidants, shall be treated as confidential by the parties, and shall not be disclosed to third parties except as provided for in herein and except as required by applicable laws, Rules or Regulations, and in response to appropriate requests of regulatory authorities, or as otherwise expressly agreed to in writing by the parties.</p>
                                     </li>
@@ -263,11 +265,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="11">
+
+
                             <li>
-                                <p><u><strong>The User and/or its Confidants agrees, acknowledges and undertakes</strong></u><u>:</u></p>
-                                <ol>
+                                <p><u><strong>The User and/or its Confidants agrees, acknowledges and undertakes</strong></u>:</p>
+                                <ol class="order-list">
                                     <li>
                                         <p>that it is not possible to completely secure and maintain confidential Internet Communications (whether encrypted or not) and accordingly that the confidentiality, security and integrity of any Internet Communications cannot be fully assured;</p>
                                     </li>
@@ -288,11 +290,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="12">
+
+
                             <li>
                                 <p><u><strong>Limitation of Liability</strong></u>:</p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>Neither Living Beyond nor Finacumen nor their officers, directors, users or agents shall be liable for sending of the Epilogue to the Confidants chosen by the User in case the User fails to revisit the website within the Revisit Interval chosen by him despite repeated reminders.</p>
                                     </li>
@@ -304,11 +306,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="13">
+
+
                             <li>
                                 <p><span lang="fr-FR"><u><strong>Force Majeure</strong></u></span><u>:</u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>Living Beyond shall not be in breach of this Terms of Service if there is any loss or damage, and shall not be liable or responsible for any loss or damage, incurred by the User and/or its Confidants as a result of, any total or partial failure, interruption or delay in performance of its duties and obligations occasioned by any act of God, fire, act of government, state, governmental or authority or any investment exchange and/or clearing system, war, civil commotion, terrorism, failure of any computer dealing system, interruptions of power supplied, labour disputes of whatever nature or any other reason (whether or not similar in kind to any of the above) beyond Living Beyond&rsquo;<span lang="pt-PT">s control.</span></p>
                                     </li>
@@ -317,11 +319,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="14">
+
+
                             <li>
                                 <p><u><strong>Indemnity</strong></u>:</p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>Living Beyond shall not be liable to the User and/or its Confidants for, and the User and/or its Confidants shall indemnify and keep indemnified Living Beyond or its agents against, all losses, costs, damages, claims, demands and expenses, including claims or other demands whatsoever which may be suffered, incurred or sustained by Living Beyond/User and/or its Confidants as a result of any communication, or omission of communication, including but not limited to Internet Communications effected between Living beyond and the User and/or its Confidants.</p>
                                     </li>
@@ -333,11 +335,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="15">
+
+
                             <li>
                                 <p><u><strong>Term, Renewal &amp; Termination</strong></u>:</p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>All services shall be rendered to the User as per terms hereof, and shall commence from the effective date viz date on which user makes the payment for subcription.</p>
                                     </li>
@@ -349,11 +351,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="16">
+
+
                             <li>
                                 <p><u><strong>Scope of Terms and Conditions:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The terms and conditions of Living Beyond shall be binding upon the User. Living Beyond further reserves the right to modify the Terms and Conditions as and when required and the same shall be binding upon the User.</p>
                                     </li>
@@ -362,11 +364,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="17">
+
+
                             <li>
                                 <p><u><strong>DISCLAIMER:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The details of Financial Relationships &amp; Information shall be provided by the User to Living Beyond upon accepting these terms and conditions through the Online platforms provided by Living Beyond, provided that Living Beyond/Finacumen shall not be liable for any error due to non-disclosure by the User in providing the details and Living Beyond shall not be liable or bound to verify the same.</p>
                                     </li>
@@ -375,42 +377,42 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="18">
+
+
                             <li>
                                 <p><u><strong>Arbitration</strong></u><strong>:</strong></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>All disputes, differences, claims and questions whatsoever, which may arise either during the subsistence of the service subscription or afterwards between the parties hereto and/or their respective representatives touching these presents or any clause or anything contained herein or otherwise in any way relating to or arising from these presents or the interpretation of any provision contained herein shall be in the first place settled by mutual discussions between the parties, failing which the same shall be referred to and settled by arbitration in accordance with and subject to the provisions of the Arbitration and Conciliation Act, 1996 or any statutory modification or re-enactment thereof for the time being in force to a sole Arbitrator appointed by Living Beyond/ Finacumen. The seat of the arbitration shall be at Delhi and the arbitration proceedings shall be subject to Delhi Jurisdiction.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="19">
+
+
                             <li>
                                 <p><u><strong>Governing Law, Jurisdiction and Government Regulations:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>This Terms of Service shall be governed and construed in accordance with the laws of India and shall be subject to the exclusive jurisdiction of the courts at Delhi.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="20">
+
+
                             <li>
                                 <p><u><strong>Non-Assignability:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The User and/or its Confidants shall not assign this service or any benefits hereunder to a third party in any manner whatsoever.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <p><span lang="de-DE"><u><strong>SCHEDULE </strong></u></span><u><strong>I</strong></u></p>
+</ol>
+                        <p class="text-center"><span lang="de-DE"><u><strong>SCHEDULE </strong></u></span><u><strong>I</strong></u></p>
                         <ol>
                             <li>
                                 <p><span lang="fr-FR"><u><strong>Definitions</strong></u></span><span lang="fr-FR">:</span></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>&ldquo;IT Act&rdquo; shall mean Information Technology Act, and all Rules, Regulations, Guidelines, Orders thereunder as amended from time to time.</p>
                                     </li>
@@ -437,11 +439,11 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="2">
+
+
                             <li>
                                 <p><u><strong>Interpretations:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>Reference to any legislation or law or to any provision thereof shall include references to any such law as it may, after the date hereof, from time to time, be amended, supplemented or re-enacted, and any reference to a statutory provision shall include any subordinate legislation made from time to time under that provision.</p>
                                     </li>
@@ -453,77 +455,77 @@
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="3">
+
+
                             <li>
                                 <p><u><strong>Grievance Redressal System</strong></u><u>:</u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>Where the User and/or its Confidants has/have any grievances, he/she should promptly notify the same to Living Beyond through the Contact Us link to enable Living Beyond to take necessary steps. Living Beyond, on receipt of any such grievances, shall take prompt action to redress the same.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="4">
+
+
                             <li>
                                 <p><u><strong>Protection of Act Done In Good Faith:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>Living Beyond shall not be under any liability on account of anything done or omitted to be done or suffered by the User and/or its Confidants in good faith in accordance with or in pursuance of any request or advice made by Living Beyond or any agents.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="5">
+
+
                             <li>
                                 <p><u><strong>Reservation of Rights</strong></u><u>:</u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>No forbearance, indulgence or relaxation or inaction by Living Beyond at any time, to require performance of any of the provisions of this Terms of Service shall, in any way, affect, diminish or prejudice the right of Living Beyond to require performance of that provision thereafter and any waiver or acquiescence by Living Beyond of any clause of this Terms of Service shall not be construed as a waiver or acquiescence of any continuing or succeeding breach of such provision or a waiver of any right under or arising out of such provision, or acquiescence to or recognition of rights and/or position other than as expressly stipulated in this Terms of Service. No delay or failure on the part of Living Beyond in exercising any rights hereunder and no partial or single exercise thereof will be deemed to constitute a waiver of such right or any other rights hereunder.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="6">
+
+
                             <li>
                                 <p><u><strong>Cumulative Rights:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>All remedies of either party under this Terms of Service whether provided herein or conferred by statute, civil law, common law, custom, trade or usage, are cumulative and not alternative and may be enforced successively or concurrently.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="7">
+
+
                             <li>
                                 <p><u><strong>Relationship</strong></u><u>:</u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>None of the provisions of this Terms of Service shall be deemed to constitute a partnership between the parties hereto and no party shall have any authority to bind the other party or shall be deemed to be the agent of the other in any way, otherwise than under this Terms of Service.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="8">
+
+
                             <li>
                                 <p><u><strong>Notice</strong></u>:</p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>All mail and notice from Living Beyond to the User and/or its Confidants shall be sent to the User and/or its Confidants at their email ID&rsquo;s last known address, as in existence in the records of Living Beyond. All mail and notices from the User and/or its confidants to Living Beyond shall be sent to the address stated in the Living Beyond<span lang="it-IT"> Application.</span></p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
-                        <ol start="9">
+
+
                             <li>
                                 <p><u><strong>Living Beyond</strong></u><u><strong> Refund Policy:</strong></u></p>
-                                <ol>
+                                <ol class="order-list">
                                     <li>
                                         <p>The Client who subscribes to any of the services of Living Beyond agrees that subscription charges (including taxes etc.) paid to Living Beyond are absolutely non-refundable including in case of deactivation, termination of services, unsubscribing the services or in any other circumstances whatsoever, and no claim of refund shall be maintainable against Living Beyond/Finacumen in any manner whatsoever.</p>
                                     </li>
                                 </ol>
                             </li>
-                        </ol>
+
 
                         <br>
                         <br>

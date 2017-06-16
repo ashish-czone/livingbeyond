@@ -23,10 +23,11 @@ Vue.component('modal', {
 
 Vue.component('sidemenu',{
     props:['epilogueUrl'],
-    template:'<a href="#" @click.prevent="getEpilogueOfUser()">My Epilogue</a>',
+    template:'<a v-bind:href="epilogueUrl" @click="getEpilogueOfUser()">My Epilogue</a>',
 
     methods:{
         getEpilogueOfUser:function () {
+            //window.location.href=this.epilogueUrl;
             this.$http.get(this.epilogueUrl).then((response)=> {
                 //success
                 //console.log(response);

@@ -1463,3 +1463,78 @@ color: #fff;
   }
 
 }
+
+/*=======================================================privacy policy====================================*/
+
+.privacy-policy {
+  text-align: justify;
+  ol {
+    counter-reset: section;
+    list-style-type: none;
+
+    li {
+      p {
+        display: inline-block;padding-left: 15px;
+      }
+
+      &:before {
+        counter-increment: section;
+
+        content: counters(section, ".") " ";
+
+      }
+      ol{
+        li > p{ display: inline-block;
+            width: 95%;
+            padding-left: 15px;
+            vertical-align: text-top;
+
+          }
+        }
+      }
+    }
+  }
+
+/*.privacy-policy{
+
+  ol{
+    li + p{ display: inline-block;
+        width: 97%;
+        padding-left: 20px;
+        vertical-align: text-top;
+
+      }
+    }
+  }*/
+
+
+.terms-n-condintion {
+  text-align: justify;
+  ol {
+    counter-reset: section;
+    list-style-type: none;padding-left: 0px;
+
+    li {
+      p {
+        display: inline-block;padding-left: 15px;
+      }
+
+      &:before {
+        counter-increment: section;
+
+        content: counters(section, ".") " ";
+
+      }
+      ol{
+        li > p{ display: inline-block;
+          width: 95%;
+          padding-left: 15px;
+          vertical-align: text-top;
+
+        }
+      }
+    }
+  }
+}
+//.terms-n-condintion ol > li >{ padding-left:23px; }
+.order-list{ padding-left: 23px!important;}

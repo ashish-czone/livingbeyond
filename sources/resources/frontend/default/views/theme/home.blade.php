@@ -228,7 +228,7 @@
                         </a>
                         <div class="media-body">
                             <h3 class="media-heading left">And much more!</h3>
-                            Mobile optimized, Fast loading design, User friendly interface, SSL layer with 64 bit encryption
+                            Mobile optimized, Fast loading design, User friendly interface, SSL layer with 256 bit encryption
                         </div>
                     </div>
                 </div>

@@ -18,19 +18,30 @@ class EpilogueController extends FrontendController
         $this->_epilogueService =   $epilogueService;
     }
 
+    public function demo()
+    {
+        echo $this->_epilogueService->generateEpilogueOfUser(81, 'HTML');
+        dd();
+    }
+
     public function index()
     {
         //echo $this->_epilogueService->generateEpilogueOfUser(81);
         //dd();
-        $user = User::findOrFail(\Auth::id());
-        $requestRegistered = $this->_epilogueService->registerLinkToGenerateEpilogueOfUser($user->id);
+        //$user = User::findOrFail(\Auth::id());
+        //$requestRegistered = $this->_epilogueService->registerLinkToGenerateEpilogueOfUser($user->id);
 
         /*Mail::send('beyond.epilogue.epilogue_mail', ['actionText' => 'Your Epilogue', 'actionUrl'=>route('user.download_epilogue', $file->code), 'level'=>'default'], function ($message) use ($user) {
             $message->to($user->email, Null)
                 ->subject('LIVING BEYOND – EPILOGUE');
         });*/
 
-        return response()->json($requestRegistered?['success'=>1, 'message'=>'Request registered, We will send epilogue link with in one hour to registered mail id.']:['success'=>0, 'message'=>'Some thing went wrong, please try again.']);
+        //return response()->json($requestRegistered?['success'=>1, 'message'=>'Request registered, We will send epilogue link with in one hour to registered mail id.']:['success'=>0, 'message'=>'Some thing went wrong, please try again.']);
+
+        $epilogue   =   $this->_epilogueService->generateEpilogueOfUser(\Auth::id());
+
+        return response()->download($epilogue);
+        //return response()->json(['success'=>1, 'epilogue'=>$epilogue]);
     }
 
     public function download($code)

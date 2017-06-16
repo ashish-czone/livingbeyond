@@ -37,8 +37,7 @@
 <table class=" table table-bordered table-responsive epologue-table">
     <tr>
         <td>Family Details</td>
-        <td>
-            Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
+        <td>Spouse: {{ $beyonduser->spouse?$beyonduser->spouse:'N/A' }}<br/>
             Father: {{ $beyonduser->father?$beyonduser->father:'N/A' }}<br/>
             Mother: {{ $beyonduser->mother?$beyonduser->mother:'N/A' }}<br/>
             Children: <?php $child='';
@@ -57,10 +56,8 @@
     </tr>
     <tr>
         <td>Other Details</td>
-        <td>
-            PAN: {{$beyonduser->pan?$beyonduser->pan:'N/A'}}<br/>
+        <td>PAN: {{$beyonduser->pan?$beyonduser->pan:'N/A'}}<br/>
             AADHAAR: {{$beyonduser->aadhaar?$beyonduser->aadhaar:'N/A'}}<br/>
-
             Address: {{$beyonduser->address?$beyonduser->address:'N/A'}}, {{$beyonduser->state?$beyonduser->state:'N/A'}}, {{$beyonduser->city?$beyonduser->city:'N/A'}}, {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
 
         </td>
@@ -68,11 +65,9 @@
     <tr>
         <td>Confidants</td>
         <td><?php
-
             if(count($beyonduser->confidants)){
                 foreach ($beyonduser->confidants as $key=>$conf)
-                {?>
-                    Name: <?php echo $conf->name ?><br/>
+                {?>Name: <?php echo $conf->name ?><br/>
                     Email: <?php echo $conf->email ?><br/>
                     Address: <?php echo $conf->address.', '.$conf->city.', '.$conf->state.', '.$conf->pin ?><br/>                                       Phone: <?php echo $conf->phone ?><br/>
 

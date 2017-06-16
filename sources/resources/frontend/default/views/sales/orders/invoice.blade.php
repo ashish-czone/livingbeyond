@@ -16,7 +16,7 @@
             <p><font color="#000000">INVOICE NO :</font></p>
         </td>
         <td>
-            <p><font color="#000000">LB/XXXX</font></p>
+            <p><font color="#000000">LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif</font></p>
         </td>
     </tr>
     <tr>
