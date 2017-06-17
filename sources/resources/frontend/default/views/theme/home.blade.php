@@ -287,7 +287,7 @@
         <div class="section-heading inverse scrollpoint sp-effect3">
             <h1>Reviews</h1>
             <div class="divider"></div>
-            <p>Read What The People Are Saying About Us</p>
+            <p>Read What People Are Saying About Us</p>
         </div>
         <div class="row">
             <div class="col-md-10 col-md-push-1 scrollpoint sp-effect3">

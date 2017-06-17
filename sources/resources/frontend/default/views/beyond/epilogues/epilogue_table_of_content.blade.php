@@ -1,11 +1,12 @@
-<div class="row">
-    <div class="col-md-12">
-        <section class="form-heading">
-            <h4 class="text-center">Table of contents</h4>
-        </section>
+<div>
     </div>
-</div>
+
+
+
     <table class="table table-bordered table-responsive epologue-table">
+        <tr>
+            <th style="width: 100%; height: 30px; text-align: center; background-color:#F3F3F3; padding-top: .5em">Table of contents</th>
+        </tr>
         <tr>
             <td>1.</td>
             <td><div>User Profile</div></td>

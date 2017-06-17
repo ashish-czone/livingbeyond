@@ -1,13 +1,7 @@
-<div name="myprofile">
-<div class="row"><div class="col-md-12">
-        <section class="form-heading">
-            <h4 class="text-center">User Profile</h4>
-        </section>
-    </div>
-</div>
-</div>
+<div></div>
 <table class=" table table-bordered table-responsive epologue-table">
     <tbody>
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">User Profile</th></tr>
     <tr>
         <td>Name</td>
         <td><?php echo $user->salutation ? ucfirst($user->salutation).'.' : ''; ?> <?php echo $user->name; ?></td>
@@ -28,12 +22,12 @@
 
     </tbody>
 </table>
-
-<div class="row"><div class="col-md-12">
-        <section class="form-heading">
-            <h4 class="text-center">User Details</h4>
-        </section>
-    </div></div>
+<div></div>
+<table><tr>
+        <th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">
+            User Details
+        </th>
+    </tr></table>
 <table class=" table table-bordered table-responsive epologue-table">
     <tr>
         <td>Family Details</td>
