@@ -118,7 +118,7 @@ class EpilogueService{
 
 
 
-        $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
+
 
         //echo 'Starting to create pdf file...'.$file.' Time:'.date('H:i:s');
 
@@ -140,6 +140,13 @@ class EpilogueService{
             // Page number
             $pdf->Cell(0, 10, 'Page '.$pdf->getAliasNumPage().'/'.$pdf->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
         });
+
+        $html = @View::make('beyond.epilogues.the_epilogue_cover')->render();
+        PDF::AddPage();
+        PDF::writeHTML($html, true, false, true, false, '');
+
+        $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
+
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
         PDF::Output($file, 'F');
