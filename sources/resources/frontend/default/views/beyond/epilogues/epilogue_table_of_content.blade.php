@@ -8,7 +8,7 @@
     <table class="table table-bordered table-responsive epologue-table">
         <tr>
             <td>1.</td>
-            <td><a href="[url]#myprofile[/url]">User Profile</a></td>
+            <td><div>User Profile</div></td>
         </tr>
         <tr>
             <td>2.</td>
@@ -16,18 +16,18 @@
         </tr>
         <tr>
             <td>2.1</td>
-            <td><a href="#holdingaccounts">Holding Accounts</a></td>
+            <td><div>Holding Accounts</div></td>
         </tr>
         <tr>
             <td>2.2</td>
-            <td><a href="#serviceproviderpersonnels">Service Provider Personnel</a></td>
+            <td><div>Service Provider Personnel</div></td>
         </tr>
         <tr>
             <td>2.3</td>
-            <td><a href="#myfinance">My Finance</a></td>
+            <td><div>My Finance</div></td>
         </tr>
         <tr>
             <td>3.</td>
-            <td><a href="#doxe">DOX-E</a></td>
+            <td><div>DOX-E</div></td>
         </tr>
     </table>

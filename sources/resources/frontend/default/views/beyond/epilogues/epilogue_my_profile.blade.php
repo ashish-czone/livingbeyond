@@ -1,11 +1,11 @@
-<a name="myprofile">
+<div name="myprofile">
 <div class="row"><div class="col-md-12">
         <section class="form-heading">
             <h4 class="text-center">User Profile</h4>
         </section>
     </div>
 </div>
-</a>
+</div>
 <table class=" table table-bordered table-responsive epologue-table">
     <tbody>
     <tr>

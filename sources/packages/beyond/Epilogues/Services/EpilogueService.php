@@ -131,7 +131,12 @@ class EpilogueService{
         $pdf->Output($file, 'F');*/
 
         PDF::SetTitle('Epilogue');
-        PDF::setFooterCallback(function($pdf){
+        PDF::setFontSubsetting(false);
+        PDF::setFooterCallback(function ($pdf){
+            // Position at 15 mm from bottom
+            $pdf->SetY(-15);
+            // Set font
+            $pdf->SetFont('helvetica', 'I', 8);
             // Page number
             $pdf->Cell(0, 10, 'Page '.$pdf->getAliasNumPage().'/'.$pdf->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
         });

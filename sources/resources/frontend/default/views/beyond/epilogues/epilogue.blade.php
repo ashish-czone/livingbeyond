@@ -1,5 +1,6 @@
 
 <style>
+    div{margin:0;padding:0;}
 .form-heading{
     border-bottom: none;
     padding: 10px 20px;
@@ -22,80 +23,25 @@
         border: 1px solid #ddd;
     }
 
-    a{  color: #000011;}
 
-.epologue-table{
-    width:100%;
-    border: 1px solid #ddd;
-  tr{
-    td{
-      width: 50%;    border: 1px solid #ddd;
-    }
-  }
+
+.epologue-table th, .epologue-table td{
+    width: 50%;
 }
 
-.epologue-finance-table{
-    width:100%;
-    border: 1px solid #ddd;
-
-  tr{
-    th{ width:50%}
-    td{
+.epologue-finance-table th, .epologue-finance-table td{
       width: 50%;
-      border-collapse:collapse;border: 1px solid #ddd;
-    }
-  }
 }
+.epologue-my-finance-table th, .epologue-my-finance-table td{ width:16.5%}
 
-
-
-   .epologue-my-finance-table{
-        width:100%;
-      tr{
-        th{ width:16.5%}
-        td{
-          width: 16.5%;
-          border-collapse:collapse;border: 1px solid #ddd;
-        }
-      }
-    }
 
 
 h1{ font-size: 60px;text-align: center;}
 
-    .epilogue-description{width: 100%; text-align: center;
-
-      p{
+    .epilogue-description p{
         font-size: 21px; color: #000011;padding-bottom: 0px;
-
       }
 
-    }
-    .epilogue-beyond-logo {
-      text-align: center;
-
-      img {
-        //border: 1px solid #ddd;
-        padding: 25px;
-        padding-bottom: 15px;
-        //padding: 25px;
-
-      }
-
-      h5 { margin-top: 0px;
-        //margin-top: 20px;
-        padding-bottom: 10px;
-        //padding-bottom: 50px;
-        a {
-          color: #0561c1;
-          text-decoration: underline;
-        }
-
-      }
-    }
-
-    .disclaimer{text-align: left;}
-    .epilogue-copyright{text-align: left; padding-bottom: 30px;}
 </style>
 
 
@@ -199,14 +145,7 @@ $index=0;
 @endphp
 
 @if (count($financials))
-<!--<br/>-----------------Financial Info--------------------------<br/>-->
-<a name="holdingaccounts">
-<div class="form-heading">
-    <div class="col-md-12">
-        <h4 class="text-center">Holding Accounts</h4>
-    </div>
-</div>
-</a>
+<div name="holdingaccounts"><div class="form-heading"><div><div>Holding Accounts</div></div></div></div>
 <table class="table table-bordered table-responsive epologue-finance-table">
     <tr>
         <th>S. No.</th>
@@ -219,7 +158,7 @@ $index=0;
         $index+=1;
     @endphp
     <tr>
-        <td><a href="#fin_<?php echo base64_encode($financial->financial_account_id) ?>">{{ $index }}</a></td>
+        <td><div >{{ $index }}</div></td>
         <td>{{ $financial->institution_name }}</td>
         <td>{{ $financialTypes[$financial->type] }}</td>
         <td>{{ $financial->account_number }}</td>
@@ -229,25 +168,25 @@ $index=0;
 
 
 @if (count($financial_accounts_with_details['bank_account']))
-<a href="#">
+<div >
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Bank Accounts</h4>
         </div>
     </div>
-</a>
+</div>
 
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<div name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Bank Account #{{ $index+=1 }}</h4>
         </div>
     </div>
-</a>
+</div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Bank Name</th>
@@ -295,25 +234,25 @@ $index=0
 @endif
 
 @if (count($financial_accounts_with_details['demat_account']))
-<a href="#">
+<div >
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Demat Accounts</h4>
         </div>
     </div>
-</a>
+</div>
 
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<div name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Demat Account #{{$index+=1}}</h4>
         </div>
     </div>
-</a>
+</div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 
         <tr>
@@ -344,24 +283,24 @@ $index=0
 @endif
 
 @if (count($financial_accounts_with_details['mutual_fund']))
-<a href="#">
+<div >
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Mutual Funds</h4>
         </div>
     </div>
-</a>
+</div>
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['mutual_fund'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<div name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Mutual Fund #{{$index+=1}}</h4>
         </div>
     </div>
-</a>
+</div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Organisation</th><td>{{ $account->organisation_name }}</td>
@@ -379,24 +318,24 @@ $index=0
 
 @if (count($financial_accounts_with_details['locker']))
 
-<a href="">
+<div >
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Lockers</h4>
         </div>
     </div>
-</a>
+</div>
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['locker'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<div name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Locker #{{$index+=1}}</h4>
         </div>
     </div>
-</a>
+</div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
@@ -417,14 +356,14 @@ $index=0
 @endif
 
 @if (count($consultants))
-<!--<br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>-->
-<a name="serviceproviderpersonnels">
+
+<div name="serviceproviderpersonnels">
 <div class="form-heading">
     <div class="col-md-12">
         <h4 class="text-center">SERVICE PROVIDER PERSONNEL</h4>
     </div>
 </div>
-    </a>
+    </div>
 <table class="table table-bordered table-responsive epologue-finance-table ">
     <tr>
         <th>S. No.</th>
@@ -437,7 +376,7 @@ $index=0
     @endphp
     @foreach ($consultants as $consultant)
     <tr>
-        <td><a href="#sp_<?php echo base64_encode($consultant->consultant_id) ?>">{{$index+=1}}</a></td>
+        <td><div >{{$index+=1}}</div></td>
         <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
         <td>{{ $consultant->name }}</td>
         <td>{{ $consultant->mobile }}</td>
@@ -448,13 +387,13 @@ $index=0
 $index=0
 @endphp
 @foreach ($consultants as $consultant)
-<a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
+<div name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</h4>
         </div>
     </div>
-</a>
+</div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
         <tr>
             <th>Service Provider</th>
@@ -500,32 +439,26 @@ $index=0
     </table>
 @endforeach
 @endif
-<!--
-<br/>
-{{json_encode($investments)}}
-<br/>
-<br/>
-{{json_encode($investmentsWithRelations)}}
--->
+
 @if (count($investments))
-<!--<br/>--------------------My Finance--------------------------<br/>-->
-<a name="myfinance">
+
+<div name="myfinance">
 <div class="form-heading">
     <div class="col-md-12">
         <h4 class="text-center">My Finance</h4>
     </div>
 </div>
-    </a>
+    </div>
 @foreach ($investments as $key=>$investment)
-<!--<br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>-->
+
 @if(count($investment))
-<a href="#">
+<div >
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
         </div>
     </div>
-</a>
+</div>
 
 <table class="table table-bordered table-responsive epologue-my-finance-table">
     <tr>
@@ -539,7 +472,7 @@ $index=0
     @endphp
     @foreach($investment as $invest)
     <tr>
-        <td><a href="#inv_<?php echo base64_encode($invest->investment_id) ?>">{{ $ind+=1 }}</a></td>
+        <td><div >{{ $ind+=1 }}</div></td>
         @foreach($tableHeaders[$key] as $index=>$value)
             @if(in_array($index,$investmentDatesOnly) && !empty($invest[$index]))
                 <td>{{date_format(date_create($invest[$index]), $date_format)}}</td>
@@ -554,13 +487,13 @@ $index=0
 $ind=0
 @endphp
 @foreach($investmentsWithRelations[$key] as $invest)
-<a name="inv_<?php echo base64_encode($invest->investment_id) ?>">
+<div name="inv_<?php echo base64_encode($invest->investment_id) ?>">
     <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4>
         </div>
     </div>
-</a>
+</div>
 @if($key=='fixed_deposit')
 <table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
@@ -583,17 +516,17 @@ $ind=0
         <th>Date of Maturity</th>
         <td>@if(!empty($invest->fixed_deposit['maturity_date'])){{date_format(date_create($invest->fixed_deposit['maturity_date']), $date_format)}}@endif</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
         <th>Amount</th>
         <td>{{$invest->fixed_deposit['amount']}}</td>
     </tr>
-    <!--------modes----------->
+
     <tr>
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
@@ -621,15 +554,15 @@ $ind=0
     @endif
 
     @endif
-    <!---------modes------------>
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -639,7 +572,7 @@ $ind=0
 @elseif($key=='corporate_deposit')
 <table class="table table-bordered table-responsive epologue-my-finance-table" >
 
-    <!--------modes----------->
+
     <tr>
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
@@ -667,7 +600,7 @@ $ind=0
     @endif
 
     @endif
-    <!---------modes------------>
+
 
     <tr>
         <th>Name of the Corporate</th>
@@ -694,21 +627,21 @@ $ind=0
         <td>@if(!empty($invest->corporate_deposit->maturity_date)){{date_format(date_create($invest->corporate_deposit->maturity_date), $date_format)}}@endif</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -718,7 +651,7 @@ $ind=0
 </table>
 @elseif($key=='bond_debenture')
 <table class="table table-bordered table-responsive" >
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
@@ -752,7 +685,7 @@ $ind=0
     @endif
 
     @endif
-    <!---------modes------------>
+
     <tr>
         <th>Name of the Corporate</th>
         <td>{{$invest->bond_debenture->bond_debenture_name}}</td>
@@ -777,20 +710,20 @@ $ind=0
         <th>Date of Maturity</th>
         <td>@if(!empty($invest->bond_debenture->maturity_date)){{ date_format(date_create($invest->bond_debenture->maturity_date), $date_format) }}@endif</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -822,19 +755,19 @@ $ind=0
         <td>@if(!empty($invest->recurring_deposit->maturity_date)){{ date_format(date_create($invest->recurring_deposit->maturity_date), $date_format) }}@endif</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
+
 
     <tr>
         <th>Amount</th>
         <td>{{$invest->recurring_deposit->amount}}</td>
     </tr>
 
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
@@ -862,16 +795,16 @@ $ind=0
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -895,14 +828,14 @@ $ind=0
             {{$invest->equity_shares_listed->demat_account_number?findNReturn($financial_accounts_with_details['demat_account'],'financial_account_id', $invest->equity_shares_listed->demat_account_number, 'depository_participant', 'account_number'):$invest->equity_shares_listed->demat_account_number_other}}
         </td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -927,7 +860,7 @@ $ind=0
         <th>Share Certificate Nos</th>
         <td>{{$invest->equity_shares_unlisted->share_certificate_number}}</td>
     </tr>
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
@@ -955,16 +888,16 @@ $ind=0
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -985,7 +918,7 @@ $ind=0
         <th>No. of Units Held</th>
         <td>{{$invest->mutual_fund->units_held}}</td>
     </tr>
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
@@ -1030,23 +963,23 @@ $ind=0
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!-----------nominees-------->
+
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1068,14 +1001,14 @@ $ind=0
         <th>Credit Card Type</th>
         <td>{{$invest->credit_card->card_type}}</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1112,14 +1045,14 @@ $ind=0
         <th>Witness</th>
         <td>{{$invest->loan_given->witness}}</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1156,14 +1089,14 @@ $ind=0
         <th>Witness</th>
         <td>{{$invest->loan_taken->witness}}</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1211,7 +1144,7 @@ $ind=0
         </td>
     </tr>
 
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
         <td>{{ ucfirst($invest->mode->mode_type) }}</td>
@@ -1256,23 +1189,23 @@ $ind=0
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!-----------nominees-------->
+
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1309,21 +1242,21 @@ $ind=0
         <td>{{$invest->nsc->issuing_institution_address, $invest->nsc->city, $invest->nsc->state, $invest->nsc->pin}}</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1354,21 +1287,21 @@ $ind=0
         <td>@if(!empty($invest->nps->as_on_date)){{date_format(date_create($invest->nps->as_on_date), $date_format)}}@endif</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1410,21 +1343,21 @@ $ind=0
         <th>As On Date</th>
         <td> @if(!empty($invest->pf->as_on_date)){{date_format(date_create($invest->pf->as_on_date), $date_format)}}@endif</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
         <td>{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1454,14 +1387,14 @@ $ind=0
         <th>Date of Maturity</th>
         <td>@if(!empty($invest->other->date_of_maturity)){{date_format(date_create($invest->other->date_of_maturity), $date_format)}}@endif</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
@@ -1476,21 +1409,21 @@ $ind=0
 @endforeach
 @endif
 
-<!--------------documents----------------->
+
 @if (count($documents))
-<a name="doxe">
+<div name="doxe">
 <div class="holding-account">
     <div class="col-md-12">
         <h4 class="text-center">DOCUMENTS</h4>
     </div>
 </div>
-    </a>
+    </div>
 <table class="table table-bordered table-responsive epologue-my-finance-table">
     <tr>
         <th>S. No.</th>
         <th>Type</th>
         <th>Title</th>
-        <!--<th>Image</th>-->
+
     </tr>
     @php
     $index=0;
@@ -1499,7 +1432,7 @@ $ind=0
     @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
 
     <tr>
-        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $index+=1 }}</a></td>
+        <td><div >{{ $index+=1 }}</div></td>
         <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
         <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
 
@@ -1509,19 +1442,19 @@ $ind=0
 
 </table>
 
-<!------------single----->
+
 @php
 $index=0
 @endphp
 @foreach ($documents as $document)
 @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-    <a name="doc_<?php echo base64_encode($document->document_id) ?>">
+    <div name="doc_<?php echo base64_encode($document->document_id) ?>">
         <div class="form-heading">
             <div class="col-md-12">
                 <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
             </div>
         </div>
-    </a>
+    </div>
     <table class="table epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
         <tr>
             <th>Type</th>
@@ -1539,6 +1472,6 @@ $index=0
     </table>
 @endif
 @endforeach
-<!------------single----->
+
 @endif
-<!--------------documents----------------->
+
