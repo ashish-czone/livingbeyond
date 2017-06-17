@@ -150,43 +150,17 @@ class EpilogueService{
         $zip    =   new Zipper();
         $epilogue_title =   str_replace("/", '-', $user->name).'_Epilogue.zip';
         //echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
-        try{
+        $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
 
-            $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
-
-            foreach ($documents as $doc)
-            {
-                $zip->add(storage_path('app/public/'.$doc->file_path));
-            }
-
-            $zip->close();
-
-            unlink($file);
-
-        }catch (Exception $e){
-            echo $e->getMessage();
+        foreach ($documents as $doc)
+        {
+            $zip->add(storage_path('app/public/'.$doc->file_path));
         }
 
-        //-----zip
+        $zip->close();
 
-        //echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
+        unlink($file);
 
-
-       /* if($epilogue)
-        {
-            if($epilogue->path && $epilogue->code)
-            {
-                $epilogue->processed    =   1;
-                $epilogue->save();
-                return $epilogue;
-            }
-        }*/
-
-        //$code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
-
-       /* $epilogue
-            ->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
-            ->save();*/
 
         return $path.DIRECTORY_SEPARATOR.$epilogue_title;
     }
