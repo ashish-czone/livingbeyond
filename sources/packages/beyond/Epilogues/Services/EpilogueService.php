@@ -149,6 +149,8 @@ class EpilogueService{
 
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
+
+
         PDF::Output($file, 'F');
 
 

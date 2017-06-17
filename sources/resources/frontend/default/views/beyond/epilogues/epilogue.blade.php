@@ -31,10 +31,6 @@
 }
 .epologue-my-finance-table th, .epologue-my-finance-table td{ width:16.5%;}
 
-
-
-h1{ font-size: 60px;text-align: center;}
-
     .epilogue-description p{
         font-size: 21px; color: #000011;padding-bottom: 0px;
       }

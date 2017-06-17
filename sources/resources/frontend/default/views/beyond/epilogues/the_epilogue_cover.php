@@ -1,6 +1,6 @@
 
-    <h1>The Epilogue</h1>
-    <div class="epilogue-description" align="center">
+    <h1 style="font-size: 60px;text-align: center;">The Epilogue</h1>
+    <div class="epilogue-description" align="center" style="font-size: 20px">
         <p>
             “When I am gone,
             <br>
