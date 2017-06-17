@@ -3,21 +3,22 @@
     div{margin:0;padding:0;}
 .form-heading{
     border-bottom: none;
-    padding: 10px 20px;
+
     border-radius: 4px 4px 0 0;
     border: 1px solid #E0E0E0;
     background: #F3F3F3;
     text-transform: uppercase;
-    }
+    margin: 0px;padding: 0;}
 .text-center{ text-align: center;}
 
     table {
+        width: 100%;
         font-size: 16px;
-        border-collapse: collapse;margin-bottom: 30px;
+        border-collapse: collapse;margin: 0;margin-bottom: 30px;
     }
 
-    th{ height:50px; font-weight: bold; width: 25%;text-align: left;padding: 8px;}
-    td{ height: 40px; width: 25%; text-align: left;padding: 8px}
+    th{ height:50px; font-weight: bold; width: 25%;text-align: left;padding:0 0.5em;}
+    td{ height: 40px; width: 25%; text-align: left;padding: 0 0.5em;}
 
     table, td, th {
         border: 1px solid #ddd;
@@ -28,11 +29,12 @@
 .epologue-table th, .epologue-table td{
     width: 50%;
 }
+    .epologue-finance-table{ width: 100%;}
 
 .epologue-finance-table th, .epologue-finance-table td{
-      width: 50%;
+      width: 25%;
 }
-.epologue-my-finance-table th, .epologue-my-finance-table td{ width:16.5%}
+.epologue-my-finance-table th, .epologue-my-finance-table td{ width:16.5%;}
 
 
 
@@ -145,8 +147,11 @@ $index=0;
 @endphp
 
 @if (count($financials))
-<div name="holdingaccounts"><div class="form-heading"><div><div>Holding Accounts</div></div></div></div>
-<table class="table table-bordered table-responsive epologue-finance-table">
+<div name="holdingaccounts"></div>
+<table class="table epologue-finance-table">
+    <tr>
+        <th style="width: 100%; height: 25px; text-align: center; background-color:#F3F3F3">Holding Accounts</th>
+    </tr>
     <tr>
         <th>S. No.</th>
         <th>Institution Name</th>
@@ -169,11 +174,7 @@ $index=0;
 
 @if (count($financial_accounts_with_details['bank_account']))
 <div >
-    <div class="form-heading">
-        <div class="col-md-12">
-            <h4 class="text-center">Bank Accounts</h4>
-        </div>
-    </div>
+    <div class="form-heading"><h4 class="text-center">Bank Accounts</h4></div>
 </div>
 
 @php
@@ -181,11 +182,7 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
 <div name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="form-heading">
-        <div class="col-md-12">
-            <h4 class="text-center">Bank Account #{{ $index+=1 }}</h4>
-        </div>
-    </div>
+    <div class="form-heading"><h4 class="text-center">Bank Account #{{ $index+=1 }}</h4></div>
 </div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
@@ -318,24 +315,13 @@ $index=0
 
 @if (count($financial_accounts_with_details['locker']))
 
-<div >
-    <div class="form-heading">
-        <div class="col-md-12">
-            <h4 class="text-center">Lockers</h4>
-        </div>
-    </div>
-</div>
+<div><div class="form-heading"><h4 class="text-center">Lockers</h4></div></div>
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['locker'] as $account)
 <div name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="form-heading">
-        <div class="col-md-12">
-            <h4 class="text-center">Locker #{{$index+=1}}</h4>
-        </div>
-    </div>
-</div>
+    <div class="form-heading"><h4 class="text-center">Locker #{{$index+=1}}</h4></div></div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
@@ -358,12 +344,7 @@ $index=0
 @if (count($consultants))
 
 <div name="serviceproviderpersonnels">
-<div class="form-heading">
-    <div class="col-md-12">
-        <h4 class="text-center">SERVICE PROVIDER PERSONNEL</h4>
-    </div>
-</div>
-    </div>
+<div class="form-heading"><h4 class="text-center">SERVICE PROVIDER PERSONNEL</h4></div></div>
 <table class="table table-bordered table-responsive epologue-finance-table ">
     <tr>
         <th>S. No.</th>
@@ -388,12 +369,7 @@ $index=0
 @endphp
 @foreach ($consultants as $consultant)
 <div name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
-    <div class="form-heading">
-        <div class="col-md-12">
-            <h4 class="text-center">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</h4>
-        </div>
-    </div>
-</div>
+    <div class="form-heading"><h4 class="text-center">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</h4></div></div>
     <table class="table table-bordered table-responsive epologue-finance-table" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
         <tr>
             <th>Service Provider</th>
@@ -443,22 +419,12 @@ $index=0
 @if (count($investments))
 
 <div name="myfinance">
-<div class="form-heading">
-    <div class="col-md-12">
-        <h4 class="text-center">My Finance</h4>
-    </div>
-</div>
-    </div>
+<div class="form-heading"><h4 class="text-center">My Finance</h4></div></div>
 @foreach ($investments as $key=>$investment)
 
 @if(count($investment))
-<div >
-    <div class="form-heading">
-        <div class="col-md-12">
-            <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
-        </div>
-    </div>
-</div>
+<div>
+    <div class="form-heading"><h4 class="text-center">{{ $investmentTypes[$key] }}</h4></div></div>
 
 <table class="table table-bordered table-responsive epologue-my-finance-table">
     <tr>
@@ -488,12 +454,7 @@ $ind=0
 @endphp
 @foreach($investmentsWithRelations[$key] as $invest)
 <div name="inv_<?php echo base64_encode($invest->investment_id) ?>">
-    <div class="form-heading">
-        <div class="col-md-12">
-            <h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4>
-        </div>
-    </div>
-</div>
+    <div class="form-heading"><h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4></div></div>
 @if($key=='fixed_deposit')
 <table class="table table-bordered table-responsive epologue-my-finance-table" >
     <tr>
@@ -1412,12 +1373,7 @@ $ind=0
 
 @if (count($documents))
 <div name="doxe">
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">DOCUMENTS</h4>
-    </div>
-</div>
-    </div>
+<div class="holding-account"><h4 class="text-center">DOCUMENTS</h4></div></div>
 <table class="table table-bordered table-responsive epologue-my-finance-table">
     <tr>
         <th>S. No.</th>
@@ -1449,12 +1405,7 @@ $index=0
 @foreach ($documents as $document)
 @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
     <div name="doc_<?php echo base64_encode($document->document_id) ?>">
-        <div class="form-heading">
-            <div class="col-md-12">
-                <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
-            </div>
-        </div>
-    </div>
+        <div class="form-heading"><h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4></div></div>
     <table class="table epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
         <tr>
             <th>Type</th>
