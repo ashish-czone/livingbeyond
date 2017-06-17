@@ -2,10 +2,10 @@
 <style>
 .form-heading{
     border-bottom: none;
-
+    padding: 10px 20px;
     border-radius: 4px 4px 0 0;
     border: 1px solid #E0E0E0;
-    background-color: #F3F3F3;
+    background: #F3F3F3;
     text-transform: uppercase;
     }
 .text-center{ text-align: center;}
@@ -186,6 +186,12 @@ $investmentDatesOnly    =   array('date_of_maturity','maturity_date')
 ?>
 
 
+@include('beyond.epilogues.the_epilogue_cover')
+
+@include('beyond.epilogues.epilogue_table_of_content')
+
+@include('beyond.epilogues.epilogue_my_profile')
+
 @php
 
 $index=0;
@@ -193,7 +199,14 @@ $index=0;
 @endphp
 
 @if (count($financials))
-<div class="form-heading">Holding Accounts</div>
+<!--<br/>-----------------Financial Info--------------------------<br/>-->
+<a name="holdingaccounts">
+<div class="form-heading">
+    <div class="col-md-12">
+        <h4 class="text-center">Holding Accounts</h4>
+    </div>
+</div>
+</a>
 <table class="table table-bordered table-responsive epologue-finance-table">
     <tr>
         <th>S. No.</th>
@@ -218,9 +231,9 @@ $index=0;
 @if (count($financial_accounts_with_details['bank_account']))
 <a href="#">
     <div class="form-heading">
-
-            Bank Accounts
-
+        <div class="col-md-12">
+            <h4 class="text-center">Bank Accounts</h4>
+        </div>
     </div>
 </a>
 
