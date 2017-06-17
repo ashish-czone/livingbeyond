@@ -66,6 +66,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
         $login = $this->prelogin($data);
         return $login;
     }
+
     public function prelogin(array $data)
     {
         $user_email = strtolower(@$data['email']);
@@ -156,7 +157,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     public function routeNotificationForFcm()
     {
-        return $this->device_tokens;
+        return $this->device_token;
     }
 
 }
