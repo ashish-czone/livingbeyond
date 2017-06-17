@@ -15,12 +15,14 @@
         border-collapse: collapse;margin-bottom: 30px;
     }
 
-    th{ height:50px; font-weight: bold; width: 25%;text-align: left;}
-    td{ height: 40px; width: 25%; text-align: left;}
+    th{ height:50px; font-weight: bold; width: 25%;text-align: left;padding: 8px;}
+    td{ height: 40px; width: 25%; text-align: left;padding: 8px}
 
     table, td, th {
         border: 1px solid #ddd;
     }
+
+    a{  color: #000011;}
 
 .epologue-table{
     width:100%;
@@ -37,9 +39,9 @@
     border: 1px solid #ddd;
 
   tr{
-    th{ width:25%}
+    th{ width:50%}
     td{
-      width: 25%;
+      width: 50%;
       border-collapse:collapse;border: 1px solid #ddd;
     }
   }
@@ -47,8 +49,8 @@
 
 
 
-    .epologue-table, .epologue-finance-table, .epologue-my-finance-table{
-
+   .epologue-my-finance-table{
+        width:100%;
       tr{
         th{ width:16.5%}
         td{
@@ -57,13 +59,10 @@
         }
       }
     }
-    .container-fluid.epilogue{padding: 0px;}
-    .epilogue-cover{}
 
-    .epilogue-heading{margin: auto;width: 100%; text-align: center;
-      padding-top: 30px;
-      //padding-top: 50px;
-      padding-bottom: 25px;}
+
+h1{ font-size: 60px;text-align: center;}
+
     .epilogue-description{width: 100%; text-align: center;
 
       p{
@@ -1523,7 +1522,7 @@ $index=0
             </div>
         </div>
     </a>
-    <table class="table" id="doc_<?php echo base64_encode($document->document_id) ?>">
+    <table class="table epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
         <tr>
             <th>Type</th>
             <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
