@@ -133,6 +133,7 @@
         if(_this.closest('.navbar-toggle').length == 0) {
             $('#mob-nav').addClass('in');
         }
+       
     }
     // -------------
 </script>

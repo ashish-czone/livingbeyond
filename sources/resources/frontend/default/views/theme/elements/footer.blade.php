@@ -33,7 +33,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <p class="text-center">Best viewed in Google Chrome and Firefox</p>
+                <p class="best-viewd">Best viewed in Google Chrome and Firefox</p>
             </div>
         </div>
        <!-- <div class="row">

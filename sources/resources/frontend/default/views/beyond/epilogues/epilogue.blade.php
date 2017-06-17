@@ -1375,31 +1375,5 @@ $ind=0
 
 </table>
 
-
-@php
-$index=0
-@endphp
-@foreach ($documents as $document)
-@if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-    <table style="width: 100%;" name="doc_<?php echo base64_encode($document->document_id) ?>">
-        <tr><th>DOCUMENT #{{ $index+=1 }}</th></tr></table>
-    <table style="width: 100%;" class="table epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
-        <tr>
-            <th>Type</th>
-            <td style="width: 50%;">{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        </tr>
-        <tr>
-            <th>Title</th>
-            <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
-        </tr>
-
-        <tr>
-            <th>Epilogue</th>
-            <td style="width: 50%;">{{ucfirst($document->epilogue)}}</td>
-        </tr>
-    </table>
-@endif
-@endforeach
-
 @endif
 
