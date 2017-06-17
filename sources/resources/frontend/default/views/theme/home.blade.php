@@ -135,7 +135,7 @@
                             <h3 class="media-heading">The Epilogue</h3>
                             Your financial record is shared with the Confidants in the form of a duly
 
-                            compiled easy to navigate pdf file
+                            compiled pdf file
                         </div>
                     </div>
                     <div class="media text-right feature">

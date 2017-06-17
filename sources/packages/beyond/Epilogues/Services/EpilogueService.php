@@ -17,6 +17,7 @@ use Beyond\Epilogues\Models\Epilogue;
 use Illuminate\Support\Facades\View;
 use Symfony\Component\Debug\Exception\FatalThrowableError;
 use Beyond\Epilogues\Helpers\PdfHelper;
+use PDF;
 
 class EpilogueService{
 
@@ -123,16 +124,20 @@ class EpilogueService{
 
         //file_put_contents($file, $html);
 
-        $pdf    =   new PdfHelper();
+        /*$pdf    =   new PdfHelper();
         $pdf->SetTitle('Epilogue');
         $pdf->AddPage();
         @$pdf->writeHTML($html, true, false, true, false, '');
-        $pdf->Output($file, 'F');
+        $pdf->Output($file, 'F');*/
 
-        /*PDF::SetTitle('Epilogue');
+        PDF::SetTitle('Epilogue');
+        PDF::setFooterCallback(function($pdf){
+            // Page number
+            $pdf->Cell(0, 10, 'Page '.$pdf->getAliasNumPage().'/'.$pdf->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        });
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
-        PDF::Output($file, 'F');*/
+        PDF::Output($file, 'F');
 
 
 
