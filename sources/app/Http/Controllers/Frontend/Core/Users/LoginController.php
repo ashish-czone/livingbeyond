@@ -33,7 +33,7 @@ class LoginController extends FrontendController
 
             $redirect_url = route('logout')==Session::pull('url.intended')?route('myProfile'):Session::pull('url.intended', route('myProfile'));
 
-            $response = ['success' => 1, 'redirect_url' => $redirect_url];
+            $response = ['success' => 1, 'redirect_url' => $redirect_url, 'user' => Auth::user()];
         } else {
             $response = ['message' => $result['message']];
         }

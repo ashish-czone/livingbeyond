@@ -47,7 +47,7 @@
 
 
                         <div v-else-if="notification.data.alias == 'birthday_reminder'">
-                            LivingBeyond wishes you happy birth day.
+                            LivingBeyond wishes you a very happy birthday!
                         </div>
 
                         <div v-else-if="notification.data.alias == 'forgot_password_email'">

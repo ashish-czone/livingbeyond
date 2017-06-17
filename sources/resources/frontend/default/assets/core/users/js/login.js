@@ -24,7 +24,7 @@ Vue.component('login', {
             this.$http.post(this.url, this.user).then( (response) => {
                 if(response.body.success){
                     try{
-                        myapp.sendRegistrationToken();
+                        myapp.sendRegistrationToken(response.body.user.id);
 
                     }catch (e){
 
