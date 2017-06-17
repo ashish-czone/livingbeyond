@@ -1,13 +1,22 @@
 
 <style>
+.form-heading{
+    border-bottom: none;
+    padding: 10px 20px;
+    border-radius: 4px 4px 0 0;
+    border: 1px solid #E0E0E0;
+    background: #F3F3F3;
+    text-transform: uppercase;
+    }
+.text-center{ text-align: center;}
 
     table {
         font-size: 16px;
-        border-collapse: collapse;
+        border-collapse: collapse;margin-bottom: 30px;
     }
 
-    th{ height:50px; font-weight: bold;}
-    td{ height: 40px;}
+    th{ height:50px; font-weight: bold; width: 25%;text-align: left;}
+    td{ height: 40px; width: 25%; text-align: left;}
 
     table, td, th {
         border: 1px solid #ddd;
@@ -193,7 +202,7 @@ $index=0;
 @if (count($financials))
 <!--<br/>-----------------Financial Info--------------------------<br/>-->
 <a name="holdingaccounts">
-<div class="holding-account">
+<div class="form-heading">
     <div class="col-md-12">
         <h4 class="text-center">Holding Accounts</h4>
     </div>
@@ -222,7 +231,7 @@ $index=0;
 
 @if (count($financial_accounts_with_details['bank_account']))
 <a href="#">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Bank Accounts</h4>
         </div>
@@ -234,7 +243,7 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Bank Account #{{ $index+=1 }}</h4>
         </div>
@@ -288,7 +297,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['demat_account']))
 <a href="#">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Demat Accounts</h4>
         </div>
@@ -300,7 +309,7 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Demat Account #{{$index+=1}}</h4>
         </div>
@@ -337,7 +346,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['mutual_fund']))
 <a href="#">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Mutual Funds</h4>
         </div>
@@ -348,7 +357,7 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['mutual_fund'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Mutual Fund #{{$index+=1}}</h4>
         </div>
@@ -372,7 +381,7 @@ $index=0
 @if (count($financial_accounts_with_details['locker']))
 
 <a href="">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Lockers</h4>
         </div>
@@ -383,7 +392,7 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['locker'] as $account)
 <a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">Locker #{{$index+=1}}</h4>
         </div>
@@ -411,7 +420,7 @@ $index=0
 @if (count($consultants))
 <!--<br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>-->
 <a name="serviceproviderpersonnels">
-<div class="holding-account">
+<div class="form-heading">
     <div class="col-md-12">
         <h4 class="text-center">SERVICE PROVIDER PERSONNEL</h4>
     </div>
@@ -441,7 +450,7 @@ $index=0
 @endphp
 @foreach ($consultants as $consultant)
 <a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</h4>
         </div>
@@ -502,7 +511,7 @@ $index=0
 @if (count($investments))
 <!--<br/>--------------------My Finance--------------------------<br/>-->
 <a name="myfinance">
-<div class="holding-account">
+<div class="form-heading">
     <div class="col-md-12">
         <h4 class="text-center">My Finance</h4>
     </div>
@@ -512,7 +521,7 @@ $index=0
 <!--<br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>-->
 @if(count($investment))
 <a href="#">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
         </div>
@@ -547,7 +556,7 @@ $ind=0
 @endphp
 @foreach($investmentsWithRelations[$key] as $invest)
 <a name="inv_<?php echo base64_encode($invest->investment_id) ?>">
-    <div class="holding-account">
+    <div class="form-heading">
         <div class="col-md-12">
             <h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4>
         </div>
@@ -1508,13 +1517,13 @@ $index=0
 @foreach ($documents as $document)
 @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
     <a name="doc_<?php echo base64_encode($document->document_id) ?>">
-        <div class="holding-account">
+        <div class="form-heading">
             <div class="col-md-12">
                 <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
             </div>
         </div>
     </a>
-    <table class="table table-bordered table-responsive epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
+    <table class="table" id="doc_<?php echo base64_encode($document->document_id) ?>">
         <tr>
             <th>Type</th>
             <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
