@@ -267,7 +267,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['mutual_fund']))
 <table style="width: 100%;" >
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Funds</h4></th></tr></table>
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Funds</th></tr></table>
 @php
 $index=0
 @endphp
