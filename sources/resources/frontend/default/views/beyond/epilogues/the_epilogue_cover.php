@@ -4,11 +4,11 @@
 
     <div class="epilogue-heading">
         <!--<img src="<?php /*echo base_path('../public_html/frontend/images/epilogue_heading.png') */?>" alt="The Epilogue"  width="350px">-->
-        <br>
+
         <h1>The Epilogue</h1>
     </div>
 
-    <div class="epilogue-description">
+    <div class="epilogue-description" align="center">
         <p>
             “When I am gone,
             <br>
