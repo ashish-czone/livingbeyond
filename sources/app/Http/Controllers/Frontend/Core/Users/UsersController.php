@@ -25,13 +25,10 @@ class UsersController extends FrontendController
         $this->_userService = $userService;
     }
 
-    public function storeDeviceToken()
+    public function storeDeviceToken(User $user, $token)
     {
-        $request = Request::all();
-        $token = $request['token'];
-        $user   =   User::findOrFail(138);
         $user->device_token = $user->device_token == null? []: $user->device_token;
-        if(!in_array($token,$user->device_token))
+        if(!in_array($token, $user->device_token))
         {
             $user->device_token = array_merge($user->device_token, [$token]);
             $user->save();

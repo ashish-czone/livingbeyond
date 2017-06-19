@@ -135,7 +135,7 @@
                             <h3 class="media-heading">The Epilogue</h3>
                             Your financial record is shared with the Confidants in the form of a duly
 
-                            compiled easy to navigate pdf file
+                            compiled pdf file
                         </div>
                     </div>
                     <div class="media text-right feature">
@@ -244,50 +244,40 @@
             <div class="section-heading scrollpoint sp-effect3">
                 <h1>Demo</h1>
                 <div class="divider"></div>
-                <p>See what’s included in the App</p>
+                <!--<p>See what’s included in the App</p>-->
             </div>
 
-            <div class="filter scrollpoint sp-effect3">
+           <!-- <div class="filter scrollpoint sp-effect3">
                 <a href="javascript:void(0)" class="button js-filter-all active">All Screens</a>
                 <a href="javascript:void(0)" class="button js-filter-one">User Access</a>
                 <a href="javascript:void(0)" class="button js-filter-two">Social Network</a>
                 <a href="javascript:void(0)" class="button js-filter-three">Media Players</a>
-            </div>
+            </div>-->
             <div class="slider filtering scrollpoint sp-effect5" >
 
                 <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/signup.jpg') ?>" alt="">
-                    <h4>Sign Up</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/user_detail.jpg') ?>" alt="">
+                    <!--<h4>Sign Up</h4>-->
                 </div>
                 <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/calendar.jpg') ?>" alt="">
-                    <h4>Event Calendar</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/holding_account.jpg') ?>" alt="">
+                    <!--<h4>Event Calendar</h4>-->
                 </div>
                 <div class="two">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/options.jpg') ?>" alt="">
-                    <h4>Some Options</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/Service_provider_personal.jpg') ?>" alt="">
+
+                   <!-- <h4>Some Options</h4>-->
                 </div>
                 <div class="three">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/sales.jpg') ?>" alt="">
-                    <h4>Sales Analysis</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/dox-e.jpg') ?>" alt="">
+                  <!--  <h4>Sales Analysis</h4>-->
                 </div>
 
                 <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/signup.jpg') ?>" alt="">
-                    <h4>Sign Up</h4>
+                    <img src="<?php echo asset('frontend/images/freeze/screens/notification.jpg') ?>" alt="">
+                   <!-- <h4>Sign Up</h4>-->
                 </div>
-                <div class="one">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/calendar.jpg') ?>" alt="">
-                    <h4>Event Calendar</h4>
-                </div>
-                <div class="two">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/options.jpg') ?>" alt="">
-                    <h4>Some Options</h4>
-                </div>
-                <div class="three">
-                    <img src="<?php echo asset('frontend/images/freeze/screens/sales.jpg') ?>" alt="">
-                    <h4>Sales Analysis</h4>
-                </div>
+
             </div>
         </div>
     </section>
@@ -297,7 +287,7 @@
         <div class="section-heading inverse scrollpoint sp-effect3">
             <h1>Reviews</h1>
             <div class="divider"></div>
-            <p>Read What's The People Are Saying About Us</p>
+            <p>Read What People Are Saying About Us</p>
         </div>
         <div class="row">
             <div class="col-md-10 col-md-push-1 scrollpoint sp-effect3">
@@ -306,21 +296,21 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="review-person">
-                                    <img src="<?php echo asset('frontend/images/freeze/94.jpg') ?>" class="img-responsive">
+                                    <img src="<?php echo asset('frontend/images/freeze/93.jpg') ?>" class="img-responsive">
                                 </div>
                             </div>
                             <div class="col-md-10">
                                 <div class="review-comment">
-                                    <h3>“I highly rfreezemmend it, Everyone Try It Now”</h3>
+                                    <h3>"As a working woman, I do want to have some of my own savings under my own control. This app provides me with a fulfilling sense of financial independence and also the surety of making my savings available for my family when required - a perfect balancing act!!!”</h3>
                                     <p>
-                                        - Krin Fox
-                                                <span>
+                                        Shruti Gupta, Logistics Professional
+                                                <!--<span>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star-o fa-lg"></i>
-                                                </span>
+                                                </span>-->
                                     </p>
                                 </div>
                             </div>
@@ -330,22 +320,22 @@
                         <div class="row">
                             <div class="col-md-2">
                                 <div class="review-person">
-                                    <img src="<?php echo asset('frontend/images/freeze/70.jpg') ?>" alt="" class="img-responsive">
+                                    <img src="<?php echo asset('frontend/images/freeze/93.jpg') ?>" alt="" class="img-responsive">
 
                                 </div>
                             </div>
                             <div class="col-md-10">
                                 <div class="review-comment">
-                                    <h3>“Is The Best Stable, Fast App I Have Ever Experienced”</h3>
+                                    <h3>"I am delighted to use this product. Being a retired person without a regular source of income, i do not wish to disclose all my retirement funds to my children at present. But I still can leave my money for them safely. Relieving !!”</h3>
                                     <p>
-                                        - Theodore Willis
-                                                <span>
+                                        V. B. Pathak , Retired Professor
+                                               <!-- <span>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star-half-o fa-lg"></i>
                                                     <i class="fa fa-star-o fa-lg"></i>
-                                                </span>
+                                                </span>-->
                                     </p>
                                 </div>
                             </div>
@@ -360,21 +350,73 @@
                             </div>
                             <div class="col-md-10">
                                 <div class="review-comment">
-                                    <h3>“Keep It Up Guys Your Work Rules, Cheers :)”</h3>
+                                    <h3>"Submitting copies of critical personal documents to someone has inherent risk of potential misuse for unintended purposes. Watermarking is a reasonable safeguard against such risk”</h3>
                                     <p>
-                                        - Ricky Grant
-                                                <span>
+                                        Rajesh Aggarwal, Banking Professional
+                                                <!--<span>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star fa-lg"></i>
                                                     <i class="fa fa-star-half-o fa-lg"></i>
                                                     <i class="fa fa-star-o fa-lg"></i>
-                                                </span>
+                                                </span>-->
                                     </p>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="review rollitin">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="review-person">
+                                    <img src="<?php echo asset('frontend/images/freeze/93.jpg') ?>" alt="" class="img-responsive">
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="review-comment">
+                                    <h3>"I feel much more organized and relaxed about my investment records now”</h3>
+                                    <p>
+                                        Shobhit Jain, Businessman
+                                        <!--<span>
+                                            <i class="fa fa-star fa-lg"></i>
+                                            <i class="fa fa-star fa-lg"></i>
+                                            <i class="fa fa-star fa-lg"></i>
+                                            <i class="fa fa-star-half-o fa-lg"></i>
+                                            <i class="fa fa-star-o fa-lg"></i>
+                                        </span>-->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="review rollitin">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="review-person">
+                                    <img src="<?php echo asset('frontend/images/freeze/93.jpg') ?>" alt="" class="img-responsive">
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="review-comment">
+                                    <h3>“Being a doctor, i always struggled for lack of time and organizing my finances and documents, relying more on agents and relationship managers… Now I have it well organized for me in my mobile app. And am relaxed that my family’s interests are well safeguarded."</h3>
+                                    <p>
+                                        Dr. Akshay Bhaskar, Senior Cardiologist
+                                        <!--<span>
+                                            <i class="fa fa-star fa-lg"></i>
+                                            <i class="fa fa-star fa-lg"></i>
+                                            <i class="fa fa-star fa-lg"></i>
+                                            <i class="fa fa-star-half-o fa-lg"></i>
+                                            <i class="fa fa-star-o fa-lg"></i>
+                                        </span>-->
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>

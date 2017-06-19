@@ -1,93 +1,40 @@
 
 <style>
+    div{margin:0;padding:0;}
+
+.text-center{ text-align: center;}
 
     table {
+        width: 100%;
         font-size: 16px;
         border-collapse: collapse;
     }
 
-    th{ height:50px; font-weight: bold;}
-    td{ height: 40px;}
+    th{ height:50px; font-weight: bold; width: 25%;text-align: left;padding:0.5em;}
+    td{ height: 40px; width: 25%; text-align: left;padding: 0 0.5em;}
 
     table, td, th {
         border: 1px solid #ddd;
     }
 
-.epologue-table{
-    width:100%;
-    border: 1px solid #ddd;
-  tr{
-    td{
-      width: 50%;    border: 1px solid #ddd;
-    }
-  }
+
+
+.epologue-table th, .epologue-table td{
+    width: 50%;
 }
+    .epologue-finance-table{ width: 100%;}
 
-.epologue-finance-table{
-    width:100%;
-    border: 1px solid #ddd;
+    .epologue-finance-table
 
-  tr{
-    th{ width:25%}
-    td{
-      width: 25%;
-      border-collapse:collapse;border: 1px solid #ddd;
-    }
-  }
+.epologue-finance-table th, .epologue-finance-table td{
+      width: 32%;
 }
+.epologue-my-finance-table th, .epologue-my-finance-table td{ width:16.5%;}
 
-
-
-    .epologue-table, .epologue-finance-table, .epologue-my-finance-table{
-
-      tr{
-        th{ width:16.5%}
-        td{
-          width: 16.5%;
-          border-collapse:collapse;border: 1px solid #ddd;
-        }
-      }
-    }
-    .container-fluid.epilogue{padding: 0px;}
-    .epilogue-cover{}
-
-    .epilogue-heading{margin: auto;width: 100%; text-align: center;
-      padding-top: 30px;
-      //padding-top: 50px;
-      padding-bottom: 25px;}
-    .epilogue-description{width: 100%; text-align: center;
-
-      p{
+    .epilogue-description p{
         font-size: 21px; color: #000011;padding-bottom: 0px;
-
       }
 
-    }
-    .epilogue-beyond-logo {
-      text-align: center;
-
-      img {
-        //border: 1px solid #ddd;
-        padding: 25px;
-        padding-bottom: 15px;
-        //padding: 25px;
-
-      }
-
-      h5 { margin-top: 0px;
-        //margin-top: 20px;
-        padding-bottom: 10px;
-        //padding-bottom: 50px;
-        a {
-          color: #0561c1;
-          text-decoration: underline;
-        }
-
-      }
-    }
-
-    .disclaimer{text-align: left;}
-    .epilogue-copyright{text-align: left; padding-bottom: 30px;}
 </style>
 
 
@@ -178,8 +125,6 @@ $investmentDatesOnly    =   array('date_of_maturity','maturity_date')
 ?>
 
 
-@include('beyond.epilogues.the_epilogue_cover')
-
 @include('beyond.epilogues.epilogue_table_of_content')
 
 @include('beyond.epilogues.epilogue_my_profile')
@@ -191,56 +136,45 @@ $index=0;
 @endphp
 
 @if (count($financials))
-<!--<br/>-----------------Financial Info--------------------------<br/>-->
-<a name="holdingaccounts">
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">Holding Accounts</h4>
-    </div>
-</div>
-</a>
-<table class="table table-bordered table-responsive epologue-finance-table">
+<div name="holdingaccounts"></div>
+<table class="table epologue-finance-table">
     <tr>
-        <th>S. No.</th>
-        <th>Institution Name</th>
-        <th>Account Type</th>
-        <th>Account Number</th>
+        <th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Holding Accounts</th>
+    </tr>
+    <tr>
+        <th style="width: 25%;">S. No.</th>
+        <th style="width: 25%;">Institution Name</th>
+        <th style="width: 25%;">Account Type</th>
+        <th style="width: 25%;">Account Number</th>
     </tr>
     @foreach ($financials as $financial)
     @php
         $index+=1;
     @endphp
     <tr>
-        <td><a href="#fin_<?php echo base64_encode($financial->financial_account_id) ?>">{{ $index }}</a></td>
-        <td>{{ $financial->institution_name }}</td>
-        <td>{{ $financialTypes[$financial->type] }}</td>
-        <td>{{ $financial->account_number }}</td>
+        <td style="width: 25%;"><div >{{ $index }}</div></td>
+        <td style="width: 25%;">{{ $financial->institution_name }}</td>
+        <td style="width: 25%;">{{ $financialTypes[$financial->type] }}</td>
+        <td style="width: 25%;">{{ $financial->account_number }}</td>
     </tr>
     @endforeach
 </table>
 
 
 @if (count($financial_accounts_with_details['bank_account']))
-<a href="#">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Bank Accounts</h4>
-        </div>
-    </div>
-</a>
+<div></div>
+<table style="margin-top: 30px;">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Bank Accounts</th></tr>
+</table>
 
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Bank Account #{{ $index+=1 }}</h4>
-        </div>
-    </div>
-</a>
-    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<table style="width: 100%;" name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Bank Account #{{ $index+=1 }}</th></tr>
+</table>
+    <table style="margin-top: 30px; width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Bank Name</th>
             <td>{{ $account->name }}</td>
@@ -286,27 +220,17 @@ $index=0
 @endforeach
 @endif
 
+<div></div>
 @if (count($financial_accounts_with_details['demat_account']))
-<a href="#">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Demat Accounts</h4>
-        </div>
-    </div>
-</a>
+<table style="width: 100%;"><tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Demat Accounts</th></tr></table>
 
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Demat Account #{{$index+=1}}</h4>
-        </div>
-    </div>
-</a>
-    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<table name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Demat Account #{{$index+=1}}</th></tr></table>
+    <table class="table e epologue-finance-table" style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 
         <tr>
             <th>Depository</th> <td>{{$account->depository}}</td>
@@ -336,25 +260,15 @@ $index=0
 @endif
 
 @if (count($financial_accounts_with_details['mutual_fund']))
-<a href="#">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Mutual Funds</h4>
-        </div>
-    </div>
-</a>
+<table style="width: 100%;" >
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Funds</th></tr></table>
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['mutual_fund'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Mutual Fund #{{$index+=1}}</h4>
-        </div>
-    </div>
-</a>
-    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<table style="width: 100%" name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Fund #{{$index+=1}}</th></tr></table>
+    <table class="table epologue-finance-table" width="100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Organisation</th><td>{{ $account->organisation_name }}</td>
         </tr>
@@ -371,25 +285,14 @@ $index=0
 
 @if (count($financial_accounts_with_details['locker']))
 
-<a href="">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Lockers</h4>
-        </div>
-    </div>
-</a>
+<table><tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Lockers</th></tr></table>
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['locker'] as $account)
-<a name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">Locker #{{$index+=1}}</h4>
-        </div>
-    </div>
-</a>
-    <table class="table table-bordered table-responsive epologue-finance-table" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<table name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Locker #{{$index+=1}}</th></tr></table>
+    <table class="table epologue-finance-table" style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
         </tr>
@@ -409,117 +312,92 @@ $index=0
 @endif
 
 @if (count($consultants))
-<!--<br/>-------------SERVICE PROVIDER PERSONNELS-----------------<br/>-->
-<a name="serviceproviderpersonnels">
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">SERVICE PROVIDER PERSONNEL</h4>
-    </div>
-</div>
-    </a>
-<table class="table table-bordered table-responsive epologue-finance-table ">
+
+<div name="serviceproviderpersonnels">
+<table class="table epologue-finance-table " style="width: 100%;">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">SERVICE PROVIDER PERSONNEL</th></tr>
     <tr>
-        <th>S. No.</th>
-        <th>Service Provider Type</th>
-        <th>Name</th>
-        <th>Mobile</th>
+        <th style="width: 25%;">S. No.</th>
+        <th style="width: 25%;">Service Provider Type</th>
+        <th style="width: 25%;">Name</th>
+        <th style="width: 25%;">Mobile</th>
     </tr>
     @php
     $index=0
     @endphp
     @foreach ($consultants as $consultant)
     <tr>
-        <td><a href="#sp_<?php echo base64_encode($consultant->consultant_id) ?>">{{$index+=1}}</a></td>
-        <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
-        <td>{{ $consultant->name }}</td>
-        <td>{{ $consultant->mobile }}</td>
+        <td style="width: 25%;"><div >{{$index+=1}}</div></td>
+        <td style="width: 25%;">{{ $consultantTypes[$consultant->service_provider] }}</td>
+        <td style="width: 25%;">{{ $consultant->name }}</td>
+        <td style="width: 25%;">{{ $consultant->mobile }}</td>
     </tr>
     @endforeach
 </table>
+    <div></div>
 @php
 $index=0
 @endphp
 @foreach ($consultants as $consultant)
-<a name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</h4>
-        </div>
-    </div>
-</a>
-    <table class="table table-bordered table-responsive epologue-finance-table" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
+<table style="width: 100%;" name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</th></tr></table>
+    <table class="table epologue-finance-table" style="width: 100%;" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
         <tr>
-            <th>Service Provider</th>
-            <td>{{ $consultantTypes[$consultant->service_provider] }}</td>
+            <td style="width: 50%">Service Provider</td>
+            <td style="width: 50%">{{ $consultantTypes[$consultant->service_provider] }}</td>
         </tr>
         <tr>
-            <th>Name</th>
-            <td>{{ $consultant->name }}</td>
+            <td style="width: 50%">Name</td>
+            <td style="width: 50%">{{ $consultant->name }}</td>
         </tr>
         <tr>
-            <th>Designation</th>
-            <td>{{ $consultant->designation }}</td>
+            <td style="width: 50%">Designation</td>
+            <td style="width: 50%">{{ $consultant->designation }}</td>
         </tr>
         <tr>
-            <th>Regulatory Membership No./ Code</th>
-            <td>{{ $consultant->regulatory_membership_number }}</td>
+            <td style="width: 50%">Regulatory Membership No./ Code</td>
+            <td style="width: 50%">{{ $consultant->regulatory_membership_number }}</td>
         </tr>
         <tr>
-            <th>Firm/ Organisation Name</th>
-            <td>{{ $consultant->organisation_name }}</td>
+            <td style="width: 50%">Firm/ Organisation Name</td>
+            <td style="width: 50%">{{ $consultant->organisation_name }}</td>
         </tr>
         <tr>
-            <th>Office Address</th>
-            <td>{{ $consultant->office_address, $consultant->city, $consultant->state, $consultant->pin }}</td>
+            <td style="width: 50%">Office Address</td>
+            <td style="width: 50%">{{ $consultant->office_address, $consultant->city, $consultant->state, $consultant->pin }}</td>
         </tr>
         <tr>
-            <th>Mobile No.</th>
-            <td>{{ $consultant->mobile }}</td>
+            <td style="width: 50%">Mobile No.</td>
+            <td style="width: 50%">{{ $consultant->mobile }}</td>
         </tr>
         <tr>
-            <th>Fixed Landline No.</th>
-            <td>{{ $consultant->landline }}</td>
+            <td style="width: 50%">Fixed Landline No.</td>
+            <td style="width: 50%">{{ $consultant->landline }}</td>
         </tr>
         <tr>
-            <th>Official Mail ID</th>
-            <td>{{ $consultant->office_email }}</td>
+            <td style="width: 50%">Official Mail ID</td>
+            <td style="width: 50%">{{ $consultant->office_email }}</td>
         </tr>
         <tr>
-            <th>Personal Mail ID</th>
-            <td>{{ $consultant->personal_email }}</td>
+            <td style="width: 50%">Personal Mail ID</td>
+            <td style="width: 50%">{{ $consultant->personal_email }}</td>
         </tr>
 
     </table>
 @endforeach
 @endif
-<!--
-<br/>
-{{json_encode($investments)}}
-<br/>
-<br/>
-{{json_encode($investmentsWithRelations)}}
--->
+<div></div>
 @if (count($investments))
-<!--<br/>--------------------My Finance--------------------------<br/>-->
-<a name="myfinance">
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">My Finance</h4>
-    </div>
-</div>
-    </a>
-@foreach ($investments as $key=>$investment)
-<!--<br/>-----------------{{ $investmentTypes[$key] }}-----------<br/>-->
-@if(count($investment))
-<a href="#">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">{{ $investmentTypes[$key] }}</h4>
-        </div>
-    </div>
-</a>
 
-<table class="table table-bordered table-responsive epologue-my-finance-table">
+<table name="myfinance">
+<tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">My Finance</th></tr></table>
+@foreach ($investments as $key=>$investment)
+
+@if(count($investment))
+<table>
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">{{ $investmentTypes[$key] }}</th></tr></table>
+
+<table class="table  epologue-my-finance-table">
     <tr>
         <th>S. No.</th>
         @foreach($tableHeaders[$key] as $header)
@@ -531,7 +409,7 @@ $index=0
     @endphp
     @foreach($investment as $invest)
     <tr>
-        <td><a href="#inv_<?php echo base64_encode($invest->investment_id) ?>">{{ $ind+=1 }}</a></td>
+        <td><div >{{ $ind+=1 }}</div></td>
         @foreach($tableHeaders[$key] as $index=>$value)
             @if(in_array($index,$investmentDatesOnly) && !empty($invest[$index]))
                 <td>{{date_format(date_create($invest[$index]), $date_format)}}</td>
@@ -546,455 +424,450 @@ $index=0
 $ind=0
 @endphp
 @foreach($investmentsWithRelations[$key] as $invest)
-<a name="inv_<?php echo base64_encode($invest->investment_id) ?>">
-    <div class="holding-account">
-        <div class="col-md-12">
-            <h4 class="text-center">{{ $investmentTypes[$key] }} #{{$ind+=1}}</h4>
-        </div>
-    </div>
-</a>
+<table style="width: 100%;" name="inv_<?php echo base64_encode($invest->investment_id) ?>">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">{{ $investmentTypes[$key] }} #{{$ind+=1}}</th></tr></table>
 @if($key=='fixed_deposit')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" style="width: 100%;">
     <tr>
-        <th>Name of the Bank</th>
-        <td>{{ $invest->fixed_deposit['bank_name']?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit['bank_name'], 'name', 'account_number'):$invest->fixed_deposit['other_bank'] }}</td>
+        <td style="width: 50%;">Name of the Bank</td>
+        <td style="width: 50%;">{{ $invest->fixed_deposit['bank_name']?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit['bank_name'], 'name', 'account_number'):$invest->fixed_deposit['other_bank'] }}</td>
     </tr>
     <tr>
-        <th>Certificate/ Deposit No.</th>
-        <td>{{$invest->fixed_deposit['deposit_number']}}</td>
+        <td style="width: 50%;">Certificate/ Deposit No.</td>
+        <td style="width: 50%;">{{$invest->fixed_deposit['deposit_number']}}</td>
     </tr>
     <tr>
-        <th>Name of Deposit Holder</th>
-        <td>{{$invest->fixed_deposit['holder_name']}}</td>
+        <td style="width: 50%;">Name of Deposit Holder</td>
+        <td style="width: 50%;">{{$invest->fixed_deposit['holder_name']}}</td>
     </tr>
     <tr>
-        <th>Date of Booking</th>
+        <td style="width: 50%;">Date of Booking</td>
         <td>@if(!empty($invest->fixed_deposit['booking_date'])){{date_format(date_create($invest->fixed_deposit['booking_date']), $date_format)}}@endif</td>
     </tr>
     <tr>
-        <th>Date of Maturity</th>
-        <td>@if(!empty($invest->fixed_deposit['maturity_date'])){{date_format(date_create($invest->fixed_deposit['maturity_date']), $date_format)}}@endif</td>
+        <td style="width: 50%;">Date of Maturity</td>
+        <td style="width: 50%;">@if(!empty($invest->fixed_deposit['maturity_date'])){{date_format(date_create($invest->fixed_deposit['maturity_date']), $date_format)}}@endif</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
-        <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">Nominee Updated</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
-        <th>Amount</th>
-        <td>{{$invest->fixed_deposit['amount']}}</td>
+        <td style="width: 50%;">Amount</td>
+        <td style="width: 50%;">{{$invest->fixed_deposit['amount']}}</td>
     </tr>
-    <!--------modes----------->
+
     <tr>
-        <th>Mode</th>
-        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
+        <td style="width: 50%;">Mode</td>
+        <td style="width: 50%;">{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
     @if($invest->mode['mode_type']=='physical')
     <tr>
-        <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode['physical_account_type'], $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td style="width: 50%;">Mode Type</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode['physical_account_type'], $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
-        <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account'], 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;">Details</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account'], 'bank_locker_agency', 'account_number')}}</td>
     </tr>
     @elseif($invest->mode['physical_account_type']=='consultant')
     <tr>
-        <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name')}}</td>
+        <td style="width: 50%;">Details</td>
+        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name')}}</td>
     </tr>
     @elseif($invest->mode['physical_account_type']=='stored_other')
     <tr>
-        <th>Details</th>
-        <td>{{$invest->mode['stored_other']}}</td>
+        <td style="width: 50%;">Details</td>
+        <td style="width: 50%;">{{$invest->mode['stored_other']}}</td>
     </tr>
     @endif
 
     @endif
-    <!---------modes------------>
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
-        <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">File Title</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
-        <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">Notes</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 </table>
 @elseif($key=='corporate_deposit')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table"  style="width: 100%;">
 
-    <!--------modes----------->
+
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
+        <td style="width: 50%;">{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
     @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
         <th>Details</th>
-        <td>{{$invest->mode->stored_other}}</td>
+        <td style="width: 50%;">{{$invest->mode->stored_other}}</td>
     </tr>
     @endif
 
     @endif
-    <!---------modes------------>
+
 
     <tr>
         <th>Name of the Corporate</th>
-        <td>{{$invest->corporate_deposit->corporate_name}}</td>
+        <td style="width: 50%;">{{$invest->corporate_deposit->corporate_name}}</td>
     </tr>
     <tr>
         <th>Certificate/ Deposit No.</th>
-        <td>{{$invest->corporate_deposit->certificate_number}}</td>
+        <td style="width: 50%;">{{$invest->corporate_deposit->certificate_number}}</td>
     </tr>
     <tr>
         <th>Certificate Amount</th>
-        <td>{{$invest->corporate_deposit->amount}}</td>
+        <td style="width: 50%;">{{$invest->corporate_deposit->amount}}</td>
     </tr>
     <tr>
         <th>Name of Deposit Holder</th>
-        <td>{{$invest->corporate_deposit->holder_name}}</td>
+        <td style="width: 50%;">{{$invest->corporate_deposit->holder_name}}</td>
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>@if(!empty($invest->corporate_deposit->booking_date)){{ date_format(date_create($invest->corporate_deposit->booking_date), $date_format) }}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->corporate_deposit->booking_date)){{ date_format(date_create($invest->corporate_deposit->booking_date), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>@if(!empty($invest->corporate_deposit->maturity_date)){{date_format(date_create($invest->corporate_deposit->maturity_date), $date_format)}}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->corporate_deposit->maturity_date)){{date_format(date_create($invest->corporate_deposit->maturity_date), $date_format)}}@endif</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
 @elseif($key=='bond_debenture')
-<table class="table table-bordered table-responsive" >
-    <!---------modes------------>
+<table class="table" style="width: 100%;" >
+
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
+        <td style="width: 50%;">{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
     @if($invest->mode['mode_type']=='online')
     <tr>
         <th>Demat</th>
-        <td>{{findNReturn($financial_accounts_with_details['demat'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['demat'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
     </tr>
     @endif
     @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
         <th>Details</th>
-        <td>{{$invest->mode->stored_other}}</td>
+        <td style="width: 50%;">{{$invest->mode->stored_other}}</td>
     </tr>
     @endif
 
     @endif
-    <!---------modes------------>
+
     <tr>
         <th>Name of the Corporate</th>
-        <td>{{$invest->bond_debenture->bond_debenture_name}}</td>
+        <td style="width: 50%;">{{$invest->bond_debenture->bond_debenture_name}}</td>
     </tr>
     <tr>
         <th>Certificate/Deposit No.</th>
-        <td>{{$invest->bond_debenture->certificate_number}}</td>
+        <td style="width: 50%;">{{$invest->bond_debenture->certificate_number}}</td>
     </tr>
     <tr>
         <th>Certificate Amount</th>
-        <td>{{$invest->bond_debenture->amount}}</td>
+        <td style="width: 50%;">{{$invest->bond_debenture->amount}}</td>
     </tr>
     <tr>
         <th>Name of Deposit Holder</th>
-        <td>{{$invest->bond_debenture->holder_name}}</td>
+        <td style="width: 50%;">{{$invest->bond_debenture->holder_name}}</td>
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>@if(!empty($invest->bond_debenture->booking_date)){{ date_format(date_create($invest->bond_debenture->booking_date), $date_format) }}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->bond_debenture->booking_date)){{ date_format(date_create($invest->bond_debenture->booking_date), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>@if(!empty($invest->bond_debenture->maturity_date)){{ date_format(date_create($invest->bond_debenture->maturity_date), $date_format) }}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->bond_debenture->maturity_date)){{ date_format(date_create($invest->bond_debenture->maturity_date), $date_format) }}@endif</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 
 </table>
 @elseif($key=='recurring_deposit')
-<table class="table table-bordered table-responsive" >
+<table class="table" style="width: 100%;" >
     <tr>
         <th>Name of the Bank</th>
-        <td>{{ $invest->recurring_deposit->bank_name?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->recurring_deposit->bank_name, 'name', 'account_number'):$invest->recurring_deposit->other_bank }}</td>
+        <td style="width: 50%;">{{ $invest->recurring_deposit->bank_name?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->recurring_deposit->bank_name, 'name', 'account_number'):$invest->recurring_deposit->other_bank }}</td>
     </tr>
     <tr>
         <th>Certificate/Deposit No.</th>
-        <td>{{$invest->recurring_deposit->deposit_number}}</td>
+        <td style="width: 50%;">{{$invest->recurring_deposit->deposit_number}}</td>
     </tr>
     <tr>
         <th>Name of Deposit Holder</th>
-        <td>{{$invest->recurring_deposit->holder_name}}</td>
+        <td style="width: 50%;">{{$invest->recurring_deposit->holder_name}}</td>
     </tr>
     <tr>
         <th>Date of Booking</th>
-        <td>@if(!empty($invest->recurring_deposit->booking_date)){{ date_format(date_create($invest->recurring_deposit->booking_date), $date_format) }}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->recurring_deposit->booking_date)){{ date_format(date_create($invest->recurring_deposit->booking_date), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>@if(!empty($invest->recurring_deposit->maturity_date)){{ date_format(date_create($invest->recurring_deposit->maturity_date), $date_format) }}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->recurring_deposit->maturity_date)){{ date_format(date_create($invest->recurring_deposit->maturity_date), $date_format) }}@endif</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
+
 
     <tr>
         <th>Amount</th>
-        <td>{{$invest->recurring_deposit->amount}}</td>
+        <td style="width: 50%;">{{$invest->recurring_deposit->amount}}</td>
     </tr>
 
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
+        <td style="width: 50%;">{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
     @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
         <th>Details</th>
-        <td>{{$invest->mode->stored_other}}</td>
+        <td style="width: 50%;">{{$invest->mode->stored_other}}</td>
     </tr>
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
 @elseif($key=='equity_shares_listed')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" style="width: 100%;" >
     <tr>
         <th>Name of the Share</th>
-        <td>{{$invest->equity_shares_listed->share_name}}</td>
+        <td style="width: 50%;">{{$invest->equity_shares_listed->share_name}}</td>
     </tr>
     <tr>
         <th>No. of Shares held</th>
-        <td>{{$invest->equity_shares_listed->number_of_shares_held}}</td>
+        <td style="width: 50%;">{{$invest->equity_shares_listed->number_of_shares_held}}</td>
     </tr>
     <tr>
         <th>Demat Account</th>
-        <td>
+        <td style="width: 50%;">
             {{$invest->equity_shares_listed->demat_account_number?findNReturn($financial_accounts_with_details['demat_account'],'financial_account_id', $invest->equity_shares_listed->demat_account_number, 'depository_participant', 'account_number'):$invest->equity_shares_listed->demat_account_number_other}}
         </td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 </table>
 @elseif($key=='equity_shares_unlisted')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Name of the Company</th>
-        <td>{{$invest->equity_shares_unlisted->company_name}}</td>
+        <td style="width: 50%;">{{$invest->equity_shares_unlisted->company_name}}</td>
     </tr>
     <tr>
         <th>Corporate Identification No.</th>
-        <td>{{$invest->equity_shares_unlisted->	corporate_identification_number}}</td>
+        <td style="width: 50%;">{{$invest->equity_shares_unlisted->	corporate_identification_number}}</td>
     </tr>
     <tr>
         <th>No. of Shares Held</th>
-        <td>{{$invest->equity_shares_unlisted->number_of_shares_held}}</td>
+        <td style="width: 50%;">{{$invest->equity_shares_unlisted->number_of_shares_held}}</td>
     </tr>
     <tr>
         <th>Share Certificate Nos</th>
-        <td>{{$invest->equity_shares_unlisted->share_certificate_number}}</td>
+        <td style="width: 50%;">{{$invest->equity_shares_unlisted->share_certificate_number}}</td>
     </tr>
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
+        <td style="width: 50%;">{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
     @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
         <th>Details</th>
-        <td>{{$invest->mode->stored_other}}</td>
+        <td style="width: 50%;">{{$invest->mode->stored_other}}</td>
     </tr>
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 </table>
 @elseif($key=='mutual_fund')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Name of Fund House</th>
-        <td>{{$invest->mutual_fund->fund_house_name}}</td>
+        <td style="width: 50%;">{{$invest->mutual_fund->fund_house_name}}</td>
     </tr>
     <tr>
         <th>Name of the Scheme</th>
-        <td>{{$invest->mutual_fund->scheme_name}}</td>
+        <td style="width: 50%;">{{$invest->mutual_fund->scheme_name}}</td>
     </tr>
     <tr>
         <th>No. of Units Held</th>
-        <td>{{$invest->mutual_fund->units_held}}</td>
+        <td style="width: 50%;">{{$invest->mutual_fund->units_held}}</td>
     </tr>
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode['mode_type']) }}</td>
+        <td style="width: 50%;">{{ ucfirst($invest->mode['mode_type']) }}</td>
     </tr>
     @if($invest->mode['mode_type']=='online')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->online_account_type, $my_finance_mode_online_type)?$my_finance_mode_online_type[$invest->mode->online_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->online_account_type, $my_finance_mode_online_type)?$my_finance_mode_online_type[$invest->mode->online_account_type]:''}}</td>
     </tr>
     <tr>
         <th>Details</th>
         @if($invest->mode->online_account_type=='bank_account')
-        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'name', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'name', 'account_number')}}</td>
         @elseif($invest->mode->online_account_type=='demat_account')
-        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
         @elseif($invest->mode->online_account_type=='mutual_fund')
-        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'organisation_name')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'organisation_name')}}</td>
         @endif
 
     </tr>
@@ -1002,225 +875,225 @@ $ind=0
     @if($invest->mode['mode_type']=='physical')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
         <th>Details</th>
-        <td>{{$invest->mode->stored_other}}</td>
+        <td style="width: 50%;">{{$invest->mode->stored_other}}</td>
     </tr>
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!-----------nominees-------->
+
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
 @elseif($key=='credit_card')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Name of Issuer Bank</th>
-        <td>{{$invest->credit_card->issuer_bank?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->credit_card->issuer_bank, 'name', 'account_number'):$invest->credit_card->issuer_other_bank}}</td>
+        <td style="width: 50%;">{{$invest->credit_card->issuer_bank?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->credit_card->issuer_bank, 'name', 'account_number'):$invest->credit_card->issuer_other_bank}}</td>
     </tr>
     <tr>
         <th>Credit Card No.</th>
-        <td>{{$invest->credit_card->credit_card_number}}</td>
+        <td style="width: 50%;">{{$invest->credit_card->credit_card_number}}</td>
     </tr>
     <tr>
         <th>Credit Card Type</th>
-        <td>{{$invest->credit_card->card_type}}</td>
+        <td style="width: 50%;">{{$invest->credit_card->card_type}}</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 </table>
 @elseif($key=='loan_given')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Borrower Name</th>
-        <td>{{$invest->loan_given->borrower_name}}</td>
+        <td style="width: 50%;">{{$invest->loan_given->borrower_name}}</td>
     </tr>
     <tr>
         <th>Amount Due</th>
-        <td>{{$invest->loan_given->amount_due}}</td>
+        <td style="width: 50%;">{{$invest->loan_given->amount_due}}</td>
     </tr>
     <tr>
         <th>Date of Giving Loan</th>
-        <td>@if(!empty($invest->loan_given->date_of_giving_loan)){{date_format(date_create($invest->loan_given->date_of_giving_loan), $date_format) }}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->loan_given->date_of_giving_loan)){{date_format(date_create($invest->loan_given->date_of_giving_loan), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Rate of interest(%)</th>
-        <td>{{$invest->loan_given->rate_of_interest}}</td>
+        <td style="width: 50%;">{{$invest->loan_given->rate_of_interest}}</td>
     </tr>
     <tr>
         <th>Rate of Interest</th>
-        <td>{{strtoupper($invest->loan_given->rate_pa_pm)}}</td>
+        <td style="width: 50%;">{{strtoupper($invest->loan_given->rate_pa_pm)}}</td>
     </tr>
     <tr>
         <th>Interest Calculation Method</th>
-        <td>{{ucfirst($invest->loan_given->interest_calculation_method)}}</td>
+        <td style="width: 50%;">{{ucfirst($invest->loan_given->interest_calculation_method)}}</td>
     </tr>
     <tr>
         <th>Witness</th>
-        <td>{{$invest->loan_given->witness}}</td>
+        <td style="width: 50%;">{{$invest->loan_given->witness}}</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 </table>
 @elseif($key=='loan_taken')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Borrower Name</th>
-        <td>{{$invest->loan_taken->lender_name}}</td>
+        <td style="width: 50%;">{{$invest->loan_taken->lender_name}}</td>
     </tr>
     <tr>
         <th>Amount Due</th>
-        <td>{{$invest->loan_taken->amount_due}}</td>
+        <td style="width: 50%;">{{$invest->loan_taken->amount_due}}</td>
     </tr>
     <tr>
         <th>Date of Giving Loan</th>
-        <td>@if(!empty($invest->loan_taken->date_of_loan_start)){{date_format(date_create($invest->loan_taken->date_of_loan_start), $date_format) }}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->loan_taken->date_of_loan_start)){{date_format(date_create($invest->loan_taken->date_of_loan_start), $date_format) }}@endif</td>
     </tr>
     <tr>
         <th>Rate of interest(%)</th>
-        <td>{{$invest->loan_taken->rate_of_interest}}</td>
+        <td style="width: 50%;">{{$invest->loan_taken->rate_of_interest}}</td>
     </tr>
     <tr>
         <th>Rate of Interest</th>
-        <td>{{strtoupper($invest->loan_taken->rate_pa_pm)}}</td>
+        <td style="width: 50%;">{{strtoupper($invest->loan_taken->rate_pa_pm)}}</td>
     </tr>
     <tr>
         <th>Interest Calculation Method</th>
-        <td>{{ucfirst($invest->loan_taken->interest_calculation_method)}}</td>
+        <td style="width: 50%;">{{ucfirst($invest->loan_taken->interest_calculation_method)}}</td>
     </tr>
     <tr>
         <th>Witness</th>
-        <td>{{$invest->loan_taken->witness}}</td>
+        <td style="width: 50%;">{{$invest->loan_taken->witness}}</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 </table>
 
 @elseif($key=='insurance_product')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Name of the Insurance Co.</th>
-        <td>{{$invest->insurance_product->insurance_company_name}}</td>
+        <td style="width: 50%;">{{$invest->insurance_product->insurance_company_name}}</td>
     </tr>
     <tr>
         <th>Name of the Insured</th>
-        <td>{{$invest->insurance_product->insured_name}}</td>
+        <td style="width: 50%;">{{$invest->insurance_product->insured_name}}</td>
     </tr>
     <tr>
         <th>Policy Name</th>
-        <td>{{$invest->insurance_product->policy_name}}</td>
+        <td style="width: 50%;">{{$invest->insurance_product->policy_name}}</td>
     </tr>
     <tr>
         <th>Policy Type</th>
-        <td>{{$invest->insurance_product->policy_type}}</td>
+        <td style="width: 50%;">{{$invest->insurance_product->policy_type}}</td>
     </tr>
     <tr>
         <th>Policy No.</th>
-        <td>{{$invest->insurance_product->policy_number}}</td>
+        <td style="width: 50%;">{{$invest->insurance_product->policy_number}}</td>
     </tr>
     <tr>
         <th>Policy Commencement Date</th>
-        <td>@if(!empty($invest->insurance_product->policy_commencement_date)){{date_format(date_create($invest->insurance_product->policy_commencement_date), $date_format)}}@endif </td>
+        <td style="width: 50%;">@if(!empty($invest->insurance_product->policy_commencement_date)){{date_format(date_create($invest->insurance_product->policy_commencement_date), $date_format)}}@endif </td>
     </tr>
     <tr>
         <th>Sum Assured</th>
-        <td>{{$invest->insurance_product->sum_assured}}</td>
+        <td style="width: 50%;">{{$invest->insurance_product->sum_assured}}</td>
     </tr>
     <tr>
         <th>Issuing Branch Address</th>
-        <td>{{$invest->insurance_product->issuing_branch_address, $invest->insurance_product->city, $invest->insurance_product->state, $invest->insurance_product->pin}}</td>
+        <td style="width: 50%;">{{$invest->insurance_product->issuing_branch_address, $invest->insurance_product->city, $invest->insurance_product->state, $invest->insurance_product->pin}}</td>
     </tr>
     <tr>
         <th>Service Provider Personnel</th>
-        <td>{{$invest->insurance_product->service_provider_personnel ? findNReturn($consultants,'consultant_id', $invest->insurance_product->service_provider_personnel, 'name') : ''}}
+        <td style="width: 50%;">{{$invest->insurance_product->service_provider_personnel ? findNReturn($consultants,'consultant_id', $invest->insurance_product->service_provider_personnel, 'name') : ''}}
         </td>
     </tr>
 
-    <!---------modes------------>
+
     <tr>
         <th>Mode</th>
-        <td>{{ ucfirst($invest->mode->mode_type) }}</td>
+        <td style="width: 50%;">{{ ucfirst($invest->mode->mode_type) }}</td>
     </tr>
     @if($invest->mode->mode_type=='online')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->online_account_type, $my_finance_mode_online_type)?$my_finance_mode_online_type[$invest->mode->online_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->online_account_type, $my_finance_mode_online_type)?$my_finance_mode_online_type[$invest->mode->online_account_type]:''}}</td>
     </tr>
     <tr>
         <th>Details</th>
         @if($invest->mode->online_account_type=='bank_account')
-        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'name', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'name', 'account_number')}}</td>
         @elseif($invest->mode->online_account_type=='demat_account')
-        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
         @elseif($invest->mode->online_account_type=='mutual_fund')
-        <td>{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'organisation_name')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'organisation_name')}}</td>
         @endif
 
     </tr>
@@ -1228,199 +1101,199 @@ $ind=0
     @if($invest->mode->mode_type=='physical')
     <tr>
         <th>Mode Type</th>
-        <td>{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
+        <td style="width: 50%;">{{array_key_exists($invest->mode->physical_account_type, $my_finance_mode_physical_type)?$my_finance_mode_physical_type[$invest->mode->physical_account_type]:''}}</td>
     </tr>
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
         <th>Details</th>
-        <td>{{$invest->mode->stored_other}}</td>
+        <td style="width: 50%;">{{$invest->mode->stored_other}}</td>
     </tr>
     @endif
 
     @endif
-    <!---------modes------------>
 
-    <!-----------nominees-------->
+
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
 @elseif($key=='nsc')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Name of the Holder</th>
-        <td>{{$invest->nsc->holder_name}}</td>
+        <td style="width: 50%;">{{$invest->nsc->holder_name}}</td>
     </tr>
     <tr>
         <th>Certificate No.</th>
-        <td>{{$invest->nsc->certificate_number}}</td>
+        <td style="width: 50%;">{{$invest->nsc->certificate_number}}</td>
     </tr>
     <tr>
         <th>Certificate Amount</th>
-        <td>{{$invest->nsc->amount}}</td>
+        <td style="width: 50%;">{{$invest->nsc->amount}}</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>
+        <td style="width: 50%;">
             @if(!empty($invest->nsc->date_of_maturity)){{date_format(date_create($invest->nsc->date_of_maturity), $date_format)}}@endif
         </td>
     </tr>
     <tr>
         <th>Issuing Institution</th>
-        <td>{{$invest->nsc->issuing_institution}}</td>
+        <td style="width: 50%;">{{$invest->nsc->issuing_institution}}</td>
     </tr>
     <tr>
         <th>Issuing Institution Address</th>
-        <td>{{$invest->nsc->issuing_institution_address, $invest->nsc->city, $invest->nsc->state, $invest->nsc->pin}}</td>
+        <td style="width: 50%;">{{$invest->nsc->issuing_institution_address, $invest->nsc->city, $invest->nsc->state, $invest->nsc->pin}}</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
 @elseif($key=='nps')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Name of the Account holder</th>
-        <td>{{$invest->nps->holder_name}}</td>
+        <td style="width: 50%;">{{$invest->nps->holder_name}}</td>
     </tr>
     <tr>
         <th>Permanent Retirement Account No.(PRAN)</th>
-        <td>{{$invest->nps->permanent_retirement_account_number}}</td>
+        <td style="width: 50%;">{{$invest->nps->permanent_retirement_account_number}}</td>
     </tr>
     <tr>
         <th>Pension Fund Manager</th>
-        <td>{{$invest->nps->pension_fund_manager}}</td>
+        <td style="width: 50%;">{{$invest->nps->pension_fund_manager}}</td>
     </tr>
     <tr>
         <th>Accumulated Balance</th>
-        <td>{{$invest->nps->accumulated_balance}}</td>
+        <td style="width: 50%;">{{$invest->nps->accumulated_balance}}</td>
     </tr>
     <tr>
         <th>As On Date</th>
-        <td>@if(!empty($invest->nps->as_on_date)){{date_format(date_create($invest->nps->as_on_date), $date_format)}}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->nps->as_on_date)){{date_format(date_create($invest->nps->as_on_date), $date_format)}}@endif</td>
     </tr>
 
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
 @elseif($key=='pf')
-<table class="table table-bordered table-responsive epologue-my-finance-table" >
+<table class="table epologue-my-finance-table" >
     <tr>
         <th>Type of PF</th>
-        <td>{{$invest->pf->pf_type}}</td>
+        <td style="width: 50%;">{{$invest->pf->pf_type}}</td>
     </tr>
     <tr>
         <th>Name of Account Holder</th>
-        <td>{{$invest->pf->holder_name}}</td>
+        <td style="width: 50%;">{{$invest->pf->holder_name}}</td>
     </tr>
     <tr>
         <th>PF Membership No.</th>
-        <td>{{$invest->pf->pf_membership_number}}</td>
+        <td style="width: 50%;">{{$invest->pf->pf_membership_number}}</td>
     </tr>
     <tr>
         <th>Date of Commencement of PF Membership</th>
-        <td>@if(!empty($invest->pf->date_of_commencement_of_pf_membership)){{date_format(date_create($invest->pf->date_of_commencement_of_pf_membership), $date_format)}}@endif </td>
+        <td style="width: 50%;">@if(!empty($invest->pf->date_of_commencement_of_pf_membership)){{date_format(date_create($invest->pf->date_of_commencement_of_pf_membership), $date_format)}}@endif </td>
     </tr>
     <tr>
         <th>EPS Membership No.</th>
-        <td>{{$invest->pf->eps_membership_number}}</td>
+        <td style="width: 50%;">{{$invest->pf->eps_membership_number}}</td>
     </tr>
     <tr>
         <th>Universal Account No.</th>
-        <td>{{$invest->pf->universal_account_number}}</td>
+        <td style="width: 50%;">{{$invest->pf->universal_account_number}}</td>
     </tr>
     <tr>
         <th>Accumulated Balance</th>
-        <td>{{$invest->pf->accumulated_balance}}</td>
+        <td style="width: 50%;">{{$invest->pf->accumulated_balance}}</td>
     </tr>
     <tr>
         <th>As On Date</th>
-        <td> @if(!empty($invest->pf->as_on_date)){{date_format(date_create($invest->pf->as_on_date), $date_format)}}@endif</td>
+        <td style="width: 50%;"> @if(!empty($invest->pf->as_on_date)){{date_format(date_create($invest->pf->as_on_date), $date_format)}}@endif</td>
     </tr>
-    <!-----------nominees-------->
+
     <tr>
         <th>Nominee Updated</th>
-        <td>{{getNomineesString($invest->nominees, 'name')}}</td>
+        <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-    <!-----------nominees-------->
 
-    <!------files----->
+
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
@@ -1428,36 +1301,36 @@ $ind=0
 <table class="table table-bordered table-responsive" >
     <tr>
         <th>Type of Investment</th>
-        <td>{{$invest->other->type_of_investment}}</td>
+        <td style="width: 50%;">{{$invest->other->type_of_investment}}</td>
     </tr>
     <tr>
         <th>Investor Name</th>
-        <td>{{$invest->other->investor_name}}</td>
+        <td style="width: 50%;">{{$invest->other->investor_name}}</td>
     </tr>
     <tr>
         <th>Document No.</th>
-        <td>{{$invest->other->document_number}}</td>
+        <td style="width: 50%;">{{$invest->other->document_number}}</td>
     </tr>
     <tr>
         <th>Investment Amount</th>
-        <td>{{$invest->other->amount}}</td>
+        <td style="width: 50%;">{{$invest->other->amount}}</td>
     </tr>
     <tr>
         <th>Date of Maturity</th>
-        <td>@if(!empty($invest->other->date_of_maturity)){{date_format(date_create($invest->other->date_of_maturity), $date_format)}}@endif</td>
+        <td style="width: 50%;">@if(!empty($invest->other->date_of_maturity)){{date_format(date_create($invest->other->date_of_maturity), $date_format)}}@endif</td>
     </tr>
-    <!------files----->
+
     @foreach($invest->documents as $doc)
     <tr>
         <th>File Title</th>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $doc->media->file_path) @endphp {{$path[1]}}</td>
     </tr>
 
-    <!------files----->
+
     @endforeach
     <tr>
         <th>Notes</th>
-        <td>{{$invest->notes}}</td>
+        <td style="width: 50%;">{{$invest->notes}}</td>
     </tr>
 
 </table>
@@ -1468,21 +1341,16 @@ $ind=0
 @endforeach
 @endif
 
-<!--------------documents----------------->
+<div></div>
 @if (count($documents))
-<a name="doxe">
-<div class="holding-account">
-    <div class="col-md-12">
-        <h4 class="text-center">DOCUMENTS</h4>
-    </div>
-</div>
-    </a>
+
 <table class="table table-bordered table-responsive epologue-my-finance-table">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">DOCUMENTS</th></tr>
     <tr>
         <th>S. No.</th>
         <th>Type</th>
         <th>Title</th>
-        <!--<th>Image</th>-->
+
     </tr>
     @php
     $index=0;
@@ -1491,9 +1359,9 @@ $ind=0
     @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
 
     <tr>
-        <td><a href="#doc_<?php echo base64_encode($document->document_id) ?>">{{ $index+=1 }}</a></td>
-        <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 50%;"><div >{{ $index+=1 }}</div></td>
+        <td style="width: 50%;">{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
+        <td style="width: 50%;">@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
 
     </tr>
     @endif
@@ -1501,36 +1369,5 @@ $ind=0
 
 </table>
 
-<!------------single----->
-@php
-$index=0
-@endphp
-@foreach ($documents as $document)
-@if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-    <a name="doc_<?php echo base64_encode($document->document_id) ?>">
-        <div class="holding-account">
-            <div class="col-md-12">
-                <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
-            </div>
-        </div>
-    </a>
-    <table class="table table-bordered table-responsive epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
-        <tr>
-            <th>Type</th>
-            <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        </tr>
-        <tr>
-            <th>Title</th>
-            <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
-        </tr>
+@endif
 
-        <tr>
-            <th>Epilogue</th>
-            <td>{{ucfirst($document->epilogue)}}</td>
-        </tr>
-    </table>
-@endif
-@endforeach
-<!------------single----->
-@endif
-<!--------------documents----------------->

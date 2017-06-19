@@ -17,6 +17,7 @@ use Beyond\Epilogues\Models\Epilogue;
 use Illuminate\Support\Facades\View;
 use Symfony\Component\Debug\Exception\FatalThrowableError;
 use Beyond\Epilogues\Helpers\PdfHelper;
+use PDF;
 
 class EpilogueService{
 
@@ -117,22 +118,40 @@ class EpilogueService{
 
 
 
-        $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
+
 
         //echo 'Starting to create pdf file...'.$file.' Time:'.date('H:i:s');
 
         //file_put_contents($file, $html);
 
-        $pdf    =   new PdfHelper();
+        /*$pdf    =   new PdfHelper();
         $pdf->SetTitle('Epilogue');
         $pdf->AddPage();
         @$pdf->writeHTML($html, true, false, true, false, '');
-        $pdf->Output($file, 'F');
+        $pdf->Output($file, 'F');*/
 
-        /*PDF::SetTitle('Epilogue');
+        PDF::SetTitle('Epilogue');
+        PDF::setFontSubsetting(false);
+        PDF::setFooterCallback(function ($pdf){
+            // Position at 15 mm from bottom
+            $pdf->SetY(-15);
+            // Set font
+            $pdf->SetFont('helvetica', 'I', 8);
+            // Page number
+            $pdf->Cell(0, 10, 'Page '.$pdf->getAliasNumPage().'/'.$pdf->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        });
+
+        $html = @View::make('beyond.epilogues.the_epilogue_cover')->render();
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
-        PDF::Output($file, 'F');*/
+
+        $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
+
+        PDF::AddPage();
+        PDF::writeHTML($html, true, false, true, false, '');
+
+
+        PDF::Output($file, 'F');
 
 
 
@@ -140,43 +159,17 @@ class EpilogueService{
         $zip    =   new Zipper();
         $epilogue_title =   str_replace("/", '-', $user->name).'_Epilogue.zip';
         //echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
-        try{
+        $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
 
-            $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
-
-            foreach ($documents as $doc)
-            {
-                $zip->add(storage_path('app/public/'.$doc->file_path));
-            }
-
-            $zip->close();
-
-            unlink($file);
-
-        }catch (Exception $e){
-            echo $e->getMessage();
+        foreach ($documents as $doc)
+        {
+            $zip->add(storage_path('app/public/'.$doc->file_path));
         }
 
-        //-----zip
+        $zip->close();
 
-        //echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
+        unlink($file);
 
-
-       /* if($epilogue)
-        {
-            if($epilogue->path && $epilogue->code)
-            {
-                $epilogue->processed    =   1;
-                $epilogue->save();
-                return $epilogue;
-            }
-        }*/
-
-        //$code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
-
-       /* $epilogue
-            ->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
-            ->save();*/
 
         return $path.DIRECTORY_SEPARATOR.$epilogue_title;
     }

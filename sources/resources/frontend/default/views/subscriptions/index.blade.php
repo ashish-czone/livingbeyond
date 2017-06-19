@@ -351,7 +351,10 @@
                             <div class="form-group">
                                 <label for="tnc" class="control-label col-md-4">Terms & Conditions</label>
                                 <div class="col-md-8">
-                                    <input id="tnc" type="checkbox" name="tnc" class="checkbox" style="margin-top: 5px;">
+                                    <label class="checkbox-inline">
+                                    <input id="tnc" type="checkbox" name="tnc">
+                                        <a href="<?php echo route('tnc'); ?>">I agree to the terms and conditions </a>
+                                    </label>
                                 </div>
                             </div>
 

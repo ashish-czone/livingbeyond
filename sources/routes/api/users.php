@@ -17,7 +17,7 @@ Route::group(['middleware' => ['cors'], 'namespace' => 'Frontend\Core\Users'], f
     //------------------------  AUTH URLS
     //Route::group(['middleware'  =>  ['auth']], function (){
 
-        Route::post('user/store_device_token', ['as'=>'user.store_device_token', 'uses'=>'UsersController@storeDeviceToken']);
+        Route::post('user/store_device_token/{user}/{token}', ['as'=>'user.store_device_token', 'uses'=>'UsersController@storeDeviceToken']);
 
     //});
 //------------------------  AUTH URLS

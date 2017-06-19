@@ -26,8 +26,14 @@
 
                 </ul>
             </div>
+
             <div class="col-xs-12 col-sm-12 col-md-3 paddingtop-bottom copyright">
                 <p class="devloped">Developed By: <a href="http://www.czonetechnologies.com/" target="_blank"> CZONE TECHNOLOGIES</a></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <p class="best-viewd">Best viewed in Google Chrome and Firefox</p>
             </div>
         </div>
        <!-- <div class="row">

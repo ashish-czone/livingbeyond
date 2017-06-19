@@ -1,4 +1,4 @@
-
+a{ cursor: pointer;}
 .my-profile, .subscription-details{
   .table{
     tr{
@@ -783,4 +783,16 @@ table th {
   background: #F3F3F3;
   padding: 10px 20px;
   //text-transform: uppercase;
+}
+.best-viewd{ text-align: center;}
+@media only screen and (min-width: 320px) and (max-width: 640px){
+
+  .bottom_ul{ padding: 0px;}
+
+  footer{
+
+    .best-viewd{
+      text-align: left;
+    }
+  }
 }

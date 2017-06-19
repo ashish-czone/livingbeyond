@@ -57,7 +57,7 @@ $user   =   \Auth::user();
                     </li>
                     <li><a href="<?php echo route('faq'); ?>">FAQ</a>
                     </li>
-                    <li><a href="<?php echo url('/blog') ?>">Blog</a>
+                    <li><a href="<?php echo url('/blog') ?> " target="_blank">Blog</a>
                     </li>
                     <li><a href="<?php echo route('contact'); ?>">Contact Us</a>
                     </li>

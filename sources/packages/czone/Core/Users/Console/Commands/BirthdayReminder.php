@@ -20,6 +20,7 @@ class BirthdayReminder extends Command{
 
         $users = User::select('id', 'name', 'email', 'mobile', 'device_token')
             ->whereRaw("DATE_FORMAT(date_of_birth,'%m-%d') = DATE_FORMAT(NOW(),'%m-%d')")
+
             ->get()
         ;
 
