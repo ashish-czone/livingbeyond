@@ -315,7 +315,7 @@ $index=0
 
 <div name="serviceproviderpersonnels">
 <table class="table epologue-finance-table " style="width: 100%;">
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">SERVICE PROVIDER PERSONNEL</th></tr>
+    <tr><th colspan="4" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">SERVICE PROVIDER PERSONNEL</th></tr>
     <tr>
         <th style="width: 25%;">S. No.</th>
         <th style="width: 25%;">Service Provider Type</th>
