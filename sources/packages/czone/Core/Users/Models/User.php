@@ -22,6 +22,8 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     protected $primaryKey = 'id';
     public $timestamps = false;
 
+    private $mailRecipients = [];
+
     const PERMISSION_CAN_VIEW_USERS = 'users.can_view_user';
     const PERMISSION_CAN_EDIT_USERS = 'users.can_edit_user';
     const PERMISSION_CAN_DELETE_USERS = 'users.can_delete_user';
@@ -140,10 +142,23 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     }
 
     /**
+     * @return array
+     */
+    public function setMailRecipients($recipients): void
+    {
+        return $this->mailRecipients = is_array($recipients)? $recipients: [$recipients];
+    }
+    /**
      * Route notifications for the Nexmo channel.
      *
      * @return string
      */
+
+    public function routeNotificationForMail(){
+        $recipients = $this->mailRecipients;
+        $this->mailRecipients = [];
+        return array_merge($recipients, [$this->email]);
+    }
 
     public function routeNotificationForSms()
     {
