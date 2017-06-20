@@ -43,6 +43,8 @@
                                 <label class="control-label col-md-3" for="mobileno">Mobile No.</label>
                                 <div class="col-md-9">
                                     <input class="form-control" maxlength="100" name="mobile" placeholder="Mobile No." type="text" v-model="user.mobile" id="mobileno">
+                                    <span>Note: Input your 10-digit mobile number WITHOUT any prefix. <br/>E.g. If your mobile no is 98XXX12345, enter as 98XXX12345 only
+</span>
                                 </div>
                             </div>
                             <div class="form-group">
