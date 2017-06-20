@@ -27,7 +27,7 @@
             <p>INVOICE NO :</p>
         </td>
         <td>
-            <p>LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif</p>
+            <p>LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif </p>
         </td>
     </tr>
     <tr>
