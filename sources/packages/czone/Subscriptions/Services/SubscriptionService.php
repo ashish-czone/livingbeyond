@@ -97,7 +97,7 @@ class SubscriptionService{
         $subscription->delete();
     }
 
-    public function activateSubscription(int $orderId, $user,array $details){
+    public function activateSubscription(int $orderId, $user, array $details){
 
         $order = Order::findOrFail($orderId);
         // BELOW LINEs IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
@@ -134,6 +134,8 @@ class SubscriptionService{
         $user->optout   =   0;
         $user->save();
 
+        $this->_authorizationService->assignRoleToUser($user->id, UserRole::ROLE_SUBSCRIBER);
+
 
         $subscription = $this->getSubscriptionById($subscription->subscription_id);
 
@@ -156,7 +158,7 @@ class SubscriptionService{
         ]));
         $user->resetMailRecipients();
 
-        $this->_authorizationService->assignRoleToUser($user->id, UserRole::ROLE_SUBSCRIBER);
+
 
         return $subscription;
     }
