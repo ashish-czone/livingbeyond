@@ -2,6 +2,7 @@
 
 namespace Czone\Sales\Payments;
 
+use Czone\Sales\Payments\Gateways\Simple\SimpleGateway;
 use Illuminate\Support\ServiceProvider;
 
 class PaymentServiceProvider extends ServiceProvider
@@ -24,6 +25,6 @@ class PaymentServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->app->bind('\Czone\Sales\Payments\GatewayInterface','\Czone\Sales\Payments\Gateways\Simple\SimpleGateway');
+        $this->app->bind(GatewayInterface::class, SimpleGateway::class);
     }
 }
