@@ -1369,8 +1369,6 @@ $ind=0
 
 </table>
 
-@endif
-
     <!------------single----->
     @php
     $index=0
@@ -1410,6 +1408,8 @@ $ind=0
     @endif
     @endforeach
     <!------------single----->
-    @endif
+
+@endif
+
     <!--------------documents----------------->
 
