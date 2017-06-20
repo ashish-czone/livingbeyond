@@ -109,14 +109,14 @@ class PaymentController extends FrontendController
 
             if($secureHash != $_POST['SecureHash']){
                 echo '<h1>Error!</h1>';
-                echo '<p>Hash validation failed</p>';
+                echo '<p>Hash validation failed</p><a href="'.route('home').'">Home</a>"';
                 exit;
             } else {
                 $response = $_SESSION['paymentResponse'][$_POST['PaymentID']];
             }
         } else {
             echo '<h1>Error!</h1>';
-            echo '<p>Invalid response</p>';
+            echo '<p>Invalid response</p><a href="'.route('home').'">Home</a>"';
             exit;
         }
 
@@ -127,7 +127,7 @@ class PaymentController extends FrontendController
         if(!is_null($order->paymentStatus))
         {
             echo '<h1>Error</h1>';
-            echo 'Invalid reference number: '.$response['MerchantRefNo'];
+            echo 'Invalid reference number: '.$response['MerchantRefNo']. '. <a href="'.route('home').'">Home</a>"';
             exit;
         }
 
