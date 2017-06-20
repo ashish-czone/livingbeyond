@@ -148,6 +148,10 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     {
         $this->mailRecipients = is_array($recipients)? $recipients: [$recipients];
     }
+
+    public function resetMailRecipients(){
+        $this->mailRecipients = [];
+    }
     /**
      * Route notifications for the Nexmo channel.
      *
@@ -156,9 +160,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
 
     public function routeNotificationForMail(){
         $recipients = $this->mailRecipients;
-        $this->mailRecipients = [];
         $recipients = array_merge($recipients, [$this->email]);
-        dd($recipients);
         return $recipients;
     }
 

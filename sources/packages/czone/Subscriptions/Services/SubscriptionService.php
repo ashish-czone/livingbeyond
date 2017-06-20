@@ -154,6 +154,7 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_TNC_URL    =>  route('tnc'),
             SubscriptionActivatedEvent::DATA_FAQ_URL     =>  route('faq')
         ]));
+        $user->resetMailRecipients();
 
         $this->_authorizationService->assignRoleToUser($user->id, UserRole::ROLE_SUBSCRIBER);
 
