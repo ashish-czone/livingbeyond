@@ -144,7 +144,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     /**
      * @return array
      */
-    public function setMailRecipients($recipients): void
+    public function setMailRecipients($recipients)
     {
         return $this->mailRecipients = is_array($recipients)? $recipients: [$recipients];
     }
