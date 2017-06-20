@@ -53,7 +53,7 @@ class EventNotification extends Notification
         $message = $this->replacePlaceholders($template->body, $data);
         $subject    =   $this->replacePlaceholders($template->subject, $data);
 
-        $newMessage =  (new Mailable())
+        $newMessage =  (new EventMailable())
                 //->subject($template->subject)
                     ->subject($subject)
                     ->text($message)
