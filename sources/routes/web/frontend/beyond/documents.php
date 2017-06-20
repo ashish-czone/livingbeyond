@@ -22,7 +22,6 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
 
         Route::post('documents/download/{document}', ['as' => 'documents.download', 'uses' => 'Beyond\Documents\DocumentsController@download', 'middleware'=>'can:share,'.\Beyond\Documents\Models\Document::class.',document']);
 
-
     });
 
 });
