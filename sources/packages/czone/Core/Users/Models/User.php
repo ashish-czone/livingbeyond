@@ -146,7 +146,7 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
      */
     public function setMailRecipients($recipients)
     {
-        return $this->mailRecipients = is_array($recipients)? $recipients: [$recipients];
+        $this->mailRecipients = is_array($recipients)? $recipients: [$recipients];
     }
     /**
      * Route notifications for the Nexmo channel.
