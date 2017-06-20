@@ -89,10 +89,11 @@ methods:{
     editAccount: function (params, index) {
         this.validationErrors={};
         this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name'));
+        this.modalTitle = 'Edit Account';
         this.edit(this.editUrl, params, index);
 
-        this.modalTitle = 'Edit Account';
-        this.showModal = true;
+
+        //this.showModal = true;
 
     },
     confirmDelete: function(index){

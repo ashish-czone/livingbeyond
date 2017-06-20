@@ -344,6 +344,7 @@ Vue.component('investments', {
             this.validationErrors={};
             this.modalTitle = 'Edit My Finance';
             this.edit(this.editUrl, params, index);
+            //this.showModal = true;
         },
 
         afterModelSet: function(data){

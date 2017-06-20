@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Mail;
 use PhpParser\Comment\Doc;
 use Swift_SmtpTransport;
 use Swift_Mailer;
+use Cookie;
 
 
 class DocumentsController extends FrontendController
@@ -89,7 +90,7 @@ class DocumentsController extends FrontendController
         return response()->json(['success' => 1]);
     }
 
-    public function download(Document $document, DownloadRequest $request)
+    public function download_old(Document $document, DownloadRequest $request)
     {
         try{
                 $media  =   Media::where('uploadable_id', '=', $document->document_id)
@@ -104,6 +105,24 @@ class DocumentsController extends FrontendController
                 $attachment->encoded='';
                 return response()->json(['success' => 1,'attachment' => $attachment->dir.DIRECTORY_SEPARATOR.$attachment->basename]);
             }
+        }catch (\Exception $exception){
+            return response()->json(['success' => 0, 'message'  =>  ['Could not process this file.',$exception->getMessage()]]);
+        }
+    }
+
+    public function download(Document $document, DownloadRequest $request)
+    {
+        try{
+            $media  =   Media::where('uploadable_id', '=', $document->document_id)
+                ->where('uploadable_type', '=', Document::class)
+                ->first();
+                $watermark = $request->input('watermark');
+                $attachment = $this->_documentService->addWatermarkToMedia($media->id, $watermark);
+                $attachment->encoded='';
+                //return response()->json(['success' => 1,'attachment' => $attachment->dir.DIRECTORY_SEPARATOR.$attachment->basename]);
+                Cookie::queue(Cookie::make('downloadStarted', 1, 1));
+                return response()->download(storage_path('app'.DIRECTORY_SEPARATOR.'public'.DIRECTORY_SEPARATOR.'uploads'.DIRECTORY_SEPARATOR.$attachment->dir.DIRECTORY_SEPARATOR.$attachment->basename));
+
         }catch (\Exception $exception){
             return response()->json(['success' => 0, 'message'  =>  ['Could not process this file.',$exception->getMessage()]]);
         }

@@ -25,17 +25,60 @@ Vue.component('sidemenu',{
     props:['epilogueUrl'],
     template:'<a v-bind:href="epilogueUrl" @click="getEpilogueOfUser()">My Epilogue</a>',
 
+    data:function(){
+      return {
+          interval:null
+      }
+    },
+
     methods:{
         getEpilogueOfUser:function () {
             //window.location.href=this.epilogueUrl;
-            this.$http.get(this.epilogueUrl).then((response)=> {
-                //success
-                //console.log(response);
+            /*this.EventBus.$emit('flashMessage', [{
+                text: 'Loading please wait...'
+            }], 'warning');*/
 
-            }, (response)=>{
-                //fail
 
-            })
+            this.setCookie('downloadStarted', 0, 100); //Expiration could be anything... As long as we reset the value
+            //setTimeout(this.checkDownloadCookie, 1000);
+            this.interval   =  setInterval(this.checkDownloadCookie, 500);
+            this.EventBus.$emit('flashMessage', [{
+                text: 'Loading please wait...'
+            }], 'warning');
+        },
+
+        checkDownloadCookie: function() {
+
+            if (this.getCookie("downloadStarted") != 0) {
+                clearInterval(this.interval);
+                this.EventBus.$emit('flashMessage');
+                this.delete_cookie('downloadStarted');
+            }else{
+                this.setCookie('downloadStarted', 0, 1);
+            }
+        },
+
+        delete_cookie:function(name) {
+            document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+        },
+
+        setCookie:function(name, value, expiracy) {
+            var exdate = new Date();
+            exdate.setTime(exdate.getTime() + expiracy * 10);
+            var c_value = escape(value) + ((expiracy == null) ? "" : "; expires=" + exdate.toUTCString());
+            document.cookie = name + "=" + c_value + '; path=/';
+        },
+
+        getCookie:function(name) {
+            var i, x, y, ARRcookies = document.cookie.split(";");
+            for (i = 0; i < ARRcookies.length; i++) {
+                x = ARRcookies[i].substr(0, ARRcookies[i].indexOf("="));
+                y = ARRcookies[i].substr(ARRcookies[i].indexOf("=") + 1);
+                x = x.replace(/^\s+|\s+$/g, "");
+                if (x == name) {
+                    return y ? decodeURI(unescape(y.replace(/\+/g, ' '))) : y; //;//unescape(decodeURI(y));
+                }
+            }
         }
     }
 })

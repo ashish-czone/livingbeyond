@@ -18,7 +18,7 @@ Vue.component('documents', {
                 laravelData: {},
                 documents: [],
                 validationErrors: {},
-                document_download_url:'#'
+                document_download_url:''
             };
         },
 
@@ -71,12 +71,59 @@ Vue.component('documents', {
                 });
             },
 
+            checkDownloadCookie: function() {
+
+                if (this.getCookie("downloadStarted") != 0) {
+                    clearInterval(this.interval);
+                    this.EventBus.$emit('flashMessage');
+                    this.delete_cookie('downloadStarted');
+                }
+                else{
+                    this.setCookie('downloadStarted', 0, 300);
+                }
+            },
+
+            setCookie:function(name, value, expiracy) {
+                var exdate = new Date();
+                exdate.setTime(exdate.getTime() + expiracy * 10);
+                var c_value = escape(value) + ((expiracy == null) ? "" : "; expires=" + exdate.toUTCString());
+                document.cookie = name + "=" + c_value + '; path=/';
+            },
+
+            delete_cookie:function(name) {
+                document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+            },
+
+            getCookie:function(name) {
+                var i, x, y, ARRcookies = document.cookie.split(";");
+                for (i = 0; i < ARRcookies.length; i++) {
+                    x = ARRcookies[i].substr(0, ARRcookies[i].indexOf("="));
+                    y = ARRcookies[i].substr(ARRcookies[i].indexOf("=") + 1);
+                    x = x.replace(/^\s+|\s+$/g, "");
+                    if (x == name) {
+                        return y ? decodeURI(unescape(y.replace(/\+/g, ' '))) : y; //;//unescape(decodeURI(y));
+                    }
+                }
+            },
+
             download: function () {
 
                 this.validationErrors={};
-                var url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
+                //var url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
+                this.document_download_url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
 
-                this.$http.get(url+"?watermark="+this.share.watermark, this.share).then((response)=>{
+                this.setCookie('downloadStarted', 0, 300); //Expiration could be anything... As long as we reset the value
+                this.interval   =  setInterval(this.checkDownloadCookie, 25);
+                this.EventBus.$emit('flashMessage', [{
+                    text: 'Loading please wait...'
+                }], 'warning');
+
+                Vue.nextTick(function () {
+                    document.getElementById('shareForm').submit();
+                });
+
+
+                /*this.$http.get(url+"?watermark="+this.share.watermark, this.share).then((response)=>{
                     //success
                     //console.log('success: ', response);
                     if(response.body.success)
@@ -92,8 +139,9 @@ Vue.component('documents', {
                         this.validationErrors=response.data;
                     }
                     //console.log('fail: ', response);
-                });
+                });*/
             },
+
             mailIt: function(){
                 // method to mail document
                this.errors={};
@@ -220,6 +268,7 @@ Vue.component('documents', {
             },//end of deleteDocument
 
             saveDocument: function(id){
+
                 this.validationErrors={};
                 for(var i in this.document){
                     if(i!='file_path')
