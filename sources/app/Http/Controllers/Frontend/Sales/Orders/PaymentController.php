@@ -58,6 +58,17 @@ class PaymentController extends FrontendController
         $_POST['description']     =   $order->description;
         $_POST['return_url']      =   route('payment.response');
 
+        /***
+        code mail reff no to user and admin
+         *
+         **/
+
+        Mail::send('sales.orders.order_initiation_user_mail',['user'=>$user->toArray(), 'order'=>$order->toArray()], function($message) use ($user, $order){
+            $message->to($user->email);
+            $message->subject($order->order_id. ' – SUBSCRIPTION PAYMENT INITIATED');
+            $message->cc(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
+        });
+
 
         return view('sales.orders.payment_postform');
     }
