@@ -6,6 +6,7 @@ use Benwilkins\FCM\FcmMessage;
 use Czone\Core\Notifications\Models\NotificationTemplate;
 use Czone\Sms\SmsMessage;
 use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
 use Illuminate\Notifications\Messages\NexmoMessage;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -43,7 +44,7 @@ class EventNotification extends Notification
      * Get the mail representation of the notification.
      *
      * @param  mixed  $notifiable
-     * @return \Illuminate\Notifications\Messages\MailMessage
+     * @return Mailable
      */
     public function toMail($notifiable)
     {
@@ -52,10 +53,10 @@ class EventNotification extends Notification
         $message = $this->replacePlaceholders($template->body, $data);
         $subject    =   $this->replacePlaceholders($template->subject, $data);
 
-        $newMessage =  (new MailMessage)
+        $newMessage =  (new Mailable())
                 //->subject($template->subject)
                     ->subject($subject)
-                ->line($message)
+                    ->text($message)
             ;
 
         if(isset($data['Event.attachment'])){
