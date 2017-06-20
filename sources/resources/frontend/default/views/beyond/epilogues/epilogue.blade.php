@@ -1371,3 +1371,45 @@ $ind=0
 
 @endif
 
+    <!------------single----->
+    @php
+    $index=0
+    @endphp
+    @foreach ($documents as $document)
+    @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
+    <a name="doc_<?php echo base64_encode($document->document_id) ?>">
+        <div class="holding-account">
+            <div class="col-md-12">
+                <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
+            </div>
+        </div>
+    </a>
+    <table class="table table-bordered table-responsive epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
+        <tr>
+            <th>Type</th>
+            <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
+        </tr>
+        <tr>
+            <th>Title</th>
+            <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
+        </tr>
+        <!--<tr>
+            <th>Image</th>
+            <td><?php
+        /*                $meta   =   json_decode($document->meta_data);
+                        if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */?>
+                    <img width="100" src="{{asset('/storage')}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
+                    <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+                <?php /*} */?></td>
+        </tr>-->
+        <tr>
+            <th>Epilogue</th>
+            <td>{{ucfirst($document->epilogue)}}</td>
+        </tr>
+    </table>
+    @endif
+    @endforeach
+    <!------------single----->
+    @endif
+    <!--------------documents----------------->
+
