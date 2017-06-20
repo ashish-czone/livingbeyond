@@ -157,7 +157,9 @@ class User extends Model implements Authenticatable,CanResetPasswordContract
     public function routeNotificationForMail(){
         $recipients = $this->mailRecipients;
         $this->mailRecipients = [];
-        return array_merge($recipients, [$this->email]);
+        $recipients = array_merge($recipients, [$this->email]);
+        dd($recipients);
+        return $recipients;
     }
 
     public function routeNotificationForSms()
