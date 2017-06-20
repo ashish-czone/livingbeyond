@@ -143,8 +143,8 @@ class SubscriptionService{
 
         $user->setMailRecipients(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
         event(new SubscriptionActivatedEvent($user, [
-            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_ACTIVATION =>$subscription->starting_from,
-            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE =>date('d/m/Y', strtotime($subscription->expiring_at)),
+            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_ACTIVATION => $subscription->starting_from,
+            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE => date('d/m/Y', strtotime($subscription->expiring_at)),
             SubscriptionActivatedEvent::DATA_DURATION_TYPE => $durationTypes[$subscription->duration_type],
             SubscriptionActivatedEvent::DATA_DURATION => $subscription->duration,
             SubscriptionActivatedEvent::DATA_SUBSCRIBER_ID    =>   $user->subscription_number,
