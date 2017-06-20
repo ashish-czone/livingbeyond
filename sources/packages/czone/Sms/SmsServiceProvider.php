@@ -32,12 +32,10 @@ class SmsServiceProvider extends ServiceProvider {
 
         $gateway = Config::get('sms.gateway');
         $view    = Config::get('sms.view');
-        $this->app->bind('sms', '\Czone\Sms\Sms');
-
-        //$this->app->bind('\Czone\Sms\Gateways\SmsGatewayInterface','\Czone\Sms\Gateways\\'.ucfirst($gateway).'Gateway');
+        $this->app->bind('sms', Sms::class);
 
         $this->app->bind(SmsGatewayInterface::class, BulkSmsIndiaGateway::class);
-        $this->app->bind('\Czone\Sms\SmsViewInterface','\Czone\Sms\Sms'.$view.'View');
+        $this->app->bind('Czone\Sms\SmsViewInterface','Czone\Sms\Sms'.$view.'View');
 
         $app = $this->app;
         $this->app->make(ChannelManager::class)->extend('sms', function() use ($app) {
