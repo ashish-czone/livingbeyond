@@ -58,7 +58,7 @@
                                     Communication Type:
                                 </label>
                                 <div class="col-xs-12 col-md-8">
-                                    <select v-model.trim="info.communicationtype" class="form-control" id="type">
+                                    <select required v-model.trim="info.communicationtype" class="form-control" id="type">
                                         <option value="">Select Type</option>
                                         <option value="Feedback">Feedback</option>
                                         <option value="Service Issue">Grievance/Service Issue</option>
@@ -83,7 +83,7 @@
                                     Message:
                                 </label>
                                 <div class="col-xs-12 col-md-10">
-                                    <textarea class="form-control" id="message" v-model.trim="info.msg" placeholder="Message:"></textarea>
+                                    <textarea required class="form-control" id="message" v-model.trim="info.msg" placeholder="Message:"></textarea>
                                 </div>
                             </div>
 
