@@ -16,6 +16,7 @@ class SubscriptionActivatedEvent extends AbstractEvent
     const DATA_SUBSCRIBER_ID            = 'subscriber_id';
     const DATA_TNC_URL              =   'tnc_url';
     const DATA_FAQ_URL        =   'faq_url';
+    const DATA_INVOICE_NO       =   'invoice_no';
 
     protected $_users;
     protected $_data;

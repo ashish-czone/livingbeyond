@@ -18,8 +18,7 @@
     </a></p>
 
 
-<p align="center"><u><b>LIVING
-                BEYOND - INVOICE</b></u></font></p>
+<p align="center"><u><b>LIVING BEYOND - INVOICE</b></u></font></p>
 <br>
 <br>
 <table class="table table-bordered table-responsive document transaction-detail">
@@ -28,7 +27,7 @@
             <p>INVOICE NO :</p>
         </td>
         <td>
-            <p>LB/XXXX</p>
+            <p>LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif </p>
         </td>
     </tr>
     <tr>

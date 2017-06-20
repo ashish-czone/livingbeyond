@@ -58,6 +58,17 @@ class PaymentController extends FrontendController
         $_POST['description']     =   $order->description;
         $_POST['return_url']      =   route('payment.response');
 
+        /***
+        code mail reff no to user and admin
+         *
+         **/
+
+        Mail::send('sales.orders.order_initiation_user_mail',['user'=>$user->toArray(), 'order'=>$order->toArray()], function($message) use ($user, $order){
+            $message->to($user->email);
+            $message->subject($order->order_id. ' – SUBSCRIPTION PAYMENT INITIATED');
+            $message->cc(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
+        });
+
 
         return view('sales.orders.payment_postform');
     }
@@ -109,14 +120,14 @@ class PaymentController extends FrontendController
 
             if($secureHash != $_POST['SecureHash']){
                 echo '<h1>Error!</h1>';
-                echo '<p>Hash validation failed</p>';
+                echo '<p>Hash validation failed</p><a href="'.route('home').'">Home</a>"';
                 exit;
             } else {
                 $response = $_SESSION['paymentResponse'][$_POST['PaymentID']];
             }
         } else {
             echo '<h1>Error!</h1>';
-            echo '<p>Invalid response</p>';
+            echo '<p>Invalid response</p><a href="'.route('home').'">Home</a>"';
             exit;
         }
 
@@ -127,7 +138,7 @@ class PaymentController extends FrontendController
         if(!is_null($order->paymentStatus))
         {
             echo '<h1>Error</h1>';
-            echo 'Invalid reference number: '.$response['MerchantRefNo'];
+            echo 'Invalid reference number: '.$response['MerchantRefNo']. '. <a href="'.route('home').'">Home</a>"';
             exit;
         }
 

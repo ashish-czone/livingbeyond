@@ -5,7 +5,7 @@
 
     <table class="table table-bordered table-responsive epologue-table">
         <tr>
-            <th style="width: 100%; height: 30px; text-align: center; background-color:#F3F3F3; padding-top: .5em">Table of contents</th>
+            <th colspan="2" style="width: 100%; height: 30px; text-align: center; background-color:#F3F3F3; padding-top: .5em">Table of contents</th>
         </tr>
         <tr>
             <td>1.</td>

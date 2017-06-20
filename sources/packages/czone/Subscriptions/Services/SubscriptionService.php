@@ -154,7 +154,8 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_ATTACHMENT_NAME => 'invoice.pdf',
             SubscriptionActivatedEvent::DATA_CC_ADMIN   =>  config("subscription_config.invoice.address", 'invoice@livingbeond.in'),
             SubscriptionActivatedEvent::DATA_TNC_URL    =>  route('tnc'),
-            SubscriptionActivatedEvent::DATA_FAQ_URL     =>  route('faq')
+            SubscriptionActivatedEvent::DATA_FAQ_URL     =>  route('faq'),
+            SubscriptionActivatedEvent::DATA_INVOICE_NO =>  $order->invoice_no
         ]));
         $user->resetMailRecipients();
 

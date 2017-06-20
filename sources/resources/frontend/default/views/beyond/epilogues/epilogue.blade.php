@@ -137,9 +137,9 @@ $index=0;
 
 @if (count($financials))
 <div name="holdingaccounts"></div>
-<table class="table epologue-finance-table">
+<table class="table epologue-finance-table testing">
     <tr>
-        <th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Holding Accounts</th>
+        <th colspan="4" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Holding Accounts</th>
     </tr>
     <tr>
         <th style="width: 25%;">S. No.</th>
@@ -172,7 +172,7 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
 <table style="width: 100%;" name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Bank Account #{{ $index+=1 }}</th></tr>
+    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Bank Account #{{ $index+=1 }}</th></tr>
 </table>
     <table style="margin-top: 30px; width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
@@ -229,7 +229,7 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
 <table name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Demat Account #{{$index+=1}}</th></tr></table>
+    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Demat Account #{{$index+=1}}</th></tr></table>
     <table class="table e epologue-finance-table" style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 
         <tr>
@@ -261,7 +261,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['mutual_fund']))
 <table style="width: 100%;" >
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Funds</th></tr></table>
+    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Funds</th></tr></table>
 @php
 $index=0
 @endphp
@@ -285,7 +285,7 @@ $index=0
 
 @if (count($financial_accounts_with_details['locker']))
 
-<table><tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Lockers</th></tr></table>
+<table><tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Lockers</th></tr></table>
 @php
 $index=0
 @endphp
@@ -340,7 +340,7 @@ $index=0
 @endphp
 @foreach ($consultants as $consultant)
 <table style="width: 100%;" name="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</th></tr></table>
+    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">SERVICE PROVIDER PERSONNEL #{{$index+=1}}</th></tr></table>
     <table class="table epologue-finance-table" style="width: 100%;" id="sp_<?php echo base64_encode($consultant->consultant_id) ?>">
         <tr>
             <td style="width: 50%">Service Provider</td>
@@ -591,7 +591,7 @@ $ind=0
     @if($invest->mode['mode_type']=='online')
     <tr>
         <th>Demat</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['demat'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['demat_account'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
     </tr>
     @endif
     @if($invest->mode['mode_type']=='physical')
@@ -1345,7 +1345,7 @@ $ind=0
 @if (count($documents))
 
 <table class="table table-bordered table-responsive epologue-my-finance-table">
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">DOCUMENTS</th></tr>
+    <tr><th colspan="3" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">DOCUMENTS</th></tr>
     <tr>
         <th>S. No.</th>
         <th>Type</th>
@@ -1369,5 +1369,47 @@ $ind=0
 
 </table>
 
+    <!------------single----->
+    @php
+    $index=0
+    @endphp
+    @foreach ($documents as $document)
+    @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
+    <a name="doc_<?php echo base64_encode($document->document_id) ?>">
+        <div class="holding-account">
+            <div class="col-md-12">
+                <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
+            </div>
+        </div>
+    </a>
+    <table class="table table-bordered table-responsive epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
+        <tr>
+            <th>Type</th>
+            <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
+        </tr>
+        <tr>
+            <th>Title</th>
+            <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
+        </tr>
+        <!--<tr>
+            <th>Image</th>
+            <td><?php
+        /*                $meta   =   json_decode($document->meta_data);
+                        if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */?>
+                    <img width="100" src="{{asset('/storage')}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
+                    <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
+                <?php /*} */?></td>
+        </tr>-->
+        <tr>
+            <th>Epilogue</th>
+            <td>{{ucfirst($document->epilogue)}}</td>
+        </tr>
+    </table>
+    @endif
+    @endforeach
+    <!------------single----->
+
 @endif
+
+    <!--------------documents----------------->
 
