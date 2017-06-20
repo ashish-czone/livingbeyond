@@ -85,7 +85,6 @@ var gridMixin = {
                 {
                     this.afterModelSet(response.body.data);
                 }
-
                 this.showModal = true;
 
             }, (response) => {
