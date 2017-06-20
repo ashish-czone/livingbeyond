@@ -591,7 +591,7 @@ $ind=0
     @if($invest->mode['mode_type']=='online')
     <tr>
         <th>Demat</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['demat'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['demat_account'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
     </tr>
     @endif
     @if($invest->mode['mode_type']=='physical')
