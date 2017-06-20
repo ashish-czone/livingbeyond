@@ -1,7 +1,7 @@
 <div></div>
 <table class=" table table-bordered table-responsive epologue-table">
     <tbody>
-    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">User Profile</th></tr>
+    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">User Profile</th></tr>
     <tr>
         <td>Name</td>
         <td><?php echo $user->salutation ? ucfirst($user->salutation).'.' : ''; ?> <?php echo $user->name; ?></td>
@@ -24,7 +24,7 @@
 </table>
 <div></div>
 <table><tr>
-        <th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">
+        <th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">
             User Details
         </th>
     </tr></table>
