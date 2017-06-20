@@ -132,47 +132,51 @@
                 </div>
 
                 <div v-if="modalTitle=='Share Document' && document"  class="form-horizontal document-e">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label class="col-md-4 control-label">Email: </label>
-                                <div class="col-md-8">
-                                    <input v-model="share.email" class="form-control" placeholder="Email:" type="text">
+                    <form id="shareForm" @submit.prevent="download" method="post" :action="document_download_url">
+                        <input type="hidden" name="document_id" v-model="document.document_id">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Email: </label>
+                                    <div class="col-md-8">
+                                        <input name="email" v-model="share.email" class="form-control" placeholder="Email:" type="text">
 
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="form-group">
-                                <label class="control-label col-md-4 ">Watermark: </label>
-                                <div class="col-md-8">
-                                    <input v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4 ">Watermark: </label>
+                                    <div class="col-md-8">
+                                        <input name="watermark" v-model="share.watermark" class="form-control" type="text" placeholder="Enter watermark">
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="form-group">
-                                <label class="col-md-4 control-label">Doc</label>
-                                <div class="col-md-8">
-                                    <a target="_blank" v-bind:href="path+'/'+document.file_path" title="click to preview">
-                                        <div v-if="image.indexOf(document.meta_data.extension)!=-1">
-                                            <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Doc</label>
+                                    <div class="col-md-8">
+                                        <a target="_blank" v-bind:href="path+'/'+document.file_path" title="click to preview">
+                                            <div v-if="image.indexOf(document.meta_data.extension)!=-1">
+                                                <img v-bind:src="path+'/'+getSrc(document)" width="50" height="50"  class="img-bordered"/>
 
-                                        </div>
-                                        <div v-else>
-                                            <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
-                                        </div>
-                                        <div>@{{ document.title }}</div>
-                                    </a>
+                                            </div>
+                                            <div v-else>
+                                                <img v-bind:src="path+'/uploads/pdf_default.png'" width="50" height="50"  class="img-bordered"/>
+                                            </div>
+                                            <div>@{{ document.title }}</div>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div class="col-md-offset-4 col-md-8 margin-top">
-                                <a id="onlyfordownload" href="#" @click.prevent="download" class="btn btn-default">Download</a>
-                                <button class="btn btn-default" @click.prevent="mailIt">Mail</button>
-                                <button class="btn btn-default cancle-button" @click.prevent="showModal = false">Cancel</button>
-                            </div>
+                                <div class="col-md-offset-4 col-md-8 margin-top">
+                                    <button type="submit" id="onlyfordownload" class="btn btn-default">Download</button>
+                                    <button class="btn btn-default" @click.prevent="mailIt">Mail</button>
+                                    <button class="btn btn-default cancle-button" @click.prevent="showModal = false">Cancel</button>
+                                </div>
 
+                            </div>
                         </div>
-                    </div>
+                    </form>
+
                 </div>
 
             </div>

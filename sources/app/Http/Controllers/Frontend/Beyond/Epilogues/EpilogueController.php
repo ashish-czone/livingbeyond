@@ -8,6 +8,8 @@ use Beyond\Users\Models\User;
 use Beyond\Epilogues\Services\EpilogueService;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Cookie;
 
 class EpilogueController extends FrontendController
 {
@@ -40,8 +42,11 @@ class EpilogueController extends FrontendController
 
         $epilogue   =   $this->_epilogueService->generateEpilogueOfUser(\Auth::id());
 
-        return response()->download($epilogue);
+        Cookie::queue(Cookie::make('downloadStarted', 1, 1));
+        //return response()->cookie('downloadStarted', 1, 1 )->download($epilogue);
         //return response()->json(['success'=>1, 'epilogue'=>$epilogue]);
+
+        return response()->download($epilogue);
     }
 
     public function download($code)

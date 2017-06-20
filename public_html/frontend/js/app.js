@@ -10857,7 +10857,7 @@ Vue.component('documents', {
                 laravelData: {},
                 documents: [],
                 validationErrors: {},
-                document_download_url:'#'
+                document_download_url:''
             };
         },
 
@@ -10914,14 +10914,59 @@ Vue.component('documents', {
                 });
             },
 
-            download: function () {
-                var this$1 = this;
+            checkDownloadCookie: function() {
 
+                if (this.getCookie("downloadStarted") != 0) {
+                    clearInterval(this.interval);
+                    this.EventBus.$emit('flashMessage');
+                    this.delete_cookie('downloadStarted');
+                }
+                else{
+                    this.setCookie('downloadStarted', 0, 300);
+                }
+            },
+
+            setCookie:function(name, value, expiracy) {
+                var exdate = new Date();
+                exdate.setTime(exdate.getTime() + expiracy * 10);
+                var c_value = escape(value) + ((expiracy == null) ? "" : "; expires=" + exdate.toUTCString());
+                document.cookie = name + "=" + c_value + '; path=/';
+            },
+
+            delete_cookie:function(name) {
+                document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+            },
+
+            getCookie:function(name) {
+                var i, x, y, ARRcookies = document.cookie.split(";");
+                for (i = 0; i < ARRcookies.length; i++) {
+                    x = ARRcookies[i].substr(0, ARRcookies[i].indexOf("="));
+                    y = ARRcookies[i].substr(ARRcookies[i].indexOf("=") + 1);
+                    x = x.replace(/^\s+|\s+$/g, "");
+                    if (x == name) {
+                        return y ? decodeURI(unescape(y.replace(/\+/g, ' '))) : y; //;//unescape(decodeURI(y));
+                    }
+                }
+            },
+
+            download: function () {
 
                 this.validationErrors={};
-                var url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
+                //var url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
+                this.document_download_url = this.routeUrl(this.downloadUrl, {DOCUMENT: this.document.document_id});
 
-                this.$http.get(url+"?watermark="+this.share.watermark, this.share).then(function (response){
+                this.setCookie('downloadStarted', 0, 300); //Expiration could be anything... As long as we reset the value
+                this.interval   =  setInterval(this.checkDownloadCookie, 25);
+                this.EventBus.$emit('flashMessage', [{
+                    text: 'Loading please wait...'
+                }], 'warning');
+
+                Vue.nextTick(function () {
+                    document.getElementById('shareForm').submit();
+                });
+
+
+                /*this.$http.get(url+"?watermark="+this.share.watermark, this.share).then((response)=>{
                     //success
                     //console.log('success: ', response);
                     if(response.body.success)
@@ -10929,16 +10974,17 @@ Vue.component('documents', {
                         //var path = response.body.attachment.dirname+"/"+response.body.attachment.basename;
                         var path = response.body.attachment;
                         document.getElementById('my_iframe').src = url+"?path="+path;
-                        this$1.clearProps();
+                        this.clearProps();
                     }
-                }, function (response){
+                }, (response)=>{
                     //fail
                     if(response.status==422){
-                        this$1.validationErrors=response.data;
+                        this.validationErrors=response.data;
                     }
                     //console.log('fail: ', response);
-                });
+                });*/
             },
+
             mailIt: function(){
                var this$1 = this;
 
@@ -11072,6 +11118,7 @@ Vue.component('documents', {
 
             saveDocument: function(id){
                 var this$1 = this;
+
 
                 this.validationErrors={};
                 for(var i in this.document){
@@ -11265,10 +11312,11 @@ methods:{
     editAccount: function (params, index) {
         this.validationErrors={};
         this.$set(this.model, 'nominees', this.ifContainsNullThenRemove(this.model.nominees, 'name'));
+        this.modalTitle = 'Edit Account';
         this.edit(this.editUrl, params, index);
 
-        this.modalTitle = 'Edit Account';
-        this.showModal = true;
+
+        //this.showModal = true;
 
     },
     confirmDelete: function(index){
@@ -11667,6 +11715,7 @@ Vue.component('investments', {
             this.validationErrors={};
             this.modalTitle = 'Edit My Finance';
             this.edit(this.editUrl, params, index);
+            //this.showModal = true;
         },
 
         afterModelSet: function(data){
@@ -53775,12 +53824,60 @@ Vue.component('sidemenu',{
     props:['epilogueUrl'],
     template:'<a v-bind:href="epilogueUrl" @click="getEpilogueOfUser()">My Epilogue</a>',
 
+    data:function(){
+      return {
+          interval:null
+      }
+    },
+
     methods:{
         getEpilogueOfUser:function () {
             //window.location.href=this.epilogueUrl;
+            /*this.EventBus.$emit('flashMessage', [{
+                text: 'Loading please wait...'
+            }], 'warning');*/
+
+
+            this.setCookie('downloadStarted', 0, 100); //Expiration could be anything... As long as we reset the value
+            //setTimeout(this.checkDownloadCookie, 1000);
+            this.interval   =  setInterval(this.checkDownloadCookie, 500);
             this.EventBus.$emit('flashMessage', [{
                 text: 'Loading please wait...'
             }], 'warning');
+        },
+
+        checkDownloadCookie: function() {
+
+            if (this.getCookie("downloadStarted") != 0) {
+                clearInterval(this.interval);
+                this.EventBus.$emit('flashMessage');
+                this.delete_cookie('downloadStarted');
+            }else{
+                this.setCookie('downloadStarted', 0, 1);
+            }
+        },
+
+        delete_cookie:function(name) {
+            document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+        },
+
+        setCookie:function(name, value, expiracy) {
+            var exdate = new Date();
+            exdate.setTime(exdate.getTime() + expiracy * 10);
+            var c_value = escape(value) + ((expiracy == null) ? "" : "; expires=" + exdate.toUTCString());
+            document.cookie = name + "=" + c_value + '; path=/';
+        },
+
+        getCookie:function(name) {
+            var i, x, y, ARRcookies = document.cookie.split(";");
+            for (i = 0; i < ARRcookies.length; i++) {
+                x = ARRcookies[i].substr(0, ARRcookies[i].indexOf("="));
+                y = ARRcookies[i].substr(ARRcookies[i].indexOf("=") + 1);
+                x = x.replace(/^\s+|\s+$/g, "");
+                if (x == name) {
+                    return y ? decodeURI(unescape(y.replace(/\+/g, ' '))) : y; //;//unescape(decodeURI(y));
+                }
+            }
         }
     }
 })

@@ -4,7 +4,7 @@
 <template id="finclosure-template">
 
     <div class="row">
-        <modal v-if="showModal" v-on:closepopup="showModal=false; index = ''">
+        <modal v-if="showModal" v-on:closepopup="showModal=false; index = ''" transition="modal">
 
             <h4 slot="header" class="text-center">@{{ modalTitle }}</h4>
 
