@@ -77,8 +77,8 @@ class UserTest extends TestCase
         ]);
 
         $this->notLoggedInWithSubscriptionExpiryCommand($user);
-        //$this->notLoggedInCommand($user);
-        //$this->subscriptionCommand($user);
+        $this->notLoggedInCommand($user);
+        $this->subscriptionCommand($user);
 
     }
 
@@ -99,6 +99,32 @@ class UserTest extends TestCase
         $resultAsText = Artisan::output();
         echo $resultAsText;
         $this->assertContains("User did not log in for -1", $resultAsText);
+
+        //////////////////
+        $user->optout = 1;
+        $user->save();
+
+        Artisan::call('notifyNotLoggedInUsers', [
+            'currentDate' => date('Y-m-d', strtotime('+4 days', $yearAhead)),
+            'period' => 1
+        ]);
+
+        // If you need result of console output
+        $resultAsText = Artisan::output();
+        echo $resultAsText;
+        $this->assertContains("No user found", $resultAsText);
+
+        $user->optout = 0;
+        $user->save();
+        Artisan::call('notifyNotLoggedInUsers', [
+            'currentDate' => date('Y-m-d', strtotime('+4 days', $yearAhead)),
+            'period' => 1
+        ]);
+
+        // If you need result of console output
+        $resultAsText = Artisan::output();
+        echo $resultAsText;
+        $this->assertContains("User did not log in for 1", $resultAsText);
 
         /////////////
         $user->last_logged_in = date('Y-m-d H:i:s', strtotime('today', $yearAhead));

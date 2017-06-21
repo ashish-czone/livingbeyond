@@ -38,8 +38,8 @@ class NotifyNotLoggedInUsers extends Command
 
                 //Check here that user is actually still a valid subscriber till the date sending notification
 
-                //->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
-                ->havingRaw("MAX(subscriptions.expiring_at) > DATE(last_logged_in)")
+
+                ->havingRaw("DATE(last_logged_in) < MAX(subscriptions.expiring_at)")
                 ->havingRaw("DATEDIFF('{$yesterdayDate}', DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY)) = {$period}")
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
