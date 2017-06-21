@@ -173,20 +173,21 @@ $index=0
 </table>
     <table style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
-            <th>Bank Name</th>
-            <td>{{ $account->name }}</td>
+            <th>Bank Name
+            </th>
+            <td>{{ $account->bank_account->name }}</td>
         </tr>
         <tr>
             <th>Branch Address</th>
-            <td>{{ $account->address }}, {{ $account->city }}, {{ $account->state }}, {{ $account->pin }}</td>
+            <td>{{ $account->bank_account->address }}, {{ $account->bank_account->city }}, {{ $account->bank_account->state }}, {{ $account->bank_account->pin }}</td>
         </tr>
         <tr>
             <th>Branch Contact No.</th>
-            <td>{{ $account->contact }}</td>
+            <td>{{ $account->bank_account->contact }}</td>
         </tr>
         <tr>
             <th>Branch Email ID</th>
-            <td>{{ $account->email }}</td>
+            <td>{{ $account->bank_account->email }}</td>
         </tr>
         <tr>
             <th>Account No.</th>
@@ -199,11 +200,11 @@ $index=0
 
         <tr>
             <th>Account Type</th>
-            <td>{{ $account->account_type?$account->account_type:'' }}</td>
+            <td>{{ $account->bank_account->account_type?ucfirst($account->bank_account->account_type):'' }}</td>
         </tr>
         <tr>
             <th>Branch IFSC Code</th>
-            <td>{{ $account->ifsc }}</td>
+            <td>{{ $account->bank_account->ifsc }}</td>
         </tr>
         <tr>
             <th>Joint Account Holders</th>
@@ -230,13 +231,13 @@ $index=0
     <table style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 
         <tr>
-            <th>Depository</th> <td>{{$account->depository}}</td>
+            <th>Depository</th> <td>{{$account->demat_account->depository}}</td>
         </tr>
         <tr>
-            <th>Depository Participant Name</th><td>{{$account->depository_participant}}</td>
+            <th>Depository Participant Name</th><td>{{$account->demat_account->depository_participant}}</td>
         </tr>
         <tr>
-            <th>Depository Participant ID</th><td>{{$account->depository_participant_id}}</td>
+            <th>Depository Participant ID</th><td>{{$account->demat_account->depository_participant_id}}</td>
         </tr>
         <tr>
             <th>Demat A/c No.</th><td>{{ $account->account_number }}</td>
@@ -267,7 +268,7 @@ $index=0
     <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Fund #{{$index+=1}}</th></tr></table>
     <table width="100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
-            <th>Name of the Organisation</th><td>{{ $account->organisation_name }}</td>
+            <th>Name of the Organisation</th><td>{{ $account->mutual_fund->organisation_name }}</td>
         </tr>
         <tr>
             <th>Folio No/ Investment Account No.</th><td>{{ $account->account_number }}</td>
@@ -292,13 +293,13 @@ $index=0
     <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Locker #{{$index+=1}}</th></tr></table>
     <table style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
-            <th>Name of the Bank/ Vault Agency</th><td>{{ $account->holder_name }}</td>
+            <th>Name of the Bank/ Vault Agency</th><td>{{ $account->locker->bank_locker_agency }}</td>
         </tr>
         <tr>
             <th>Locker/ Vault No.</th><td>{{ $account->account_number }}</td>
         </tr>
         <tr>
-            <th>Address</th><td>{{ $account->address }}, {{$account->city}}, {{$account->state}}, {{$account->pin}}</td>
+            <th>Address</th><td>{{ $account->locker->address }}, {{$account->locker->city}}, {{$account->locker->state}}, {{$account->locker->pin}}</td>
         </tr>
         <tr>
             <th>Nominee Updated</th>
