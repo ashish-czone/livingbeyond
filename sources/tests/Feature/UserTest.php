@@ -30,6 +30,15 @@ class UserTest extends TestCase
     {
         View::addLocation(resource_path('frontend/default/views/'));
 
+        $user = $this->createUserWithSubscription();
+
+        $this->notLoggedInWithSubscriptionExpiryCommand($user);
+        $this->notLoggedInCommand($user);
+        $this->subscriptionCommand($user);
+
+    }
+
+    private function createUserWithSubscription(){
         /**
          * @var $userService UserService
          */
@@ -64,43 +73,35 @@ class UserTest extends TestCase
             'children' => [],
             'delete_children' => []
         ]);
-        try{
-            /**
-             * @var $orderService OrderService
-             */
-            $orderService = App::make(OrderService::class);
-            $order = $orderService->addOrder([
-                'user_id' => $user->id,
-                'amount' => 899,
-                'subscription_type_id' => 11
-            ]);
 
-            /**
-             * @var $subscriptionService SubscriptionService
-             */
-            $subscriptionService = App::make(SubscriptionService::class);
-            $subscriptionService->activateSubscription($order->order_id, $user, [
-                'MerchantRefNo' => $order->order_id,
-                'PaymentID' => 354,
-                'RequestID' => 24332,
-                'TransactionID' => 654645,
-                'paymentStatus' => 'SUCCESS'
-            ]);
+        /**
+         * @var $orderService OrderService
+         */
+        $orderService = App::make(OrderService::class);
+        $order = $orderService->addOrder([
+            'user_id' => $user->id,
+            'amount' => 899,
+            'subscription_type_id' => 11
+        ]);
 
+        /**
+         * @var $subscriptionService SubscriptionService
+         */
+        $subscriptionService = App::make(SubscriptionService::class);
+        $subscriptionService->activateSubscription($order->order_id, $user, [
+            'MerchantRefNo' => $order->order_id,
+            'PaymentID' => 354,
+            'RequestID' => 24332,
+            'TransactionID' => 654645,
+            'paymentStatus' => 'SUCCESS'
+        ]);
 
-        }catch(\InvalidArgumentException $exception){
-            echo $exception->getMessage();
-        }
 
         $this->assertDatabaseHas('authorization_user_role', [
             'user_id' => $user->id,
             'role_id' => 9
         ]);
-
-        $this->notLoggedInWithSubscriptionExpiryCommand($user);
-        $this->notLoggedInCommand($user);
-        $this->subscriptionCommand($user);
-
+        return $user;
     }
 
     private function notLoggedInWithSubscriptionExpiryCommand($user)

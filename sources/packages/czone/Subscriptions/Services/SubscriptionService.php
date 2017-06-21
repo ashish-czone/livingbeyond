@@ -206,7 +206,7 @@ class SubscriptionService{
 
         $pdf = App::make('dompdf.wrapper');
         $pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes])
-            ->setPaper('a4', 'landscape')
+            //->setPaper('a4', 'portrait')
             ->save($file)
         ;
 
