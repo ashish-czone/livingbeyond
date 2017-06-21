@@ -62,7 +62,7 @@ class EpilogueService{
     {
         //$epilogue   =   Epilogue::findOrFail($epilogue_id);
 
-        //View::addLocation(resource_path('frontend/default/views/'));
+
 
         $user   = User::findOrFail($userId);
 
@@ -95,6 +95,7 @@ class EpilogueService{
         // user profile data
 
         $user = $this->_userService->getUserById((int)$user->id);
+
         $beyonduser = $this->_beyondUserService->getExtendedInfoById((int)$user->id);
         $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
 
@@ -108,7 +109,7 @@ class EpilogueService{
             Storage::makeDirectory('/public/epilogue/'.$user->id);
         }
 
-        $path = public_path('storage/epilogue'.DIRECTORY_SEPARATOR.$user->id);
+        $path = storage_path('app/public/epilogue'.DIRECTORY_SEPARATOR.$user->id);
 
         $file = $path . DIRECTORY_SEPARATOR . str_replace("/", '-', $user->name) .'_epilogue'. '.pdf';
 
@@ -130,6 +131,7 @@ class EpilogueService{
         @$pdf->writeHTML($html, true, false, true, false, '');
         $pdf->Output($file, 'F');*/
 
+        PDF::reset();
         PDF::SetTitle('Epilogue');
         PDF::setFontSubsetting(false);
         PDF::setFooterCallback(function ($pdf){

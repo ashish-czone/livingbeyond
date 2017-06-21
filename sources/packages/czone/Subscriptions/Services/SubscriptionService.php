@@ -201,11 +201,11 @@ class SubscriptionService{
 
         $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
 
-        $path = storage_path('app/public/invoice'.DIRECTORY_SEPARATOR);
+        $path = storage_path('app/public'.DIRECTORY_SEPARATOR);
         $file = $path . 'subscription_activated_' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        @$pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes])
+        $pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes])
             ->setPaper('a4', 'landscape')
             ->save($file)
         ;

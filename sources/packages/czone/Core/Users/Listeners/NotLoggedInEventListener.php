@@ -17,7 +17,6 @@ class NotLoggedInEventListener
 
     public function __construct(EpilogueService $epilogueService)
     {
-        parent::__construct();
         $this->_epilogueService =   $epilogueService;
     }
 
@@ -31,9 +30,7 @@ class NotLoggedInEventListener
             $confidants = Confidant::where('user_id', '=', $user->id)->get();
 
             // code here to generate epilogue
-            // generate an epilogue req first
-            $epilogue   =   $this->_epilogueService->registerLinkToGenerateEpilogueOfUser($user->id);
-            $epilogue   =   $this->_epilogueService->generateEpilogueOfUser($epilogue->epilogue_id);
+            $epilogue   =   $this->_epilogueService->generateEpilogueOfUser($user->id);
             // code here to generate epilogue
 
             foreach ($confidants as $confidant){

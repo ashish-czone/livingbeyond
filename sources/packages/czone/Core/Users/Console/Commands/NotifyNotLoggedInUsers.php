@@ -22,14 +22,14 @@ class NotifyNotLoggedInUsers extends Command
         php artisan notifyNotLoggedInUsers
     */
 
-    protected $signature = 'notifyNotLoggedInUsers';
+    protected $signature = 'notifyNotLoggedInUsers {currentDate?} {period?}';
 
     protected $description = 'Notifying not logged in users';
 
     public function handle(){
-
-        //$periods = [0, 2, 4, 15];
-        $periods = [-3, -1, 1, 7, 14, 15];
+        $currentDate = $this->argument('currentDate') ? $this->argument('currentDate'): date('Y-m-d');
+        $yesterdayDate = date('Y-m-d', strtotime('-1 day', strtotime($currentDate)));
+        $periods    =   $this->argument('period') ? [$this->argument('period')]: [-3, -1, 1, 7, 14, 15];
 
         foreach ($periods as $period){
             $users = User::select('users.id', 'users.name', 'users.email', 'users.mobile', 'users.last_logged_in', 'users.revisit_interval')
@@ -39,22 +39,20 @@ class NotifyNotLoggedInUsers extends Command
                 //Check here that user is actually still a valid subscriber till the date sending notification
 
                 //->havingRAW("MAX(subscriptions.expiring_at) >= '".date('Y-m-d')."'")
-                ->havingRaw("MAX(subscriptions.expiring_at) > last_logged_in")
-               // ->orHavingRaw("MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in, INTERVAL revisit_interval+$period day)")
-                ->havingRaw('DATEDIFF(NOW() - INTERVAL 1 DAY, (CASE WHEN MAX(subscriptions.expiring_at) < DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) THEN MAX(subscriptions.expiring_at) ELSE DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY) END )) = '.$period)
-
+                ->havingRaw("MAX(subscriptions.expiring_at) > DATE(last_logged_in)")
+                ->havingRaw("DATEDIFF('{$yesterdayDate}', DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY)) = {$period}")
                 ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
-
                 // to exclude optout users
                 ->where('optout', '<>', 1)
                 ->get()
             ;
 
-            //$this->line(NotLoggedInEvent::ALIAS.'_'.$period.'_'.count($users));
-
+            if(count($users) == 0){
+                $this->info('No user found!');
+            }
             foreach($users as $user){
-
+                $this->info("Last logged in:{$user->last_logged_in}, Current Date:{$currentDate}. User did not log in for $period days");
                 event(new NotLoggedInEvent($user, [
                     NotLoggedInEvent::DATA_DURATION => (int)$period?$period.' days':'today',
                     NotLoggedInEvent::DATA_USER_NAME=> $user->name,
@@ -65,30 +63,7 @@ class NotifyNotLoggedInUsers extends Command
                     'channels' => $period > 7 ? ['mail'] : ['sms','mail']
                 ]));
 
-                /*if($period == 10){
-                    //Send Epilogue -> UserExpiredEvent
-                    //Send notification to confidants, and user
-                    event(new UserExpiredEvent($user, [
-                        UserExpiredEvent::DATA_DURATION => $period,
-                        UserExpiredEvent::DATA_USER_NAME=>  $user->name
-                    ]));
 
-                }elseif($period == 4){
-                    //Send SMS reminder -> LoginFinalAlertEvent
-                    $this->info('period: '.$period.' users: '.count($users));
-                    event(new LoginFinalAlertEvent($user, [
-                        LoginFinalAlertEvent::DATA_DURATION => $period,
-                        LoginFinalAlertEvent::DATA_USER_NAME=> $user->name,
-                        LoginFinalAlertEvent::DATA_USER_MOBILE=> $user->mobile,
-                        LoginFinalAlertEvent::DATA_USER_EMAIL=> $user->email,
-                    ]));
-
-                }else{
-                    event(new NotLoggedInEvent($user, [
-                        NotLoggedInEvent::DATA_DURATION => $period,
-                        'alias'=> NotLoggedInEvent::ALIAS.'_'.(int)$period
-                    ]));
-                }*/
             }
         }
 
