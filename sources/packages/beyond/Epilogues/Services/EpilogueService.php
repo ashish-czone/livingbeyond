@@ -81,6 +81,8 @@ class EpilogueService{
             $financial_accounts_with_details[$key] = $this->_finclosureService->getUserFinancialAccountsWithRelations($user->id, $key);
         }
 
+        echo json_encode($financial_accounts_with_details);
+
         $investmentTypes    =   $this->_investmentService->getInvestmentTypes();
         $investmentsDocType =   $this->_investmentService->getInvestmentsDocType();
 
