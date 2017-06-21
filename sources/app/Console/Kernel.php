@@ -24,7 +24,6 @@ class Kernel extends ConsoleKernel
         'Beyond\Documents\Console\Commands\RemoveWatermarksDir',
         'Czone\Subscriptions\Console\Commands\SubscriptionExpiring',
         'Czone\Subscriptions\Console\Commands\SubscriptionExpired',
-        'Beyond\Epilogues\Console\Commands\SendEpilogues'
     ];
 
     /**
@@ -45,7 +44,6 @@ class Kernel extends ConsoleKernel
 
         $schedule->command(RemoveWatermarksDir::class)->dailyAt("04:00");
 
-        //$schedule->command(SendEpilogues::class)->hourly();
     }
 
     /**

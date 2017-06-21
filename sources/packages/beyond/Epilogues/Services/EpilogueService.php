@@ -38,6 +38,12 @@ class EpilogueService{
     public function generateEpilogueOfUser(int $userId, $format=NULL)
     {
         $user   = User::findOrFail($userId);
+        $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
+        $epilogue = new Epilogue();
+        $epilogue
+            ->fill(['code'=>$code, 'user_id' => $userId, 'start_at' => date('Y-m-d H:i:s'), 'extension'=>'zip', 'processed'=>0])
+            ->save();
+
 
         $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
         $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
@@ -128,26 +134,9 @@ class EpilogueService{
 
         unlink($file);
 
-        //echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
-
-        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
-                                ->orderBy('updated_at','desc')
-                                ->first();
-
-        if($epilogue)
-        {
-            if($epilogue->path && $epilogue->code)
-            {
-                $epilogue->processed    =   1;
-                $epilogue->save();
-                return $epilogue;
-            }
-        }
-
-        $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
 
         $epilogue
-            ->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
+            ->fill(['filename'=>$epilogue_title, 'path'=>$path, 'end_at' => date('Y-m-d H:i:s'), 'processed'=>1])
             ->save();
 
         return $epilogue;
