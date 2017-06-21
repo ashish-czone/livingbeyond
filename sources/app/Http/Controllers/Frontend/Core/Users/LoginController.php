@@ -35,7 +35,7 @@ class LoginController extends FrontendController
 
             $response = ['success' => 1, 'redirect_url' => $redirect_url, 'user' => Auth::user()];
         } else {
-            $response = ['message' => $result['message']];
+            $response = ['success' => 0,'message' => [$result['message']]];
         }
 
         return response()->json($response);

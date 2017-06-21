@@ -124,7 +124,6 @@ $investmentDatesOnly    =   array('date_of_maturity','maturity_date')
 
 ?>
 
-
 @include('beyond.epilogues.epilogue_table_of_content')
 
 @include('beyond.epilogues.epilogue_my_profile')
@@ -172,9 +171,9 @@ $index=0
 @endphp
 @foreach ($financial_accounts_with_details['bank_account'] as $account)
 <table style="width: 100%;" name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Bank Account #{{ $index+=1 }}</th></tr>
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Bank Account #{{ $index+=1 }}</th></tr>
 </table>
-    <table style="margin-top: 30px; width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Bank Name</th>
             <td>{{ $account->name }}</td>
@@ -228,8 +227,8 @@ $index=0
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['demat_account'] as $account)
-<table name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
-    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Demat Account #{{$index+=1}}</th></tr></table>
+<table style="width: 100%;" name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Demat Account #{{$index+=1}}</th></tr></table>
     <table class="table e epologue-finance-table" style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
 
         <tr>
@@ -260,15 +259,15 @@ $index=0
 @endif
 
 @if (count($financial_accounts_with_details['mutual_fund']))
-<table style="width: 100%;" >
-    <tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Funds</th></tr></table>
+<table style="margin-top: 30px; width: 100%;" style="width: 100%;" >
+    <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Funds</th></tr></table>
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['mutual_fund'] as $account)
 <table style="width: 100%" name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Mutual Fund #{{$index+=1}}</th></tr></table>
-    <table class="table epologue-finance-table" width="100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+    <table class="table epologue-finance-table" style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
             <th>Name of the Organisation</th><td>{{ $account->organisation_name }}</td>
         </tr>
@@ -285,12 +284,12 @@ $index=0
 
 @if (count($financial_accounts_with_details['locker']))
 
-<table><tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Lockers</th></tr></table>
+<table><tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Lockers</th></tr></table>
 @php
 $index=0
 @endphp
 @foreach ($financial_accounts_with_details['locker'] as $account)
-<table name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
+<table style="width: 100%;" name="fin_<?php echo base64_encode($account->financial_account_id) ?>">
     <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Locker #{{$index+=1}}</th></tr></table>
     <table class="table epologue-finance-table" style="width: 100%;" id="fin_<?php echo base64_encode($account->financial_account_id) ?>">
         <tr>
@@ -397,7 +396,7 @@ $index=0
 <table>
     <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">{{ $investmentTypes[$key] }}</th></tr></table>
 
-<table class="table  epologue-my-finance-table">
+<table style="width: 100%;" class="table  epologue-my-finance-table">
     <tr>
         <th>S. No.</th>
         @foreach($tableHeaders[$key] as $header)
@@ -427,7 +426,7 @@ $ind=0
 <table style="width: 100%;" name="inv_<?php echo base64_encode($invest->investment_id) ?>">
     <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">{{ $investmentTypes[$key] }} #{{$ind+=1}}</th></tr></table>
 @if($key=='fixed_deposit')
-<table class="table epologue-my-finance-table" style="width: 100%;">
+<table style="width: 100%;" class="table epologue-my-finance-table" style="width: 100%;">
     <tr>
         <td style="width: 50%;">Name of the Bank</td>
         <td style="width: 50%;">{{ $invest->fixed_deposit['bank_name']?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit['bank_name'], 'name', 'account_number'):$invest->fixed_deposit['other_bank'] }}</td>
@@ -1375,13 +1374,9 @@ $ind=0
     @endphp
     @foreach ($documents as $document)
     @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-    <a name="doc_<?php echo base64_encode($document->document_id) ?>">
-        <div class="holding-account">
-            <div class="col-md-12">
-                <h4 class="text-center">DOCUMENT #{{ $index+=1 }}</h4>
-            </div>
-        </div>
-    </a>
+
+    <table name="doc_{{ base64_encode($document->document_id) }}">
+        <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">DOCUMENT #{{ $index+=1 }}</th></tr></table>
     <table class="table table-bordered table-responsive epologue-my-finance-table" id="doc_<?php echo base64_encode($document->document_id) ?>">
         <tr>
             <th>Type</th>
