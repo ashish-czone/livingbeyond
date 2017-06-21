@@ -28,25 +28,9 @@ class EpilogueController extends FrontendController
 
     public function index()
     {
-        //echo $this->_epilogueService->generateEpilogueOfUser(81);
-        //dd();
-        //$user = User::findOrFail(\Auth::id());
-        //$requestRegistered = $this->_epilogueService->registerLinkToGenerateEpilogueOfUser($user->id);
-
-        /*Mail::send('beyond.epilogue.epilogue_mail', ['actionText' => 'Your Epilogue', 'actionUrl'=>route('user.download_epilogue', $file->code), 'level'=>'default'], function ($message) use ($user) {
-            $message->to($user->email, Null)
-                ->subject('LIVING BEYOND – EPILOGUE');
-        });*/
-
-        //return response()->json($requestRegistered?['success'=>1, 'message'=>'Request registered, We will send epilogue link with in one hour to registered mail id.']:['success'=>0, 'message'=>'Some thing went wrong, please try again.']);
-
         $epilogue   =   $this->_epilogueService->generateEpilogueOfUser(\Auth::id());
-
         Cookie::queue(Cookie::make('downloadStarted', 1, 1));
-        //return response()->cookie('downloadStarted', 1, 1 )->download($epilogue);
-        //return response()->json(['success'=>1, 'epilogue'=>$epilogue]);
-
-        return response()->download($epilogue);
+        return response()->download($epilogue->path.DIRECTORY_SEPARATOR.$epilogue->filename);
     }
 
     public function download($code)

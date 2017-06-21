@@ -37,10 +37,6 @@ class EpilogueService{
 
     public function generateEpilogueOfUser(int $userId, $format=NULL)
     {
-        //$epilogue   =   Epilogue::findOrFail($epilogue_id);
-
-
-
         $user   = User::findOrFail($userId);
 
         $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
@@ -103,11 +99,11 @@ class EpilogueService{
             $pdf->Cell(0, 10, 'Page '.$pdf->getAliasNumPage().'/'.$pdf->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
         });
 
-        $html = @View::make('beyond.epilogues.the_epilogue_cover')->render();
+        $html = View::make('beyond.epilogues.the_epilogue_cover')->render();
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
 
-        $html = @View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
+        $html = View::make('beyond.epilogues.epilogue', compact('documents', 'documentTypes', 'supportedImageTypes', 'consultants', 'consultantTypes', 'financials', 'financialTypes', 'financial_accounts_with_details', 'investments', 'investmentTypes', 'investmentsDocType', 'investmentsWithRelations', 'user', 'beyonduser', 'revisitIntervals'))->render();
 
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
@@ -132,8 +128,29 @@ class EpilogueService{
 
         unlink($file);
 
+        //echo 'Zip created...'.$epilogue_title.' Time:'.date('H:i:s');
 
-        return $path.DIRECTORY_SEPARATOR.$epilogue_title;
+        $epilogue   =   Epilogue::where('user_id', '=', $user->id)
+                                ->orderBy('updated_at','desc')
+                                ->first();
+
+        if($epilogue)
+        {
+            if($epilogue->path && $epilogue->code)
+            {
+                $epilogue->processed    =   1;
+                $epilogue->save();
+                return $epilogue;
+            }
+        }
+
+        $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
+
+        $epilogue
+            ->fill(['code'=>$code, 'filename'=>$epilogue_title, 'path'=>$path, 'extension'=>'zip', 'processed'=>1])
+            ->save();
+
+        return $epilogue;
     }
 
 }

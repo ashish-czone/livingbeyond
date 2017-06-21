@@ -60,8 +60,20 @@
                         <td>{{ $beyonduser->revisit_interval ? $revisitIntervals[$beyonduser->revisit_interval] : 'N/A' }}</td>
                     </tr>
                     <tr>
-                        <td>Next Login On</td>
-                        <td>{{ $beyonduser->revisit_interval ? date('d/m/Y', strtotime($beyonduser->last_logged_in.' +'.$beyonduser->revisit_interval.' day')) : 'N/A' }}</td>
+                        <td>Next Login On: </td>
+                        <td>
+                           <?php
+                           $next_login  =   '';
+                            if($beyonduser->revisit_interval){
+
+                            $datetime1 = strtotime($beyonduser->subscription_expiring);
+                            $datetime2 = strtotime($beyonduser->last_logged_in.' +'.$beyonduser->revisit_interval.' day');
+                            $interval = $datetime1-$datetime2;
+                            $next_login = ($interval/86400)>0 ? date('d/m/Y', $datetime2) : date('d/m/Y', $datetime1)  ;
+                            }
+                           ?>
+                            {{$next_login}}
+                            </td>
                     </tr>
                     <tr>
                         <td>Family Details</td>
