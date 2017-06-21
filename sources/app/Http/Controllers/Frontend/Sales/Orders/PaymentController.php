@@ -65,7 +65,7 @@ class PaymentController extends FrontendController
 
         Mail::send('sales.orders.order_initiation_user_mail',['user'=>$user->toArray(), 'order'=>$order->toArray()], function($message) use ($user, $order){
             $message->to($user->email);
-            $message->subject($order->order_id. ' – SUBSCRIPTION PAYMENT INITIATED');
+            $message->subject('ORDER REF NO. '.$order->order_id. ' – SUBSCRIPTION PAYMENT INITIATED');
             $message->bcc(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
         });
 
