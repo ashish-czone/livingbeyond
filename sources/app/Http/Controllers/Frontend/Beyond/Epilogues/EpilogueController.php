@@ -30,7 +30,7 @@ class EpilogueController extends FrontendController
     {
         $epilogue   =   $this->_epilogueService->generateEpilogueOfUser(\Auth::id());
         Cookie::queue(Cookie::make('downloadStarted', 1, 1));
-        return response()->download($epilogue);
+        return response()->download($epilogue->path.DIRECTORY_SEPARATOR.$epilogue->filename);
     }
 
     public function download($code)
