@@ -35,14 +35,35 @@ class UserTest extends TestCase
          */
         $userService = App::make(UserService::class);
         $user = [
-            'name' => 'Test User',
-            'email' => 'xyz@czonetechnologies.com',
+            'name' => 'Ashish Goel',
+            'email' => 'ashish@czonetechnologies.com',
             'mobile' => '5345343232',
             'password' => 'testing',
             'status' => 'active'
         ];
         $user = $userService->addUser($user);
 
+        $userService->addPostSubscriptionInfo([
+            'id' => $user->id,
+            'revisit_interval' => 7,
+            'confidants' => [
+                [
+                    'name' => 'Confidant1',
+                    'email' => 'saurabh.sri@czonetechnologies.com',
+                    'user_id' => $user->id,
+                    'address' => ''
+                ],
+                [
+                    'name' => 'Confidant2',
+                    'email' => 'sachin.vishnoi@czonetechnologies.com',
+                    'user_id' => $user->id,
+                    'address' => ''
+                ]
+            ],
+            'delete_confidants' => [],
+            'children' => [],
+            'delete_children' => []
+        ]);
         try{
             /**
              * @var $orderService OrderService
@@ -87,7 +108,7 @@ class UserTest extends TestCase
         $yearAhead = strtotime('1 year');
 
         $user->last_logged_in = date('Y-m-d H:i:s', strtotime('-5 days', $yearAhead));
-        $user->revisit_interval = 7;
+
         $user->save();
 
 
@@ -165,7 +186,7 @@ class UserTest extends TestCase
         $yearAhead = strtotime('+1 Year');
 
         $user->last_logged_in = date('Y-m-d H:i:s');
-        $user->revisit_interval = 7;
+
         $user->save();
 
         Artisan::call('notifyNotLoggedInUsers', [
@@ -264,7 +285,7 @@ class UserTest extends TestCase
         // If you need result of console output
         $resultAsText = Artisan::output();
         echo $resultAsText;
-        $this->assertContains("User Test User's subscription has expired", $resultAsText);
+        $this->assertContains("subscription has expired", $resultAsText);
 
         $this->assertDatabaseMissing('authorization_user_role', [
             'user_id' => $user->id,

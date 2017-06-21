@@ -56,21 +56,5 @@ class UsersController extends FrontendController
         return response()->json(['success' => 1, 'redirectUrl' => $redirectUrl]);
     }
 
-    /*public function delete(Request $request)
-    {
-        if(isset($request['delete']))
-        {
-            switch($request['delete'])
-            {
-                case 'child':
-                    $this->_childrenService->deleteChild($request);
-                    break;
-                case 'confidant':
-                    $this->_confidantService->deleteConfidant($request);
-                    break;
-            }
-            return response()->json(['success' => 1]);
-        }
-        return response()->json(['success' => 0]);
-    }*/
+
 }

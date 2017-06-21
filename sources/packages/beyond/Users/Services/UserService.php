@@ -42,7 +42,7 @@ class UserService extends \Czone\Core\Users\Services\UserService
         //$currentdatetime    =   new \DateTime();
         $user = User::findOrFail($data['id']);
 
-        if(($data['revisit_interval']!=$user->revisit_interval))
+        if(($data['revisit_interval'] != $user->revisit_interval))
         {
             $revisit_intervals  =   $this->getRevisitIntervals();
             $this->sendMail('beyond.users.revisit_interval_change_mail',['email'=>$user->email,'subject'=>'MODIFICATION IN LOGIN SCHEDULE','user_name'=>$user->name, 'revisit_interval'=>$revisit_intervals[$data['revisit_interval']]]);

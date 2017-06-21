@@ -33,30 +33,7 @@ class EpilogueService{
         $this->_beyondUserService   =   $beyondUserService;
     }
 
-    public function getLatestRecordBaseQuery()
-    {
-        return Epilogue::select('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at','created_at', 'updated_at')
-            //->groupBy('epilogue_id','user_id','code','path','filename','extension','processed', 'start_at', 'end_at', 'created_at', 'updated_at')
-            //->havingRaw('MAX(created_at)')
-                //->where('processed', '=', 0)
-                ->whereNull('start_at')
-            ->orderBy('created_at', 'desc');
-    }
 
-    public function registerLinkToGenerateEpilogueOfUser($userId)
-    {
-        $user   = User::findOrFail($userId);
-        $query  =   $this->getLatestRecordBaseQuery();
-        $epilogue   =   $query->where('user_id', '=', $user->id)->first();
-        if($epilogue)
-        {
-            return $epilogue;
-        }
-
-        $epilogue   =   Epilogue::create(['user_id'=>$user->id, 'processed'=>0]);
-
-        return $epilogue;
-    }
 
     public function generateEpilogueOfUser(int $userId, $format=NULL)
     {
@@ -113,23 +90,6 @@ class EpilogueService{
 
         $file = $path . DIRECTORY_SEPARATOR . str_replace("/", '-', $user->name) .'_epilogue'. '.pdf';
 
-        //$file = $path . DIRECTORY_SEPARATOR . $user->name .'_epilogue'. '.html';
-
-        //echo 'Starting to generate HTML... Time:'.date('H:i:s');
-
-
-
-
-
-        //echo 'Starting to create pdf file...'.$file.' Time:'.date('H:i:s');
-
-        //file_put_contents($file, $html);
-
-        /*$pdf    =   new PdfHelper();
-        $pdf->SetTitle('Epilogue');
-        $pdf->AddPage();
-        @$pdf->writeHTML($html, true, false, true, false, '');
-        $pdf->Output($file, 'F');*/
 
         PDF::reset();
         PDF::SetTitle('Epilogue');
