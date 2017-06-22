@@ -1360,8 +1360,6 @@ $ind=0
     $index=0;
     @endphp
     @foreach ($documents as $document)
-    @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-
     <tr>
         <td style="width: 33%;"><div >{{ $index+=1 }}</div></td>
         <td style="width: 34%;">{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}
@@ -1370,7 +1368,6 @@ $ind=0
         <td style="width: 33%;">@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
 
     </tr>
-    @endif
     @endforeach
 
 </table>

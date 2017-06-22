@@ -2,6 +2,7 @@
     namespace Beyond\Documents\Services;
     use App\Http\Controllers\Frontend\Beyond\Documents\DocumentsController;
     use Beyond\Documents\Models\Document;
+    use Beyond\Investments\Services\InvestmentService;
     use Czone\Core\Media\Services\MediaService;
     use Czone\Core\Users\Models\User;
     use Czone\Core\Users\Services\UserService;
@@ -240,7 +241,8 @@
 
                 if(!empty($fillter) && isset($fillter['epilogue']))
                 {
-                    $query  =   $query->where('epilogue', '=', $fillter['epilogue']);
+                    $query  =   $query->where('epilogue', '=', $fillter['epilogue'])
+                                        ->orWhere('type'. '='. InvestmentService::OnlyForInvestmentDocuments);
                 }
 
             $query  =   $query->orderBy('documents.updated_at','desc')
