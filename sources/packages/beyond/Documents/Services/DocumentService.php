@@ -241,8 +241,11 @@
 
                 if(!empty($fillter) && isset($fillter['epilogue']))
                 {
-                    $query  =   $query->where('epilogue', '=', $fillter['epilogue'])
-                                        ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
+
+                    $query  =   $query->where(function ($q) use($fillter){
+                        $q->where('epilogue', '=', $fillter['epilogue'])
+                            ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
+                    });
                 }
 
             $query  =   $query->orderBy('documents.updated_at','desc');
