@@ -388,7 +388,7 @@ $index=0
 <div></div>
 @if (count($investments))
 
-@php $forheading=0; @phpend
+$forheading=0;
 @foreach ($investments as $key=>$investment)
     @if($forheading)
         $forheading=false;
