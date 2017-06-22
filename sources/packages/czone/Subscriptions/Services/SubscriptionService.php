@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\App;
 use Czone\Core\Authorization\Models\UserRole;
 use Czone\Core\Authorization\Services\AuthorizationService;
 use DB;
+use Illuminate\Support\Facades\Mail;
 
 class SubscriptionService{
 
@@ -97,7 +98,7 @@ class SubscriptionService{
         $subscription->delete();
     }
 
-    public function activateSubscription(int $orderId, $user, array $details){
+    public function activateSubscription(int $orderId, User $user, array $details){
 
         $order = Order::findOrFail($orderId);
         // BELOW LINEs IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
@@ -143,7 +144,7 @@ class SubscriptionService{
 
         $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
 
-        $user->setMailRecipients(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
+        //$user->setMailRecipients(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
         event(new SubscriptionActivatedEvent($user, [
             SubscriptionActivatedEvent::DATA_SUBSCRIPTION_ACTIVATION => $subscription->starting_from,
             SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE => date('d/m/Y', strtotime($subscription->expiring_at)),
@@ -157,7 +158,24 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_FAQ_URL     =>  route('faq'),
             SubscriptionActivatedEvent::DATA_INVOICE_NO =>  $order->invoice_no
         ]));
-        $user->resetMailRecipients();
+        //$user->resetMailRecipients();
+
+        Mail::send('sales.orders.payment_success_mail',[
+            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_ACTIVATION => $subscription->starting_from,
+            SubscriptionActivatedEvent::DATA_SUBSCRIPTION_EXPIRE => date('d/m/Y', strtotime($subscription->expiring_at)),
+            'user_name' =>  $user->name,
+            'duration_type' => $durationTypes[$subscription->duration_type],
+            'duration' => $subscription->duration,
+            SubscriptionActivatedEvent::DATA_SUBSCRIBER_ID    =>   $user->subscription_number,
+            SubscriptionActivatedEvent::DATA_TNC_URL    =>  route('tnc'),
+            SubscriptionActivatedEvent::DATA_FAQ_URL     =>  route('faq'),
+            SubscriptionActivatedEvent::DATA_INVOICE_NO =>  $order->invoice_no
+        ], function($message) use ($user, $order){
+            $message->to($user->email);
+            $message->subject('INVOICE FROM LIVING BEYOND – SUBSCRIPTION CONFIRMATION');
+            $message->bcc(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
+        });
+
 
 
 
