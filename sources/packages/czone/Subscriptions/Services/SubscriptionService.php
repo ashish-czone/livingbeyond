@@ -195,7 +195,7 @@ class SubscriptionService{
         return date(Subscription::DATE_FORMAT,strtotime ($expiringAt));
     }
 
-    protected function createInvoice($userId, $order, $subscription){
+    protected function createInvoice($userId, $order, $subscription, $details){
 
         $user   = User::findOrFail($userId);
 
@@ -205,7 +205,7 @@ class SubscriptionService{
         $file = $path . 'subscription_activated_' . $userId . '.pdf';
 
         $pdf = App::make('dompdf.wrapper');
-        $pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes])
+        $pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes, 'details' => $details])
             //->setPaper('a4', 'portrait')
             ->save($file)
         ;
