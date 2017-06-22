@@ -104,8 +104,7 @@
     the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc')}}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
 </p>
 
-<p align="center">(This
-    is a system generated invoice)</p>
+
 <br>
 
 
