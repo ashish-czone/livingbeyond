@@ -105,10 +105,6 @@
     the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc')}}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
 </p>
 
-
-<br>
-
-
 <div title="footer">
     <div align="center" style="margin-bottom:8px;">
         <a href="{{route('home')}}">www.livingbeyond.in</a></div>
