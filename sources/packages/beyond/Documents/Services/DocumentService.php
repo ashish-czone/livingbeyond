@@ -239,13 +239,13 @@
             $query  = $this->getBaseQuery()
                         ->where('documents.owner_id', '=', $userId);
 
-            $query  =   $query->where(function ($q) {
-                    $q->where('epilogue', '=', 'yes')
-                        ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
-            });
-
-
-            $query  =   $query->orderBy('documents.updated_at','desc');
+                        ->where(function ($q) {
+                                $q->where('epilogue', '=', 'yes')
+                                    ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
+                        })
+                        ->orderBy('documents.updated_at','desc')
+                        ->get()
+            ;
 
 
             return $query;
