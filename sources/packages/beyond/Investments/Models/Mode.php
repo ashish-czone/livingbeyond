@@ -1,6 +1,7 @@
 <?php
     namespace Beyond\Investments\Models;
 
+    use Beyond\Consultants\Models\Consultant;
     use Illuminate\Database\Eloquent\Model;
     use Beyond\Finclosure\Models\FinancialAccount;
 
@@ -17,6 +18,16 @@
 
         public function setConsultantAttribute($value){
             return $this->attributes['consultant']   =   trim($value)=="" ? NULL : $value;
+        }
+
+        public function consultant()
+        {
+            $this->hasOne(Consultant::class, 'consultant_id', 'consultant');
+        }
+
+        public function financial_account()
+        {
+            $this->hasOne(FinancialAccount::class, 'financial_account_id', 'financial_account');
         }
 
     }
