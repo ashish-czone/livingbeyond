@@ -1360,6 +1360,7 @@ $ind=0
     $index=0;
     @endphp
     @foreach ($documents as $document)
+
     <tr>
         <td style="width: 33%;"><div >{{ $index+=1 }}</div></td>
         <td style="width: 34%;">{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}
