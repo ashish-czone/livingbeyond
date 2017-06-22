@@ -20,9 +20,9 @@ class EpilogueController extends FrontendController
         $this->_epilogueService =   $epilogueService;
     }
 
-    public function demo(User $user)
+    public function demo()
     {
-        echo $this->_epilogueService->generateEpilogueOfUser($user->id, 'HTML');
+        echo $this->_epilogueService->generateEpilogueOfUser(\Auth::id(), 'HTML');
         dd();
     }
 
