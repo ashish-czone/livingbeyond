@@ -138,7 +138,7 @@ class PaymentController extends FrontendController
         if(!is_null($order->paymentStatus))
         {
             echo '<h1>Error</h1>';
-            echo 'Invalid reference number: '.$response['MerchantRefNo']. '. <a href="'.route('home').'">Home</a>"';
+            echo 'Invalid reference number: '.$response['MerchantRefNo']. '. <a href="'.route('home').'">Home</a>';
             exit;
         }
 
