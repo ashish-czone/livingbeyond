@@ -386,7 +386,7 @@ $index=0
 @endforeach
 @endif
 <div></div>
-@if (count($investments))
+@if ($investments->isEmpty())
 
 <table name="myfinance" style="width: 100%;">
 <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">My Finance</th></tr></table>
@@ -896,15 +896,10 @@ $ind=0
     @endif
 
     @endif
-
-
-
     <tr>
         <th>Nominee Updated</th>
         <td style="width: 50%;">{{getNomineesString($invest->nominees, 'name')}}</td>
     </tr>
-
-
 
     @foreach($invest->documents as $doc)
     <tr>
@@ -1376,46 +1371,6 @@ $ind=0
     @endforeach
 
 </table>
-
-    <!------------single----->
-    @php
-    $index=0
-    @endphp
-    @foreach ($documents as $document)
-    @if($document->epilogue=='yes' || $document->type==Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments)
-    <table name="doc_<?php echo base64_encode($document->document_id) ?>" style="width: 100%;">
-        <tr>
-            <th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">
-                DOCUMENT #{{ $index+=1 }}
-            </th>
-        </tr>
-    </table>
-    <table style="width: 100%;" id="doc_<?php echo base64_encode($document->document_id) ?>">
-        <tr>
-            <th>Type</th>
-            <td>{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}</td>
-        </tr>
-        <tr>
-            <th>Title</th>
-            <td>@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
-        </tr>
-        <!--<tr>
-            <th>Image</th>
-            <td><?php
-        /*                $meta   =   json_decode($document->meta_data);
-                        if(in_array($meta->extension, $supportedImageTypes)&&$document->thumbnails){ $thumb=json_decode($document->thumbnails, true); */?>
-                    <img width="100" src="{{asset('/storage')}}/{{-- $thumb['SMALL_IMAGE'] --}}" /><?php /*}else{*/?>
-                    <img width="100" src="{{asset('/storage')}}/uploads/pdf_default.png" />
-                <?php /*} */?></td>
-        </tr>-->
-        <tr>
-            <th>Epilogue</th>
-            <td>{{ucfirst($document->epilogue)}}</td>
-        </tr>
-    </table>
-    @endif
-    @endforeach
-    <!------------single----->
 
 @endif
 
