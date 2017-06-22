@@ -12,6 +12,18 @@
             ?>
             <div class="col-md-9">
 
+                    <?php if(session('success')=='0'){
+                        session(['success'=>NULL])
+                        ?>
+                        <div class="validation-errors alert alert-danger" role="alert" transition="fade">
+                            <button type="button" class="close" @click="remove()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <div> @if(!empty(session('message'))) {{ session('message') }}  @endif</div>
+                        </div>
+                    <?php } ?>
+
+
                 <div class="row"><div class="col-md-12">
                         <section class="form-heading">
                             <h4 class="text-center">My Profile</h4>

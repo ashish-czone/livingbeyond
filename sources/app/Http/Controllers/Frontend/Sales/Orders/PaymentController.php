@@ -153,7 +153,8 @@ class PaymentController extends FrontendController
             $order->paymentStatus   =   'FAILED';
             $order->save();
             event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
-            session(['success' => 0]);
+            session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.']);
+            return redirect()->route('myProfile');
         }
 
         //return view('sales.orders.payment_response', compact('response'));
