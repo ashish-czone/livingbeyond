@@ -73,7 +73,7 @@
 <td>
 
             <p>Subscription
-                for ‘The Finclosure’ &amp; ‘Dox-E’ on </font><a href="http://www.livingbeyond.in">www.livingbeyond.in</a>
+                for ‘The Finclosure’ &amp; ‘Dox-E’ on </font><a href="{{ route('home') }}">www.livingbeyond.in</a>
                 for @if(!empty($subscription->duration_type)){{ $subscription->duration.' '.$duration_types[$subscription->duration_type] }}@endif</font></p>
 
 
