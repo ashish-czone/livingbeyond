@@ -46,10 +46,10 @@
         <td>SUBSCRIBER ADDRESS :</td>
         <td>
             <p>!empty($user->address)? {{ $user->address }} : {{ $details['BillingAddress'] }}
-                !empty($user->city) ? {{ ', '.$user->city }} : {{ $details['BillingCity'] }}
-                !empty($user->state) ? {{ ', '.$user->state }} : {{ $details['BillingState'] }}
-                !empty($user->pin) ? {{ ', '.$user->pin }} : {{ $details['BillingPostalCode'] }}
-                !empty($details['BillingCountry'])? {{ $details['BillingCountry'] }}: {{ '' }}
+                !empty($user->city) ? {{ ', '.$user->city }} : {{ ', '.$details['BillingCity'] }}
+                !empty($user->state) ? {{ ', '.$user->state }} : {{ ', '.$details['BillingState'] }}
+                !empty($user->pin) ? {{ ', '.$user->pin }} : {{ ', '.$details['BillingPostalCode'] }}
+                !empty($details['BillingCountry'])? {{ ', '.$details['BillingCountry'] }}: {{ '' }}
             </p>
         </td>
     </tr>
