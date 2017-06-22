@@ -388,7 +388,7 @@ $index=0
 <div></div>
 @if (count($investments))
 
-    {{ $investments }}
+    {{ json_encode($investments) }}
 
 <table name="myfinance" style="width: 100%;">
 <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">My Finance</th></tr></table>
