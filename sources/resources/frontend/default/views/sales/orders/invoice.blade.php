@@ -40,7 +40,7 @@
     </tr>
     <tr>
         <td>SUBSCRIBER NAME :</td>
-        <td>@if(!empty($user->name)){{ $user->name }}@endif</td>
+        <td>!empty($user->name) ? {{ $user->name }} : {{ $details['BillingName']}}</td>
     </tr>
     <tr>
         <td>SUBSCRIBER ADDRESS :</td>
@@ -55,7 +55,7 @@
     </tr>
     <tr>
         <td>CELL NO :</td>
-        <td>@if(!empty($user->mobile)){{ $user->mobile }}@endif</td>
+        <td>!empty($user->mobile){{ $user->mobile }} : {{ $details['BillingPhone'] }}</td>
     </tr>
     </tbody></table>
 <br><br>
