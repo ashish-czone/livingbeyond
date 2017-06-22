@@ -49,7 +49,7 @@
                 {{$details['BillingCity'] }},
                 {{ $details['BillingState'] }},
                 {{ $details['BillingPostalCode'] }},
-                {{ $details['countryFullName'] }}
+                {{ $details['BillingCountry'] }}
             </p>
         </td>
     </tr>
