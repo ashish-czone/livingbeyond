@@ -237,8 +237,7 @@
         public function getDocumentsOfUserForEpilogue($userId){
 
             $query  = $this->getBaseQuery()
-                        ->where('documents.owner_id', '=', $userId);
-
+                        ->where('documents.owner_id', '=', $userId)
                         ->where(function ($q) {
                                 $q->where('epilogue', '=', 'yes')
                                     ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
