@@ -45,12 +45,11 @@
     <tr>
         <td>SUBSCRIBER ADDRESS :</td>
         <td>
-            <p>{{ $details['BillingAddress'] }}
+            {{ $details['BillingAddress'] }}
                 {{$details['BillingCity'] }},
                 {{ $details['BillingState'] }},
                 {{ $details['BillingPostalCode'] }},
                 {{ $details['BillingCountry'] }}
-            </p>
         </td>
     </tr>
     <tr>
@@ -104,10 +103,6 @@
     By subscribing to the above services, you have agreed to be bound by
     the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc')}}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
 </p>
-
-
-<br>
-
 
 <div title="footer">
     <div align="center" style="margin-bottom:8px;">
