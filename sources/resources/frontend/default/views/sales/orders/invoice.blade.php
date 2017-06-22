@@ -5,23 +5,22 @@
         color: #000000;
     }
 
- th{ font-weight: bold; height: 27px;padding: 3px;}
-    td{ border: 1px solid #ddd; height: 27px;padding: 3px; width: 50%;}
+ th{ font-weight: bold; height: 20px;padding: 4px;}
+    td{ border: 1px solid #ddd; height:20px;padding: 4px; width: 50%;}
 
     a{ color: #000000;}
 </style>
 
 
-<p align="center">
+<div align="center" style="margin-top: 0px;">
     <a href="{{ url('/') }}" target="_blank">
-        <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" alt="logo" />
-    </a></p>
+        <img src="<?php echo asset('frontend/images/freeze/logo.png'); ?>" width="200" alt="logo" />
+    </a></div>
 
-
-<p align="center"><u><b>LIVING BEYOND - INVOICE</b></u></font></p>
+<div align="center"><u><b style="font-size:14px;">LIVING BEYOND - INVOICE</b></u></font></div>
 <br>
 <br>
-<table class="table table-bordered table-responsive document transaction-detail">
+<table>
     <tbody><tr>
         <td>INVOICE NO :</td>
         <td>LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif</td>
@@ -59,7 +58,7 @@
     </tr>
     </tbody></table>
 <br><br>
-<table class="table table-bordered table-responsive document transaction-detail" >
+<table>
     <tbody>
     <tr>
         <td><b>INVOICE DESCRIPTION</b></td>
@@ -91,17 +90,8 @@
 
             <p>SUBSCRIPTION
                 EXPIRY DATE – {{date('d/m/Y', strtotime($subscription->expiring_at))}}</p>
-
-
-
-
-
             <p> PMT ID – @if(!empty($order->PaymentID)){{ $order->PaymentID }}@endif
             </p>
-
-
-
-
             <p>PMT MODE – ONLINE</p>
 
 
@@ -118,27 +108,24 @@
     </tbody>
 </table>
 
-
-<br>
-<br>
-
 <p>
     TOTAL AMOUNT – INR @if(!empty($order->amount)){{ $order->amount }}@endif</font></p>
 
-<br>
 <p>Note:
     By subscribing to the above services, you have agreed to be bound by
     the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc')}}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
 </p>
 
 
-<p align="center" style="margin-bottom: 0cm; line-height: 100%">(This
-    is a system generated invoice)</p>
+
 <div title="footer">
-    <p align="center" style="margin-top: 1.17cm; margin-bottom: 0cm; line-height: 100%">
-        <a href="{{route('home')}}">www.livingbeyond.in</a></p>
-    <p align="center" style="margin-bottom: 0cm; line-height: 100%"><a href="mailto:communications@livingbeyond.in">communications@livingbeyond.in</a>
-    </p>
-    <p align="center" style="margin-bottom: 0cm; line-height: 100%">Finacumen
-            Consultants P Ltd, New Delhi / CIN-U74140DL2013PTC255770</p>
+    <div align="center" style="margin-bottom:8px;">
+        <a href="{{route('home')}}">www.livingbeyond.in</a></div>
+    <div align="center" style="margin-bottom:8px;> <a href="mailto:communications@livingbeyond.in">communications@livingbeyond.in</a>
+    </div>
+    <div align="center" style="margin-bottom:8px;">Finacumen
+            Consultants P Ltd, New Delhi / CIN-U74140DL2013PTC255770</div>
 </div>
+
+<p align="center">(This
+    is a system generated invoice)</p>
