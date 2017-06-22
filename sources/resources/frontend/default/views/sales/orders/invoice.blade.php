@@ -70,53 +70,43 @@
        <tr>
     <!--start tr----->
 
-<td>
+           <td style="width: 85%;">
 
             <p>Subscription
-                for ‘The Finclosure’ &amp; ‘Dox-E’ on </font><a href="{{ route('home') }}">www.livingbeyond.in</a>
+                for ‘The Finclosure’ &amp; ‘Dox-E’ on </font><a href="http://www.livingbeyond.in">www.livingbeyond.in</a>
                 for @if(!empty($subscription->duration_type)){{ $subscription->duration.' '.$duration_types[$subscription->duration_type] }}@endif</font></p>
 
+                    <p>ORDER REF NO – @if(!empty($order->order_id)){{ $order->order_id }}@endif </p>
 
+                    <p>SUBSCRIPTION TYPE – @if(!empty($order->description)){{ $order->description }}@endif</p>
 
+                    <p>SUBSCRIPTION EXPIRY DATE – {{date('d/m/Y', strtotime($subscription->expiring_at))}}</p>
 
-            <p>ORDER REF NO – @if(!empty($order->order_id)){{ $order->order_id }}@endif </p>
+                    <p> PMT ID – @if(!empty($order->PaymentID)){{ $order->PaymentID }}@endif</p>
 
+                    <p>PMT MODE – ONLINE</p>
 
+          </td>
 
-            <p>SUBSCRIPTION TYPE – @if(!empty($order->description)){{ $order->description }}@endif</p>
-
-
-
-
-
-            <p>SUBSCRIPTION
-                EXPIRY DATE – {{date('d/m/Y', strtotime($subscription->expiring_at))}}</p>
-            <p> PMT ID – @if(!empty($order->PaymentID)){{ $order->PaymentID }}@endif
-            </p>
-            <p>PMT MODE – ONLINE</p>
-
-
-</td>
-           <td>
-
-
-
-        <p> @if(!empty($order->amount)){{ $order->amount }}@endif</p>
+           <td style="width: 15%;">
+          <p align="center"> @if(!empty($order->amount)){{ $order->amount }}@endif</p>
            </td>
 
        </tr>
 
     </tbody>
 </table>
-
+<br>
 <p>
     TOTAL AMOUNT – INR @if(!empty($order->amount)){{ $order->amount }}@endif</font></p>
 
 <p>Note:
     By subscribing to the above services, you have agreed to be bound by
-    the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc') }}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
+    the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc')}}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
 </p>
 
+
+<br>
 
 
 <div title="footer">
