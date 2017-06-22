@@ -245,7 +245,7 @@
                                         ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
                 }
 
-            $query  =   $query->orderBy('documents.updated_at','desc')
+            $query  =   $query->orderBy('documents.updated_at','desc');
 
                 dd($query->toSql());
 
