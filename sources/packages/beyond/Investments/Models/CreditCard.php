@@ -2,7 +2,7 @@
 namespace Beyond\Investments\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Beyond\Finclosure\Models\BankAccount;
+use Beyond\Finclosure\Models\FinancialAccount;
 
 class CreditCard extends Model
 {
@@ -16,8 +16,8 @@ class CreditCard extends Model
         $this->attributes['issuer_bank'] = trim($value)=="" ? NULL : $value;
     }
 
-    public function bank_account()
+    public function financial_account()
     {
-        return $this->hasOne(BankAccount::class, 'financial_account_id', 'issuer_bank');
+        return $this->hasOne(FinancialAccount::class, 'financial_account_id', 'issuer_bank');
     }
 }

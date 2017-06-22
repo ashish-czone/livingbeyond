@@ -1,6 +1,7 @@
 <?php
     namespace Beyond\Investments\Models;
 
+    use Beyond\Finclosure\Models\FinancialAccount;
     use Illuminate\Database\Eloquent\Model;
     use Beyond\Finclosure\Models\BankAccount;
 
@@ -18,7 +19,7 @@
 
         public function financial_account()
         {
-            return $this->hasOne(BankAccount::class, 'financial_account_id', 'bank_name');
+            return $this->hasOne(FinancialAccount::class, 'financial_account_id', 'bank_name');
         }
 
         public function setBookingDateAttribute($value)

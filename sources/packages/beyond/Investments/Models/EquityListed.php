@@ -1,7 +1,7 @@
 <?php
 namespace Beyond\Investments\Models;
 
-use Beyond\Finclosure\Models\DematAccount;
+use Beyond\Finclosure\Models\FinancialAccount;
 use Illuminate\Database\Eloquent\Model;
 
 class EquityListed extends Model
@@ -16,8 +16,8 @@ class EquityListed extends Model
         $this->attributes['demat_account_number'] = trim($value)=="" ? NULL : $value;
     }
 
-    public function demat_account()
+    public function financial_account()
     {
-        return $this->hasOne(DematAccount::class, 'financial_account_id', 'demat_account_number');
+        return $this->hasOne(FinancialAccount::class, 'financial_account_id', 'demat_account_number');
     }
 }

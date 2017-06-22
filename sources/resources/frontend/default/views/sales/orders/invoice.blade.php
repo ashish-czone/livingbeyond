@@ -5,12 +5,10 @@
         color: #000000;
     }
 
- th{ font-weight: bold; height: 20px;padding: 4px;border: 1px solid #ddd;width: 50%;}
+ th{ font-weight: bold; height: 20px;padding: 4px;}
     td{ border: 1px solid #ddd; height:20px;padding: 4px; width: 50%;}
 
     a{ color: #000000;}
-
-    .sub-invoice{ margin-bottom: 5px;width: 50%;}
 </style>
 
 
@@ -23,8 +21,7 @@
 <br>
 <br>
 <table>
-    <tbody>
-    <tr>
+    <tbody><tr>
         <td>INVOICE NO :</td>
         <td>LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif</td>
     </tr>
@@ -48,30 +45,24 @@
     <tr>
         <td>SUBSCRIBER ADDRESS :</td>
         <td>
-           @if(!empty($user->address)){{ $user->address }}@endif
+            <p>@if(!empty($user->address)){{ $user->address }}@endif
                 @if(!empty($user->city)){{ ', '.$user->city }}@endif
                 @if(!empty($user->state)){{ ', '.$user->state }}@endif
                 @if(!empty($user->pin)){{ ', '.$user->pin }}@endif
+            </p>
         </td>
     </tr>
     <tr>
         <td>CELL NO :</td>
         <td>@if(!empty($user->mobile)){{ $user->mobile }}@endif</td>
     </tr>
-    </tbody>
-</table>
-<br>
-
-<table style="width: 100%;">
+    </tbody></table>
+<br><br>
+<table>
     <tbody>
-
     <tr>
-        <th>
-       INVOICE DESCRIPTION
-        </th>
-        <th>
-       TOTAL AMOUNT (INR)
-        </th>
+        <td><b>INVOICE DESCRIPTION</b></td>
+        <td><b>TOTAL AMOUNT (INR)</b></td>
     </tr>
     <!--end tr--->
 
@@ -80,10 +71,9 @@
 
            <td style="width: 85%;">
 
-                    <p>Subscription
-                        for ‘The Finclosure’ &amp; ‘Dox-E’ on <a href="http://www.livingbeyond.in">www.livingbeyond.in</a>
-                        for @if(!empty($subscription->duration_type)){{ $subscription->duration.' '.$duration_types[$subscription->duration_type] }}@endif
-                    </p>
+            <p>Subscription
+                for ‘The Finclosure’ &amp; ‘Dox-E’ on </font><a href="http://www.livingbeyond.in">www.livingbeyond.in</a>
+                for @if(!empty($subscription->duration_type)){{ $subscription->duration.' '.$duration_types[$subscription->duration_type] }}@endif</font></p>
 
                     <p>ORDER REF NO – @if(!empty($order->order_id)){{ $order->order_id }}@endif </p>
 
@@ -118,6 +108,7 @@
     is a system generated invoice)</p>
 <br>
 
+
 <div title="footer">
     <div align="center" style="margin-bottom:8px;">
         <a href="{{route('home')}}">www.livingbeyond.in</a></div>
@@ -127,3 +118,5 @@
             Consultants P Ltd, New Delhi / CIN-U74140DL2013PTC255770</div>
 </div>
 
+<p align="center">(This
+    is a system generated invoice)</p>
