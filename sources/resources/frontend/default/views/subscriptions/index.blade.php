@@ -93,9 +93,10 @@
                             <div class="form-group">
                                 <label class="control-label col-md-4">Country</label>
                                 <div class="col-md-8">
-                                    <select class="form-control" required name="country">
+                                    <input type="hidden" name="countryFullName" v-bind:value="user.countryFullName">
+                                    <select @change="setCountryFullName" class="form-control" required name="country">
                                         <option value="AFG">Afghanistan</option>
-                                        <option value="ALA">Åland Islands</option>
+                                        <option value="ALA">Aland Islands</option>
                                         <option value="ALB">Albania</option>
                                         <option value="DZA">Algeria</option>
                                         <option value="ASM">American Samoa</option>
@@ -148,7 +149,7 @@
                                         <option value="COD">Congo, the Democratic Republic of the</option>
                                         <option value="COK">Cook Islands</option>
                                         <option value="CRI">Costa Rica</option>
-                                        <option value="CIV">Côte d'Ivoire</option>
+                                        <option value="CIV">Cote d'Ivoire</option>
                                         <option value="HRV">Croatia</option>
                                         <option value="CUB">Cuba</option>
                                         <option value="CUW">Curaçao</option>
