@@ -139,7 +139,7 @@ class SubscriptionService{
 
         $subscription = $this->getSubscriptionById($subscription->subscription_id);
 
-        $file = $this->createInvoice($order->user_id, $order, $subscription);
+        $file = $this->createInvoice($order->user_id, $order, $subscription, $details);
 
         $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
 

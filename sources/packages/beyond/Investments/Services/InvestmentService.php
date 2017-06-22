@@ -332,18 +332,18 @@ WHEN 0 THEN investments_fixed_deposits.other_bank ELSE bank_accounts.name END as
             switch ($type)
             {
                 case 'fixed_deposit':
-                    $result->with('fixed_deposit.bank_account');
+                    $result->with('fixed_deposit.financial_account.bank_account');
                     break;
 
                 case 'recurring_deposit':
-                    $result->with('recurring_deposit.bank_account');
+                    $result->with('recurring_deposit.financial_account.bank_account');
                     break;
                 case 'equity_shares_listed':
-                    $result->with('equity_shares_listed.demat_account');
+                    $result->with('equity_shares_listed.financial_account.demat_account');
                     break;
 
                 case 'credit_card':
-                    $result->with('credit_card.bank_account');
+                    $result->with('credit_card.financial_account.bank_account');
                     break;
 
                 case 'insurance_product':

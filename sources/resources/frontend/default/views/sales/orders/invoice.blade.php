@@ -27,7 +27,7 @@
         <td>LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif</td>
     </tr>
     <tr><td>INVOICE DATE :</td>
-        <td>{{date('d/m/Y', strtotime($subscription->created_at))}}</td>
+        <td>{{date('d/m/Y'], strtotime($subscription->created_at))}}</td>
     </tr>
     <tr>
         <td>SUBSCRIPTION ID :</td>
@@ -46,10 +46,11 @@
     <tr>
         <td>SUBSCRIBER ADDRESS :</td>
         <td>
-            <p>@if(!empty($user->address)){{ $user->address }}@endif
-                @if(!empty($user->city)){{ ', '.$user->city }}@endif
-                @if(!empty($user->state)){{ ', '.$user->state }}@endif
-                @if(!empty($user->pin)){{ ', '.$user->pin }}@endif
+            <p>!empty($user->address)? {{ $user->address }} : {{ $details['BillingAddress'] }}
+                !empty($user->city) ? {{ ', '.$user->city }} : {{ $details['BillingCity'] }}
+                !empty($user->state) ? {{ ', '.$user->state }} : {{ $details['BillingState'] }}
+                !empty($user->pin) ? {{ ', '.$user->pin }} : {{ $details['BillingPostalCode'] }}
+                !empty($details['BillingCountry'])? {{ $details['BillingCountry'] }}: {{ '' }}
             </p>
         </td>
     </tr>

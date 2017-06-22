@@ -18,13 +18,7 @@
 
         public function financial_account()
         {
-            return $this->belongsTo(FinancialAccount::class, 'bank_name');
-            // not in use
-        }
-
-        public function bank_account()
-        {
-            return $this->hasOne(BankAccount::class, 'financial_account_id', 'bank_name');
+            return $this->hasOne(FinancialAccount::class, 'financial_account_id', 'bank_name');
         }
 
 

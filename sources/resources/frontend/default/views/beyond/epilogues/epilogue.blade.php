@@ -430,8 +430,8 @@ $ind=0
     <tr>
         <td style="width: 50%;">Name of the Bank</td>
         <td style="width: 50%;">
-            {{ $invest->fixed_deposit }}
-            {{ $invest->fixed_deposit->bank_name?$invest->fixed_deposit->bank_account:$invest->fixed_deposit['other_bank'] }}</td>
+            {{ $invest->fixed_deposit->bank_name?$invest->fixed_deposit->financial_account->bank_account->name.' - '.$invest->fixed_deposit->financial_account->account_number:$invest->fixed_deposit->other_bank }}
+            </td>
     </tr>
     <tr>
         <td style="width: 50%;">Certificate/ Deposit No.</td>
@@ -669,7 +669,7 @@ $ind=0
 <table style="width: 100%;" >
     <tr>
         <th>Name of the Bank</th>
-        <td>{{ $invest->recurring_deposit->bank_name?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->recurring_deposit->bank_name, 'name', 'account_number'):$invest->recurring_deposit->other_bank }}</td>
+        <td>{{ $invest->recurring_deposit->bank_name?$invest->recurring_deposit->financial_account->bank_account->name.' - '.$invest->recurring_deposit->financial_account->account_number:$invest->recurring_deposit->other_bank }}</td>
     </tr>
     <tr>
         <th>Certificate/Deposit No.</th>
@@ -758,7 +758,7 @@ $ind=0
     <tr>
         <th>Demat Account</th>
         <td style="width: 50%;">
-            {{$invest->equity_shares_listed->demat_account_number?findNReturn($financial_accounts_with_details['demat_account'],'financial_account_id', $invest->equity_shares_listed->demat_account_number, 'depository_participant', 'account_number'):$invest->equity_shares_listed->demat_account_number_other}}
+            {{$invest->equity_shares_listed->demat_account_number?$invest->equity_shares_listed->financial_account->demat_account->depository_participant.' - '. $invest->equity_shares_listed->financial_account->account_number:$invest->equity_shares_listed->demat_account_number_other}}
         </td>
     </tr>
 
@@ -924,7 +924,7 @@ $ind=0
 <table style="width: 100%;" >
     <tr>
         <th>Name of Issuer Bank</th>
-        <td style="width: 50%;">{{$invest->credit_card->issuer_bank?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->credit_card->issuer_bank, 'name', 'account_number'):$invest->credit_card->issuer_other_bank}}</td>
+        <td style="width: 50%;">{{$invest->credit_card->issuer_bank?$invest->credit_card->financial_account->bank_account->name.' - '.$invest->credit_card->financial_account->account_number:$invest->credit_card->issuer_other_bank}}</td>
     </tr>
     <tr>
         <th>Credit Card No.</th>
@@ -1073,8 +1073,15 @@ $ind=0
     </tr>
     <tr>
         <th>Service Provider Personnel</th>
-        <td style="width: 50%;">{{$invest->insurance_product->service_provider_personnel ? findNReturn($consultants,'consultant_id', $invest->insurance_product->service_provider_personnel, 'name') : ''}}
+        @if($invest->insurance_product->service_provider_personnel)
+        <td style="width: 50%;">{{ $invest->insurance_product->consultant->name }}
         </td>
+        @elseif($invest->insurance_product->service_provider_personnel=='0')
+        <td style="width: 50%;">Agent Name:{{ $invest->insurance_product->agent_name }}, Code: {{$invest->insurance_product->agent_code}}, Contact: {{$invest->insurance_product->agent_contact}} {{ $invest->insurance_product->service_provider_personnel }}
+        </td>
+        @else
+        <td style="width: 50%;"></td>
+        @endif
     </tr>
 
 
