@@ -83,20 +83,20 @@ $style = [
                         <table style="{{ $style['email-body_inner'] }}" align="center" width="570" cellpadding="0" cellspacing="0">
                             <tr>
                                 <td style="{{ $fontFamily }} {{ $style['email-body_cell'] }}">
-                                    <p style="margin-bottom: 0cm">HELLO {user_name}</p>
+                                    <p style="margin-bottom: 0cm">HELLO {{$user_name}}</p>
                                     <p style="margin-bottom: 0cm"><br>
                                     </p>
                                     <p style="margin-bottom: 0cm">Thank you for subscribing to LIVING
                                         BEYOND!</p>
                                     <p style="margin-bottom: 0cm"><br>
                                     </p>
-                                    <p style="margin-bottom: 0cm">Your Subscriber ID is {subscriber_id} .</p>
+                                    <p style="margin-bottom: 0cm">Your Subscriber ID is {{$subscriber_id}} .</p>
                                     <p style="margin-bottom: 0cm"><br>
                                     </p>
-                                    <p style="margin-bottom: 0cm">Your subscription period is {duration} {duration_type} and will expire on {subscription_expire}.</p>
+                                    <p style="margin-bottom: 0cm">Your subscription period is {{$duration}} {{$duration_type}} and will expire on {{$subscription_expire}}.</p>
                                     <p style="margin-bottom: 0cm"><br>
                                     </p>
-                                    <p style="margin-bottom: 0cm">Invoice No  {invoice_no} for your
+                                    <p style="margin-bottom: 0cm">Invoice No  {{$invoice_no}} for your
                                         Subscription is attached herewith.</p>
                                     <p style="margin-bottom: 0cm"><br>
                                     </p>
@@ -104,13 +104,13 @@ $style = [
                                         subscriber, you would enjoy access to “The Finclosure” as well
                                         as “Dox-E”, subject to the Terms &amp; Conditions, as accepted
                                         by you during the subscription process. You can visit these Terms
-                                        &amp; Conditions at <span style="background: #ffff00"><a href="{tnc_url}">{tnc_url}</a></span>
+                                        &amp; Conditions at <span style="background: #ffff00"><a href="{{$tnc_url}}">{{$tnc_url}}</a></span>
                                     </p>
                                     <p align="justify" style="margin-bottom: 0cm"><br>
                                     </p>
                                     <p align="justify" style="margin-bottom: 0cm">To utilize your
                                         subscription in the best possible manner, we request you to go
-                                        through the FAQ’s published at <span style="background: #ffff00"><a href="{faq_url}">{faq_url}</a></span> In case you still have any query, you may also
+                                        through the FAQ’s published at <span style="background: #ffff00"><a href="{{$faq_url}}">{{$faq_url}}</a></span> In case you still have any query, you may also
                                         write to us through the Contact Us page on the website.</p>
                                     <p align="justify" style="margin-bottom: 0cm"><br>
                                     </p>
