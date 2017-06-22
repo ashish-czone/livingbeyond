@@ -237,7 +237,7 @@
         public function getDocumentsOfUser($userId, array $fillter){
 
             $query  = $this->getBaseQuery()
-                ->where('documents.owner_id', '=', $userId);
+                        ->where('documents.owner_id', '=', $userId);
 
                 if(!empty($fillter) && isset($fillter['epilogue']))
                 {
@@ -246,7 +246,8 @@
                 }
 
             $query  =   $query->orderBy('documents.updated_at','desc')
-                ->get();
+
+                dd($query->toSql());
 
             return $query;
         }
