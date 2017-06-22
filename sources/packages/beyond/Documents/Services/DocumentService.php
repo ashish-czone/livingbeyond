@@ -247,7 +247,7 @@
 
             $query  =   $query->orderBy('documents.updated_at','desc');
 
-                dd($query->toSql());
+                dd($query->toSql(), $query->getBindings());
 
             return $query;
         }
