@@ -386,11 +386,15 @@ $index=0
 @endforeach
 @endif
 <div></div>
-@if (!empty($investments))
+@if (count($investments))
 
-<table name="myfinance" style="width: 100%;">
-<tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">My Finance</th></tr></table>
+@php $forheading=0; @phpend
 @foreach ($investments as $key=>$investment)
+@if($forheading)
+    @php $forheading=false; @phpend
+    <table name="myfinance" style="width: 100%;">
+        <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">My Finance</th></tr></table>
+    @endif
 
 @if(count($investment))
 <table style="width: 100%;">
