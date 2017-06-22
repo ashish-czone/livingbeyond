@@ -234,23 +234,19 @@
             }
         }
 
-        public function getDocumentsOfUser($userId, array $fillter){
+        public function getDocumentsOfUserForEpilogue($userId){
 
             $query  = $this->getBaseQuery()
                         ->where('documents.owner_id', '=', $userId);
 
-                if(!empty($fillter) && isset($fillter['epilogue']))
-                {
+            $query  =   $query->where(function ($q) {
+                    $q->where('epilogue', '=', 'yes')
+                        ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
+            });
 
-                    $query  =   $query->where(function ($q) use($fillter){
-                        $q->where('epilogue', '=', $fillter['epilogue'])
-                            ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
-                    });
-                }
 
             $query  =   $query->orderBy('documents.updated_at','desc');
 
-                dd($query->toSql(), $query->getBindings());
 
             return $query;
         }

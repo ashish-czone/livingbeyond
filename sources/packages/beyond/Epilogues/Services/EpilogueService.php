@@ -45,7 +45,7 @@ class EpilogueService{
             ->save();
 
 
-        $documents          =   $this->_documentService->getDocumentsOfUser($user->id,['epilogue'=>'yes']);
+        $documents          =   $this->_documentService->getDocumentsOfUserForEpilogue($user->id);
         $supportedImageTypes=   $this->_documentService->getSupportedMediaTypes();
         $documentTypes      =   $this->_documentService->getDocumentTypes();
         $consultants        =   $this->_consultantService->getBSectionByUserId($user->id);
