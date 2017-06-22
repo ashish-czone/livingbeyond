@@ -242,7 +242,7 @@
                 if(!empty($fillter) && isset($fillter['epilogue']))
                 {
                     $query  =   $query->where('epilogue', '=', $fillter['epilogue'])
-                                        ->orWhere('type'. '='. InvestmentService::OnlyForInvestmentDocuments);
+                                        ->orWhere('type', '=', InvestmentService::OnlyForInvestmentDocuments);
                 }
 
             $query  =   $query->orderBy('documents.updated_at','desc')
