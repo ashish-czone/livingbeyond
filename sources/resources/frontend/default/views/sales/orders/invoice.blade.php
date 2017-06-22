@@ -40,22 +40,22 @@
     </tr>
     <tr>
         <td>SUBSCRIBER NAME :</td>
-        <td> {{ !empty($user->name) ? $user->name : $details['BillingName'] }}</td>
+        <td> {{ $details['BillingName'] }}</td>
     </tr>
     <tr>
         <td>SUBSCRIBER ADDRESS :</td>
         <td>
-            <p>{{ !empty($user->address)?$user->address:$details['BillingAddress'] }}
-                {{ !empty($user->city) ? ', '.$user->city : ', '.$details['BillingCity'] }}
-                {{ !empty($user->state) ? ', '.$user->state : ', '.$details['BillingState'] }}
-                {{ !empty($user->pin) ? ', '.$user->pin :  ', '.$details['BillingPostalCode'] }}
-                {{ !empty($details['BillingCountry']) ? ', '.$details['BillingCountry'] : '' }}
+            <p>{{ $details['BillingAddress'] }}
+                {{$details['BillingCity'] }},
+                {{ $details['BillingState'] }},
+                {{ $details['BillingPostalCode'] }},
+                {{ $details['BillingCountry'] : '' }}
             </p>
         </td>
     </tr>
     <tr>
         <td>CELL NO :</td>
-        <td>{{ !empty($user->mobile) ? $user->mobile : $details['BillingPhone'] }}</td>
+        <td>{{ $details['BillingPhone'] }}</td>
     </tr>
     </tbody></table>
 <br><br>
