@@ -45,12 +45,11 @@
     <tr>
         <td>SUBSCRIBER ADDRESS :</td>
         <td>
-            <p>{{ $details['BillingAddress'] }}
+            {{ $details['BillingAddress'] }}
                 {{$details['BillingCity'] }},
                 {{ $details['BillingState'] }},
                 {{ $details['BillingPostalCode'] }},
                 {{ $details['BillingCountry'] }}
-            </p>
         </td>
     </tr>
     <tr>
