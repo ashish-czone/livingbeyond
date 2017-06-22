@@ -37,13 +37,10 @@ class EpilogueController extends FrontendController
     {
         $epilouge   =   Epilogue::where('code', '=', $code)
                                 //->where('processed', '=', 1)
-                                ->first();
-        if($epilouge)
-        {
-            return response()->download($epilouge->path.DIRECTORY_SEPARATOR.$epilouge->filename);
-        }
+                                ->firstOrFail();
+        return response()->download($epilouge->path.DIRECTORY_SEPARATOR.$epilouge->filename);
 
-        //return response()->json(['success'=>0, 'message'=>'Invalid link']);
-        return redirect()->route('home');
+
+
     }
 }
