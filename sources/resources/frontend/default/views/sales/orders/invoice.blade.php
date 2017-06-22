@@ -5,8 +5,8 @@
         color: #000000;
     }
 
- th{ font-weight: bold; height: 35px;padding: 5px;}
-    td{ border: 1px solid #ddd; height: 30px;padding: 5px; width: 50%;}
+ th{ font-weight: bold; height: 27px;padding: 3px;}
+    td{ border: 1px solid #ddd; height: 27px;padding: 3px; width: 50%;}
 
     a{ color: #000000;}
 </style>
