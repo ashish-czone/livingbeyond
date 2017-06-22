@@ -1365,7 +1365,7 @@ $ind=0
     <tr>
         <td style="width: 33%;"><div >{{ $index+=1 }}</div></td>
         <td style="width: 34%;">{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}
-        {{ Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments }}
+        {{ Beyond\Investments\Services\InvestmentService::OnlyForInvestmentDocuments.' -' }}
         </td>
         <td style="width: 33%;">@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
 
