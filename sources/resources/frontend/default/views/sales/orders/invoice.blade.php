@@ -26,7 +26,7 @@
         <td>LB/@if(!empty($order->invoice_no)){{ $order->invoice_no }}@endif</td>
     </tr>
     <tr><td>INVOICE DATE :</td>
-        <td>{{date('d/m/Y'], strtotime($subscription->created_at))}}</td>
+        <td>{{date('d/m/Y', strtotime($subscription->created_at))}}</td>
     </tr>
     <tr>
         <td>SUBSCRIPTION ID :</td>
@@ -40,7 +40,7 @@
     </tr>
     <tr>
         <td>SUBSCRIBER NAME :</td>
-        <td>!empty($user->name) ? {{ $user->name }} : {{ $details['BillingName']}}</td>
+        <td>!empty($user->name) ? {{ $user->name }} : {{ $details['BillingName'] }}</td>
     </tr>
     <tr>
         <td>SUBSCRIBER ADDRESS :</td>
@@ -114,7 +114,7 @@
 
 <p>Note:
     By subscribing to the above services, you have agreed to be bound by
-    the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc')}}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
+    the Terms &amp; Conditions, as specified on <span><a href="{{route('tnc') }}">{{route('tnc')}}</a></span> governing the usage of Living Beyond Services.
 </p>
 
 
