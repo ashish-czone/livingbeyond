@@ -386,7 +386,9 @@ $index=0
 @endforeach
 @endif
 <div></div>
-@if ($investments->isEmpty())
+@if (count($investments))
+
+    {{ $investments }}
 
 <table name="myfinance" style="width: 100%;">
 <tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">My Finance</th></tr></table>
