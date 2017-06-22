@@ -2,6 +2,7 @@
     namespace Beyond\Investments\Models;
 
     use Beyond\Documents\Models\Document;
+    use Beyond\Finclosure\Models\BankAccount;
     use Illuminate\Database\Eloquent\Model;
 
     class Investment extends Model
@@ -25,6 +26,8 @@
         {
             return $this->hasMany('Beyond\Investments\Models\Nominee', 'investment_id');
         }
+
+
 
         public function mode()
         {

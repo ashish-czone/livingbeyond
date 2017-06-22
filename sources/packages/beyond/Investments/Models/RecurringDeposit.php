@@ -2,6 +2,7 @@
     namespace Beyond\Investments\Models;
 
     use Illuminate\Database\Eloquent\Model;
+    use Beyond\Finclosure\Models\BankAccount;
 
     class RecurringDeposit extends Model
     {
@@ -13,6 +14,11 @@
         public function setMaturityDateAttribute($value)
         {
             $this->attributes['maturity_date']  =   trim($value)=="" ? NULL : $value;
+        }
+
+        public function financial_account()
+        {
+            return $this->hasOne(BankAccount::class, 'financial_account_id', 'bank_name');
         }
 
         public function setBookingDateAttribute($value)

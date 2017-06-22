@@ -21,6 +21,7 @@
             return $this->hasMany('Beyond\Finclosure\Models\Nominee', 'financial_account_id');
         }
 
+
         public function joint_account_holders()
         {
             return $this->hasMany('Beyond\Finclosure\Models\JointAccountHolder', 'financial_account_id');

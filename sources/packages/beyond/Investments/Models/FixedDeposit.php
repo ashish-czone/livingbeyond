@@ -1,6 +1,8 @@
 <?php
     namespace Beyond\Investments\Models;
 
+    use Beyond\Finclosure\Models\BankAccount;
+    use Beyond\Finclosure\Models\FinancialAccount;
     use Illuminate\Database\Eloquent\Model;
 
     class FixedDeposit extends Model
@@ -13,6 +15,18 @@
         /*protected $casts = [
             'bank_name' => 'integer',
         ];*/
+
+        public function financial_account()
+        {
+            return $this->belongsTo(FinancialAccount::class, 'bank_name');
+            // not in use
+        }
+
+        public function bank_account()
+        {
+            return $this->hasOne(BankAccount::class, 'financial_account_id', 'bank_name');
+        }
+
 
         public function setMaturityDateAttribute($value)
         {

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Mail;
 use Swift_SmtpTransport;
 use Swift_Mailer;
 use Czone\Sales\Orders\Models\Order;
+use Illuminate\Support\Facades\App;
 
 
 class HomeController extends FrontendController
@@ -24,14 +25,21 @@ class HomeController extends FrontendController
 
     public function invoice()
     {
-
         $subscription=$this->_subscriptionService->getSubscriptionById(90);
         $order = Order::findOrFail(150);
         $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
         $user   =   User::findOrFail(81);
         $params =   ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes];
 
-        return view('sales.orders.invoice', $params);
+        $path = storage_path('app/public'.DIRECTORY_SEPARATOR);
+        $file = $path . 'subscription_activated_' . $user->id . '.pdf';
+
+        $pdf = App::make('dompdf.wrapper');
+        @$pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes])
+            //->setPaper('a4', 'portrait')
+            ->save($file);
+
+        return response()->download($file);
     }
 
     public function index(){

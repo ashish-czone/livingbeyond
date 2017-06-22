@@ -2,6 +2,7 @@
 namespace Beyond\Investments\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Beyond\Finclosure\Models\BankAccount;
 
 class CreditCard extends Model
 {
@@ -13,5 +14,10 @@ class CreditCard extends Model
     public function setIssuerBankAttribute($value)
     {
         $this->attributes['issuer_bank'] = trim($value)=="" ? NULL : $value;
+    }
+
+    public function bank_account()
+    {
+        return $this->hasOne(BankAccount::class, 'financial_account_id', 'issuer_bank');
     }
 }

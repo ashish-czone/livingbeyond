@@ -429,7 +429,9 @@ $ind=0
 <table style="width: 100%;">
     <tr>
         <td style="width: 50%;">Name of the Bank</td>
-        <td style="width: 50%;">{{ $invest->fixed_deposit['bank_name']?findNReturn($financial_accounts_with_details['bank_account'],'financial_account_id', $invest->fixed_deposit['bank_name'], 'name', 'account_number'):$invest->fixed_deposit['other_bank'] }}</td>
+        <td style="width: 50%;">
+            {{ $invest->fixed_deposit }}
+            {{ $invest->fixed_deposit->bank_name?$invest->fixed_deposit->bank_account:$invest->fixed_deposit['other_bank'] }}</td>
     </tr>
     <tr>
         <td style="width: 50%;">Certificate/ Deposit No.</td>

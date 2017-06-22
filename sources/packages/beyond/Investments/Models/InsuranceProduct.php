@@ -1,6 +1,7 @@
 <?php
 namespace Beyond\Investments\Models;
 
+use Beyond\Consultants\Models\Consultant;
 use Illuminate\Database\Eloquent\Model;
 
 class InsuranceProduct extends Model
@@ -18,5 +19,10 @@ class InsuranceProduct extends Model
     public function setServiceProviderPersonnelAttribute($value)
     {
         $this->attributes['service_provider_personnel'] = trim($value)=="" ? NULL : $value;
+    }
+
+    public function consultant()
+    {
+        return $this->hasOne(Consultant::class, 'consultant_id', 'service_provider_personnel');
     }
 }
