@@ -30,6 +30,7 @@ class LoginController extends FrontendController
         $result = $user->login($request);
         if ($result['status'] == 'success'){
 
+            dd(route('logout'), Session::pull('url.intended'));
 
             $redirect_url = route('logout')==Session::pull('url.intended')?route('myProfile'):Session::pull('url.intended', route('myProfile'));
 
@@ -60,6 +61,9 @@ class LoginController extends FrontendController
     {
         session(['avatar' => NULL ]);
         session(['notify' => NULL ]);
+
+        Session::forget('url.intented');
+
         Auth::logout();
         if(defined('CALLED_VIA_API')){
             $redirect_url = route('home');
