@@ -84,13 +84,13 @@ $style = [
                                 <tr>
                                     <td style="{{ $fontFamily }} {{ $style['email-body_cell'] }}">
 
-                                        <p style="margin-bottom: 0cm"><a name="__DdeLink__862_1126426562"></a>
+                                        <p style="{{ $style['paragraph'] }}"><a name="__DdeLink__862_1126426562"></a>
                                             HELLO !</p>
-                                        <p style="margin-bottom: 0cm"><br>
+                                        <p style="{{ $style['paragraph'] }}"><br>
                                         </p>
-                                        <p style="margin-bottom: 0cm">“@if(isset($user_name)){{$user_name}}@endif” has shared the attached
+                                        <p style="{{ $style['paragraph'] }}">“@if(isset($user_name)){{$user_name}}@endif” has shared the attached
                                             file with you through LIVING BEYOND.</p>
-                                        <p style="margin-bottom: 0cm"><br>
+                                        <p style="{{ $style['paragraph'] }}"><br>
                                         </p>
 
                                         <!-- Action Button -->
