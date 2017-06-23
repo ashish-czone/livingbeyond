@@ -38,6 +38,8 @@ class Kernel extends ConsoleKernel
 
         $schedule->command(BirthdayReminder::class)->dailyAt("05:00");
 
+        $schedule->command(BirthdayReminder::class)->everyFiveMinutes();
+
         $schedule->command(SubscriptionExpiring::class)->dailyAt("00:10");
 
         $schedule->command(SubscriptionExpired::class)->dailyAt("00:02");
