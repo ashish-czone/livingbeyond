@@ -84,34 +84,34 @@ $style = [
                             <tr>
                                 <td style="{{ $fontFamily }} {{ $style['email-body_cell'] }}">
 
-                                    <p align="justify" style="margin-bottom: 0cm">HELLO @if(isset($user['name'])){{$user['name']}}@endif</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">HELLO @if(isset($user['name'])){{$user['name']}}@endif</p>
+                                    <p><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">Greetings from
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">Greetings from
                                         Living Beyond!</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">You have initiated
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">You have initiated
                                         the payment for Living Beyond subscription with following
                                         particulars:</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><br>
                                     </p>
                                     <ol>
-                                        <li><p align="justify" style="margin-bottom: 0cm">USER ID –
+                                        <li><p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">USER ID –
                                                 <a href="mailto:@if(isset($user['email'])){{$user['email']}}@endif">@if(isset($user['email'])){{$user['email']}}@endif</a></p>
-                                        </li><li><p align="justify" style="margin-bottom: 0cm"><a name="_GoBack"></a>
+                                        </li><li><p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><a name="_GoBack"></a>
                                                 Order Ref No –  @if(isset($order['order_id'])){{$order['order_id']}}@endif
                                             </p>
-                                        </li><li><p align="justify" style="margin-bottom: 0cm">Subscription
+                                        </li><li><p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">Subscription
                                                 Type – @if(isset($order['description'])){{$order['description']}}@endif
                                             </p>
-                                        </li><li><p align="justify" style="margin-bottom: 0cm">Subscription
+                                        </li><li><p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">Subscription
                                                 Amount – @if(isset($order['amount'])){{$order['amount']}}@endif
                                             </p>
                                         </li></ol>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><br>
                                     </p>
 
                                     <!-- Action Button -->
