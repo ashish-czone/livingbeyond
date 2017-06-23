@@ -119,7 +119,8 @@ Vue.http.interceptors.push(function(request, next) {
             }], 'danger');
         }
         //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  '';
-        document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
+        //document.getElementsByClassName('modal-body')[0] ? document.getElementsByClassName('modal-body')[0].scrollTop=0 :  window.scrollTo(0, 0);
+        window.scrollTo(0, 0);
     });
 });
 

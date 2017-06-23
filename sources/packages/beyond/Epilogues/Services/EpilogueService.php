@@ -123,6 +123,11 @@ class EpilogueService{
         $zip    =   new Zipper();
         $epilogue_title =   str_replace("/", '-', $user->name).'_Epilogue.zip';
         //echo 'Starting to create zip...'.$epilogue_title.' Time:'.date('H:i:s');
+        if(file_exists($path.DIRECTORY_SEPARATOR.$epilogue_title))
+        {
+            unlink($path.DIRECTORY_SEPARATOR.$epilogue_title);
+            //unlink zip file if exists
+        }
         $zip->make($path.DIRECTORY_SEPARATOR.$epilogue_title)->add($file);
 
         foreach ($documents as $doc)
@@ -133,6 +138,7 @@ class EpilogueService{
         $zip->close();
 
         unlink($file);
+        // unlink the epilogue pdf of user
 
 
         $epilogue
