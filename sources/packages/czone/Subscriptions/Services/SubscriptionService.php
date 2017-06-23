@@ -170,10 +170,14 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_TNC_URL    =>  route('tnc'),
             SubscriptionActivatedEvent::DATA_FAQ_URL     =>  route('faq'),
             SubscriptionActivatedEvent::DATA_INVOICE_NO =>  $order->invoice_no
-        ], function($message) use ($user, $order){
+        ], function($message) use ($user, $order, $file){
             $message->to($user->email);
             $message->subject('INVOICE FROM LIVING BEYOND – SUBSCRIPTION CONFIRMATION');
             $message->bcc(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
+            $message->attach($file, [
+                'mime' => 'application/pdf',
+                'name'   => 'invoice.pdf'
+            ]);
         });
 
 
