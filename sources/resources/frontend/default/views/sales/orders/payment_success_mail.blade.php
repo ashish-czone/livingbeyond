@@ -100,7 +100,7 @@ $style = [
                                         Subscription is attached herewith.</p>
                                     <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">As a paid
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">As a paid
                                         subscriber, you would enjoy access to “The Finclosure” as well
                                         as “Dox-E”, subject to the Terms &amp; Conditions, as accepted
                                         by you during the subscription process. You can visit these Terms
