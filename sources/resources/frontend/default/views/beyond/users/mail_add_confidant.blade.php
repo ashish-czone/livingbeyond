@@ -84,31 +84,31 @@ $style = [
                             <tr>
                                 <td style="{{ $fontFamily }} {{ $style['email-body_cell'] }}">
 
-                                    <p align="justify" style="margin-bottom: 0cm"><a name="__DdeLink__882_1126426562"></a><a name="__DdeLink__879_1126426562"></a><a name="__DdeLink__876_1126426562"></a>
+                                    <p style="{{ $style['paragraph'] }}"><a name="__DdeLink__882_1126426562"></a><a name="__DdeLink__879_1126426562"></a><a name="__DdeLink__876_1126426562"></a>
                                         HELLO @if(isset($confidant_name)){{$confidant_name}}@endif</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p style="{{ $style['paragraph'] }}"><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">GREETINGS FROM
+                                    <p style="{{ $style['paragraph'] }}">GREETINGS FROM
                                         LIVING BEYOND!</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p style="{{ $style['paragraph'] }}"><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">@if(isset($user_name)){{$user_name}}@endif is a
+                                    <p style="{{ $style['paragraph'] }}">@if(isset($user_name)){{$user_name}}@endif is a
                                         subscriber of LivingBeyond.in and has trusted you to be his/her
                                         “CONFIDANT”.
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p style="{{ $style['paragraph'] }}"><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">As per the terms of
+                                    <p style="{{ $style['paragraph'] }}">As per the terms of
                                         “@if(isset($user_name)){{$user_name}}@endif’s” subscription, you, as his/her Confidant, may
                                         receive certain critical and confidential information/records as
                                         specified by “@if(isset($user_name)){{$user_name}}@endif” in livingbeyond.in database, at a future
                                         date.</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p style="{{ $style['paragraph'] }}"><br>
                                     </p>
-                                    <p align="justify" style="margin-bottom: 0cm">To know more about
+                                    <p style="{{ $style['paragraph'] }}">To know more about
                                         this, please visit us at <a href="http://www.livingbeyond.in">www.livingbeyond.in</a>
                                         .</p>
-                                    <p align="justify" style="margin-bottom: 0cm"><br>
+                                    <p style="{{ $style['paragraph'] }}"><br>
                                     </p>
 
 
