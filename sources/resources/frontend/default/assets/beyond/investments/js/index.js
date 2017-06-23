@@ -84,7 +84,7 @@ defaultModel = function()
             '',
             physical_account_type
                 :
-                null
+                ''
         }
         ,
 
