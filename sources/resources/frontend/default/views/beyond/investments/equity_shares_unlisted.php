@@ -41,11 +41,11 @@
                     </label>
                     <div class="col-md-9">
                         <label class="radio-inline" for="online">
-                            <input type="radio" value="online" id="online" v-model="model.mode.mode_type">
+                            <input type="radio" value="online" id="online" @click="resetMode" v-model="model.mode.mode_type">
                             Online
                         </label>
                         <label class="radio-inline" for="physical">
-                            <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type">
+                            <input type="radio" value="physical" id="physical" @click="resetMode" v-model="model.mode.mode_type">
                             Physical
                         </label>
                     </div>

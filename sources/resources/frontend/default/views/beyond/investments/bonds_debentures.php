@@ -8,10 +8,10 @@
                 </label>
                 <div class="col-md-9">
                     <label class="radio-inline" for="demat">
-                        <input type="radio" value="online" id="demat" v-model="model.mode.mode_type">Demat
+                        <input @click="resetMode" type="radio" value="online" id="demat" v-model="model.mode.mode_type">Demat
                     </label>
                     <label class="radio-inline" for="physical">
-                        <input type="radio" value="physical" id="physical" v-model="model.mode.mode_type">Physical
+                        <input @click="resetMode" type="radio" value="physical" id="physical" v-model="model.mode.mode_type">Physical
                     </label>
                 </div>
             </div>
