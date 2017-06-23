@@ -73,18 +73,19 @@ defaultModel = function()
         nominees : [{name:''}],
         mode :
         {
-            mode_type: 'online', financial_account
+            physical_account_type
+                :
+                null,
+            mode_type: 'online',
+            financial_account
             :
             null, consultant
             :
             null, stored_other
             :
-            '', online_account_type
+            null, online_account_type
             :
-            '',
-            physical_account_type
-                :
-                ''
+            null,
         }
         ,
 
@@ -182,11 +183,11 @@ Vue.component('investments', {
         resetMode:function()
         {
             var obj = defaultModel();
-            this.model.mode.financial_account       =   obj.mode.financial_account,
-            this.model.mode.consultant              =   obj.mode.consultant,
-            this.model.mode.stored_other            =   obj.mode.stored_other,
-            this.model.mode.online_account_type     =   obj.mode.online_account_type,
-            this.model.mode.physical_account_type   =   obj.mode.physical_account_type
+            this.$set(this.model.mode, 'financial_account', obj.mode.financial_account);
+            this.$set(this.model.mode, 'consultant', obj.mode.consultant);
+            this.$set(this.model.mode, 'stored_other', obj.mode.stored_other);
+            this.$set(this.model.mode, 'online_account_type', obj.mode.online_account_type);
+            this.$set(this.model.mode, 'physical_account_type', obj.mode.physical_account_type);
         },
 
         loadInvestment: function(){

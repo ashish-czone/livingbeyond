@@ -8,10 +8,10 @@
                 </label>
                 <div class="col-md-9">
                     <label class="radio-inline" for="demat">
-                        <input @click="resetMode" type="radio" value="online" id="demat" v-model="model.mode.mode_type">Demat
+                        <input type="radio" value="online" id="demat" @click="resetMode" v-model="model.mode.mode_type">Demat
                     </label>
                     <label class="radio-inline" for="physical">
-                        <input @click="resetMode" type="radio" value="physical" id="physical" v-model="model.mode.mode_type">Physical
+                        <input type="radio" value="physical" id="physical" @click="resetMode" v-model="model.mode.mode_type">Physical
                     </label>
                 </div>
             </div>
@@ -20,7 +20,7 @@
                 <label class="control-label col-md-3" for="nameofthebank">Demat</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.financial_account" id="nameofthebank">
-                        <option  v-bind:value="null">
+                        <option v-bind:value="null">
                             Select Demat
                         </option>
                         <option v-for="demat in demats" v-bind:value="demat.financial_account_id">
@@ -34,7 +34,7 @@
                 <label class="control-label col-md-3" for="stored">Stored At/ With</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.physical_account_type" id="stored">
-                        <option value="">Select</option>
+                        <option v-bind:value="null">Select</option>
                         <option value="financial_account">Locker/Vault</option>
                         <option value="consultant">Service Provider Personnels</option>
                         <option value="stored_other">Other</option>
