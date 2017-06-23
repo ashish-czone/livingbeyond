@@ -34,17 +34,20 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command(NotifyNotLoggedInUsers::class)->daily();
+        //$schedule->command(NotifyNotLoggedInUsers::class)->daily();
+        $schedule->command(NotifyNotLoggedInUsers::class)->everyMinute();
 
-        $schedule->command(BirthdayReminder::class)->dailyAt("05:00");
+        //$schedule->command(BirthdayReminder::class)->dailyAt("05:00");
+        $schedule->command(BirthdayReminder::class)->everyMinute();
 
-        $schedule->command(BirthdayReminder::class)->everyFiveMinutes();
+        //$schedule->command(SubscriptionExpiring::class)->dailyAt("00:10");
+        $schedule->command(SubscriptionExpiring::class)->everyMinute();
 
-        $schedule->command(SubscriptionExpiring::class)->dailyAt("00:10");
+        //$schedule->command(SubscriptionExpired::class)->dailyAt("00:02");
+        $schedule->command(SubscriptionExpired::class)->everyMinute();
 
-        $schedule->command(SubscriptionExpired::class)->dailyAt("00:02");
-
-        $schedule->command(RemoveWatermarksDir::class)->dailyAt("04:00");
+        //$schedule->command(RemoveWatermarksDir::class)->dailyAt("04:00");
+        $schedule->command(RemoveWatermarksDir::class)->everyMinute();
 
     }
 
