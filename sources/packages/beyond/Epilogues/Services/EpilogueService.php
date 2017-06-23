@@ -35,7 +35,7 @@ class EpilogueService{
 
 
 
-    public function generateEpilogueOfUser(int $userId, $format=NULL)
+    public function generateEpilogueOfUser($userId, $format=NULL)
     {
         $user   = User::findOrFail($userId);
         $code   =   $this->_userService->getVerificationCode(['email'=>$user->email]);
