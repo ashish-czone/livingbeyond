@@ -118,6 +118,7 @@ methods: {
                 this.consultants.splice(this.index, 1);
                 this.index = '';
                 this.showModal = false;
+
             }
 
         },function(response){

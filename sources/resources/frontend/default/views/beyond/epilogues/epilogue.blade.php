@@ -284,7 +284,6 @@ $index=0
 @if (count($financial_accounts_with_details['locker']))
 
 <table><tr><th style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Lockers</th></tr></table>
-<table style="width: 100%;"><tr><th colspan="2" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">Lockers</th></tr></table>
 @php
 $index=0
 @endphp
