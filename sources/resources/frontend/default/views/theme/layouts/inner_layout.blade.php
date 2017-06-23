@@ -133,7 +133,7 @@
     // -------------
     window.onclick = function(event) {
         var _this = $(event.target);
-        console.log(_this);
+        //console.log(_this);
         if(_this.closest('.navbar-toggle').length == 0) {
             $('#mob-nav').addClass('in');
         }
