@@ -84,25 +84,25 @@ $style = [
                                 <tr>
                                     <td style="{{ $fontFamily }} {{ $style['email-body_cell'] }}">
 
-                                        <p align="justify" style="margin-bottom: 0cm">HELLO {{$user_name}}</p>
-                                        <p align="justify" style="margin-bottom: 0cm"><br>
+                                        <p style="{{ $style['paragraph'] }}">HELLO {{$user_name}}</p>
+                                        <p style="{{ $style['paragraph'] }}"><br>
                                         </p>
-                                        <p align="justify" style="margin-bottom: 0cm">GREETINGS FROM
+                                        <p style="{{ $style['paragraph'] }}">GREETINGS FROM
                                             LIVING BEYOND!</p>
-                                        <p align="justify" style="margin-bottom: 0cm"><br>
+                                        <p style="{{ $style['paragraph'] }}"><br>
                                         </p>
-                                        <p align="justify" style="margin-bottom: 0cm">You have changed the
+                                        <p style="{{ $style['paragraph'] }}">You have changed the
                                             LOGIN REVISIT INTERVAL for your Living Beyond account to
                                         </p>
-                                        <p align="justify" style="margin-bottom: 0cm"><br>
+                                        <p style="{{ $style['paragraph'] }}"><br>
                                         </p>
-                                        <p align="justify" style="margin-bottom: 0cm">{{$revisit_interval}}
+                                        <p style="{{ $style['paragraph'] }}">{{$revisit_interval}}
                                         </p>
-                                        <p align="justify" style="margin-bottom: 0cm"><br>
+                                        <p style="{{ $style['paragraph'] }}"><br>
                                         </p>
-                                        <p align="justify" style="margin-bottom: 0cm"><br>
+                                        <p style="{{ $style['paragraph'] }}"><br>
                                         </p>
-                                        <p align="justify" style="margin-bottom: 0cm">HAPPY LIVING!</p>
+                                        <p style="{{ $style['paragraph'] }}">HAPPY LIVING!</p>
                                         <br/>
 
                                         <!-- Action Button -->
