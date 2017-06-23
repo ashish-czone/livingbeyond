@@ -75,16 +75,16 @@ defaultModel = function()
         {
             mode_type: 'online', financial_account
             :
-            '0', consultant
+            null, consultant
             :
-            '0', stored_other
+            null, stored_other
             :
             '', online_account_type
             :
             '',
             physical_account_type
                 :
-                ''
+                null
         }
         ,
 

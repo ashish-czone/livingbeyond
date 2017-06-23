@@ -19,7 +19,7 @@
                 <label class="control-label col-md-3" for="name-of-the-bank">Demat</label>
                 <div class="col-md-9">
                     <select class="form-control" v-model="model.mode.financial_account" id="name-of-the-bank">
-                        <option value="0">Select Demat</option>
+                        <option v-bind:value="null">Select Demat</option>
                         <option v-for="demat in demats" v-bind:value="demat.financial_account_id">{{ demat.depository_participant+' - '+demat.account_number }}</option>
                     </select>
                 </div>
