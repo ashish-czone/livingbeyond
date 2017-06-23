@@ -27,6 +27,7 @@ class NotifyNotLoggedInUsers extends Command
     protected $description = 'Notifying not logged in users';
 
     public function handle(){
+
         $currentDate = $this->argument('currentDate') ? $this->argument('currentDate'): date('Y-m-d');
         $yesterdayDate = date('Y-m-d', strtotime('-1 day', strtotime($currentDate)));
         $periods    =   $this->argument('period') ? [$this->argument('period')]: [-3, -1, 1, 7, 14, 15];

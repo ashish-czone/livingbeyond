@@ -34,6 +34,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
+        View::addLocation(resource_path('frontend/default/views/'));
+
         //$schedule->command(NotifyNotLoggedInUsers::class)->daily();
         $schedule->command(NotifyNotLoggedInUsers::class)->everyMinute();
 
