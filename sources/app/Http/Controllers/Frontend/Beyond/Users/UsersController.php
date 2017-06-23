@@ -8,6 +8,8 @@ use Beyond\Users\Models\User;
 use Beyond\Users\Services\UserService;
 use Beyond\Users\Services\ConfidantService;
 use Beyond\Users\Services\ChildrenService;
+use Czone\Core\Authorization\Models\UserRole;
+use Czone\Subscriptions\Models\Subscription;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Beyond\Users\Requests\UserRequest;
@@ -45,6 +47,13 @@ class UsersController extends FrontendController
         $user   =   User::findOrFail(\Auth::id());
         $user->optout   =   1;
         $user->save();
+
+        Subscription::where('user_id', '=', \Auth::id())
+                        ->whereRaw('expiring_at > now()')
+                        ->update(['expiring_at' => date('Y-m-d')]);
+
+        UserRole::where('user_id', $user->id)->delete();
+
         return response()->json(['success'=>1, 'message'=>'YOU HAVE SUCCESFULLY OPTED OUT!']);
     }
 
