@@ -13,7 +13,7 @@ use Czone\Subscriptions\Models\Subscription;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Beyond\Users\Requests\UserRequest;
-
+use Illuminate\Support\Facades\Mail;
 
 
 class UsersController extends FrontendController
@@ -53,6 +53,11 @@ class UsersController extends FrontendController
                         ->update(['expiring_at' => date('Y-m-d')]);
 
         UserRole::where('user_id', $user->id)->delete();
+
+        Mail::send('beyond.users.optout_mail', ['user'=>$user], function($message) use($user){
+            $message->to($user->email);
+            $message->subject("YOU HAVE CLOSED YOUR LIVING BEYOND SUBSCRIPTION");
+        });
 
         return response()->json(['success'=>1, 'message'=>'YOU HAVE SUCCESFULLY OPTED OUT!']);
     }
