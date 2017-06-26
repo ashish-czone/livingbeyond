@@ -32,7 +32,7 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
                 this.toFormData(obj[property], fd, formKey);
             } else { // if it's a string or a File object
                 //if(obj[property] != null){
-                console.log(property);
+                //console.log(property);
                     fd.append(formKey, obj[property] === null? '': obj[property]);
                 //}
 
@@ -113,6 +113,11 @@ Vue.http.interceptors.push(function(request, next) {
 
         } else if(response.ok == false && response.status != 422){
             var error = response.body.error || response.statusText || "An error occurred";
+
+            if(response.status==400)
+            {
+                error = "Access denied. <a href='https://livingbeyond.in/subscribeorrenew'>SUBSCRIBE NOW</a> to gain access"
+            }
 
             this.EventBus.$emit('flashMessage', [{
                 text: error

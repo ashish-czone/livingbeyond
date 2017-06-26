@@ -13,7 +13,7 @@
             <li>The Finclosure
                 <ul class="list-unstyled">
                     <li><a href="<?php echo route('finclosure.index'); ?>">Holding Accounts</a></li>
-                    <li><a href="<?php echo route('consultant.index'); ?>">Service Provider Personnels</a></li>
+                    <li><a href="<?php echo route('consultant.index'); ?>">Service Provider Personnel</a></li>
                     <li><a href="<?php echo route('investments.index'); ?>">My Finances</a></li>
                 </ul>
             </li>
