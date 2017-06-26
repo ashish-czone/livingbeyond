@@ -41,7 +41,6 @@ class NotifyNotLoggedInUsers extends Command
 
                 ->havingRaw("DATE(last_logged_in) < MAX(subscriptions.expiring_at)")
                 ->havingRaw("DATEDIFF('{$yesterdayDate}', DATE_ADD(last_logged_in,INTERVAL users.revisit_interval DAY)) = {$period}")
-                ->whereNotNull('revisit_interval')
                 ->whereNotNull('last_logged_in')
                 // to exclude optout users
                 ->where('optout', '<>', 1)
