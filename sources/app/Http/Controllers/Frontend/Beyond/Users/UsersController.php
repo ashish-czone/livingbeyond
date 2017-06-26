@@ -10,6 +10,7 @@ use Beyond\Users\Services\ConfidantService;
 use Beyond\Users\Services\ChildrenService;
 use Czone\Core\Authorization\Models\UserRole;
 use Czone\Subscriptions\Models\Subscription;
+use Czone\Subscriptions\Services\SubscriptionService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Beyond\Users\Requests\UserRequest;
@@ -21,13 +22,15 @@ class UsersController extends FrontendController
     protected $_userService;
     protected $_confidantService;
     protected $_childrenService;
+    protected $_subscriptionService;
 
-    public function __construct(UserService $userService, ChildrenService $childrenService, ConfidantService $confidantService)
+    public function __construct(UserService $userService, ChildrenService $childrenService, ConfidantService $confidantService, SubscriptionService $subscriptionService)
     {
         parent::__construct();
         $this->_userService = $userService;
         $this->_confidantService = $confidantService;
         $this->_childrenService = $childrenService;
+        $this->_subscriptionService =   $subscriptionService;
     }
 
     public function index(Request $request)
@@ -39,7 +42,8 @@ class UsersController extends FrontendController
 
     public function optout()
     {
-        return view('beyond.users.opt_out');
+        $isActiveSubscriber =   $this->_subscriptionService->isActiveSubscriber(\Auth::id())? 1 : 0 ;
+        return view('beyond.users.opt_out', compact('isActiveSubscriber'));
     }
 
     public function save_optout()
