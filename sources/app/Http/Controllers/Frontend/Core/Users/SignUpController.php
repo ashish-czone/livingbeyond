@@ -181,7 +181,10 @@ class SignUpController extends FrontendController
         ];
         $code = $this->_userService->verifyCode($verificationCode);
         if($code){
-            $user = ['status' => User::STATUS_ACTIVE];
+
+            // set revisit interval to 30 days default
+            $user = ['status' => User::STATUS_ACTIVE, 'revisit_interval'=>30];
+
             $userObj = $this->_userService->updateProfile($code->user_id, $user);
 
             event(new SignUpCompletionEvent($userObj, [

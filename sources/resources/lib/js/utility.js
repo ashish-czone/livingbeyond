@@ -108,16 +108,11 @@ Vue.http.interceptors.push(function(request, next) {
             // IF SUCCESS == 0
 
             this.EventBus.$emit('flashMessage', [{
-                text: response.body.message ?  response.body.message[0] : 'Some thing went wrong'
+                text: response.body.message ?  response.body.message[0] : 'Something went wrong'
             }], 'danger');
 
         } else if(response.ok == false && response.status != 422){
             var error = response.body.error || response.statusText || "An error occurred";
-
-            if(response.status==400)
-            {
-                error = "Access denied. <a href='https://livingbeyond.in/subscribeorrenew'>SUBSCRIBE NOW</a> to gain access"
-            }
 
             this.EventBus.$emit('flashMessage', [{
                 text: error

@@ -19,10 +19,6 @@ Vue.component('userdetails',{
             this.add_confidant();
         }
 
-
-        this.$set(this.user,'revisit_interval', this.user.revisit_interval ? this.user.revisit_interval : 30    );
-
-
         this.$set(this.user,'deliver_info_post_death', this.user.deliver_info_post_death ? this.user.deliver_info_post_death : 'Document_send_via_mail');
 
     },
