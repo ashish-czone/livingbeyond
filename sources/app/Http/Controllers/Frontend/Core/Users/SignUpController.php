@@ -176,7 +176,7 @@ class SignUpController extends FrontendController
             return response()->json($validator->errors());
         }
 
-        $verificationCode['code'] =  $request->input('code');
+        $verificationCode['code'] =  $request['code'];
         $verificationCode['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
 
         $response = $this->_userService->verifyCode($verificationCode);
