@@ -13,7 +13,7 @@ class UserRequest extends FormRequest{
             'revisit_interval'          =>  'required',
             'city'                      =>  'required',
             'state'                     =>  'required',
-            'pin'                       =>  'required|digits:8',
+            'pin'                       =>  'required|digits:6',
             'country'                   =>  'required'
         ];
     }
