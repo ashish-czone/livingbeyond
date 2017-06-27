@@ -85,8 +85,6 @@
                                     <?php
                                             $state  =   old('state')!='' ? old('state') : \Auth::user()->state;
                                     ?>
-
-                                    {{$state}}
                                     <select required class="form-control" name="state">
                                         <option value="" @if ($state=="") {{'selected'}} @endif>Select State</option>
                                         <option value="Andaman and Nicobar Islands" @if ($state=="Andaman and Nicobar Islands") {{'selected'}} @endif>Andaman and Nicobar Islands</option>
