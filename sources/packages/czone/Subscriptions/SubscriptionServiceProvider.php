@@ -2,6 +2,7 @@
 
 namespace Czone\Subscriptions;
 use Czone\Subscriptions\Events\SubscriptionExpiredEvent;
+use Czone\Subscriptions\Listeners\LoginSuccessListener;
 use Czone\Subscriptions\Listeners\SubscriptionExpiredEventListener;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Subscriptions\Models\SubscriptionType;
@@ -46,8 +47,12 @@ class SubscriptionServiceProvider extends ServiceProvider {
 
         Event::listen(SubscriptionExpiredEvent::class, SubscriptionExpiredEventListener::class);
 
+        Event::listen(Login::class, LoginSuccessListener::class);
+
         Gate::policy(Subscription::class, SubscriptionPolicy::class);
         Gate::policy(SubscriptionType::class, SubscriptionTypePolicy::class);
+
+
 
         $this->mergeConfigFrom(
             __DIR__.'/Config/subscription_config.php', 'subscription_config'
