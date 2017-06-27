@@ -11,8 +11,15 @@
 ?>
 <div class="site-branding">
 	<div class="wrap">
-
-		<?php the_custom_logo(); ?>
+		<?php $html = sprintf( '<a href="%1$s" class="custom-logo-link" rel="home" itemprop="url">%2$s</a>',
+			esc_url( "https://www.livingbeyond.in" ),
+			wp_get_attachment_image( $custom_logo_id, 'full', false, array(
+				'class'    => 'custom-logo',
+				'itemprop' => 'logo',
+			) )
+		);
+		echo $html;?>
+		<?php //the_custom_logo(); ?>
 
 		<div class="site-branding-text">
 			<?php if ( is_front_page() ) : ?>
