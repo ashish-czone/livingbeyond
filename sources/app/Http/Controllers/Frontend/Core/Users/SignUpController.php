@@ -118,8 +118,6 @@ class SignUpController extends FrontendController
                                 })
                                 ->first();
 
-            dd($alreadySent);
-
             if(!$alreadySent){
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
 
