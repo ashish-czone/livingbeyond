@@ -182,6 +182,8 @@ class SignUpController extends FrontendController
         $response = $this->_userService->verifyCode($verificationCode);
         // above line finds user details using email verification code
 
+        dd($response);
+
         if($response) {
             $user = $this->_userService->getUserByEmail($response['email']);
 
