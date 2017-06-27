@@ -189,6 +189,8 @@ class UserService{
             $query->where('mobile', '=', $code['mobile']);
         }elseif(isset($code['email'])){
             $query->where('email', '=', $code['email']);
+        }elseif(isset($code['user_id'])){
+            $query->where('user_id', '=', $code['user_id']);
         }
 
         $query

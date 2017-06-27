@@ -126,7 +126,7 @@ class SignUpController extends FrontendController
 
         $message    =  "Please enter the OTP sent to your registered Mobile No here. If your number is registered with DNC Registry, the OTP may not be delivered in some cases. If you haven’t received the OTP, please click here to <a href='".route('user.resendOtp', $code)."'>resend</a> or write to us <a href='".route('contact')."'>here</a> (linked to Contact Us Page";
 
-        return view('core.users.verify_mobile', compact('user', 'message', 'status'));
+        return view('core.users.verify_mobile', compact('user', 'message', 'status', 'code'));
     }
 
     public function resendOtp($code)
@@ -161,9 +161,10 @@ class SignUpController extends FrontendController
         $request = Request::all();
         // code validation
         $validator = \Validator::make($request, [
-            'code' => 'required'
-
-        ], ['code.required' => 'Code is required'
+            'otp' => 'required',
+            'code'  =>  'required'
+        ], ['otp.required' => 'Code is required',
+            'code.required' =>  'Invalid Request'
         ]);
 
         if($validator->fails())
@@ -171,30 +172,47 @@ class SignUpController extends FrontendController
             return response()->json($validator->errors());
         }
 
-        //$userId = $request['id'];
-        $verificationCode = [
-            'code' => $request['code'],
-            'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
-        ];
-        $code = $this->_userService->verifyCode($verificationCode);
-        dd($verificationCode, $code);
-        if($code){
+        $verificationCode['code'] =  $request->input('code');
+        $verificationCode['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
 
-            // set revisit interval to 30 days default
-            $user = ['status' => User::STATUS_ACTIVE, 'revisit_interval'=>30];
+        $response = $this->_userService->verifyCode($verificationCode);
+        // above line finds user details using email verification code
 
-            $userObj = $this->_userService->updateProfile($code->user_id, $user);
+        if($response) {
+            $user = $this->_userService->getUserByEmail($response['email']);
 
-            event(new SignUpCompletionEvent($userObj, [
-                SignUpCompletionEvent::DATA_SUBSCRIPTION_LINK => route('subscriptions.create')
-            ]));
+            if ($user->status == User::STATUS_PENDING) {
 
-            \Auth::loginUsingId($code->user_id, false);
-            $redirectUrl = route('myProfile');
-            $response = ['success' => 1, 'redirectUrl' => $redirectUrl];
+                $verificationCode = [
+                    'code' => $request['otp'],
+                    'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
+                    'user_id'   =>  $user->id
+                ];
+
+                $code = $this->_userService->verifyCode($verificationCode);
+
+                if($code){
+
+                    // set revisit interval to 30 days default
+                    $user = ['status' => User::STATUS_ACTIVE, 'revisit_interval'=>30];
+
+                    $userObj = $this->_userService->updateProfile($code->user_id, $user);
+
+                    event(new SignUpCompletionEvent($userObj, [
+                        SignUpCompletionEvent::DATA_SUBSCRIPTION_LINK => route('subscriptions.create')
+                    ]));
+
+                    \Auth::loginUsingId($code->user_id, false);
+                    $redirectUrl = route('myProfile');
+                    $response = ['success' => 1, 'redirectUrl' => $redirectUrl];
+                }else{
+                    $response = ['success' => 0, 'message' => ['Invalid code.']];
+                }
+            }
         }else{
             $response = ['success' => 0, 'message' => ['Invalid code.']];
         }
+
         return response()->json($response);
     }
 

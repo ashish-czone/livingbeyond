@@ -26,7 +26,7 @@
                                     Please Enter OTP
                                 </label>
                                 <div class="col-md-9">
-                                    <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.code"></div>
+                                    <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.otp"></div>
 
                             </div>
                             <div class="form-group">
@@ -49,6 +49,7 @@
         <otp url="<?php echo route("user.mobileVerification") ?>"
              message="<?php echo isset($message)?$message:''; ?>"
              status="<?php echo isset($status)?$status:NULL; ?>"
+             code="<?php echo isset($code)?$code:NULL ?>"
         >
         </otp>
     </div>
