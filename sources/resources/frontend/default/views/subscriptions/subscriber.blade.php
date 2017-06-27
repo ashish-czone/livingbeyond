@@ -42,27 +42,16 @@
 
                 <tr>
                     <td>
-                        Expiring Date
-                    </td>
-                    <td>
-                        @{{ convertToSiteDateFormat(subscriber.expiring_at) }}
-                    </td>
-                </tr>
 
-                <tr>
-                    <td>
-                        PAN
+                        <?php
+                            $date1 = strtotime(date('d-m-Y'));
+                            $date2 = strtotime($subscriber->expiring_at);
+                            echo $date2-$date1>=0 ? 'Expiring Date' : 'Expired';
+                        ?>
                     </td>
                     <td>
-                        @{{ subscriber.pan }}
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        AADHAAR
-                    </td>
-                    <td>
-                        @{{ subscriber.aadhaar }}
+
+                        @{{ convertToSiteDateFormat(subscriber.expiring_at) }}
                     </td>
                 </tr>
                 <?php if(isset($filesize) && isset($allowed_filesize)){ ?>

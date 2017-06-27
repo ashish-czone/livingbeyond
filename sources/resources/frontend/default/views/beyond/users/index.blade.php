@@ -114,6 +114,7 @@
                                     <div class="col-md-9">
                                         <input class="form-control " placeholder="Address" type="text" v-model.trim="user.address" id="address">
                                     </div>
+
                                 </div>
 
                                 <div class="form-group">
@@ -127,6 +128,17 @@
                                     <div class="col-md-3 finance-top">
                                         <input class="form-control " placeholder="Pin" type="text" v-model.trim="user.pin">
                                     </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-3" for="country">Country</label>
+                                    <div class="col-md-9">
+                                        <select v-model.trim="user.country" id="country" class="form-control" required name="country">
+
+                                            <option value="IND" selected>India</option>
+                                        </select>
+                                    </div>
+
                                 </div>
 
                             </div>

@@ -115,7 +115,7 @@ Vue.component('documents', {
                 this.setCookie('downloadStarted', 0, 300); //Expiration could be anything... As long as we reset the value
                 this.interval   =  setInterval(this.checkDownloadCookie, 25);
                 this.EventBus.$emit('flashMessage', [{
-                    text: 'Loading please wait...'
+                    text: 'Please wait for the download to begin'
                 }], 'warning');
 
                 Vue.nextTick(function () {

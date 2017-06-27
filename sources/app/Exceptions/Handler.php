@@ -4,6 +4,7 @@ namespace App\Exceptions;
 
 
 use Exception;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exception\HttpResponseException;
@@ -82,6 +83,9 @@ class Handler extends ExceptionHandler
             // Default response of 400
             $status = 400;
 
+            if($exception instanceof AuthorizationException){
+                $response['error'] = "Access denied. <a href='".route('subscriptions.createorrenew')."'>SUBSCRIBE NOW</a> to gain access.";
+            }
             // If this exception is an instance of HttpException
             if ($this->isHttpException($exception))
             {

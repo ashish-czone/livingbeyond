@@ -25,7 +25,7 @@
         <h5> <a href="<?php echo route('home'); ?>">www.livingbeyond.in</a> </h5>
     </div>
 
-            <p><b>Disclaimer:</b> This document has been prepared by compiling the particulars updated by the user on   www.livingbeyond.in. "Living Beyond" or it's owners do not take under any responsibility regarding correctness
+            <p><b>Disclaimer:</b> This document has been prepared by compiling the particulars updated by the user on   www.livingbeyond.in. "Living Beyond" or it's owners do not undertake any responsibility regarding correctness
                 and completeness of the information contained herein</p>
             <p><strong>Copyright:</strong> This compilation is a copyright of www.livingbeyond.in</p>
 

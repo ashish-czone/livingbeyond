@@ -21,6 +21,8 @@ Vue.component('userdetails',{
 
         this.$set(this.user,'deliver_info_post_death', this.user.deliver_info_post_death ? this.user.deliver_info_post_death : 'Document_send_via_mail');
 
+        this.$set(this.user, 'country', 'IND');
+
     },
 
     watch: {

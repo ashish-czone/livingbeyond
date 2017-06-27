@@ -70,7 +70,7 @@ if(!function_exists('getNomineesString')) {
     }
 }
 
-$my_finance_mode_physical_type=['financial_account'=>'Locker/Vault', 'consultant'=>'Service Provider Personnels', 'stored_other'=>'Other'];
+$my_finance_mode_physical_type=['financial_account'=>'Locker/Vault', 'consultant'=>'Service Provider Personnel', 'stored_other'=>'Other'];
 
 $my_finance_mode_online_type=["demat_account"=>"Demat Account","mutual_fund"=>"Online Mutual Fund", "bank_account"=>"Bank Account"];
 
@@ -1375,3 +1375,4 @@ $ind=0
 
     <!--------------documents----------------->
 
+    <p style="margin-top: 50px; text-align: center">*****</p>

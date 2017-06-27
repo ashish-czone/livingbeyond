@@ -29,7 +29,7 @@
         <td>{{date('d/m/Y', strtotime($subscription->created_at))}}</td>
     </tr>
     <tr>
-        <td>SUBSCRIPTION ID :</td>
+        <td>SUBSCRIPTION NUMBER :</td>
         <td>@if(!empty($user->subscription_number)){{ $user->subscription_number }}@endif</td>
     </tr>
     <tr>

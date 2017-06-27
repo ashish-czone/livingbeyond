@@ -32,7 +32,7 @@ Vue.prototype.toFormData = function propToFormData(obj, form, namespace) {
                 this.toFormData(obj[property], fd, formKey);
             } else { // if it's a string or a File object
                 //if(obj[property] != null){
-                console.log(property);
+                //console.log(property);
                     fd.append(formKey, obj[property] === null? '': obj[property]);
                 //}
 
@@ -108,7 +108,7 @@ Vue.http.interceptors.push(function(request, next) {
             // IF SUCCESS == 0
 
             this.EventBus.$emit('flashMessage', [{
-                text: response.body.message ?  response.body.message[0] : 'Some thing went wrong'
+                text: response.body.message ?  response.body.message[0] : 'Something went wrong'
             }], 'danger');
 
         } else if(response.ok == false && response.status != 422){

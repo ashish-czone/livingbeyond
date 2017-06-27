@@ -65,7 +65,7 @@ class UsersController extends FrontendController
                 ResetPasswordEmailEvent::DATA_RESET_LINK => route('user.resetPassword', ['code' => $verificationCode->code])
             ]));
 
-            $response = ['success' => 1];
+            $response = ['success' => 1, 'message' => "A Password reset link has been sent to your registered e-mail ID. Please click on the link to reset your password."];
 
         } else {
             if(@$user->status == User::STATUS_PENDING){

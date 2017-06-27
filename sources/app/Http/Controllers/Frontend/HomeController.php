@@ -88,7 +88,7 @@ class HomeController extends FrontendController
             // from is not getting set using above code, gmail sets from itself as per user of a/c.
         });
 
-        return response()->json([   'success'  =>  1, 'message' =>  'Thank You For Your Mail'   ]);
+        return response()->json([   'success'  =>  1, 'message' =>  'Thank You for writing to us!'   ]);
     }
 
 }

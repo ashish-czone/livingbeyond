@@ -127,7 +127,7 @@ class SignUpController extends FrontendController
 
         }
 
-        $message    =   "We have sent an otp on your mobile, if not received yet please click to <a href='".route('user.resendOtp', $code)."'>resend</a>";
+        $message    =  "Please enter the OTP sent to your registered Mobile No here. If your number is registered with DNC Registry, the OTP may not be delivered in some cases. If you haven’t received the OTP, please click here to <a href='".route('user.resendOtp', $code)."'>resend</a> or write to us <a href='".route('contact')."'>here</a> (linked to Contact Us Page";
 
         return view('core.users.verify_mobile', compact('user', 'message', 'status'));
     }
@@ -181,7 +181,10 @@ class SignUpController extends FrontendController
         ];
         $code = $this->_userService->verifyCode($verificationCode);
         if($code){
-            $user = ['status' => User::STATUS_ACTIVE];
+
+            // set revisit interval to 30 days default
+            $user = ['status' => User::STATUS_ACTIVE, 'revisit_interval'=>30];
+
             $userObj = $this->_userService->updateProfile($code->user_id, $user);
 
             event(new SignUpCompletionEvent($userObj, [

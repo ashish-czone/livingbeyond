@@ -135,7 +135,7 @@
         <div class="col-md-9 consult-tabel" id="b_section">
             <div class="holding-account">
                 <div class="col-sm-10 col-md-10">
-                    <h4 class="text-center">Service Provider Personnels</h4>
+                    <h4 class="text-center">Service Provider Personnel</h4>
                 </div>
                 <div class=" col-sm-2 col-md-2 text-center">
                         <button type="button" @click="showPopUp" class="btn btn-default">Add New</button>

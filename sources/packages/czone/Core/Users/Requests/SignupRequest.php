@@ -44,7 +44,7 @@ class SignupRequest extends FormRequest{
             if($user && $user->status=='pending')
             {
                 return [
-                    'email.unique'  =>  "We sent a activation link to this email, please complete the registration so that you can reset password. If you did not receive it please check your junk folder or click <a href='".route('user.resendVerification', ['email'=>$custom['email']])."'>here</a> to resend."
+                    'email.unique'  =>  "We have sent a verification link on your e-mail ID. Please click on the link to complete the registration process. If you haven’t received the mail, please check Junk/Spam folder or click <a href='".route('user.resendVerification', ['email'=>$custom['email']])."'> here</a> to resend."
                 ];
             }
         }
