@@ -22,7 +22,7 @@ class SelectSubscriptionTypeRequest extends FormRequest{
             'address'  =>  'required',
             'city'  =>  'required',
             'state'  =>  'required',
-            'postal_code'  =>  'required',
+            'postal_code'  =>  'required|digits:6',
             'country'  =>  'required|size:3',
             'email'  =>  'required',
             'phone'  =>  'required',
@@ -39,7 +39,6 @@ class SelectSubscriptionTypeRequest extends FormRequest{
         return [
             'tnc.required'  =>  'Please check Terms & Conditions.',
             'subscription_type_id.required' => 'Please select a plan.',
-
             'reference_no.required' =>  'Reff No is required.',
             'amount.required'   =>  'Amount is required.',
             'currency.required' =>  'Currency is required.',
@@ -51,6 +50,7 @@ class SelectSubscriptionTypeRequest extends FormRequest{
             'city.required' =>  'City is required.',
             'state.required' =>  'State is required.',
             'postal_code.required' =>  'Postal Code is required.',
+            'postal_code.digits'    =>  'Postal Code must be six digits long.',
             'country.required' =>  'Country is required.',
             'country.size' =>  'Country\'s ISO Code is required.',
             'email.required' =>  'Email is required.',

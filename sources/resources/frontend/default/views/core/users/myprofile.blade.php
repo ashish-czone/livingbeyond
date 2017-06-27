@@ -120,7 +120,7 @@
                             PAN: {{$beyonduser->pan?$beyonduser->pan:'N/A'}}<br/>
                             AADHAAR: {{$beyonduser->aadhaar?$beyonduser->aadhaar:'N/A'}}<br/>
 
-                            Address: {{$beyonduser->address?$beyonduser->address:'N/A'}}, {{$beyonduser->state?$beyonduser->state:'N/A'}}, {{$beyonduser->city?$beyonduser->city:'N/A'}}, {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
+                            Address: {{$beyonduser->address?$beyonduser->address:'N/A'}}, {{$beyonduser->city?$beyonduser->city:'N/A'}}, {{$beyonduser->state?$beyonduser->state:'N/A'}}, India, {{$beyonduser->pin?$beyonduser->pin:'N/A'}}<br/>
 
                         </td>
                     </tr>

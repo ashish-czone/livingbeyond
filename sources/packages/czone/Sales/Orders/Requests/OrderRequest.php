@@ -8,6 +8,8 @@ class OrderRequest extends FormRequest{
 
     public function rules()
     {
+
+        // this request is not in use please reffer to Czone\Subscriptions\Requests\SelectSubscriptionTypeRequest
         return [
 
             'reference_no'  =>  'required',
@@ -20,7 +22,7 @@ class OrderRequest extends FormRequest{
             'address'  =>  'required',
             'city'  =>  'required',
             'state'  =>  'required',
-            'postal_code'  =>  'required',
+            'postal_code'  =>  'required|digits:6',
             'country'  =>  'required|size:3',
             'email'  =>  'required',
             'phone'  =>  'required',
@@ -46,6 +48,7 @@ class OrderRequest extends FormRequest{
             'city.required' =>  'City is required.',
             'state.required' =>  'State is required.',
             'postal_code.required' =>  'Postal Code is required.',
+            'postal_code.digits'    =>  'Postal Code must be six digits long.',
             'country.required' =>  'Country is required.',
             'country.size' =>  'Country\'s ISO Code is required.',
             'email.required' =>  'Email is required.',
