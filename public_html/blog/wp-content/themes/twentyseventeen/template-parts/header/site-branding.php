@@ -11,7 +11,9 @@
 ?>
 <div class="site-branding">
 	<div class="wrap">
-		<?php $html = sprintf( '<a href="%1$s" class="custom-logo-link" rel="home" itemprop="url">%2$s</a>',
+		<?php
+		$custom_logo_id = get_theme_mod( 'custom_logo' );
+		$html = sprintf( '<a href="%1$s" class="custom-logo-link" rel="home" itemprop="url">%2$s</a>',
 			esc_url( "https://www.livingbeyond.in" ),
 			wp_get_attachment_image( $custom_logo_id, 'full', false, array(
 				'class'    => 'custom-logo',
