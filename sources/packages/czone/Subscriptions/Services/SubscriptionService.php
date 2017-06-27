@@ -28,9 +28,12 @@ class SubscriptionService{
     {
         $result =   $this->getBaseQuery()
                     ->where('subscriptions.user_id', $user_id)
-                    ->where('subscriptions.expiring_at', '>=', date(Subscription::DATE_FORMAT))
-                    ->orderBy('subscriptions.expiring_at', 'desc')
-                    ->first();
+                    //->where('subscriptions.expiring_at', '>=', date(Subscription::DATE_FORMAT))
+                    ->groupBy('subscriptions.user_id')
+                    ->havingRaw('MAX(subscriptions.expiring_at)>=now()')
+                    ->orderBy('subscriptions.expiring_at', 'desc');
+                    //->first();
+        dd($result->toSql(), $result->getBindings());
         return $result;
     }
 
@@ -172,7 +175,7 @@ class SubscriptionService{
             SubscriptionActivatedEvent::DATA_INVOICE_NO =>  $order->invoice_no
         ], function($message) use ($user, $order, $file){
             $message->to($user->email);
-            $message->subject('INVOICE FROM LIVING BEYOND – SUBSCRIPTION CONFIRMATION');
+            $message->subject('ORDER REF NO. '.$order->order_id. ' – SUBSCRIPTION CONFIRMATION');
             $message->bcc(config("subscription_config.invoice.address", 'invoice@livingbeond.in'));
             $message->attach($file, [
                 'mime' => 'application/pdf',
