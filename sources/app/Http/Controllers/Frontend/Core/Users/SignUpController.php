@@ -194,7 +194,7 @@ class SignUpController extends FrontendController
                 ];
 
                 $code = $this->_userService->verifyCode($verificationCode);
-                dd($code);
+                dd('code', $code, $verificationCode);
                 if($code){
 
                     // set revisit interval to 30 days default
