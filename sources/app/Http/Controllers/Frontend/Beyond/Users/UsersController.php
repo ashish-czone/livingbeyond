@@ -54,7 +54,7 @@ class UsersController extends FrontendController
 
         Subscription::where('user_id', '=', \Auth::id())
                         ->whereRaw('expiring_at > now()')
-                        ->update(['expiring_at' => date('Y-m-d')]);
+                        ->update(['expiring_at' => date('Y-m-d H:i:s')]);
 
         UserRole::where('user_id', $user->id)->delete();
 

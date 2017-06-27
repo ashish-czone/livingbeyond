@@ -28,12 +28,10 @@ class SubscriptionService{
     {
         $result =   $this->getBaseQuery()
                     ->where('subscriptions.user_id', $user_id)
-                    //->where('subscriptions.expiring_at', '>=', date(Subscription::DATE_FORMAT))
-                    ->groupBy('subscriptions.user_id')
-                    ->havingRaw('MAX(subscriptions.expiring_at)>=now()')
-                    ->orderBy('subscriptions.expiring_at', 'desc');
-                    //->first();
-        dd($result->toSql(), $result->getBindings());
+                    ->whereRaw('subscriptions.expiring_at >= now()' )
+                    ->orderBy('subscriptions.expiring_at', 'desc')
+                    ->first();
+
         return $result;
     }
 
