@@ -48,6 +48,7 @@ class SignUpController extends FrontendController
 
         $verificationCode = $this->_userService->createVerificationCode($code);
 
+
         event(new SignUpEmailVerificationCodeEvent($user, [
             SignUpEmailVerificationCodeEvent::DATA_VERIFICATION_LINK => route('user.emailVerification', ['code' => $verificationCode->code])
         ]));
@@ -117,8 +118,6 @@ class SignUpController extends FrontendController
                                         ->where('purpose', VerificationCode::SIGN_UP_MOBILE_VERIFICATION);
                                 })
                                 ->first();
-
-            dd($alreadySent);
 
             if(!$alreadySent){
                 $otpCode = $this->_userService->createVerificationCode($otpRequest);
@@ -196,7 +195,7 @@ class SignUpController extends FrontendController
                 ];
 
                 $code = $this->_userService->verifyCode($verificationCode);
-                dd('code', $code, $verificationCode);
+
                 if($code){
 
                     // set revisit interval to 30 days default
