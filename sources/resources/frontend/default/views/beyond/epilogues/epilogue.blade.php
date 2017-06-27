@@ -1350,9 +1350,9 @@ $ind=0
 <table style="width: 100%;">
     <tr><th colspan="3" style="width: 100%; text-align: center; background-color:#F3F3F3; height: 30px;">DOCUMENTS</th></tr>
     <tr>
-        <th style="width: 33%;">S. No.</th>
+        <th style="width: 12%;">S. No.</th>
         <th style="width: 34%;">Type</th>
-        <th style="width: 33%;">Title</th>
+        <th style="width: 54%;">Title</th>
 
     </tr>
     @php
@@ -1361,10 +1361,10 @@ $ind=0
     @foreach ($documents as $document)
 
     <tr>
-        <td style="width: 33%;"><div >{{ $index+=1 }}</div></td>
+        <td style="width: 12%;"><div >{{ $index+=1 }}</div></td>
         <td style="width: 34%;">{{ isset($documentTypes[$document->type]) ? $documentTypes[$document->type] : $investmentsDocType[$document->type] }}
         </td>
-        <td style="width: 33%;">@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
+        <td style="width: 54%;">@php $path =   explode(DIRECTORY_SEPARATOR, $document->media->file_path) @endphp {{$path[1]}}</td>
 
     </tr>
     @endforeach
