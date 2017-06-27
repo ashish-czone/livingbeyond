@@ -124,7 +124,7 @@ class SignUpController extends FrontendController
 
         }
 
-        $message    =  "Please enter the OTP sent to your registered Mobile No here. If your number is registered with DNC Registry, the OTP may not be delivered in some cases. If you haven’t received the OTP, please click here to <a href='".route('user.resendOtp', $code)."'>resend</a> or write to us <a href='".route('contact')."'>here</a> (linked to Contact Us Page";
+        $message    =  "Please enter the OTP sent to your registered Mobile No here. If your number is registered with DNC Registry, the OTP may not be delivered in some cases. If you haven’t received the OTP, please click here to <a href='".route('user.resendOtp', $code)."'>resend</a> or write to us <a href='".route('contact')."'>here</a>";
 
         return view('core.users.verify_mobile', compact('user', 'message', 'status', 'code'));
     }

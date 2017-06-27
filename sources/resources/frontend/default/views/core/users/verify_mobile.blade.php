@@ -26,7 +26,7 @@
                                     Please Enter OTP
                                 </label>
                                 <div class="col-md-9">
-                                    <input class="form-control" maxlength="100" name="code" placeholder="OTP *" type="text" v-model="user.otp"></div>
+                                    <input class="form-control" maxlength="100" name="otp" placeholder="OTP *" type="text" v-model="user.otp"></div>
 
                             </div>
                             <div class="form-group">
