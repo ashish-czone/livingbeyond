@@ -29,9 +29,8 @@ class SubscriptionService{
         $result =   $this->getBaseQuery()
                     ->where('subscriptions.user_id', $user_id)
                     ->whereRaw('subscriptions.expiring_at >= now()' )
-                    ->orderBy('subscriptions.expiring_at', 'desc');
-                    //->first();
-        dd($result->toSql(), $result->getBindings());
+                    ->orderBy('subscriptions.expiring_at', 'desc')
+                    ->first();
 
         return $result;
     }
