@@ -88,9 +88,6 @@ class SignUpController extends FrontendController
     }
 
     public function verifyEmail($code){
-
-        $message    =   '';
-
         $verificationCode['code'] = $code;
         $verificationCode['purpose'] = VerificationCode::SIGN_UP_EMAIL_VERIFICATION;
 
@@ -180,6 +177,7 @@ class SignUpController extends FrontendController
             'purpose' => VerificationCode::SIGN_UP_MOBILE_VERIFICATION,
         ];
         $code = $this->_userService->verifyCode($verificationCode);
+        dd($verificationCode, $code);
         if($code){
 
             // set revisit interval to 30 days default
