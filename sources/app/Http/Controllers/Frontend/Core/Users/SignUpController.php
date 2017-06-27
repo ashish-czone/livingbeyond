@@ -182,8 +182,6 @@ class SignUpController extends FrontendController
         $response = $this->_userService->verifyCode($verificationCode);
         // above line finds user details using email verification code
 
-        dd($response);
-
         if($response) {
             $user = $this->_userService->getUserByEmail($response['email']);
 
@@ -196,7 +194,7 @@ class SignUpController extends FrontendController
                 ];
 
                 $code = $this->_userService->verifyCode($verificationCode);
-
+                dd($code);
                 if($code){
 
                     // set revisit interval to 30 days default
