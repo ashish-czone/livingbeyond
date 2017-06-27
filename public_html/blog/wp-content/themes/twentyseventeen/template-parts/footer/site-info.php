@@ -10,5 +10,6 @@
 
 ?>
 <div class="site-info">
-	<a href="<?php echo esc_url( __( 'https://wordpress.org/', 'twentyseventeen' ) ); ?>"><?php printf( __( 'Proudly powered by %s', 'twentyseventeen' ), 'WordPress' ); ?></a>
+	<div>© 2017 - Owned & maintained by FINACUMEN CONSULTANTS PVT LTD</div>
+	<a href="<?php echo esc_url( __( 'http://www.czonetechnologies.com/', 'Czone Technologies' ) ); ?>">Developed By Czone Technologies</a>
 </div><!-- .site-info -->
