@@ -83,7 +83,7 @@
                                 <div class="col-md-8">
 
                                     <select required class="form-control" name="state"  v-bind:value="user.state">
-                                        <option value="">Select State</option>
+                                        <option v-bind:value="null">Select State</option>
                                         <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
                                         <option value="Andhra Pradesh">Andhra Pradesh</option>
                                         <option value="Arunachal Pradesh">Arunachal Pradesh</option>
@@ -131,8 +131,7 @@
                             <div class="form-group">
                                 <label class="control-label col-md-4">Country</label>
                                 <div class="col-md-8">
-                                    <input type="hidden" name="countryFullName" v-bind:value="user.countryFullName">
-                                    <select @change="setCountryFullName" class="form-control" required name="country">
+                                    <select class="form-control" required name="country">
                                         <option value="IND" selected>India</option>
                                     </select>
                                 </div>
@@ -169,7 +168,6 @@
                       url='<?php echo route("payment.postForm") ?>'
                       :subscription-types='<?php echo $subscriptionTypes ?>'
         >
-
         </subscription>
 
     </div>
