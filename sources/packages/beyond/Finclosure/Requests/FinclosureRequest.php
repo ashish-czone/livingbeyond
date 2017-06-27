@@ -6,8 +6,12 @@
 
     class FinclosureRequest extends FormRequest
     {
+
+        private $_request;
+
         public function rules(Request $request)
         {
+            $this->_request = $request;
             switch($request->input('type'))
             {
                 case 'bank_account':
@@ -56,7 +60,7 @@
                 'bank_account.address.required'   => 'Address is required.',
                 'bank_account.contact.required'   => 'Contact is required.',
                 'bank_account.email.required'     =>  'Email is required.',
-                'account_number.required' => 'Account/Locker number is required.',
+                'account_number.required' => strcmp($this->_request->input('type'),'mutual_fund')==0?'Account/Folio number is required.':'Account/Locker number is required.',
                 'account_number.min'    =>  'Account number must be 8 or more character long.',
                 'account_number.numeric'    =>  'Account number must be numeric.',
                 'holder_name.required'   => 'Holder name is required.',
