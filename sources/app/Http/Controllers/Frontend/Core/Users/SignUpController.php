@@ -110,8 +110,12 @@ class SignUpController extends FrontendController
 
             $alreadySent    =   VerificationCode::select('*')
                                 ->where('user_id', $user->id)
-                                ->where('mobile', $user->mobile)
-                                ->where('purpose', VerificationCode::SIGN_UP_MOBILE_VERIFICATION)
+                                //->where('mobile', $user->mobile)
+                                //->where('purpose', VerificationCode::SIGN_UP_MOBILE_VERIFICATION)
+                                ->where(function($query) use($user){
+                                    $query->where('mobile', $user->mobile)
+                                        ->where('purpose', VerificationCode::SIGN_UP_MOBILE_VERIFICATION);
+                                })
                                 ->first();
 
             if(!$alreadySent){
