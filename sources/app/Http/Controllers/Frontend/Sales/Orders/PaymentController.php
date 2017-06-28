@@ -80,7 +80,7 @@ class PaymentController extends FrontendController
 
     public function confirmation(array $response){
 
-        return view('sales.orders.payment_confirmation', $response);
+        return view('sales.orders.payment_confirmation');
     }
 
     public function payment(){
