@@ -34,6 +34,6 @@
             @endif
         </tr>
     </table>
-    @php $payment=session(['payment'=>NULL]); @endphp
+
 </div>
 @stop
