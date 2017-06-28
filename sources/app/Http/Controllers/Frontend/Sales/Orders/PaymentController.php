@@ -78,8 +78,8 @@ class PaymentController extends FrontendController
         return view('sales.orders.payment_response');
     }
 
-    public function confirmation(){
-        return view('sales.orders.payment_confirmation');
+    public function confirmation(array $response){
+        return view('sales.orders.payment_confirmation', $response);
     }
 
     public function payment(){
@@ -156,13 +156,11 @@ class PaymentController extends FrontendController
             //event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
 
             session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.']);
-            return redirect()->route('myProfile');
+            //return redirect()->route('myProfile');
         }
 
-        //return view('sales.orders.payment_response', compact('response'));
-
-        return redirect()->route('user.index');
-        //return view('beyond.users.index', compact('response', 'user', 'revisitIntervals'));
+        //return redirect()->route('user.index');
+        return redirect()->route('payment.confirmation', ['response'=>$response]);
     }
 
 }
