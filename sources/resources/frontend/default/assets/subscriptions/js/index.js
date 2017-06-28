@@ -7,16 +7,6 @@ Vue.component('subscription',{
             errors: {},
             validationErrors: {},
             user: this.usr,
-            subscription_request:{
-                subscription_id:-1,
-
-                phone: $this.user.mobile,
-                postal_code:this.user.pin,
-                account_id:  24723,
-                currency: 'INR',
-                mode: 'LIVE',
-                channel: 10
-            }
         }
     },
     created: function(){
