@@ -103,8 +103,8 @@
                                         <option value="Himachal Pradesh" @if ($state=="Himachal Pradesh") {{'selected'}} @endif>Himachal Pradesh</option>
                                         <option value="Jammu and Kashmir" @if ($state=="Jammu and Kashmir") {{'selected'}} @endif>Jammu and Kashmir</option>
                                         <option value="Jharkhand" @if ($state=="Jharkhand") {{'selected'}} @endif>Jharkhand</option>
-                                        <option value="Karnataka" @if ($state=="Kerala") {{'selected'}} @endif>Karnataka</option>
-                                        <option value="Kerala" @if ($state=="") {{'selected'}} @endif>Kerala</option>
+                                        <option value="Karnataka" @if ($state=="Karnataka") {{'selected'}} @endif>Karnataka</option>
+                                        <option value="Kerala" @if ($state=="Kerala") {{'selected'}} @endif>Kerala</option>
                                         <option value="Lakshadweep" @if ($state=="Lakshadweep") {{'selected'}} @endif>Lakshadweep</option>
                                         <option value="Madhya Pradesh" @if ($state=="Madhya Pradesh") {{'selected'}} @endif>Madhya Pradesh</option>
                                         <option value="Maharashtra" @if ($state=="Maharashtra") {{'selected'}} @endif>Maharashtra</option>
