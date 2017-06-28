@@ -2,7 +2,7 @@
 @section('content')
 <H1>this is confirmation</H1>
 @php $payment=session('payment'); @endphp
-<table class="table table-bordered table-responsive document">
+<table style="margin-top: 30px" class="table table-bordered table-responsive document">
     <tr>
         <th>Transaction ID</th>
         <td>{{ $payment['TransactionID'] }}
