@@ -1,6 +1,6 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
-<div class="row">
+<div class="row" style="margin: 0 auto;width: 70%;">
     @php $payment=session('payment'); @endphp
     <table style="margin-top: 170px" class="table table-bordered table-responsive document">
         <tr>
