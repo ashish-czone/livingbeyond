@@ -90,7 +90,7 @@ $style = [
                                         BEYOND!</p>
                                     <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><br>
                                     </p>
-                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">Your Subscriber ID is {{$subscriber_id}} .</p>
+                                    <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">Your Subscriber Number is {{$subscriber_id}} .</p>
                                     <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm"><br>
                                     </p>
                                     <p align="justify" style="font-family:Avenir,Helvetica,sans-serif;box-sizing:border-box;color:#74787e;font-size:16px;line-height:1.5em;margin-top:0;text-align:left;margin-bottom:0cm">Your subscription period is {{$duration}} {{$duration_type}} and will expire on {{$subscription_expire}}.</p>
