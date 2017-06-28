@@ -2,6 +2,8 @@
 @section('content')
 <div class="row" style="margin: 0 auto;width: 70%;">
     @php $payment=session('payment'); @endphp
+    @if(!empty($payment))
+    @php $payment=session(['payment'=>NULL]); @endphp
     <section id="login">
         <table style="margin-top: 170px" class="table table-bordered table-responsive document">
             <tr>
@@ -35,6 +37,16 @@
                 @endif
             </tr>
         </table>
+
     </section>
+    @else
+    @section('script')
+    <script>
+
+        window.location.href="{{route('myProfile')}}"
+    </script>
+
+    @endsection
+    @endif
 </div>
 @stop
