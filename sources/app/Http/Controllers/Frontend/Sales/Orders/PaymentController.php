@@ -160,6 +160,8 @@ class PaymentController extends FrontendController
             //return redirect()->route('myProfile');
         }
 
+        echo 'call confirmation';
+
         //return redirect()->route('user.index');
         $this->confirmation(['response'=>$response]);
     }
