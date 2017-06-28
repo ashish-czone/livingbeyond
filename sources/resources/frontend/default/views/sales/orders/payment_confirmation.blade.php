@@ -20,6 +20,19 @@
             {{ $payment['ResponseMessage'] }}
         </td>
     </tr>
+
+    <tr>
+        <th></th>
+        @if($payment['paymentStatus']=='SUCCESS')
+        <td>
+            <a href="{{route('user.index')}}" class="btn btn-default">OK</a>
+        </td>
+        @else
+        <td>
+            <a href="{{route('myProfile')}}" class="btn btn-default">My Profile</a>
+        </td>
+        @endif
+    </tr>
 </table>
 @php $payment=session(['payment'=>NULL]); @endphp
 @stop
