@@ -78,9 +78,9 @@ class PaymentController extends FrontendController
         return view('sales.orders.payment_response');
     }
 
-    public function confirmation(array $response){
+    public function confirmation(){
 
-        return view('sales.orders.payment_confirmation', compact('response'));
+        return view('sales.orders.payment_confirmation');
     }
 
     public function payment(){
@@ -148,7 +148,7 @@ class PaymentController extends FrontendController
         {
             //$request = Request::all();
             $this->_subscriptionService->activateSubscription($order->order_id, \Auth::user(), $response);
-            session(['success' => 1]);
+            session(['success' => 1, 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage']]]);
 
         }else{
             $order->paymentStatus   =   'FAILED';
@@ -156,14 +156,11 @@ class PaymentController extends FrontendController
 
             //event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
 
-            session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.']);
+            session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.', 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage']]]);
             //return redirect()->route('myProfile');
         }
 
-        echo 'call confirmation';
-
-        //return redirect()->route('user.index');
-        $this->confirmation(['response'=>$response]);
+        return redirect()->route('payment.confirmation');
     }
 
 }
