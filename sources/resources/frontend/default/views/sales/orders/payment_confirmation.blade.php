@@ -2,21 +2,21 @@
 @section('content')
 <div class="row">
     @php $payment=session('payment'); @endphp
-    <table style="margin-top: 30px" class="table table-bordered table-responsive document">
+    <table style="margin-top: 170px" class="table table-bordered table-responsive document">
         <tr>
             <th>Transaction ID</th>
-            <td>{{ $payment['TransactionID'] }}
+            <td data-title="Transaction ID" class="vert-align">{{ $payment['TransactionID'] }}
             </td>
         </tr>
 
         <tr>
             <th>Payment Status</th>
-            <td>{{ $payment['paymentStatus'] }}
+            <td data-title="Payment Status" class="vert-align">{{ $payment['paymentStatus'] }}
             </td>
         </tr>
         <tr>
             <th>Response Message</th>
-            <td>
+            <td data-title="Response Message" class="vert-align">
                 {{ $payment['ResponseMessage'] }}
             </td>
         </tr>
