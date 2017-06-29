@@ -46,7 +46,7 @@
                             </div>
                         </fieldset>
 
-                            <div v-else="" class="col-md-12 text-center password-reset">@{{message}}</div>
+                            <div v-else="" class="col-md-12 text-center password-reset" v-html="message"></div>
 
                     </form>
                 </div>
