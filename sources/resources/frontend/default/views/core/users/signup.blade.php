@@ -87,7 +87,9 @@
 <section id="login">
     <div class="container" id="signup-container">
             <signup url="<?php echo route("registration.store") ?>"
-                login_url="<?php echo route('login') ?>">
+                    resend-verification-url="<?php echo route('user.resendVerification', 'EMAIL') ?>"
+            >
+
             </signup>
     </div>
 </section>
