@@ -164,7 +164,7 @@ class SignUpController extends FrontendController
         $validator = \Validator::make($request, [
             'otp' => 'required',
             'code'  =>  'required'
-        ], ['otp.required' => 'Code is required',
+        ], ['otp.required' => 'OTP is required',
             'code.required' =>  'Invalid Request'
         ]);
 
