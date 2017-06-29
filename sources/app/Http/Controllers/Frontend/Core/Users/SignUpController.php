@@ -170,7 +170,7 @@ class SignUpController extends FrontendController
 
         if($validator->fails())
         {
-            return response()->json($validator->errors());
+            return response()->json($validator->errors(), 422);
         }
 
         $verificationCode['code'] =  $request['code'];
