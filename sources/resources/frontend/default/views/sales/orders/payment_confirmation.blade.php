@@ -5,25 +5,25 @@
     @if(!empty($payment))
     @php session(['payment'=>NULL]); @endphp
     <section id="login">
-        <table style="margin-top: 170px" class="table table-bordered table-responsive document">
+        <table style="margin-top: 170px" class="table table-bordered table-responsive my-profile-table">
             <tr>
                 <th>Transaction ID</th>
-                <td data-title="Transaction ID" class="vert-align">{{ $payment['TransactionID'] }}
+                <td>{{ $payment['TransactionID'] }}
                 </td>
             </tr>
             <tr>
                 <th>Payment Status</th>
-                <td data-title="Payment Status" class="vert-align">{{ $payment['paymentStatus'] }}
+                <td>{{ $payment['paymentStatus'] }}
                 </td>
             </tr>
             <tr>
                 <th>Amount</th>
-                <td data-title="Amount" class="vert-align">{{ $payment['Amount'] }}
+                <td>{{ $payment['Amount'] }}
                 </td>
             </tr>
             <tr>
                 <th>Response Message</th>
-                <td data-title="Response Message" class="vert-align">
+                <td>
                     {{ $payment['ResponseMessage'] }}
                 </td>
             </tr>
