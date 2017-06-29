@@ -128,7 +128,7 @@
             <div class="row">
                 <div class="col-md-4 col-sm-4 scrollpoint sp-effect1">
                     <div class="media text-right feature">
-                        <a class="pull-right">
+                        <a href="{{route('faq')}}#the_epilogue" class="pull-right">
                             <i class="fa fa-cogs fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -154,7 +154,7 @@
                         </div>
                     </div>
                     <div class="media text-right feature">
-                        <a class="pull-right">
+                        <a href="{{route('faq')}}" class="pull-right">
                             <i class="fa fa-comment fa-2x"></i>
                         </a>
                         <div class="media-body">
@@ -223,7 +223,7 @@
                         </div>
                     </div>-->
                     <div class="media feature">
-                        <a class="pull-left">
+                        <a href="{{route('faq')}}#much_more" class="pull-left">
                             <i class="fa fa-plus fa-2x"></i>
                         </a>
                         <div class="media-body">

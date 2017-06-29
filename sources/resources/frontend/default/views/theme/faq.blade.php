@@ -60,7 +60,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="panel panel-default">
+                        <div id="much_more" class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
                                     <a class="accordion-toggle"><strong>Q.</strong> How secure are the user records/database and other personal info maintained on LivingBeyond?</a>
@@ -232,7 +232,7 @@
                             </div>
                         </div>
 
-                        <div class="panel panel-default">
+                        <div id="the_epilogue" class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
                                     <a class="accordion-toggle"><strong>Q.</strong> How will the information be delivered to the Confidants?</a>
