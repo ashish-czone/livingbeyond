@@ -111,6 +111,9 @@ $style = [
                                     <p style="{{ $style['paragraph'] }}"><br>
                                     </p>
 
+                                    <p style="{{ $style['paragraph'] }}">Or you may paste the above link in your web browser and proceed
+                                    </p>
+
 
 
                                     <!-- Action Button -->

@@ -38,24 +38,22 @@
 <?php
 
 $date_format    =   'd/m/Y';
-if(!function_exists('findNReturn'))
-{
-    function findNReturn($findIn,$key,$val,$need_val1='', $need_val2='')
+if(!function_exists('findNReturn')) {
+    function findNReturn($findIn, $key, $val)
     {
-        if(!empty($findIn))
-        {
-            foreach($findIn as $find)
-            {
-                if($find[$key]==$val)
-                {
-                    return !empty($need_val2)?$find[$need_val1].' - '.$find[$need_val2]:$find[$need_val1] ;
+        if (!empty($findIn)) {
+            foreach ($findIn as $find) {
+                if ($find[$key] == $val) {
+
+                    return $find;
                 }
             }
         }
-
         return '';
     }
 }
+
+
 
 if(!function_exists('getNomineesString')) {
     function getNomineesString($nominees, $key)
@@ -472,12 +470,20 @@ $ind=0
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <td style="width: 50%;">Details</td>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account'], 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account']); if(!empty($variable)){ echo $variable->locker->bank_locker_agency.' - '.$variable->account_number; } else{echo '';} ?></td>
     </tr>
     @elseif($invest->mode['physical_account_type']=='consultant')
     <tr>
         <td style="width: 50%;">Details</td>
-        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name');
+                    if(!empty($variable))
+                    {
+                        echo $variable->name;
+                    }else{
+                        echo '';
+                    }
+            ?>
+            </td>
     </tr>
     @elseif($invest->mode['physical_account_type']=='stored_other')
     <tr>
@@ -518,12 +524,19 @@ $ind=0
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account']); if(!empty($variable)){ echo $variable->locker->bank_locker_agency.' - '.$variable->account_number; } else{echo '';} ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name');
+            if(!empty($variable))
+            {
+                echo $variable->name;
+            }else{
+                echo '';
+            }
+            ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
@@ -592,7 +605,14 @@ $ind=0
     @if($invest->mode['mode_type']=='online')
     <tr>
         <th>Demat</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['demat_account'],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account);
+            if(!empty($variable))
+            {
+                echo $variable->demat_account->depository_participant.' - '.$variable->account_number;
+            }else{
+                echo '';
+            }
+            ?></td>
     </tr>
     @endif
     @if($invest->mode['mode_type']=='physical')
@@ -603,12 +623,19 @@ $ind=0
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account']); if(!empty($variable)){ echo $variable->locker->bank_locker_agency.' - '.$variable->account_number; } else{echo '';} ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name');
+            if(!empty($variable))
+            {
+                echo $variable->name;
+            }else{
+                echo '';
+            }
+            ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
@@ -713,12 +740,19 @@ $ind=0
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td><?php $variable = findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account']); if(!empty($variable)){ echo $variable->locker->bank_locker_agency.' - '.$variable->account_number; } else{echo '';} ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td>{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td><?php $variable = findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name');
+            if(!empty($variable))
+            {
+                echo $variable->name;
+            }else{
+                echo '';
+            }
+            ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
@@ -806,12 +840,19 @@ $ind=0
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account']); if(!empty($variable)){ echo $variable->locker->bank_locker_agency.' - '.$variable->account_number; } else{echo '';} ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name');
+            if(!empty($variable))
+            {
+                echo $variable->name;
+            }else{
+                echo '';
+            }
+            ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
@@ -864,11 +905,40 @@ $ind=0
     <tr>
         <th>Details</th>
         @if($invest->mode->online_account_type=='bank_account')
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'name', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account);
+            if(!empty($variable))
+            {
+                echo $variable->bank_account->name.' - '.$variable->account_number;
+            }else{
+                echo '';
+            }
+            ?>
+            </td>
+
         @elseif($invest->mode->online_account_type=='demat_account')
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;">
+            <?php $variable = findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account);
+            if(!empty($variable))
+            {
+                echo $variable->demat_account->depository_participant.' - '.$variable->account_number;
+                }else{
+                echo '';
+            }
+            ?>
+        </td>
+
         @elseif($invest->mode->online_account_type=='mutual_fund')
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'organisation_name')}}</td>
+        <td style="width: 50%;">
+            <?php
+                    $variable = findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account);
+                    if(!empty($variable))
+                    {
+                        echo $variable->mutual_fund->organisation_name;
+                    }else{
+                        echo '';
+                    }
+            ?>
+        </td>
         @endif
 
     </tr>
@@ -881,12 +951,19 @@ $ind=0
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account']); if(!empty($variable)){ echo $variable->locker->bank_locker_agency.' - '.$variable->account_number; } else{echo '';} ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name');
+            if(!empty($variable))
+            {
+                echo $variable->name;
+            }else{
+                echo '';
+            }
+            ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>
@@ -1092,11 +1169,39 @@ $ind=0
     <tr>
         <th>Details</th>
         @if($invest->mode->online_account_type=='bank_account')
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'name', 'account_number')}}</td>
+        <td style="width: 50%;">
+            <?php $variable = findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account);
+            if(!empty($variable))
+            {
+                echo $variable->bank_account->name.' - '.$variable->account_number;
+            }else{
+                echo '';
+            }
+            ?>
+
+        </td>
+
         @elseif($invest->mode->online_account_type=='demat_account')
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'depository_participant', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account);
+            if(!empty($variable))
+            {
+                echo $variable->demat_account->depository_participant.' - '.$variable->account_number;
+            }else{
+                echo '';
+            }
+            ?></td>
+
         @elseif($invest->mode->online_account_type=='mutual_fund')
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account, 'organisation_name')}}</td>
+        <td style="width: 50%;"><?php
+            $variable = findNReturn($financial_accounts_with_details[$invest->mode->online_account_type],'financial_account_id', $invest->mode->financial_account);
+            if(!empty($variable))
+            {
+                echo $variable->mutual_fund->organisation_name;
+            }else{
+                echo '';
+            }
+
+            ?></td>
         @endif
 
     </tr>
@@ -1109,12 +1214,19 @@ $ind=0
     @if($invest->mode->physical_account_type=='financial_account')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode->financial_account, 'bank_locker_agency', 'account_number')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($financial_accounts_with_details['locker'],'financial_account_id', $invest->mode['financial_account']); if(!empty($variable)){ echo $variable->locker->bank_locker_agency.' - '.$variable->account_number; } else{echo '';} ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='consultant')
     <tr>
         <th>Details</th>
-        <td style="width: 50%;">{{findNReturn($consultants,'consultant_id', $invest->mode->consultant, 'name')}}</td>
+        <td style="width: 50%;"><?php $variable = findNReturn($consultants,'consultant_id', $invest->mode['consultant'], 'name');
+            if(!empty($variable))
+            {
+                echo $variable->name;
+            }else{
+                echo '';
+            }
+            ?></td>
     </tr>
     @elseif($invest->mode->physical_account_type=='stored_other')
     <tr>

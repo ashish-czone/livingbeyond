@@ -117,6 +117,8 @@ $style = [
                                     <p style="{{ $style['paragraph'] }}"><br>
                                     </p>
 
+                                    <p style="{{ $style['paragraph'] }}">Or you may paste the above link in your web browser and proceed</p>
+
                                     <!-- Action Button -->
                                     @if (isset($actionText))
                                     <table style="{{ $style['body_action'] }}" align="center" width="100%" cellpadding="0" cellspacing="0">

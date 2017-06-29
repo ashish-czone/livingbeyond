@@ -28,6 +28,8 @@ $user   =   \Auth::user();
                     <ul class="dropdown-menu">
                         <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
                         <li><a href="<?php echo route('notifications'); ?>">Notification <span class="badge"><?php echo session('notify') ? session('notify') : '' ?></span></a></li>
+                        <li><a href="<?php echo url('/blog') ?> " target="_blank">Blog</a>
+                        <li><a href="<?php echo route('contact'); ?>">Contact Us</a></li>
                         <!--<li><a href="<?php /*echo route('documents'); */?>">DOX-E</a></li>-->
                         <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 

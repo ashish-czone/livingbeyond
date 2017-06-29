@@ -43,7 +43,7 @@ Vue.component('sidemenu',{
             //setTimeout(this.checkDownloadCookie, 1000);
             this.interval   =  setInterval(this.checkDownloadCookie, 500);
             this.EventBus.$emit('flashMessage', [{
-                text: 'Loading please wait...'
+                text: 'Please wait for the download to begin'
             }], 'warning');
         },
 

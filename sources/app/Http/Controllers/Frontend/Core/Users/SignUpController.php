@@ -164,13 +164,13 @@ class SignUpController extends FrontendController
         $validator = \Validator::make($request, [
             'otp' => 'required',
             'code'  =>  'required'
-        ], ['otp.required' => 'Code is required',
+        ], ['otp.required' => 'OTP is required',
             'code.required' =>  'Invalid Request'
         ]);
 
         if($validator->fails())
         {
-            return response()->json($validator->errors());
+            return response()->json($validator->errors(), 422);
         }
 
         $verificationCode['code'] =  $request['code'];

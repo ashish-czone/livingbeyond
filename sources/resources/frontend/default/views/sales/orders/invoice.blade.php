@@ -48,8 +48,9 @@
             {{ $details['BillingAddress'] }}
                 {{$details['BillingCity'] }},
                 {{ $details['BillingState'] }},
+                {{ 'India' }},
                 {{ $details['BillingPostalCode'] }},
-                {{ $details['BillingCountry'] }}
+
         </td>
     </tr>
     <tr>

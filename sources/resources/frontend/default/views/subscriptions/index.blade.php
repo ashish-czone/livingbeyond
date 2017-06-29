@@ -82,43 +82,46 @@
                                 <label class="control-label col-md-4">State/Province</label>
                                 <div class="col-md-8">
 
-                                    <select required class="form-control" name="state"  v-bind:value="user.state">
-                                        <option v-bind:value="null">Select State</option>
-                                        <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
-                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
-                                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
-                                        <option value="Assam">Assam</option>
-                                        <option value="Bihar">Bihar</option>
-                                        <option value="Chandigarh">Chandigarh</option>
-                                        <option value="Chhattisgarh">Chhattisgarh</option>
-                                        <option value="Dadra and Nagar Haveli">Dadra and Nagar Haveli</option>
-                                        <option value="Daman and Diu">Daman and Diu</option>
-                                        <option value="Delhi">Delhi</option>
-                                        <option value="Goa">Goa</option>
-                                        <option value="Gujarat">Gujarat</option>
-                                        <option value="Haryana">Haryana</option>
-                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
-                                        <option value="Jammu and Kashmir">Jammu and Kashmir</option>
-                                        <option value="Jharkhand">Jharkhand</option>
-                                        <option value="Karnataka">Karnataka</option>
-                                        <option value="Kerala">Kerala</option>
-                                        <option value="Lakshadweep">Lakshadweep</option>
-                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
-                                        <option value="Maharashtra">Maharashtra</option>
-                                        <option value="Manipur">Manipur</option>
-                                        <option value="Meghalaya">Meghalaya</option>
-                                        <option value="Mizoram">Mizoram</option>
-                                        <option value="Nagaland">Nagaland</option>
-                                        <option value="Orissa">Orissa</option>
-                                        <option value="Pondicherry">Pondicherry</option>
-                                        <option value="Punjab">Punjab</option>
-                                        <option value="Rajasthan">Rajasthan</option>
-                                        <option value="Sikkim">Sikkim</option>
-                                        <option value="Tamil Nadu">Tamil Nadu</option>
-                                        <option value="Tripura">Tripura</option>
-                                        <option value="Uttaranchal">Uttaranchal</option>
-                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
-                                        <option value="West Bengal">West Bengal</option>
+                                    <?php
+                                            $state  =   old('state')!='' ? old('state') : \Auth::user()->state;
+                                    ?>
+                                    <select required class="form-control" name="state">
+                                        <option value="" @if ($state=="") {{'selected'}} @endif>Select State</option>
+                                        <option value="Andaman and Nicobar Islands" @if ($state=="Andaman and Nicobar Islands") {{'selected'}} @endif>Andaman and Nicobar Islands</option>
+                                        <option value="Andhra Pradesh" @if ($state=="Andhra Pradesh") {{'selected'}} @endif>Andhra Pradesh</option>
+                                        <option value="Arunachal Pradesh" @if ($state=="Arunachal Pradesh") {{'selected'}} @endif>Arunachal Pradesh</option>
+                                        <option value="Assam" @if ($state=="Assam") {{'selected'}} @endif>Assam</option>
+                                        <option value="Bihar" @if ($state=="Bihar") {{'selected'}} @endif>Bihar</option>
+                                        <option value="Chandigarh" @if ($state=="Chandigarh") {{'selected'}} @endif>Chandigarh</option>
+                                        <option value="Chhattisgarh" @if ($state=="Chhattisgarh") {{'selected'}} @endif>Chhattisgarh</option>
+                                        <option value="Dadra and Nagar Haveli" @if ($state=="Dadra and Nagar Haveli") {{'selected'}} @endif>Dadra and Nagar Haveli</option>
+                                        <option value="Daman and Diu" @if ($state=="Daman and Diu") {{'selected'}} @endif>Daman and Diu</option>
+                                        <option value="Delhi" @if ($state=="Delhi") {{'selected'}} @endif>Delhi</option>
+                                        <option value="Goa" @if ($state=="Goa") {{'selected'}} @endif>Goa</option>
+                                        <option value="Gujarat" @if ($state=="Gujarat") {{'selected'}} @endif>Gujarat</option>
+                                        <option value="Haryana" @if ($state=="Haryana") {{'selected'}} @endif>Haryana</option>
+                                        <option value="Himachal Pradesh" @if ($state=="Himachal Pradesh") {{'selected'}} @endif>Himachal Pradesh</option>
+                                        <option value="Jammu and Kashmir" @if ($state=="Jammu and Kashmir") {{'selected'}} @endif>Jammu and Kashmir</option>
+                                        <option value="Jharkhand" @if ($state=="Jharkhand") {{'selected'}} @endif>Jharkhand</option>
+                                        <option value="Karnataka" @if ($state=="Karnataka") {{'selected'}} @endif>Karnataka</option>
+                                        <option value="Kerala" @if ($state=="Kerala") {{'selected'}} @endif>Kerala</option>
+                                        <option value="Lakshadweep" @if ($state=="Lakshadweep") {{'selected'}} @endif>Lakshadweep</option>
+                                        <option value="Madhya Pradesh" @if ($state=="Madhya Pradesh") {{'selected'}} @endif>Madhya Pradesh</option>
+                                        <option value="Maharashtra" @if ($state=="Maharashtra") {{'selected'}} @endif>Maharashtra</option>
+                                        <option value="Manipur" @if ($state=="Manipur") {{'selected'}} @endif>Manipur</option>
+                                        <option value="Meghalaya" @if ($state=="Meghalaya") {{'selected'}} @endif>Meghalaya</option>
+                                        <option value="Mizoram" @if ($state=="Mizoram") {{'selected'}} @endif>Mizoram</option>
+                                        <option value="Nagaland" @if ($state=="Nagaland") {{'selected'}} @endif>Nagaland</option>
+                                        <option value="Orissa" @if ($state=="Orissa") {{'selected'}} @endif>Orissa</option>
+                                        <option value="Pondicherry" @if ($state=="Pondicherry") {{'selected'}} @endif>Pondicherry</option>
+                                        <option value="Punjab" @if ($state=="Punjab") {{'selected'}} @endif>Punjab</option>
+                                        <option value="Rajasthan" @if ($state=="Rajasthan") {{'selected'}} @endif>Rajasthan</option>
+                                        <option value="Sikkim" @if ($state=="Sikkim") {{'selected'}} @endif>Sikkim</option>
+                                        <option value="Tamil Nadu" @if ($state=="Tamil Nadu") {{'selected'}} @endif>Tamil Nadu</option>
+                                        <option value="Tripura" @if ($state=="Tripura") {{'selected'}} @endif>Tripura</option>
+                                        <option value="Uttaranchal" @if ($state=="Uttaranchal") {{'selected'}} @endif>Uttaranchal</option>
+                                        <option value="Uttar Pradesh" @if ($state=="Uttar Pradesh") {{'selected'}} @endif>Uttar Pradesh</option>
+                                        <option value="West Bengal" @if ($state=="West Bengal") {{'selected'}} @endif>West Bengal</option>
                                     </select>
                                 </div>
                             </div>

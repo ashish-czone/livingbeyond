@@ -1,6 +1,6 @@
 Vue.component('pwdreset', {
     template: "#resetpassword-template",
-    props:['url', 'user'],
+    props:['url', 'user', 'loginUrl'],
     data: function(){
         return {
             message: null,
@@ -15,7 +15,7 @@ Vue.component('pwdreset', {
             this.$http.post(this.url, this.user).then( (response) => {
                 if(response.body.success){
                     this.user = {};
-                    this.message = 'Password reset successfully, please login.';
+                    this.message = "Password reset successfully, <a href='"+this.loginUrl+"'>please login.</a>";
                 }else{
                     this.message = response.body.message;
                 }

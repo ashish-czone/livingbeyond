@@ -38,7 +38,6 @@ class PaymentController extends FrontendController
         $this->_orderService    =   $orderService;
     }
 
-    //post.php
     public function postForm(SelectSubscriptionTypeRequest $request){
 
         $user = User::findOrFail(\Auth::id());
@@ -79,6 +78,7 @@ class PaymentController extends FrontendController
     }
 
     public function confirmation(){
+
         return view('sales.orders.payment_confirmation');
     }
 
@@ -147,7 +147,7 @@ class PaymentController extends FrontendController
         {
             //$request = Request::all();
             $this->_subscriptionService->activateSubscription($order->order_id, \Auth::user(), $response);
-            session(['success' => 1]);
+            session(['success' => 1, 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage'], 'Amount'=>$response['Amount']]]);
 
         }else{
             $order->paymentStatus   =   'FAILED';
@@ -155,14 +155,11 @@ class PaymentController extends FrontendController
 
             //event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
 
-            session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.']);
-            return redirect()->route('myProfile');
+            session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.', 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage'], 'Amount'=>$response['Amount']]]);
+            //return redirect()->route('myProfile');
         }
 
-        //return view('sales.orders.payment_response', compact('response'));
-
-        return redirect()->route('user.index');
-        //return view('beyond.users.index', compact('response', 'user', 'revisitIntervals'));
+        return redirect()->route('payment.confirmation');
     }
 
 }

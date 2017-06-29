@@ -19,6 +19,8 @@
 
                     <li><a href="<?php echo route('aboutus'); ?>">About Us</a></li>
                     <li><a href="<?php echo route('faq'); ?>">FAQ</a></li>
+                    <li><a href="<?php echo url('/blog') ?> " target="_blank">Blog</a>
+
                     <li><a href="<?php echo route('contact'); ?>">Contact Us</a></li>
                     <li><a href="<?php echo route('privacy_policy'); ?>">Privacy Policy</a></li>
                     <li><a href="<?php echo route('tnc'); ?>">Terms & Conditions</a></li>

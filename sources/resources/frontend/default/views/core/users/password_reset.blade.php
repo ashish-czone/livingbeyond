@@ -46,7 +46,7 @@
                             </div>
                         </fieldset>
 
-                            <div v-else="" class="col-md-12 text-center password-reset">@{{message}}</div>
+                            <div v-else="" class="col-md-12 text-center password-reset" v-html="message"></div>
 
                     </form>
                 </div>
@@ -61,6 +61,7 @@
     <div class="container" id="reset-password">
         <pwdreset url="<?php echo route("user.resetPassword.store") ?>"
                     :user='<?php echo json_encode($user) ?>'
+                  login-url="<?php echo route('login'); ?>"
         ></pwdreset>
     </div>
 </section>

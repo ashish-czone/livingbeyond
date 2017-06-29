@@ -7,18 +7,15 @@ Vue.component('subscription',{
             errors: {},
             validationErrors: {},
             user: this.usr,
-            subscription_id:-1
         }
     },
     created: function(){
-        this.$set(this.user, 'phone', this.user.mobile);
+        /*this.$set(this.user, 'phone', this.user.mobile);
         this.$set(this.user, 'postal_code', this.user.pin);
         this.$set(this.user, 'channel', 10);
         this.$set(this.user, 'mode', 'live');
         this.$set(this.user, 'currency', 'INR');
-        this.$set(this.user, 'account_id', 24723);
-        this.$set(this.user, 'countryFullName', 'India');
-
+        this.$set(this.user, 'account_id', 24723);*/
     },
     methods: {
         setCountryFullName: function(event) {
