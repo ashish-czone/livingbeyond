@@ -11,7 +11,7 @@
         <div class="col-md-9">
 
             @if (count($errors) > 0)
-            <div class="validation-errors alert alert-danger" role="alert" transition="fade">
+            <div v-if="show" class="validation-errors alert alert-danger" role="alert" transition="fade">
                 <button type="button" class="close" @click="remove()">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -170,6 +170,8 @@
         <subscription :usr='<?php echo $user ?>'
                       url='<?php echo route("payment.postForm") ?>'
                       :subscription-types='<?php echo $subscriptionTypes ?>'
+                      messages=""
+
         >
         </subscription>
 
@@ -182,10 +184,7 @@
     <script>
         var app = new Vue({
             el: '#subscription-grid'
-
         })
-
-
     </script>
 
 @stop

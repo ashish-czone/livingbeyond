@@ -15,7 +15,7 @@
                     <?php if(session('success')=='0'){
                         session(['success'=>NULL])
                         ?>
-                        <div class="validation-errors alert alert-danger" role="alert" transition="fade">
+                        <div v-if="show" class="validation-errors alert alert-danger" role="alert" transition="fade">
                             <button type="button" class="close" @click="remove()">
                                 <span aria-hidden="true">&times;</span>
                             </button>

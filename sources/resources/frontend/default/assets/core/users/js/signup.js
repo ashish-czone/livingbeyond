@@ -19,7 +19,7 @@ Vue.component('signup', {
                 if(response.body.success){
                     this.user = {};
                     this.registeredSuccessfully=response.body.success
-                    this.message = 'Registration successfull, A verification link has been sent to your email, please check.';
+                    this.message = 'We have sent a verification link on your e-mail ID. Please click on the link to complete the registration process. If you haven’t received the mail, please check Junk/Spam folder or click here to resend.';
                 }else{
                     if(response.status==422){
                         this.validationErrors = response.body;

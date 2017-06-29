@@ -12,7 +12,7 @@
                     <div class="col-md-9">
                         @if (count($errors) > 0)
                         <div class="validation-errors alert alert-danger" role="alert" transition="fade">
-                            <button type="button" class="close" @click="remove()">
+                            <button type="button" class="close" onclick="remove()">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                                 @foreach ($errors->all() as $error)
