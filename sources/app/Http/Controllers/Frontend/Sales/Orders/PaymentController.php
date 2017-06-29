@@ -147,7 +147,7 @@ class PaymentController extends FrontendController
         {
             //$request = Request::all();
             $this->_subscriptionService->activateSubscription($order->order_id, \Auth::user(), $response);
-            session(['success' => 1, 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage']]]);
+            session(['success' => 1, 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage'], 'Amount'=>$response['Amount']]]);
 
         }else{
             $order->paymentStatus   =   'FAILED';
@@ -155,7 +155,7 @@ class PaymentController extends FrontendController
 
             //event(new SubscriptionActivationErrorEvent(\Auth::user(), []));
 
-            session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.', 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage']]]);
+            session(['success' => 0, 'message' => 'Your payment was unsuccessful. Please try again.', 'payment'=>['TransactionID'=>$response['TransactionID'], 'paymentStatus'=>$response['paymentStatus'], 'ResponseMessage'=>$response['ResponseMessage'], 'Amount'=>$response['Amount']]]);
             //return redirect()->route('myProfile');
         }
 

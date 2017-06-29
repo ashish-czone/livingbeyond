@@ -11,10 +11,14 @@
                 <td data-title="Transaction ID" class="vert-align">{{ $payment['TransactionID'] }}
                 </td>
             </tr>
-
             <tr>
                 <th>Payment Status</th>
                 <td data-title="Payment Status" class="vert-align">{{ $payment['paymentStatus'] }}
+                </td>
+            </tr>
+            <tr>
+                <th>Amount</th>
+                <td data-title="Amount" class="vert-align">{{ $payment['Amount'] }}
                 </td>
             </tr>
             <tr>
