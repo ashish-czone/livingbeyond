@@ -17,7 +17,7 @@ Vue.component('signup', {
             this.$http.post(this.url, this.user).then( (response) => {
 
                 if(response.body.success){
-                    var url = this.routeUrl(this.editUrl, {EMAIL: this.user.email});
+                    var url = this.routeUrl(this.resendVerificationUrl, {EMAIL: this.user.email});
                     this.registeredSuccessfully=response.body.success
                     this.message = "We have sent a verification link on your e-mail ID. Please click on the link to complete the registration process. If you haven’t received the mail, please check Junk/Spam folder or click <a href='"+url+"'>here</a> to resend.";
                     this.user = {};
