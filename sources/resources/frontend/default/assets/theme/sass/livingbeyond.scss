@@ -390,7 +390,6 @@ section#about.about-us .about-item.text-left-faq .panel-heading{cursor: pointer;
 }
 
 .fa-twitter{
-
     background: none repeat scroll 0 0  #4099FF;
     border: 2px solid #4099FF;
     border-radius: 50%;
@@ -402,4 +401,9 @@ section#about.about-us .about-item.text-left-faq .panel-heading{cursor: pointer;
     width: 25px;
     margin: 0px;
     color: #fff;
+}
+
+.fa-twitter:hover {
+    border: 2px solid #f79036;
+    background: #f79036;
 }

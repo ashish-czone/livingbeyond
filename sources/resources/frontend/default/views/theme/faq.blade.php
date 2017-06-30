@@ -47,10 +47,25 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a class="accordion-toggle"><strong>Q.</strong> I am a Student? Is LivingBeyond. Is LivingBeyond useful for me?</a>
+                                    <a class="accordion-toggle"><strong>Q.</strong> Who should subscribe to LivingBeyond?</a>
+                                </h4>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse in">
+                                <div class="panel-body">
+                                    <strong>A.</strong>
+                                    Living Beyond offers same utility for people from all walks to life and accross all age-groups. Be it Student, or Housewives, or Working professionals, or Self employed Persons, or retired senior citizens, and so on, the NEED to be well-prepared towards feature uncertainties APPLY EQUALLY TO ALL.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a class="accordion-toggle"><strong>Q.</strong> I am a Student? Is LivingBeyond useful for me?</a>
                                 </h4>
                             </div>
                             <div id="collapseOne" class="panel-collapse collapse in">
@@ -71,14 +86,15 @@
                                     <strong>A.</strong>
                                     Living Beyond has implemented industry level security measures to keep the data safe & secured.
 
-                                    <br/>a. All records and documents are stored with a 256-bit end to end encryption, which is similar to the security feature adopted by the bank
+                                    <br/>a. All records and documents are stored with a 256-bit end to end encryption, which is similar to the security feature adopted by the bank.
 
                                     <br/>b. The site DOES NOT auto update any of the user contents, and DOESNOT function on a PULL INFORMATION from other sites structure, keeping the information stored here closed and aloof from internet based interaction. Since, the information is to be MANUALLY updated by the user, the vulnerability of internet based communication in minimised.
 
-                                    <br/>c. The site DOES NOT store any of the user’s payment particulars, like credit card/debit card details or net banking account details etc. The site DOESNOT AUTO renew any of the user subscriptions, so the users are assured that the money will not be pulled automatically from there account.
+                                    <br/>c. The site DOES NOT store any of the user’s payment particulars, like credit card/debit card details or net banking account details etc. The site DOESNOT AUTO renew any of the user subscriptions, so the users are assured that the money will not be pulled automatically from their account.
                                 </div>
                             </div>
                         </div>
+
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
@@ -90,6 +106,52 @@
                                     <strong>A.</strong>
                                     NO.
                                     <br/>Living Beyond DOESNOT intend to share any of the user information with any external sites or agencies for marketing or data analytics purposes, as may be done by many other FREE sites. This is also a reason why Living Beyond in NOT a FREE site.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a class="accordion-toggle"><strong>Q.</strong> Why isn’t Living Beyond a Free Service?</a>
+                                </h4>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse in">
+                                <div class="panel-body">
+                                    <strong>A.</strong>
+                                    Subscription charges are the only source of revenue for Living Beyond.
+
+                                    <br/>Living Beyond do not intend to share and monetise User Data (personal or otherwise) with any third party analytics or marketing firms, nor Living Beyond intend to focus on the number of user ‘Hits’ on our website to generate ad-revenues.
+
+                                    <br/>Living Beyond also believes that nominal charges are required to maintain the quality offering and keep non-serious users at bay, keeping the site clutter free.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a class="accordion-toggle"><strong>Q.</strong> How much are the Registration Charges for Living Beyond?</a>
+                                </h4>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse in">
+                                <div class="panel-body">
+                                    <strong>A.</strong>
+                                    Users can Register for Free on Living Beyond to check out its features. Subscription Plans are available at a very nominal charge of even less than a cup of tea a day.
+
+                                    <br/>While a 3 Month Trial Plan is available at a concessional charge, & Full Term paid Subscription Plans are available for 1 year, 3 years, 5 years period.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a class="accordion-toggle"><strong>Q.</strong> Why doesn’t Living Beyond Offer a Life Time Subscription?</a>
+                                </h4>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse in">
+                                <div class="panel-body">
+                                    <strong>A.</strong>
+                                    The objective of Living Beyond is to provide a mechanism to users to be prepared for UNFORESEEN & UNTIMELY situations and circumstances, whose unfavourable impact is most severely felt in near future only rather than over longer durations. Living Beyond, therefore,  believes that Life Time Subscription will not offer a value proposition to users and therefore, it does not make much of a sense for users to pay a large amount upfront.
                                 </div>
                             </div>
                         </div>
@@ -111,6 +173,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
@@ -201,7 +264,7 @@
                             <div class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
-                                    The site is designed in such a way that it links the event of sending user information to confidants to user login activity. User Login enables LivingBeyond to identify whether the system should trigger to send Epilogue to Confidants or not. Hence, regular logins are CRITICAL.
+                                    The site is designed in such a way that it links the event of sending user information to confidants to user login activity. The process entirely, automated without any human intervention, Therefore, User Login enables LivingBeyond to identify whether the system should trigger to send Epilogue to Confidants or not. Hence, regular logins are CRITICAL.
                                 </div>
                             </div>
                         </div>
@@ -340,7 +403,7 @@
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a class="accordion-toggle"><strong>Q.</strong> I donot see any head under which I may add copies of my property papers. Where should I store them?</a>
+                                    <a class="accordion-toggle"><strong>Q.</strong> I donot see any head under which I may upload copies of my property papers. Where should I store them?</a>
                                 </h4>
                             </div>
                             <div id="collapseOne" class="panel-collapse collapse in">
@@ -354,7 +417,7 @@
                         <div class="panel panel-default">
                             <div class="panel-heading">
                                 <h4 class="panel-title">
-                                    <a class="accordion-toggle"><strong>Q.</strong> If we get a failed payment message even after the amount is deducted from my account, how can I verify my subscription details?</a>
+                                    <a class="accordion-toggle"><strong>Q.</strong> If i get a failed payment message even after the amount is deducted from my account, how can I verify my subscription details?</a>
                                 </h4>
                             </div>
                             <div id="collapseOne" class="panel-collapse collapse in">
