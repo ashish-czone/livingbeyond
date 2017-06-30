@@ -103,7 +103,7 @@ class SubscriptionService{
 
         $order = Order::findOrFail($orderId);
         // BELOW LINEs IS SAVEING OTHER INFO COMING IN DETIALS LIKE PAYMENTID, TRANSATIONID ETC
-        $order->invoice_no      =   Order::max('invoice_no')+1;
+        $order->invoice_no      =   (int)Order::max('invoice_no') + 1;
         $order->MerchantRefNo   =   $details['MerchantRefNo'];
         $order->PaymentID       =   $details['PaymentID'];
         $order->RequestID       =   $details['RequestID'];
