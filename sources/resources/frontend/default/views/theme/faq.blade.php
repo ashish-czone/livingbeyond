@@ -18,7 +18,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> What is Living Beyond all about ?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     LivingBeyond is an online document storage and record keeping database, with an option to share the stored information with the ‘Confidants’ specified by the user.
@@ -35,7 +35,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Why should I subscribe to LivingBeyond?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     To be prepared for the uncertain future;
@@ -54,7 +54,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Who should subscribe to LivingBeyond?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Living Beyond offers same utility for people from all walks to life and accross all age-groups. Be it Student, or Housewives, or Working professionals, or Self employed Persons, or retired senior citizens, and so on, the NEED to be well-prepared towards feature uncertainties APPLY EQUALLY TO ALL.
@@ -68,7 +68,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> I am a Student? Is LivingBeyond useful for me?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     YES. Students can make good use of Dox-E to store their ceritficates, ID’s, marksheets etc in one place.
@@ -81,7 +81,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> How secure are the user records/database and other personal info maintained on LivingBeyond?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Living Beyond has implemented industry level security measures to keep the data safe & secured.
@@ -101,7 +101,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Are the user records shared with any external sites/agencies?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     NO.
@@ -116,7 +116,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Why isn’t Living Beyond a Free Service?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Subscription charges are the only source of revenue for Living Beyond.
@@ -133,7 +133,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> How much are the Registration Charges for Living Beyond?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Users can Register for Free on Living Beyond to check out its features. Subscription Plans are available at a very nominal charge of even less than a cup of tea a day.
@@ -148,7 +148,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Why doesn’t Living Beyond Offer a Life Time Subscription?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     The objective of Living Beyond is to provide a mechanism to users to be prepared for UNFORESEEN & UNTIMELY situations and circumstances, whose unfavourable impact is most severely felt in near future only rather than over longer durations. Living Beyond, therefore,  believes that Life Time Subscription will not offer a value proposition to users and therefore, it does not make much of a sense for users to pay a large amount upfront.
@@ -162,7 +162,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> What is Watermarking, and how is it useful to me?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Watermarking is the process of adding a watermark to records.
@@ -180,7 +180,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Do I need to update all details as shown on Living Beyond?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     NO. <br/>Generally, users are free to decide the information they want to update. However, the utility from this service can be derived only when Users maintain appropriate and accurate information.
@@ -193,7 +193,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Who is a ‘Confidant’?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     A confidant is that person with whom the user information stored on Living Beyond will be shared, in the event of some untimely mis-happening with the user.
@@ -206,7 +206,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Is a ‘Confidant’ same as a ‘Legal Heir’?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     NO. <br/>Confidant is a person who is entrusted with the task of receiving information of the financial affairs of the user, in case something happens to the user, with the expectation that such confidant will further inform the family/successors/legal heirs of the user. He is a trusted ally. However, being added as a confidant does not make such person a Legal Heir.
@@ -219,7 +219,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong>  Who shall be added as a Confidant?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Any one the user trusts with his finances. A confidant can be a friend, a relative, an immediate family member or professional service providers like Lawyers or Chartered Accountants. It is entirely the choice of the user as to whom he wants to add as a Confidant.
@@ -233,7 +233,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Is it compulsory to add a confidant?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     NO.
@@ -247,7 +247,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Can I add multiple Confidants?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     YES.
@@ -274,7 +274,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Can I set Login Intervals myself?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     YES. <br/>Default login interval has been set as ‘Monthly’ in the system, and the user has an option to choose between 7-days, 15-days, Monthly, & Quarterly intervals.
@@ -287,7 +287,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> What if I donot renew my subscription on time?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     User account will be deactivated.
@@ -301,7 +301,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> How will the information be delivered to the Confidants?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     The information stored by the user in the Finclosure Section, and the Dox-E Section shall be compiled in a document named ‘The Epilogue’, and a link to download the Epilogue shall be mailed to the confidants.
@@ -314,7 +314,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Is Epilogue same as WILL?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     NO. <br/>Epilogue is NOT a WILL. Epilogue is a compilation of user’s financial affairs in one place. It does not define/specify ownership shares of the User’s assets.
@@ -327,7 +327,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> What is Epilogue Letter?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     The user can write a letter, sharing his thoughts, wishes and messages which the user want to convey to his family, in the form of a letter saved as a pdf file in the Dox-E Section. This letter shall be attached to the Epilogue.
@@ -340,7 +340,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> What is Dox-E?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Dox-E is the online storage. Users can store images or pdf files here, classified under different categories or if no category is applicable, under ‘Others’. The users can give their own ‘Titles’ to these files, which provides ease of access.
@@ -353,7 +353,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Where can I see the files uploaded under associated Financial Records?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     These files can be seen under Dox-E, classified under ‘Finclosure Documents’.
@@ -366,7 +366,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Can I uploaded password protected files?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     YES. <br/>Password protected files can be uploaded – AS IT IS, that is with the encrypted password only. LivingBeyond does not unprotect such files nor store passwords for them. While accessing such files, user will have to enter the password for that particular file.
@@ -380,7 +380,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> How can I unprotect password protected files before uploading on LivingBeyond?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     There are free utilities available over the internet which can be used to unprotect the password protected files.
@@ -393,7 +393,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> Can I access and share my files stored on Living Beyond?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     YES. <br/>The files stored under Dox-E can be accessed on mobile as well as website, and can be downloaded, or can also be directly mailed to any email ID.
@@ -406,7 +406,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> I donot see any head under which I may upload copies of my property papers. Where should I store them?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     Any document for which a specific head is not available, the same can be stored under the head ‘Others’ with appropriate specific Title entered for that document.
@@ -420,7 +420,7 @@
                                     <a class="accordion-toggle"><strong>Q.</strong> If i get a failed payment message even after the amount is deducted from my account, how can I verify my subscription details?</a>
                                 </h4>
                             </div>
-                            <div id="collapseOne" class="panel-collapse collapse in">
+                            <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
                                     In such a case, user needs to make a payment again in order to complete subscription. Further, to take refund of the amount already deducted, user will have to inform his bank, who will refund the money to the user as per their norms.
@@ -440,10 +440,17 @@
 @section('script')
 
 <script>
-    var shiftWindow = function() { window.scrollBy(0, -70)
+    var shiftWindow = function(x=0,y=0) { window.scrollBy(x, y)
     };
    $(document).ready(function(){
-       if (location.hash) shiftWindow();
+       switch(location.hash)
+       {
+           case '#share':
+               shiftWindow();
+               break;
+           default :
+               shiftWindow(0, -70);
+       }
    });
 </script>
 
