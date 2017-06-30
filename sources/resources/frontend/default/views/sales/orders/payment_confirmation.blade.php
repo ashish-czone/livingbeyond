@@ -1,10 +1,10 @@
 @extends('theme.layouts.inner_layout')
 @section('content')
-<div class="row" style="margin: 0 auto;width: 70%;">
     @php $payment=session('payment'); @endphp
     @if(!empty($payment))
     @php session(['payment'=>NULL]); @endphp
     <section id="login">
+        <div class="row" style="margin: 0 auto;width: 70%;">
         <table style="margin-top: 170px" class="table table-bordered table-responsive my-profile-table">
             <tr>
                 <th>Transaction ID</th>
@@ -41,7 +41,7 @@
                 @endif
             </tr>
         </table>
-
+        </div>
     </section>
     @else
     @section('script')
@@ -52,5 +52,4 @@
 
     @endsection
     @endif
-</div>
 @stop

@@ -170,6 +170,8 @@
         <subscription :usr='<?php echo $user ?>'
                       url='<?php echo route("payment.postForm") ?>'
                       :subscription-types='<?php echo $subscriptionTypes ?>'
+                      messages=""
+
         >
         </subscription>
 
@@ -182,10 +184,7 @@
     <script>
         var app = new Vue({
             el: '#subscription-grid'
-
         })
-
-
     </script>
 
 @stop

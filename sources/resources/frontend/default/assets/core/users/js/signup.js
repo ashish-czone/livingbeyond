@@ -1,6 +1,6 @@
 Vue.component('signup', {
     template: '#signup-template',
-    props: ['url', 'login_url'],
+    props: ['url', 'resendVerificationUrl'],
     data: function(){
         return{
             user: {salutation:"mr"},
@@ -17,9 +17,11 @@ Vue.component('signup', {
             this.$http.post(this.url, this.user).then( (response) => {
 
                 if(response.body.success){
-                    this.user = {};
+                    var url = this.routeUrl(this.resendVerificationUrl, {EMAIL: this.user.email});
                     this.registeredSuccessfully=response.body.success
-                    this.message = 'Registration successfull, A verification link has been sent to your email, please check.';
+                    this.message = "We have sent a verification link on your e-mail ID. Please click on the link to complete the registration process. If you haven’t received the mail, please check Junk/Spam folder or click <a href='"+url+"'>here</a> to resend.";
+                    this.user = {};
+
                 }else{
                     if(response.status==422){
                         this.validationErrors = response.body;
