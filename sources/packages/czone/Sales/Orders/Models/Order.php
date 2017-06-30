@@ -6,7 +6,7 @@ use Czone\Sales\Payments\PayableInterface;
 use Czone\Core\Users\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
-class Order extends Model implements PayableInterface
+class Order extends \Eloquent implements PayableInterface
 {
 
     protected $table = 'orders';
