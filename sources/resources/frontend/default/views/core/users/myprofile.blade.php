@@ -184,7 +184,7 @@ if(session('success')=='0')
 
         data: function(){
             return {
-                validationErrors:<?php echo htmlspecialchars(json_encode((object)$velidationerrors), ENT_QUOTES, 'UTF-8');?>
+                validationErrors:<?php echo json_encode((object)$velidationerrors);?>
             }
         }
     });
