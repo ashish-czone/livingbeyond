@@ -158,10 +158,21 @@
 
 <section id="login">
     <div class="container" id="subscription-grid">
+        <?php
+        $velidationerrors=[];
+                if(count($errors->all()))
+                {
+                    foreach($errors->all() as $key=>$value)
+                    {
+                        $velidationerrors[$key]=[$value];
+                    }
+                }
+        ?>
+
         <subscription :usr='<?php echo $user ?>'
                       url='<?php echo route("payment.postForm") ?>'
                       :subscription-types='<?php echo $subscriptionTypes ?>'
-                      :validation-err="<?php echo htmlspecialchars(json_encode((object)$errors->all()), ENT_QUOTES, 'UTF-8');?>"
+                      :validation-err="<?php echo htmlspecialchars(json_encode((object)$velidationerrors), ENT_QUOTES, 'UTF-8');?>"
 
         >
         </subscription>

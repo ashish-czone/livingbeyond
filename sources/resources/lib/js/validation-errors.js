@@ -27,6 +27,11 @@ Vue.component('validation-errors', {
     mounted() {
 
     },
+    created(){
+        if(Object.keys(this.messages).length > 0){
+            this.show = true;
+        }
+    },
     methods: {
 
         remove(){

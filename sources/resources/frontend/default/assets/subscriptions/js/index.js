@@ -16,6 +16,8 @@ Vue.component('subscription',{
         this.$set(this.user, 'mode', 'live');
         this.$set(this.user, 'currency', 'INR');
         this.$set(this.user, 'account_id', 24723);*/
+        //this.$set(this, 'validationErrors', this.validationErr);
+
     },
     methods: {
         setCountryFullName: function(event) {
