@@ -15,13 +15,13 @@ class CreateTableProjects extends Migration
     public function up()
     {
         Schema::create('projects', function (Blueprint $table) {
-            $table->increments('id');
+            $table->increments('project_id');
             $table->string('title');
             $table->text('description')->nullable();
             $table->integer('client_id');
             $table->integer('created_by');
-            $table->string('repository')->nullable();
-            $table->tinyInteger('completed')->default(0);
+            $table->string('repository_url')->nullable();
+            $table->string('status')->nullable();
             $table->timestamps();
         });
     }
