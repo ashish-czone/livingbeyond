@@ -1,11 +1,11 @@
 Vue.component('subscription',{
     template: '#subscription-template',
-    props: ['usr', 'subscriptionTypes', 'url'],
+    props: ['usr', 'subscriptionTypes', 'url', 'validationErr'],
     data:function() {
         return {
             // array to hold form errors
             errors: {},
-            validationErrors: {},
+            validationErrors: this.validationErr,
             user: this.usr,
         }
     },

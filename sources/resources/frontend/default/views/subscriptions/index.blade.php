@@ -10,16 +10,7 @@
 
         <div class="col-md-9">
 
-            @if (count($errors) > 0)
-            <div class="validation-errors alert alert-danger" role="alert" transition="fade">
-                <button type="button" class="close" @click="remove()">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                @foreach ($errors->all() as $error)
-                <div>{{ $error }}</div>
-                @endforeach
-            </div>
-            @endif
+            <validation-errors :messages="validationErrors"></validation-errors>
 
             <section class="form-heading">
                 <h4 class="text-center">Subscription </h4>
@@ -170,7 +161,7 @@
         <subscription :usr='<?php echo $user ?>'
                       url='<?php echo route("payment.postForm") ?>'
                       :subscription-types='<?php echo $subscriptionTypes ?>'
-                      messages=""
+                      :validation-err="<?php echo htmlspecialchars(json_encode((object)$errors->all()), ENT_QUOTES, 'UTF-8');?>"
 
         >
         </subscription>

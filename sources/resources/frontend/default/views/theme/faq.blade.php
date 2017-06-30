@@ -373,3 +373,15 @@
     </section>
 </div>
 @stop
+
+@section('script')
+
+<script>
+    var shiftWindow = function() { window.scrollBy(0, -70)
+    };
+   $(document).ready(function(){
+       if (location.hash) shiftWindow();
+   });
+</script>
+
+@stop
