@@ -4,7 +4,7 @@ namespace Czone\Pms\Projects\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Project extends Model
+class Project extends \Eloquent
 {
     protected $table = 'projects';
     protected $primaryKey = 'project_id';
