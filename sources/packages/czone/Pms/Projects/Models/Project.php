@@ -3,6 +3,10 @@
 namespace Czone\Pms\Projects\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use DB;
 
 class Project extends \Eloquent
 {
@@ -38,5 +42,51 @@ class Project extends \Eloquent
             self::STATUS_COMPLETED => 'Completed',
             self::STATUS_ARCHIVED => 'Archived'
         ];
+    }
+
+    public function saveRelated(array $modelData, array $relations){
+        DB::beginTransaction(); //Start transaction!
+
+        try{
+            $this->save($modelData);
+            //saving logic here
+            foreach ($relations as $relation){
+                if(!empty($modelData->{$relation})){
+                    $relationType = $this->$relation();
+                    if($relationType instanceof HasMany){
+                        $parentKeyName = explode('.', $relationType->getQualifiedParentKeyName())[1];
+                        $current = $relationType->getRelated()
+                            ::where($this->primaryKey, '=', $this->{$this->primaryKey})
+                            ->pluck(
+
+                        )->all();
+                        $new = [];
+                        foreach ($modelData->$relation as $relationData){
+                            $new[] = $relationData[$parentKeyName];
+                        }
+                        $toBeDeleted = array_diff($current, $new);
+                        $relationType->getRelated()->destroy($toBeDeleted);
+                        /**
+                         * @var $relationType HasMany
+                         */
+                        $relationType->saveMany($modelData->$relation);
+                    }else if($relationType instanceof BelongsToMany){
+                        /**
+                         * @var $relationType BelongsToMany
+                         */
+                        $relationType->sync($modelData->$relation);
+                    }
+
+                }
+            }
+        }
+        catch(\Exception $e)
+        {
+            //failed logic here
+            DB::rollBack();
+            throw $e;
+        }
+
+        DB::commit();
     }
 }
