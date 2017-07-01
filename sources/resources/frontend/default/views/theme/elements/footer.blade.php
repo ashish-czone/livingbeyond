@@ -12,6 +12,7 @@
                             <i class=" fa fa-facebook">   </i>
                 </a>
                     </span>
+                <span><a href="https://twitter.com/thefinclosure" target="_blank"><i class="fa fa-twitter"></i></a></span>
             </div>
             <div class="col-xs-12 col-sm-12 col-md-6 paddingtop-bottom">
                 <ul class="bottom_ul">

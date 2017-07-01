@@ -4,7 +4,7 @@ namespace Czone\Subscriptions\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Subscription extends Model
+class Subscription extends \Eloquent
 {
     protected $table = 'subscriptions';
     protected $primaryKey = 'subscription_id';

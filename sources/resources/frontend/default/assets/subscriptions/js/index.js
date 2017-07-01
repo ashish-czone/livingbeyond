@@ -1,11 +1,11 @@
 Vue.component('subscription',{
     template: '#subscription-template',
-    props: ['usr', 'subscriptionTypes', 'url'],
+    props: ['usr', 'subscriptionTypes', 'url', 'validationErr'],
     data:function() {
         return {
             // array to hold form errors
             errors: {},
-            validationErrors: {},
+            validationErrors: this.validationErr,
             user: this.usr,
         }
     },
@@ -16,6 +16,8 @@ Vue.component('subscription',{
         this.$set(this.user, 'mode', 'live');
         this.$set(this.user, 'currency', 'INR');
         this.$set(this.user, 'account_id', 24723);*/
+        //this.$set(this, 'validationErrors', this.validationErr);
+
     },
     methods: {
         setCountryFullName: function(event) {

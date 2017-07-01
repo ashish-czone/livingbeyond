@@ -13,7 +13,7 @@ use Czone\Core\Media\Models\Media;
 use Eloquent;
 
 
-class User extends Model implements Authenticatable,CanResetPasswordContract
+class User extends Eloquent implements Authenticatable,CanResetPasswordContract
 {
     use AuthenticableTrait,CanResetPassword, Notifiable;
 
