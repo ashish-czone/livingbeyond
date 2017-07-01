@@ -23,24 +23,6 @@ class HomeController extends FrontendController
         $this->_subscriptionService =   $subscriptionService;
     }
 
-    public function invoice()
-    {
-        $subscription=$this->_subscriptionService->getSubscriptionById(90);
-        $order = Order::findOrFail(150);
-        $durationTypes  =   $this->_subscriptionTypeService->getDurationTypeOptions();
-        $user   =   User::findOrFail(81);
-        $params =   ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes];
-
-        $path = storage_path('app/public'.DIRECTORY_SEPARATOR);
-        $file = $path . 'subscription_activated_' . $user->id . '.pdf';
-
-        $pdf = App::make('dompdf.wrapper');
-        @$pdf->loadView('sales.orders.invoice', ['subscription' =>  $subscription, 'user'  =>  $user, 'order' => $order, 'duration_types'   =>  $durationTypes])
-            //->setPaper('a4', 'portrait')
-            ->save($file);
-
-        return response()->download($file);
-    }
 
     public function index(){
 
