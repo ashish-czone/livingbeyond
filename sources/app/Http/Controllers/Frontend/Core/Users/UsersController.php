@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Frontend\Core\Users;
 
 use App\Http\Controllers\FrontendController;
+use Czone\Core\Api\Search\Criteria;
+use Czone\Core\Api\Search\SortOrder;
 use Czone\Core\Users\Events\ResetPasswordEmailEvent;
 use Czone\Core\Users\Models\VerificationCode;
 use Czone\Core\Users\Requests\ChangePasswordRequest;
@@ -40,6 +42,11 @@ class UsersController extends FrontendController
     public function index()
     {
         $users = User::all();
+        $criteria = new Criteria();
+        $criteria->addFilter('id', 1)
+                ->addSortOrder('name', SortOrder::SORT_ASC)
+            ;
+
         return view('core.users.list', compact('users'));
     }
 
