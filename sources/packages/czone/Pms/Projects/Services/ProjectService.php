@@ -25,22 +25,7 @@ class ProjectService{
         $project->save();
     }
 
-    public function saveRelated(ProjectData $projectData){
-        DB::beginTransaction(); //Start transaction!
 
-        try{
-            //saving logic here
-
-        }
-        catch(\Exception $e)
-        {
-            //failed logic here
-            DB::rollback();
-            throw $e;
-        }
-
-        DB::commit();
-    }
 
 
     public function delete(int $projectId){
