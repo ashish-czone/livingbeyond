@@ -7,6 +7,7 @@ use Czone\Core\Media\Services\MediaService;
 use Czone\Core\Users\Models\User;
 use Czone\Core\Users\Services\UserService;
 use Beyond\Users\Services\UserService as BeyondUserService;
+use Czone\Sales\Orders\Models\Order;
 use Request;
 use Config;
 use Validator;

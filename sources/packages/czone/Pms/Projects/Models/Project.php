@@ -39,4 +39,9 @@ class Project extends Model
             self::STATUS_ARCHIVED => 'Archived'
         ];
     }
+
+    public function tasks()
+    {
+        $this->hasMany(Task::class, 'project_id');
+    }
 }
