@@ -112,34 +112,11 @@ class SubscriptionService{
         $order->Response        =   json_encode($details);
         $order->save();
 
-        $subscription = new Subscription();
-        $subscription->subscription_type_id = $order->subscription_type_id;
-        $subscription->user_id = $order->user_id;
-        $subscription->starting_from = date(Subscription::DATE_FORMAT);
-        $subscription->expiring_at = $this->calculateExpiringAt($order->subscription_type_id, $user->id);
-        $subscription->remarks = '';
-        $subscription->created_by = $user->id;
-        $subscription->save();
+        $subscription_type_id = $order->subscription_type_id;
 
+        $subscriptionId = $this->grantSubscription($subscription_type_id, $user);
 
-        //check to take care if user already have subscription number (renewal case)
-        if(!$user->subscription_number)
-        {
-            $modified_id    =   (6-strlen($user->id))?str_repeat('0',6-strlen($user->id)).$user->id:$user->id;
-            // above code adds 0 before digits which are less than 100000
-            $subscription_number    =   date('Ymd').$modified_id.mt_rand(0,9);
-            $user->subscription_number  =   $subscription_number;
-            $user->save();
-        }
-
-        // if user optedOut then again optIn him/her
-        $user->optout   =   0;
-        $user->save();
-
-        $this->_authorizationService->assignRoleToUser($user->id, UserRole::ROLE_SUBSCRIBER);
-
-
-        $subscription = $this->getSubscriptionById($subscription->subscription_id);
+        $subscription = $this->getSubscriptionById($subscriptionId);
 
         $file = $this->createInvoice($order->user_id, $order, $subscription, $details);
 
@@ -185,6 +162,36 @@ class SubscriptionService{
 
 
         return $subscription;
+    }
+
+    public function grantSubscription(int $subscription_type_id, User $user) : int{
+        $subscription = new Subscription();
+        $subscription->subscription_type_id = $subscription_type_id;
+        $subscription->user_id = $user->id;
+        $subscription->starting_from = date(Subscription::DATE_FORMAT);
+        $subscription->expiring_at = $this->calculateExpiringAt($subscription_type_id, $user->id);
+        $subscription->remarks = '';
+        $subscription->created_by = $user->id;
+        $subscription->save();
+
+
+        //check to take care if user already have subscription number (renewal case)
+        if(!$user->subscription_number)
+        {
+            $modified_id    =   (6-strlen($user->id))?str_repeat('0',6-strlen($user->id)).$user->id:$user->id;
+            // above code adds 0 before digits which are less than 100000
+            $subscription_number    =   date('Ymd').$modified_id.mt_rand(0,9);
+            $user->subscription_number  =   $subscription_number;
+            $user->save();
+        }
+
+        // if user optedOut then again optIn him/her
+        $user->optout   =   0;
+        $user->save();
+
+        $this->_authorizationService->assignRoleToUser($user->id, UserRole::ROLE_SUBSCRIBER);
+
+        return $subscription->subscription_id;
     }
 
     protected function calculateExpiringAt($subscription_type_id, int $user_id=NULL){
