@@ -10,4 +10,5 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     Route::get('contact', ['as' => 'contact', 'uses' => 'HomeController@showContact']);
     Route::post('contact', ['as' => 'contact.send', 'uses' => 'HomeController@sendContact']);
     Route::get('invoice', ['as'=>'invoice', 'uses'=>'HomeController@invoice']);
+    Route::get('pricing', ['as' => 'pricing', 'uses' => 'HomeController@pricing']);
 });
