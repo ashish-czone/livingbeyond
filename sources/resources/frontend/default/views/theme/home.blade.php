@@ -242,7 +242,8 @@
         <div class="container">
 
             <div class="section-heading scrollpoint sp-effect3">
-                <h1>Demo</h1>
+                <!--<h1>Demo</h1>-->
+                <img src="<?php echo asset('frontend/images/google-play-badge.png') ?>" width="200px"  />
                 <div class="divider"></div>
                 <!--<p>See what’s included in the App</p>-->
             </div>

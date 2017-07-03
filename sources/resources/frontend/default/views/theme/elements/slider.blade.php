@@ -18,7 +18,7 @@
 
                                thereby keeping it safe and secured, accessible only to authorized persons. LivingBeyond.in,
 
-                               therefore, is an online facility to keep one’s financial records in an organized and secured
+                               therefore, is an online storage to keep one’s financial records in an organized and secured
 
                                manner – accessible only to the registered user during his lifetime!
 

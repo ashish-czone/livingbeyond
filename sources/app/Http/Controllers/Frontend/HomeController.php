@@ -59,6 +59,11 @@ class HomeController extends FrontendController
         return view('theme.privacy_policy');
     }
 
+    public function pricing()
+    {
+        return view('theme.pricing');
+    }
+
     public function sendContact(ContactUsRequest $contactUsRequest)
     {
         $data   =   $contactUsRequest->all();
