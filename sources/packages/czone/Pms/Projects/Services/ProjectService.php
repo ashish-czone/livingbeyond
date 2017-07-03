@@ -33,11 +33,6 @@ class ProjectService{
         $project->delete();
     }
 
-    public function saveProject(Project $project)
-    {
-        $project->save();
-        $project->tasks()->saveMany($project->tasks);
-    }
 
 
 }
