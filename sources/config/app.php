@@ -170,7 +170,7 @@ return [
         Czone\Core\CoreServiceProvider::class,
         Czone\Core\Notifications\NotificationServiceProvider::class,
 
-        Czone\Ticket\TicketServiceProvider::class,
+
         Czone\Sms\SmsServiceProvider::class,
         Czone\Sales\SalesServiceProvider::class,
 

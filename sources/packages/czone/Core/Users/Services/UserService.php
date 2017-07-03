@@ -2,9 +2,11 @@
 
 namespace Czone\Core\Users\Services;
 
+use Czone\Core\Api\Search\Criteria;
 use Czone\Core\Authorization\Models\UserRole;
 use Czone\Core\Users\Models\User;
 use Czone\Core\Users\Models\VerificationCode;
+use Illuminate\Database\Eloquent\Collection;
 
 class UserService{
 
@@ -14,13 +16,34 @@ class UserService{
 
     const UPLOADED_TYPE = 'users';
 
-    public function getUsers(array $criteria = []){
+    public function getList(Criteria $criteria = null): \Eloquent{
+        $query = User::select('users.*');
 
-        $query = $this->getBaseQuery();
-        $query->where('users.admin', 1);
+        if($criteria){
+            $filters = $criteria->getFilters();
+            foreach ($filters as $filter){
+                $query::where($filter->getField(), $filter->getValue(), $filter->getConditionType());
+            }
+            $sortOrders = $criteria->getSortOrders();
+            foreach ($sortOrders as $sortOrder){
+                $query::orderBy($sortOrder->getField(), $sortOrder->getDirection());
+            }
+        }
 
+
+        return $query;
+    }
+
+    public function getUsers(Criteria $criteria = null):Collection{
+
+        $query = User::select('users.*');
+
+        $filters = $criteria->getFilters();
+        foreach ($filters as $filter){
+            $query::where($filter->getField(), $filter->getValue(), $filter->getConditionType());
+        }
         if(isset($criteria['email'])){
-            $query->where('users.email', 'like', '%'.$criteria['email'].'%');
+            $query::where('users.email', 'like', '%'.$criteria['email'].'%');
         }
 
         if(isset($criteria['name'])){
