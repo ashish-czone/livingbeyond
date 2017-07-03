@@ -12,15 +12,16 @@
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12 col-xs-12">
-                    <div class="privacy-policy scrollpoint sp-effect2">
+                    <div class="privacy-policy scrollpoint sp-effect2" style="max-width: 550px;
+margin: 0 auto">
 
-                        <p>Register for FREE and get a restricted access to the Site to check its features and lay out.</p>
+                        <p>Register for FREE and get a restricted access to the Site to check its features and layout.</p>
 
                         <p>Paid Subscription Plans –</p>
 
                         <p>(a)  3 Month Trial Plan – Rs 349/-</p>
                         <p>(b)  1 Year Plan – Rs 999/-</p>
-                        <p>(c)   3 Year Plan – Rs 2699/-</p>
+                        <p>(c)  3 Year Plan – Rs 2699/-</p>
                         <p>(d)  5 Year Plan – Rs 3999/-</p>
 
                         <br/>

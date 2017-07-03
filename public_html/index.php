@@ -52,6 +52,7 @@ $app->bind('path.public', function() {
 |
 */
 
+
 $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
 
 $response = $kernel->handle(

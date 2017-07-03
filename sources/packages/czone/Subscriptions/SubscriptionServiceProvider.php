@@ -1,8 +1,10 @@
 <?php
 
 namespace Czone\Subscriptions;
+use Czone\Core\Users\Events\SignUpCompletionEvent;
 use Czone\Subscriptions\Events\SubscriptionExpiredEvent;
 use Czone\Subscriptions\Listeners\LoginSuccessListener;
+use Czone\Subscriptions\Listeners\SignUpCompletionEventListener;
 use Czone\Subscriptions\Listeners\SubscriptionExpiredEventListener;
 use Czone\Subscriptions\Models\Subscription;
 use Czone\Subscriptions\Models\SubscriptionType;
@@ -12,6 +14,7 @@ use Doctrine\DBAL\Events;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Auth\Events\Login;
 
 class SubscriptionServiceProvider extends ServiceProvider {
 
@@ -48,6 +51,9 @@ class SubscriptionServiceProvider extends ServiceProvider {
         Event::listen(SubscriptionExpiredEvent::class, SubscriptionExpiredEventListener::class);
 
         Event::listen(Login::class, LoginSuccessListener::class);
+
+        //Event::listen(SignUpCompletionEvent::class, SignUpCompletionEventListener::class);
+
 
         Gate::policy(Subscription::class, SubscriptionPolicy::class);
         Gate::policy(SubscriptionType::class, SubscriptionTypePolicy::class);

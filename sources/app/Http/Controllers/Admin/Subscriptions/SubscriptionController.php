@@ -22,7 +22,6 @@ class SubscriptionController extends AdminController
     }
 
     public function index(){
-
         $subscriptions = $this->_subscriptionService->getSubscriptions();
         $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
         return view('subscriptions.index', compact('subscriptions', 'subscriptionTypes'));

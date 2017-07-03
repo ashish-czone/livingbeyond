@@ -21,8 +21,11 @@ class SubscriptionTypeService
 
     public function getSubscriptionTypes(array $criteria = []){
 
-        $query = SubscriptionType::select('subscription_types.subscription_type_id', 'subscription_types.title', 'subscription_types.description', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount')
-            ;
+        $query = SubscriptionType::select('subscription_types.subscription_type_id', 'subscription_types.title', 'subscription_types.description', 'subscription_types.duration_type', 'subscription_types.duration', 'subscription_types.amount');
+            if(isset($criteria['trial']))
+            {
+                $query->where('subscription_types.trial', '=', $criteria['trial']);
+            }
 
         $result = $query->get();
 
