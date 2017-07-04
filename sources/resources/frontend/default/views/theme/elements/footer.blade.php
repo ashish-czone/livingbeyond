@@ -17,7 +17,6 @@
             <div class="col-xs-12 col-sm-12 col-md-7 paddingtop-bottom">
                 <ul class="bottom_ul">
                     <!--<li><a href="<?php /*echo route('home'); */?>">Living Beyond</a></li>-->
-
                     <li><a href="<?php echo route('aboutus'); ?>">About Us</a></li>
                     <li><a href="<?php echo route('pricing'); ?>">Pricing</a>
                     <li><a href="<?php echo route('faq'); ?>">FAQ</a></li>
@@ -25,8 +24,6 @@
                     <li><a href="<?php echo route('contact'); ?>">Contact Us</a></li>
                     <li><a href="<?php echo route('privacy_policy'); ?>">Privacy Policy</a></li>
                     <li><a href="<?php echo route('tnc'); ?>">Terms & Conditions</a></li>
-
-
                 </ul>
             </div>
 
