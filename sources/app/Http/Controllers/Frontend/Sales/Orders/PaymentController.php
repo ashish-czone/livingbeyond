@@ -40,8 +40,16 @@ class PaymentController extends FrontendController
 
     public function postForm(SelectSubscriptionTypeRequest $request){
 
-        $user = User::findOrFail(\Auth::id());
         $request = Request::all();
+
+        $subscriptionType   =   SubscriptionType::findOrFail($request['subscription_type_id']);
+
+        if($subscriptionType->trial){
+            throw new \InvalidArgumentException("Invalid subscription type", 401);
+        }
+
+        $user = User::findOrFail(\Auth::id());
+
 
         $subscriptionType = $this->_subscriptionTypeService->getSubscriptionTypeById($request['subscription_type_id']);
 

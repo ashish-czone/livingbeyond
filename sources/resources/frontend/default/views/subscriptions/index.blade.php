@@ -9,7 +9,6 @@
         ?>
 
         <div class="col-md-9">
-
             <validation-errors :messages="validationErrors"></validation-errors>
 
             <section class="form-heading">

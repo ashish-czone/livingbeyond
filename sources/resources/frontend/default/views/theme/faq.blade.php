@@ -57,7 +57,7 @@
                             <div id="" class="panel-collapse collapse in">
                                 <div class="panel-body">
                                     <strong>A.</strong>
-                                    Living Beyond offers same utility for people from all walks to life and accross all age-groups. Be it Student, or Housewives, or Working professionals, or Self employed Persons, or retired senior citizens, and so on, the NEED to be well-prepared towards feature uncertainties APPLY EQUALLY TO ALL.
+                                    Living Beyond offers same utility for people from all walks of life and accross all age-groups. Be it Student, or Housewives, or Working professionals, or Self employed Persons, or retired senior citizens, and so on, the NEED to be well-prepared towards feature uncertainties APPLY EQUALLY TO ALL.
                                 </div>
                             </div>
                         </div>

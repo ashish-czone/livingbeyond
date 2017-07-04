@@ -30,7 +30,7 @@ class SubscriptionTypeController extends FrontendController{
     public function index(){
 
         $user = \Auth::user();
-        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
+        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes(['trial'=>0]);
         $subscriber =   $this->_subscriptionService->isActiveSubscriber($user->id);
 
         return $subscriber ? view('subscriptions.subscriber', compact('subscriber')) : view('subscriptions.index', compact('subscriptionTypes', 'user'));
@@ -39,7 +39,7 @@ class SubscriptionTypeController extends FrontendController{
     public function subscribeOrRenew()
     {
         $user = \Auth::user();
-        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes();
+        $subscriptionTypes = $this->_subscriptionTypeService->getSubscriptionTypes(['trial'=>0]);
 
         return view('subscriptions.index', compact('subscriptionTypes', 'user'));
     }

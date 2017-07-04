@@ -2,7 +2,7 @@
 <footer>
     <div class="container">
         <div class="row">
-            <div class="col-xs-12 col-sm-6 col-md-3 footerleft ">
+            <div class="col-xs-12 col-sm-6 col-md-2 footerleft ">
                 <!--<div class="logofooter"> <a href="<?php /*echo route('home'); */?>">
                         <img src="<?php /*echo asset('frontend/images/freeze/logo.png'); */?>" alt="" width="150">
                     </a></div>-->
@@ -14,19 +14,16 @@
                     </span>
                 <span><a href="https://twitter.com/thefinclosure" target="_blank"><i class="fa fa-twitter"></i></a></span>
             </div>
-            <div class="col-xs-12 col-sm-12 col-md-6 paddingtop-bottom">
+            <div class="col-xs-12 col-sm-12 col-md-7 paddingtop-bottom">
                 <ul class="bottom_ul">
                     <!--<li><a href="<?php /*echo route('home'); */?>">Living Beyond</a></li>-->
-
                     <li><a href="<?php echo route('aboutus'); ?>">About Us</a></li>
+                    <li><a href="<?php echo route('pricing'); ?>">Pricing</a>
                     <li><a href="<?php echo route('faq'); ?>">FAQ</a></li>
                     <li><a href="<?php echo url('/blog') ?> " target="_blank">Blog</a>
-
                     <li><a href="<?php echo route('contact'); ?>">Contact Us</a></li>
                     <li><a href="<?php echo route('privacy_policy'); ?>">Privacy Policy</a></li>
                     <li><a href="<?php echo route('tnc'); ?>">Terms & Conditions</a></li>
-
-
                 </ul>
             </div>
 

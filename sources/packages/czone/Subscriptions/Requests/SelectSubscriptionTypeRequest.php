@@ -1,9 +1,11 @@
 <?php
 namespace Czone\Subscriptions\Requests;
 
+use Czone\Subscriptions\Models\SubscriptionType;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SelectSubscriptionTypeRequest extends FormRequest{
+
 
     public function rules()
     {
@@ -33,6 +35,8 @@ class SelectSubscriptionTypeRequest extends FormRequest{
     {
         return true;
     }
+
+
 
     public function messages()
     {
