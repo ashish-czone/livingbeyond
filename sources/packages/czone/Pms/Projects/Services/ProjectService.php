@@ -8,30 +8,15 @@ use Illuminate\Database\Eloquent\Collection;
 
 class ProjectService{
 
-    /**
-     * @param array $criteria
-     * @return \Eloquent
-     */
-    public function getList(Criteria $criteria) : \Eloquent {
-
-        return Project::select('*');
-    }
 
 
-    public function save(Project $project){
-        if($project->project_id){
-            $project = Project::findOrFail($project->project_id);
-        }
-        $project->save();
+    public function __construct(Project $project)
+    {
+        $this->model = $project;
     }
 
 
 
-
-    public function delete(int $projectId){
-        $project = Project::findOrFail($projectId);
-        $project->delete();
-    }
 
 
 

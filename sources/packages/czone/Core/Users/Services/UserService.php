@@ -16,23 +16,7 @@ class UserService{
 
     const UPLOADED_TYPE = 'users';
 
-    public function getList(Criteria $criteria = null): \Eloquent{
-        $query = User::select('users.*');
 
-        if($criteria){
-            $filters = $criteria->getFilters();
-            foreach ($filters as $filter){
-                $query::where($filter->getField(), $filter->getValue(), $filter->getConditionType());
-            }
-            $sortOrders = $criteria->getSortOrders();
-            foreach ($sortOrders as $sortOrder){
-                $query::orderBy($sortOrder->getField(), $sortOrder->getDirection());
-            }
-        }
-
-
-        return $query;
-    }
 
     public function getUsers(Criteria $criteria = null):Collection{
 
