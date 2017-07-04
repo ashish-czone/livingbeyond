@@ -6,7 +6,7 @@ use Czone\Core\Media\Models\Media;
 use Czone\Core\Media\Services\MediaService;
 use Czone\Core\Users\Models\User;
 use Czone\Core\Users\Services\UserService;
-use Beyond\Users\Services\UserService as BeyondUserService;
+
 use Czone\Sales\Orders\Models\Order;
 use Request;
 use Config;
@@ -21,18 +21,16 @@ class ProfileController extends FrontendController
     protected $_userService;
     protected $_beyondUserService;
 
-    public function __construct(MediaService $mediaService, UserService $userService, BeyondUserService $beyondUserService){
+    public function __construct(MediaService $mediaService, UserService $userService){
         parent::__construct();
         $this->_mediaService = $mediaService;
         $this->_userService = $userService;
-        $this->_beyondUserService   =   $beyondUserService;
     }
 
     public function index(){
         $user = $this->_userService->getUserById(\Auth::id());
-        $beyonduser = $this->_beyondUserService->getExtendedInfoById(\Auth::id());
-        $revisitIntervals    =   $this->_beyondUserService->getRevisitIntervals();
-        return view('core.users.myprofile', compact('user', 'beyonduser', 'revisitIntervals'));
+
+        return view('core.users.myprofile', compact('user'));
     }
 
     public function edit(){

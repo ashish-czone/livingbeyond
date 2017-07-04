@@ -20,7 +20,7 @@ Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class
     });
 
 //------------------------  AUTH URLS
-    Route::group(['middleware' => ['auth', 'shareDocument']], function () {
+    Route::group(['middleware' => ['auth']], function () {
 
         Route::get('logout', ['as' => 'logout', 'uses' => 'Core\Users\LoginController@logout']);
         Route::get('change-password', ['as' => 'changePassword', 'uses' => 'Core\Users\UsersController@changePassword']);

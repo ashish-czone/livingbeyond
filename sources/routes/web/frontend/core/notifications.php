@@ -1,5 +1,5 @@
 <?php
-Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend', 'auth', 'shareDocument'], 'namespace' => 'Frontend'], function () {
+Route::group(['middleware' => ['web', Czone\Core\Theme\Middleware\SetArea::class.':frontend', 'auth'], 'namespace' => 'Frontend'], function () {
 
         Route::get('notifications', ['as'   =>  'notifications', 'uses' =>  'Core\Notifications\NotificationController@index']);
 

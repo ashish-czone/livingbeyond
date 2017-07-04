@@ -53,15 +53,7 @@
             <!-- <li><a href="<?php echo route('registration'); ?>">User Sign Up</a></li>-->
             <li><a href="<?php echo route('myProfile'); ?>">My Profile</a></li>
             <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
-            <li>The Finclosure
-                <ul class="nav navbar-nav">
-                    <li><a href="<?php echo route('finclosure.index'); ?>">Holding Accounts</a></li>
-                    <li><a href="<?php echo route('consultant.index'); ?>">Service Providers Personnel</a></li>
-                    <li><a href="<?php echo route('investments.index'); ?>">My Finances</a></li>
-                </ul>
-            </li>
-            <li><a href="<?php echo route('documents'); ?>">DOX-E</a></li>
-            <li><sidemenu epilogue-url="{{ route('user.generate_epilogue') }}"></sidemenu></li>
+
             <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
         </ul>
     </nav>
@@ -81,20 +73,6 @@
 <script src="<?php echo asset('frontend/js/app.js'); ?>"></script>
 
 
-<!--<script src="<?php /*echo asset('frontend/js/jquery-1.11.1.min.js'); */?>"></script>
-<script src="<?php /*echo asset('frontend/js/bootstrap.min.js'); */?>"></script>
-<script src="<?php /*echo asset('frontend/js/slick.min.js'); */?>"></script>
-<script src="<?php /*echo asset('frontend/js/placeholdem.min.js'); */?>"></script>
-<script src="<?php /*echo asset('frontend/js/rs-plugin/js/jquery.themepunch.plugins.min.js'); */?>"></script>
-<script src="<?php /*echo asset('frontend/js/rs-plugin/js/jquery.themepunch.revolution.min.js'); */?>"></script>
-<script src="<?php /*echo asset('frontend/js/waypoints.min.js'); */?>"></script>
-<script src="<?php /*echo asset('frontend/js/scripts.js'); */?>"></script>
-
-<script>
-    $(document).ready(function() {
-        appMaster.preLoader();
-    });
-</script>-->
 
 <script>
 

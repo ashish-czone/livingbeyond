@@ -30,7 +30,6 @@ $user   =   \Auth::user();
                         <li><a href="<?php echo route('notifications'); ?>">Notification <span class="badge"><?php echo session('notify') ? session('notify') : '' ?></span></a></li>
                         <li><a href="<?php echo url('/blog') ?> " target="_blank">Blog</a>
                         <li><a href="<?php echo route('contact'); ?>">Contact Us</a></li>
-                        <!--<li><a href="<?php /*echo route('documents'); */?>">DOX-E</a></li>-->
                         <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
 
                     </ul>
@@ -65,27 +64,7 @@ $user   =   \Auth::user();
                     </li>
 
 
-                    <!--<?php if(\Auth::id()){ ?>
 
-                    <li><a href="<?php echo route('myProfile');?>" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false" >My Profile
-
-                            <span class="caret"></span></a>
-                            <ul class="dropdown-menu">
-                                <li><a href="<?php echo route('changePassword');?>">Change Password</a></li>
-                                <li><a href="<?php echo route('subscriptions.create'); ?>">Subscription</a></li>
-                                <li><a href="<?php echo route('documents'); ?>">My Docs</a></li>
-                                <li role="separator" class="divider"></li>
-                                <li><a href="<?php echo route('logout'); ?>">Logout</a></li>
-                                <li role="separator" class="divider"></li>
-
-                    </li>
-
-
-                                <?php } else { ?>
-                                    <li><a href="<?php echo route('login'); ?>">Login</a></li>
-
-                                    <li><a href="<?php echo route('registration'); ?>">Sign Up</a></li>
-                    <?php } ?>-->
                 </ul>
             </div>
             <!-- /.navbar-collapse -->

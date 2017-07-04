@@ -19,12 +19,7 @@ include('web/frontend/tickets.php');
 include('web/frontend/core/users.php');
 include('web/frontend/sales/orders.php');
 include('web/frontend/sales/payments.php');
-include('web/frontend/beyond/documents.php');
-include('web/frontend/beyond/finclosure.php');
-include('web/frontend/beyond/users.php');
-include('web/frontend/beyond/consultants.php');
-include('web/frontend/beyond/investments.php');
-include('web/frontend/beyond/epilogues.php');
+
 include ('web/frontend/core/notifications.php');
 //------
 
@@ -37,7 +32,6 @@ include('web/admin/tickets.php');
 include('web/admin/core/users.php');
 include('web/admin/core/authorization.php');
 include('web/admin/core/notification.php');
-include('web/admin/beyond/documents.php');
 //------
 
 
