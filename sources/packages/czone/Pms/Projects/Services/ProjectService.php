@@ -9,15 +9,9 @@ use Illuminate\Database\Eloquent\Collection;
 class ProjectService{
 
 
+    public function addProject(array $project){
 
-    public function __construct(Project $project)
-    {
-        $this->model = $project;
     }
-
-
-
-
 
 
 }
